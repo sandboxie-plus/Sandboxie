@@ -293,6 +293,11 @@ void CSandBox::CommitIniChanges()
 	m_pAPI->BoxCommitIniChanges(this);
 }
 
+SB_STATUS CSandBox::CommitIniChangesEx()
+{
+	return m_pAPI->BoxCommitIniChangesEx(this);
+}
+
 SB_STATUS CSandBox::SbieIniSet(const QString& Section, const QString& Setting, const QString& Value, ESetMode Mode, bool bRefresh)
 {
 	return m_pAPI->BoxSbieIniSet(this, Section, Setting, Value, Mode, bRefresh);

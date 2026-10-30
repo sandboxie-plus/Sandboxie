@@ -152,13 +152,24 @@ SB_STATUS CBoxAPI::ReloadBoxes(bool bForceUpdate)
 
 void CBoxAPI::CommitIniChanges()
 {
+	CommitIniChangesEx();
+}
+
+SB_STATUS CBoxAPI::BoxCommitIniChangesEx(CSandBox* pBox)
+{
+	return CommitIniChangesEx();
+}
+
+SB_STATUS CBoxAPI::CommitIniChangesEx()
+{
 	bool bRemoved = m_IniWatcher.removePath(m_IniPath);
 			
-	SbieIniSet("", "", ""); // commit and refresh
+	SB_STATUS status = SbieIniSet("", "", ""); // commit and refresh
 
 	if (bRemoved) m_IniWatcher.addPath(m_IniPath);
 
 	m_bBoxesDirty = true;
+	return status;
 }
 
 QString CBoxAPI::SbieIniGet2(const QString& Section, const QString& Setting, quint32 Index, bool bWithGlobal, bool bNoExpand, bool withTemplates)

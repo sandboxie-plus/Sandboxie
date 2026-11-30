@@ -1,5 +1,15 @@
 call "%~dp0..\Installer\buildVariables.cmd" %*
 
+REM Use the pinned stock Qt build only when CodeQL explicitly requests it.
+IF /I "%~3"=="--codeql" (
+  IF NOT DEFINED qt_codeql_version (
+    echo ERROR: qt_codeql_version is not configured
+    exit /b 1
+  )
+  setlocal
+  set "qt_version=%qt_codeql_version%"
+)
+
 REM @echo off
 REM echo Current dir: %cd%
 REM echo folder: %~dp0
@@ -124,6 +134,16 @@ if "%qt_version:~0,1%" == "6" (
 %~dp0..\..\Qt\Tools\QtCreator\bin\jom.exe -f Makefile.Release -j 8
 IF %ERRORLEVEL% NEQ 0 goto :error
 if NOT EXIST %~dp0\bin\%build_arch%\Release\SandMan.exe goto :error
+
+
+
+mkdir %~dp0\Build_SbieMcp_%build_arch%
+cd %~dp0\Build_SbieMcp_%build_arch%
+
+%qt_path%\bin\qmake.exe %~dp0\SbieMcp\SbieMcp.qc.pro %qt_params%
+%~dp0..\..\Qt\Tools\QtCreator\bin\jom.exe -f Makefile.Release -j 8
+IF %ERRORLEVEL% NEQ 0 goto :error
+if NOT EXIST %~dp0\Bin\%build_arch%\Release\SbieMcp.exe goto :error
 
 
 

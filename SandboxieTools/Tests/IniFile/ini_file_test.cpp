@@ -389,6 +389,45 @@ static void RawSectionCommentsAndOrder()
     Equal(f.Read(L""), body, "whole section roundtrip");
 }
 
+static void RejectInvalidSectionNames()
+{
+    const std::wstring body = L"Test=kept\r\nOther=unchanged\r\n";
+    for (const wchar_t* section : {L"Bad\rName", L"Bad\nName", L"Bad[Name", L"Bad]Name"}) {
+        Fixture f(body);
+        const std::string detail = "invalid section [" + Describe(section) + "]";
+        Require(f.Ini.SetValue(section, L"Test", L"replacement") == STATUS_INVALID_PARAMETER,
+            "SetValue must reject " + detail);
+        Equal(f.Read(L""), body, "rejected SetValue preserves existing section");
+        Require(f.Ini.SetValue(section, L"", L"Test=replacement\r\n") == STATUS_INVALID_PARAMETER,
+            "whole-section SetValue must reject " + detail);
+        Equal(f.Read(L""), body, "rejected whole-section update preserves existing section");
+        Require(f.Ini.AddValue(section, L"Test", L"appended") == STATUS_INVALID_PARAMETER,
+            "AddValue must reject " + detail);
+        Equal(f.Read(L""), body, "rejected AddValue preserves existing section");
+        std::wstring unexpected;
+        Require(f.Ini.GetValue(section, L"", unexpected) == STATUS_OBJECT_NAME_NOT_FOUND,
+            "rejected writes must not create " + detail);
+        f.SaveReload();
+        Equal(f.Read(L""), body, "existing section survives rejected writes and reload");
+    }
+}
+
+static void ValidSectionName()
+{
+    Fixture f(L"Test=kept\r\n");
+    const wchar_t* section = L"Sandbox_Test-1";
+    Success(f.Ini.SetValue(section, L"Test", L"\tfirst\t"), "SetValue in a valid new section");
+    Success(f.Ini.AddValue(section, L"Test", L" second "), "AddValue in a valid section");
+    std::wstring value;
+    Success(f.Ini.GetValue(section, L"Test", value), "read valid section");
+    Equal(value, L"first\nsecond", "valid section writes still normalize values");
+    f.SaveReload();
+    value.clear();
+    Success(f.Ini.GetValue(section, L"Test", value), "reload valid section");
+    Equal(value, L"first\nsecond", "valid section and normalized values persist");
+    Equal(f.Read(L"Test"), L"kept", "valid new section leaves existing section intact");
+}
+
 int wmain(int argc, wchar_t** argv)
 {
     if (argc != 2 || !fs::is_directory(argv[1])) {
@@ -430,6 +469,8 @@ int wmain(int argc, wchar_t** argv)
         {"compat-empty-set-delete-all", EmptySetAndDeleteAll},
         {"compat-add-crlf-rejection", RejectCRLFAdd},
         {"compat-raw-section-comments-order", RawSectionCommentsAndOrder},
+        {"compat-section-name-rejection", RejectInvalidSectionNames},
+        {"compat-valid-section-name", ValidSectionName},
     };
     int failed = 0;
     for (const auto& test : cases) {

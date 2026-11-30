@@ -14,7 +14,7 @@ cmake -E chdir build/ini-file-x64 ctest -C Release --output-on-failure
 Use a separate build directory and `-A Win32` to test x86. To test the same cases
 against an older checkout, configure with `-DSANDBOXIE_SOURCE_ROOT=<checkout>`.
 
-The executable runs 25 cases. The #5552 regression loads an INI containing a
+The executable runs 27 cases. The #5552 regression loads an INI containing a
 trailing U+0003, reads the service value, trims its edges using an explicit model
 of the driver's `<=32` rule, and asks `RemoveValue` to delete that result. It then
 saves and reloads the file to verify that the entry is gone. This is checked with
@@ -26,6 +26,9 @@ truncation before trimming and skipping oversized list segments; null and empty
 delete-all arguments versus nonempty whitespace arguments; empty and normal
 same-name entries; duplicate entries; ordinary whitespace; Unicode; interior
 controls; comments; ordering; and the existing CR/LF rejection in AddValue.
+Section-name checks cover rejection of CR, LF, `[` and `]` by SetValue and
+AddValue without changing existing data, and valid section names still work
+with value trimming and save/reload.
 
 Each run creates fresh fixtures below the build directory's `test-data` folder.
 The tests never read an installed configuration, access the registry, connect to

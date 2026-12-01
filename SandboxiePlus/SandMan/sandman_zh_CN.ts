@@ -1175,7 +1175,7 @@ Error: %1</source>
     <name>CCodeEdit</name>
     <message>
         <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1415"/>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2699"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2698"/>
         <source>Find</source>
         <translation>查找</translation>
     </message>
@@ -1195,7 +1195,7 @@ Error: %1</source>
         <translation>您是否想要：%1？（按 Ctrl+R进行替换）</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2699"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2698"/>
         <source>F3: Find Next
 + Shift: Backward
 + Ctrl: Case Sensitively
@@ -1210,12 +1210,12 @@ Find String:</source>
 查找字符串:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2725"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2724"/>
         <source>Go to Line:</source>
         <translation>跳转到行:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2725"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2724"/>
         <source></source>
         <translation></translation>
     </message>
@@ -1823,41 +1823,41 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="325"/>
-        <source>recived new request, befoure the previouse response was completly sent</source>
-        <translation>在上一个响应完全发送之前收到了新请求</translation>
+        <source>received new request, before the previous response was completely sent</source>
+        <translation></translation>
     </message>
 </context>
 <context>
     <name>CHttpSocket</name>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="78"/>
-        <source>recived invalid HTTP request</source>
-        <translation>收到了无效的 HTTP 请求</translation>
+        <source>received invalid HTTP request</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="99"/>
-        <source>recived unsupported HTTP request %1 from %2</source>
-        <translation>从 %2 收到了不支持的 HTTP 请求 %1</translation>
+        <source>received unsupported HTTP request %1 from %2</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="127"/>
-        <source>recived invalid POST request %1</source>
-        <translation>收到了无效的 POST 请求 %1</translation>
+        <source>received invalid POST request %1</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="146"/>
-        <source>recived POST/PUT request without Content-Length !!!</source>
-        <translation>收到了无 Content-Length 的 POST/PUT 请求！！！</translation>
+        <source>received POST/PUT request without Content-Length !!!</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="176"/>
-        <source>recived GET request with attached data ?!</source>
-        <translation>收到了附带数据的 GET 请求？！</translation>
+        <source>received GET request with attached data ?!</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="292"/>
-        <source>recived a POST payload before any part header</source>
-        <translation>在任何部分标头之前收到了 POST 负载</translation>
+        <source>received a POST payload before any part header</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="429"/>

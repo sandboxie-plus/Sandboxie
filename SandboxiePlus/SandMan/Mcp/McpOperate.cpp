@@ -954,16 +954,22 @@ static QJsonObject CallBoxRun(const QJsonObject& Arguments, CMcpSession* pSessio
 	// that looks usable and is not.
 	Data["launcherPid"] = (double)Result.GetValue();
 
+	// Keep complete tr() calls in each branch so lupdate can extract both messages.
+#ifdef SBIE_HAS_DIAG_EVENTS
 	return McpTools::MakeTextResult(QObject::tr(
 		"Launched in %1. The pid is not reported because the program is started through "
 		"Sandboxie's launcher, which exits immediately - its pid is not the program's. "
 		"Call box_processes on %2 to get the real pid and to confirm it is still running, "
-#ifdef SBIE_HAS_DIAG_EVENTS
 		"and trace_query or box_diagnostics to see what it did. Nothing is waited for and no "
-#else
-		"and trace_query to see what it did. Nothing is waited for and no "
-#endif
 		"output is captured.").arg(Where).arg(RunIn), Data);
+#else
+	return McpTools::MakeTextResult(QObject::tr(
+		"Launched in %1. The pid is not reported because the program is started through "
+		"Sandboxie's launcher, which exits immediately - its pid is not the program's. "
+		"Call box_processes on %2 to get the real pid and to confirm it is still running, "
+		"and trace_query to see what it did. Nothing is waited for and no "
+		"output is captured.").arg(Where).arg(RunIn), Data);
+#endif
 }
 
 QJsonObject Call(const QString& Name, const QJsonObject& Arguments, CMcpSession* pSession)

@@ -15761,7 +15761,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2838"/>
-        <source>&lt;b&gt;Config protection applyess only to Sandboxie.ini portable box configuration is not protected by the below mechanisms&lt;/b&gt;</source>
+        <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;구성 보호는 Sandboxie.ini 파일에만 적용되며, 포터블 박스 구성은 아래의 보호 메커니즘의 적용을 받지 않습니다.&lt;/b&gt;</translation>
     </message>
     <message>

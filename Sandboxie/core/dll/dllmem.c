@@ -40,7 +40,7 @@
 //---------------------------------------------------------------------------
 
 
-static void *Dll_AllocFromPool(POOL *pool, ULONG size);
+static void *Dll_AllocFromPool(POOL *pool, ULONG size, BOOLEAN can_fail);
 
 
 //---------------------------------------------------------------------------
@@ -100,7 +100,7 @@ _FX BOOLEAN Dll_InitMem(void)
 //---------------------------------------------------------------------------
 
 
-_FX void *Dll_AllocFromPool(POOL *pool, ULONG size)
+_FX void *Dll_AllocFromPool(POOL *pool, ULONG size, BOOLEAN can_fail)
 {
     UCHAR *ptr;
 
@@ -111,7 +111,7 @@ _FX void *Dll_AllocFromPool(POOL *pool, ULONG size)
     size += sizeof(ULONG_PTR);
     ptr = Pool_Alloc(pool, size);
     if (! ptr) {
-        if (! Dll_BoxName)
+        if (can_fail || ! Dll_BoxName)
             return NULL;
         SbieApi_Log(2305, NULL);
         ExitProcess(-1);
@@ -150,7 +150,7 @@ _FX void *Dll_AllocFromPool(POOL *pool, ULONG size)
 
 _FX void *Dll_Alloc(ULONG size)
 {
-    return Dll_AllocFromPool(Dll_Pool, size);
+    return Dll_AllocFromPool(Dll_Pool, size, FALSE);
 }
 
 
@@ -161,7 +161,13 @@ _FX void *Dll_Alloc(ULONG size)
 
 _FX void *Dll_AllocTemp(ULONG size)
 {
-    return Dll_AllocFromPool(Dll_PoolTemp, size);
+    return Dll_AllocTempEx(size, FALSE);
+}
+
+
+_FX void *Dll_AllocTempEx(ULONG size, BOOLEAN can_fail)
+{
+    return Dll_AllocFromPool(Dll_PoolTemp, size, can_fail);
 }
 
 

@@ -7,9 +7,13 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [1.19.2 / 5.74.2] - 2026-12-??
 
+### Added
+- added `IfParent`/`SkipParent` and `ParentSameName=y|n` executable-name conditions for `CustomProcessCommandLine`
+
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
+- fixed `CustomProcessCommandLine` argument edge cases and improved failure handling and SandMan command-line refresh
 
 
 

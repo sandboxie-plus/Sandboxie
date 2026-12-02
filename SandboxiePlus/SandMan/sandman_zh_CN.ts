@@ -2135,7 +2135,7 @@ It is off until you turn it on, it is not reachable from inside a sandbox, and i
         <source>Which client do you want to use?</source>
         <translation>你想使用哪个客户端？</translation>
     </message>
-	<message>
+    <message>
         <location filename="Mcp/McpConnectDialog.cpp" line="50"/>
         <location filename="Mcp/McpConnectDialog.cpp" line="144"/>
         <source>Configure It For Me</source>
@@ -2593,7 +2593,7 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
         <source>Method not found: %1</source>
         <translation>未找到方法：%1</translation>
     </message>
-	<message>
+    <message>
         <location filename="Mcp/McpServer.cpp" line="529"/>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
@@ -2940,12 +2940,15 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
         <source>Close this window - and the agent connection with it?</source>
         <translation>关闭此窗口——并同时断开智能体连接？</translation>
     </message>
-	<message>
+    <message>
         <location filename="Mcp/McpSessionWindow.cpp" line="637"/>
         <source>The agent has written up what it found, and closing does not send it. Finish instead - the green tick - to read it and decide; it is the only way what happened here reaches anyone else. Nothing is lost either way: the write-up is kept, and you can reopen this window and finish later.
 
-		</source>
-        <translation>智能体已撰写其发现，而关闭不会发送它。请改为按“完成”——绿色对勾——以阅读并决定；这是此处发生的事情传达给其他人的唯一方式。无论哪种方式都不会丢失：报告会被保留，你可以重新打开此窗口并在稍后完成。
+</source>
+        <oldsource>The agent has written up what it found, and closing does not send it. Finish instead - the green tick - to read it and decide; it is the only way what happened here reaches anyone else. Nothing is lost either way: the write-up is kept, and you can reopen this window and finish later.
+
+		</oldsource>
+        <translation type="unfinished">智能体已撰写其发现，而关闭不会发送它。请改为按“完成”——绿色对勾——以阅读并决定；这是此处发生的事情传达给其他人的唯一方式。无论哪种方式都不会丢失：报告会被保留，你可以重新打开此窗口并在稍后完成。
 
 		</translation>
     </message>
@@ -2953,8 +2956,11 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
         <location filename="Mcp/McpSessionWindow.cpp" line="643"/>
         <source>A request is waiting for an answer, and closing refuses it.
 
-		</source>
-        <translation>有一个请求正在等待答复，关闭将拒绝它。
+</source>
+        <oldsource>A request is waiting for an answer, and closing refuses it.
+
+		</oldsource>
+        <translation type="unfinished">有一个请求正在等待答复，关闭将拒绝它。
 
 		</translation>
     </message>
@@ -4494,7 +4500,7 @@ Please select a folder which contains this file.</source>
         <source>Any</source>
         <translation>任意</translation>
     </message>
-	<message>
+    <message>
         <location filename="Windows/BorderFontDialog.cpp" line="138"/>
         <source>Unavailable writing system (%1)</source>
         <translation>不可用的书写系统（%1）</translation>
@@ -5053,7 +5059,7 @@ Full path: %4</source>
         <source>Hide alias input in this dialog. This preference is remembered.</source>
         <translation>在此对话框中隐藏别名输入。此偏好会被记住。</translation>
     </message>
-	<message>
+    <message>
         <location filename="Windows/RenameSandboxDialog.cpp" line="43"/>
         <source>Save this sandbox and advance. On the last sandbox, also save all remaining drafts.</source>
         <translation>保存此沙盒并继续。在最后一个沙盒上，还会保存所有剩余的草稿。</translation>
@@ -5688,7 +5694,7 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
     <message>
         <location filename="SandMan.cpp" line="859"/>
         <source>Troubleshoot with an AI Agent</source>
-        <translation type="使用 AI 智能体排除故障"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="860"/>
@@ -6177,7 +6183,7 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <source>MCP: %1 requested via command line, now %2</source>
         <translation>MCP：%1 通过命令行请求，现为 %2</translation>
     </message>
-	<message>
+    <message>
         <location filename="SandMan.cpp" line="2183"/>
         <source>on</source>
         <translation>开</translation>
@@ -6187,7 +6193,7 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <source>off</source>
         <translation>关</translation>
     </message>
-	<message>
+    <message>
         <location filename="SandMan.cpp" line="3083"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
@@ -6712,7 +6718,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   -   仅用于非商业用途</translation>
     </message>
-	<message>
+    <message>
         <location filename="SandMan.cpp" line="3031"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation>已从一次中断的故障排除会话中移除 %1 个残留的沙盒配置副本</translation>
@@ -7962,7 +7968,7 @@ Error: %1</source>
         <source>Copying: %1</source>
         <translation>正在复制：%1</translation>
     </message>
-	<message>
+    <message>
         <location filename="Views/SbieView.cpp" line="1752"/>
         <source>Sandbox %1 was removed or changed while this dialog was open. Close the dialog and select the sandbox again.</source>
         <translation>此对话框打开期间，沙盒 %1 已被移除或更改。请关闭对话框并重新选择该沙盒。</translation>
@@ -8494,7 +8500,7 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
         <source>Tri-state behavior: unchecked = never, partially checked = only while %1 is held (default), checked = always.</source>
         <translation>三态设置：未选中=从不，部分选中=仅在按住 %1 时（默认），选中=始终。</translation>
     </message>
-	<message>
+    <message>
         <location filename="Windows/SettingsWindow.cpp" line="1826"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation>Sandboxie.ini 中的 AllowAiAgent=n 会在整台机器上禁用此功能。</translation>
@@ -11074,7 +11080,7 @@ Partially checked: No groups will be added to the newly created sandboxed token.
         <source>Breakout Folder</source>
         <translation>分离目录</translation>
     </message>
-	<message>
+    <message>
         <location filename="Forms/OptionsWindow.ui" line="154"/>
         <source>Sandbox icon...</source>
         <translation>沙盒图标……</translation>
@@ -12176,7 +12182,7 @@ Enabling this option uses a LOW integrity token instead, which may improve compa
         <source>Requires the &quot;Show All&quot; checkbox to be unchecked in the recovery window.</source>
         <translation>需要在恢复窗口中取消选中&quot;显示全部&quot;复选框。</translation>
     </message>
-	<message>
+    <message>
         <location filename="Forms/OptionsWindow.ui" line="488"/>
         <source>Font size in points, synchronized with the font selector. Existing legacy sizing is retained until you explicitly change the font or size.</source>
         <translation>以磅为单位的字体大小，与字体选择器同步。在你明确更改字体或大小之前，现有的传统大小设置将保留。</translation>
@@ -12600,7 +12606,7 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
         <source>fallback</source>
         <translation>失败回退</translation>
     </message>
-	<message>
+    <message>
         <location filename="Mcp/McpClientSetup.cpp" line="67"/>
         <source>Claude Desktop</source>
         <translation>Claude Desktop</translation>

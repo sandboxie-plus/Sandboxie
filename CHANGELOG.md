@@ -9,6 +9,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 - added `IfParent`/`SkipParent` and `ParentSameName=y|n` executable-name conditions for `CustomProcessCommandLine`
+- added shared log auto-scroll controls with pause/resume, including Notifications, and independent preferences for Sbie Messages and Recovery Log
+- added optional auto-scroll and Resume controls to the File Recovery window
+
+### Changed
+- made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings

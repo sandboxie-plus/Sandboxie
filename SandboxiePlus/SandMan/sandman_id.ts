@@ -15878,7 +15878,7 @@ Data diagnostik yang dibaca agent dapat memuat teks yang ditulis program di dala
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2838"/>
-        <source>&lt;b&gt;Config protection applyess only to Sandboxie.ini portable box configuration is not protected by the below mechanisms&lt;/b&gt;</source>
+        <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Perlindungan konfigurasi hanya berlaku untuk Sandboxie.ini. Konfigurasi box portable tidak dilindungi oleh mekanisme di bawah ini&lt;/b&gt;</translation>
     </message>
     <message>

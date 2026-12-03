@@ -18,6 +18,7 @@
 #include "../MiscHelpers/Common/TreeItemModel.h"
 #include "../MiscHelpers/Common/ListItemModel.h"
 #include "Views/TraceView.h"
+#include "Views/LogAutoScroll.h"
 #include "Windows/SelectBoxWindow.h"
 #include "../UGlobalHotkey/uglobalhotkeys.h"
 #include "Wizards/SetupWizard.h"
@@ -1585,6 +1586,9 @@ void CSandMan::UpdateLabel()
 
 void CSandMan::CreateView(int iViewMode)
 {
+	m_pMessageAutoScroll = NULL;
+	m_pRecoveryAutoScroll = NULL;
+
 	m_pBoxView = new CSbieView();
 	connect(m_pBoxView, SIGNAL(BoxSelected()), this, SLOT(OnBoxSelected()));
 	connect(m_pBoxView->GetSbieModel(), &CSbieModel::ResourceStatsUpdated,
@@ -1674,6 +1678,12 @@ void CSandMan::CreateView(int iViewMode)
 		((QTreeWidgetEx*)m_pMessageLog->GetView())->setHeaderLabels(tr("Time|Message").split("|"));
 		((QTreeWidgetEx*)m_pMessageLog->GetView())->setColumnFixed(1, true);
 
+		m_pMessageAutoScroll = new CLogAutoScroll(m_pMessageLog->GetView(), m_pMessageLog->GetMenu(),
+			theConf->GetBool("Options/MessageAutoScroll", true), CSandMan::GetIcon("Down"));
+		connect(m_pMessageAutoScroll->GetAction(), &QAction::toggled, m_pMessageAutoScroll, [](bool bEnabled) {
+			theConf->SetValue("Options/MessageAutoScroll", bEnabled);
+		});
+
 		m_pMessageLog->GetMenu()->insertAction(m_pMessageLog->GetMenu()->actions()[0], m_pCleanUpMsgLog);
 		m_pMessageLog->GetMenu()->insertSeparator(m_pMessageLog->GetMenu()->actions()[0]);
 
@@ -1711,6 +1721,12 @@ void CSandMan::CreateView(int iViewMode)
 		((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setHeaderLabels(tr("Time|Box Name|File Path").split("|"));
 		((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setColumnFixed(1, true);
 		((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setColumnFixed(2, true);
+
+		m_pRecoveryAutoScroll = new CLogAutoScroll(m_pRecoveryLog->GetView(), m_pRecoveryLog->GetMenu(),
+			theConf->GetBool("Options/RecoveryAutoScroll", true), CSandMan::GetIcon("Down"));
+		connect(m_pRecoveryAutoScroll->GetAction(), &QAction::toggled, m_pRecoveryAutoScroll, [](bool bEnabled) {
+			theConf->SetValue("Options/RecoveryAutoScroll", bEnabled);
+		});
 
 		m_pRecoveryLog->GetMenu()->insertAction(m_pRecoveryLog->GetMenu()->actions()[0], m_pCleanUpRecovery);
 		m_pRecoveryLog->GetMenu()->insertSeparator(m_pRecoveryLog->GetMenu()->actions()[0]);
@@ -3791,7 +3807,7 @@ void CSandMan::OnFlushMessageLog()
 
 	QTreeWidget* pTree = m_pMessageLog->GetTree();
 	const bool UpdatesEnabled = pTree->updatesEnabled();
-	const bool ScrollToBottom = m_pMessageLog->GetView()->verticalScrollBar()->value() == m_pMessageLog->GetView()->verticalScrollBar()->maximum();
+	const bool ScrollToBottom = m_pMessageAutoScroll->ShouldFollow();
 	pTree->setUpdatesEnabled(false);
 
 	const qint64 MaxFlushTimeNs = 8 * 1000 * 1000;
@@ -3820,8 +3836,7 @@ void CSandMan::OnFlushMessageLog()
 		delete pTree->takeTopLevelItem(0);
 
 	pTree->setUpdatesEnabled(UpdatesEnabled);
-	if (ScrollToBottom)
-		m_pMessageLog->GetView()->verticalScrollBar()->setValue(m_pMessageLog->GetView()->verticalScrollBar()->maximum());
+	m_pMessageAutoScroll->Follow(ScrollToBottom);
 
 	m_FlushingMessageLog = false;
 

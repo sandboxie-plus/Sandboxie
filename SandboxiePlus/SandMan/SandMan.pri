@@ -17,6 +17,7 @@ HEADERS += ./stdafx.h \
     ./Views/SbieView.h \
     ./Views/FileView.h \
     ./Views/TraceView.h \
+    ./Views/LogAutoScroll.h \
     ./Views/StackView.h \
     ./Helpers/FindTool.h \
     ./Helpers/FullScreen.h \

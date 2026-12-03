@@ -617,6 +617,7 @@
     <QtMoc Include="SbiePlusAPI.h" />
     <QtMoc Include="SbieProcess.h" />
     <ClInclude Include="stdafx.h" />
+    <ClInclude Include="Views\LogAutoScroll.h" />
   </ItemGroup>
   <ItemGroup>
     <QtRcc Include="Resources\SandMan.qrc" />

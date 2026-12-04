@@ -17,6 +17,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
+- fixed repeated loading and unloading of SbieDll leaking resources and eventually closing the calling application [#5770](https://github.com/sandboxie-plus/Sandboxie/issues/5770)
 
 
 

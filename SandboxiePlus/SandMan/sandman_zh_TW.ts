@@ -261,7 +261,7 @@
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="967"/>
         <source>This feature may reduce compatibility as it also prevents box located processes from writing to host located ones and even starting them.</source>
-        <translation>此功能可能降低相容性，因為它也會阻止沙箱內的處理程序寫入主機上的處理程序，甚至無法啟動它們。</translation>
+        <translation>此功能可能降低相容性，因為它也會阻止沙箱內的處理程序寫入甚至啟動主機上的處理程序。</translation>
     </message>
     <message>
         <source>Prevents the sandboxed window from being captured.</source>
@@ -1957,7 +1957,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="135"/>
         <source>Failed to listen on %1</source>
-        <translation>無法在 %1 上監聽</translation>
+        <translation>無法在 %1 上接聽</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="143"/>
@@ -1972,7 +1972,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="196"/>
         <source>Failed to listen on local socket %1: %2</source>
-        <translation>無法在本機通訊端 %1 上監聽：%2</translation>
+        <translation>無法在本機通訊端 %1 上接聽：%2</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="325"/>
@@ -2645,7 +2645,7 @@ These are the changes:
         <source>
   add     %1 = %2</source>
         <translation>
-  新增     %1 = %2</translation>
+  新增  %1 = %2</translation>
     </message>
     <message>
         <location filename="Mcp/McpConsent.cpp" line="175"/>
@@ -2763,17 +2763,17 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="272"/>
         <source>the connecting process could not be identified</source>
-        <translation>the connecting process could not be identified</translation>
+        <translation>無法識別連線的處理程序</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="283"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
-        <translation>process %1 is sandboxed, in box &apos;%2&apos;</translation>
+        <translation>處理程序 %1 位於沙箱 &apos;%2&apos; 中</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="288"/>
         <source>box membership of process %1 could not be established</source>
-        <translation>box membership of process %1 could not be established</translation>
+        <translation>無法確認處理程序 %1 的沙箱歸屬</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="297"/>
@@ -2946,7 +2946,7 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
     <message>
         <location filename="Mcp/McpServer.cpp" line="835"/>
         <source>an agent was authorised: %1 (process %2)</source>
-        <translation>已授權代理程式：%1（行程 %2）</translation>
+        <translation>已授權代理程式：%1（處理程序 %2）</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="836"/>
@@ -4171,7 +4171,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <location filename="Windows/OptionsForce.cpp" line="345"/>
         <source>For security reasons it is not permitted to create entirely wildcard BreakoutDocument presets.</source>
         <oldsource>For security reasons it it not permitted to create entirely wildcard BreakoutDocument presets.</oldsource>
-        <translation>基於安全考量，不允許建立完全由萬用字元組成的分離文件預設。</translation>
+        <translation>基於安全考量，不允許建立完全由萬用字元組成的「分離文件」(BreakoutDocument) 預設選項。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsForce.cpp" line="355"/>
@@ -4379,7 +4379,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="94"/>
         <source> (outside)</source>
-        <translation> （外側）</translation>
+        <translation>（外側）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="99"/>
@@ -8808,7 +8808,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="422"/>
         <source> (Primary)</source>
-        <translation> （主要顯示器）</translation>
+        <translation> (主要顯示器)</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="442"/>
@@ -9767,17 +9767,17 @@ Before sending you can review the logs in the main window.</oldsource>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="890"/>
         <source>%1 has collected some valuable diagnostic data. Thank you for taking the time to review and submit this information, as it helps improve Sandboxie for everyone! :-) </source>
-        <translation>%1 已收集到一些有價值的診斷資料。感謝您撥空檢閱並提交這些資訊，這能協助我們為所有使用者改進 Sandboxie！:-) </translation>
+        <translation>%1 已收集到一些有價值的診斷資料。感謝您撥空檢閱並提交這些資訊，這能協助我們為所有使用者改進 Sandboxie！:-)</translation>
     </message>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="892"/>
         <source>We apologize for the inconvenience you are currently facing with Sandboxie-Plus. </source>
-        <translation>對於您目前使用 Sandboxie-Plus 時遇到的不便，我們深感抱歉。 </translation>
+        <translation>對於您目前使用 Sandboxie-Plus 時遇到的不便，我們深感抱歉。</translation>
     </message>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="899"/>
         <source>Unfortunately, the automated troubleshooting procedure failed. </source>
-        <translation>很遺憾，自動疑難排解程序失敗。 </translation>
+        <translation>很遺憾，自動疑難排解程序失敗。</translation>
     </message>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="908"/>
@@ -13005,23 +13005,23 @@ Enabling this option uses a LOW integrity token instead, which may improve compa
 &lt;/html&gt;</oldsource>
         <translation>&lt;html&gt;
     &lt;body&gt;
-        &lt;b&gt;自動完成 &amp; 大小寫修正&lt;/b&gt;&lt;br&gt;
-        • &lt;u&gt;自動完成&lt;/u&gt;: 輸入至少 2 個字元時顯示建議&lt;br&gt;
-        &amp;nbsp;&amp;nbsp;→ 從跳出視窗中選擇以&lt;u&gt;自動套用&lt;/u&gt;正確的大小寫&lt;br&gt;
+        &lt;b&gt;自動完成與大小寫修正&lt;/b&gt;&lt;br&gt;
+        • &lt;u&gt;自動完成&lt;/u&gt;：輸入至少 2 個字元時顯示建議&lt;br&gt;
+        &amp;nbsp;&amp;nbsp;→ 從建議清單中選擇以&lt;u&gt;自動套用&lt;/u&gt;正確的大小寫&lt;br&gt;
         &amp;nbsp;&amp;nbsp;→ 按下 &lt;code&gt;Enter/Return&lt;/code&gt; 確認選擇&lt;br&gt;
         &lt;br&gt;
         • &lt;u&gt;手動修正&lt;/u&gt;：輸入「設定名稱=」後&lt;br&gt;
-        &amp;nbsp;&amp;nbsp;→ 按下 &lt;code&gt;Ctrl+R&lt;/code&gt; 將跳出提示以進行大小寫修正&lt;br&gt;
+        &amp;nbsp;&amp;nbsp;→ 會顯示 &lt;code&gt;Ctrl+R&lt;/code&gt; 提示以修正大小寫&lt;br&gt;
         &lt;br&gt;
         &lt;b&gt;模式：&lt;/b&gt;&lt;br&gt;
         ✓ &lt;span style=&quot;color: #009900;&quot;&gt;已勾選&lt;/span&gt;：自動完成 + 大小寫修正&lt;br&gt;
         ◐ &lt;span style=&quot;color: #BE4C00;&quot;&gt;部分勾選&lt;/span&gt;：僅手動 &lt;code&gt;Ctrl+R&lt;/code&gt; 修正&lt;br&gt;
         &lt;br&gt;
-        &lt;b&gt;導覽:&lt;/b&gt;&lt;br&gt;
-        • &lt;code&gt;↑/↓/PgUp/PgDn&lt;/code&gt;: 在跳出視窗中移動&lt;br&gt;
-        • &lt;code&gt;Enter/Return&lt;/code&gt;: 確認選擇&lt;br&gt;
-        • &lt;code&gt;Ctrl+Space&lt;/code&gt;: 強制開啟建議&lt;br&gt;
-        • &lt;code&gt;Tab&lt;/code&gt;: 套用首個或確認選擇&lt;br&gt;
+        &lt;b&gt;導覽：&lt;/b&gt;&lt;br&gt;
+        • &lt;code&gt;↑/↓/PgUp/PgDn&lt;/code&gt;：在建議清單中移動&lt;br&gt;
+        • &lt;code&gt;Enter/Return&lt;/code&gt;：確認選擇&lt;br&gt;
+        • &lt;code&gt;Ctrl+Space&lt;/code&gt;：強制開啟建議&lt;br&gt;
+        • &lt;code&gt;Tab&lt;/code&gt;：套用首項或確認選擇&lt;br&gt;
     &lt;/body&gt;
 &lt;/html&gt;</translation>
     </message>
@@ -13734,7 +13734,7 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
 The settings reference could not be loaded, so none of this was verified.
 </source>
         <translation>
-The settings reference could not be loaded, so none of this was verified.
+無法載入設定參考資料，因此未驗證上述項目。
 </translation>
     </message>
     <message>
@@ -13743,7 +13743,7 @@ The settings reference could not be loaded, so none of this was verified.
 %1 of these are not settings Sandboxie recognises. Fix them before proposing the change - an unknown name is ignored silently rather than reported, so it would look like a fix that did nothing.
 </source>
         <translation>
-%1 of these are not settings Sandboxie recognises. Fix them before proposing the change - an unknown name is ignored silently rather than reported, so it would look like a fix that did nothing.
+其中有 %1 項不是 Sandboxie 可識別的設定。請先修正再提出變更；驅動程式會直接忽略未知設定而不回報錯誤，看似成功卻不會產生作用。
 </translation>
     </message>
     <message>
@@ -13761,7 +13761,7 @@ The settings reference could not be loaded, so none of this was verified.
         <source>
 These could not be written: %1</source>
         <translation>
-These could not be written: %1</translation>
+下列項目無法寫入：%1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="510"/>
@@ -13827,7 +13827,7 @@ These could not be written: %1</translation>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="681"/>
         <source>The test copy is gone and %1 was never changed. Note that any files the test wrote are still in the sandbox - discarding only undoes configuration.</source>
-        <translation>測試副本已移除，%1 從未變更。請注意，測試期間寫入的檔案仍在沙箱中；捨棄副本只會撤銷設定變更。</translation>
+        <translation>測試副本已移除，%1 從未變更。請注意，測試期間寫入的檔案仍在沙箱中；捨棄副本只會復原設定變更。</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="697"/>
@@ -13854,7 +13854,7 @@ These could not be written: %1</translation>
         <source>Take a snapshot of sandbox %1, so its files and registry can be rolled back later.
 
 This is quick and does not copy the sandbox. It does mean the sandbox cannot shrink until the snapshot is merged or deleted.</source>
-        <translation>為沙箱 %1 擷取快照，以便日後還原其檔案和登錄。
+        <translation>為沙箱 %1 擷取快照，以便日後還原其檔案和登錄檔。
 
 此操作很快，且不會複製沙箱。但在合併或刪除快照之前，沙箱無法縮小。</translation>
     </message>
@@ -13886,7 +13886,7 @@ This is quick and does not copy the sandbox. It does mean the sandbox cannot shr
     <message>
         <location filename="Mcp/McpOperate.cpp" line="733"/>
         <source>Snapshot taken for %1. File and registry changes from here on can be undone with snapshot_rollback.</source>
-        <translation>已為 %1 擷取快照。之後的檔案和登錄變更可使用 snapshot_rollback 撤銷。</translation>
+        <translation>已為 %1 擷取快照。之後的檔案和登錄檔變更可使用 snapshot_rollback 復原。</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="747"/>
@@ -13900,7 +13900,7 @@ This is quick and does not copy the sandbox. It does mean the sandbox cannot shr
 Every file and registry change made in the sandbox since the snapshot will be discarded. This cannot be undone.</source>
         <translation>將沙箱 %1 還原至其快照。
 
-擷取快照之後在沙箱中所做的所有檔案和登錄變更都將捨棄。此操作無法復原。</translation>
+擷取快照之後在沙箱中所做的所有檔案和登錄檔變更都將捨棄。此操作無法復原。</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="760"/>
@@ -14158,22 +14158,22 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="111"/>
         <source>malformed JSON: %1</source>
-        <translation>malformed JSON: %1</translation>
+        <translation>JSON 格式錯誤：%1</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="117"/>
         <source>message is not a JSON object</source>
-        <translation>message is not a JSON object</translation>
+        <translation>訊息不是 JSON 物件</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="126"/>
         <source>missing or wrong jsonrpc version</source>
-        <translation>missing or wrong jsonrpc version</translation>
+        <translation>缺少 jsonrpc 版本或版本錯誤</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="132"/>
         <source>no method</source>
-        <translation>no method</translation>
+        <translation>缺少 method 欄位</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="183"/>
@@ -14396,11 +14396,11 @@ Prefer report_submit. This one requires the user to have a GitHub account and to
 Your write-up is already with Sandboxie-Plus. Tell the user to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: that opens the report for them to read, lets them correct anything, and sends it if they agree. Say that sending it is worth doing and why, once, and then leave the decision with them.
 
 Keep composing if you learn more - they are offered whatever you wrote last.</source>
-        <translation>Sending is the user&apos;s to do, not yours - this tool no longer submits anything.
+        <translation>報告須由使用者自行傳送，此工具不會直接送出任何內容。
 
-Your write-up is already with Sandboxie-Plus. Tell the user to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: that opens the report for them to read, lets them correct anything, and sends it if they agree. Say that sending it is worth doing and why, once, and then leave the decision with them.
+您撰寫的報告已保存在 Sandboxie-Plus 中。請提示使用者點擊 Sandboxie-Plus 代理程式視窗底部的「完成」（綠色勾號）：這會開啟報告供其檢閱、視需要修改，並在同意後傳送。請向使用者簡要說明傳送報告的價值與原因一次即可，之後由使用者自行決定。
 
-Keep composing if you learn more - they are offered whatever you wrote last.</translation>
+若後續有新發現，請繼續更新報告；系統會向使用者顯示您最後一次撰寫的內容。</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="559"/>
@@ -16442,7 +16442,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1670"/>
         <source>Support Dialog:</source>
-        <translation>支援對話方塊：</translation>
+        <translation>贊助提醒對話方塊：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1683"/>
@@ -16452,7 +16452,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1696"/>
         <source>Fallback:</source>
-        <translation>無法使用時：</translation>
+        <translation>備用顯示器：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1741"/>
@@ -16462,7 +16462,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1757"/>
         <source>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</source>
-        <translation>提示：特定視窗的設定會覆寫非主要視窗的設定。無法使用目標顯示器時，會採用「無法使用時」的設定；若停用，則每個視窗會回復為保留目前顯示器的預設行為。</translation>
+        <translation>提示：特定視窗的設定會覆寫非主要視窗的設定。無法使用目標顯示器時，會改用「備用顯示器」設定；若停用，則每個視窗會回復為保留目前顯示器的預設行為。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1779"/>
@@ -16692,23 +16692,23 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</oldsource>
         <translation>&lt;html&gt;
     &lt;body&gt;
-        &lt;b&gt;自動完成 &amp; 大小寫修正&lt;/b&gt;&lt;br&gt;
-        • &lt;u&gt;自動完成&lt;/u&gt;: 輸入至少 2 個字元時顯示建議&lt;br&gt;
-        &amp;nbsp;&amp;nbsp;→ 從跳出式視窗中選擇以&lt;u&gt;自動套用&lt;/u&gt;正確的大小寫&lt;br&gt;
+        &lt;b&gt;自動完成與大小寫修正&lt;/b&gt;&lt;br&gt;
+        • &lt;u&gt;自動完成&lt;/u&gt;：輸入至少 2 個字元時顯示建議&lt;br&gt;
+        &amp;nbsp;&amp;nbsp;→ 從建議清單中選擇以&lt;u&gt;自動套用&lt;/u&gt;正確的大小寫&lt;br&gt;
         &amp;nbsp;&amp;nbsp;→ 按下 &lt;code&gt;Enter/Return&lt;/code&gt; 確認選擇&lt;br&gt;
         &lt;br&gt;
         • &lt;u&gt;手動修正&lt;/u&gt;：輸入「設定名稱=」後&lt;br&gt;
-        &amp;nbsp;&amp;nbsp;→ 按下 &lt;code&gt;Ctrl+R&lt;/code&gt; 將跳出提示以進行大小寫修正&lt;br&gt;
+        &amp;nbsp;&amp;nbsp;→ 會顯示 &lt;code&gt;Ctrl+R&lt;/code&gt; 提示以修正大小寫&lt;br&gt;
         &lt;br&gt;
         &lt;b&gt;模式：&lt;/b&gt;&lt;br&gt;
         ✓ &lt;span style=&quot;color: #009900;&quot;&gt;已勾選&lt;/span&gt;：自動完成 + 大小寫修正&lt;br&gt;
         ◐ &lt;span style=&quot;color: #BE4C00;&quot;&gt;部分勾選&lt;/span&gt;：僅手動 &lt;code&gt;Ctrl+R&lt;/code&gt; 修正&lt;br&gt;
         &lt;br&gt;
-        &lt;b&gt;導覽:&lt;/b&gt;&lt;br&gt;
-        • &lt;code&gt;↑/↓/PgUp/PgDn&lt;/code&gt;: 在跳出式視窗中移動&lt;br&gt;
-        • &lt;code&gt;Enter/Return&lt;/code&gt;: 確認選擇&lt;br&gt;
-        • &lt;code&gt;Ctrl+Space&lt;/code&gt;: 強制開啟建議&lt;br&gt;
-        • &lt;code&gt;Tab&lt;/code&gt;: 套用首個或確認選擇&lt;br&gt;
+        &lt;b&gt;導覽：&lt;/b&gt;&lt;br&gt;
+        • &lt;code&gt;↑/↓/PgUp/PgDn&lt;/code&gt;：在建議清單中移動&lt;br&gt;
+        • &lt;code&gt;Enter/Return&lt;/code&gt;：確認選擇&lt;br&gt;
+        • &lt;code&gt;Ctrl+Space&lt;/code&gt;：強制開啟建議&lt;br&gt;
+        • &lt;code&gt;Tab&lt;/code&gt;：套用首項或確認選擇&lt;br&gt;
     &lt;/body&gt;
 &lt;/html&gt;</translation>
     </message>

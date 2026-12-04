@@ -382,6 +382,8 @@ BOOLEAN Dll_InitMem(void);
 
 void *Dll_Alloc(ULONG size);
 void *Dll_AllocTemp(ULONG size);
+// can_fail returns NULL on exhaustion, including in boxed processes.
+void *Dll_AllocTempEx(ULONG size, BOOLEAN can_fail);
 void Dll_Free(void *ptr);
 
 void *Dll_AllocCode128(void);
@@ -804,6 +806,7 @@ void Custom_ComServer(void);
 
 // The caller releases the returned string with Dll_Free.
 // Optional status reports literal fallback and makes query-buffer errors fatal.
+// Status-aware calls also return NULL on allocation failure without terminating.
 WCHAR *SbieDll_ExpandEnvironmentStrings(
     const WCHAR *Command, ULONG BufferChars, NTSTATUS *ExpansionStatus);
 

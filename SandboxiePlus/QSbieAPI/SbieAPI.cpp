@@ -2718,6 +2718,28 @@ CBoxedProcessPtr CSbieAPI::OnProcessBoxed(quint32 ProcessId, const QString& Path
 	if (pProcess->m_CommandLine.isEmpty() && !CmdLine.isEmpty())
 		pProcess->m_CommandLine = CmdLine;
 
+	// An empty configured value still counts as present; query only the first entry.
+	bool HasCommandLineRules =
+		!pProcess->m_pBox->GetText("CustomProcessCommandLine", QString(), true, true, true).isNull() ||
+		!pProcess->m_pBox->GetText("CustomChromiumFlags", QString(), true, true, true).isNull();
+	if (!HasCommandLineRules)
+		return pProcess;
+
+	// The driver notification arrives before SbieDll can rewrite the PEB command line.
+	// Refresh it after initialization instead of keeping the creation-time value.
+	auto RefreshCommandLine = [this, ProcessId]() {
+		CBoxedProcessPtr pCurrent = m_BoxedProxesses.value(ProcessId);
+		if (!pCurrent || pCurrent->IsTerminated())
+			return;
+
+		QString CommandLine;
+		if (!GetProcessInfo(ProcessId, NULL, NULL, NULL, NULL, &CommandLine).IsError() && !CommandLine.isEmpty())
+			pCurrent->m_CommandLine = CommandLine;
+	};
+	QTimer::singleShot(250, this, RefreshCommandLine);
+	QTimer::singleShot(500, this, RefreshCommandLine);
+	QTimer::singleShot(1000, this, RefreshCommandLine);
+
 	return pProcess;
 }
 

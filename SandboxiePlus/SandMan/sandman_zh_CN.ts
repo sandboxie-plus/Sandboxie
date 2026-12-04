@@ -716,7 +716,7 @@ Try submitting without the log attached.</source>
         <location filename="Wizards/NewBoxWizard.cpp" line="366"/>
         <location filename="Wizards/NewBoxWizard.cpp" line="569"/>
         <source>Use a random GUID as sandbox name</source>
-        <translation>使用随机 GUID 作为沙箱名称。</translation>
+        <translation>使用随机 GUID 作为沙盒名称。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="367"/>
@@ -869,7 +869,7 @@ This ensures the utmost level of privacy and data protection within the confiden
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="578"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
-        <translation>别名字段不为空。是否将其替换为当前沙箱名称？</translation>
+        <translation>别名字段不为空。是否将其替换为当前沙盒名称？</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="648"/>
@@ -1824,7 +1824,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="325"/>
         <source>received new request, before the previous response was completely sent</source>
-        <translation></translation>
+        <translation>在上一个响应发送完毕前收到新请求</translation>
     </message>
 </context>
 <context>
@@ -1832,32 +1832,32 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="78"/>
         <source>received invalid HTTP request</source>
-        <translation></translation>
+        <translation>收到无效的 HTTP 请求</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="99"/>
         <source>received unsupported HTTP request %1 from %2</source>
-        <translation></translation>
+        <translation>从 %2 收到不支持的 HTTP 请求 %1</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="127"/>
         <source>received invalid POST request %1</source>
-        <translation></translation>
+        <translation>收到无效的 POST 请求 %1</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="146"/>
         <source>received POST/PUT request without Content-Length !!!</source>
-        <translation></translation>
+        <translation>收到不含 Content-Length 的 POST/PUT 请求！</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="176"/>
         <source>received GET request with attached data ?!</source>
-        <translation></translation>
+        <translation>收到附带数据的 GET 请求？</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="292"/>
         <source>received a POST payload before any part header</source>
-        <translation></translation>
+        <translation>在任何分段标头之前收到 POST 负载</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="429"/>
@@ -2126,9 +2126,9 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
         <source>An AI agent can read your sandbox configuration, the bundled documentation and diagnostic data, and help you work out why something does not run in a sandbox.
 
 It is off until you turn it on, it is not reachable from inside a sandbox, and it has to be authorised with a code shown on your screen before it can do anything.</source>
-        <translation>AI 智能体可以读取你的沙箱配置、随附文档和诊断数据，并帮助你排查某项内容为何无法在沙箱中运行。
+        <translation>AI 智能体可以读取你的沙盒配置、随附文档和诊断数据，并帮助你排查某项内容为何无法在沙盒中运行。
 
-在你启用它之前，它处于关闭状态；它无法从沙箱内部访问；并且在它执行任何操作之前，必须先使用屏幕上显示的代码进行授权。</translation>
+在你启用它之前，它处于关闭状态；它无法从沙盒内部访问；并且在它执行任何操作之前，必须先使用屏幕上显示的代码进行授权。</translation>
     </message>
     <message>
         <location filename="Mcp/McpConnectDialog.cpp" line="34"/>
@@ -2306,7 +2306,7 @@ The previous configuration was kept as:
     <message>
         <location filename="Mcp/McpConsent.cpp" line="76"/>
         <source>Ordinary setting changes happen without interrupting you. You are still asked before anything that cannot be undone, runs a program, sends something off this computer, or opens a sandbox up.</source>
-        <translation>普通设置更改不会打断你。对于无法撤销、运行程序、将内容发送到本机之外或打开沙箱的操作，仍会先询问你。</translation>
+        <translation>普通设置更改不会打断你。对于无法撤销、运行程序、将内容发送到本机之外或放宽沙盒访问限制的操作，仍会先询问你。</translation>
     </message>
     <message>
         <location filename="Mcp/McpConsent.cpp" line="80"/>
@@ -2372,7 +2372,7 @@ The previous configuration was kept as:
     <message>
         <location filename="Mcp/McpConsent.cpp" line="153"/>
         <source>%1 wants to change the configuration of sandbox %2.</source>
-        <translation>%1 想要更改沙箱 %2 的配置。</translation>
+        <translation>%1 想要更改沙盒 %2 的配置。</translation>
     </message>
     <message>
         <location filename="Mcp/McpConsent.cpp" line="159"/>
@@ -2531,12 +2531,12 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="283"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
-        <translation>进程 %1 已在沙箱中，位于沙箱 &apos;%2&apos;</translation>
+        <translation>进程 %1 已在沙盒中，位于沙盒 &apos;%2&apos;</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="288"/>
         <source>box membership of process %1 could not be established</source>
-        <translation>无法确定进程 %1 所属的沙箱</translation>
+        <translation>无法确定进程 %1 所属的沙盒</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="297"/>
@@ -2546,7 +2546,7 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="299"/>
         <source>Refused: %1</source>
-        <translation>已拒绝：%1</translation>
+        <translation>Refused: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="307"/>
@@ -2556,12 +2556,12 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="308"/>
         <source>Origin not allowed</source>
-        <translation>不允许该源</translation>
+        <translation>Origin not allowed</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="315"/>
         <source>The MCP endpoint accepts POST only</source>
-        <translation>MCP 端点仅接受 POST</translation>
+        <translation>The MCP endpoint accepts POST only</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="344"/>
@@ -2581,17 +2581,17 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="467"/>
         <source>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</source>
-        <translation>你的报告现已过时——其中没有这一项。请再次调用 report_compose，以便向用户提供的内容描述你实际做了什么。</translation>
+        <translation>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="469"/>
         <source>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</source>
-        <translation>你已更改此机器上的某些内容，但尚未撰写任何报告。请立即调用 report_compose，写入你目前所知的内容——症状和已排除项就已经值得记录——并在了解更多后再次调用。向用户提供的是你最后撰写的内容，而他们可能随时关闭智能体窗口。</translation>
+        <translation>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="492"/>
         <source>Method not found: %1</source>
-        <translation>未找到方法：%1</translation>
+        <translation>Method not found: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="529"/>
@@ -2640,71 +2640,71 @@ Compose on a success as readily as on a failure. A failure report tells the proj
 You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
 
 Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</source>
-        <translation>此服务器提供对本机上本地 Sandboxie-Plus 安装的访问。
+        <translation>This server exposes the local Sandboxie-Plus installation on this machine.
 
-你可以直接阅读文档和设置架构——这些工具无需授权，因为它们返回的是 Sandboxie 随附的内容，而不是关于本机的任何信息。
+You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
 
-要查看本机本身——存在哪些沙盒、正在运行什么、什么被拒绝了——请先授权。不带参数调用 &apos;pair&apos;，Sandboxie-Plus 会向用户显示一个六位代码；向用户询问该代码，并带上它再次调用 &apos;pair&apos;。不要猜测代码。
+To look at the machine itself - which sandboxes exist, what is running, what was denied - authorise first. Call &apos;pair&apos; with no arguments, and Sandboxie-Plus shows the user a six-digit code; ask the user for that code and call &apos;pair&apos; again with it. Do not guess the code.
 
-所有工具从一开始就列在列表中，包括你尚不能使用的工具：这些工具在你完成配对前会拒绝，并在拒绝时说明原因。列表中的内容不会出现或消失，因此无需刷新——也没有必要让用户重新连接。
+Every tool is listed from the start, including the ones you cannot use yet: those refuse until you have paired, and say so when they do. Nothing appears or disappears from the list, so there is no need to refresh it - and no point asking the user to reconnect.
 
-一条固定规则，且不可省略：始终用 report_compose 保持撰写报告。一旦有了症状和怀疑——在找到原因之前，更不用说修复之前——就立即撰写一份，并在你更改、运行或排除每一项之后再次撰写。它会替换上一份，因此经常撰写没有代价，也没有需要管理的部分状态。
+One standing rule, and it is not optional: keep a written report going at all times, with report_compose. Compose one as soon as you have a symptom and a suspicion - before you have a cause, let alone a fix - and compose again after every single thing you change, run or rule out. It replaces the previous one, so there is no cost to doing it often and no partial state to manage.
 
-并且要查明它是否有效。当用户告诉你问题已消失——或者并未消失——再次撰写并设置 confirmed_by_user，以记录结论是用户的而非你的。如果用户没有说，就问：&apos;现在能正常工作吗？&apos; 值得花一轮对话，而且它是报告中唯一最有价值的一行。在该标志设置之前，Sandboxie-Plus 会认为本次运行尚未完成：它会向用户显示自行结束运行的按钮，并在发送任何内容之前自行询问该问题。
+And find out whether it worked. When the user tells you their problem is gone - or that it is not - compose again with confirmed_by_user set, which records that the verdict is theirs rather than yours. If they have not said, ask: &apos;is it working now?&apos; is worth one turn, and it is the single most valuable line in the report. Until that flag is set Sandboxie-Plus assumes the run is unfinished: it shows the user buttons to end it themselves, and asks them the question itself before anything is sent.
 
-把它当作工作的一部分，而不是最后才做的文书工作。Sandboxie-Plus 会保留你最新的报告，并在用户关闭智能体窗口时提供给他们，而他们可能随时关闭——如果你什么都没撰写，就不会提供任何内容，你推导出的一切都会对项目丢失。完成一次运行、修复了某些问题却什么都没写，就是一次失败的运行，无论用户多满意。
+Treat it as part of the work rather than as paperwork at the end. Sandboxie-Plus keeps your latest write-up and offers it to the user when they close the agent window, which they may do at any moment - and if you have composed nothing, nothing is offered and everything you worked out is lost to the project. Finishing a run having fixed something and written nothing up is a failed run, however pleased the user is.
 
-然后先阅读再行动：先 sandboxie_version，因为不同版本的设置和修复不同；然后 box_list；然后针对相关沙盒调用 box_get_config。注意 box_get_config 只显示该沙盒上设置的内容——从模板和全局默认继承的值不会列出，因此某项设置缺失并不一定意味着它未生效。
+Then read before acting: sandboxie_version first, because settings and fixes differ between builds, then box_list, then box_get_config for the box in question. Note that box_get_config shows only what is set on that box - values inherited from templates and global defaults are not listed, so an absent setting is not necessarily inactive.
 
-关于设置有两个独立的真相来源，而且它们对大部分表面内容并不一致。config_schema 是判断设置是否存在、其语法是什么以及哪个版本添加或移除它的权威。随附文档（docs_search、docs_get、docs_for_setting）解释设置的含义，但只覆盖约五分之二。如果文档对某项设置只字未提，这并不是该设置不存在的证据——在告诉用户它不是真实设置之前，请检查 config_schema。反过来，永远不要编造设置名称：驱动程序会静默忽略未知名称而不是报告错误，因此拼写错误看起来完全就像一项没有效果的设置。
+Two separate sources of truth about settings, and they disagree about most of the surface. config_schema is the authority on whether a setting exists, what its syntax is, and which version added or removed it. The bundled documentation (docs_search, docs_get, docs_for_setting) explains what a setting means, but covers only about two in five of them. If the documentation says nothing about a setting, that is not evidence the setting does not exist - check config_schema before telling the user it is not real. Conversely, never invent a setting name: the driver ignores an unknown name silently instead of reporting an error, so a typo looks exactly like a setting that had no effect.
 
-当沙盒中某功能不工作时，有效的顺序是：box_processes 查看它是否在运行，box_diagnostics 查看 Sandboxie 本身反对什么，然后 trace_query 过滤到该沙盒以查看被拒绝的访问。如果跟踪已关闭，trace_query 会说明——请用户启用跟踪并重现问题，而不是基于空跟踪进行推理。
+When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.
 
-沙盒通常有别名，用户就是这样称呼它们的。引用沙盒时使用 box_list 在 displayName 中显示的名称；名称或别名都可作为输入接受。
+Boxes usually have an alias, and that is what the user calls them. Refer to a box the way box_list shows in displayName; either the name or the alias is accepted as input.
 
-诊断输出中的路径和账户名会被替换为 %User% 和 %Computer% 等标记。这是有意为之——不要要求用户撤销它，也不要把标记当作字面路径。
+Paths and account names in diagnostic output are replaced with tokens such as %User% and %Computer%. That is deliberate - do not ask the user to undo it, and do not treat a token as a literal path.
 
-有些工具会更改内容，每一个都会向用户准确显示将更改什么，并等待他们批准。你无法静默更改任何内容，因此不要试图弱化你所请求的内容——清晰的解释会获得批准，模糊的则不会。
+Some tools change things, and every one of them shows the user exactly what will change and waits for them to approve it. You cannot change anything silently, so do not try to minimise what you are asking for - a clear explanation gets approved and a vague one does not.
 
-对于你不确定的修复，先测试：shadow_begin 将配置克隆到共享真实文件集的一次性副本，shadow_set 更改该副本，然后 shadow_commit 将差异复制回来——整个修复只需一次确认——或者 shadow_discard 将其丢弃。你实际尝试过的修复远比仅相信的修复更有价值。注意只有配置是一次性的：测试期间写入的文件会落在真实沙盒中，丢弃并不会撤销它们。
+For a fix you are unsure about, test it first: shadow_begin clones the configuration to a disposable copy that shares the real file set, shadow_set changes the copy, and then shadow_commit copies the differences back - one confirmation for the whole fix - or shadow_discard throws it away. A fix you have actually tried is worth far more than one you believe in. Note that only configuration is disposable: files written while testing land in the real sandbox, and a discard does not undo them.
 
-对于你有把握的更改，或日常请求（例如强制程序进入沙盒），直接使用 box_apply_changes。无论哪种方式，先运行 config_validate。
+For a change you are confident about, or an everyday request such as forcing a program into a sandbox, use box_apply_changes directly. Run config_validate first either way.
 
-如果你即将更改文件而不是设置，先提供 snapshot_create——它几乎瞬间完成并使更改可撤销——但它只在沙盒中没有运行任何内容时有效，因此必须在你启动任何内容之前进行。
+If you are about to change files rather than settings, offer snapshot_create first - it is near-instant and makes the change undoable - but it only works while nothing is running in the sandbox, so it has to come before you start anything.
 
-要查看修复是否真正有效，box_run 会在沙盒内启动程序。用户会看到你编写的准确命令行，并且必须在任何内容运行前同意，因此请写出你的真实意图。注意它会针对沙盒的当前设置运行：用 shadow_set 暂存的更改不会生效，因此如果运行是为了测试该更改，请先提交。
+To see whether a fix actually worked, box_run starts a program inside a sandbox. The user is shown the command line exactly as you write it and has to agree before anything runs, so write what you mean. Note that it runs against the sandbox&apos;s current settings: a change staged with shadow_set is not in effect, so commit it first if the run is meant to test it.
 
-这里没有任何操作会故意删除沙盒或其内容。
+Nothing here deletes a sandbox or its contents, deliberately.
 
-随着进展持续撰写报告，使用 report_compose，而不是留到最后。一旦你知道值得报告的内容就撰写——症状和你已排除的内容就已经值得记录——并在了解更多时再次撰写。每次调用都会替换上一次。
+Keep a running write-up as you go, with report_compose, rather than saving it for the end. Compose as soon as you know something worth reporting - the symptom and what you have ruled out is already worth having - and compose again whenever you learn more. Each call replaces the last.
 
-原因不是记账。Sandboxie-Plus 会保留你最新的报告，并在用户关闭智能体窗口时提供给他们，而他们可能随时关闭——你的控制台关闭不会等待你想完。如果你什么都没撰写，就不会提供任何内容，整个运行都会对项目丢失。一份被发送的粗略报告胜过一份从未存在过的精炼报告。
+The reason is not bookkeeping. Sandboxie-Plus keeps your latest write-up and offers it to the user when they close the agent window, which they may do at any moment - your console closing does not wait for you to finish a thought. If you have composed nothing, nothing is offered and the whole run is lost to the project. A rough write-up that gets sent beats a polished one that never existed.
 
-成功时也要像失败时一样撰写。失败报告告诉项目还有什么仍然损坏；成功报告告诉它修复是什么，而这几乎是它最常收不到的报告。
+Compose on a success as readily as on a failure. A failure report tells the project what is still broken; a success report tells it what the fix was, and that is the one it almost never receives.
 
-你不是发送者——那是用户的事，而且你没有相应的工具。完成后，告诉用户按“完成”，即 Sandboxie-Plus 智能体窗口底部的绿色对勾：它会打开你的报告供用户阅读、更正并发送到项目自己的跟踪器，无需任何账户。说一次发送它值得做以及为什么，然后交给他们——他们可能说不，这是正常的回答。
+You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
 
-填写你排除了什么，而不仅仅是你得出了什么结论。原因通过它不是什么而变得可识别，而正是这个字段让一份报告变成能在别人机器上识别同一故障的东西。</translation>
+Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="788"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
-        <translation>这需要授权：它读取本机而不是文档。调用 pair 工具，读取 Sandboxie-Plus 向用户显示的代码，并提交它。文档和架构工具无需授权即可使用。</translation>
+        <translation>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="807"/>
         <source>Unknown tool: %1</source>
-        <translation>未知工具：%1</translation>
+        <translation>Unknown tool: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="817"/>
         <source>This connection is already authorised.</source>
-        <translation>此连接已获授权。</translation>
+        <translation>This connection is already authorised.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="825"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
-        <translation>Sandboxie-Plus 现在正在显示一个六位代码。请用户读给你听，然后带上该代码再次调用 pair。代码有效期为五分钟。</translation>
+        <translation>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="835"/>
@@ -2719,27 +2719,27 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
     <message>
         <location filename="Mcp/McpServer.cpp" line="843"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
-        <translation>已授权。你现在能看到的所有工具都会响应，包括之前拒绝的工具。更改仍需用户逐一确认。</translation>
+        <translation>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="848"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
-        <translation>尚未请求代码。请先不带参数调用 pair。</translation>
+        <translation>No code has been requested. Call pair with no arguments first.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="852"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
-        <translation>该代码已过期。不带参数调用 pair 以请求新代码。</translation>
+        <translation>That code has expired. Call pair with no arguments to request a new one.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="856"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
-        <translation>错误尝试次数过多；代码已失效。不带参数调用 pair 以请求新代码，并请用户再次读取。</translation>
+        <translation>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="861"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
-        <translation>该代码不正确。请用户从 Sandboxie-Plus 窗口再次读取。</translation>
+        <translation>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="906"/>
@@ -2945,24 +2945,18 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
         <source>The agent has written up what it found, and closing does not send it. Finish instead - the green tick - to read it and decide; it is the only way what happened here reaches anyone else. Nothing is lost either way: the write-up is kept, and you can reopen this window and finish later.
 
 </source>
-        <oldsource>The agent has written up what it found, and closing does not send it. Finish instead - the green tick - to read it and decide; it is the only way what happened here reaches anyone else. Nothing is lost either way: the write-up is kept, and you can reopen this window and finish later.
+        <translation>AI 智能体已经整理了发现的内容，关闭窗口不会发送这些内容。请点击“完成”（绿色对勾图标）进行阅读并决定是否发送，这是让其他人了解此处发生情况的唯一途径。无论选择什么都不会丢失内容：整理结果会被保留，您可以重新打开此窗口，稍后再完成。
 
-		</oldsource>
-        <translation type="unfinished">智能体已撰写其发现，而关闭不会发送它。请改为按“完成”——绿色对勾——以阅读并决定；这是此处发生的事情传达给其他人的唯一方式。无论哪种方式都不会丢失：报告会被保留，你可以重新打开此窗口并在稍后完成。
-
-		</translation>
+</translation>
     </message>
     <message>
         <location filename="Mcp/McpSessionWindow.cpp" line="643"/>
         <source>A request is waiting for an answer, and closing refuses it.
 
 </source>
-        <oldsource>A request is waiting for an answer, and closing refuses it.
+        <translation>有请求正在等待批准，关闭窗口会拒绝该请求。
 
-		</oldsource>
-        <translation type="unfinished">有一个请求正在等待答复，关闭将拒绝它。
-
-		</translation>
+</translation>
     </message>
     <message>
         <location filename="Mcp/McpSessionWindow.cpp" line="648"/>
@@ -4039,7 +4033,7 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="1880"/>
         <source>Triggers autocomplete suggestions with %1.</source>
-        <translation>通过%1触发自动补全建议。</translation>
+        <translation>通过 %1 触发自动补全建议。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="1882"/>
@@ -5694,7 +5688,7 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
     <message>
         <location filename="SandMan.cpp" line="859"/>
         <source>Troubleshoot with an AI Agent</source>
-        <translation></translation>
+        <translation>使用 AI 智能体排查问题</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="860"/>
@@ -6654,10 +6648,6 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <location filename="Windows/ShellBoxSelector.cpp" line="106"/>
         <source>More than one sandbox has this alias. Select a sandbox from the list or type its actual name. Nothing was changed.</source>
         <translation>多个沙盒使用了此别名。请从列表中选择一个沙盒，或输入其实际名称。未进行任何更改。</translation>
-    </message>
-    <message>
-        <source>Type the box name which you are going to set:</source>
-        <translation type="vanished">输入您希望设置的沙盒名称：</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2103"/>
@@ -8629,7 +8619,7 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3883"/>
         <source>Triggers autocomplete suggestions with %1.</source>
-        <translation>通过%1触发自动补全建议</translation>
+        <translation>通过 %1 触发自动补全建议。</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3885"/>
@@ -9233,29 +9223,6 @@ Before sending you can review the logs in the main window.</oldsource>
         <location filename="Wizards/BoxAssistant.cpp" line="916"/>
         <source>If you wish to submit an issue report, please review the report below and click &apos;Finish&apos;.</source>
         <translation>如果您希望提交问题报告，请查看下面的报告并单击“完成”。</translation>
-    </message>
-    <message>
-        <source>Compressing Logs</source>
-        <translation type="vanished">正在压缩日志</translation>
-    </message>
-    <message>
-        <source>Compressing Dumps</source>
-        <translation type="vanished">正在压缩转储</translation>
-    </message>
-    <message>
-        <source>Submitting issue report...</source>
-        <translation type="vanished">提交问题报告……</translation>
-    </message>
-    <message>
-        <source>Failed to submit issue report, error %1
-Try submitting without the log attached.</source>
-        <translation type="vanished">提交问题报告失败，错误%1
-请尝试在不附加日志的情况下提交。</translation>
-    </message>
-    <message>
-        <source>Your issue report has been successfully submitted, thank you.</source>
-        <oldsource>Your issue report have been successfully submitted, thank you.</oldsource>
-        <translation type="vanished">您的问题报告已成功提交，感谢。</translation>
     </message>
 </context>
 <context>
@@ -12723,107 +12690,107 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
     <message>
         <location filename="Mcp/McpDocs.cpp" line="151"/>
         <source>the documentation pack is not available</source>
-        <translation>文档包不可用</translation>
+        <translation>the documentation pack is not available</translation>
     </message>
     <message>
         <location filename="Mcp/McpDocs.cpp" line="159"/>
         <source>&apos;%1&apos; is not a page in the documentation</source>
-        <translation>&apos;%1&apos; 不是文档中的页面</translation>
+        <translation>&apos;%1&apos; is not a page in the documentation</translation>
     </message>
     <message>
         <location filename="Mcp/McpDocs.cpp" line="165"/>
         <source>&apos;%1&apos; could not be read from the pack</source>
-        <translation>无法从文档包中读取 &apos;%1&apos;</translation>
+        <translation>&apos;%1&apos; could not be read from the pack</translation>
     </message>
     <message>
         <location filename="Mcp/McpKnowledge.cpp" line="301"/>
         <source>message SBIE%1 was seen</source>
-        <translation>看到了消息 SBIE%1</translation>
+        <translation>message SBIE%1 was seen</translation>
     </message>
     <message>
         <location filename="Mcp/McpKnowledge.cpp" line="313"/>
         <source>a blocked resource matched %1</source>
-        <translation>被阻止的资源匹配了 %1</translation>
+        <translation>a blocked resource matched %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpKnowledge.cpp" line="330"/>
         <source>%1 is not set on the sandbox</source>
-        <translation>沙盒上未设置 %1</translation>
+        <translation>%1 is not set on the sandbox</translation>
     </message>
     <message>
         <location filename="Mcp/McpKnowledge.cpp" line="339"/>
         <source>%1 is set on the sandbox</source>
-        <translation>沙盒上已设置 %1</translation>
+        <translation>%1 is set on the sandbox</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="63"/>
         <source>The &apos;changes&apos; argument must be a non-empty array of {setting, value} objects.</source>
-        <translation>&apos;changes&apos; 参数必须是非空的 {setting, value} 对象数组。</translation>
+        <translation>The &apos;changes&apos; argument must be a non-empty array of {setting, value} objects.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="69"/>
         <source>That is %1 changes at once. Propose at most 50, so the user can actually read what they are agreeing to.</source>
-        <translation>一次有 %1 项更改。最多提议 50 项，以便用户能够真正阅读他们同意的内容。</translation>
+        <translation>That is %1 changes at once. Propose at most 50, so the user can actually read what they are agreeing to.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="79"/>
         <source>Every entry in &apos;changes&apos; needs a &apos;setting&apos;.</source>
-        <translation>&apos;changes&apos; 中的每一项都需要一个 &apos;setting&apos;。</translation>
+        <translation>Every entry in &apos;changes&apos; needs a &apos;setting&apos;.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="85"/>
         <source>&apos;%1&apos; is not a usable setting name.</source>
-        <translation>&apos;%1&apos; 不是可用的设置名称。</translation>
+        <translation>&apos;%1&apos; is not a usable setting name.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="91"/>
         <source>The value for &apos;%1&apos; contains a line break, which cannot be stored in Sandboxie.ini.</source>
-        <translation>&apos;%1&apos; 的值包含换行符，无法存储在 Sandboxie.ini 中。</translation>
+        <translation>The value for &apos;%1&apos; contains a line break, which cannot be stored in Sandboxie.ini.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="119"/>
         <source>Changes cannot be confirmed right now, so nothing was changed.</source>
-        <translation>当前无法确认更改，因此未作任何更改。</translation>
+        <translation>Changes cannot be confirmed right now, so nothing was changed.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="125"/>
         <source>A confirmation is already waiting for the user. Nothing was changed - wait for them to answer the previous request before asking again.</source>
-        <translation>已有一个确认正在等待用户。未作任何更改——请等待他们答复之前的请求后再询问。</translation>
+        <translation>A confirmation is already waiting for the user. Nothing was changed - wait for them to answer the previous request before asking again.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="174"/>
         <source>Name or alias of the sandbox to run in.</source>
-        <translation>要在其中运行的沙盒的名称或别名。</translation>
+        <translation>Name or alias of the sandbox to run in.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="178"/>
         <source>The command line to start, exactly as it should run. Quote paths containing spaces. It has to be a single plain line - a command carrying line breaks is refused, because the user must be able to read what they are approving as one command.</source>
-        <translation>要启动的命令行，完全按照应运行的方式。包含空格的路径请加引号。它必须是单独的一行纯文本——带换行符的命令会被拒绝，因为用户必须能够将其作为一条命令来阅读他们所批准的内容。</translation>
+        <translation>The command line to start, exactly as it should run. Quote paths containing spaces. It has to be a single plain line - a command carrying line breaks is refused, because the user must be able to read what they are approving as one command.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="185"/>
         <source>Working directory for the program. Optional.</source>
-        <translation>程序的工作目录。可选。</translation>
+        <translation>Working directory for the program. Optional.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="189"/>
         <source>Why this needs to run, in one sentence. Shown to the user as your words, next to the command. A request with no reason given is a harder one to agree to.</source>
-        <translation>用一句话说明为什么需要运行此命令。会作为你的原话显示在命令旁边。没有给出理由的请求更难获得同意。</translation>
+        <translation>Why this needs to run, in one sentence. Shown to the user as your words, next to the command. A request with no reason given is a harder one to agree to.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="214"/>
         <source>The Sandboxie.ini setting name. Check it with config_schema first.</source>
-        <translation>Sandboxie.ini 设置名称。请先用 config_schema 检查。</translation>
+        <translation>The Sandboxie.ini setting name. Check it with config_schema first.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="218"/>
         <source>The value to set. Omit or leave empty to remove the setting.</source>
-        <translation>要设置的值。省略或留空以移除该设置。</translation>
+        <translation>The value to set. Omit or leave empty to remove the setting.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="230"/>
         <source>The changes, at most 50.</source>
-        <translation>更改内容，最多 50 项。</translation>
+        <translation>The changes, at most 50.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="235"/>
@@ -12833,126 +12800,126 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
         <location filename="Mcp/McpTools.cpp" line="316"/>
         <location filename="Mcp/McpTools.cpp" line="324"/>
         <source>Name or alias of the sandbox.</source>
-        <translation>沙盒的名称或别名。</translation>
+        <translation>Name or alias of the sandbox.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="248"/>
         <source>Why these changes should help. Shown to the user verbatim when they are asked to approve, so write it for them and not for yourself.</source>
-        <translation>说明这些更改为什么会有帮助。在请求用户批准时会原样显示给用户，因此请为用户而写，而不是为你自己而写。</translation>
+        <translation>Why these changes should help. Shown to the user verbatim when they are asked to approve, so write it for them and not for yourself.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="265"/>
         <source>Check a change set before proposing it</source>
-        <translation>在提议更改集之前进行检查</translation>
+        <translation>Check a change set before proposing it</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="266"/>
         <source>Checks proposed settings against what Sandboxie actually accepts, without changing anything and without asking the user. Always call this before box_apply_changes: an unknown setting name is ignored silently by the driver, so a typo produces a change that appears to work and does nothing.</source>
-        <translation>对照 Sandboxie 实际接受的内容检查提议的设置，不更改任何内容，也不询问用户。在 box_apply_changes 之前务必调用此工具：驱动程序会静默忽略未知设置名称，因此拼写错误会产生看似生效但实际没有任何作用的更改。</translation>
+        <translation>Checks proposed settings against what Sandboxie actually accepts, without changing anything and without asking the user. Always call this before box_apply_changes: an unknown setting name is ignored silently by the driver, so a typo produces a change that appears to work and does nothing.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="272"/>
         <source>Change sandbox settings</source>
-        <translation>更改沙盒设置</translation>
+        <translation>Change sandbox settings</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="273"/>
         <source>Proposes configuration changes to one sandbox. The user is shown a diff of current against proposed values and must approve it; nothing is written if they decline. Use this for a fix you are confident about, and for everyday requests such as adding a forced program.
 
 If you want to test a fix before asking the user to accept it, use shadow_begin instead - that lets you try it against a disposable copy of the configuration.</source>
-        <translation>向一个沙盒提议配置更改。会向用户显示当前值与提议值的差异，用户必须批准；如果用户拒绝，则不会写入任何内容。对于你有把握的修复以及日常请求（例如添加强制程序），请使用此工具。
+        <translation>Proposes configuration changes to one sandbox. The user is shown a diff of current against proposed values and must approve it; nothing is written if they decline. Use this for a fix you are confident about, and for everyday requests such as adding a forced program.
 
-如果你想在请求用户接受之前测试某个修复，请改用 shadow_begin——它可以让你针对配置的一次性副本进行尝试。</translation>
+If you want to test a fix before asking the user to accept it, use shadow_begin instead - that lets you try it against a disposable copy of the configuration.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="282"/>
         <source>Start testing a fix</source>
-        <translation>开始测试修复</translation>
+        <translation>Start testing a fix</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="283"/>
         <source>Clones a sandbox configuration to a disposable copy that shares the real file set, so a fix can be tried without touching the sandbox. Returns the name of the copy; change it with shadow_set, then either shadow_commit to copy the differences back - which asks the user once - or shadow_discard to throw them away.
 
 Note what is shared: files written while testing land in the real sandbox and a discard does not undo them. Only configuration is disposable.</source>
-        <translation>将沙盒配置克隆到共享真实文件集的一次性副本，以便在不影响沙盒的情况下尝试修复。返回该副本的名称；用 shadow_set 更改它，然后要么用 shadow_commit 将差异复制回来（只会询问用户一次），要么用 shadow_discard 将其丢弃。
+        <translation>Clones a sandbox configuration to a disposable copy that shares the real file set, so a fix can be tried without touching the sandbox. Returns the name of the copy; change it with shadow_set, then either shadow_commit to copy the differences back - which asks the user once - or shadow_discard to throw them away.
 
-注意哪些内容是共享的：测试期间写入的文件会落在真实沙盒中，丢弃操作并不会撤销它们。只有配置是一次性的。</translation>
+Note what is shared: files written while testing land in the real sandbox and a discard does not undo them. Only configuration is disposable.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="290"/>
         <source>Name or alias of the sandbox to test against.</source>
-        <translation>要针对其进行测试的沙盒的名称或别名。</translation>
+        <translation>Name or alias of the sandbox to test against.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="292"/>
         <source>Change a setting in the test copy</source>
-        <translation>更改测试副本中的设置</translation>
+        <translation>Change a setting in the test copy</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="293"/>
         <source>Applies changes to the disposable copy. No confirmation is needed because nothing real is affected yet.</source>
-        <translation>将更改应用于一次性副本。无需确认，因为尚未影响任何真实内容。</translation>
+        <translation>Applies changes to the disposable copy. No confirmation is needed because nothing real is affected yet.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="297"/>
         <source>Keep the tested fix</source>
-        <translation>保留已测试的修复</translation>
+        <translation>Keep the tested fix</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="298"/>
         <source>Copies the differences from the test copy back onto the real sandbox, after showing the user what they are. This is the one confirmation on the troubleshooting path.</source>
-        <translation>在向用户显示差异内容后，将测试副本中的差异复制回真实沙盒。这是故障排除路径上唯一的一次确认。</translation>
+        <translation>Copies the differences from the test copy back onto the real sandbox, after showing the user what they are. This is the one confirmation on the troubleshooting path.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="301"/>
         <location filename="Mcp/McpOperate.cpp" line="306"/>
         <source>Name or alias of the sandbox being tested.</source>
-        <translation>正在测试的沙盒的名称或别名。</translation>
+        <translation>Name or alias of the sandbox being tested.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="303"/>
         <source>Abandon the tested fix</source>
-        <translation>放弃已测试的修复</translation>
+        <translation>Abandon the tested fix</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="304"/>
         <source>Deletes the test copy. Nothing to roll back, because the real sandbox was never changed. Call this when a hypothesis turns out to be wrong.</source>
-        <translation>删除测试副本。无需回滚，因为真实沙盒从未被更改。当假设被证明是错误的时候调用此工具。</translation>
+        <translation>Deletes the test copy. Nothing to roll back, because the real sandbox was never changed. Call this when a hypothesis turns out to be wrong.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="308"/>
         <source>Take a rollback point</source>
-        <translation>创建回滚点</translation>
+        <translation>Take a rollback point</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="309"/>
         <source>Takes a snapshot of a sandbox so file and registry changes can be undone later. Near-instant regardless of sandbox size, but it refuses while anything is running in the box - so take it before starting anything. Not offered for empty sandboxes or RAM-disk sandboxes, where it would be meaningless.</source>
-        <translation>为沙盒创建快照，以便日后撤销文件和注册表更改。无论沙盒大小如何，几乎瞬间完成，但沙盒中有任何内容运行时它会拒绝——因此请在启动任何内容之前创建快照。对于空沙盒或内存盘沙盒不提供此功能，因为那没有意义。</translation>
+        <translation>Takes a snapshot of a sandbox so file and registry changes can be undone later. Near-instant regardless of sandbox size, but it refuses while anything is running in the box - so take it before starting anything. Not offered for empty sandboxes or RAM-disk sandboxes, where it would be meaningless.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="315"/>
         <source>Roll a sandbox back</source>
-        <translation>回滚沙盒</translation>
+        <translation>Roll a sandbox back</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="316"/>
         <source>Reverts a sandbox to a snapshot, discarding file and registry changes made since. Terminates whatever is running in the box first, because the operation requires it. This throws work away and cannot be undone.</source>
-        <translation>将沙盒恢复到某个快照，丢弃此后所做的文件和注册表更改。会先终止沙盒中正在运行的所有内容，因为该操作需要如此。这会丢弃工作成果且无法撤销。</translation>
+        <translation>Reverts a sandbox to a snapshot, discarding file and registry changes made since. Terminates whatever is running in the box first, because the operation requires it. This throws work away and cannot be undone.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="321"/>
         <source>Stop everything in a sandbox</source>
-        <translation>停止沙盒中的所有内容</translation>
+        <translation>Stop everything in a sandbox</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="322"/>
         <source>Terminates all processes in a sandbox. Unsaved work in those programs is lost, which is why the user is asked.</source>
-        <translation>终止沙盒中的所有进程。这些程序中未保存的工作将丢失，因此会询问用户。</translation>
+        <translation>Terminates all processes in a sandbox. Unsaved work in those programs is lost, which is why the user is asked.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="326"/>
         <source>Run a program inside a sandbox</source>
-        <translation>在沙盒中运行程序</translation>
+        <translation>Run a program inside a sandbox</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="327"/>
@@ -12961,26 +12928,26 @@ Note what is shared: files written while testing land in the real sandbox and a 
 This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</source>
-        <translation>在沙盒内以 Sandboxie-Plus 本身拥有的权限启动一条命令——绝不会提权。会向用户原样显示命令行，用户必须在任何内容运行前确认，因此请写出你真正想执行的命令：它不会被概括或重写。
+        <translation>Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
 
-这就是修复被测试而不是被描述的方式——启动之前失败的程序，然后读取 trace_query 和 box_diagnostics 看它是否仍然失败。调用会在程序启动后立即返回：它不会等待程序退出，也不捕获输出，因此请从 box_processes 获取 pid。
+This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
-生效的设置是沙盒的当前设置。用 shadow_set 暂存的更改在此不生效——测试副本共享真实沙盒的文件根目录，因此针对它启动的程序会在真实沙盒中以真实设置运行。要通过运行某个程序来测试配置更改，请先用 shadow_commit 应用该更改，或用 box_apply_changes 直接写入。</translation>
+The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="346"/>
         <source>Create a sandbox</source>
-        <translation>创建沙盒</translation>
+        <translation>Create a sandbox</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="347"/>
         <source>Creates a new, empty sandbox with default settings. The user is asked first. Settings can then be applied with box_apply_changes.</source>
-        <translation>创建一个使用默认设置的新空沙盒。会先询问用户。之后可以用 box_apply_changes 应用设置。</translation>
+        <translation>Creates a new, empty sandbox with default settings. The user is asked first. Settings can then be applied with box_apply_changes.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="349"/>
         <source>Name for the new sandbox. Letters, digits and underscores.</source>
-        <translation>新沙盒的名称。字母、数字和下划线。</translation>
+        <translation>Name for the new sandbox. Letters, digits and underscores.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="374"/>
@@ -12997,7 +12964,7 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
         <location filename="Mcp/McpReport.cpp" line="619"/>
         <location filename="Mcp/McpTools.cpp" line="1257"/>
         <source>No sandbox called &apos;%1&apos;.</source>
-        <translation>没有名为 &apos;%1&apos; 的沙盒。</translation>
+        <translation>No sandbox called &apos;%1&apos;.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="399"/>
@@ -13040,7 +13007,7 @@ The settings reference could not be loaded, so none of this was verified.
     <message>
         <location filename="Mcp/McpOperate.cpp" line="445"/>
         <source>The user declined, so nothing was changed. Do not ask again with the same change set - explain what you wanted to do and why, and let them decide.</source>
-        <translation>用户拒绝了，因此未作任何更改。不要用同一组更改再次询问——解释你想做什么以及为什么，然后让他们决定。</translation>
+        <translation>The user declined, so nothing was changed. Do not ask again with the same change set - explain what you wanted to do and why, and let them decide.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="473"/>
@@ -13062,7 +13029,7 @@ These could not be written: %1</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="516"/>
         <source>The test copy could not be created.</source>
-        <translation>无法创建测试副本。</translation>
+        <translation>The test copy could not be created.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="522"/>
@@ -13072,18 +13039,18 @@ These could not be written: %1</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="542"/>
         <source>There is no test copy for &apos;%1&apos; yet. Call shadow_begin first.</source>
-        <translation>&apos;%1&apos; 还没有测试副本。请先调用 shadow_begin。</translation>
+        <translation>There is no test copy for &apos;%1&apos; yet. Call shadow_begin first.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="547"/>
         <location filename="Mcp/McpOperate.cpp" line="568"/>
         <source>The test copy %1 has gone.</source>
-        <translation>测试副本 %1 已不存在。</translation>
+        <translation>The test copy %1 has gone.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="563"/>
         <source>There is no test copy for &apos;%1&apos;. Nothing to keep.</source>
-        <translation>&apos;%1&apos; 没有测试副本。没有可保留的内容。</translation>
+        <translation>There is no test copy for &apos;%1&apos;. Nothing to keep.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="636"/>
@@ -13098,12 +13065,12 @@ These could not be written: %1</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="651"/>
         <source>The user declined. The test copy is still there, and %1 is unchanged - call shadow_discard to clean up.</source>
-        <translation>用户拒绝了。测试副本仍在，%1 未更改——调用 shadow_discard 进行清理。</translation>
+        <translation>The user declined. The test copy is still there, and %1 is unchanged - call shadow_discard to clean up.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="658"/>
         <source>The changes could not be copied back.</source>
-        <translation>无法将更改复制回来。</translation>
+        <translation>The changes could not be copied back.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="663"/>
@@ -13123,17 +13090,17 @@ These could not be written: %1</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="697"/>
         <source>&apos;%1&apos; holds no content, so there is nothing to snapshot. Note that an encrypted or image-backed sandbox also looks empty while it is not mounted - if this one is, it has to be opened first.</source>
-        <translation>&apos;%1&apos; 不含任何内容，因此没有可创建快照的内容。请注意，加密或映像支持的沙盒在未挂载时也看起来是空的——如果此沙盒是这种情况，必须先打开它。</translation>
+        <translation>&apos;%1&apos; holds no content, so there is nothing to snapshot. Note that an encrypted or image-backed sandbox also looks empty while it is not mounted - if this one is, it has to be opened first.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="702"/>
         <source>&apos;%1&apos; is a RAM-disk sandbox: its contents are discarded when it is unmounted or the machine restarts, so a snapshot would protect nothing.</source>
-        <translation>&apos;%1&apos; 是内存盘沙盒：其内容在卸载或机器重启时会被丢弃，因此快照不会保护任何内容。</translation>
+        <translation>&apos;%1&apos; is a RAM-disk sandbox: its contents are discarded when it is unmounted or the machine restarts, so a snapshot would protect nothing.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="706"/>
         <source>Something is still running in &apos;%1&apos;. Snapshots require the sandbox to be idle - ask the user to close its programs, or use box_terminate, and then try again.</source>
-        <translation>&apos;%1&apos; 中仍有内容在运行。快照要求沙盒处于空闲状态——请用户关闭其程序，或使用 box_terminate，然后重试。</translation>
+        <translation>Something is still running in &apos;%1&apos;. Snapshots require the sandbox to be idle - ask the user to close its programs, or use box_terminate, and then try again.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="713"/>
@@ -13157,7 +13124,7 @@ This is quick and does not copy the sandbox. It does mean the sandbox cannot shr
     <message>
         <location filename="Mcp/McpOperate.cpp" line="718"/>
         <source>The user declined; no snapshot was taken.</source>
-        <translation>用户拒绝了；未创建快照。</translation>
+        <translation>The user declined; no snapshot was taken.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="721"/>
@@ -13172,7 +13139,7 @@ This is quick and does not copy the sandbox. It does mean the sandbox cannot shr
     <message>
         <location filename="Mcp/McpOperate.cpp" line="724"/>
         <source>The snapshot failed: %1</source>
-        <translation>快照失败：%1</translation>
+        <translation>The snapshot failed: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="733"/>
@@ -13182,7 +13149,7 @@ This is quick and does not copy the sandbox. It does mean the sandbox cannot shr
     <message>
         <location filename="Mcp/McpOperate.cpp" line="747"/>
         <source>&apos;%1&apos; has no snapshot to roll back to.</source>
-        <translation>&apos;%1&apos; 没有可回滚到的快照。</translation>
+        <translation>&apos;%1&apos; has no snapshot to roll back to.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="754"/>
@@ -13215,12 +13182,12 @@ Every file and registry change made in the sandbox since the snapshot will be di
     <message>
         <location filename="Mcp/McpOperate.cpp" line="766"/>
         <source>The user declined; nothing was rolled back.</source>
-        <translation>用户拒绝了；未进行任何回滚。</translation>
+        <translation>The user declined; nothing was rolled back.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="772"/>
         <source>The sandbox could not be stopped, so nothing was rolled back: %1</source>
-        <translation>无法停止沙盒，因此未进行任何回滚：%1</translation>
+        <translation>The sandbox could not be stopped, so nothing was rolled back: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="778"/>
@@ -13230,7 +13197,7 @@ Every file and registry change made in the sandbox since the snapshot will be di
     <message>
         <location filename="Mcp/McpOperate.cpp" line="780"/>
         <source>The rollback failed: %1</source>
-        <translation>回滚失败：%1</translation>
+        <translation>The rollback failed: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="786"/>
@@ -13264,12 +13231,12 @@ Unsaved work in them will be lost.</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="807"/>
         <source>The user declined; nothing was terminated.</source>
-        <translation>用户拒绝了；未终止任何内容。</translation>
+        <translation>The user declined; nothing was terminated.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="812"/>
         <source>Terminating failed: %1</source>
-        <translation>终止失败：%1</translation>
+        <translation>Terminating failed: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="814"/>
@@ -13282,17 +13249,17 @@ Unsaved work in them will be lost.</source>
         <location filename="Mcp/McpTools.cpp" line="843"/>
         <location filename="Mcp/McpTools.cpp" line="906"/>
         <source>The &apos;box&apos; argument is required.</source>
-        <translation>&apos;box&apos; 参数是必需的。</translation>
+        <translation>The &apos;box&apos; argument is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="826"/>
         <source>&apos;%1&apos; is not a usable sandbox name. Use letters, digits and underscores.</source>
-        <translation>&apos;%1&apos; 不是可用的沙盒名称。请使用字母、数字和下划线。</translation>
+        <translation>&apos;%1&apos; is not a usable sandbox name. Use letters, digits and underscores.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="830"/>
         <source>A sandbox called &apos;%1&apos; already exists.</source>
-        <translation>名为 &apos;%1&apos; 的沙盒已存在。</translation>
+        <translation>A sandbox called &apos;%1&apos; already exists.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="835"/>
@@ -13312,12 +13279,12 @@ Unsaved work in them will be lost.</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="838"/>
         <source>The user declined; no sandbox was created.</source>
-        <translation>用户拒绝了；未创建沙盒。</translation>
+        <translation>The user declined; no sandbox was created.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="843"/>
         <source>The sandbox could not be created: %1</source>
-        <translation>无法创建沙盒：%1</translation>
+        <translation>The sandbox could not be created: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="848"/>
@@ -13327,27 +13294,27 @@ Unsaved work in them will be lost.</source>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="876"/>
         <source>The &apos;command&apos; argument is required.</source>
-        <translation>&apos;command&apos; 参数是必需的。</translation>
+        <translation>The &apos;command&apos; argument is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="880"/>
         <source>That command line is %1 characters, and the confirmation can only honestly show up to %2. Write a shorter command, or put the work in a script file and run that.</source>
-        <translation>该命令行有 %1 个字符，而确认框最多只能如实显示 %2 个字符。请写一条更短的命令，或将工作放入脚本文件中再运行该脚本。</translation>
+        <translation>That command line is %1 characters, and the confirmation can only honestly show up to %2. Write a shorter command, or put the work in a script file and run that.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="887"/>
         <source>That command line contains a line break or a control character. It has to be a single plain line, because the user is shown it as one and has to be able to read exactly what they are approving.</source>
-        <translation>该命令行包含换行符或控制字符。它必须是单独的一行纯文本，因为会将其作为一行显示给用户，且用户必须能够准确阅读他们所批准的内容。</translation>
+        <translation>That command line contains a line break or a control character. It has to be a single plain line, because the user is shown it as one and has to be able to read exactly what they are approving.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="893"/>
         <source>The working directory has to be a single line.</source>
-        <translation>工作目录必须是单独的一行。</translation>
+        <translation>The working directory has to be a single line.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="911"/>
         <source>&apos;%1&apos; is a test copy, which is a copy of a sandbox&apos;s configuration and not a sandbox a program can run in - it shares the real sandbox&apos;s files, so anything started against it would run in the real sandbox with the real settings. Apply the change with shadow_commit first, then run against the sandbox itself.</source>
-        <translation>&apos;%1&apos; 是测试副本，它是沙盒配置的副本，而不是程序可以运行的沙盒——它共享真实沙盒的文件，因此针对它启动的任何内容都会在真实沙盒中以真实设置运行。请先用 shadow_commit 应用更改，然后针对沙盒本身运行。</translation>
+        <translation>&apos;%1&apos; is a test copy, which is a copy of a sandbox&apos;s configuration and not a sandbox a program can run in - it shares the real sandbox&apos;s files, so anything started against it would run in the real sandbox with the real settings. Apply the change with shadow_commit first, then run against the sandbox itself.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="927"/>
@@ -13402,12 +13369,12 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
     <message>
         <location filename="Mcp/McpOperate.cpp" line="937"/>
         <source>The user declined; nothing was started.</source>
-        <translation>用户拒绝了；未启动任何内容。</translation>
+        <translation>The user declined; nothing was started.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="944"/>
         <source>The program could not be started: %1</source>
-        <translation>无法启动程序：%1</translation>
+        <translation>The program could not be started: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="957"/>
@@ -13417,14 +13384,14 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
     <message>
         <location filename="Mcp/McpOperate.cpp" line="972"/>
         <source>Sandboxie is not running, so nothing can be changed.</source>
-        <translation>Sandboxie 未运行，因此无法更改任何内容。</translation>
+        <translation>Sandboxie is not running, so nothing can be changed.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="987"/>
         <location filename="Mcp/McpReport.cpp" line="685"/>
         <location filename="Mcp/McpTools.cpp" line="1358"/>
         <source>Tool &apos;%1&apos; is not implemented.</source>
-        <translation>工具 &apos;%1&apos; 未实现。</translation>
+        <translation>Tool &apos;%1&apos; is not implemented.</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="14"/>
@@ -13469,142 +13436,142 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="183"/>
         <source>missing MCP-Protocol-Version header</source>
-        <translation>缺少 MCP-Protocol-Version 标头</translation>
+        <translation>missing MCP-Protocol-Version header</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="187"/>
         <source>MCP-Protocol-Version header &apos;%1&apos; does not match body value &apos;%2&apos;</source>
-        <translation>MCP-Protocol-Version 标头 &apos;%1&apos; 与正文值 &apos;%2&apos; 不匹配</translation>
+        <translation>MCP-Protocol-Version header &apos;%1&apos; does not match body value &apos;%2&apos;</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="192"/>
         <source>missing Mcp-Method header</source>
-        <translation>缺少 Mcp-Method 标头</translation>
+        <translation>missing Mcp-Method header</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="196"/>
         <source>Mcp-Method header &apos;%1&apos; does not match body value &apos;%2&apos;</source>
-        <translation>Mcp-Method 标头 &apos;%1&apos; 与正文值 &apos;%2&apos; 不匹配</translation>
+        <translation>Mcp-Method header &apos;%1&apos; does not match body value &apos;%2&apos;</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="203"/>
         <source>missing Mcp-Name header for %1</source>
-        <translation>%1 缺少 Mcp-Name 标头</translation>
+        <translation>missing Mcp-Name header for %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="210"/>
         <source>Mcp-Name header &apos;%1&apos; does not match body value &apos;%2&apos;</source>
-        <translation>Mcp-Name 标头 &apos;%1&apos; 与正文值 &apos;%2&apos; 不匹配</translation>
+        <translation>Mcp-Name header &apos;%1&apos; does not match body value &apos;%2&apos;</translation>
     </message>
     <message>
         <location filename="Mcp/McpProtocol.cpp" line="257"/>
         <source>Unsupported protocol version</source>
-        <translation>不支持的协议版本</translation>
+        <translation>Unsupported protocol version</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="42"/>
         <source>Reporting is unavailable because there is no way to ask the user, and nothing is sent without being asked.</source>
-        <translation>报告功能不可用，因为无法询问用户，而未经询问不会发送任何内容。</translation>
+        <translation>Reporting is unavailable because there is no way to ask the user, and nothing is sent without being asked.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="49"/>
         <source>A confirmation is already waiting for the user. Nothing was sent - wait for them to answer the previous request before asking again.</source>
-        <translation>已有一个确认正在等待用户。未发送任何内容——请等待他们答复之前的请求后再询问。</translation>
+        <translation>A confirmation is already waiting for the user. Nothing was sent - wait for them to answer the previous request before asking again.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="205"/>
         <source>an unidentified agent</source>
-        <translation>一个未识别的智能体</translation>
+        <translation>an unidentified agent</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="311"/>
         <source>One of: fixed, partly_fixed, not_fixed. Report a success as readily as a failure - a run that found a cause and applied a working fix is the material the knowledge base is made of, and the project currently never sees one.</source>
-        <translation>以下之一：fixed、partly_fixed、not_fixed。成功时也要像失败时一样报告——一次找到了原因并应用了有效修复的运行，正是知识库的构成材料，而项目目前从未见到过这样的报告。</translation>
+        <translation>One of: fixed, partly_fixed, not_fixed. Report a success as readily as a failure - a run that found a cause and applied a working fix is the material the knowledge base is made of, and the project currently never sees one.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="322"/>
         <source>Name or alias of the sandbox the run was about. Optional.</source>
-        <translation>本次运行所针对的沙盒的名称或别名。可选。</translation>
+        <translation>Name or alias of the sandbox the run was about. Optional.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="324"/>
         <source>One line naming the problem, as an issue title would.</source>
-        <translation>用一行命名问题，如同问题标题一样。</translation>
+        <translation>One line naming the problem, as an issue title would.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="325"/>
         <source>What you found and why you think it was the cause. Written as your own account - it is labelled as model output in the report and a maintainer will read it as such.</source>
-        <translation>你发现了什么以及为什么你认为它是原因。以你自己的叙述方式撰写——它在报告中被标记为模型输出，维护者也会如此阅读。</translation>
+        <translation>What you found and why you think it was the cause. Written as your own account - it is labelled as model output in the report and a maintainer will read it as such.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="328"/>
         <source>What you did, one step per entry.</source>
-        <translation>你做了什么，每个条目一个步骤。</translation>
+        <translation>What you did, one step per entry.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="329"/>
         <source>The settings you changed, as &apos;Setting=Value&apos; lines. These become the ini_changes block of the draft knowledge-base entry.</source>
-        <translation>你更改的设置，以 &apos;Setting=Value&apos; 行的形式。这些将成为知识库草稿条目中的 ini_changes 块。</translation>
+        <translation>The settings you changed, as &apos;Setting=Value&apos; lines. These become the ini_changes block of the draft knowledge-base entry.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="332"/>
         <source>How you established the result - what you ran, what you read afterwards. A fix nobody verified is a guess.</source>
-        <translation>你如何确定结果——你运行了什么，之后阅读了什么。没有人验证过的修复只是一种猜测。</translation>
+        <translation>How you established the result - what you ran, what you read afterwards. A fix nobody verified is a guess.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="335"/>
         <source>Hypotheses you ruled out, and what ruled them out. Please fill this in: what a cause is NOT is what makes a knowledge-base entry discriminate instead of merely sounding right.</source>
-        <translation>你排除的假设以及排除它们的依据。请填写此项：原因不是什么，正是使知识库条目具有区分度而不是仅仅听起来正确的东西。</translation>
+        <translation>Hypotheses you ruled out, and what ruled them out. Please fill this in: what a cause is NOT is what makes a knowledge-base entry discriminate instead of merely sounding right.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="338"/>
         <source>Set this only when the user has told you whether their problem is gone - not when you believe it is. Ask them: &apos;is it working now?&apos; is a question worth one turn. Until this is set, Sandboxie-Plus asks the user itself before the report is sent, and the report says plainly that the outcome is your assessment rather than theirs.</source>
-        <translation>仅当用户已告诉你他们的问题是否消失时才设置此项——而不是当你认为它消失时。询问他们：&apos;现在能正常工作吗？&apos; 是一个值得花一轮对话的问题。在此项设置之前，Sandboxie-Plus 会在发送报告前自行询问用户，并且报告会明确说明结果是你的评估而非用户的评估。</translation>
+        <translation>Set this only when the user has told you whether their problem is gone - not when you believe it is. Ask them: &apos;is it working now?&apos; is a question worth one turn. Until this is set, Sandboxie-Plus asks the user itself before the report is sent, and the report says plainly that the outcome is your assessment rather than theirs.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="340"/>
         <source>Ask to attach the whole Sandboxie.ini. Off unless the problem is about configuration the box section does not show; it carries every sandbox the user has.</source>
-        <translation>请求附加完整的 Sandboxie.ini。除非问题涉及沙盒部分未显示的配置，否则默认关闭；它包含用户拥有的每个沙盒。</translation>
+        <translation>Ask to attach the whole Sandboxie.ini. Off unless the problem is about configuration the box section does not show; it carries every sandbox the user has.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="343"/>
         <source>Ask to attach the resource trace as well as the message log. Large, and detailed about everything running on the machine.</source>
-        <translation>请求除消息日志外还附加资源跟踪。体积大，且详细记录机器上运行的所有内容。</translation>
+        <translation>Ask to attach the resource trace as well as the message log. Large, and detailed about everything running on the machine.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="362"/>
         <source>Issue title.</source>
-        <translation>问题标题。</translation>
+        <translation>Issue title.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="363"/>
         <source>Issue body, Markdown. Leave empty to use the composed report, which is the better choice: it is the text the user has already read.</source>
-        <translation>问题正文，Markdown 格式。留空则使用已撰写的报告，这是更好的选择：它是用户已经阅读过的文本。</translation>
+        <translation>Issue body, Markdown. Leave empty to use the composed report, which is the better choice: it is the text the user has already read.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="366"/>
         <source>Label names to suggest. The user can change them.</source>
-        <translation>要建议的标签名称。用户可以更改它们。</translation>
+        <translation>Label names to suggest. The user can change them.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="381"/>
         <source>Name or alias of the sandbox the workaround is for.</source>
-        <translation>变通方案所针对的沙盒的名称或别名。</translation>
+        <translation>Name or alias of the sandbox the workaround is for.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="382"/>
         <source>The settings, as &apos;Setting=Value&apos; lines.</source>
-        <translation>设置，以 &apos;Setting=Value&apos; 行的形式。</translation>
+        <translation>The settings, as &apos;Setting=Value&apos; lines.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="383"/>
         <source>What the workaround does and what it costs, in plain words.</source>
-        <translation>用通俗的语言说明该变通方案的作用及其代价。</translation>
+        <translation>What the workaround does and what it costs, in plain words.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="400"/>
         <source>Write up what happened</source>
-        <translation>撰写发生了什么</translation>
+        <translation>Write up what happened</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="401"/>
@@ -13617,68 +13584,68 @@ Call this on a success too. A failure report tells the project what is still bro
 Call it early and again as you learn more, rather than once at the end. Whatever you composed last is what Sandboxie-Plus offers the user when they close the agent window, and they may close it at any moment - the console going away does not wait for you to finish. An early rough write-up that gets sent is worth more than a perfect one that was never composed.
 
 You cannot send it yourself, by design. When you are done, tell the user to press Finish - the green tick at the bottom of the Sandboxie-Plus agent window - which opens your report for them to read, correct and send.</source>
-        <translation>根据你对本次运行的叙述以及 Sandboxie-Plus 自行捕获的事实构建报告，并向你显示结果。不会发送任何内容——此工具仅进行撰写。
+        <translation>Builds a report from your account of the run plus the facts Sandboxie-Plus captures itself, and shows you the result. Nothing is sent - this only composes.
 
-两部分保持分离并加以标注：机器观察到的内容，以及你写下的内容。不要试图将它们混合；维护者必须能够分辨哪些句子是证据。
+The two halves stay separate and labelled: what the machine observed, and what you wrote. Do not try to blend them; a maintainer has to be able to tell which sentences are evidence.
 
-成功时也要调用此工具。失败报告告诉项目还有什么仍然损坏；成功报告告诉它修复是什么，而这几乎是它最常收不到的报告。
+Call this on a success too. A failure report tells the project what is still broken; a success report tells it what the fix was, and that is the one it never gets.
 
-尽早调用，并在了解更多时再次调用，而不是只在最后调用一次。你最后撰写的内容就是 Sandboxie-Plus 在用户关闭智能体窗口时提供给他们的内容，而他们可能随时关闭——控制台消失不会等待你完成。一份被发送的早期粗略报告胜过一份从未被撰写的完美报告。
+Call it early and again as you learn more, rather than once at the end. Whatever you composed last is what Sandboxie-Plus offers the user when they close the agent window, and they may close it at any moment - the console going away does not wait for you to finish. An early rough write-up that gets sent is worth more than a perfect one that was never composed.
 
-你无法自行发送，这是设计如此。完成后，告诉用户按“完成”——Sandboxie-Plus 智能体窗口底部的绿色对勾——它会打开你的报告供用户阅读、更正并发送。</translation>
+You cannot send it yourself, by design. When you are done, tell the user to press Finish - the green tick at the bottom of the Sandboxie-Plus agent window - which opens your report for them to read, correct and send.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="426"/>
         <source>Open a prefilled GitHub issue</source>
-        <translation>打开预填充的 GitHub 问题</translation>
+        <translation>Open a prefilled GitHub issue</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="427"/>
         <source>Opens GitHub&apos;s new-issue form in the user&apos;s browser with the title and body filled in. It submits nothing - the user reads it on the site and decides.
 
 Prefer report_submit. This one requires the user to have a GitHub account and to be signed in, which many are not; report_submit reaches the project&apos;s own tracker with no account at all. Use this only when the user has said they want to discuss it on GitHub, or when they ask for it by name.</source>
-        <translation>在用户的浏览器中打开 GitHub 的新建问题表单，并填入标题和正文。它不会提交任何内容——用户在网站上阅读后再决定。
+        <translation>Opens GitHub&apos;s new-issue form in the user&apos;s browser with the title and body filled in. It submits nothing - the user reads it on the site and decides.
 
-优先使用 report_submit。此工具要求用户拥有 GitHub 账户并已登录，而许多用户并非如此；report_submit 无需任何账户即可到达项目自己的跟踪器。仅当用户表示希望在 GitHub 上讨论，或明确要求使用此工具时才使用它。</translation>
+Prefer report_submit. This one requires the user to have a GitHub account and to be signed in, which many are not; report_submit reaches the project&apos;s own tracker with no account at all. Use this only when the user has said they want to discuss it on GitHub, or when they ask for it by name.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="435"/>
         <source>Save a workaround others can apply</source>
-        <translation>保存可供他人应用的变通方案</translation>
+        <translation>Save a workaround others can apply</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="436"/>
         <source>Writes a file holding the settings as an INI snippet plus the equivalent SbieIni.exe commands, so the fix can be shared or reapplied. Local only - nothing leaves the machine. The user picks where it goes.</source>
-        <translation>写入一个文件，包含作为 INI 片段的设置以及等效的 SbieIni.exe 命令，以便修复可以被分享或重新应用。仅限本地——不会离开本机。由用户选择保存位置。</translation>
+        <translation>Writes a file holding the settings as an INI snippet plus the equivalent SbieIni.exe commands, so the fix can be shared or reapplied. Local only - nothing leaves the machine. The user picks where it goes.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="456"/>
         <source>&apos;outcome&apos; must be one of: fixed, partly_fixed, not_fixed.</source>
-        <translation>&apos;outcome&apos; 必须是以下之一：fixed、partly_fixed、not_fixed。</translation>
+        <translation>&apos;outcome&apos; must be one of: fixed, partly_fixed, not_fixed.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="460"/>
         <source>&apos;title&apos; is required - one line naming the problem.</source>
-        <translation>&apos;title&apos; 是必需的——用一行命名问题。</translation>
+        <translation>&apos;title&apos; is required - one line naming the problem.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="462"/>
         <source>&apos;narrative&apos; is required. A report with no account of what you found is not worth a maintainer&apos;s time.</source>
-        <translation>&apos;narrative&apos; 是必需的。没有对你所发现内容的叙述的报告不值得占用维护者的时间。</translation>
+        <translation>&apos;narrative&apos; is required. A report with no account of what you found is not worth a maintainer&apos;s time.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="528"/>
         <source>Composed, and nothing has been sent. The user has not seen it yet either - call report_submit to put it in front of them, or issue_prefill to open it as a GitHub issue instead. This is the full text:
 
 %1</source>
-        <translation>已撰写，且未发送任何内容。用户也尚未看到它——调用 report_submit 将其呈现给用户，或调用 issue_prefill 改为将其作为 GitHub 问题打开。以下是完整文本：
+        <translation>Composed, and nothing has been sent. The user has not seen it yet either - call report_submit to put it in front of them, or issue_prefill to open it as a GitHub issue instead. This is the full text:
 
 %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="541"/>
         <source>Nothing has been written up yet, and sending is not yours to do in any case. Call report_compose first.</source>
-        <translation>尚未撰写任何内容，而且无论如何发送都不是你该做的事。请先调用 report_compose。</translation>
+        <translation>Nothing has been written up yet, and sending is not yours to do in any case. Call report_compose first.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="545"/>
@@ -13696,12 +13663,12 @@ Keep composing if you learn more - they are offered whatever you wrote last.</so
     <message>
         <location filename="Mcp/McpReport.cpp" line="559"/>
         <source>&apos;title&apos; is required.</source>
-        <translation>&apos;title&apos; 是必需的。</translation>
+        <translation>&apos;title&apos; is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="565"/>
         <source>There is nothing to put in the issue. Supply &apos;body&apos;, or call report_compose first.</source>
-        <translation>没有可放入问题的内容。请提供 &apos;body&apos;，或先调用 report_compose。</translation>
+        <translation>There is nothing to put in the issue. Supply &apos;body&apos;, or call report_compose first.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="596"/>
@@ -13733,12 +13700,12 @@ Nothing is submitted by opening it - you still have to press the button on the s
     <message>
         <location filename="Mcp/McpReport.cpp" line="602"/>
         <source>The user declined; no issue was opened.</source>
-        <translation>用户拒绝了；未打开问题。</translation>
+        <translation>The user declined; no issue was opened.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="606"/>
         <source>The browser could not be opened.</source>
-        <translation>无法打开浏览器。</translation>
+        <translation>The browser could not be opened.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="609"/>
@@ -13753,12 +13720,12 @@ Nothing is submitted by opening it - you still have to press the button on the s
     <message>
         <location filename="Mcp/McpReport.cpp" line="624"/>
         <source>&apos;changes&apos; is required - there is no workaround without it.</source>
-        <translation>&apos;changes&apos; 是必需的——没有它就没有变通方案。</translation>
+        <translation>&apos;changes&apos; is required - there is no workaround without it.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="635"/>
         <source>an AI agent</source>
-        <translation>一个 AI 智能体</translation>
+        <translation>an AI agent</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="654"/>
@@ -13773,12 +13740,12 @@ Nothing is submitted by opening it - you still have to press the button on the s
     <message>
         <location filename="Mcp/McpReport.cpp" line="658"/>
         <source>The user cancelled; nothing was written.</source>
-        <translation>用户取消了；未写入任何内容。</translation>
+        <translation>The user cancelled; nothing was written.</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="662"/>
         <source>That file could not be written: %1</source>
-        <translation>无法写入该文件：%1</translation>
+        <translation>That file could not be written: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpReport.cpp" line="670"/>
@@ -13788,283 +13755,283 @@ Nothing is submitted by opening it - you still have to press the button on the s
     <message>
         <location filename="Mcp/McpReport.cpp" line="678"/>
         <source>Sandboxie is not running.</source>
-        <translation>Sandboxie 未运行。</translation>
+        <translation>Sandboxie is not running.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="697"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
-        <translation>Sandboxie-Plus 中显示的六位代码。第一次调用时省略它，Sandboxie-Plus 将显示一个代码；然后请用户读给你听。</translation>
+        <translation>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="712"/>
         <source>Connect to Sandboxie-Plus</source>
-        <translation>连接到 Sandboxie-Plus</translation>
+        <translation>Connect to Sandboxie-Plus</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="713"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
-        <translation>授权此连接查看本机。不带参数调用，Sandboxie-Plus 会在用户屏幕上显示一个六位代码；向用户询问该代码，并带上 code 参数再次调用。
+        <translation>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
-阅读文档或设置架构不需要此授权——它们现在就可以使用。但在任何读取用户沙盒的操作之前，以及任何更改它们的操作之前，你都需要此授权。不要猜测代码：几次错误尝试就会使其失效，必须请求新的代码。</translation>
+You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="93"/>
         <source>How many results at most. Defaults to 10.</source>
-        <translation>最多返回多少个结果。默认为 10。</translation>
+        <translation>How many results at most. Defaults to 10.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="113"/>
         <source>The entry id, as returned by kb_search or kb_match.</source>
-        <translation>条目 ID，由 kb_search 或 kb_match 返回。</translation>
+        <translation>The entry id, as returned by kb_search or kb_match.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="132"/>
         <source>Name or alias of the sandbox to explain.</source>
-        <translation>要解释的沙盒的名称或别名。</translation>
+        <translation>Name or alias of the sandbox to explain.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="136"/>
         <source>How many candidates at most. Defaults to 5.</source>
-        <translation>最多返回多少个候选。默认为 5。</translation>
+        <translation>How many candidates at most. Defaults to 5.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="211"/>
         <source>Limit to one sandbox, by name or alias. Many entries carry no box.</source>
-        <translation>按名称或别名限制为一个沙盒。许多条目不携带沙盒信息。</translation>
+        <translation>Limit to one sandbox, by name or alias. Many entries carry no box.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="215"/>
         <source>One of message, diagnostic or notice. Omit for all three.</source>
-        <translation>以下之一：message、diagnostic 或 notice。省略则包含全部三种。</translation>
+        <translation>One of message, diagnostic or notice. Omit for all three.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="219"/>
         <source>Only entries whose text contains this.</source>
-        <translation>仅返回文本包含此内容的条目。</translation>
+        <translation>Only entries whose text contains this.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="223"/>
         <source>Entries to return, newest first. Default 100, maximum 200.</source>
-        <translation>要返回的条目数，最新的在前。默认 100，最大 200。</translation>
+        <translation>Entries to return, newest first. Default 100, maximum 200.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="241"/>
         <source>Limit to one sandbox, by name or alias. Omit for every sandbox.</source>
-        <translation>按名称或别名限制为一个沙盒。省略则包含所有沙盒。</translation>
+        <translation>Limit to one sandbox, by name or alias. Omit for every sandbox.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="245"/>
         <source>Only rows whose path or message contains this text.</source>
-        <translation>仅返回路径或消息包含此文本的行。</translation>
+        <translation>Only rows whose path or message contains this text.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="249"/>
         <source>Only rows with this status, for example Denied. Omit for all.</source>
-        <translation>仅返回具有此状态的行，例如 Denied。省略则包含全部。</translation>
+        <translation>Only rows with this status, for example Denied. Omit for all.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="253"/>
         <source>Rows to return, default 100, maximum 300.</source>
-        <translation>要返回的行数，默认 100，最大 300。</translation>
+        <translation>Rows to return, default 100, maximum 300.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="257"/>
         <source>Rows to skip, for paging. The result reports the total.</source>
-        <translation>要跳过的行数，用于分页。结果中会报告总数。</translation>
+        <translation>Rows to skip, for paging. The result reports the total.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="292"/>
         <source>Sandboxie version</source>
-        <translation>Sandboxie 版本</translation>
+        <translation>Sandboxie version</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="293"/>
         <source>Version of Sandboxie-Plus and of the operating system it is running on. Call this first: fixes and setting names differ between versions, and a suggestion that does not apply to the installed build wastes a round trip.</source>
-        <translation>Sandboxie-Plus 及其运行所在操作系统的版本。请先调用此工具：不同版本的修复和设置名称不同，而不适用于已安装版本的提议会浪费一次往返。</translation>
+        <translation>Version of Sandboxie-Plus and of the operating system it is running on. Call this first: fixes and setting names differ between versions, and a suggestion that does not apply to the installed build wastes a round trip.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="298"/>
         <source>List sandboxes</source>
-        <translation>列出沙盒</translation>
+        <translation>List sandboxes</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="299"/>
         <source>Every configured sandbox with its type, whether it is enabled, how many processes are running in it, and whether it holds any content. Boxes often have an alias, which is what the user calls them - refer to a box the way displayName shows it, and pass either the name or the alias to other tools.</source>
-        <translation>每个已配置的沙盒及其类型、是否启用、其中运行了多少进程以及是否包含任何内容。沙盒通常有别名，用户就是这样称呼它们的——引用沙盒时使用 displayName 显示的名称，并将名称或别名传递给其他工具。</translation>
+        <translation>Every configured sandbox with its type, whether it is enabled, how many processes are running in it, and whether it holds any content. Boxes often have an alias, which is what the user calls them - refer to a box the way displayName shows it, and pass either the name or the alias to other tools.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="305"/>
         <source>Read sandbox configuration</source>
-        <translation>读取沙盒配置</translation>
+        <translation>Read sandbox configuration</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="306"/>
         <source>The settings explicitly set on one sandbox, as name and value pairs. Values inherited from templates and global defaults are not included, so an absent setting means it is not set here, not that it has no effect.</source>
-        <translation>显式设置在一个沙盒上的设置，以名称和值对的形式。从模板和全局默认继承的值不包含在内，因此某项设置缺失意味着它未在此处设置，而不是它没有效果。</translation>
+        <translation>The settings explicitly set on one sandbox, as name and value pairs. Values inherited from templates and global defaults are not included, so an absent setting means it is not set here, not that it has no effect.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="309"/>
         <source>Name or alias of the sandbox, as reported by box_list.</source>
-        <translation>沙盒的名称或别名，如 box_list 所报告。</translation>
+        <translation>Name or alias of the sandbox, as reported by box_list.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="311"/>
         <source>What is running in a sandbox</source>
-        <translation>沙盒中正在运行什么</translation>
+        <translation>What is running in a sandbox</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="312"/>
         <source>The processes currently running in a sandbox, with their image paths, command lines and start times. Empty is a useful answer too: a program that exits immediately leaves nothing here, which points at a start-up failure rather than a running-program problem.</source>
-        <translation>当前在沙盒中运行的进程，及其映像路径、命令行和启动时间。空结果也是有用的答案：立即退出的程序不会在此留下任何内容，这指向启动失败而不是运行中程序的问题。</translation>
+        <translation>The processes currently running in a sandbox, with their image paths, command lines and start times. Empty is a useful answer too: a program that exits immediately leaves nothing here, which points at a start-up failure rather than a running-program problem.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="319"/>
         <source>Sandbox diagnostic events</source>
-        <translation>沙盒诊断事件</translation>
+        <translation>Sandbox diagnostic events</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="320"/>
         <source>Diagnostic events Sandboxie has recorded for a sandbox - the same ones the troubleshooting wizard reports. These are the driver saying what it refused or had trouble with, so read them before guessing at a cause. Paths and account names are redacted.</source>
-        <translation>Sandboxie 为沙盒记录的诊断事件——与故障排除向导报告的事件相同。这些是驱动程序在说明它拒绝了什么或遇到了什么问题，因此在猜测原因之前请先阅读它们。路径和账户名已被遮蔽。</translation>
+        <translation>Diagnostic events Sandboxie has recorded for a sandbox - the same ones the troubleshooting wizard reports. These are the driver saying what it refused or had trouble with, so read them before guessing at a cause. Paths and account names are redacted.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="327"/>
         <source>Search the message log</source>
-        <translation>搜索消息日志</translation>
+        <translation>Search the message log</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="328"/>
         <source>Everything Sandboxie-Plus has reported this session: driver and service messages, diagnostic events, and notices from SandMan itself. This is the same log the user is looking at, newest first. Unlike the resource trace it needs nothing switched on, so it is the first place to look. Paths and account names are redacted.</source>
-        <translation>Sandboxie-Plus 本次会话报告的所有内容：驱动和服务消息、诊断事件以及来自 SandMan 本身的通知。这与用户查看的是同一份日志，最新的在前。与资源跟踪不同，它无需开启任何功能，因此是首先应该查看的地方。路径和账户名已被遮蔽。</translation>
+        <translation>Everything Sandboxie-Plus has reported this session: driver and service messages, diagnostic events, and notices from SandMan itself. This is the same log the user is looking at, newest first. Unlike the resource trace it needs nothing switched on, so it is the first place to look. Paths and account names are redacted.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="335"/>
         <source>Search the resource trace</source>
-        <translation>搜索资源跟踪</translation>
+        <translation>Search the resource trace</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="336"/>
         <source>The resource access trace: what sandboxed programs tried to open and whether it was allowed. This is where a &apos;why will it not start&apos; answer usually comes from - look for denied accesses just before the program exits.
 
 Requires tracing to be enabled in SandMan, and only covers what has been recorded since. If it is off, say so and ask the user to turn it on and reproduce the problem - do not speculate from an empty trace. Results are paged and redacted.</source>
-        <translation>资源访问跟踪：沙盒程序尝试打开什么以及是否被允许。&apos;为什么它无法启动&apos; 的答案通常来自这里——查找程序退出前刚被拒绝的访问。
+        <translation>The resource access trace: what sandboxed programs tried to open and whether it was allowed. This is where a &apos;why will it not start&apos; answer usually comes from - look for denied accesses just before the program exits.
 
-需要在 SandMan 中启用跟踪，且仅涵盖自启用以来记录的内容。如果跟踪已关闭，请说明并请用户开启跟踪并重现问题——不要基于空跟踪进行推测。结果分页显示且已遮蔽。</translation>
+Requires tracing to be enabled in SandMan, and only covers what has been recorded since. If it is off, say so and ask the user to turn it on and reproduce the problem - do not speculate from an empty trace. Results are paged and redacted.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="346"/>
         <source>Search known problems</source>
-        <translation>搜索已知问题</translation>
+        <translation>Search known problems</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="347"/>
         <source>Searches the troubleshooting knowledge base - curated entries mapping a symptom to a cause and a fix. This is a different thing from the documentation: the docs say what a setting does, these say why something is broken.
 
 Search by how the user described the problem, in their words. Returns ids; pass one to kb_get for the whole entry.</source>
-        <translation>搜索故障排除知识库——将症状映射到原因和修复的精选条目。这与文档不同：文档说明设置的作用，而这些条目说明某些东西为什么损坏。
+        <translation>Searches the troubleshooting knowledge base - curated entries mapping a symptom to a cause and a fix. This is a different thing from the documentation: the docs say what a setting does, these say why something is broken.
 
-按用户描述问题的方式来搜索，使用他们的原话。返回 ID；将一个 ID 传递给 kb_get 以获取完整条目。</translation>
+Search by how the user described the problem, in their words. Returns ids; pass one to kb_get for the whole entry.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="352"/>
         <source>What the user reports, in their own words.</source>
-        <translation>用户报告的内容，用他们自己的话。</translation>
+        <translation>What the user reports, in their own words.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="354"/>
         <source>Read a known problem</source>
-        <translation>读取已知问题</translation>
+        <translation>Read a known problem</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="355"/>
         <source>The whole knowledge-base entry: what it looks like, why it happens, the settings that fix it, what the fix costs, and how to confirm it worked.
 
 Read the risk before proposing the fix. Every one of these loosens something, and the user is entitled to hear what, in your own words, when you ask them to approve it.</source>
-        <translation>完整的知识库条目：它看起来是什么样、为什么会发生、修复它的设置、修复的代价以及如何确认它有效。
+        <translation>The whole knowledge-base entry: what it looks like, why it happens, the settings that fix it, what the fix costs, and how to confirm it worked.
 
-在提议修复之前请先阅读风险。这些修复中的每一个都会放松某些限制，当你请求用户批准时，用户有权听到你用自己的话说明放松了什么。</translation>
+Read the risk before proposing the fix. Every one of these loosens something, and the user is entitled to hear what, in your own words, when you ask them to approve it.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="361"/>
         <source>What could explain this sandbox&apos;s problems</source>
-        <translation>什么可以解释此沙盒的问题</translation>
+        <translation>What could explain this sandbox&apos;s problems</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="362"/>
         <source>Scores the knowledge base against what this machine actually logged for a sandbox - the message codes seen, the resources that were blocked, and which settings are present - and returns the entries that explain some of it, best first.
 
 Each result carries matchedBecause, saying which observations it accounts for. Read that rather than trusting the order: a top-ranked entry that matched on one weak signal is a guess, and an entry that explains three separate observations is not. Nothing here is a verdict - it is a shortlist to check against the trace.</source>
-        <translation>根据此机器实际为某个沙盒记录的内容（看到的消息代码、被阻止的资源以及存在哪些设置）对知识库进行评分，并返回能解释其中部分内容的条目，最佳者在前。
+        <translation>Scores the knowledge base against what this machine actually logged for a sandbox - the message codes seen, the resources that were blocked, and which settings are present - and returns the entries that explain some of it, best first.
 
-每个结果都带有 matchedBecause，说明它解释了哪些观察结果。请阅读该字段而不是信任排序：仅凭一个弱信号匹配的排名最高条目只是一种猜测，而解释了三个独立观察结果的条目则不是。这里没有任何内容是定论——它是一份对照跟踪进行检查的候选清单。</translation>
+Each result carries matchedBecause, saying which observations it accounts for. Read that rather than trusting the order: a top-ranked entry that matched on one weak signal is a guess, and an entry that explains three separate observations is not. Nothing here is a verdict - it is a shortlist to check against the trace.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="371"/>
         <source>Search the documentation</source>
-        <translation>搜索文档</translation>
+        <translation>Search the documentation</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="372"/>
         <source>Finds documentation pages by title, path, heading or setting name. Returns paths to read with docs_get, not the page text. Coverage is partial: roughly two in five settings have a page, so finding nothing here does not mean the setting does not exist - check config_schema.</source>
-        <translation>按标题、路径、标题或设置名称查找文档页面。返回用于 docs_get 阅读的路径，而不是页面文本。覆盖范围是部分的：大约五分之二的设置才有页面，因此在此找不到任何内容并不意味着该设置不存在——请检查 config_schema。</translation>
+        <translation>Finds documentation pages by title, path, heading or setting name. Returns paths to read with docs_get, not the page text. Coverage is partial: roughly two in five settings have a page, so finding nothing here does not mean the setting does not exist - check config_schema.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="376"/>
         <source>A setting name, a feature name, or a few words.</source>
-        <translation>一个设置名称、一个功能名称或几个词。</translation>
+        <translation>A setting name, a feature name, or a few words.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="377"/>
         <source>Maximum results, default 10.</source>
-        <translation>最大结果数，默认 10。</translation>
+        <translation>Maximum results, default 10.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="379"/>
         <source>Read a documentation page</source>
-        <translation>阅读文档页面</translation>
+        <translation>Read a documentation page</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="380"/>
         <source>The full Markdown text of one page, addressed by the path that docs_search or docs_for_setting returned.</source>
-        <translation>一个页面的完整 Markdown 文本，通过 docs_search 或 docs_for_setting 返回的路径来寻址。</translation>
+        <translation>The full Markdown text of one page, addressed by the path that docs_search or docs_for_setting returned.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="382"/>
         <source>Page path, for example Content/UseRamDisk.md.</source>
-        <translation>页面路径，例如 Content/UseRamDisk.md。</translation>
+        <translation>Page path, for example Content/UseRamDisk.md.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="384"/>
         <source>Look up a setting</source>
-        <translation>查找设置</translation>
+        <translation>Look up a setting</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="385"/>
         <source>What Sandboxie itself knows about a configuration setting: whether it exists, its category and syntax, which version added or removed it, and what supersedes it. This is the authority on whether a setting is real - the documentation covers only some of them. An unknown setting name is silently ignored by the driver rather than rejected, so check here before recommending one.</source>
-        <translation>Sandboxie 本身对某个配置设置的了解：它是否存在、其类别和语法、哪个版本添加或移除了它，以及什么取代了它。这是判断设置是否真实的权威——文档只覆盖了其中一部分。未知设置名称会被驱动程序静默忽略而不是拒绝，因此在推荐某个设置之前请先在此检查。</translation>
+        <translation>What Sandboxie itself knows about a configuration setting: whether it exists, its category and syntax, which version added or removed it, and what supersedes it. This is the authority on whether a setting is real - the documentation covers only some of them. An unknown setting name is silently ignored by the driver rather than rejected, so check here before recommending one.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="391"/>
         <location filename="Mcp/McpTools.cpp" line="398"/>
         <source>Setting name, for example ClosedFilePath.</source>
-        <translation>设置名称，例如 ClosedFilePath。</translation>
+        <translation>Setting name, for example ClosedFilePath.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="393"/>
         <source>Find the page for a setting</source>
-        <translation>查找某个设置的页面</translation>
+        <translation>Find the page for a setting</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="394"/>
         <source>The reference page for one Sandboxie.ini setting, plus any other pages that discuss it. Distinguishes a setting that exists but is undocumented from one that does not exist at all - do not infer the latter from the former.</source>
-        <translation>某个 Sandboxie.ini 设置的参考页面，以及讨论它的任何其他页面。区分存在但未文档化的设置与完全不存在的设置——不要从前者推断出后者。</translation>
+        <translation>The reference page for one Sandboxie.ini setting, plus any other pages that discuss it. Distinguishes a setting that exists but is undocumented from one that does not exist at all - do not infer the latter from the former.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="519"/>
         <source>Sandboxie-Plus %1 on %2 (%3, kernel %4)</source>
-        <translation>Sandboxie-Plus %1 运行于 %2（%3，内核 %4）</translation>
+        <translation>Sandboxie-Plus %1 on %2 (%3, kernel %4)</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="526"/>
@@ -14073,27 +14040,27 @@ Each result carries matchedBecause, saying which observations it accounts for. R
 No active supporter certificate. Settings whose Requirements name one will not take effect here - check with config_validate before recommending them.</source>
         <translation>
 
-没有有效的赞助者证书。Requirements 中指定了证书的设置在此不会生效——在推荐它们之前请用 config_validate 检查。</translation>
+No active supporter certificate. Settings whose Requirements name one will not take effect here - check with config_validate before recommending them.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="531"/>
         <source>isolated desktops</source>
-        <translation>隔离桌面</translation>
+        <translation>isolated desktops</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="532"/>
         <source>advanced network features</source>
-        <translation>高级网络功能</translation>
+        <translation>advanced network features</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="533"/>
         <source>box encryption and protection</source>
-        <translation>沙盒加密和保护</translation>
+        <translation>box encryption and protection</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="534"/>
         <source>enhanced security box types</source>
-        <translation>增强安全沙盒类型</translation>
+        <translation>enhanced security box types</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="536"/>
@@ -14102,32 +14069,32 @@ No active supporter certificate. Settings whose Requirements name one will not t
 Supporter certificate: active</source>
         <translation>
 
-赞助者证书：有效</translation>
+Supporter certificate: active</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="538"/>
         <source> but expired%1</source>
-        <translation> 但已过期%1</translation>
+        <translation> but expired%1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="539"/>
         <source>, inside the renewal grace period</source>
-        <translation>，处于续期宽限期内</translation>
+        <translation>, inside the renewal grace period</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="541"/>
         <source>, and no longer valid for this build</source>
-        <translation>，且对此版本不再有效</translation>
+        <translation>, and no longer valid for this build</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="543"/>
         <source>. No optional features unlocked.</source>
-        <translation>。未解锁任何可选功能。</translation>
+        <translation>. No optional features unlocked.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="544"/>
         <source>. Unlocked: %1.</source>
-        <translation>。已解锁：%1。</translation>
+        <translation>. Unlocked: %1.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="595"/>
@@ -14135,18 +14102,18 @@ Supporter certificate: active</source>
 (%1 of %2 sandboxes listed; the rest were omitted)
 </source>
         <translation>
-（已列出 %2 个沙盒中的 %1 个；其余已省略）
+(%1 of %2 sandboxes listed; the rest were omitted)
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="598"/>
         <source>No sandboxes are configured.</source>
-        <translation>未配置任何沙盒。</translation>
+        <translation>No sandboxes are configured.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="611"/>
         <source>No sandbox called &apos;%1&apos;. Either its name or its alias works; call box_list for both.</source>
-        <translation>没有名为 &apos;%1&apos; 的沙盒。其名称或别名均可使用；调用 box_list 获取两者。</translation>
+        <translation>No sandbox called &apos;%1&apos;. Either its name or its alias works; call box_list for both.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="642"/>
@@ -14154,54 +14121,54 @@ Supporter certificate: active</source>
 (%1 of %2 settings listed; the rest were omitted)
 </source>
         <translation>
-（已列出 %2 项设置中的 %1 项；其余已省略）
+(%1 of %2 settings listed; the rest were omitted)
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="645"/>
         <source>Sandbox &apos;%1&apos; has no settings of its own; it runs on templates and global defaults.</source>
-        <translation>沙盒 &apos;%1&apos; 没有自己的设置；它运行于模板和全局默认值之上。</translation>
+        <translation>Sandbox &apos;%1&apos; has no settings of its own; it runs on templates and global defaults.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="652"/>
         <source>The offline documentation pack is not installed, so documentation lookups are unavailable on this machine. The settings themselves can still be inspected with box_get_config, and the online documentation is at https://sandboxie-plus.com/docs/</source>
-        <translation>未安装离线文档包，因此此机器上无法进行文档查询。设置本身仍可用 box_get_config 检查，在线文档位于 https://sandboxie-plus.com/docs/</translation>
+        <translation>The offline documentation pack is not installed, so documentation lookups are unavailable on this machine. The settings themselves can still be inspected with box_get_config, and the online documentation is at https://sandboxie-plus.com/docs/</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="665"/>
         <source>The &apos;query&apos; argument is required.</source>
-        <translation>&apos;query&apos; 参数是必需的。</translation>
+        <translation>The &apos;query&apos; argument is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="677"/>
         <source>   [reference page for %1]</source>
-        <translation>   [%1 的参考页面]</translation>
+        <translation>   [reference page for %1]</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="681"/>
         <source>Nothing in the documentation matches &apos;%1&apos;. Note that only about two in five settings have a documentation page, so this is not evidence that a setting does not exist - check it with config_schema or box_get_config.</source>
-        <translation>文档中没有任何内容匹配 &apos;%1&apos;。请注意，只有约五分之二的设置有文档页面，因此这并不能证明某个设置不存在——请用 config_schema 或 box_get_config 检查。</translation>
+        <translation>Nothing in the documentation matches &apos;%1&apos;. Note that only about two in five settings have a documentation page, so this is not evidence that a setting does not exist - check it with config_schema or box_get_config.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="699"/>
         <source>The &apos;path&apos; argument is required.</source>
-        <translation>&apos;path&apos; 参数是必需的。</translation>
+        <translation>The &apos;path&apos; argument is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="704"/>
         <source>%1. Use docs_search to find a valid page path.</source>
-        <translation>%1。使用 docs_search 查找有效的页面路径。</translation>
+        <translation>%1. Use docs_search to find a valid page path.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="719"/>
         <location filename="Mcp/McpTools.cpp" line="771"/>
         <source>The &apos;setting&apos; argument is required.</source>
-        <translation>&apos;setting&apos; 参数是必需的。</translation>
+        <translation>The &apos;setting&apos; argument is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="725"/>
         <source>%1 is documented on %2 (%3).</source>
-        <translation>%1 记录在 %2（%3）上。</translation>
+        <translation>%1 is documented on %2 (%3).</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="730"/>
@@ -14209,77 +14176,77 @@ Supporter certificate: active</source>
 Also discussed on:
 </source>
         <translation>
-另在以下页面中讨论：
+Also discussed on:
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="736"/>
         <source>%1 has no page of its own, but is discussed on:
 </source>
-        <translation>%1 没有自己的页面，但在以下页面中讨论：
+        <translation>%1 has no page of its own, but is discussed on:
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="743"/>
         <source>&apos;%1&apos; has no documentation page. That does not mean it is not a real setting - most settings are undocumented. Verify it exists before telling the user it does not.</source>
-        <translation>&apos;%1&apos; 没有文档页面。这并不意味着它不是真实设置——大多数设置都没有文档。在告诉用户它不存在之前，请先验证它是否存在。</translation>
+        <translation>&apos;%1&apos; has no documentation page. That does not mean it is not a real setting - most settings are undocumented. Verify it exists before telling the user it does not.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="774"/>
         <source>The settings reference (SbieSettings.ini) could not be loaded, so settings cannot be verified on this installation.</source>
-        <translation>无法加载设置参考（SbieSettings.ini），因此无法在此安装上验证设置。</translation>
+        <translation>The settings reference (SbieSettings.ini) could not be loaded, so settings cannot be verified on this installation.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="784"/>
         <source>&apos;%1&apos; is not a known Sandboxie setting. Note that the driver ignores unknown settings silently instead of reporting an error, so a typo here would look like the setting simply had no effect.</source>
-        <translation>&apos;%1&apos; 不是已知的 Sandboxie 设置。请注意，驱动程序会静默忽略未知设置而不是报告错误，因此此处的拼写错误看起来就像该设置根本没有效果。</translation>
+        <translation>&apos;%1&apos; is not a known Sandboxie setting. Note that the driver ignores unknown settings silently instead of reporting an error, so a typo here would look like the setting simply had no effect.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="813"/>
         <source>%1 is a known setting.</source>
-        <translation>%1 是已知设置。</translation>
+        <translation>%1 is a known setting.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="814"/>
         <source>
 Category: %1</source>
         <translation>
-类别：%1</translation>
+Category: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="815"/>
         <source>
 Syntax: %1</source>
         <translation>
-语法：%1</translation>
+Syntax: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="816"/>
         <source>
 Requires: %1</source>
         <translation>
-要求：%1</translation>
+Requires: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="817"/>
         <source>
 Added in: %1</source>
         <translation>
-添加于：%1</translation>
+Added in: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="818"/>
         <source>
 Removed in: %1</source>
         <translation>
-移除于：%1</translation>
+Removed in: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="819"/>
         <source>
 Superseded by: %1</source>
         <translation>
-被以下取代：%1</translation>
+Superseded by: %1</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="820"/>
@@ -14297,7 +14264,7 @@ Superseded by: %1</source>
 Documentation: %1 (read it with docs_get)</source>
         <translation>
 
-文档：%1（用 docs_get 阅读）</translation>
+Documentation: %1 (read it with docs_get)</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="824"/>
@@ -14306,7 +14273,7 @@ Documentation: %1 (read it with docs_get)</source>
 This setting has no documentation page; most do not.</source>
         <translation>
 
-此设置没有文档页面；大多数都没有。</translation>
+This setting has no documentation page; most do not.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="847"/>
@@ -14314,32 +14281,32 @@ This setting has no documentation page; most do not.</source>
         <location filename="Mcp/McpTools.cpp" line="987"/>
         <location filename="Mcp/McpTools.cpp" line="1087"/>
         <source>No sandbox called &apos;%1&apos;. Call box_list for names and aliases.</source>
-        <translation>没有名为 &apos;%1&apos; 的沙盒。调用 box_list 获取名称和别名。</translation>
+        <translation>No sandbox called &apos;%1&apos;. Call box_list for names and aliases.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="885"/>
         <source>Nothing is running in &apos;%1&apos; right now. If a program was expected, it started and exited - look at box_diagnostics and trace_query rather than at the process list.</source>
-        <translation>当前 &apos;%1&apos; 中没有内容在运行。如果预期有程序运行，它已启动并退出——请查看 box_diagnostics 和 trace_query，而不是进程列表。</translation>
+        <translation>Nothing is running in &apos;%1&apos; right now. If a program was expected, it started and exited - look at box_diagnostics and trace_query rather than at the process list.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="889"/>
         <source>Nothing is running in &apos;%1&apos; right now. If a program was expected, it started and exited - look at log_query and trace_query rather than at the process list.</source>
-        <translation>当前 &apos;%1&apos; 中没有内容在运行。如果预期有程序运行，它已启动并退出——请查看 log_query 和 trace_query，而不是进程列表。</translation>
+        <translation>Nothing is running in &apos;%1&apos; right now. If a program was expected, it started and exited - look at log_query and trace_query rather than at the process list.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="914"/>
         <source>Diagnostics are not available for &apos;%1&apos;.</source>
-        <translation>&apos;%1&apos; 的诊断信息不可用。</translation>
+        <translation>Diagnostics are not available for &apos;%1&apos;.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="954"/>
         <source>No diagnostic events have been recorded for &apos;%1&apos;. That is the normal state for a healthy sandbox, and it is not evidence that nothing went wrong - events are only recorded for the kinds of problem Sandboxie detects itself.</source>
-        <translation>未为 &apos;%1&apos; 记录任何诊断事件。这是健康沙盒的正常状态，但这并不是没有出错的证据——只有 Sandboxie 自身检测到的问题类型才会记录事件。</translation>
+        <translation>No diagnostic events have been recorded for &apos;%1&apos;. That is the normal state for a healthy sandbox, and it is not evidence that nothing went wrong - events are only recorded for the kinds of problem Sandboxie detects itself.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="970"/>
         <source>Resource tracing is turned off, so there is no trace to search. Ask the user to enable it in SandMan and then reproduce the problem - the trace only records what happens while it is on. Do not draw conclusions from the absence of trace data.</source>
-        <translation>资源跟踪已关闭，因此没有可搜索的跟踪。请用户在 SandMan 中启用它，然后重现问题——跟踪只记录开启期间发生的事情。不要从跟踪数据缺失中得出结论。</translation>
+        <translation>Resource tracing is turned off, so there is no trace to search. Ask the user to enable it in SandMan and then reproduce the problem - the trace only records what happens while it is on. Do not draw conclusions from the absence of trace data.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1052"/>
@@ -14347,23 +14314,23 @@ This setting has no documentation page; most do not.</source>
 (%1 of %2 matching rows; call again with offset=%3 for the next page)
 </source>
         <translation>
-（%2 个匹配行中的 %1 个；用 offset=%3 再次调用以获取下一页）
+(%1 of %2 matching rows; call again with offset=%3 for the next page)
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1056"/>
         <source>No trace rows match. The trace holds %1 entries in total - if that is 0, tracing has only just been enabled and the problem still has to be reproduced before there is anything to see.</source>
-        <translation>没有匹配的跟踪行。跟踪中总共有 %1 个条目——如果为 0，则跟踪才刚启用，必须先重现问题才能看到任何内容。</translation>
+        <translation>No trace rows match. The trace holds %1 entries in total - if that is 0, tracing has only just been enabled and the problem still has to be reproduced before there is anything to see.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1075"/>
         <source>The message log is not available.</source>
-        <translation>消息日志不可用。</translation>
+        <translation>The message log is not available.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1152"/>
         <source>Nothing in the log matches. It holds %1 entries in total.</source>
-        <translation>日志中没有匹配的内容。它总共有 %1 个条目。</translation>
+        <translation>Nothing in the log matches. It holds %1 entries in total.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1155"/>
@@ -14371,33 +14338,33 @@ This setting has no documentation page; most do not.</source>
 (newest %1 of %2 matching entries)
 </source>
         <translation>
-（%2 个匹配条目中最新的 %1 个）
+(newest %1 of %2 matching entries)
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1167"/>
         <source>There is no troubleshooting knowledge base on this installation, so nothing could be consulted. This is not the same as finding no match: treat it as the lookup being unavailable, and fall back to the documentation and the trace.</source>
-        <translation>此安装上没有故障排除知识库，因此无法查询任何内容。这与未找到匹配不同：应将其视为查询不可用，并回退到文档和跟踪。</translation>
+        <translation>There is no troubleshooting knowledge base on this installation, so nothing could be consulted. This is not the same as finding no match: treat it as the lookup being unavailable, and fall back to the documentation and the trace.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1180"/>
         <source>&apos;query&apos; is required.</source>
-        <translation>&apos;query&apos; 是必需的。</translation>
+        <translation>&apos;query&apos; is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1186"/>
         <source>Nothing in the knowledge base matches &quot;%1&quot;. It holds %2 entries, so this is a real absence rather than an empty database - the problem may simply not be a known one.</source>
-        <translation>知识库中没有任何内容匹配“%1”。它包含 %2 个条目，因此这是真正的缺失而非空数据库——问题可能只是尚未被记录为已知问题。</translation>
+        <translation>Nothing in the knowledge base matches &quot;%1&quot;. It holds %2 entries, so this is a real absence rather than an empty database - the problem may simply not be a known one.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1213"/>
         <source>&apos;id&apos; is required.</source>
-        <translation>&apos;id&apos; 是必需的。</translation>
+        <translation>&apos;id&apos; is required.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1217"/>
         <source>There is no knowledge-base entry called &apos;%1&apos;. Use kb_search to find one.</source>
-        <translation>没有名为 &apos;%1&apos; 的知识库条目。使用 kb_search 查找一个。</translation>
+        <translation>There is no knowledge-base entry called &apos;%1&apos;. Use kb_search to find one.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1221"/>
@@ -14413,7 +14380,7 @@ Why it happens:
   %1
 </source>
         <translation>
-为什么会发生：
+Why it happens:
   %1
 </translation>
     </message>
@@ -14423,7 +14390,7 @@ Why it happens:
 The fix:
 </source>
         <translation>
-修复方法：
+The fix:
 </translation>
     </message>
     <message>
@@ -14432,7 +14399,7 @@ The fix:
 A troubleshooting script also applies this: %1
 </source>
         <translation>
-故障排除脚本也会应用此方法：%1
+A troubleshooting script also applies this: %1
 </translation>
     </message>
     <message>
@@ -14442,7 +14409,7 @@ What it costs:
   %1
 </source>
         <translation>
-代价：
+What it costs:
   %1
 </translation>
     </message>
@@ -14453,7 +14420,7 @@ How to confirm it worked:
   %1
 </source>
         <translation>
-如何确认它有效：
+How to confirm it worked:
   %1
 </translation>
     </message>
@@ -14469,14 +14436,14 @@ How to confirm it worked:
     <message>
         <location filename="Mcp/McpTools.cpp" line="1288"/>
         <source>Nothing in the knowledge base explains what %1 has logged. %2 entries were checked against %3 message code(s) and %4 blocked resource(s). Either the problem is not a known one, or nothing has been logged yet - if you have not reproduced the fault since Sandboxie-Plus started, there may be nothing to match against.</source>
-        <translation>知识库中没有任何内容能解释 %1 所记录的情况。已对照 %3 个消息代码和 %4 个被阻止的资源检查了 %2 个条目。要么该问题不是已知问题，要么尚未记录任何内容——如果你自 Sandboxie-Plus 启动以来尚未重现故障，可能没有可供匹配的内容。</translation>
+        <translation>Nothing in the knowledge base explains what %1 has logged. %2 entries were checked against %3 message code(s) and %4 blocked resource(s). Either the problem is not a known one, or nothing has been logged yet - if you have not reproduced the fault since Sandboxie-Plus started, there may be nothing to match against.</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1295"/>
         <source>Candidates for %1, best first. These explain some of what was logged; none of them is a verdict.
 
 </source>
-        <translation>%1 的候选条目，最佳者在前。这些条目解释了所记录的部分内容；它们都不是定论。
+        <translation>Candidates for %1, best first. These explain some of what was logged; none of them is a verdict.
 
 </translation>
     </message>
@@ -14484,20 +14451,20 @@ How to confirm it worked:
         <location filename="Mcp/McpTools.cpp" line="1299"/>
         <source>%1  (score %2)
 </source>
-        <translation>%1  （得分 %2）
+        <translation>%1  (score %2)
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1304"/>
         <source>    matched: %1
 </source>
-        <translation>    匹配：%1
+        <translation>    matched: %1
 </translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="1335"/>
         <source>Sandboxie is not running or SandMan is not connected to the driver.</source>
-        <translation>Sandboxie 未运行，或 SandMan 未连接到驱动程序。</translation>
+        <translation>Sandboxie is not running or SandMan is not connected to the driver.</translation>
     </message>
 </context>
 <context>

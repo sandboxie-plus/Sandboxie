@@ -157,7 +157,6 @@ static void *Scm_HandlerContext = NULL;
 
 //static volatile WCHAR*  Scm_ServiceName = NULL;
 static volatile BOOLEAN Scm_Started = FALSE;
-static volatile BOOLEAN Scm_Stopped = FALSE;
 
 
 //---------------------------------------------------------------------------

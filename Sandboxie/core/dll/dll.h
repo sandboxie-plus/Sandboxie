@@ -318,6 +318,8 @@ extern BOOLEAN Dll_ChromeSandbox;
 extern BOOLEAN Dll_FirstProcessInBox;
 extern BOOLEAN Dll_CompartmentMode;
 extern BOOLEAN Dll_AlternateIpcNaming;
+extern ULONG_PTR Dll_ServicesProcessId;
+extern WCHAR * volatile Dll_BoxedServiceName;
 
 extern ULONG Dll_ImageType;
 
@@ -626,6 +628,8 @@ BOOL SH32_DoRunAs(
 ULONG SH_GetInternetExplorerVersion(void);
 
 void *SysInfo_QueryProcesses(ULONG *out_len);
+
+ULONG_PTR SysInfo_GetServicesProcessId(void);
 
 HANDLE Ipc_GetServerEvent(const WCHAR *service, BOOLEAN *create_flag);
 

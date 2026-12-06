@@ -18,6 +18,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state
+- fixed sandboxed Windows services whose runtime checks for `services.exe` as parent process (such as Go, .NET, and Topshelf services) failing to start with Error 1069; configurable via `FakeServiceParent` [#3795](https://github.com/sandboxie-plus/Sandboxie/issues/3795) [#4095](https://github.com/sandboxie-plus/Sandboxie/issues/4095) [#4164](https://github.com/sandboxie-plus/Sandboxie/issues/4164)
 
 
 

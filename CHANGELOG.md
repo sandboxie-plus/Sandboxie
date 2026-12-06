@@ -15,6 +15,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 
 ### Fixed
+- fixed INI values with leading or trailing control characters not being deleted, causing entries to reappear after saving [#5552](https://github.com/sandboxie-plus/Sandboxie/issues/5552)
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
 

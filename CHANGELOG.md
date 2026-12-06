@@ -18,6 +18,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state
+- fixed outdated x64 `EPROCESS` `SignatureLevel` and `MitigationFlags` Dyndata offsets on Windows 11 24H2+ / Server 2025 (Build >= 26040)
 
 
 

@@ -192,8 +192,8 @@ _FX NTSTATUS Dyndata_InitDefault(PSBIE_DYNDATA* pDefault, ULONG* pDefaultSize)
     Data->UserAndGroupCount_offset = 0x7c;
 
     Data->Flags2_offset = 0x1F0;
-    Data->MitigationFlags_offset = 0x9d0;
-    Data->SignatureLevel_offset = 0x878;
+    Data->MitigationFlags_offset = 0x750;
+    Data->SignatureLevel_offset = 0x5f8;
 
     Data->TrapFrame_offset = 0x90;
 

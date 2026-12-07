@@ -1290,6 +1290,35 @@ void COptionsWindow::SaveConfig()
 		TriggerPathReload();
 }
 
+static QString NormalizeFileRootPath(QString Value)
+{
+	Value = Value.trimmed();
+	Value.replace('/', '\\');
+	return Value.toCaseFolded();
+}
+
+static bool ConfirmFileRootPathChanges(QWidget* Parent, bool Template,
+	QStringList NewFileRootPaths, QStringList OldFileRootPaths)
+{
+	for (QString& Value : NewFileRootPaths)
+		Value = NormalizeFileRootPath(Value);
+	for (QString& Value : OldFileRootPaths)
+		Value = NormalizeFileRootPath(Value);
+	return NewFileRootPaths == OldFileRootPaths ||
+		CSettingsWindow::ConfirmFileRootPathChange(Parent, Template);
+}
+
+static QStringList GetFileRootPathsFromIniSection(const QString& Section)
+{
+	QStringList FileRootPaths;
+	foreach(const QString& Line, SplitStr(Section, "\n")) {
+		const int Separator = Line.indexOf('=');
+		if (Separator > 0 && Line.left(Separator).trimmed().compare("FileRootPath", Qt::CaseInsensitive) == 0)
+			FileRootPaths.append(Line.mid(Separator + 1));
+	}
+	return FileRootPaths;
+}
+
 bool COptionsWindow::apply()
 {
 	if (m_pBox->GetText("Enabled").isEmpty() && !(m_Template && m_pBox->GetName().mid(9, 6).compare("Local_", Qt::CaseInsensitive) == 0)) {
@@ -1311,6 +1340,17 @@ bool COptionsWindow::apply()
 		ui.buttonBox->setFocus();
 	if (ui.btnEditIni->isEnabled() && !ConfirmStopConflicts())
 		return false;
+	if (ui.btnEditIni->isEnabled() && m_AdvancedChanged) {
+		QStringList NewFileRootPaths;
+		for (int i = 0; i < ui.treeOptions->topLevelItemCount(); ++i) {
+			QTreeWidgetItem* Item = ui.treeOptions->topLevelItem(i);
+			if (Item->data(0, Qt::UserRole).toString() == "FileRootPath")
+				NewFileRootPaths.append(Item->data(2, Qt::UserRole).toString());
+		}
+		if (!ConfirmFileRootPathChanges(this, m_Template, NewFileRootPaths,
+			m_pBox->GetTextList("FileRootPath", m_Template)))
+			return false;
+	}
 
 	if (!ui.btnEditIni->isEnabled()) {
 		if (!SaveIniSection())
@@ -1763,6 +1803,19 @@ bool COptionsWindow::SaveIniSection()
 {
 	const QString Section = m_pCodeEdit->GetCode();
 	if (!CIniHighlighter::ValidateIniComments(Section, this))
+		return false;
+
+	QStringList OldFileRootPaths;
+	auto pBox = m_pBox.objectCast<CSandBox>();
+	if (pBox && pBox->IsPortable()) {
+		// The driver injects a portable root that is absent from the raw INI section.
+		OldFileRootPaths = GetFileRootPathsFromIniSection(pBox->SbieIniGetEx(pBox->GetName(), ""));
+	}
+	else
+		OldFileRootPaths = m_pBox->GetTextList("FileRootPath", m_Template);
+
+	if (!ConfirmFileRootPathChanges(this, m_Template,
+		GetFileRootPathsFromIniSection(Section), OldFileRootPaths))
 		return false;
 	if (!ConfirmStopConflicts(Section, true))
 		return false;

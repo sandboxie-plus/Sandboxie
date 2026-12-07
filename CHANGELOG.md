@@ -13,6 +13,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added optional auto-scroll and Resume controls to the File Recovery window
 - added pause task list refresh while menus are open or the list is being scrolled; configurable with `Options/PauseRefreshOnInteraction`
 - added warnings for programs enabled as both Leader and Lingering, with contextual Stop Behaviour help
+- added confirmation before changing sandbox data locations, warning that existing content is not moved automatically
 
 ### Changed
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible

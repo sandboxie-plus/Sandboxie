@@ -12,11 +12,13 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added shared log auto-scroll controls with pause/resume, including Notifications, and independent preferences for Sbie Messages and Recovery Log
 - added optional auto-scroll and Resume controls to the File Recovery window
 - added pause task list refresh while menus are open or the list is being scrolled; configurable with `Options/PauseRefreshOnInteraction`
+- added warnings for programs enabled as both Leader and Lingering, with contextual Stop Behaviour help
 
 ### Changed
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 - improved imbox handling with new hardened code from Major Privacy
 - refresh sandbox Start Menu entries asynchronously when hovering over Run to prevent stale entries [#3277](https://github.com/sandboxie-plus/Sandboxie/issues/3277)
+- merged Leader and Lingering program lists in Stop Behaviour, with inline type editing and shared template visibility [#5773](https://github.com/sandboxie-plus/Sandboxie/issues/5773)
 
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings

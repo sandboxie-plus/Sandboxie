@@ -227,10 +227,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	ui.tabsForce->setTabIcon(0, CSandMan::GetIcon("Force"));
 	ui.tabsForce->setTabIcon(1, CSandMan::GetIcon("Breakout"));
 
-	ui.tabsStop->setCurrentIndex(0);
-	ui.tabsStop->setTabIcon(0, CSandMan::GetIcon("Fail"));
-	ui.tabsStop->setTabIcon(1, CSandMan::GetIcon("Pass"));
-	ui.tabsStop->setTabIcon(2, CSandMan::GetIcon("Policy"));
 		
 	ui.tabsInternet->setCurrentIndex(0);
 	ui.tabsInternet->setTabIcon(0, CSandMan::GetIcon("EthSocket2"));
@@ -313,23 +309,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	// re structure the UI a bit
 	if (iOptionLayout == 1)
 	{
-		// merge stop tabs
-		QWidget* pWidget1 = new QWidget();
-		pWidget1->setLayout(ui.gridLayout_57);
-		ui.gridLayout_17->addWidget(pWidget1, 1, 0);
-		QWidget* pWidget2 = new QWidget();
-		pWidget2->setLayout(ui.gridLayout_61);
-		ui.gridLayout_17->addWidget(pWidget2, 2, 0);
-		QWidget* pWidget3 = new QWidget();
-		pWidget3->setLayout(ui.gridLayout_82);
-		ui.gridLayout_82->setContentsMargins(3, 3, 3, 3);
-		ui.verticalSpacer_40->changeSize(0, 0);
-		ui.lblStopOpt->setVisible(false);
-		ui.lblStopOpt->setProperty("hidden", true);
-		ui.gridLayout_17->addWidget(pWidget3, 3, 0);
-		delete ui.tabsStop;
-		ui.gridLayout_17->setContentsMargins(0, 0, 0, 0);
-
 		// move stop and restrictions to program tab
 		ui.tabsForce->addTab(ui.tabs->widget(5), ui.tabs->tabText(5));
 		ui.tabsForce->setTabIcon(2, CSandMan::GetIcon("Stop"));
@@ -392,8 +371,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	AddIconToLabel(ui.lblBind, CSandMan::GetIcon("EthSocket2").pixmap(size,size));
 	AddIconToLabel(ui.lblPrinting, CSandMan::GetIcon("Printer").pixmap(size,size));
 	AddIconToLabel(ui.lblOther, CSandMan::GetIcon("NoAccess").pixmap(size,size));
-
-	AddIconToLabel(ui.lblStopOpt, CSandMan::GetIcon("Stop").pixmap(size,size));
 
 	AddIconToLabel(ui.lblPorts, CSandMan::GetIcon("Port").pixmap(size,size));
 
@@ -514,7 +491,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 		ui.chkShowForceTmpl->setEnabled(false);
 		ui.chkShowBreakoutTmpl->setEnabled(false);
 		ui.chkShowStopTmpl->setEnabled(false);
-		ui.chkShowLeaderTmpl->setEnabled(false);
 		ui.chkShowStartTmpl->setEnabled(false);
 		ui.chkShowFilesTmpl->setEnabled(false);
 		ui.chkShowKeysTmpl->setEnabled(false);
@@ -589,20 +565,8 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	//
 
 	// Stop
-	connect(ui.btnAddLingering, SIGNAL(clicked(bool)), this, SLOT(OnAddLingering()));
-	connect(ui.btnDelStopProg, SIGNAL(clicked(bool)), this, SLOT(OnDelStopProg()));
-	connect(ui.chkShowStopTmpl, SIGNAL(clicked(bool)), this, SLOT(OnShowStopTmpl()));
-	ui.treeStop->setItemDelegateForColumn(0, new ProgramsDelegate(this, ui.treeStop, -1, this));
-	connect(ui.treeStop, SIGNAL(itemChanged(QTreeWidgetItem *, int)), this, SLOT(OnStopChanged()));
-
-	connect(ui.btnAddLeader, SIGNAL(clicked(bool)), this, SLOT(OnAddLeader()));
-	connect(ui.btnDelLeader, SIGNAL(clicked(bool)), this, SLOT(OnDelLeader()));
-	connect(ui.chkShowLeaderTmpl, SIGNAL(clicked(bool)), this, SLOT(OnShowLeaderTmpl()));
-	ui.treeLeader->setItemDelegateForColumn(0, new ProgramsDelegate(this, ui.treeLeader, -1, this));
-	connect(ui.treeLeader, SIGNAL(itemChanged(QTreeWidgetItem *, int)), this, SLOT(OnStopChanged()));
-
-	connect(ui.chkNoStopWnd, SIGNAL(clicked(bool)), this, SLOT(OnStopChanged()));
-	connect(ui.chkLingerLeniency, SIGNAL(clicked(bool)), this, SLOT(OnStopChanged()));
+	ui.treeStop->setItemDelegateForColumn(1, new ProgramsDelegate(this, ui.treeStop, -1, this));
+	InitStop();
 	//
 
 	// Start
@@ -699,7 +663,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	ui.treeForced->viewport()->installEventFilter(this);
 	ui.treeBreakout->viewport()->installEventFilter(this);
 	ui.treeStop->viewport()->installEventFilter(this);
-	ui.treeLeader->viewport()->installEventFilter(this);
 	ui.treeStart->viewport()->installEventFilter(this);
 	ui.treeINet->viewport()->installEventFilter(this);
 	ui.treeNetFw->viewport()->installEventFilter(this);
@@ -728,6 +691,11 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 		if (!Columns.isEmpty()) 
 			pTree->header()->restoreState(Columns);
 	}
+	// Keep Type interactive; compare widths only after the Stop page is laid out.
+	ui.treeStop->header()->setStretchLastSection(false);
+	ui.treeStop->header()->setSectionResizeMode(0, QHeaderView::Interactive);
+	ui.treeStop->header()->setSectionResizeMode(1, QHeaderView::Stretch);
+	m_StopTypeWidth = ui.treeStop->columnWidth(0);
 
 	if (theAPI->GetGlobalSettings()->GetBool("EditAdminOnly", false) && !IsAdminUser())
 	{
@@ -863,6 +831,22 @@ bool COptionsWindow::eventFilter(QObject *source, QEvent *event)
 	auto isTreeViewport = [source](QAbstractItemView* view) {
 		return view && source == view->viewport();
 	};
+	if (isTreeViewport(ui.treeStop) && !m_StopColumnsSized && !m_StopColumnsPending
+		&& (event->type() == QEvent::Show || (event->type() == QEvent::Resize && ui.treeStop->isVisible()))) {
+		m_StopColumnsPending = true;
+		QTimer::singleShot(0, this, [this]() {
+			m_StopColumnsPending = false;
+			if (!ui.treeStop->viewport()->isVisible() || ui.treeStop->viewport()->size().isEmpty())
+				return;
+			// Fit narrow or oversized legacy Type columns once; keep later manual resizing.
+			m_StopColumnsSized = true;
+			const int ProgramWidth = ui.treeStop->columnWidth(1);
+			ui.treeStop->resizeColumnToContents(0);
+			const int FittedTypeWidth = ui.treeStop->columnWidth(0);
+			if (m_StopTypeWidth >= FittedTypeWidth && m_StopTypeWidth <= ProgramWidth)
+				ui.treeStop->setColumnWidth(0, m_StopTypeWidth);
+		});
+	}
 
 	if (event->type() == QEvent::KeyPress && ((QKeyEvent*)event)->key() == Qt::Key_Escape 
 		&& ((QKeyEvent*)event)->modifiers() == Qt::NoModifier
@@ -916,7 +900,6 @@ bool COptionsWindow::eventFilter(QObject *source, QEvent *event)
 		else if (isTreeViewport(ui.treeForced))		OnDelForce();
 		else if (isTreeViewport(ui.treeBreakout))		OnDelBreakout();
 		else if (isTreeViewport(ui.treeStop))			OnDelStopProg();
-		else if (isTreeViewport(ui.treeLeader))		OnDelLeader();
 		else if (isTreeViewport(ui.treeStart))		OnDelStartProg();
 		else if (isTreeViewport(ui.treeINet))			OnDelINetProg();
 		else if (isTreeViewport(ui.treeNetFw))		OnDelNetFwRule();
@@ -1323,6 +1306,11 @@ bool COptionsWindow::apply()
 	CloseOptionEdit();
 	CloseCopyEdit();
     CloseNetProxyEdit();
+	// Commit an active Stop cell editor before checking or saving its value.
+	if (ui.treeStop->isAncestorOf(QApplication::focusWidget()))
+		ui.buttonBox->setFocus();
+	if (ui.btnEditIni->isEnabled() && !ConfirmStopConflicts())
+		return false;
 
 	if (!ui.btnEditIni->isEnabled()) {
 		if (!SaveIniSection())
@@ -1775,6 +1763,8 @@ bool COptionsWindow::SaveIniSection()
 {
 	const QString Section = m_pCodeEdit->GetCode();
 	if (!CIniHighlighter::ValidateIniComments(Section, this))
+		return false;
+	if (!ConfirmStopConflicts(Section, true))
 		return false;
 
 	m_ConfigDirty = true;

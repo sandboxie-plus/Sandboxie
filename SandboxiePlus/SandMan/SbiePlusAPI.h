@@ -3,6 +3,10 @@
 #include "../QSbieAPI/SbieAPI.h"
 #include "../QSbieAPI/Sandboxie/SbieTemplates.h"
 #include "BoxJob.h"
+#include <QThreadPool>
+#include <QFuture>
+
+struct SStartMenuScan;
 
 enum ESbieExMsgCodes
 {
@@ -21,6 +25,10 @@ class CSbiePlusAPI : public CSbieAPI
 public:
 	CSbiePlusAPI(QObject* parent);
 	virtual ~CSbiePlusAPI();
+
+	SB_STATUS				Connect(bool takeOver, bool withQueue) override;
+	SB_STATUS				Disconnect() override;
+	void					StopStartMenuScans();
 
 	virtual bool			IsRunningAsAdmin();
 
@@ -56,6 +64,8 @@ protected:
 	friend class CSandBoxPlus;
 	class CBoxMonitor*		m_BoxMonitor;
 
+	QScopedPointer<QThreadPool> m_StartMenuPool;
+	bool						m_StartMenuStopping = true;
 	QSet<qint64>			m_PendingStarts;
 };
 
@@ -85,6 +95,7 @@ public:
 	virtual void			UpdateDetails();
 
 	virtual void			ScanStartMenu();
+	quint64					RequestStartMenuRefresh();
 
 	virtual void			SetBoxPaths(const QString& FilePath, const QString& RegPath, const QString& IpcPath);
 
@@ -138,8 +149,6 @@ public:
 	virtual void			SetSize(quint64 Size);				//{ m_TotalSize = Size; }
 	virtual bool			IsSizePending() const;
 
-	virtual bool			IsBoxexPath(const QString& Path);
-
 	virtual bool			IsRecoverySuspended() const			{ return m_SuspendRecovery; }
 	virtual void			SetSuspendRecovery(bool bSet = true) { m_SuspendRecovery = bSet; }
 
@@ -188,13 +197,20 @@ public:
 		QString Icon;
 		int IconIndex;
 		QString WorkDir;
+		bool operator==(const SLink& Other) const {
+			return Folder == Other.Folder && Name == Other.Name && Url == Other.Url
+				&& Target == Other.Target && Arguments == Other.Arguments && Icon == Other.Icon
+				&& IconIndex == Other.IconIndex && WorkDir == Other.WorkDir;
+		}
 	};
 
 	QList<SLink>			GetStartMenu() const { return m_StartMenu.values(); }
+	bool					IsStartMenuReady() const { return m_StartMenuReady; }
 
 signals:
 	void					AboutToBeModified();
 	void					StartMenuChanged();
+	void					StartMenuScanFinished(quint64 Request, bool Success);
 
 public slots:
 	void					OnAsyncFinished();
@@ -229,7 +245,7 @@ protected:
 
 	static void				CopyBoxAsync(const CSbieProgressPtr& pProgress, const QString& SrcDir, const QString& DestDir);
 
-	bool					IsFileDeleted(const QString& RealPath, const QString& Snapshot, const QStringList& SnapshotList, const QMap<QString, QList<QString>>& DeletedPaths);
+	static bool				IsFileDeleted(const QString& RealPath, const QString& Snapshot, const QStringList& SnapshotList, const QMap<QString, QList<QString>>& DeletedPaths);
 
 	QList<QSharedPointer<CBoxJob>> m_JobQueue;
 
@@ -257,6 +273,16 @@ protected:
 	QSet<QString>			m_RecentPrograms;
 
 	QMap<QString, SLink>	m_StartMenu;
+	static void				ScanStartMenuWorker(const QSharedPointer<SStartMenuScan>& Scan);
+	void					CancelStartMenuScan(bool Wait);
+	QSharedPointer<SStartMenuScan> m_StartMenuScan;
+	QFuture<void>			m_StartMenuScanFuture;
+	quint64					m_StartMenuGeneration = 0;
+	quint64					m_StartMenuRefreshRequest = 0;
+	int						m_StartMenuModificationCount = 0;
+	bool						m_StartMenuScanPending = false;
+	bool						m_StartMenuScanScheduled = false;
+	bool						m_StartMenuReady = false;
 
 	EBoxTypes				m_BoxType;
 	bool					m_BoxDel;

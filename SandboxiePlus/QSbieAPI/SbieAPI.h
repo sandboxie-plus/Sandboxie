@@ -33,6 +33,22 @@
 class QSBIEAPI_EXPORT CSbieAPI : public QThread
 {
 	Q_OBJECT
+protected:
+	struct SDrive
+	{
+		QString Letter;
+		QString NtPath;
+		enum EType
+		{
+			EVolume = 0,
+			EShare
+		} Type;
+		QString Aux;
+		bool operator==(const SDrive& Other) const {
+			return Letter == Other.Letter && NtPath == Other.NtPath && Type == Other.Type && Aux == Other.Aux;
+		}
+	};
+
 public:
 	CSbieAPI(QObject* parent = 0);
 	virtual ~CSbieAPI();
@@ -80,6 +96,27 @@ public:
 
 	virtual SB_STATUS		SetProcessExemption(quint32 process_id, quint32 action_id, bool NewState);
 	virtual bool			GetProcessExemption(quint32 process_id, quint32 action_id);
+
+	// Value-only path inputs for workers; capture on the box/API owning thread.
+	struct SBoxPathContext
+	{
+
+		QMap<QString, SDrive> Drives;
+		QString FileRoot, UserDir, ProgramDataDir, PublicDir;
+		bool SeparateUserFolders = true;
+		bool UseVolumeSerialNumbers = false;
+		bool operator==(const SBoxPathContext& Other) const {
+			return FileRoot == Other.FileRoot && UserDir == Other.UserDir
+				&& ProgramDataDir == Other.ProgramDataDir && PublicDir == Other.PublicDir
+				&& SeparateUserFolders == Other.SeparateUserFolders
+				&& UseVolumeSerialNumbers == Other.UseVolumeSerialNumbers && Drives == Other.Drives;
+		}
+
+	};
+	SBoxPathContext			GetBoxPathContext(CSandBox* pBox) const;
+	static QString			Nt2DosPath(const SBoxPathContext& Context, QString NtPath, bool* pOk = NULL);
+	static QString			GetBoxedPath(const SBoxPathContext& Context, const QString& Path, const QString& Snapshot = QString());
+	static QString			GetRealPath(const SBoxPathContext& Context, const QString& Path);
 
 	virtual QString			GetBoxedPath(const QString& BoxName, const QString& Path);
 	virtual QString			GetBoxedPath(CSandBox* pBox, const QString& Path, const QString& Snapshot = QString());
@@ -277,17 +314,6 @@ protected:
 	QVector<CTraceEntryPtr>	m_TraceList;
 
 	mutable QReadWriteLock	m_DriveLettersMutex;
-	struct SDrive
-	{
-		QString Letter;
-		QString NtPath;
-		enum EType
-		{
-			EVolume = 0,
-			EShare
-		} Type;
-		QString Aux;
-	};
 	QMap<QString, SDrive>	m_DriveLetters;
 
 	QString					m_SbiePath;

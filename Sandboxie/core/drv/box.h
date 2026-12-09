@@ -38,6 +38,7 @@
 
 
 typedef struct _BOX             BOX;
+struct _CONF_EXPAND_CACHE;
 
 
 struct _BOX {
@@ -124,6 +125,12 @@ BOX *Box_CreateEx(
     POOL *pool, const WCHAR *boxname,
     const WCHAR *sidstring, ULONG session_id,
     BOOLEAN init_paths);
+
+// Cache ownership stays with the synchronous preparation caller, never BOX.
+BOX *Box_CreateExWithCache(
+    POOL *pool, const WCHAR *boxname,
+    const WCHAR *sidstring, ULONG session_id,
+    BOOLEAN init_paths, struct _CONF_EXPAND_CACHE *cache);
 
 // Create a BOX by duplicating all the information from a model box,
 // into a new BOX allocated from the specified pool.

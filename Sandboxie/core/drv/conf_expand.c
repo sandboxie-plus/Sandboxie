@@ -48,18 +48,28 @@ static NTSTATUS Conf_Expand_RegValue(
     ULONG RootKey, const WCHAR *SubKeyPath, const WCHAR *ValueName,
     WCHAR *PageSizeBuffer);
 
+static NTSTATUS Conf_Expand_RegValueEx(
+    CONF_EXPAND_ARGS *args,
+    ULONG RootKey, const WCHAR *SubKeyPath, const WCHAR *ValueName,
+    WCHAR *PageSizeBuffer, CONF_EXPAND_CACHE_ENTRY *cache, BOOLEAN cache_nested);
+
+static WCHAR *Conf_ExpandExInternal(
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value,
+    const WCHAR *setting_name, BOOLEAN *out_suppress_log,
+    CONF_EXPAND_CACHE *cache);
+
 static NTSTATUS Conf_Expand_Template(
     CONF_EXPAND_ARGS *args, const WCHAR *varname, WCHAR *varvalue);
 
 static BOOLEAN Conf_IsExpectedNonUserSid(CONF_EXPAND_ARGS *args);
 
 static WCHAR *Conf_Expand_Helper(
-    CONF_EXPAND_ARGS *args, const WCHAR *model_value, WCHAR *varvalue,
-    BOOLEAN *suppress_log);
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value, WCHAR **expand_buffer,
+    BOOLEAN *suppress_log, CONF_EXPAND_CACHE *cache);
 
 static WCHAR *Conf_Expand_2(
     CONF_EXPAND_ARGS *args, const WCHAR *model_value,
-    BOOLEAN *suppress_log);
+    BOOLEAN *suppress_log, CONF_EXPAND_CACHE *cache);
 
 
 //---------------------------------------------------------------------------
@@ -127,6 +137,14 @@ _FX NTSTATUS Conf_Expand_RegValue(
     ULONG RootKey, const WCHAR *SubKeyPath, const WCHAR *ValueName,
     WCHAR *PageSizeBuffer)
 {
+    return Conf_Expand_RegValueEx(args, RootKey, SubKeyPath, ValueName, PageSizeBuffer, NULL, FALSE);
+}
+
+static NTSTATUS Conf_Expand_RegValueEx(
+    CONF_EXPAND_ARGS *args,
+    ULONG RootKey, const WCHAR *SubKeyPath, const WCHAR *ValueName,
+    WCHAR *PageSizeBuffer, CONF_EXPAND_CACHE_ENTRY *cache, BOOLEAN cache_nested)
+{
     NTSTATUS status;
     //RTL_QUERY_REGISTRY_TABLE qrt[2];
     UNICODE_STRING uni;
@@ -183,7 +201,14 @@ _FX NTSTATUS Conf_Expand_RegValue(
     }
 
     //status = RtlQueryRegistryValues(RootKey, KeyPath, qrt, NULL, NULL);
-    status = GetRegString(RootKey, KeyPath, ValueName, &uni);
+    // Only explicitly selected machine-source branches supply a cache entry.
+    // A hit intentionally skips subsequent registry reads and access checks.
+    if (cache && cache->value) {
+        memcpy(PageSizeBuffer, cache->value, cache->value_bytes);
+        status = STATUS_SUCCESS;
+    } else {
+        status = GetRegString(RootKey, KeyPath, ValueName, &uni);
+    }
 
     if (status == STATUS_SUCCESS) {
 
@@ -217,6 +242,22 @@ _FX NTSTATUS Conf_Expand_RegValue(
             ptr1 = ptr2;
         }
 
+        // ProgramFiles-family slots retain literal-only storage. System-source
+        // slots may snapshot raw nested references; expansion still resolves them
+        // per box after its Ovr. checks. Reg. fallbacks are never stored here.
+        // Optional storage failure must not change this query's successful result.
+        if (status == STATUS_SUCCESS && cache && !cache->value && !cache->store_failed
+                && (cache_nested || !wcschr(PageSizeBuffer, L'%'))) {
+            ULONG bytes = (ULONG)((wcslen(PageSizeBuffer) + 1) * sizeof(WCHAR));
+            WCHAR *value = Mem_Alloc(Driver_Pool, bytes);
+            if (value) {
+                memcpy(value, PageSizeBuffer, bytes);
+                cache->value = value;
+                cache->value_bytes = bytes;
+            } else {
+                cache->store_failed = TRUE;
+            }
+        }
     }
 
     if (status == STATUS_OBJECT_NAME_NOT_FOUND ||
@@ -330,8 +371,8 @@ _FX BOOLEAN Conf_IsExpectedNonUserSid(CONF_EXPAND_ARGS *args)
 
 
 _FX WCHAR *Conf_Expand_Helper(
-    CONF_EXPAND_ARGS *args, const WCHAR *model_value, WCHAR *varvalue,
-    BOOLEAN *suppress_log)
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value, WCHAR **expand_buffer,
+    BOOLEAN *suppress_log, CONF_EXPAND_CACHE *cache)
 {
     static const WCHAR *_Registry_User = L"\\REGISTRY\\USER\\%SID%";
     static const WCHAR *_Windows =
@@ -360,7 +401,7 @@ _FX WCHAR *Conf_Expand_Helper(
     const WCHAR *ptr1, *ptr2 = L"";
     WCHAR varname[66];
     ULONG len;
-    WCHAR *buf, *ptr;
+    WCHAR *buf, *ptr, *varvalue;
     BOOLEAN user_profile_lookup;
 
     *suppress_log = FALSE;
@@ -442,6 +483,17 @@ _FX WCHAR *Conf_Expand_Helper(
     // copy variable name between two percent signs into buffer
     //
 
+    // Prefix/DOS conversion and variable-free strings do not need this buffer.
+    // The caller retains it only for this expansion's recursive iterations.
+    if (!*expand_buffer) {
+        *expand_buffer = ExAllocatePoolWithTag(PagedPool, PAGE_SIZE, tzuk);
+        if (!*expand_buffer) {
+            Log_Msg0(MSG_1201);
+            return NULL;
+        }
+    }
+    varvalue = *expand_buffer;
+
     len = (ULONG)((ptr2 - 1) - (ptr1 + 1) + 1);
     if (len > sizeof(varname) / sizeof(WCHAR) - 1)
         len = sizeof(varname) / sizeof(WCHAR) - 1;
@@ -481,33 +533,39 @@ _FX WCHAR *Conf_Expand_Helper(
 
     } else if (_wcsicmp(varname, _ProgramFiles) == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_ABSOLUTE, _Windows, _ProgramFilesDir, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_ABSOLUTE, _Windows, _ProgramFilesDir, varvalue,
+            cache ? &cache->entries[ConfCacheProgramFiles] : NULL, FALSE);
 
     } else if (_wcsicmp(varname, _ProgramFiles32) == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_ABSOLUTE, _Windows, _ProgramFilesDir32, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_ABSOLUTE, _Windows, _ProgramFilesDir32, varvalue,
+            cache ? &cache->entries[ConfCacheProgramFilesX86] : NULL, FALSE);
 
     } else if (_wcsicmp(varname, _CommonProgramFiles) == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_ABSOLUTE, _Windows, _CommonProgramFilesDir, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_ABSOLUTE, _Windows, _CommonProgramFilesDir, varvalue,
+            cache ? &cache->entries[ConfCacheCommonFiles] : NULL, FALSE);
 
     } else if (_wcsicmp(varname, _CommonProgramFiles32) == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_ABSOLUTE, _Windows, _CommonProgramFilesDir32, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_ABSOLUTE, _Windows, _CommonProgramFilesDir32, varvalue,
+            cache ? &cache->entries[ConfCacheCommonFilesX86] : NULL, FALSE);
 
     } else if (_wcsicmp(varname, _SystemRoot) == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_WINDOWS_NT, Driver_Empty, varname, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_WINDOWS_NT, Driver_Empty, varname, varvalue,
+            cache ? &cache->entries[ConfCacheSystemRoot] : NULL, TRUE);
 
     } else if (_wcsicmp(varname, L"SystemDrive") == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_WINDOWS_NT, Driver_Empty, _SystemRoot, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_WINDOWS_NT, Driver_Empty, _SystemRoot, varvalue,
+            cache ? &cache->entries[ConfCacheSystemRoot] : NULL, TRUE);
 
         if (NT_SUCCESS(status)) {
             if (varvalue[1] == L':')
@@ -518,8 +576,9 @@ _FX WCHAR *Conf_Expand_Helper(
 
     } else if (_wcsicmp(varname, L"DefaultSpoolDirectory") == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_CONTROL, L"Print\\Printers", varname, varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_CONTROL, L"Print\\Printers", varname, varvalue,
+            cache ? &cache->entries[ConfCacheSpooler] : NULL, TRUE);
 
         if (status == STATUS_OBJECT_NAME_NOT_FOUND ||
             status == STATUS_OBJECT_PATH_NOT_FOUND) {
@@ -632,8 +691,9 @@ _FX WCHAR *Conf_Expand_Helper(
     }
     else if (_wcsicmp(varname, _SystemTemp) == 0) {
 
-        status = Conf_Expand_RegValue(args,
-            RTL_REGISTRY_CONTROL, L"Session Manager\\Environment", L"Temp", varvalue);
+        status = Conf_Expand_RegValueEx(args,
+            RTL_REGISTRY_CONTROL, L"Session Manager\\Environment", L"Temp", varvalue,
+            cache ? &cache->entries[ConfCacheSystemTemp] : NULL, TRUE);
 
     //
     // template variables
@@ -745,20 +805,14 @@ _FX WCHAR *Conf_Expand_Helper(
 
 _FX WCHAR *Conf_Expand_2(
     CONF_EXPAND_ARGS *args, const WCHAR *model_value,
-    BOOLEAN *suppress_log)
+    BOOLEAN *suppress_log, CONF_EXPAND_CACHE *cache)
 {
     WCHAR *old_value;
     WCHAR *new_value;
-    WCHAR *Conf_Expand_Buffer;
+    WCHAR *Conf_Expand_Buffer = NULL;
     int retries;
 
     *suppress_log = FALSE;
-
-    Conf_Expand_Buffer = ExAllocatePoolWithTag(PagedPool, PAGE_SIZE, tzuk);
-    if (! Conf_Expand_Buffer) {
-        Log_Msg0(MSG_1201);
-        return NULL;
-    }
 
     retries = 0;
 
@@ -770,13 +824,14 @@ _FX WCHAR *Conf_Expand_2(
                 MSG_CONF_EXPAND, 0, STATUS_UNSUCCESSFUL, L"(TooLong)");
             if (new_value != model_value)
                 Mem_FreeString(new_value);
-            ExFreePoolWithTag(Conf_Expand_Buffer, tzuk);
+            if (Conf_Expand_Buffer)
+                ExFreePoolWithTag(Conf_Expand_Buffer, tzuk);
             return NULL;
         }
 
         old_value = new_value;
         new_value = Conf_Expand_Helper(
-            args, old_value, Conf_Expand_Buffer, suppress_log);
+            args, old_value, &Conf_Expand_Buffer, suppress_log, cache);
         //DbgPrint("CONF TRANSLATION:\n");
         //DbgPrint("    %S\n", old_value);
         //DbgPrint("INTO             \n");
@@ -795,12 +850,14 @@ _FX WCHAR *Conf_Expand_2(
                 MSG_CONF_EXPAND, 0, STATUS_UNSUCCESSFUL, L"(Recursion)");
             if (new_value != model_value)
                 Mem_FreeString(new_value);
-            ExFreePoolWithTag(Conf_Expand_Buffer, tzuk);
+            if (Conf_Expand_Buffer)
+                ExFreePoolWithTag(Conf_Expand_Buffer, tzuk);
             return NULL;
         }
     }
 
-    ExFreePoolWithTag(Conf_Expand_Buffer, tzuk);
+    if (Conf_Expand_Buffer)
+        ExFreePoolWithTag(Conf_Expand_Buffer, tzuk);
 
     return new_value;
 }
@@ -828,8 +885,31 @@ _FX WCHAR *Conf_ExpandEx(
     CONF_EXPAND_ARGS *args, const WCHAR *model_value,
     const WCHAR *setting_name, BOOLEAN *out_suppress_log)
 {
+    return Conf_ExpandExInternal(args, model_value, setting_name, out_suppress_log, NULL);
+}
+
+_FX WCHAR *Conf_ExpandWithCache(
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value,
+    const WCHAR *setting_name, CONF_EXPAND_CACHE *cache)
+{
+    return Conf_ExpandExInternal(args, model_value, setting_name, NULL, cache);
+}
+
+_FX WCHAR *Conf_ExpandExWithCache(
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value,
+    const WCHAR *setting_name, BOOLEAN *out_suppress_log,
+    CONF_EXPAND_CACHE *cache)
+{
+    return Conf_ExpandExInternal(args, model_value, setting_name, out_suppress_log, cache);
+}
+
+static WCHAR *Conf_ExpandExInternal(
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value,
+    const WCHAR *setting_name, BOOLEAN *out_suppress_log,
+    CONF_EXPAND_CACHE *cache)
+{
     BOOLEAN suppress_log;
-    WCHAR *new_value = Conf_Expand_2(args, model_value, &suppress_log);
+    WCHAR *new_value = Conf_Expand_2(args, model_value, &suppress_log, cache);
 
     if (out_suppress_log)
         *out_suppress_log = suppress_log;

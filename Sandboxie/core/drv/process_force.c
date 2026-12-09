@@ -161,14 +161,15 @@ static BOOLEAN Process_IsImmersiveProcess(
 //static BOOLEAN Process_IsProcessParent(HANDLE ParentId, WCHAR* Name);
 
 void Process_CreateForceData(
-    LIST *boxes, const WCHAR *SidString, ULONG SessionId, FORCE_ALERT_POOL *alert_pool);
+    LIST *boxes, const WCHAR *SidString, ULONG SessionId, FORCE_ALERT_POOL *alert_pool,
+    const WCHAR *target_box_name);
 
 void Process_DeleteForceData(LIST *boxes, FORCE_ALERT_POOL *alert_pool);
 
 static BOX *Process_CheckBoxPath(LIST *boxes, const WCHAR *path);
 
 static BOX *Process_CheckForceRules(
-    LIST *boxes, const WCHAR *name, const WCHAR *path, const WCHAR *docPath,
+    LIST *boxes, BOX *boxedCurDir, const WCHAR *name, const WCHAR *path, const WCHAR *docPath,
     const WCHAR *curDir, const WCHAR *forceFolderDocPath,
     BOOLEAN alert, ULONG *IsAlert,
     const WCHAR *ParentName, const WCHAR *ParentPath,
@@ -220,7 +221,7 @@ static BOOLEAN Process_GetMatchedBreakoutTarget(
     FORCE_BOX *box, const WCHAR *processName, const WCHAR *folderScopeName, const WCHAR *path, WCHAR *outTarget, ULONG outTargetCch);
 
 static WCHAR* Process_NormalizeBreakoutRulePath(
-    BOX *box, const WCHAR *rule, const WCHAR *setting, ULONG *out_len);
+    BOX *box, const WCHAR *rule, const WCHAR *setting, ULONG *out_len, CONF_EXPAND_CACHE *cache);
 
 static BOOLEAN Process_GetBreakoutDocumentPriority(
     FORCE_BOX *box, const WCHAR *scopeName, const WCHAR *docPath,
@@ -393,7 +394,7 @@ _FX BOX *Process_GetForcedStartBox(
     box = NULL;
     alert = 0;
 
-    Process_CreateForceData(&boxes, pSidString, SessionId, &alert_pool);
+    Process_CreateForceData(&boxes, pSidString, SessionId, &alert_pool, NULL);
 
     //
     // check if process can be forced
@@ -409,8 +410,16 @@ _FX BOX *Process_GetForcedStartBox(
 
         Process_IsSbieImage(ImagePath, &image_sbie, &is_start_exe);
 
-        if ((! box) && CurDir && !is_start_exe)
+        if ((! box) && CurDir && !is_start_exe) {
             box = Process_CheckBoxPath(&boxes, CurDir);
+            if (box && Process_UseRuleExtensions(box->name, L"BreakoutProcess")) {
+                // Only boxed-CurDir candidates need this additional arbitration.
+                box = Process_CheckForceRules(
+                    &boxes, box, ImageName, ImagePath2, DocArg,
+                    NULL, NULL, FALSE, &alert,
+                    ParentName, ParentPath, pForcedByChildren, ProcessId);
+            }
+        }
 
         if ((! box) && DocArg && !is_start_exe && Conf_Get_Boolean(NULL, L"ForceBoxDocs", 0, FALSE))
             box = Process_CheckBoxPath(&boxes, DocArg);
@@ -419,6 +428,7 @@ _FX BOX *Process_GetForcedStartBox(
 
             box = Process_CheckForceRules(
                 &boxes,
+                NULL,
                 ImageName,
                 ImagePath2,
                 DocArg,
@@ -499,22 +509,27 @@ _FX BOX *Process_GetForcedStartBox(
 
                 if (Process_CheckMoTW(ImagePath2) || (!(is_start_exe || _wcsicmp(ImageName, L"sandman.exe") == 0) && DocArg && Process_CheckMoTW(DocArg))) {
 
-                    const WCHAR* MoTW_Box = Conf_Get(NULL, L"MarkOfTheWebBox", 0);
-                    if (!MoTW_Box || !*MoTW_Box)
-                        MoTW_Box = L"DefaultBox";
+                    Conf_AdjustUseCount(TRUE);
+                    __try {
+                        const WCHAR* MoTW_Box = Conf_Get(NULL, L"MarkOfTheWebBox", 0);
+                        if (!MoTW_Box || !*MoTW_Box)
+                            MoTW_Box = L"DefaultBox";
 
-                    box = (BOX*)-1; // when box not found cancel process
+                        box = (BOX*)-1; // when box not found cancel process
 
-                    ULONG MoTW_Box_len = (wcslen(MoTW_Box) + 1) * sizeof(WCHAR);
-                    FORCE_BOX* fbox = List_Head(&boxes);
-                    while (fbox) {
-                        if (fbox->ForceRulesEnabled &&
-                            MoTW_Box_len == fbox->box->name_len &&
-                            _wcsicmp(MoTW_Box, fbox->box->name) == 0) {
-                            box = fbox->box;
-                            break;
+                        ULONG MoTW_Box_len = (wcslen(MoTW_Box) + 1) * sizeof(WCHAR);
+                        FORCE_BOX* fbox = List_Head(&boxes);
+                        while (fbox) {
+                            if (fbox->ForceRulesEnabled &&
+                                MoTW_Box_len == fbox->box->name_len &&
+                                _wcsicmp(MoTW_Box, fbox->box->name) == 0) {
+                                box = fbox->box;
+                                break;
+                            }
+                            fbox = List_Next(fbox);
                         }
-                        fbox = List_Next(fbox);
+                    } __finally {
+                        Conf_AdjustUseCount(FALSE);
                     }
                 }
             }
@@ -1153,7 +1168,7 @@ _FX BOOLEAN Process_IsImmersiveProcess(
 
 static void Process_AddForceFoldersEx(
     LIST* Folders, const WCHAR* Setting, BOX *box, const WCHAR *section,
-    FORCE_ALERT_POOL *alert_pool)
+    FORCE_ALERT_POOL *alert_pool, CONF_EXPAND_CACHE *cache)
 {
     ULONG index2;
     const WCHAR *value;
@@ -1266,7 +1281,7 @@ static void Process_AddForceFoldersEx(
 
         if (wcschr(value, L'\\') != NULL) { // folder, full_path or path_pattern
 
-            expnd = Conf_Expand(expand_args, value, Setting);
+            expnd = Conf_ExpandWithCache(expand_args, value, Setting, cache);
 
             buf = NULL;
 
@@ -1394,7 +1409,7 @@ static void Process_AddForceFoldersEx(
 _FX void Process_AddForceFolders(
     LIST* Folders, const WCHAR* Setting, BOX *box, const WCHAR *section)
 {
-    Process_AddForceFoldersEx(Folders, Setting, box, section, NULL);
+    Process_AddForceFoldersEx(Folders, Setting, box, section, NULL, NULL);
 }
 
 
@@ -1812,7 +1827,7 @@ static BOOLEAN Process_RuntimeMatchAlertFolder(
 }
 
 static BOOLEAN Process_AddBreakoutEntries(
-    LIST *entries, const WCHAR *setting, BOX *box, const WCHAR *section)
+    LIST *entries, const WCHAR *setting, BOX *box, const WCHAR *section, CONF_EXPAND_CACHE *cache)
 {
     ULONG index;
     const WCHAR *value;
@@ -1886,7 +1901,7 @@ static BOOLEAN Process_AddBreakoutEntries(
         }
 
         if (wcschr(value, L'\\') != NULL) {
-            buf = Process_NormalizeBreakoutRulePath(box, value, setting, &buf_len);
+            buf = Process_NormalizeBreakoutRulePath(box, value, setting, &buf_len, cache);
         } else {
             buf_len = (ULONG)((wcslen(value) + 1) * sizeof(WCHAR));
             buf = Mem_Alloc(Driver_Pool, buf_len);
@@ -1971,11 +1986,14 @@ static BOOLEAN Process_AddBreakoutEntries(
 
 
 _FX void Process_CreateForceData(
-    LIST *boxes, const WCHAR *SidString, ULONG SessionId, FORCE_ALERT_POOL *alert_pool)
+    LIST *boxes, const WCHAR *SidString, ULONG SessionId, FORCE_ALERT_POOL *alert_pool,
+    const WCHAR *target_box_name)
 {
     ULONG index1;
     const WCHAR *section;
     FORCE_BOX *box;
+    CONF_EXPAND_CACHE cache = { 0 };
+    ULONG cache_index;
     
     //
     // scan list of boxes and create FORCE_BOX elements
@@ -1997,6 +2015,14 @@ _FX void Process_CreateForceData(
             break;
         ++index1;
 
+        // The parent probe matches one box; cross-box arbitration passes NULL.
+        // Keep full selected-box construction because failures compiling other rule
+        // families can select the legacy ForceChildren matcher.
+        // Skipping unrelated boxes intentionally prevents their allocation failures
+        // from suppressing this check, and changes allocation order and pressure.
+        if (target_box_name && _wcsicmp(section, target_box_name) != 0)
+            continue;
+
         if (! Conf_IsBoxEnabled(section, SidString, SessionId))
             continue;
 
@@ -2009,8 +2035,8 @@ _FX void Process_CreateForceData(
             break;
         }
 
-        box->box = Box_CreateEx(
-                        Driver_Pool, section, SidString, SessionId, TRUE);
+        box->box = Box_CreateExWithCache(
+                        Driver_Pool, section, SidString, SessionId, TRUE, &cache);
         if (! box->box) {
             Mem_Free(box, sizeof(FORCE_BOX));
             continue;
@@ -2047,35 +2073,35 @@ _FX void Process_CreateForceData(
         //
 
         if (box->ForceRulesEnabled)
-            Process_AddForceFolders(&box->ForceFolder, L"ForceFolder", box->box, section);
+            Process_AddForceFoldersEx(&box->ForceFolder, L"ForceFolder", box->box, section, NULL, &cache);
 
         //
         // scan list of ForceProcess settings for the box
         //
 
         if (box->ForceRulesEnabled)
-            Process_AddForceFolders(&box->ForceProcess, L"ForceProcess", box->box, section);
+            Process_AddForceFoldersEx(&box->ForceProcess, L"ForceProcess", box->box, section, NULL, &cache);
 
         //
         // scan list of ForceChildren settings for the box
         //
 
         if (box->ForceRulesEnabled)
-            Process_AddForceFolders(&box->ForceChildren, L"ForceChildren", box->box, section);
+            Process_AddForceFoldersEx(&box->ForceChildren, L"ForceChildren", box->box, section, NULL, &cache);
 
 		//
         // scan list of AlertFolder settings for the box
         //
 
         if (box->ForceRulesEnabled)
-            Process_AddForceFoldersEx(&box->AlertFolder, L"AlertFolder", box->box, section, alert_pool);
+            Process_AddForceFoldersEx(&box->AlertFolder, L"AlertFolder", box->box, section, alert_pool, &cache);
 
         //
         // scan list of AlertProcess settings for the box
         //
 
         if (box->ForceRulesEnabled)
-            Process_AddForceFoldersEx(&box->AlertProcess, L"AlertProcess", box->box, section, alert_pool);
+            Process_AddForceFoldersEx(&box->AlertProcess, L"AlertProcess", box->box, section, alert_pool, &cache);
 
         //
         // scan list of HostInjectProcess settings for the box
@@ -2089,11 +2115,11 @@ _FX void Process_CreateForceData(
         // into precompiled driver-local match lists
         //
 
-        if (!Process_AddBreakoutEntries(&box->BreakoutFolder, L"BreakoutFolder", box->box, section))
+        if (!Process_AddBreakoutEntries(&box->BreakoutFolder, L"BreakoutFolder", box->box, section, &cache))
             breakout_rules_complete = FALSE;
-        if (!Process_AddBreakoutEntries(&box->BreakoutProcess, L"BreakoutProcess", box->box, section))
+        if (!Process_AddBreakoutEntries(&box->BreakoutProcess, L"BreakoutProcess", box->box, section, &cache))
             breakout_rules_complete = FALSE;
-        if (!Process_AddBreakoutEntries(&box->BreakoutDocument, L"BreakoutDocument", box->box, section))
+        if (!Process_AddBreakoutEntries(&box->BreakoutDocument, L"BreakoutDocument", box->box, section, &cache))
             breakout_rules_complete = FALSE;
 
         {
@@ -2161,6 +2187,12 @@ _FX void Process_CreateForceData(
     }
 
     Conf_AdjustUseCount(FALSE);
+
+    // Expanded results own their storage; the raw snapshot never leaves this build.
+    for (cache_index = 0; cache_index < ConfCacheSourceCount; ++cache_index) {
+        if (cache.entries[cache_index].value)
+            Mem_Free(cache.entries[cache_index].value, cache.entries[cache_index].value_bytes);
+    }
 }
 
 
@@ -2724,7 +2756,7 @@ static BOOLEAN Process_ShouldReplaceForceCandidateBox(
 }
 
 _FX BOX *Process_CheckForceRules(
-    LIST *boxes, const WCHAR *name, const WCHAR *path, const WCHAR *docPath,
+    LIST *boxes, BOX *boxedCurDir, const WCHAR *name, const WCHAR *path, const WCHAR *docPath,
     const WCHAR *curDir, const WCHAR *forceFolderDocPath,
     BOOLEAN alert, ULONG *IsAlert,
     const WCHAR *ParentName, const WCHAR *ParentPath,
@@ -2741,76 +2773,93 @@ _FX BOX *Process_CheckForceRules(
     if (!boxes || !name || !*name || !path || !*path)
         return NULL;
 
-    if (Process_IsForceHomePath(path)) {
-        *IsAlert = 2;
-        return NULL;
-    }
-
     folder_scope_name = (ParentName && *ParentName) ? ParentName : name;
-    current_dir_home = Process_IsForceHomePath(curDir);
-    document_path_home = (!current_dir_home && Process_IsForceHomePath(forceFolderDocPath));
+    current_dir_home = FALSE;
+    document_path_home = FALSE;
 
-    box = List_Head(boxes);
-    while (box) {
-        BOOLEAN has_priority = FALSE;
-        LONG priority = -1;
-        BOOLEAN matched;
-
-        if (!box->ForceRulesEnabled) {
+    if (boxedCurDir) {
+        // The implicit CurDir force has no explicit priority.
+        box = List_Head(boxes);
+        while (box) {
+            if (box->box == boxedCurDir) {
+                Process_UpdateForceCandidate(
+                    box, TRUE, FALSE, -1, FALSE,
+                    FORCE_LEGACY_STAGE_CURRENT_FOLDER, 0);
+                break;
+            }
             box = List_Next(box);
-            continue;
+        }
+    } else {
+        if (Process_IsForceHomePath(path)) {
+            *IsAlert = 2;
+            return NULL;
         }
 
-        matched = Process_MatchForceFolderPath(
-            box, folder_scope_name, path, &has_priority, &priority);
-        Process_UpdateForceCandidate(
-            box, matched, has_priority, priority, FALSE,
-            FORCE_LEGACY_STAGE_IMAGE_FOLDER, 0);
+        current_dir_home = Process_IsForceHomePath(curDir);
+        document_path_home = (!current_dir_home && Process_IsForceHomePath(forceFolderDocPath));
 
-        has_priority = FALSE;
-        priority = -1;
-        matched = Process_RuntimeMatchForceProcess(
-            box, name, path, FALSE, &has_priority, &priority);
-        Process_UpdateForceCandidate(
-            box, matched, has_priority, priority, FALSE,
-            FORCE_LEGACY_STAGE_PROCESS, 0);
+        box = List_Head(boxes);
+        while (box) {
+            BOOLEAN has_priority = FALSE;
+            LONG priority = -1;
+            BOOLEAN matched;
 
-        if (ParentName && *ParentName && ParentPath && *ParentPath &&
-            _wcsicmp(name, L"SandMan.exe") != 0) {
+            if (!box->ForceRulesEnabled) {
+                box = List_Next(box);
+                continue;
+            }
+
+            matched = Process_MatchForceFolderPath(
+                box, folder_scope_name, path, &has_priority, &priority);
+            Process_UpdateForceCandidate(
+                box, matched, has_priority, priority, FALSE,
+                FORCE_LEGACY_STAGE_IMAGE_FOLDER, 0);
+
             has_priority = FALSE;
             priority = -1;
             matched = Process_RuntimeMatchForceProcess(
-                box, ParentName, ParentPath, TRUE, &has_priority, &priority);
-            Process_UpdateForceCandidate(
-                box, matched, has_priority, priority, TRUE,
-                FORCE_LEGACY_STAGE_PROCESS, 1);
-        }
-
-        if (curDir && *curDir && !current_dir_home) {
-            has_priority = FALSE;
-            priority = -1;
-            matched = Process_MatchForceFolderPath(
-                box, folder_scope_name, curDir, &has_priority, &priority);
+                box, name, path, FALSE, &has_priority, &priority);
             Process_UpdateForceCandidate(
                 box, matched, has_priority, priority, FALSE,
-                FORCE_LEGACY_STAGE_CURRENT_FOLDER, 0);
+                FORCE_LEGACY_STAGE_PROCESS, 0);
+
+            if (ParentName && *ParentName && ParentPath && *ParentPath &&
+                _wcsicmp(name, L"SandMan.exe") != 0) {
+                has_priority = FALSE;
+                priority = -1;
+                matched = Process_RuntimeMatchForceProcess(
+                    box, ParentName, ParentPath, TRUE, &has_priority, &priority);
+                Process_UpdateForceCandidate(
+                    box, matched, has_priority, priority, TRUE,
+                    FORCE_LEGACY_STAGE_PROCESS, 1);
+            }
+
+            if (curDir && *curDir && !current_dir_home) {
+                has_priority = FALSE;
+                priority = -1;
+                matched = Process_MatchForceFolderPath(
+                    box, folder_scope_name, curDir, &has_priority, &priority);
+                Process_UpdateForceCandidate(
+                    box, matched, has_priority, priority, FALSE,
+                    FORCE_LEGACY_STAGE_CURRENT_FOLDER, 0);
+            }
+
+            if (forceFolderDocPath && *forceFolderDocPath &&
+                !current_dir_home && !document_path_home) {
+                has_priority = FALSE;
+                priority = -1;
+                matched = Process_MatchForceFolderPath(
+                    box, folder_scope_name, forceFolderDocPath, &has_priority, &priority);
+                Process_UpdateForceCandidate(
+                    box, matched, has_priority, priority, FALSE,
+                    FORCE_LEGACY_STAGE_DOCUMENT_FOLDER, 0);
+            }
+
+            if (box->RuntimeEvaluationFailed)
+                return (BOX *)-1;
+
+            box = List_Next(box);
         }
-
-        if (forceFolderDocPath && *forceFolderDocPath &&
-            !current_dir_home && !document_path_home) {
-            has_priority = FALSE;
-            priority = -1;
-            matched = Process_MatchForceFolderPath(
-                box, folder_scope_name, forceFolderDocPath, &has_priority, &priority);
-            Process_UpdateForceCandidate(
-                box, matched, has_priority, priority, FALSE,
-                FORCE_LEGACY_STAGE_DOCUMENT_FOLDER, 0);
-        }
-
-        if (box->RuntimeEvaluationFailed)
-            return (BOX *)-1;
-
-        box = List_Next(box);
     }
 
     while (1) {
@@ -2945,6 +2994,19 @@ _FX BOX *Process_CheckForceRules(
         return candidate->box;
     }
 
+    if (boxedCurDir) {
+        // A later ordinary force-rule pass must not reuse the provisional candidate.
+        box = List_Head(boxes);
+        while (box) {
+            if (box->box == boxedCurDir) {
+                box->ForceCandidateMatched = FALSE;
+                box->ForceCandidateProcessed = FALSE;
+                break;
+            }
+            box = List_Next(box);
+        }
+    }
+
     if (current_dir_home || document_path_home)
         *IsAlert = 2;
 
@@ -3045,7 +3107,7 @@ _FX BOOLEAN Process_CheckForceProcessList(
 }
 
 static WCHAR* Process_NormalizeBreakoutRulePath(
-    BOX *box, const WCHAR *rule, const WCHAR *setting, ULONG *out_len)
+    BOX *box, const WCHAR *rule, const WCHAR *setting, ULONG *out_len, CONF_EXPAND_CACHE *cache)
 {
     WCHAR *expnd;
     WCHAR *tmp1;
@@ -3060,7 +3122,7 @@ static WCHAR* Process_NormalizeBreakoutRulePath(
         return buf;
     }
 
-    expnd = Conf_Expand(box->expand_args, rule, setting);
+    expnd = Conf_ExpandWithCache(box->expand_args, rule, setting, cache);
     if (!expnd)
         return NULL;
 
@@ -3917,7 +3979,7 @@ _FX BOOLEAN Process_MatchForceChildrenRule(
     if (!box || !box->sid || !parent_name || !*parent_name || !parent_path || !*parent_path)
         return FALSE;
 
-    Process_CreateForceData(&boxes, box->sid, box->session_id, &alert_pool);
+    Process_CreateForceData(&boxes, box->sid, box->session_id, &alert_pool, box->name);
 
     force_box = List_Head(&boxes);
     while (force_box) {

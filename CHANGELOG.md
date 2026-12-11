@@ -8,14 +8,15 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.19.2 / 5.74.2] - 2026-12-??
 
 ### Added
+- added a `DisableMitigationClearing=y` global setting as a fallback to stop the driver from relaxing a boxed process' mitigations (dynamic-code / CFG / signature level); off by default, so normal sandboxing (primary-token replacement) is unaffected
 - added shared log auto-scroll controls with pause/resume, including Notifications, and independent preferences for Sbie Messages and Recovery Log
 - added optional auto-scroll and Resume controls to the File Recovery window
 
 ### Changed
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
+- improved imbox handling with new hardened code from Major Privacy
 
 ### Fixed
-- fixed a local privilege/credential-coercion issue where the service opened a caller-supplied ImBox image path while running as SYSTEM; the image is now opened in the caller's context and only the handle is passed to ImBox, so a UNC path can no longer coerce machine-account NTLM authentication
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
 - improved Chromium-based application detection for renamed ELF DLLs and avoided unrelated DLL matches [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749)

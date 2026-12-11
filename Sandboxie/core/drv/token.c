@@ -1557,8 +1557,21 @@ _FX NTSTATUS Token_AssignPrimaryHandle(
     if (Driver_OsVersion >= DRIVER_WINDOWS_VISTA && Dyndata_Active) {
 
         ULONG Flags2_Offset = 0;                // EPROCESS.Flags2
-        ULONG SignatureLevel_Offset;        // EPROCESS.SignatureLevel
+        ULONG SignatureLevel_Offset = 0;    // EPROCESS.SignatureLevel
         ULONG MitigationFlags_Offset = 0;   // EPROCESS.MitigationFlags
+
+        //
+        // GlobalSettings DisableMitigationClearing=y lets an admin stop Sbie
+        // from relaxing a boxed process' mitigations (dynamic-code / CFG /
+        // signature level).  The offset-based EPROCESS writes below depend on
+        // correct dyndata offsets; this is a fallback for when those offsets
+        // are wrong, stale, or the relaxation is simply not wanted.  Modern
+        // Sandboxie does not require it to sandbox a process (the primary
+        // token is still swapped via Flags2_Offset below).  Default: off, so
+        // the historic behavior is preserved.
+        //
+        BOOLEAN DisableMitigationClearing =
+            Conf_Get_Boolean(NULL, L"DisableMitigationClearing", 0, FALSE);
 
 #ifdef _WIN64
 
@@ -1589,6 +1602,11 @@ _FX NTSTATUS Token_AssignPrimaryHandle(
         }
 
 #endif _WIN64
+
+        if (DisableMitigationClearing) {
+            SignatureLevel_Offset = 0;
+            MitigationFlags_Offset = 0;
+        }
 
         /*WCHAR msg[256];
 		swprintf(msg, L"BAM: Flags2_Offset=%d MitigationFlags_Offset=%d SignatureLevel_Offset=%d\n", Flags2_Offset, MitigationFlags_Offset, SignatureLevel_Offset);
@@ -1621,7 +1639,7 @@ _FX NTSTATUS Token_AssignPrimaryHandle(
             }
         }
         
-        if (Driver_OsBuild >= 15031) {
+        if (Driver_OsBuild >= 15031 && !DisableMitigationClearing) {
 
             PROCESS_INFO myProcessInfo;
             myProcessInfo.type = 2; //ProcessDynamicCodePolicy

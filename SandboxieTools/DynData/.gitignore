@@ -1,0 +1,11 @@
+# build output
+Debug/
+Release/
+Win32/
+x64/
+ARM64/
+*.user
+
+# runtime cache + generated output (publish the .inc to core/drv, not here)
+dyndata_cache/
+*.inc

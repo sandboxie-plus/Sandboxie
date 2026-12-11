@@ -30,6 +30,7 @@
 #include "core/svc/ServiceWire.h"
 #include "core/drv/api_defs.h"
 #include "msgs/msgs.h"
+#include "common/my_version.h"
 #include "common/str_util.h"
 
 //---------------------------------------------------------------------------
@@ -396,6 +397,35 @@ _FX BOOLEAN Proc_Init(void)
     NTSTATUS status;
 
     //Dll_ElectronWorkaround = Config_GetSettingsForImageName_bool(L"UseElectronWorkaround", FALSE);
+
+    //
+    // if launched by Start.exe as a boxed service, capture and clear the
+    // service-name environment variable so child processes cannot inherit it
+    //
+
+    if ((Dll_ProcessFlags & (SBIE_FLAG_PARENT_WAS_START_EXE |
+                             SBIE_FLAG_PROCESS_IS_START_EXE |
+                             SBIE_FLAG_IMAGE_FROM_SBIE_DIR)) == SBIE_FLAG_PARENT_WAS_START_EXE) {
+
+        static const WCHAR *ServiceName_EnvVar = ENV_VAR_PFX L"SERVICE_NAME";
+        ULONG name_len = GetEnvironmentVariableW(ServiceName_EnvVar, NULL, 0);
+        if (name_len) {
+            if (name_len > 1) {
+                WCHAR *svc_name = Dll_Alloc(name_len * sizeof(WCHAR));
+                if (GetEnvironmentVariableW(ServiceName_EnvVar, svc_name, name_len))
+                    Dll_BoxedServiceName = svc_name;
+                else
+                    Dll_Free(svc_name);
+            }
+            SetEnvironmentVariableW(ServiceName_EnvVar, NULL);
+
+            if (Dll_BoxedServiceName &&
+                Config_GetSettingsForImageName_bool(L"FakeServiceParent", TRUE)) {
+
+                Dll_ServicesProcessId = SysInfo_GetServicesProcessId();
+            }
+        }
+    }
 
     //
     // abort if we should not hook any process creation functions
@@ -3234,8 +3264,10 @@ _FX ULONG Proc_WaitForParentExit(void *DoExitProcess)
     ULONG len;
     PROCESS_BASIC_INFORMATION info;
     HANDLE hParentProcess;
+    P_NtQueryInformationProcess pNtQueryInformationProcess =
+        __sys_NtQueryInformationProcess ? __sys_NtQueryInformationProcess : NtQueryInformationProcess;
 
-    status = NtQueryInformationProcess(
+    status = pNtQueryInformationProcess(
         NtCurrentProcess(), ProcessBasicInformation,
         &info, sizeof(PROCESS_BASIC_INFORMATION), &len);
 
@@ -3321,7 +3353,15 @@ _FX NTSTATUS Proc_NtQueryInformationProcess(
     status = __sys_NtQueryInformationProcess(
         ProcessHandle, ProcessInformationClass, ProcessInformation, ProcessInformationLength, ReturnLength);
 
-    if ((ProcessInformationClass == ProcessImageFileName) && (NT_SUCCESS(status))) {    // caller requesting image file name?
+    if (Dll_ServicesProcessId && (ProcessInformationClass == ProcessBasicInformation) &&
+        NT_SUCCESS(status) && ProcessInformation &&
+        ProcessInformationLength >= sizeof(PROCESS_BASIC_INFORMATION)) {
+
+        PROCESS_BASIC_INFORMATION *pbi = (PROCESS_BASIC_INFORMATION *)ProcessInformation;
+        if (pbi->UniqueProcessId == (ULONG_PTR)Dll_ProcessId)
+            pbi->InheritedFromUniqueProcessId = Dll_ServicesProcessId;
+    }
+    else if ((ProcessInformationClass == ProcessImageFileName) && (NT_SUCCESS(status))) {    // caller requesting image file name?
         if (NT_SUCCESS(SbieApi_QueryProcess(ProcessHandle, NULL, NULL, NULL, NULL)))    // is process sandboxed?
         {
             WCHAR *TruePath, *CopyPath;

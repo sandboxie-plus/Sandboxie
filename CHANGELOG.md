@@ -23,6 +23,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed SBIE1242 monitor overflow when trace messages for very long paths were truncated
 - fixed DLL loading failures after accessing very long file names [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754)
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state
+- fixed sandboxed Windows services whose runtime checks for `services.exe` as parent process (such as Go, .NET, and Topshelf services) failing to start with Error 1069; configurable via `FakeServiceParent` [#3795](https://github.com/sandboxie-plus/Sandboxie/issues/3795) [#4095](https://github.com/sandboxie-plus/Sandboxie/issues/4095) [#4164](https://github.com/sandboxie-plus/Sandboxie/issues/4164)
 
 
 

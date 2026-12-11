@@ -15,6 +15,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 
 ### Fixed
+- fixed a local privilege/credential-coercion issue where the service opened a caller-supplied ImBox image path while running as SYSTEM; the image is now opened in the caller's context and only the handle is passed to ImBox, so a UNC path can no longer coerce machine-account NTLM authentication
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
 - improved Chromium-based application detection for renamed ELF DLLs and avoided unrelated DLL matches [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749)

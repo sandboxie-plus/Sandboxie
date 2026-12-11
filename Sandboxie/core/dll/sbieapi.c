@@ -1747,10 +1747,15 @@ _FX LONG SbieApi_MonitorPut2Ex(
     __declspec(align(8)) ULONG64 parms[API_NUM_ARGS];
     API_MONITOR_PUT2_ARGS *args = (API_MONITOR_PUT2_ARGS *)parms;
 
+    // Sbie_snwprintf returns -1 on truncation (buffer is still null terminated),
+    // callers pass that as an unsigned length
+    if (NameLen == (ULONG)-1 && Name)
+        NameLen = (ULONG)wcslen(Name);
+
     memset(parms, 0, sizeof(parms));
     args->func_code                 = API_MONITOR_PUT2;
     args->log_type.val              = Type;
-    args->log_len.val64             = NameLen * sizeof(WCHAR);
+    args->log_len.val64             = (ULONG64)NameLen * sizeof(WCHAR);
     args->log_ptr.val64             = (ULONG64)(ULONG_PTR)Name;
     args->check_object_exists.val64 = bCheckObjectExists;
     args->is_message.val64          = bIsMessage;

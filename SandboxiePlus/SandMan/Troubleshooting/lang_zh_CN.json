@@ -98,7 +98,7 @@
 
 "SBIE2189: Application is likely chromium based": "SBIE2189：应用程序可能基于 Chromium",
 "Application is likely chromium based but its image type is not set to chrome": "应用程序可能基于 Chromium，但其映像类型未设置为 chrome",
-"The Process \"%1\" is likely chromium based but its image type is not set to chrome, it is likely to fail. Do you want to set its ImageType setting to chrome for this box?": "进程“%1”可能基于 Chromium，但其映像类型未设置为 Chrome，因此可能无法正常运行。是否要将此沙盒的 ImageType 设置为 chrome？",
+"The Process \"%1\" is likely chromium based but its image type is not set to chrome, it is likely to fail. Do you want to set its ImageType setting to chrome for this box?": "进程“%1”可能基于 Chromium，但其映像类型未设置为 chrome，因此可能无法正常运行。是否要将此沙盒的 ImageType 设置为 chrome？",
 "Yes, add \"%1\" to Sandboxie.ini": "是的，将“%1”添加到 Sandboxie.ini",
 "No, report application to sbie devs": "否，向 Sandboxie 开发人员报告此应用程序",
 

@@ -130,6 +130,9 @@ protected:
 	QHash<QString, bool>		m_BoxExpandState;
 	QHash<QString, bool>		m_ProcessExpandState;
 	bool						m_HoldExpand;
+	bool						m_FilterActive;
+	QHash<QString, bool>		m_PreFilterExpandState;
+	QHash<QString, bool>		m_FilterExpandState;
 
 private:
 
@@ -155,6 +158,7 @@ private:
 
 	void					ChangeExpand(const QModelIndex& index, bool bExpand);
 	void					ApplyExpandState(bool bDefaultExpand, const QModelIndex& Parent = QModelIndex());
+	void					CaptureExpandState(QHash<QString, bool>& State, const QModelIndex& Parent = QModelIndex());
 	QString					GetExpandStateKey(const QModelIndex& ModelIndex) const;
 	QString					GetProcessExpandKey(const CBoxedProcessPtr& pProcess) const;
 	void					SaveBoxExpandState();

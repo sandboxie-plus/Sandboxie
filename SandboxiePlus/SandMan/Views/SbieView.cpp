@@ -33,6 +33,7 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 	this->setLayout(m_pMainLayout);
 
 	m_HoldExpand = false;
+	m_FilterActive = false;
 	m_MoveBatchPending = false;
 	m_MoveBatchChanged = false;
 
@@ -116,10 +117,42 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 	m_pMainLayout->addWidget(m_pSbieTree);
 	// 
 
-	CFinder* pFinder = new CFinder(m_pSortProxy, this);
+	CFinder* pFinder = new CFinder(NULL, this);
+	pFinder->SetModel(m_pSortProxy);
 	m_pMainLayout->addWidget(pFinder);
 	pFinder->SetTree(m_pSbieTree);
-	QObject::connect(pFinder, SIGNAL(SetFilter(const QRegularExpression&, int, int)), this, SLOT(UpdateColapsed()));
+	connect(pFinder, &CFinder::SetFilter, this, [this, pFinder](QRegularExpression RegExp, int Options, int Column) {
+		// A pending Finder timer can emit search text after the bar is closed.
+		if (!pFinder->isVisible()) {
+			RegExp = QRegularExpression();
+			Options = 0;
+		}
+		// Finder represents empty wildcard text as ".*.*" after its clear signal.
+		const bool bFilter = !(Options & CFinder::eHighLight) && !RegExp.pattern().isEmpty()
+			&& ((Options & CFinder::eRegExp) || RegExp.pattern() != ".*.*");
+		const bool bRestore = m_FilterActive && !bFilter;
+		if (m_FilterActive)
+			CaptureExpandState(m_FilterExpandState);
+		else if (bFilter) {
+			m_PreFilterExpandState.clear();
+			CaptureExpandState(m_PreFilterExpandState);
+			m_FilterExpandState.clear();
+		}
+
+		m_FilterActive = bFilter;
+		if (!bFilter && !(Options & CFinder::eHighLight))
+			RegExp = QRegularExpression();
+		m_HoldExpand = true;
+		static_cast<CSortFilterProxyModel*>(m_pSortProxy)->SetFilter(RegExp, Options, Column);
+		if (bRestore) {
+			ApplyExpandState(theGUI->IsAutoExpand());
+			m_PreFilterExpandState.clear();
+			m_FilterExpandState.clear();
+		}
+		else if (bFilter)
+			UpdateColapsed();
+		m_HoldExpand = false;
+	});
 
 
 	connect(m_pSbieModel, SIGNAL(ToolTipCallback(const QVariant&, QString&)), this, SLOT(OnToolTipCallback(const QVariant&, QString&)), Qt::DirectConnection);
@@ -543,12 +576,22 @@ void CSbieView::Refresh()
 {
 	NormalizeGroups();
 
+	if (m_FilterActive)
+		CaptureExpandState(m_FilterExpandState);
 	QList<QVariant> Added = m_pSbieModel->Sync(theAPI->GetAllBoxes(), m_Groups, theGUI->IsShowHidden());
 
-	if (!Added.isEmpty())
+	if (!Added.isEmpty() || m_FilterActive)
 		QTimer::singleShot(10, this, [this, Added]() {
 			bool bAutoExpand = theGUI->IsAutoExpand();
 			bool bLegacyAutoExpand = theConf->GetBool("Options/LegacyAutoExpandTree", false);
+
+			// Filtered ancestors may become visible without being added to the source model.
+			if (m_FilterActive) {
+				m_HoldExpand = true;
+				ApplyExpandState(true);
+				m_HoldExpand = false;
+				return;
+			}
 
 			foreach(const QVariant ID, Added) {
 
@@ -2855,6 +2898,12 @@ void CSbieView::ChangeExpand(const QModelIndex& index, bool bExpand)
 		return;
 
 	QModelIndex ModelIndex = m_pSortProxy->mapToSource(index);
+	if (m_FilterActive) {
+		QString Key = GetExpandStateKey(ModelIndex);
+		if (!Key.isEmpty())
+			m_FilterExpandState.insert(Key, bExpand);
+		return;
+	}
 
 	if (m_pSbieModel->GetType(ModelIndex) == CSbieModel::eProcess) {
 		QString Key = GetProcessExpandKey(m_pSbieModel->GetProcess(ModelIndex));
@@ -2912,20 +2961,41 @@ void CSbieView::SetAutoExpand(bool bExpand, bool bLegacy)
 
 void CSbieView::ApplyExpandState(bool bDefaultExpand, const QModelIndex& Parent)
 {
+	const bool bBoxDefaultExpand = bDefaultExpand || theConf->GetBool("Options/LegacyAutoExpandTree", false);
 	for (int Row = 0; Row < m_pSortProxy->rowCount(Parent); ++Row) {
 		QModelIndex Index = m_pSortProxy->index(Row, 0, Parent);
 		QModelIndex ModelIndex = m_pSortProxy->mapToSource(Index);
 
+		QString StateKey = GetExpandStateKey(ModelIndex);
 		bool bExpand;
-		if (m_pSbieModel->GetType(ModelIndex) == CSbieModel::eProcess) {
+		if (m_FilterActive)
+			bExpand = m_FilterExpandState.value(StateKey, true);
+		else if (m_PreFilterExpandState.contains(StateKey))
+			bExpand = m_PreFilterExpandState.value(StateKey);
+		else if (m_pSbieModel->GetType(ModelIndex) == CSbieModel::eProcess) {
 			QString Key = GetProcessExpandKey(m_pSbieModel->GetProcess(ModelIndex));
 			bExpand = m_ProcessExpandState.value(Key, bDefaultExpand);
 		}
 		else
-			bExpand = m_BoxExpandState.value(GetExpandStateKey(ModelIndex), bDefaultExpand);
+			bExpand = m_BoxExpandState.value(StateKey, bBoxDefaultExpand);
 
 		m_pSbieTree->setExpanded(Index, bExpand);
+		if (m_FilterActive && !StateKey.isEmpty() && m_pSortProxy->rowCount(Index) > 0)
+			m_FilterExpandState.insert(StateKey, bExpand);
 		ApplyExpandState(bDefaultExpand, Index);
+	}
+}
+
+void CSbieView::CaptureExpandState(QHash<QString, bool>& State, const QModelIndex& Parent)
+{
+	for (int Row = 0; Row < m_pSortProxy->rowCount(Parent); ++Row) {
+		QModelIndex Index = m_pSortProxy->index(Row, 0, Parent);
+		if (m_pSortProxy->rowCount(Index) == 0)
+			continue;
+		QString Key = GetExpandStateKey(m_pSortProxy->mapToSource(Index));
+		if (!Key.isEmpty())
+			State.insert(Key, m_pSbieTree->isExpanded(Index));
+		CaptureExpandState(State, Index);
 	}
 }
 
@@ -3017,7 +3087,7 @@ void CSbieView::CleanupProcessExpandState()
 
 void CSbieView::UpdateColapsed()
 {
-	if (!theConf->GetBool("Options/LegacyAutoExpandTree", false)) {
+	if (m_FilterActive || !theConf->GetBool("Options/LegacyAutoExpandTree", false)) {
 		m_HoldExpand = true;
 		ApplyExpandState(theGUI->IsAutoExpand());
 		m_HoldExpand = false;

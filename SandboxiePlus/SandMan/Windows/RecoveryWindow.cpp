@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "RecoveryWindow.h"
+#include "../Views/LogAutoScroll.h"
 #include "SandMan.h"
 #include "../MiscHelpers/Common/Settings.h"
 #include "../MiscHelpers/Common/TreeItemModel.h"
@@ -488,6 +489,17 @@ CRecoveryWindow::CRecoveryWindow(const CSandBoxPtr& pBox, bool bImmediate, QWidg
 	ui.treeFiles->setSortingEnabled(true);
 	//ui.treeFiles->setUniformRowHeights(true);
 
+	QMenu* pScrollMenu = new QMenu(ui.treeFiles);
+	m_pAutoScroll = new CLogAutoScroll(ui.treeFiles, pScrollMenu,
+		theConf->GetBool("Options/FileRecoveryAutoScroll", true), CSandMan::GetIcon("Down"));
+	connect(m_pAutoScroll->GetAction(), &QAction::toggled, m_pAutoScroll, [](bool bEnabled) {
+		theConf->SetValue("Options/FileRecoveryAutoScroll", bEnabled);
+	});
+	ui.treeFiles->setContextMenuPolicy(Qt::CustomContextMenu);
+	connect(ui.treeFiles, &QWidget::customContextMenuRequested, pScrollMenu, [this, pScrollMenu](const QPoint& Pos) {
+		pScrollMenu->exec(ui.treeFiles->viewport()->mapToGlobal(Pos));
+	});
+
 	CFinder* pFinder = new CFinder(m_pSortProxy, this);
 	ui.gridLayout->addWidget(pFinder, 3, 0, 1, 5);
 	pFinder->SetTree(ui.treeFiles);
@@ -607,8 +619,15 @@ void CRecoveryWindow::OnAddFolder()
 
 	FindFiles(Folder);
 
+	const bool bHasFiles = m_pFileModel->rowCount() != 0;
+	const bool bFollowTail = bHasFiles && m_pAutoScroll->ShouldFollow();
+	const bool bAutoScroll = ui.treeFiles->hasAutoScroll();
+	if (bHasFiles)
+		ui.treeFiles->setAutoScroll(false);
 	m_pFileModel->Sync(m_FileMap);
 	ui.treeFiles->expandAll();
+	ui.treeFiles->setAutoScroll(bAutoScroll);
+	m_pAutoScroll->Follow(bFollowTail);
 }
 
 void CRecoveryWindow::OnTargetChanged()
@@ -841,12 +860,20 @@ int CRecoveryWindow::FindFiles()
 	if (m_bImmediate && m_FileMap.isEmpty())
 		this->close();
 
+	const bool bHasFiles = m_pFileModel->rowCount() != 0;
+	const bool bFollowTail = bHasFiles && m_pAutoScroll->ShouldFollow();
+	const bool bAutoScroll = ui.treeFiles->hasAutoScroll();
+	// Keep initial selection visible, but do not let later selection updates override a paused view.
+	if (bHasFiles)
+		ui.treeFiles->setAutoScroll(false);
 	m_pFileModel->Sync(m_FileMap);
 	ui.treeFiles->expandAll();
 	UpdateShowIgnoredState();
 	
 	if(m_bImmediate)
 		SelectFiles();
+	ui.treeFiles->setAutoScroll(bAutoScroll);
+	m_pAutoScroll->Follow(bFollowTail);
 
 	return Count;
 }

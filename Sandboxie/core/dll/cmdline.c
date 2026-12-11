@@ -1307,7 +1307,7 @@ static void CmdLine_SortRules(CMD_RULE* rules, ULONG count)
 }
 
 static BOOLEAN CmdLine_AddChromiumFlags(
-    CMD_RULE* rules, ULONG* count, const WCHAR* command_line)
+    CMD_RULE* rules, ULONG* count)
 {
     WCHAR flags[CONF_LINE_LEN];
     WCHAR* storage;
@@ -1315,7 +1315,6 @@ static BOOLEAN CmdLine_AddChromiumFlags(
     NTSTATUS status;
 
     if (Dll_ImageType != DLL_IMAGE_GOOGLE_CHROME ||
-            wcsstr(command_line, L" --type=") ||
             *count >= CMDLINE_MAX_RULES)
         return TRUE;
 
@@ -1338,7 +1337,16 @@ static BOOLEAN CmdLine_AddChromiumFlags(
     rule->case_sensitive = TRUE;
     rule->position = CMD_ADD_START;
     rule->order = 400;
+
+    // Legacy CustomChromiumFlags inserts flags without duplicate checks.
     rule->duplicate_allow = TRUE;
+
+    // Detect Chromium subprocesses using the original arguments,
+    // regardless of changes made by earlier command-line rules.
+    rule->condition_input = TRUE;
+    rule->skips[rule->skip_count].kind = CMD_CONDITION_ARGUMENT;
+    rule->skips[rule->skip_count++].value = L"--type=*";
+
     return TRUE;
 }
 
@@ -1419,7 +1427,7 @@ BOOLEAN CmdLine_Build(
     memset(rules, 0, CMDLINE_MAX_RULES * sizeof(*rules));
     memset(planned, 0, CMDLINE_MAX_RULES * sizeof(*planned));
 
-    if (!CmdLine_AddChromiumFlags(rules, &count, process_parms->CommandLine.Buffer))
+    if (!CmdLine_AddChromiumFlags(rules, &count))
         goto finish;
 
     while (source < 2) {

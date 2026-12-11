@@ -17,6 +17,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
+- improved Chromium-based application detection for renamed ELF DLLs and avoided unrelated DLL matches [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749)
 - fixed SBIE1242 monitor overflow when trace messages for very long paths were truncated
 - fixed DLL loading failures after accessing very long file names [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754)
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state

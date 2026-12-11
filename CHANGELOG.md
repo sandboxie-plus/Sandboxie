@@ -23,6 +23,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed SBIE1242 monitor overflow when trace messages for very long paths were truncated
 - fixed DLL loading failures after accessing very long file names [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754)
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state
+- fixed outdated dynamic driver offsets for Windows 11 24H2 / Server 2025 (build 26040+) on x64 and ARM64, so the best-effort process-mitigation relaxation targets the correct `EPROCESS` SignatureLevel/MitigationFlags fields instead of stale ones; also raised the latest-known Windows 11 build to 29704 [#5781](https://github.com/sandboxie-plus/Sandboxie/issues/5781)
 
 
 

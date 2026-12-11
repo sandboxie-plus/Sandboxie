@@ -6,6 +6,7 @@ x64/
 ARM64/
 *.user
 
-# runtime cache + generated output (publish the .inc to core/drv, not here)
+# runtime cache + generated output (dyndata_base.inc IS committed; the
+# generated table is published to core/drv, not kept here)
 dyndata_cache/
-*.inc
+dyndata_offsets.inc

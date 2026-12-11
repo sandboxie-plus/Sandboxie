@@ -17,6 +17,7 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include <algorithm>
 #include <dia2.h>
 #include "pdb.h"
 
@@ -130,6 +131,29 @@ long DiaPdb::FindMember(IDiaSymbol* udt, const wchar_t* member)
     }
     en->Release();
     return result;
+}
+
+std::vector<std::pair<long, std::wstring>> DiaPdb::Members(const wchar_t* structName)
+{
+    std::vector<std::pair<long, std::wstring>> out;
+    IDiaSymbol* udt = FindUdt(structName);
+    if (!udt) return out;
+    IDiaEnumSymbols* en = nullptr;
+    if (SUCCEEDED(udt->findChildren(SymTagData, NULL, nsNone, &en)) && en) {
+        IDiaSymbol* sym = nullptr; ULONG got = 0;
+        while (SUCCEEDED(en->Next(1, &sym, &got)) && got == 1) {
+            LONG off = 0; BSTR name = nullptr;
+            if (SUCCEEDED(sym->get_offset(&off)) && SUCCEEDED(sym->get_name(&name)) && name) {
+                out.push_back({ (long)off, std::wstring(name) });
+                SysFreeString(name);
+            }
+            sym->Release(); sym = nullptr;
+        }
+        en->Release();
+    }
+    udt->Release();
+    std::stable_sort(out.begin(), out.end(), [](const std::pair<long, std::wstring>& a, const std::pair<long, std::wstring>& b) { return a.first < b.first; });
+    return out;
 }
 
 long DiaPdb::MemberOffset(const wchar_t* structName, const wchar_t* memberNames)

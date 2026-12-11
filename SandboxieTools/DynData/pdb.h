@@ -20,6 +20,7 @@
 
 #include <string>
 #include <vector>
+#include <utility>
 
 struct IDiaDataSource;
 struct IDiaSession;
@@ -37,6 +38,10 @@ public:
     // unit's byte offset).  memberName may be a '|'-separated list of
     // alternatives; the first that resolves wins.  Returns -1 if none found.
     long MemberOffset(const wchar_t* structName, const wchar_t* memberNames);
+
+    // All direct data members of structName as {byteOffset, name}, sorted by
+    // offset.  Empty if the UDT is not found.
+    std::vector<std::pair<long, std::wstring>> Members(const wchar_t* structName);
 
 private:
     IDiaDataSource* m_source = nullptr;

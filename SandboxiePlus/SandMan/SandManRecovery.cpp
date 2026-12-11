@@ -300,10 +300,13 @@ void CSandMan::RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam,
 void CSandMan::AddFileRecovered(const QString& BoxName, const QString& FilePath)
 {
 	CPanelWidgetEx* pRecoveryLog = m_pRecoveryLog;
+	CLogAutoScroll* pAutoScroll = m_pRecoveryAutoScroll;
 	if (pRecoveryLog == NULL) {
 		pRecoveryLog = m_pRecoveryLogWnd->m_pRecoveryLog;
 		if (!pRecoveryLog) return;
+		pAutoScroll = m_pRecoveryLogWnd->m_pAutoScroll;
 	}
+	const bool bFollowTail = pAutoScroll->ShouldFollow();
 
 	QTreeWidgetItem* pItem = new QTreeWidgetItem(); // Time|Box|FilePath
 	pItem->setText(0, QDateTime::currentDateTime().toString("dd.MM.yyyy hh:mm:ss.zzz"));
@@ -315,7 +318,7 @@ void CSandMan::AddFileRecovered(const QString& BoxName, const QString& FilePath)
 	pItem->setText(2, FilePath);
 	pRecoveryLog->GetTree()->addTopLevelItem(pItem);
 
-	pRecoveryLog->GetView()->verticalScrollBar()->setValue(pRecoveryLog->GetView()->verticalScrollBar()->maximum());
+	pAutoScroll->Follow(bFollowTail);
 }
 
 void CSandMan::OnFileRecovered(const QString& BoxName, const QString& FilePath, const QString& BoxPath)
@@ -357,6 +360,12 @@ CRecoveryLogWnd::CRecoveryLogWnd(QWidget *parent)
 
 	//m_pRecoveryLog->GetView()->setItemDelegate(theGUI->GetItemDelegate());
 	((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setHeaderLabels(tr("Time|Box Name|File Path").split("|"));
+
+	m_pAutoScroll = new CLogAutoScroll(m_pRecoveryLog->GetView(), m_pRecoveryLog->GetMenu(),
+		theConf->GetBool("Options/RecoveryAutoScroll", true), CSandMan::GetIcon("Down"));
+	connect(m_pAutoScroll->GetAction(), &QAction::toggled, m_pAutoScroll, [](bool bEnabled) {
+		theConf->SetValue("Options/RecoveryAutoScroll", bEnabled);
+	});
 
 	QAction* pAction = new QAction(tr("Cleanup Recovery Log"));
 	connect(pAction, SIGNAL(triggered()), m_pRecoveryLog->GetTree(), SLOT(clear()));

@@ -8,7 +8,7 @@
 #include "../../MiscHelpers/Common/SortFilterProxyModel.h"
 #include "StackView.h"
 
-class QToolButton;
+class CLogAutoScroll;
 
 
 class CTraceTree : public CPanelView
@@ -45,7 +45,6 @@ protected:
 	QTreeViewEx*		m_pTreeList;
 	CStackView*			m_pStackView;
 
-	QAction*			m_pAutoScroll;
 	//QRegularExpression	m_FilterExp;
 	QString				m_FilterExp;
 	bool				m_bHighLight;
@@ -96,11 +95,7 @@ private slots:
 	void				SaveToFile();
 
 protected:
-	bool				eventFilter(QObject* source, QEvent* event) override;
 	void				timerEvent(QTimerEvent* pEvent);
-	bool				IsTraceAtBottom() const;
-	void				PositionAutoScrollIndicator();
-	void				UpdateAutoScrollIndicator();
 	int					m_uTimerID;
 
 	static void			SaveToFileAsync(const CSbieProgressPtr& pProgress, QVector<CTraceEntryPtr> ResourceLog, QIODevice* pFile);
@@ -141,7 +136,7 @@ protected:
 	QComboBox*			m_pTraceStatus;
 	QAction*			m_pAllBoxes;
 	QAction*			m_pShowStack;
-	QToolButton*		m_pResumeAutoScroll;
+	CLogAutoScroll*		m_pAutoScroll;
 	QAction*			m_pSaveToFile;
 
 	QWidget*			m_pView;

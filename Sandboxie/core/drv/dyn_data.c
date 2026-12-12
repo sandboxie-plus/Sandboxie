@@ -34,7 +34,7 @@ const wchar_t Parameters[] = L"\\Parameters";
 #define IMAGE_FILE_MACHINE_ARM64             0xAA64  // ARM64 Little-Endian
 #endif
 
-#define WIN11_LATEST    29634 // <----- latest windows 11
+#define WIN11_LATEST    29704 // <----- latest windows 11
 #define SVR2025         26040
 #define WIN11_FIRST     22000
 #define SVR2022         20348
@@ -116,8 +116,8 @@ _FX NTSTATUS Dyndata_InitDefault(PSBIE_DYNDATA* pDefault, ULONG* pDefaultSize)
     Data->UserAndGroupCount_offset = 0x7c;
 
     Data->Flags2_offset = 0x1E0;
-    Data->MitigationFlags_offset = 0xA90;
-    Data->SignatureLevel_offset = 0x938;
+    Data->MitigationFlags_offset = 0x810;
+    Data->SignatureLevel_offset = 0x6B8;
 
     Data->ServiceTable_offset = -1;
     //
@@ -192,8 +192,8 @@ _FX NTSTATUS Dyndata_InitDefault(PSBIE_DYNDATA* pDefault, ULONG* pDefaultSize)
     Data->UserAndGroupCount_offset = 0x7c;
 
     Data->Flags2_offset = 0x1F0;
-    Data->MitigationFlags_offset = 0x9d0;
-    Data->SignatureLevel_offset = 0x878;
+    Data->MitigationFlags_offset = 0x750;
+    Data->SignatureLevel_offset = 0x5F8;
 
     Data->TrapFrame_offset = 0x90;
 
@@ -352,7 +352,7 @@ _FX NTSTATUS Dyndata_InitDefault(PSBIE_DYNDATA* pDefault, ULONG* pDefaultSize)
 
     Data->Clipboard_offset = 0x60;
 
-    Data->ImpersonationData_offset = 0x668;
+    Data->ImpersonationData_offset = 0x670;
 
     Data->RestrictedSidCount_offset = 0x80;
     Data->RestrictedSids_offset = 0xA0;

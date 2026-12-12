@@ -830,7 +830,7 @@ void CSandMan::OnBoxMenuHover(QAction* action)
 
 	QString Name = Str.mid(4);
 	static QPointer<QAction> pPrev = NULL;
-	if (pPrev.data() != action) {
+	if (pPrev.data() != action || !pBoxView->IsMenuForBox(Name)) {
 		if (!pPrev.isNull()) {
 			if (pPrev->menu())
 				pPrev->menu()->close();

@@ -112,6 +112,8 @@ BOOLEAN Dll_ChromeSandbox = FALSE;
 BOOLEAN Dll_FirstProcessInBox = FALSE;
 BOOLEAN Dll_CompartmentMode = FALSE;
 BOOLEAN Dll_AlternateIpcNaming = FALSE;
+ULONG_PTR Dll_ServicesProcessId = 0;
+WCHAR * volatile Dll_BoxedServiceName = NULL;
 
 ULONG Dll_ImageType = DLL_IMAGE_UNSPECIFIED;
 

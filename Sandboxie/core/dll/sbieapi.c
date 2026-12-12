@@ -118,15 +118,21 @@ _FX NTSTATUS SbieApi_Ioctl(ULONG64 *parms)
 
     if (SbieApi_DeviceHandle == INVALID_HANDLE_VALUE) {
 
+        HANDLE handle;
         RtlInitUnicodeString(&uni, API_DEVICE_NAME);
         InitializeObjectAttributes(
             &objattrs, &uni, OBJ_CASE_INSENSITIVE, NULL, NULL);
 
         status = NtOpenFile(
-            &SbieApi_DeviceHandle, FILE_GENERIC_READ, &objattrs,
+            &handle, FILE_GENERIC_READ, &objattrs,
             &MyIoStatusBlock,
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
             0);
+
+        if (status == STATUS_SUCCESS &&
+                InterlockedCompareExchangePointer(&SbieApi_DeviceHandle, handle,
+                    INVALID_HANDLE_VALUE) != INVALID_HANDLE_VALUE)
+            NtClose(handle);
 
         if (status == STATUS_OBJECT_NAME_NOT_FOUND ||
             status == STATUS_NO_SUCH_DEVICE)
@@ -135,11 +141,7 @@ _FX NTSTATUS SbieApi_Ioctl(ULONG64 *parms)
     } else
         status = STATUS_SUCCESS;
 
-    if (status != STATUS_SUCCESS) {
-
-        SbieApi_DeviceHandle = INVALID_HANDLE_VALUE;
-
-    } else {
+    if (status == STATUS_SUCCESS) {
 
         //
         // note that all requests are synchronous which means

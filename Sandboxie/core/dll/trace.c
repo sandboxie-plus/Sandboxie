@@ -437,6 +437,8 @@ VOID InstrumentationTrace(ULONG_PTR ReturnAddress, NTSTATUS ReturnStatus)
                 NtFunction == MatchFunction ? "" : "(?)",
                 '\0',
                 ReturnStatus);
+            if (len == (ULONG)-1)
+                len = 127; // truncated, the string embeds a '\0' so wcslen cannot be used
             SbieApi_MonitorPut2Ex(MONITOR_SYSCALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
 
             //DbgPrint("[TRACKING] %s Called\n", FunctionName ? FunctionName : "Unknown Function");

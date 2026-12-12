@@ -22,6 +22,7 @@ class CSbieTemplatesEx;
 class CMcpServer;
 class CMcpSessionWindow;
 class CTraceView;
+class CLogAutoScroll;
 class CScriptManager;
 class CAddonManager;
 class QLineEdit;
@@ -459,8 +460,10 @@ private:
 
 	QTabWidget*			m_pLogTabs;
 	CPanelWidgetEx*		m_pMessageLog;
+	CLogAutoScroll*		m_pMessageAutoScroll;
 	CTraceView*			m_pTraceView;
 	CPanelWidgetEx*		m_pRecoveryLog;
+	CLogAutoScroll*		m_pRecoveryAutoScroll;
 	class CRecoveryLogWnd* m_pRecoveryLogWnd;
 
 	QMenuBar*			m_pMenuBar;
@@ -586,6 +589,15 @@ private:
 	bool				m_StartMenuUpdatePending;
 	quint64				m_LastCheckInternetMs;
 	bool				m_bHasInternet;
+
+	quint64				m_LastReloadBoxesMs;
+	quint64				m_LastUpdateProcessesMs;
+	quint64				m_LastImBoxQueryMs;
+	quint64				m_LastForceProcessDisabledMs;
+	quint64				m_LastMonitoringStatusMs;
+	quint64				m_LastImageMountRefreshMs;
+	bool				m_bForceProcessDisabledCached;
+	bool				m_bMonitoringCached;
 public:
 	QMap<QString, QPair<QString, QIcon>> m_TrayIconCache; // boxName -> (configKey, icon)
 	bool				m_ThemeUpdatePending;
@@ -625,6 +637,7 @@ protected:
 	void		closeEvent(QCloseEvent *e);
 
 	CPanelWidgetEx* m_pRecoveryLog;
+	CLogAutoScroll* m_pAutoScroll;
 };
 
 #include <QStyledItemDelegate>

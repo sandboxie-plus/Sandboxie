@@ -41,6 +41,14 @@
 struct BOX_MOUNT;
 struct BOX_ROOT;
 
+//
+// How a caller-supplied folder path should be access-checked when SbieSvc
+// (running as SYSTEM) creates it.  Creating it on the raw SYSTEM token is a
+// confused-deputy: a non-admin who controls the path (an ImBox pipe field, or
+// a box's FileRootPath in the attacker-writable ini) could have SYSTEM create
+// a world-writable directory anywhere and plant a phantom DLL.  Impersonate so
+// the create can only land where the requesting user could put it themselves.
+//
 enum EFolderImp
 {
     eImpNone = 0,       // create as SYSTEM (path is service-chosen, e.g. inside the mounted disk)
@@ -81,13 +89,18 @@ protected:
     std::wstring GetImageFileName(const WCHAR* file_root);
     std::wstring GetProxyName(const std::wstring& ImageFile);
 
+    static bool BeginImpersonation(EFolderImp Imp, ULONG session_id, HANDLE* phToken, bool* pImpersonating);
+    static void EndImpersonation(HANDLE hToken, bool impersonating);
+
     HANDLE OpenOrCreateNtFolder(const WCHAR* NtPath, EFolderImp Imp = eImpNone, ULONG session_id = -1);
+    HANDLE OpenImageFile(const std::wstring& ImageFile, ACCESS_MASK DesiredAccess, bool bCreate, EFolderImp Imp, ULONG session_id, bool* pbCreated = NULL);
+    bool CheckImageAccess(const std::wstring& ImageFile, EFolderImp Imp, ULONG session_id);
 
     int CreateJunction(const std::wstring& TargetNtPath, const std::wstring& FileRootPath, ULONG session_id, EFolderImp Imp = eImpNone);
     bool RemoveJunction(const std::wstring& FileRootPath, ULONG session_id);
 
     std::shared_ptr<BOX_MOUNT> FindImDisk(const std::wstring& ImageFile, ULONG session_id);
-    std::shared_ptr<BOX_MOUNT> MountImDisk(const std::wstring& ImageFile, const wchar_t* pPassword, ULONG64 sizeKb, ULONG session_id, const wchar_t* drvLetter = NULL, ULONG DeviceNumber = 0);
+    std::shared_ptr<BOX_MOUNT> MountImDisk(const std::wstring& ImageFile, const wchar_t* pPassword, ULONG64 sizeKb, ULONG session_id, const wchar_t* drvLetter = NULL, ULONG DeviceNumber = 0, HANDLE hImage = NULL);
     static bool TryUnmountImDisk(const std::wstring& Device, HANDLE hProcess, int iMode = 0);
     static bool UnmountImDisk(const std::wstring& Device, HANDLE hProcess);
     bool UnmountImDiskLocked(const std::shared_ptr<BOX_MOUNT>& pToUnMount, ULONG session_id);

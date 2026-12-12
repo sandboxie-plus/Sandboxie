@@ -353,7 +353,12 @@ QString CSandBox::Expand(const QString& Value)
 
 QMap<QString, SBoxSnapshot> CSandBox::GetSnapshots(QString* pCurrent, QString* pDefault) const
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	return GetSnapshots(m_FilePath, pCurrent, pDefault);
+}
+
+QMap<QString, SBoxSnapshot> CSandBox::GetSnapshots(const QString& FileRoot, QString* pCurrent, QString* pDefault)
+{
+	QSettings ini(FileRoot + "\\Snapshots.ini", QSettings::IniFormat);
 
 	QMap<QString, SBoxSnapshot> Snapshots;
 

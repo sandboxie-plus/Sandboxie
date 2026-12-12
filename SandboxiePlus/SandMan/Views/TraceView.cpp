@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TraceView.h"
+#include "LogAutoScroll.h"
 #include "..\SandMan.h"
 #include "..\AddonManager.h"
 #include "../QSbieAPI/SbieAPI.h"
@@ -9,11 +10,8 @@
 #include "..\..\MiscHelpers\Common\CheckableComboBox.h"
 #include "SbieView.h"
 #include <QtConcurrent>
-#include <QEvent>
 #include <QMessageBox>
 #include <QPushButton>
-#include <QScrollBar>
-#include <QToolButton>
 
 //class CTraceFilterProxyModel : public CSortFilterProxyModel
 //{
@@ -333,39 +331,8 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 	m_pTrace = new CTraceTree(this);
 	m_pTrace->m_pTraceModel->SetTree(m_pTraceTree->isChecked());
 
-	m_pTrace->m_pAutoScroll = new QAction(tr("Auto Scroll"));
-	m_pTrace->m_pAutoScroll->setCheckable(true);
-	m_pTrace->m_pAutoScroll->setChecked(theConf->GetBool("Options/TraceAutoScroll"));
-	m_pTrace->GetMenu()->insertAction(m_pTrace->GetMenu()->actions()[0], m_pTrace->m_pAutoScroll);
-
-	QWidget* pTraceViewport = m_pTrace->m_pTreeList->viewport();
-	m_pResumeAutoScroll = new QToolButton(pTraceViewport);
-	m_pResumeAutoScroll->setIcon(CSandMan::GetIcon("Down"));
-	m_pResumeAutoScroll->setText(tr("Resume Auto Scroll"));
-	m_pResumeAutoScroll->setToolTip(tr("Auto scrolling is paused. Click to resume."));
-	m_pResumeAutoScroll->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-	m_pResumeAutoScroll->setFocusPolicy(Qt::NoFocus);
-	m_pResumeAutoScroll->adjustSize();
-	m_pResumeAutoScroll->hide();
-	pTraceViewport->installEventFilter(this);
-
-	QScrollBar* pTraceScrollBar = m_pTrace->m_pTreeList->verticalScrollBar();
-	connect(m_pTrace->m_pAutoScroll, &QAction::toggled, this, [this](bool bEnabled) {
-		if (bEnabled)
-			m_pTrace->m_pTreeList->scrollToBottom();
-		UpdateAutoScrollIndicator();
-	});
-	connect(m_pResumeAutoScroll, &QToolButton::clicked, this, [this]() {
-		m_pTrace->m_pTreeList->scrollToBottom();
-		UpdateAutoScrollIndicator();
-	});
-	connect(pTraceScrollBar, &QScrollBar::valueChanged, this, [this](int) {
-		UpdateAutoScrollIndicator();
-	});
-	connect(pTraceScrollBar, &QScrollBar::rangeChanged, this, [this](int, int) {
-		UpdateAutoScrollIndicator();
-	});
-	UpdateAutoScrollIndicator();
+	m_pAutoScroll = new CLogAutoScroll(m_pTrace->GetView(), m_pTrace->GetMenu(),
+		theConf->GetBool("Options/TraceAutoScroll"), CSandMan::GetIcon("Down"));
 
 	if (bStandAlone) {
 		m_pTraceToolBar->addSeparator();
@@ -393,7 +360,7 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 
 CTraceView::~CTraceView()
 {
-	theConf->SetValue("Options/TraceAutoScroll", m_pTrace->m_pAutoScroll->isChecked());
+	theConf->SetValue("Options/TraceAutoScroll", m_pAutoScroll->GetAction()->isChecked());
 
 	killTimer(m_uTimerID);
 }
@@ -404,43 +371,6 @@ void CTraceView::timerEvent(QTimerEvent* pEvent)
 		return;
 
 	Refresh();
-}
-
-bool CTraceView::eventFilter(QObject* source, QEvent* event)
-{
-	if (source == m_pTrace->m_pTreeList->viewport()
-		&& (event->type() == QEvent::Resize || event->type() == QEvent::Show))
-		PositionAutoScrollIndicator();
-
-	return QWidget::eventFilter(source, event);
-}
-
-bool CTraceView::IsTraceAtBottom() const
-{
-	QScrollBar* pScrollBar = m_pTrace->m_pTreeList->verticalScrollBar();
-	return pScrollBar->value() == pScrollBar->maximum();
-}
-
-void CTraceView::PositionAutoScrollIndicator()
-{
-	QWidget* pViewport = m_pTrace->m_pTreeList->viewport();
-	const int iMargin = 8;
-	const int x = qMax(0, pViewport->width() - m_pResumeAutoScroll->width() - iMargin);
-	const int y = qMax(0, pViewport->height() - m_pResumeAutoScroll->height() - iMargin);
-	m_pResumeAutoScroll->move(x, y);
-	m_pResumeAutoScroll->raise();
-}
-
-void CTraceView::UpdateAutoScrollIndicator()
-{
-	bool bPaused = !m_pMonitorMode->isChecked()
-		&& m_pTrace->m_pAutoScroll->isChecked()
-		&& !IsTraceAtBottom();
-	if (bPaused) {
-		PositionAutoScrollIndicator();
-		m_pResumeAutoScroll->show();
-	} else
-		m_pResumeAutoScroll->hide();
 }
 
 void CTraceView::SetEnabled(bool bSet)
@@ -463,9 +393,7 @@ void CTraceView::OnShowStack()
 
 void CTraceView::Refresh()
 {
-	QScrollBar* pTraceScrollBar = m_pTrace->m_pTreeList->verticalScrollBar();
-	const bool bFollowTraceTail = m_pTrace->m_pAutoScroll->isChecked()
-		&& IsTraceAtBottom() && !pTraceScrollBar->isSliderDown();
+	const bool bFollowTraceTail = m_pAutoScroll->ShouldFollow();
 
 	QList<CSandBoxPtr>Boxes;
 	if(m_pAllBoxes && !m_pAllBoxes->isChecked())
@@ -633,22 +561,16 @@ void CTraceView::Refresh()
 		if (m_pTrace->m_pTraceModel->IsTree())
 		{
 			QTimer::singleShot(10, this, [this, NewBranches]() {
-				QScrollBar* pScrollBar = m_pTrace->m_pTreeList->verticalScrollBar();
-				const bool bFollowTraceTail = m_pTrace->m_pAutoScroll->isChecked()
-					&& IsTraceAtBottom() && !pScrollBar->isSliderDown();
+				const bool bFollowTraceTail = m_pAutoScroll->ShouldFollow();
 				quint64 start = GetCurCycle();
 				foreach(const QModelIndex& Index, NewBranches)
 					m_pTrace->GetTree()->expand(Index);
-				if (bFollowTraceTail)
-					m_pTrace->m_pTreeList->scrollToBottom();
-				UpdateAutoScrollIndicator();
+				m_pAutoScroll->Follow(bFollowTraceTail);
 				qDebug() << "Expand took" << (GetCurCycle() - start) / 1000000.0 << "s";
 			});
 		}
 
-		if (bFollowTraceTail)
-			m_pTrace->m_pTreeList->scrollToBottom();
-		UpdateAutoScrollIndicator();
+		m_pAutoScroll->Follow(bFollowTraceTail);
 	}
 }
 
@@ -690,6 +612,7 @@ void CTraceView::OnSetTree()
 
 void CTraceView::OnSetMode()
 {
+	m_pAutoScroll->SetActive(!m_pMonitorMode->isChecked());
 	if (m_pMonitorMode->isChecked())
 		m_pLayout->setCurrentIndex(1); // monitor
 	else
@@ -702,7 +625,6 @@ void CTraceView::OnSetMode()
 
 	m_FullRefresh = true;
 	Refresh();
-	UpdateAutoScrollIndicator();
 
 	theConf->SetValue("Options/UseMonitorMode", m_pMonitorMode->isChecked());
 }

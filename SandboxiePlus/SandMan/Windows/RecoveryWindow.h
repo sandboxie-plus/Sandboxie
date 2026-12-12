@@ -5,6 +5,7 @@
 #include "ui_RecoveryWindow.h"
 #include "SbiePlusAPI.h"
 class CSimpleTreeModel;
+class CLogAutoScroll;
 
 class CRecoveryCounter : public QThread
 {
@@ -141,6 +142,7 @@ private:
 	QAction* m_pRemember;
 	
 	CSimpleTreeModel* m_pFileModel;
+	CLogAutoScroll* m_pAutoScroll;
 	QSortFilterProxyModel*	m_pSortProxy;
 
 	QFileIconProvider m_IconProvider;

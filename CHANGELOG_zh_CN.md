@@ -4,8 +4,16 @@
 
 ## [1.19.2 / 5.74.2] - 2026-12-??
 
+### 新增
+- 新增支持暂停与继续的共享日志自动滚动控件（含通知列表），并为 SBIE 消息与恢复日志提供独立的偏好设置
+- 为文件恢复窗口新增可选的自动滚动与继续控件
+
+### 变更
+- 日志自动滚动的继续指示按钮改为紧凑样式，悬停或获得键盘焦点时才显示文字标签；设为 `Options/CompactAutoScrollButton=false` 可保持始终显示文字
+
 ### 修复
 - 修复了 AI 集成设置中待应用更改的高亮显示及应用行为不正确的问题
+- 修复了 INI 编辑器在不区分大小写子序列匹配时的修正建议问题
 
 ## [1.19.1 / 5.74.1] - 2026-11-21
 
@@ -133,7 +141,7 @@
 - 修复了沙盒内 IPC 对象缺少 AppContainer 访问控制项（ACE）的问题；该问题导致应用隔间沙盒中的 Firefox 媒体 CDM 进程无法连接沙盒内的 epmapper，进而崩溃
 - 修复了应用隔间沙盒中的 AppContainer 进程触发“SBIE2204 Cannot start sandboxed service RpcSs (1341)”错误的问题；这些进程现在能找到已在沙盒内运行的 RpcSs
 - 修复了 GUI 代理的 MapWindowPoints 处理程序中会向沙盒内调用方泄露服务堆内存的越界读取问题
-- `UnRestrictAppContainerToken` 不再对 MSEdge 默认启用，替代令牌已能再次供其正常使用
+- `UnRestrictAppContainerToken` 不再对 MS Edge 默认启用，替代令牌已能再次供其正常使用
 - 修复了导入沙盒时无法选择沙盒创建位置的问题 [#5657](https://github.com/sandboxie-plus/Sandboxie/issues/5657)
 
 ### 新增

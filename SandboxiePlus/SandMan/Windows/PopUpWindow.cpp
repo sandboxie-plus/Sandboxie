@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "PopUpWindow.h"
+#include "../Views/LogAutoScroll.h"
 #include <windows.h>
 #include <QWindow>
 #include <QElapsedTimer>
-#include <QScrollBar>
 #include <QTimer>
 #include "../MiscHelpers/Common/Common.h"
 #include "../MiscHelpers/Common/Settings.h"
@@ -39,6 +39,8 @@ CPopUpWindow::CPopUpWindow(QWidget* parent) : QMainWindow(parent)
 	ui.table->setColumnCount(1);
 	ui.table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
 	ui.table->setVerticalScrollMode(QAbstractItemView::ScrollPerItem);
+
+	m_pAutoScroll = new CLogAutoScroll(ui.table, NULL, true, CSandMan::GetIcon("Down"), true);
 
 	m_pActionCopy = new QAction();
 	connect(m_pActionCopy, SIGNAL(triggered(bool)), this, SLOT(OnCopy()));
@@ -104,7 +106,7 @@ void CPopUpWindow::OnFlushPendingEntries()
 	m_FlushingPendingEntries = true;
 
 	const bool UpdatesEnabled = ui.table->updatesEnabled();
-	const bool ScrollToBottom = ui.table->verticalScrollBar()->value() == ui.table->verticalScrollBar()->maximum();
+	const bool ScrollToBottom = m_pAutoScroll->ShouldFollow();
 	ui.table->setUpdatesEnabled(false);
 
 	int RowCounter = ui.table->rowCount();
@@ -136,8 +138,7 @@ void CPopUpWindow::OnFlushPendingEntries()
 		ui.table->setRowCount(RowCounter + ProcessedCount);
 
 	ui.table->setUpdatesEnabled(UpdatesEnabled);
-	if (ScrollToBottom)
-		ui.table->scrollToBottom();
+	m_pAutoScroll->Follow(ScrollToBottom);
 
 	Show();
 

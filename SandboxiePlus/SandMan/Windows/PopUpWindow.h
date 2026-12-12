@@ -495,6 +495,7 @@ protected:
 private:
 	bool				m_ResetPosition;
 	QAction*			m_pActionCopy;
+	CLogAutoScroll*		m_pAutoScroll;
 	int					m_uTimerID;
 	int					m_iTopMost;
 	bool				m_EntryFlushPending;

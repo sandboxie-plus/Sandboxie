@@ -332,6 +332,9 @@
     <ClInclude Include="stdafx.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Views\LogAutoScroll.h">
+      <Filter>Views</Filter>
+    </ClInclude>
     <ClInclude Include="Helpers\WinAdmin.h">
       <Filter>Helpers</Filter>
     </ClInclude>

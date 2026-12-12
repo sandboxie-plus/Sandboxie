@@ -1,0 +1,12 @@
+# build output
+Debug/
+Release/
+Win32/
+x64/
+ARM64/
+*.user
+
+# runtime cache + generated output (dyndata_base.inc IS committed; the
+# generated table is published to core/drv, not kept here)
+dyndata_cache/
+dyndata_offsets.inc

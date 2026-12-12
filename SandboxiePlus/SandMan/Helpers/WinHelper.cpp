@@ -19,8 +19,7 @@
 QVariantMap ResolveShortcut(const QString& LinkPath)
 {
     // Caller must have COM initialized on this thread (e.g. via CoInitialize /
-    // CoInitializeEx).  ScanStartMenu() runs on the GUI thread which satisfies
-    // this requirement through Qt's implicit CoInitializeEx call.
+    // CoInitializeEx). Background Start Menu scans initialize COM in the worker.
     QVariantMap Link;
 
     WCHAR szPath[0x1000];

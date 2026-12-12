@@ -14,7 +14,7 @@
 
 "Yes": "是",
 "No": "否",
-"\nPlease note that this required preset works only with a valid supporter certificate!": "\n請注意，此必要預設僅能搭配有效的贊助者憑證使用！",
+"\nPlease note that this required preset works only with a valid supporter certificate!": "\n請注意，此必要的預設選項僅能搭配有效的贊助者憑證使用！",
 
 "App compatibility checker": "應用程式相容性檢查器",
 "This script checks which app compatibility templates need to be enabled": "此指令碼會檢查需要啟用哪些應用程式相容性範本",
@@ -63,7 +63,7 @@
 "Webcam or Sound does not work when sandboxed": "網路攝影機或音效在沙箱中無法運作",
 "This procedure enables webcam and sound support on Windows 11": "此程序會在 Windows 11 上啟用網路攝影機和音效支援",
 "To enable webcam support on Windows 11, the isolation level must be reduced. \nIf you want to proceed, please press NEXT and select a sandbox to modify. \n": "若要在 Windows 11 上啟用網路攝影機支援，必須降低隔離等級。 \n若要繼續，請按「下一步」並選取要修改的沙箱。 \n",
-"Select which box to turn into a reduced isolation app compartment box.": "選取要轉換為弱化隔離應用程式區間型的沙箱。",
+"Select which box to turn into a reduced isolation app compartment box.": "選取要轉換為「應用程式區間」類型（降低隔離等級）的沙箱。",
 "The mitigation has been applied. Please try out the webcam in %1 and indicate if the issue has been resolved.": "已套用修正措施。請在 %1 中測試網路攝影機，並確認問題是否已解決。",
 "Webcam mitigation not successful": "網路攝影機修正措施未能解決問題",
 
@@ -118,7 +118,7 @@
 
 "open config": "開啟組態",
 "opens box config on a given page": "在指定頁面開啟沙箱組態",
-"Do you want to open the box option dialog to change this preset?": "是否要開啟沙箱選項對話方塊以變更此預設？",
+"Do you want to open the box option dialog to change this preset?": "是否要開啟沙箱選項對話方塊以變更此預設選項？",
 "No, it is fine as it is": "否，維持現狀即可",
 "No, but I want to report a bug": "否，但我要回報錯誤",
 

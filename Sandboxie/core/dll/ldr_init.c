@@ -421,6 +421,25 @@ _FX BOOLEAN Ldr_LoadAndFix_IsClosedFilePath(const WCHAR *DllName)
 //---------------------------------------------------------------------------
 
 
+static BOOLEAN Ldr_SameImageFile(const WCHAR *left, const WCHAR *right)
+{
+    DWORD sharing = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
+    HANDLE a = CreateFileW(left, FILE_READ_ATTRIBUTES, sharing, NULL, OPEN_EXISTING, 0, NULL);
+    if (a == INVALID_HANDLE_VALUE)
+        return FALSE;
+    HANDLE b = CreateFileW(right, FILE_READ_ATTRIBUTES, sharing, NULL, OPEN_EXISTING, 0, NULL);
+    BOOLEAN same = FALSE;
+    if (b != INVALID_HANDLE_VALUE) {
+        BY_HANDLE_FILE_INFORMATION x, y;
+        same = GetFileInformationByHandle(a, &x) && GetFileInformationByHandle(b, &y) &&
+            (x.nFileIndexHigh || x.nFileIndexLow) && x.dwVolumeSerialNumber == y.dwVolumeSerialNumber &&
+            x.nFileIndexHigh == y.nFileIndexHigh && x.nFileIndexLow == y.nFileIndexLow;
+        CloseHandle(b);
+    }
+    CloseHandle(a);
+    return same;
+}
+
 _FX void Ldr_FixImagePath(void)
 {
     //
@@ -467,6 +486,43 @@ _FX void Ldr_FixImagePath(void)
 
         TruePathForBoxedPath = File_GetTruePathForBoxedPath(
                 (KernelPath ? KernelPath : FullName->Buffer), TRUE);
+
+        // Prefer a mapped-drive spelling only for this process's displayed
+        // image name. Require identical share and relative path; aliases,
+        // reparse points, and unknown device mappings fall back unchanged.
+        const WCHAR *image = KernelPath ? KernelPath : FullName->Buffer;
+        if (!TruePathForBoxedPath && image && image[0] == L'\\' && image[1] == L'\\' &&
+                SbieApi_QueryConfBool(NULL, L"PreserveMappedImagePath", FALSE)) {
+            WCHAR *launch = Ldr_GetLaunchImagePath();
+            if (launch) {
+                WCHAR drive[3] = { launch[0], L':', 0 };
+                WCHAR device[1024];
+                if (QueryDosDeviceW(drive, device, ARRAYSIZE(device))) {
+                    const WCHAR *share = NULL;
+                    const WCHAR *prefix = L"\\Device\\LanmanRedirector\\";
+                    if (_wcsnicmp(device, prefix, wcslen(prefix)) == 0)
+                        share = device + wcslen(prefix);
+                    else if (_wcsnicmp(device, L"\\Device\\Mup\\", 12) == 0)
+                        share = device + 12;
+                    if (share && *share == L';') {
+                        share = wcschr(share, L'\\');
+                        if (share) ++share;
+                    }
+                    if (share && *share) {
+                        size_t n = wcslen(share);
+                        if (_wcsnicmp(image + 2, share, n) == 0 &&
+                                wcscmp(image + 2 + n, launch + 2) == 0 && Ldr_SameImageFile(image, launch)) {
+                            Ldr_FixImagePath_3(launch, FullName, BaseName);
+                            if (KernelPath) Dll_Free(KernelPath);
+                            Dll_Free(launch);
+                            Ldr_FixImagePath_DllPath();
+                            return;
+                        }
+                    }
+                }
+                Dll_Free(launch);
+            }
+        }
 
         if (TruePathForBoxedPath) {
 

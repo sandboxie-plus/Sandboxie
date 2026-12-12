@@ -22,6 +22,10 @@
 #include "../Windows/RenameSandboxDialog.h"
 #include "../BoxTransfer.h"
 
+#include <QScrollBar>
+
+#include <QMouseEvent>
+
 #include "qt_windows.h"
 #include "qwindowdefs_win.h"
 #include <shellapi.h>
@@ -36,6 +40,7 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 	m_FilterActive = false;
 	m_MoveBatchPending = false;
 	m_MoveBatchChanged = false;
+	m_LastScrollMs = 0;
 
 	m_pSbieModel = new CSbieModel(this);
 	m_pSbieModel->SetTree(true);
@@ -66,6 +71,12 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 		m_pSbieTree->restoreState(Columns);
 
 	m_pSbieTree->setModel(m_pSortProxy);
+	connect(m_pSbieTree->verticalScrollBar(), &QScrollBar::valueChanged, this, [this](int) {
+		m_LastScrollMs = GetCurTick();
+	});
+	connect(m_pSbieTree->horizontalScrollBar(), &QScrollBar::valueChanged, this, [this](int) {
+		m_LastScrollMs = GetCurTick();
+	});
 
 	bool bShowResColumns = theConf->GetBool("Options/ShowResourceColumns", true);
 	if (!bShowResColumns) {
@@ -175,6 +186,34 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 
 	CreateGroupMenu();
 	CreateTrayMenu();
+	if (m_pMenuRunStart) {
+		connect(m_pMenuRun->menuAction(), &QAction::hovered, this, &CSbieView::RequestStartMenuRefresh);
+		connect(m_pMenuRun, &QMenu::aboutToShow, this, &CSbieView::RequestStartMenuRefresh);
+		connect(m_pMenuRunStart, &QMenu::aboutToShow, this, [this]() {
+			RequestStartMenuRefresh();
+			m_StartMenuRefreshTimer.invalidate();
+		});
+		for (QMenu* pMenu : {m_pMenuBox, m_pMenuTray}) {
+			pMenu->installEventFilter(this);
+			connect(pMenu, &QMenu::aboutToShow, this, [this]() {
+				m_pMenuRun->close();
+				if (m_CurSandBoxes.count() == 1 && m_pMenuRun->isEnabled())
+					ResetStartMenuRefresh(m_CurSandBoxes.first());
+			});
+			connect(pMenu, &QMenu::aboutToHide, this, &CSbieView::InvalidateStartMenuRefresh);
+		}
+		connect(m_pMenuRunStart, &QObject::destroyed, this, [this]() {
+			InvalidateStartMenuRefresh();
+			m_pMenuRunStart = nullptr;
+		});
+		connect(theAPI, &CSbieAPI::StatusChanged, this, [this]() {
+			if (!theAPI || !theAPI->IsConnected()) {
+				m_pMenuBox->close();
+				m_pMenuTray->close();
+				InvalidateStartMenuRefresh();
+			}
+		});
+	}
 
 	if (theConf->GetBool("MainWindow/BoxTree_UseOrder", false) || iViewMode == 2)
 		SetCustomOrder();
@@ -189,7 +228,14 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 
 CSbieView::~CSbieView()
 {
+	// Disconnect before child-model teardown can release boxes and emit callbacks.
+	InvalidateStartMenuRefresh();
 	SaveState();
+}
+
+bool CSbieView::IsRecentlyScrolled(quint64 now, int graceMs) const
+{
+	return m_LastScrollMs != 0 && now >= m_LastScrollMs && now - m_LastScrollMs <= (quint64)graceMs;
 }
 
 void CSbieView::SaveState()
@@ -200,6 +246,9 @@ void CSbieView::SaveState()
 
 void CSbieView::Clear()
 {
+	m_pMenuBox->close();
+	m_pMenuTray->close();
+	InvalidateStartMenuRefresh();
 	m_Groups.clear();
 	m_pSbieModel->Clear();
 }
@@ -225,7 +274,7 @@ void CSbieView::CreateMenu()
 		m_pMenuRunAny = m_pMenuRun->addAction(CSandMan::GetIcon("Run"), tr("Run Program"), this, SLOT(OnSandBoxAction()));
 		m_pMenuRunMenu = m_pMenuRun->addAction(CSandMan::GetIcon("StartMenu"), tr("Run from Start Menu"), this, SLOT(OnSandBoxAction()));
 		if (theConf->GetBool("Options/ScanStartMenu", true)) {
-			m_pMenuRunStart = new QMenu();
+			m_pMenuRunStart = new QMenu(m_pMenuRun);
 			m_pMenuRunStart->addAction(CSandMan::GetIcon("StartMenu"), tr("(Host) Start Menu"), this, SLOT(OnSandBoxAction()));
 			m_pMenuRunStart->addSeparator();
 		}
@@ -398,7 +447,7 @@ void CSbieView::CreateOldMenu()
 		m_pMenuRunAny = m_pMenuRun->addAction(CSandMan::GetIcon("Run"), tr("Run Any Program"), this, SLOT(OnSandBoxAction()));
 		m_pMenuRunMenu = m_pMenuRun->addAction(CSandMan::GetIcon("StartMenu"), tr("Run From Start Menu"), this, SLOT(OnSandBoxAction()));
 		if (theConf->GetBool("Options/ScanStartMenu", true)) {
-			m_pMenuRunStart = new QMenu();
+			m_pMenuRunStart = new QMenu(m_pMenuRun);
 			m_pMenuRunStart->addAction(CSandMan::GetIcon("StartMenu"), tr("(Host) Start Menu"), this, SLOT(OnSandBoxAction()));
 			m_pMenuRunStart->addSeparator();
 		}
@@ -827,6 +876,8 @@ void CSbieView::UpdateProcMenu(const CBoxedProcessPtr& pProcess, int iProcessCou
 
 bool CSbieView::UpdateMenu()
 {
+	m_pMenuRun->close();
+	InvalidateStartMenuRefresh();
 	m_CurSandBoxes.clear();
 	m_CurProcesses.clear();
 
@@ -2571,8 +2622,129 @@ void CSbieView::UpdateStartMenu(CSandBoxPlus* pBoxEx)
 	}
 }
 
+bool CSbieView::eventFilter(QObject* watched, QEvent* event)
+{
+	if (watched == m_pMenuBox || watched == m_pMenuTray) {
+		if (event->type() == QEvent::Leave || event->type() == QEvent::Hide)
+			m_StartMenuRunHovered = false;
+		else if (event->type() == QEvent::MouseMove) {
+			auto pMenu = static_cast<QMenu*>(watched);
+			auto pMouse = static_cast<QMouseEvent*>(event);
+			const bool Hovered = pMenu->actionAt(pMouse->pos()) == m_pMenuRun->menuAction();
+			if (Hovered && !m_StartMenuRunHovered
+				&& m_StartMenuRefreshRequested && !m_StartMenuRefreshRequest
+				&& (!m_StartMenuRefreshTimer.isValid() || m_StartMenuRefreshTimer.elapsed() >= 30000)
+				&& m_pMenuRunStart && !m_pMenuRunStart->isVisible() && m_pMenuRun->isEnabled()
+				&& theConf->GetBool("Options/ScanStartMenu", true) && theAPI->IsConnected()
+				&& m_CurSandBoxes.count() == 1 && m_StartMenuBox
+				&& m_CurSandBoxes.first().data() == m_StartMenuBox.data()
+				&& IsMenuForBox(m_StartMenuBox->GetName())
+				&& m_StartMenuBox->IsEnabled() && !m_StartMenuBox->IsBoxBusy()) {
+				// Replace only a hidden scanner section, never the surrounding Run commands.
+				ResetStartMenuRefresh(m_CurSandBoxes.first());
+				RequestStartMenuRefresh();
+			}
+			// Latch even rejected gestures; completion must not turn mouse motion into a retry.
+			m_StartMenuRunHovered = Hovered;
+		}
+	}
+	return CPanelView::eventFilter(watched, event);
+}
+
+void CSbieView::InvalidateStartMenuRefresh()
+{
+	++m_StartMenuInvocation;
+	if (m_pStartMenuStatus) m_pStartMenuStatus->setText(tr("Unable to refresh Start Menu"));
+	for (const QMetaObject::Connection& Connection : m_StartMenuConnections)
+		disconnect(Connection);
+	m_StartMenuConnections.clear();
+	m_StartMenuBox.clear();
+	m_StartMenuRefreshRequest = 0;
+	m_StartMenuRefreshRequested = false;
+	m_StartMenuRefreshTimer.invalidate();
+	m_StartMenuRunHovered = false;
+}
+
+void CSbieView::ResetStartMenuRefresh(const CSandBoxPtr& pBox)
+{
+	InvalidateStartMenuRefresh();
+	if (!m_pMenuRunStart) return;
+	// Only prepare a hidden scanner section, never rebuild actions during navigation.
+	m_pMenuRunStart->close();
+	while (m_pMenuRunStart->actions().count() > 2) {
+		QAction* pAction = m_pMenuRunStart->actions().at(2);
+		m_pMenuRunStart->removeAction(pAction);
+		if (!pAction->menu()) pAction->deleteLater();
+	}
+	while (!m_MenuFolders.isEmpty())
+		m_MenuFolders.take(m_MenuFolders.firstKey())->deleteLater();
+	m_pStartMenuStatus.clear();
+	if (!theConf->GetBool("Options/ScanStartMenu", true)) {
+		m_pMenuRunMenu->setMenu(nullptr);
+		return;
+	}
+	m_StartMenuBox = pBox.objectCast<CSandBoxPlus>().data();
+	m_pStartMenuStatus = m_pMenuRunStart->addAction(tr("Refreshing\u2026"));
+	m_pStartMenuStatus->setEnabled(false);
+	// Keep this attached even after an empty scan, so hover can discover new shortcuts.
+	m_pMenuRunMenu->setMenu(m_pMenuRunStart);
+}
+
+void CSbieView::RequestStartMenuRefresh()
+{
+	if (m_StartMenuRefreshRequested || !m_StartMenuBox || !m_pMenuRun->isEnabled()
+		|| !m_pMenuRunStart || !theConf->GetBool("Options/ScanStartMenu", true))
+		return;
+	m_StartMenuRefreshRequested = true;
+	m_StartMenuRefreshTimer.start();
+	QPointer<CSandBoxPlus> Box = m_StartMenuBox;
+	if (!theAPI->IsConnected() || theAPI->GetBoxByName(Box->GetName()).data() != Box.data()
+		|| !Box->IsEnabled() || Box->IsBoxBusy()) {
+		FinishStartMenuRefresh(false);
+		return;
+	}
+	const quint64 Invocation = m_StartMenuInvocation;
+	QPointer<QMenu> Menu = m_pMenuRunStart;
+	m_StartMenuConnections.append(connect(Box.data(), &CSandBoxPlus::StartMenuScanFinished, this,
+		[this, Box, Menu, Invocation](quint64 Request, bool Success) {
+			if (Invocation != m_StartMenuInvocation || !Box || Box != m_StartMenuBox
+				|| !Menu || Menu.data() != m_pMenuRunStart || !m_StartMenuRefreshRequest
+				|| Request != m_StartMenuRefreshRequest)
+				return;
+			FinishStartMenuRefresh(Success);
+		}));
+	m_StartMenuConnections.append(connect(Box.data(), &QObject::destroyed, this, [this, Invocation]() {
+		if (Invocation != m_StartMenuInvocation) return;
+		InvalidateStartMenuRefresh();
+	}));
+	m_StartMenuRefreshRequest = Box->RequestStartMenuRefresh();
+	if (!m_StartMenuRefreshRequest) FinishStartMenuRefresh(false);
+}
+
+void CSbieView::FinishStartMenuRefresh(bool Success)
+{
+	m_StartMenuRefreshRequest = 0;
+	if (!m_pStartMenuStatus) return;
+	auto Box = m_StartMenuBox;
+	if (!Success || !Box || !theAPI->IsConnected() || !theConf->GetBool("Options/ScanStartMenu", true)
+		|| theAPI->GetBoxByName(Box->GetName()).data() != Box.data() || !Box->IsEnabled() || Box->IsBoxBusy()) {
+		m_pStartMenuStatus->setText(tr("Unable to refresh Start Menu"));
+		return;
+	}
+	if (Box->GetStartMenu().isEmpty()) {
+		m_pStartMenuStatus->setText(tr("No sandbox Start Menu entries"));
+		return;
+	}
+	// The only action removed here is the disabled placeholder. The host action stays intact.
+	m_pMenuRunStart->removeAction(m_pStartMenuStatus);
+	m_pStartMenuStatus->deleteLater();
+	m_pStartMenuStatus.clear();
+	UpdateStartMenu(Box.data());
+}
+
 void CSbieView::UpdateRunMenu(const CSandBoxPtr& pBox)
 {
+	m_pMenuRun->close();
 	auto pBoxEx = pBox.objectCast<CSandBoxPlus>();
 
 	while (m_iMenuRun < m_pMenuRun->actions().count())
@@ -2628,20 +2800,7 @@ void CSbieView::UpdateRunMenu(const CSandBoxPtr& pBox)
 		pAction->setProperty("WorkingDir", Entry["WorkingDir"]);
 	}
 
-	if (!m_pMenuRunStart)
-		return;
-
-	while (m_pMenuRunStart->actions().count() > 2)
-		m_pMenuRunStart->removeAction(m_pMenuRunStart->actions().at(2));
-	while (!m_MenuFolders.isEmpty())
-		m_MenuFolders.take(m_MenuFolders.firstKey())->deleteLater();
-
-	UpdateStartMenu(pBoxEx.data());
-	
-	if (m_pMenuRunStart->actions().count() > 2)
-		m_pMenuRunMenu->setMenu(m_pMenuRunStart);
-	else
-		m_pMenuRunMenu->setMenu((QMenu*)NULL);
+	ResetStartMenuRefresh(pBox);
 }
 
 void CSbieView::SelectBox(const QString& Name)
@@ -2865,6 +3024,8 @@ void CSbieView::RestoreNameSelectionLater(const QStringList& Names, int Delay)
 
 void CSbieView::PopUpMenu(const QString& Name)
 {
+	m_pMenuRun->close();
+	InvalidateStartMenuRefresh();
 	//SelectBox(Name);
 	CSandBoxPtr pBox = theAPI->GetBoxByName(Name);
 	m_CurSandBoxes = QList<CSandBoxPtr>() << pBox;
@@ -2874,8 +3035,17 @@ void CSbieView::PopUpMenu(const QString& Name)
 	//OnMenu(QCursor::pos());
 }
 
+bool CSbieView::IsMenuForBox(const QString& Name) const
+{
+	CSandBoxPtr pBox = theAPI->GetBoxByName(Name);
+	// The same tray action can be revisited after a context menu changed the selection.
+	return pBox && m_CurSandBoxes.count() == 1 && m_CurSandBoxes.first() == pBox;
+}
+
 QMenu* CSbieView::GetMenu(const QString& Name)
 {
+	m_pMenuRun->close();
+	InvalidateStartMenuRefresh();
 	//SelectBox(Name);
 	CSandBoxPtr pBox = theAPI->GetBoxByName(Name);
 	m_CurSandBoxes = QList<CSandBoxPtr>() << pBox;

@@ -11,10 +11,15 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added a `DisableMitigationClearing=y` global setting as a fallback to stop the driver from relaxing a boxed process' mitigations (dynamic-code / CFG / signature level); off by default, so normal sandboxing (primary-token replacement) is unaffected
 - added shared log auto-scroll controls with pause/resume, including Notifications, and independent preferences for Sbie Messages and Recovery Log
 - added optional auto-scroll and Resume controls to the File Recovery window
+- added pause task list refresh while menus are open or the list is being scrolled; configurable with `Options/PauseRefreshOnInteraction`
+- added warnings for programs enabled as both Leader and Lingering, with contextual Stop Behaviour help
+- added confirmation before changing sandbox data locations, warning that existing content is not moved automatically
 
 ### Changed
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 - improved imbox handling with new hardened code from Major Privacy
+- refresh sandbox Start Menu entries asynchronously when hovering over Run to prevent stale entries [#3277](https://github.com/sandboxie-plus/Sandboxie/issues/3277)
+- merged Leader and Lingering program lists in Stop Behaviour, with inline type editing and shared template visibility [#5773](https://github.com/sandboxie-plus/Sandboxie/issues/5773)
 
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
@@ -24,6 +29,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed DLL loading failures after accessing very long file names [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754)
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state
 - fixed outdated dynamic driver offsets for Windows 11 24H2 / Server 2025 (build 26040+) on x64 and ARM64, so the best-effort process-mitigation relaxation targets the correct `EPROCESS` SignatureLevel/MitigationFlags fields instead of stale ones; also raised the latest-known Windows 11 build to 29704 [#5781](https://github.com/sandboxie-plus/Sandboxie/issues/5781)
+- improved SandMan responsiveness by scanning sandbox Start Menu shortcuts asynchronously after the last process exits
 - fixed CNG Key Isolation and other non-SAMR interfaces failing inside a box (e.g. `NCryptOpenStorageProvider` returning `RPC_X_BAD_STUB_DATA` unless `OpenSamEndpoint=y`): the SAM procedure-number filter on lsass' `\RPC Control\samss lpc` endpoint no longer misfires on those interfaces, whose procedure numbers (such as Key Isolation's 2 and 10) collided with blocked SAMR operations; SAMR itself stays filtered [#5727](https://github.com/sandboxie-plus/Sandboxie/issues/5727)
 
 

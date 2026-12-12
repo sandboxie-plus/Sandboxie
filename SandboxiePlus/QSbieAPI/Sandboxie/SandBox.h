@@ -73,6 +73,7 @@ public:
 	virtual QString					Expand(const QString& Value);
 
 	virtual QMap<QString, SBoxSnapshot>	GetSnapshots(QString* pCurrent = NULL, QString* pDefault = NULL) const;
+	static QMap<QString, SBoxSnapshot> GetSnapshots(const QString& FileRoot, QString* pCurrent, QString* pDefault = NULL);
 	virtual void					SetDefaultSnapshot(QString Default);
 	virtual QString					GetDefaultSnapshot(QString* pCurrent = NULL) const;
 	virtual SB_PROGRESS				TakeSnapshot(const QString& Name);

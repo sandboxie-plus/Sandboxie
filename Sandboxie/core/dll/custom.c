@@ -1172,7 +1172,7 @@ _FX WCHAR *SbieDll_ExpandEnvironmentStrings(
     if (len > 0xFFFFFFFFu / sizeof(WCHAR) - 8)
         goto finish;
 
-    cmdline = Dll_AllocTemp((len + 8) * sizeof(WCHAR));
+    cmdline = Dll_AllocTempEx((len + 8) * sizeof(WCHAR), ExpansionStatus != NULL);
     if (! cmdline) {
         failure = STATUS_INSUFFICIENT_RESOURCES;
         goto finish;
@@ -1192,7 +1192,7 @@ _FX WCHAR *SbieDll_ExpandEnvironmentStrings(
     //
 
     len = BufferChars * sizeof(WCHAR);
-    cmdline2 = Dll_AllocTemp(len);
+    cmdline2 = Dll_AllocTempEx(len, ExpansionStatus != NULL);
     cmdline2_chars = len / sizeof(WCHAR);
 
 	const WCHAR* ptr1 = cmdline;

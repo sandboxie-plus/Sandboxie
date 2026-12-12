@@ -390,6 +390,8 @@ static const WCHAR *_bits             = L"bits";
 static const WCHAR *_wuauserv         = L"wuauserv";
 static const WCHAR *_TrustedInstaller = L"TrustedInstaller";
 
+static volatile BOOLEAN Scm_Stopped = FALSE;
+
 
 //---------------------------------------------------------------------------
 // SCM_IMPORT

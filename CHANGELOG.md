@@ -25,6 +25,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
+- fixed translation extraction for conditional MCP messages across build configurations
 - fixed `CustomProcessCommandLine` argument edge cases and improved failure handling and SandMan command-line refresh
 - fixed repeated loading and unloading of SbieDll leaking resources and eventually closing the calling application [#5770](https://github.com/sandboxie-plus/Sandboxie/issues/5770)
 - improved Chromium-based application detection for renamed ELF DLLs and avoided unrelated DLL matches [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749)

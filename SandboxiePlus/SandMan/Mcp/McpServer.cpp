@@ -526,6 +526,24 @@ QJsonObject CMcpServer::Capabilities() const
 
 QString CMcpServer::Instructions() const
 {
+#ifdef SBIE_HAS_DIAG_EVENTS
+	const QString DiagnosticOrder = tr(
+		"When something does not work in a sandbox, the order that pays off is: "
+		"box_processes to see whether it is even running, box_diagnostics for what "
+		"Sandboxie itself objected to, then trace_query filtered to that box for the "
+		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
+		"to enable it and reproduce the problem rather than reasoning from an empty "
+		"trace.");
+#else
+	const QString DiagnosticOrder = tr(
+		"When something does not work in a sandbox, the order that pays off is: "
+		"box_processes to see whether it is even running, then log_query for what "
+		"Sandboxie itself reported, then trace_query filtered to that box for the "
+		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
+		"to enable it and reproduce the problem rather than reasoning from an empty "
+		"trace.");
+#endif
+
 	return tr(
 		"This server exposes the local Sandboxie-Plus installation on this machine.\n"
 		"\n"
@@ -577,18 +595,7 @@ QString CMcpServer::Instructions() const
 		"name silently instead of reporting an error, so a typo looks exactly like a setting "
 		"that had no effect.\n"
 		"\n"
-		"When something does not work in a sandbox, the order that pays off is: "
-#ifdef SBIE_HAS_DIAG_EVENTS
-		"box_processes to see whether it is even running, box_diagnostics for what "
-		"Sandboxie itself objected to, then trace_query filtered to that box for the "
-		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
-#else
-		"box_processes to see whether it is even running, then log_query for what "
-		"Sandboxie itself reported, then trace_query filtered to that box for the "
-		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
-#endif
-		"to enable it and reproduce the problem rather than reasoning from an empty "
-		"trace.\n"
+		"%1\n"
 		"\n"
 		"Boxes usually have an alias, and that is what the user calls them. Refer to a box "
 		"the way box_list shows in displayName; either the name or the alias is accepted "
@@ -653,7 +660,7 @@ QString CMcpServer::Instructions() const
 		"\n"
 		"Fill in what you ruled out, not only what you concluded. A cause is made "
 		"identifiable by what it is not, and that is the field that turns one report "
-		"into something that recognises the same fault on somebody else's machine.");
+		"into something that recognises the same fault on somebody else's machine.").arg(DiagnosticOrder);
 }
 
 QJsonObject CMcpServer::OnDiscover(const McpProtocol::SRequest& Request)

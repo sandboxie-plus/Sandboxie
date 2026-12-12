@@ -323,25 +323,39 @@ QJsonArray Describe()
 			"lost, which is why the user is asked."),
 		BoxArg(QObject::tr("Name or alias of the sandbox.")), true));
 
-	Tools.append(Tool("box_run", QObject::tr("Run a program inside a sandbox"),
-		QObject::tr("Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself "
-			"has - never elevated. The user is shown the command line exactly as given and has to "
-			"confirm it before anything runs, so write the command you actually mean: it is not "
-			"summarised or rewritten.\n\n"
-			"This is how a fix gets tested rather than described - start the program that was "
 #ifdef SBIE_HAS_DIAG_EVENTS
-			"failing, then read trace_query and box_diagnostics to see whether it still fails. "
+	const QString BoxRunDescription = QObject::tr(
+		"Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself "
+		"has - never elevated. The user is shown the command line exactly as given and has to "
+		"confirm it before anything runs, so write the command you actually mean: it is not "
+		"summarised or rewritten.\n\n"
+		"This is how a fix gets tested rather than described - start the program that was "
+		"failing, then read trace_query and box_diagnostics to see whether it still fails. "
+		"The call returns as soon as the program has started: it does not wait for it to exit "
+		"and captures no output, so get the pid from box_processes.\n\n"
+		"The settings in effect are the sandbox's CURRENT ones. A change staged with "
+		"shadow_set is not in effect here - a test copy shares the real sandbox's file root, "
+		"so a program started against it runs in the real sandbox with the real settings. To "
+		"test a configuration change by running something, apply it first with "
+		"shadow_commit, or write it directly with box_apply_changes.");
 #else
-			"failing, then read trace_query to see whether it still fails. "
+	const QString BoxRunDescription = QObject::tr(
+		"Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself "
+		"has - never elevated. The user is shown the command line exactly as given and has to "
+		"confirm it before anything runs, so write the command you actually mean: it is not "
+		"summarised or rewritten.\n\n"
+		"This is how a fix gets tested rather than described - start the program that was "
+		"failing, then read trace_query to see whether it still fails. "
+		"The call returns as soon as the program has started: it does not wait for it to exit "
+		"and captures no output, so get the pid from box_processes.\n\n"
+		"The settings in effect are the sandbox's CURRENT ones. A change staged with "
+		"shadow_set is not in effect here - a test copy shares the real sandbox's file root, "
+		"so a program started against it runs in the real sandbox with the real settings. To "
+		"test a configuration change by running something, apply it first with "
+		"shadow_commit, or write it directly with box_apply_changes.");
 #endif
-			"The call returns as soon as the program has started: it does not wait for it to exit "
-			"and captures no output, so get the pid from box_processes.\n\n"
-			"The settings in effect are the sandbox's CURRENT ones. A change staged with "
-			"shadow_set is not in effect here - a test copy shares the real sandbox's file root, "
-			"so a program started against it runs in the real sandbox with the real settings. To "
-			"test a configuration change by running something, apply it first with "
-			"shadow_commit, or write it directly with box_apply_changes."),
-		RunSchema(), true));
+	Tools.append(Tool("box_run", QObject::tr("Run a program inside a sandbox"),
+		BoxRunDescription, RunSchema(), true));
 
 	Tools.append(Tool("box_create", QObject::tr("Create a sandbox"),
 		QObject::tr("Creates a new, empty sandbox with default settings. The user is asked first. "
@@ -954,16 +968,22 @@ static QJsonObject CallBoxRun(const QJsonObject& Arguments, CMcpSession* pSessio
 	// that looks usable and is not.
 	Data["launcherPid"] = (double)Result.GetValue();
 
+	// Keep complete tr() calls in each branch so lupdate can extract both messages.
+#ifdef SBIE_HAS_DIAG_EVENTS
 	return McpTools::MakeTextResult(QObject::tr(
 		"Launched in %1. The pid is not reported because the program is started through "
 		"Sandboxie's launcher, which exits immediately - its pid is not the program's. "
 		"Call box_processes on %2 to get the real pid and to confirm it is still running, "
-#ifdef SBIE_HAS_DIAG_EVENTS
 		"and trace_query or box_diagnostics to see what it did. Nothing is waited for and no "
-#else
-		"and trace_query to see what it did. Nothing is waited for and no "
-#endif
 		"output is captured.").arg(Where).arg(RunIn), Data);
+#else
+	return McpTools::MakeTextResult(QObject::tr(
+		"Launched in %1. The pid is not reported because the program is started through "
+		"Sandboxie's launcher, which exits immediately - its pid is not the program's. "
+		"Call box_processes on %2 to get the real pid and to confirm it is still running, "
+		"and trace_query to see what it did. Nothing is waited for and no "
+		"output is captured.").arg(Where).arg(RunIn), Data);
+#endif
 }
 
 QJsonObject Call(const QString& Name, const QJsonObject& Arguments, CMcpSession* pSession)

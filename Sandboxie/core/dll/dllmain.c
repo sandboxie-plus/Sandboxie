@@ -34,7 +34,7 @@
 // Functions
 //---------------------------------------------------------------------------
 
-static void Dll_InitGeneric(HINSTANCE hInstance);
+static BOOLEAN Dll_InitGeneric(HINSTANCE hInstance);
 
 static void Dll_InitInjected(void);
 
@@ -198,8 +198,8 @@ _FX BOOL WINAPI DllMain(
 
         ProcessIdToSessionId(GetCurrentProcessId(), &Dll_SessionId);
 
-        Dll_InitGeneric(hInstance);
-        SbieDll_HookInit();
+        if (!Dll_InitGeneric(hInstance))
+            return FALSE;
 
     } else if (dwReason == DLL_PROCESS_DETACH) {
 
@@ -209,8 +209,17 @@ _FX BOOL WINAPI DllMain(
             Gui_ResetClipCursor();
         }
 
-        if(!SbieApi_data && SbieApi_DeviceHandle != INVALID_HANDLE_VALUE)
-            NtClose(SbieApi_DeviceHandle);
+        if (!SbieApi_data) {
+            if (SbieApi_DeviceHandle != INVALID_HANDLE_VALUE) {
+                NtClose(SbieApi_DeviceHandle);
+                SbieApi_DeviceHandle = INVALID_HANDLE_VALUE;
+            }
+            // Only tear down a completed, non-injected API attachment on actual unload.
+            if (!lpReserved && Dll_Instance && Dll_FreeUnusedHooks()) {
+                Dll_FreeMem();
+                Dll_Instance = NULL;
+            }
+        }
     }
 
     return TRUE;
@@ -222,14 +231,12 @@ _FX BOOL WINAPI DllMain(
 //---------------------------------------------------------------------------
 
 
-_FX void Dll_InitGeneric(HINSTANCE hInstance)
+_FX BOOLEAN Dll_InitGeneric(HINSTANCE hInstance)
 {
     //
     // Dll_InitGeneric initializes SbieDll in a general way, suitable
     // for a program which may or may not be in the sandbox
     //
-
-    Dll_Instance = hInstance;
 
     Dll_Ntdll = GetModuleHandle(L"ntdll.dll");
     Dll_Kernel32 = GetModuleHandle(DllName_kernel32);
@@ -239,12 +246,18 @@ _FX void Dll_InitGeneric(HINSTANCE hInstance)
 	InitMyNtDll(Dll_Ntdll);
 
 	extern FARPROC __sys_GetModuleInformation;
-	__sys_GetModuleInformation = GetProcAddress(LoadLibraryW(L"psapi.dll"), "GetModuleInformation");
+	__sys_GetModuleInformation = GetProcAddress(Dll_Kernel32, "K32GetModuleInformation");
 
-    if (! Dll_InitMem()) {
-        SbieApi_Log(2305, NULL);
-        ExitProcess(-1);
+    if (!Dll_InitMem()) {
+        // The formatted logger itself needs the temporary pool.
+        SbieApi_LogMsgEx(-1, 2305, L"", 0);
+        Dll_FreeMem();
+        return FALSE;
     }
+
+    SbieDll_HookInit();
+    Dll_Instance = hInstance;
+    return TRUE;
 }
 
 

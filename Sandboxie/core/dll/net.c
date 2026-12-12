@@ -741,7 +741,7 @@ _FX BOOLEAN WSA_HandleAfUnix(const short** paddr, int* paddrlen)
     // and encure a box path exists if needed
     //
 
-    handle = CreateFileA(((SOCKADDR_UN*)*paddr)->path, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    handle = CreateFileA(((SOCKADDR_UN*)*paddr)->path, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_FLAG_OPEN_REPARSE_POINT, NULL);
     DWORD err = GetLastError();
     if (handle == INVALID_HANDLE_VALUE)
         goto finish;

@@ -118,15 +118,21 @@ _FX NTSTATUS SbieApi_Ioctl(ULONG64 *parms)
 
     if (SbieApi_DeviceHandle == INVALID_HANDLE_VALUE) {
 
+        HANDLE handle;
         RtlInitUnicodeString(&uni, API_DEVICE_NAME);
         InitializeObjectAttributes(
             &objattrs, &uni, OBJ_CASE_INSENSITIVE, NULL, NULL);
 
         status = NtOpenFile(
-            &SbieApi_DeviceHandle, FILE_GENERIC_READ, &objattrs,
+            &handle, FILE_GENERIC_READ, &objattrs,
             &MyIoStatusBlock,
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
             0);
+
+        if (status == STATUS_SUCCESS &&
+                InterlockedCompareExchangePointer(&SbieApi_DeviceHandle, handle,
+                    INVALID_HANDLE_VALUE) != INVALID_HANDLE_VALUE)
+            NtClose(handle);
 
         if (status == STATUS_OBJECT_NAME_NOT_FOUND ||
             status == STATUS_NO_SUCH_DEVICE)
@@ -135,11 +141,7 @@ _FX NTSTATUS SbieApi_Ioctl(ULONG64 *parms)
     } else
         status = STATUS_SUCCESS;
 
-    if (status != STATUS_SUCCESS) {
-
-        SbieApi_DeviceHandle = INVALID_HANDLE_VALUE;
-
-    } else {
+    if (status == STATUS_SUCCESS) {
 
         //
         // note that all requests are synchronous which means
@@ -1747,10 +1749,15 @@ _FX LONG SbieApi_MonitorPut2Ex(
     __declspec(align(8)) ULONG64 parms[API_NUM_ARGS];
     API_MONITOR_PUT2_ARGS *args = (API_MONITOR_PUT2_ARGS *)parms;
 
+    // Sbie_snwprintf returns -1 on truncation (buffer is still null terminated),
+    // callers pass that as an unsigned length
+    if (NameLen == (ULONG)-1 && Name)
+        NameLen = (ULONG)wcslen(Name);
+
     memset(parms, 0, sizeof(parms));
     args->func_code                 = API_MONITOR_PUT2;
     args->log_type.val              = Type;
-    args->log_len.val64             = NameLen * sizeof(WCHAR);
+    args->log_len.val64             = (ULONG64)NameLen * sizeof(WCHAR);
     args->log_ptr.val64             = (ULONG64)(ULONG_PTR)Name;
     args->check_object_exists.val64 = bCheckObjectExists;
     args->is_message.val64          = bIsMessage;

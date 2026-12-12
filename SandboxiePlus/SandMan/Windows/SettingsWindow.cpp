@@ -617,6 +617,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.chkColorIcons, SIGNAL(stateChanged(int)), this, SLOT(OnChangeGUI()));
 	connect(ui.chkOverlayIcons, SIGNAL(stateChanged(int)), this, SLOT(OnChangeGUI()));
 	connect(ui.chkHideCore, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.chkPauseRefreshOnInteraction, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkHighlightPendingChanges, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbGrouping, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
@@ -1436,6 +1437,7 @@ void CSettingsWindow::LoadSettings()
 	ui.chkColorIcons->setChecked(theConf->GetBool("Options/ColorBoxIcons", false));
 	ui.chkOverlayIcons->setChecked(theConf->GetBool("Options/UseOverlayIcons", true));
 	ui.chkHideCore->setChecked(theConf->GetBool("Options/HideSbieProcesses", false));
+	ui.chkPauseRefreshOnInteraction->setChecked(theConf->GetBool("Options/PauseRefreshOnInteraction", true));
 	ui.chkHighlightPendingChanges->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/HighlightPendingChanges", 2)));
 	m_PendingChanges.SetEnabled(CSettingsWindow__IsPendingHighlightEnabled(ui.chkHighlightPendingChanges->checkState()), m_pTree);
 	ui.cmbGrouping->setCurrentIndex(theConf->GetInt("Options/BoxGroupHandling", 0));
@@ -1603,7 +1605,8 @@ void CSettingsWindow::LoadSettings()
 		QString KeyRootPath_Default  = "\\REGISTRY\\USER\\Sandbox_%USER%_%SANDBOX%";
 		QString IpcRootPath_Default  = "\\Sandbox\\%USER%\\%SANDBOX%\\Session_%SESSION%";
 
-		ui.fileRoot->setCurrentText(theAPI->GetGlobalSettings()->GetText("FileRootPath", FileRootPath_Default));
+		m_OriginalFileRootPath = theAPI->GetGlobalSettings()->GetText("FileRootPath", FileRootPath_Default);
+		ui.fileRoot->setCurrentText(m_OriginalFileRootPath);
 		ui.chkLockBox->setChecked(theAPI->GetGlobalSettings()->GetBool("LockBoxToUser", false)); 
 		//ui.chkSeparateUserFolders->setChecked(theAPI->GetGlobalSettings()->GetBool("SeparateUserFolders", true));
 		ui.regRoot->setCurrentText(theAPI->GetGlobalSettings()->GetText("KeyRootPath", KeyRootPath_Default));
@@ -2066,6 +2069,7 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/ColorBoxIcons", ui.chkColorIcons->isChecked());
 	theConf->SetValue("Options/UseOverlayIcons", ui.chkOverlayIcons->isChecked());
 	theConf->SetValue("Options/HideSbieProcesses", ui.chkHideCore->isChecked());
+	theConf->SetValue("Options/PauseRefreshOnInteraction", ui.chkPauseRefreshOnInteraction->isChecked());
 	theConf->SetValue("Options/HighlightPendingChanges", CSettingsWindow__Chk2Int(ui.chkHighlightPendingChanges->checkState()));
 	theConf->SetValue("Options/BoxGroupHandling", ui.cmbGrouping->currentIndex());
 
@@ -2460,8 +2464,33 @@ void CSettingsWindow::SaveSettings()
 }
 
 
+bool CSettingsWindow::ConfirmFileRootPathChange(QWidget* Parent, bool MultipleBoxes)
+{
+	QString Scope = MultipleBoxes
+		? tr("This change may affect multiple existing sandboxes.")
+		: tr("This change affects an existing sandbox.");
+	QString Message = Scope + "\n\n" + tr(
+		"Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.\n\n"
+		"To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.\n\n"
+		"Continue changing FileRootPath?");
+	return QMessageBox::warning(Parent, "Sandboxie-Plus", Message,
+		QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) == QMessageBox::Yes;
+}
+
+static QString NormalizeFileRootSetting(QString Value)
+{
+	Value = Value.trimmed();
+	Value.replace('/', '\\');
+	return Value.toCaseFolded();
+}
+
 bool CSettingsWindow::apply()
 {
+	if (m_GeneralChanged &&
+		NormalizeFileRootSetting(ui.fileRoot->currentText()) != NormalizeFileRootSetting(m_OriginalFileRootPath) &&
+		!ConfirmFileRootPathChange(this, true))
+		return false;
+
 	if (!ui.btnEditIni->isEnabled()) {
 		if (!SaveIniSection())
 			return false;

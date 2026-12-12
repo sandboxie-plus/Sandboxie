@@ -115,8 +115,6 @@ private slots:
 	void OnShowStopTmpl()			{ LoadStopTmpl(true); }	
 	void OnStopChanged()			{ m_StopChanged = true;  OnOptChanged(); }
 	void OnAddLeader();
-	void OnDelLeader();
-	void OnShowLeaderTmpl()			{ LoadLeaderTmpl(true); }	
 
 	void OnRestrictStart();
 	void OnAddStartProg();
@@ -455,12 +453,12 @@ protected:
 	bool CheckForcedItem(const QString& Value, int type);
 
 
+	void InitStop();
 	void LoadStop();
 	void LoadStopTmpl(bool bUpdate = false);
-	void LoadLeaderTmpl(bool bUpdate = false);
-	void AddStopEntry(const QString& Name, bool disabled = false, const QString& Template = QString());
-	void AddLeaderEntry(const QString& Name, bool disabled = false, const QString& Template = QString());
+	void AddStopEntry(const QString& Name, bool leader, bool disabled = false, const QString& Template = QString());
 	void SaveStop();
+	bool ConfirmStopConflicts(const QString& Section = QString(), bool FromIni = false);
 
 	void LoadStart();
 	//void LoadStartTmpl(bool bUpdate = false);
@@ -607,6 +605,9 @@ protected:
 	bool m_GroupsChanged;
 	bool m_ForcedChanged;
 	bool m_StopChanged;
+	int m_StopTypeWidth = 0;
+	bool m_StopColumnsPending = false;
+	bool m_StopColumnsSized = false;
 	bool m_StartChanged;
 	//bool m_RestrictionChanged;
 	bool m_INetBlockChanged;

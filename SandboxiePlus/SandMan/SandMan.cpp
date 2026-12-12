@@ -523,6 +523,18 @@ CSandMan::CSandMan(QWidget *parent)
 	m_LastCheckInternetMs = 0;
 	m_bHasInternet = true;
 
+	// Use monotonic ticks so clock changes cannot affect polling intervals.
+	// Stagger the initial process and ImBox polls to spread startup work.
+	quint64 now = GetCurTick();
+	m_LastReloadBoxesMs = now;
+	m_LastUpdateProcessesMs = now + 1000;
+	m_LastImBoxQueryMs = now + 2000;
+	m_LastImageMountRefreshMs = now;
+	m_LastForceProcessDisabledMs = 0;
+	m_LastMonitoringStatusMs = 0;
+	m_bForceProcessDisabledCached = false;
+	m_bMonitoringCached = false;
+
 	m_ImDiskReady = true;
 
 	theAPI = new CSbiePlusAPI(this);
@@ -660,6 +672,8 @@ CSandMan::CSandMan(QWidget *parent)
 
 CSandMan::~CSandMan()
 {
+	theAPI->StopStartMenuScans();
+
 	m_pPopUpWindow->close();
 	delete m_pPopUpWindow;
 
@@ -2286,26 +2300,68 @@ void CSandMan::timerEvent(QTimerEvent* pEvent)
 	if (pEvent->timerId() != m_uTimerID)
 		return;
 
+	// Relax driver and service polling while the window is hidden or minimized.
+	const int kReloadVisibleMs = 1000;
+	const int kReloadMinimizedMs = 5000;
+	const int kProcVisibleMs = 1000;
+	const int kProcMinimizedMs = 2000;
+	const int kImDiskVisibleMs = 1000;
+	const int kImDiskMinimizedMs = 30000;
+	const int kStatusVisibleMs = 1000;
+	const int kStatusMinimizedMs = 5000;
+	const int kMountVisibleMs = 5000;
+	const int kMountMinimizedMs = 30000;
+
+	bool bMinimized = !isVisible() || windowState().testFlag(Qt::WindowMinimized);
+	quint64 now = GetCurTick();
+	const int kInteractionGraceMs = 1000;
+	bool bPauseRefreshOnInteraction = theConf->GetBool("Options/PauseRefreshOnInteraction", true);
+	bool bInteractionRefreshPaused = bPauseRefreshOnInteraction
+		&& (QApplication::activePopupWidget() != nullptr || (m_pBoxView && m_pBoxView->IsRecentlyScrolled(GetCurTick(), kInteractionGraceMs)));
+
 	bool bForceProcessDisabled = false;
 	bool bIconBusy = false;
-	bool bConnected = false;
 
 	if (theAPI->IsConnected())
 	{
-		SB_STATUS Status = theAPI->ReloadBoxes();
+		{
+			int intervalMs = bMinimized ? kReloadMinimizedMs : kReloadVisibleMs;
+			if (!bInteractionRefreshPaused && now >= m_LastReloadBoxesMs && now - m_LastReloadBoxesMs >= (quint64)intervalMs) {
+				m_LastReloadBoxesMs = now;
+				theAPI->ReloadBoxes();
+			}
+		}
 
-		UpdateProcesses();
+		{
+			int intervalMs = bMinimized ? kProcMinimizedMs : kProcVisibleMs;
+			if (!bInteractionRefreshPaused && now >= m_LastUpdateProcessesMs && now - m_LastUpdateProcessesMs >= (quint64)intervalMs) {
+				m_LastUpdateProcessesMs = now;
+				UpdateProcesses();
+			}
+		}
 
-		// Refresh CPU/memory columns in the main view every 2 seconds
-		if (m_pBoxView && (++m_iRefreshTick % 2 == 0))
+		// Refresh CPU/memory columns every 2 seconds, only while visible.
+		if (!bMinimized && !bInteractionRefreshPaused && m_pBoxView && (++m_iRefreshTick % 2 == 0))
 			m_pBoxView->GetSbieModel()->RefreshResourceStats();
 
-		bForceProcessDisabled = theAPI->AreForceProcessDisabled();
+		{
+			int intervalMs = bMinimized ? kStatusMinimizedMs : kStatusVisibleMs;
+			if (!bInteractionRefreshPaused && (m_LastForceProcessDisabledMs == 0 || (now >= m_LastForceProcessDisabledMs && now - m_LastForceProcessDisabledMs >= (quint64)intervalMs))) {
+				m_LastForceProcessDisabledMs = now;
+				m_bForceProcessDisabledCached = theAPI->AreForceProcessDisabled();
+			}
+		}
+		bForceProcessDisabled = m_bForceProcessDisabledCached;
 		m_pDisableForce->setChecked(bForceProcessDisabled);
 		m_pDisableForce2->setChecked(bForceProcessDisabled);
 
 		{
-			bool bIsMonitoring = theAPI->IsMonitoring();
+			int intervalMs = bMinimized ? kStatusMinimizedMs : kStatusVisibleMs;
+			if (!bInteractionRefreshPaused && (m_LastMonitoringStatusMs == 0 || (now >= m_LastMonitoringStatusMs && now - m_LastMonitoringStatusMs >= (quint64)intervalMs))) {
+				m_LastMonitoringStatusMs = now;
+				m_bMonitoringCached = theAPI->IsMonitoring();
+			}
+			bool bIsMonitoring = m_bMonitoringCached;
 			if (m_pEnableMonitoring)
 				m_pEnableMonitoring->setChecked(bIsMonitoring);
 			if (m_pTraceView)
@@ -2331,20 +2387,38 @@ void CSandMan::timerEvent(QTimerEvent* pEvent)
 			ActiveProcesses = Processes.count();
 
 
-		SB_RESULT(QVariantMap) ImBox = theAPI->ImBoxQuery();
-		m_ImDiskReady = ImBox.GetStatus() != ERROR_DEVICE_NOT_AVAILABLE;
-		if (!ImBox.IsError()) {
-			if (!m_pRamDiskInfo) {
-				m_pRamDiskInfo = new QLabel();
-				statusBar()->addPermanentWidget(m_pRamDiskInfo);
+		{
+			int intervalMs = bMinimized ? kImDiskMinimizedMs : kImDiskVisibleMs;
+			if (!bInteractionRefreshPaused && now >= m_LastImBoxQueryMs && now - m_LastImBoxQueryMs >= (quint64)intervalMs) {
+				m_LastImBoxQueryMs = now;
+				SB_RESULT(QVariantMap) ImBox = theAPI->ImBoxQuery();
+				m_ImDiskReady = ImBox.GetStatus() != ERROR_DEVICE_NOT_AVAILABLE;
+				if (!ImBox.IsError()) {
+					if (!m_pRamDiskInfo) {
+						m_pRamDiskInfo = new QLabel();
+						statusBar()->addPermanentWidget(m_pRamDiskInfo);
+					}
+					m_pRamDiskInfo->setText(FormatSize(ImBox.GetValue().value("UsedSize").toULongLong()) + "/" + FormatSize(ImBox.GetValue().value("DiskSize").toULongLong()));
+				}
+				else if (m_pRamDiskInfo) {
+					m_pRamDiskInfo->deleteLater();
+					m_pRamDiskInfo = NULL;
+				}
 			}
-			m_pRamDiskInfo->setText(FormatSize(ImBox.GetValue().value("UsedSize").toULongLong()) + "/" + FormatSize(ImBox.GetValue().value("DiskSize").toULongLong()));
-		}
-		else if (m_pRamDiskInfo) {
-			m_pRamDiskInfo->deleteLater();
-			m_pRamDiskInfo = NULL;
 		}
 
+
+		// ReloadBoxes can skip unchanged INI data, so refresh external mount changes separately.
+		{
+			int intervalMs = bMinimized ? kMountMinimizedMs : kMountVisibleMs;
+			if (!bInteractionRefreshPaused && now >= m_LastImageMountRefreshMs && now - m_LastImageMountRefreshMs >= (quint64)intervalMs) {
+				m_LastImageMountRefreshMs = now;
+				foreach(const CSandBoxPtr & pBox, theAPI->GetAllBoxes()) {
+					if (pBox->GetBool("UseFileImage") || pBox->GetBool("UseRamDisk"))
+						pBox->CSandBox::UpdateDetails();
+				}
+			}
+		}
 
 		if (theAPI->IsBusy() || m_iDeletingContent > 0)
 			bIconBusy = true;
@@ -2380,21 +2454,22 @@ void CSandMan::timerEvent(QTimerEvent* pEvent)
 		}
 	}
 
-	if (!isVisible() || windowState().testFlag(Qt::WindowMinimized))
+	if (bMinimized)
 		return;
 
 	//QUERY_USER_NOTIFICATION_STATE NState; // todo
 	//if (SHQueryUserNotificationState(&NState) == S_OK)
 	//	;
 
-	theAPI->UpdateWindowMap();
-
-	m_pBoxView->Refresh();
+	if (!bInteractionRefreshPaused) {
+		theAPI->UpdateWindowMap();
+		m_pBoxView->Refresh();
+	}
 
 	if(!IsSilentMode()) // do not check for updates when in presentation/game mode
 	{
-		quint64 CurrentTimeMs = QDateTime::currentMSecsSinceEpoch();
-		if (CurrentTimeMs - m_LastCheckInternetMs >= 60000) // check internet every 60 seconds
+		quint64 CurrentTimeMs = GetCurTick();
+		if (m_LastCheckInternetMs == 0 || (CurrentTimeMs >= m_LastCheckInternetMs && CurrentTimeMs - m_LastCheckInternetMs >= 60000)) // check internet every 60 seconds
 		{
 			m_LastCheckInternetMs = CurrentTimeMs;
 			m_bHasInternet = CheckInternet();
@@ -2789,6 +2864,11 @@ void CSandMan::SyncStartMenu()
 	foreach(const CSandBoxPtr & pBox, Boxes)
 	{
 		CSandBoxPlus* pBoxEx = (CSandBoxPlus*)pBox.data();
+		if (!pBoxEx->IsStartMenuReady()) {
+			// A pending or failed scan is not an authoritative empty shortcut list.
+			BoxLinks.remove(pBoxEx->GetName().toLower());
+			continue;
+		}
 
 		QMap<QString, SBoxLink>& CurLinks = BoxLinks[pBoxEx->GetName().toLower()];
 
@@ -3388,8 +3468,14 @@ void CSandMan::OnHotKey(size_t id)
 		break;
 
 	case HK_FORCE:
-		theAPI->DisableForceProcess(!theAPI->AreForceProcessDisabled());
+	{
+		bool Status = !theAPI->AreForceProcessDisabled();
+		if (!theAPI->DisableForceProcess(Status).IsError()) {
+			m_bForceProcessDisabledCached = Status;
+			m_LastForceProcessDisabledMs = GetCurTick();
+		}
 		break;
+	}
 	}
 }
 
@@ -4516,13 +4602,19 @@ void CSandMan::OnDisableForce()
 		if (!bOK)
 			return;
 	}
-	theAPI->DisableForceProcess(Status, Seconds);
+	if (!theAPI->DisableForceProcess(Status, Seconds).IsError()) {
+		m_bForceProcessDisabledCached = Status;
+		m_LastForceProcessDisabledMs = GetCurTick();
+	}
 }
 
 void CSandMan::OnDisableForce2()
 {
 	bool Status = m_pDisableForce2->isChecked();
-	theAPI->DisableForceProcess(Status);
+	if (!theAPI->DisableForceProcess(Status).IsError()) {
+		m_bForceProcessDisabledCached = Status;
+		m_LastForceProcessDisabledMs = GetCurTick();
+	}
 }
 
 void CSandMan::OnDisablePopUp()
@@ -5108,7 +5200,11 @@ void CSandMan::OnMonitoring()
 {
 	if (m_pTraceView)
 	{
-		theAPI->EnableMonitor(m_pEnableMonitoring->isChecked());
+		bool Status = m_pEnableMonitoring->isChecked();
+		if (!theAPI->EnableMonitor(Status).IsError()) {
+			m_bMonitoringCached = Status;
+			m_LastMonitoringStatusMs = GetCurTick();
+		}
 
 		if(m_pEnableMonitoring->isChecked() && !m_pToolBar->isVisible())
 			m_pLogTabs->show();
@@ -5125,8 +5221,11 @@ void CSandMan::OnMonitoring()
 		if (!pTraceWindow && !Status && theAPI->IsMonitoring())
 			Status = true;
 
-		if (!theAPI->EnableMonitor(Status).IsError())
+		if (!theAPI->EnableMonitor(Status).IsError()) {
+			m_bMonitoringCached = Status;
+			m_LastMonitoringStatusMs = GetCurTick();
 			m_pEnableMonitoring->setChecked(Status);
+		}
 
 		if (!Status)
 			return;
@@ -5137,8 +5236,11 @@ void CSandMan::OnMonitoring()
 			//pTraceWindow->setAttribute(Qt::WA_DeleteOnClose);
 			connect(pTraceWindow, &CTraceWindow::Closed, this, [this]() {
 				pTraceWindow = NULL;
-				if (theAPI && m_pEnableMonitoring)
-					m_pEnableMonitoring->setChecked(theAPI->IsMonitoring());
+				if (theAPI && m_pEnableMonitoring) {
+					m_bMonitoringCached = theAPI->IsMonitoring();
+					m_LastMonitoringStatusMs = GetCurTick();
+					m_pEnableMonitoring->setChecked(m_bMonitoringCached);
+				}
 			});
 			SafeShow(pTraceWindow);
 		}

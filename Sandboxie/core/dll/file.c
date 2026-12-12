@@ -571,14 +571,26 @@ _FX NTSTATUS File_GetCopyPathImpl(WCHAR* TruePath, WCHAR **OutCopyPath, ULONG *O
     THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
 
     ULONG length;
+    ULONGLONG name_len;
     WCHAR* name;
     const FILE_DRIVE *drive;
     const FILE_GUID* guid;
     ULONG PrefixLength;
     
-    length = wcslen(TruePath);
+    name_len = wcslen(TruePath);
+    length = (ULONG)name_len;
+
+    // Keep the full input plus the longest replacement prefix (a volume GUID).
+    name_len += (ULONGLONG)Dll_BoxFilePathLen + _DriveLen + 38 + 1;
+    if (snapshot_id && *snapshot_id)
+        name_len += (ULONGLONG)File_Snapshot_PrefixLen + wcslen(snapshot_id) + 1;
+
+    // The allocator takes bytes and adds padding before rounding to a page.
+    if (name_len > ((ULONG)-1 - 64 - (PAGE_SIZE - 1)) / sizeof(WCHAR))
+        return STATUS_NAME_TOO_LONG;
+
     name = Dll_GetTlsNameBuffer(
-                TlsData, COPY_NAME_BUFFER, Dll_BoxFilePathLen + length);
+                TlsData, COPY_NAME_BUFFER, (ULONG)(name_len * sizeof(WCHAR)));
 
     *OutCopyPath = name;
 

@@ -152,6 +152,41 @@ QStringList CSbieIni::GetTextList(const QString &Setting, bool withTemplates, bo
 	return TextList;
 }
 
+QStringList CSbieIni::GetTextList(const QString &Setting, bool withTemplates, bool bExpand, bool bWithGlobal, qint32* pStatus) const
+{
+	quint32 flags = (bWithGlobal ? 0 : CONF_GET_NO_GLOBAL);
+	if (!withTemplates)
+		flags |= CONF_GET_NO_TEMPLS;
+	if (!bExpand)
+		flags |= CONF_GET_NO_EXPAND;
+	return ReadTextList(m_Name, Setting, flags, pStatus);
+}
+
+QStringList CSbieIni::ReadTextList(const QString& Section, const QString& Setting, quint32 Flags, qint32* pStatus) const
+{
+	QStringList Values;
+	qint32 Status = STATUS_SUCCESS;
+	// API_QUERY_CONF copies at most 64 UTF-16 code units of the section name.
+	if (Section.size() > 64)
+		Status = STATUS_NAME_TOO_LONG;
+	else {
+		for (quint32 Index = 0; ; ++Index) {
+			const QString Value = SbieIniGet(Section, Setting, Index | Flags, &Status);
+			if (Status == STATUS_RESOURCE_NAME_NOT_FOUND) {
+				Status = STATUS_SUCCESS;
+				break;
+			}
+			if (Status != STATUS_SUCCESS) {
+				Values.clear();
+				break;
+			}
+			Values.append(Value);
+		}
+	}
+	if (pStatus) *pStatus = Status;
+	return Values;
+}
+
 SB_STATUS CSbieIni::UpdateTextList(const QString &Setting, const QStringList& List, bool withTemplates)
 {
 	QStringList OldSettings = GetTextList(Setting, withTemplates);
@@ -198,6 +233,17 @@ QStringList CSbieIni::GetTextListTmpl(const QString &Setting, const QString& Tem
 	}
 
 	return TextList;
+}
+
+QStringList CSbieIni::GetTextListTmpl(const QString &Setting, const QString& Template, qint32* pStatus) const
+{
+	// Match Conf_Merge_Template, which ignores template names of 119 or more code units.
+	if (Template.size() >= 119) {
+		if (pStatus) *pStatus = STATUS_SUCCESS;
+		return QStringList();
+	}
+	return ReadTextList("Template_" + Template,
+		Setting, CONF_GET_NO_GLOBAL | CONF_GET_NO_EXPAND, pStatus);
 }
 
 SB_STATUS CSbieIni::InsertText(const QString& Setting, const QString& Value)

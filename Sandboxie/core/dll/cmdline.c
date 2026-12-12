@@ -84,7 +84,9 @@ typedef struct {
 typedef enum {
     CMD_CONDITION_GENERIC,
     CMD_CONDITION_ARGUMENT,
-    CMD_CONDITION_SEQUENCE
+    CMD_CONDITION_SEQUENCE,
+    CMD_CONDITION_PARENT,
+    CMD_CONDITION_PARENT_SAME
 } CMD_CONDITION_KIND;
 
 typedef struct {
@@ -401,7 +403,8 @@ static BOOLEAN CmdLine_ParseRule(WCHAR* text, CMD_RULE* rule)
         }
         else if (_wcsicmp(key, L"If") == 0 ||
                 _wcsicmp(key, L"IfArg") == 0 ||
-                _wcsicmp(key, L"IfSequence") == 0) {
+                _wcsicmp(key, L"IfSequence") == 0 ||
+                _wcsicmp(key, L"IfParent") == 0) {
             CMD_CONDITION* condition;
 
             if (rule->condition_count >= CMDLINE_MAX_CONDITIONS)
@@ -410,11 +413,23 @@ static BOOLEAN CmdLine_ParseRule(WCHAR* text, CMD_RULE* rule)
             condition->value = value;
             condition->kind = _wcsicmp(key, L"IfArg") == 0
                 ? CMD_CONDITION_ARGUMENT : _wcsicmp(key, L"IfSequence") == 0
-                ? CMD_CONDITION_SEQUENCE : CMD_CONDITION_GENERIC;
+                ? CMD_CONDITION_SEQUENCE : _wcsicmp(key, L"IfParent") == 0
+                ? CMD_CONDITION_PARENT : CMD_CONDITION_GENERIC;
+        }
+        else if (_wcsicmp(key, L"ParentSameName") == 0) {
+            CMD_CONDITION* condition;
+
+            if (rule->condition_count >= CMDLINE_MAX_CONDITIONS ||
+                    !CmdLine_ParseBoolean(value, &unused))
+                return FALSE;
+            condition = &rule->conditions[rule->condition_count++];
+            condition->value = unused ? L"y" : L"n";
+            condition->kind = CMD_CONDITION_PARENT_SAME;
         }
         else if (_wcsicmp(key, L"Skip") == 0 ||
                 _wcsicmp(key, L"SkipArg") == 0 ||
-                _wcsicmp(key, L"SkipSequence") == 0) {
+                _wcsicmp(key, L"SkipSequence") == 0 ||
+                _wcsicmp(key, L"SkipParent") == 0) {
             CMD_CONDITION* condition;
 
             if (rule->skip_count >= CMDLINE_MAX_CONDITIONS)
@@ -423,7 +438,8 @@ static BOOLEAN CmdLine_ParseRule(WCHAR* text, CMD_RULE* rule)
             condition->value = value;
             condition->kind = _wcsicmp(key, L"SkipArg") == 0
                 ? CMD_CONDITION_ARGUMENT : _wcsicmp(key, L"SkipSequence") == 0
-                ? CMD_CONDITION_SEQUENCE : CMD_CONDITION_GENERIC;
+                ? CMD_CONDITION_SEQUENCE : _wcsicmp(key, L"SkipParent") == 0
+                ? CMD_CONDITION_PARENT : CMD_CONDITION_GENERIC;
         }
         else if (_wcsicmp(key, L"ConditionSource") == 0) {
             if (seen & CMD_SEEN_CONDITION_SOURCE)
@@ -672,6 +688,15 @@ static BOOLEAN CmdLine_ParseArguments(CMD_STATE* state)
     if (!state->args)
         return FALSE;
     pos = 0;
+    if (length && (state->text[0] == L' ' || state->text[0] == L'\t')) {
+        // Leading whitespace represents an empty executable token.
+        state->args[0].value = CmdLine_DecodeArgument(state->text, 0, 0, TRUE);
+        if (!state->args[0].value)
+            return FALSE;
+        state->count = 1;
+        // Keep its first delimiter outside argument removal ranges.
+        pos = 1;
+    }
     while (pos < length) {
         ULONG prefix;
         ULONG start;
@@ -752,6 +777,8 @@ static BOOLEAN CmdLine_MatchPattern(
             : _wcsicmp(value, pattern) == 0;
 
     if (mode == CMD_MATCH_TEXT) {
+        if (!*pattern)
+            return TRUE;
         if (case_sensitive)
             return wcsstr(value, pattern) != NULL;
         while (*value) {
@@ -939,9 +966,92 @@ static BOOLEAN CmdLine_ParseCountCondition(
     return TRUE;
 }
 
+static WCHAR* CmdLine_GetParentName(void)
+{
+    extern P_NtQueryInformationProcess __sys_NtQueryInformationProcess;
+    P_NtQueryInformationProcess query = __sys_NtQueryInformationProcess
+        ? __sys_NtQueryInformationProcess : NtQueryInformationProcess;
+    PROCESS_BASIC_INFORMATION info = { 0 };
+    HANDLE parent = NULL;
+    UNICODE_STRING* image = NULL;
+    WCHAR* name = NULL;
+    ULONG size = 512;
+    ULONG required;
+    ULONG length;
+    ULONG start = 0;
+    ULONG i;
+    ULONG_PTR end;
+    NTSTATUS status;
+    FILETIME parent_time, child_time, exit_time, kernel_time, user_time;
+
+    status = query(NtCurrentProcess(), ProcessBasicInformation,
+        &info, sizeof(info), NULL);
+    if (!NT_SUCCESS(status) || !info.InheritedFromUniqueProcessId ||
+            info.InheritedFromUniqueProcessId == info.UniqueProcessId)
+        goto finish;
+
+    parent = SbieDll_OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION,
+        (HANDLE)(ULONG_PTR)info.InheritedFromUniqueProcessId);
+    if (!parent)
+        goto finish;
+
+    // Reject a parent PID reused by a process created after this one.
+    if (!GetProcessTimes(parent, &parent_time, &exit_time, &kernel_time, &user_time) ||
+            !GetProcessTimes(NtCurrentProcess(), &child_time,
+                &exit_time, &kernel_time, &user_time) ||
+            CompareFileTime(&parent_time, &child_time) > 0)
+        goto finish;
+
+    for (;;) {
+        image = LocalAlloc(LMEM_FIXED | LMEM_ZEROINIT, size);
+        if (!image)
+            goto finish;
+        required = 0;
+        // Use the native result, not the process hook's translated path buffer.
+        status = query(parent, ProcessImageFileName, image, size, &required);
+        if (NT_SUCCESS(status))
+            break;
+        LocalFree(image);
+        image = NULL;
+        if ((status != STATUS_INFO_LENGTH_MISMATCH &&
+                status != STATUS_BUFFER_OVERFLOW && status != STATUS_BUFFER_TOO_SMALL) ||
+                required <= size || required > sizeof(UNICODE_STRING) + 0x10000)
+            goto finish;
+        size = required;
+    }
+
+    if (required < sizeof(*image) || required > size ||
+            !image->Buffer || !image->Length ||
+            image->Length % sizeof(WCHAR) || image->Length > image->MaximumLength)
+        goto finish;
+    end = (ULONG_PTR)image + required;
+    if ((ULONG_PTR)image->Buffer % sizeof(WCHAR) ||
+            (ULONG_PTR)image->Buffer < (ULONG_PTR)(image + 1) ||
+            (ULONG_PTR)image->Buffer > end ||
+            image->Length > end - (ULONG_PTR)image->Buffer)
+        goto finish;
+
+    length = image->Length / sizeof(WCHAR);
+    for (i = 0; i < length; ++i) {
+        if (!image->Buffer[i])
+            goto finish;
+        if (image->Buffer[i] == L'\\' || image->Buffer[i] == L'/')
+            start = i + 1;
+    }
+    if (start < length)
+        name = CmdLine_DuplicateLength(image->Buffer + start, length - start);
+
+finish:
+    if (image)
+        LocalFree(image);
+    if (parent)
+        NtClose(parent);
+    return name;
+}
+
 static BOOLEAN CmdLine_EvaluateCondition(
     const CMD_STATE* state, const CMD_CONDITION* predicate,
-    const CMD_RULE* rules, ULONG index, BOOLEAN* error)
+    const CMD_RULE* rules, ULONG index, WCHAR** parent_name, BOOLEAN* error)
 {
     const WCHAR* condition = predicate->value;
     CMD_MATCH mode = rules[index].match;
@@ -950,6 +1060,20 @@ static BOOLEAN CmdLine_EvaluateCondition(
     ULONG arg_count = state->count ? state->count - 1 : 0;
 
     *error = FALSE;
+    if (predicate->kind == CMD_CONDITION_PARENT ||
+            predicate->kind == CMD_CONDITION_PARENT_SAME) {
+        if (!*parent_name)
+            *parent_name = CmdLine_GetParentName();
+        if (!*parent_name || (predicate->kind == CMD_CONDITION_PARENT_SAME &&
+                (!Dll_ImageName || !*Dll_ImageName))) {
+            *error = TRUE;
+            return FALSE;
+        }
+        if (predicate->kind == CMD_CONDITION_PARENT_SAME)
+            return (_wcsicmp(*parent_name, Dll_ImageName) == 0) == (condition[0] == L'y');
+        return CmdLine_MatchPattern(*parent_name, condition,
+            CMD_MATCH_PATTERN, FALSE, error);
+    }
     if (predicate->kind == CMD_CONDITION_ARGUMENT)
         return CmdLine_FindArgument(state, condition, mode,
             case_sensitive, 1, error) >= 0;
@@ -1001,7 +1125,7 @@ static BOOLEAN CmdLine_EvaluateCondition(
 
 static BOOLEAN CmdLine_RuleConditionsMatch(
     const CMD_STATE* state, const CMD_STATE* input, const CMD_RULE* rules,
-    ULONG index, BOOLEAN* matched)
+    ULONG index, WCHAR** parent_name, BOOLEAN* matched)
 {
     const CMD_RULE* rule = &rules[index];
     const CMD_STATE* source = rule->condition_input ? input : state;
@@ -1011,7 +1135,7 @@ static BOOLEAN CmdLine_RuleConditionsMatch(
     for (i = 0; i < rule->condition_count; ++i) {
         BOOLEAN error;
         BOOLEAN match = CmdLine_EvaluateCondition(
-            source, &rule->conditions[i], rules, index, &error);
+            source, &rule->conditions[i], rules, index, parent_name, &error);
 
         if (error)
             return FALSE;
@@ -1022,7 +1146,7 @@ static BOOLEAN CmdLine_RuleConditionsMatch(
     for (i = 0; i < rule->skip_count; ++i) {
         BOOLEAN error;
         BOOLEAN match = CmdLine_EvaluateCondition(
-            source, &rule->skips[i], rules, index, &error);
+            source, &rule->skips[i], rules, index, parent_name, &error);
 
         if (error)
             return FALSE;
@@ -1064,17 +1188,25 @@ static BOOLEAN CmdLine_ReplaceText(
 
 static BOOLEAN CmdLine_Clear(CMD_STATE* state)
 {
+    ULONG start = state->argv0_end;
+    // Retain the delimiter representing an empty executable token.
+    if (!start && (state->text[0] == L' ' || state->text[0] == L'\t'))
+        start = 1;
     return CmdLine_ReplaceText(
-        state, state->argv0_end, (ULONG)wcslen(state->text), NULL);
+        state, start, (ULONG)wcslen(state->text), NULL);
 }
 
 static BOOLEAN CmdLine_Set(CMD_STATE* state, const WCHAR* value)
 {
     size_t value_len = wcslen(value);
-    WCHAR* replacement = LocalAlloc(
-        LMEM_FIXED, (value_len + 2) * sizeof(WCHAR));
+    WCHAR* replacement;
     BOOLEAN result;
 
+    // Set replaces later arguments, but cannot close the executable token.
+    if (state->args[0].unterminated_quote)
+        return FALSE;
+
+    replacement = LocalAlloc(LMEM_FIXED, (value_len + 2) * sizeof(WCHAR));
     if (!replacement)
         return FALSE;
 
@@ -1121,8 +1253,10 @@ static BOOLEAN CmdLine_Add(
             return FALSE;
         if (relative < 0)
             return TRUE;
+        // Before the first argument uses the same boundary as At=Start.
         insert_at = rule->position == CMD_ADD_BEFORE
-            ? state->args[relative].prefix_start
+            ? (relative == 1 ? state->argv0_end
+                : state->args[relative].prefix_start)
             : state->args[relative].raw_end;
     }
 
@@ -1307,7 +1441,7 @@ static void CmdLine_SortRules(CMD_RULE* rules, ULONG count)
 }
 
 static BOOLEAN CmdLine_AddChromiumFlags(
-    CMD_RULE* rules, ULONG* count)
+    CMD_RULE** rules, ULONG* count)
 {
     WCHAR flags[CONF_LINE_LEN];
     WCHAR* storage;
@@ -1327,7 +1461,12 @@ static BOOLEAN CmdLine_AddChromiumFlags(
     if (!storage)
         return FALSE;
 
-    rule = &rules[(*count)++];
+    *rules = Dll_AllocTempEx(CMDLINE_MAX_RULES * sizeof(**rules), TRUE);
+    if (!*rules) {
+        LocalFree(storage);
+        return FALSE;
+    }
+    rule = &(*rules)[(*count)++];
     memset(rule, 0, sizeof(*rule));
     rule->storage = storage;
     rule->selector_match = TRUE;
@@ -1361,7 +1500,7 @@ static NTSTATUS CmdLine_QuerySetting(
             *source ? CMDLINE_GLOBAL_SECTION : NULL, setting,
             (*index)++ | (*source ? 0 : CONF_GET_NO_GLOBAL),
             buffer, buffer_len);
-        if (NT_SUCCESS(status) || status == STATUS_BUFFER_TOO_SMALL)
+        if (status != STATUS_RESOURCE_NAME_NOT_FOUND)
             break;
 
         ++*source;
@@ -1409,6 +1548,7 @@ BOOLEAN CmdLine_Build(
     UNICODE_STRING peb_unicode = { 0 };
     ANSI_STRING ansi = { 0 };
     WCHAR* original_text = NULL;
+    WCHAR* parent_name = NULL;
 
     if (!process_parms || !process_parms->CommandLine.Buffer ||
             !process_parms->CommandLine.Length ||
@@ -1420,14 +1560,7 @@ BOOLEAN CmdLine_Build(
     memset(&input, 0, sizeof(input));
     memset(&peb, 0, sizeof(peb));
 
-    rules = Dll_AllocTemp(CMDLINE_MAX_RULES * sizeof(*rules));
-    planned = Dll_AllocTemp(CMDLINE_MAX_RULES * sizeof(*planned));
-    if (!rules || !planned)
-        goto finish;
-    memset(rules, 0, CMDLINE_MAX_RULES * sizeof(*rules));
-    memset(planned, 0, CMDLINE_MAX_RULES * sizeof(*planned));
-
-    if (!CmdLine_AddChromiumFlags(rules, &count))
+    if (!CmdLine_AddChromiumFlags(&rules, &count))
         goto finish;
 
     while (source < 2) {
@@ -1445,7 +1578,10 @@ BOOLEAN CmdLine_Build(
                     L"CustomProcessCommandLine: oversized rule ignored");
                 continue;
             }
-            break;
+            if (status == STATUS_RESOURCE_NAME_NOT_FOUND)
+                break;
+            failure = L"CustomProcessCommandLine: configuration read failed; changes discarded";
+            goto finish;
         }
 
         storage = CmdLine_Duplicate(buffer);
@@ -1469,8 +1605,23 @@ BOOLEAN CmdLine_Build(
             break;
         }
 
+        if (!rules) {
+            rules = Dll_AllocTempEx(CMDLINE_MAX_RULES * sizeof(*rules), TRUE);
+            if (!rules) {
+                LocalFree(storage);
+                goto finish;
+            }
+        }
         rules[count++] = candidate;
     }
+
+    if (!count) {
+        failure = NULL;
+        goto finish;
+    }
+    planned = Dll_AllocTempEx(CMDLINE_MAX_RULES * sizeof(*planned), TRUE);
+    if (!planned)
+        goto finish;
 
     for (index = 0; index < count; ++index) {
         CMD_RULE* rule = &rules[index];
@@ -1553,7 +1704,8 @@ BOOLEAN CmdLine_Build(
         BOOLEAN matched;
 
         failure = L"CustomProcessCommandLine: condition evaluation failed; changes discarded";
-        if (!CmdLine_RuleConditionsMatch(&state, &input, planned, index, &matched))
+        if (!CmdLine_RuleConditionsMatch(&state, &input, planned, index,
+                &parent_name, &matched))
             goto finish;
         if (!matched)
             continue;
@@ -1660,6 +1812,8 @@ finish:
         Dll_Free(planned);
     if (original_text)
         LocalFree(original_text);
+    if (parent_name)
+        LocalFree(parent_name);
     if (!result && ansi.Buffer)
         RtlFreeAnsiString(&ansi);
     return result;

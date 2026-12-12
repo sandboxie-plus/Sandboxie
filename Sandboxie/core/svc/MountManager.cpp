@@ -289,7 +289,42 @@ MSG_HEADER *MountManager::CreateHandler(MSG_HEADER *msg)
         return SHORT_REPLY(ERROR_PATH_NOT_FOUND);
     CloseHandle(handle);
 
-    std::shared_ptr<BOX_MOUNT> pMount = MountImDisk(ImageFile, req->password, req->image_size, session_id);
+    //
+    // create the image as the caller and hand ImBox only the handle, so it
+    // can only land where the caller could create it, see OpenImageFile
+    //
+
+    bool bCreated = false;
+    HANDLE hImage = OpenImageFile(ImageFile, GENERIC_READ | GENERIC_WRITE, true, eImpPipeCaller, session_id, &bCreated);
+    if (!hImage)
+        return SHORT_REPLY(ERROR_ACCESS_DENIED);
+
+    std::shared_ptr<BOX_MOUNT> pMount = MountImDisk(ImageFile, req->password, req->image_size, session_id, NULL, 0, hImage);
+
+    if (!pMount && bCreated) {
+
+        //
+        // remove the empty file we created for it, by path and so as the
+        // caller, never as SYSTEM;  close our handle first, it does not
+        // share delete
+        //
+
+        LARGE_INTEGER Size = { 0 };
+        bool bEmpty = GetFileSizeEx(hImage, &Size) && Size.QuadPart == 0;
+        CloseHandle(hImage);
+        hImage = NULL;
+
+        HANDLE hToken = NULL;
+        bool impersonating = false;
+        if (bEmpty && BeginImpersonation(eImpPipeCaller, session_id, &hToken, &impersonating)) {
+            DeleteFileW(ImageFile.c_str());
+            EndImpersonation(hToken, impersonating);
+        }
+    }
+
+    if (hImage)
+        CloseHandle(hImage); // ImBox has its own duplicate
+
     if(!pMount)
         return SHORT_REPLY(ERROR_FUNCTION_FAILED);
 
@@ -331,9 +366,23 @@ MSG_HEADER *MountManager::MountHandler(MSG_HEADER *msg)
 
     std::wstring ImageFile = GetImageFileName(req->file_root);
 
+    //
+    // open the image as the caller and hand ImBox only the handle, see
+    // OpenImageFile;  an image that is already mounted is reused only
+    // when the caller can read it
+    //
+
     std::shared_ptr<BOX_MOUNT> pMount = FindImDisk(ImageFile, session_id);
-    if (!pMount) {
-        pMount = MountImDisk(ImageFile, req->password, 0, session_id);
+    if (pMount) {
+        if (!CheckImageAccess(ImageFile, eImpPipeCaller, session_id))
+            return SHORT_REPLY(ERROR_ACCESS_DENIED);
+    }
+    else {
+        HANDLE hImage = OpenImageFile(ImageFile, GENERIC_READ | GENERIC_WRITE, false, eImpPipeCaller, session_id);
+        if (!hImage)
+            return SHORT_REPLY(ERROR_ACCESS_DENIED);
+        pMount = MountImDisk(ImageFile, req->password, 0, session_id, NULL, 0, hImage);
+        CloseHandle(hImage); // ImBox has its own duplicate
         if (!pMount)
             return SHORT_REPLY(ERROR_FUNCTION_FAILED);
     }
@@ -463,6 +512,13 @@ MSG_HEADER *MountManager::EnumHandler(MSG_HEADER *msg)
 
         rpl->h.status = ERROR_SUCCESS;
 
+        //
+        // AllocMsg does not zero the reply body, and the sizing above
+        // reserves a few bytes more than the names occupy;  clear the
+        // whole name area so the unused tail cannot leak uninitialized
+        // service pool memory to the caller (CWE-908)
+        //
+
         memset(rpl->reg_roots, 0,
                rpl_len - FIELD_OFFSET(IMBOX_ENUM_RPL, reg_roots));
 
@@ -504,6 +560,11 @@ MSG_HEADER *MountManager::QueryHandler(MSG_HEADER *msg)
     if(!IsImDiskDriverReady())
         return SHORT_REPLY(ERROR_DEVICE_NOT_AVAILABLE);
 
+    // m_CritSec is held from here whenever 'locked' is true, so every exit
+    // below releases it exactly once.  the old code left it held when pMount
+    // came back NULL (a found root with no Mount, or m_RamDisk racing to NULL
+    // between a lockless check and the lock), permanently deadlocking the
+    // whole mount subsystem
     std::shared_ptr<BOX_MOUNT> pMount;
     bool locked = false;
     if (*req->reg_root) {
@@ -530,6 +591,13 @@ MSG_HEADER *MountManager::QueryHandler(MSG_HEADER *msg)
 
             rpl->h.status = ERROR_SUCCESS;
 
+            //
+            // AllocMsg does not zero the reply body;  clear everything
+            // after the header so neither the padding after disk_root nor
+            // a used_size left unset on a GetProcessMemoryInfo failure can
+            // leak uninitialized service pool memory to the caller (CWE-908)
+            //
+
             memset((UCHAR *)rpl + sizeof(MSG_HEADER), 0,
                    rpl_len - sizeof(MSG_HEADER));
 
@@ -542,9 +610,22 @@ MSG_HEADER *MountManager::QueryHandler(MSG_HEADER *msg)
                     rpl->used_size = pmc.PrivateUsage;
             }
             else { // sparse image file size
-                LARGE_INTEGER liSparseFileCompressedSize;
-                liSparseFileCompressedSize.LowPart = GetCompressedFileSize(pMount->ImageFile.c_str(), (LPDWORD)&liSparseFileCompressedSize.HighPart);
-                rpl->used_size = liSparseFileCompressedSize.QuadPart;
+
+                //
+                // the image path came from a caller; query it as that caller,
+                // never as SYSTEM, so a UNC path cannot make the service
+                // authenticate to a remote server with the machine account
+                //
+
+                HANDLE hToken = NULL;
+                bool impersonating = false;
+                if (BeginImpersonation(eImpPipeCaller, -1, &hToken, &impersonating)) {
+                    LARGE_INTEGER liSparseFileCompressedSize;
+                    liSparseFileCompressedSize.LowPart = GetCompressedFileSize(pMount->ImageFile.c_str(), (LPDWORD)&liSparseFileCompressedSize.HighPart);
+                    if (liSparseFileCompressedSize.LowPart != INVALID_FILE_SIZE || GetLastError() == NO_ERROR)
+                        rpl->used_size = liSparseFileCompressedSize.QuadPart;
+                    EndImpersonation(hToken, impersonating);
+                }
             }
             wcscpy(rpl->disk_root, pMount->NtPath.c_str());
         }
@@ -599,38 +680,29 @@ HANDLE MountManager::OpenOrCreateNtFolder(const WCHAR* NtPath, EFolderImp Imp, U
     IO_STATUS_BLOCK IoStatusBlock;
     NTSTATUS status;
 
+    //
+    // Confused-deputy guard.  This creates a folder from a caller-supplied path
+    // on SbieSvc's own SYSTEM token, with an Everyone:GENERIC_ALL (inheritable)
+    // security descriptor (SbieDll_GetPublicSD).  The path is attacker
+    // controlled - it is either an ImBox pipe field (MSGID_IMBOX_CREATE /
+    // _MOUNT) or a box's FileRootPath from the (non-admin-writable) ini - so
+    // without a check a standard user could have SYSTEM create a world-writable
+    // directory anywhere (e.g. under %SystemRoot%\System32) and plant a phantom
+    // DLL.  Impersonate the requesting principal around the create so it can
+    // only land where that principal could create it themselves, and fail
+    // closed if impersonation was requested but could not be established:
+    //
+    //   eImpPipeCaller   - the ImBox pipe client (runs on a PipeServer thread)
+    //   eImpSessionUser  - the session's interactive user, used on the
+    //                      DriverAssist inject path which has no pipe client
+    //   eImpNone         - keep SYSTEM (path is service-chosen, e.g. a folder
+    //                      inside the freshly mounted ImDisk volume)
+    //
     HANDLE hSessionToken = NULL;
     bool impersonating = false;
 
-    if (Imp == eImpPipeCaller) {
-        if (PipeServer::ImpersonateCaller(NULL) != 0)
-            return NULL;
-        impersonating = true;
-    }
-    else if (Imp == eImpSessionUser) {
-        if (WTSQueryUserToken(session_id, &hSessionToken)) {
-            if (! ImpersonateLoggedOnUser(hSessionToken)) {
-                CloseHandle(hSessionToken);
-                return NULL;
-            }
-            impersonating = true;
-        }
-        else if (session_id != 0) {
-            //
-            // an interactive session (id >= 1) with no obtainable user token:
-            // fail closed rather than fall back to SYSTEM
-            //
-            return NULL;
-        }
-        //
-        // else: session 0 has no interactive user to impersonate.  A box in
-        // session 0 is started by a service/SYSTEM, not by a standard user
-        // (a non-admin cannot launch a process into session 0), so this is not
-        // the ini-driven elevation vector - that always runs in the attacker's
-        // own interactive session.  Creating the box root as SYSTEM here is
-        // therefore safe and keeps session-0 box creation working.
-        //
-    }
+    if (! BeginImpersonation(Imp, session_id, &hSessionToken, &impersonating))
+        return NULL;
 
     status = NtCreateFile(&handle, GENERIC_READ | GENERIC_WRITE, &objattrs, &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS, FILE_OPEN_IF, FILE_DIRECTORY_FILE | FILE_OPEN_REPARSE_POINT, NULL, 0);
     if (status == STATUS_OBJECT_PATH_NOT_FOUND) {
@@ -650,15 +722,166 @@ HANDLE MountManager::OpenOrCreateNtFolder(const WCHAR* NtPath, EFolderImp Imp, U
     }
 
     // revert before returning so the SYSTEM thread is not left impersonating
-    if (impersonating)
-        RevertToSelf();
-    if (hSessionToken)
-        CloseHandle(hSessionToken);
+    EndImpersonation(hSessionToken, impersonating);
 
     if (!NT_SUCCESS(status))
         return NULL;
 
     return handle;
+}
+
+
+//---------------------------------------------------------------------------
+// BeginImpersonation
+//---------------------------------------------------------------------------
+
+
+bool MountManager::BeginImpersonation(EFolderImp Imp, ULONG session_id, HANDLE* phToken, bool* pImpersonating)
+{
+    //
+    // Impersonate the principal on whose behalf a caller-supplied path is
+    // used, see EFolderImp.  Returns false when impersonation was requested
+    // but could not be established:  the caller must then fail closed rather
+    // than use the path as SYSTEM.  On success EndImpersonation must follow.
+    //
+
+    *phToken = NULL;
+    *pImpersonating = false;
+
+    if (Imp == eImpPipeCaller) {
+        if (PipeServer::ImpersonateCaller(NULL) != 0)
+            return false;
+        *pImpersonating = true;
+    }
+    else if (Imp == eImpSessionUser) {
+        if (WTSQueryUserToken(session_id, phToken)) {
+            if (! ImpersonateLoggedOnUser(*phToken)) {
+                CloseHandle(*phToken);
+                *phToken = NULL;
+                return false;
+            }
+            *pImpersonating = true;
+        }
+        else if (session_id != 0) {
+            //
+            // an interactive session (id >= 1) with no obtainable user token:
+            // fail closed rather than fall back to SYSTEM
+            //
+            return false;
+        }
+        //
+        // else: session 0 has no interactive user to impersonate.  A box in
+        // session 0 is started by a service/SYSTEM, not by a standard user
+        // (a non-admin cannot launch a process into session 0), so this is not
+        // the ini-driven elevation vector - that always runs in the attacker's
+        // own interactive session.  Using the path as SYSTEM here is
+        // therefore safe and keeps session-0 boxes working.
+        //
+    }
+
+    return true;
+}
+
+
+//---------------------------------------------------------------------------
+// EndImpersonation
+//---------------------------------------------------------------------------
+
+
+void MountManager::EndImpersonation(HANDLE hToken, bool impersonating)
+{
+    if (impersonating)
+        RevertToSelf();
+    if (hToken)
+        CloseHandle(hToken);
+}
+
+
+//---------------------------------------------------------------------------
+// OpenImageFile
+//---------------------------------------------------------------------------
+
+
+HANDLE MountManager::OpenImageFile(const std::wstring& ImageFile, ACCESS_MASK DesiredAccess, bool bCreate, EFolderImp Imp, ULONG session_id, bool* pbCreated)
+{
+    //
+    // Open (or create) a box image on behalf of the requesting principal.
+    //
+    // The image path is caller controlled: an ImBox pipe field or a box's
+    // FileRootPath from the user-editable ini.  ImBox runs as SYSTEM, so if
+    // it opened the path itself a standard user could make SYSTEM touch any
+    // location:  a UNC path makes the machine account authenticate to an
+    // attacker's server (NTLM capture/relay), and a create could place an
+    // image in a folder the user can not write to.  So the image is opened
+    // here as the caller and only the handle is handed to ImBox (see
+    // MountImDisk), the path is never opened as SYSTEM.
+    //
+
+    if (pbCreated)
+        *pbCreated = false;
+    if (ImageFile.empty())
+        return NULL;
+
+    HANDLE hToken = NULL;
+    bool impersonating = false;
+    if (! BeginImpersonation(Imp, session_id, &hToken, &impersonating)) {
+        SetLastError(ERROR_ACCESS_DENIED);
+        return NULL;
+    }
+
+    //
+    // same share mode ImBox used when it opened the image itself
+    //
+
+    DWORD ShareMode = FILE_SHARE_READ;
+    if (!(DesiredAccess & GENERIC_WRITE))
+        ShareMode |= FILE_SHARE_WRITE; // access probe of an image ImBox already holds open
+
+    HANDLE hFile = CreateFileW(ImageFile.c_str(), DesiredAccess, ShareMode, NULL,
+        bCreate ? OPEN_ALWAYS : OPEN_EXISTING, FILE_FLAG_NO_BUFFERING | FILE_FLAG_WRITE_THROUGH, NULL);
+    DWORD dwErr = GetLastError();
+
+    EndImpersonation(hToken, impersonating);
+
+    if (hFile == INVALID_HANDLE_VALUE) {
+        SetLastError(dwErr);
+        return NULL;
+    }
+
+    //
+    // disk files only, not pipes or character devices
+    //
+
+    if (GetFileType(hFile) != FILE_TYPE_DISK) {
+        CloseHandle(hFile);
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return NULL;
+    }
+
+    if (pbCreated)
+        *pbCreated = bCreate && dwErr != ERROR_ALREADY_EXISTS;
+    return hFile;
+}
+
+
+//---------------------------------------------------------------------------
+// CheckImageAccess
+//---------------------------------------------------------------------------
+
+
+bool MountManager::CheckImageAccess(const std::wstring& ImageFile, EFolderImp Imp, ULONG session_id)
+{
+    //
+    // An image that is already mounted is reused by path.  Require that the
+    // requesting principal can read the image, so knowing the path of
+    // somebody else's mounted image is not enough to attach to it.
+    //
+
+    HANDLE hFile = OpenImageFile(ImageFile, GENERIC_READ, false, Imp, session_id);
+    if (! hFile)
+        return false;
+    CloseHandle(hFile);
+    return true;
 }
 
 
@@ -674,6 +897,12 @@ int MountManager::CreateJunction(const std::wstring& TargetNtPath, const std::ws
 
     //
     // open root folder, if not exist, create it
+    //
+    // FileRootPath is the caller-supplied host path that becomes the box-root
+    // junction; impersonate the requesting principal (the pipe caller, or the
+    // session user on the DriverAssist path) when creating it (see
+    // OpenOrCreateNtFolder) so SYSTEM cannot be steered to create it in a
+    // location that principal could not write to.
     //
 
     handle = OpenOrCreateNtFolder(FileRootPath.c_str(), Imp, session_id);
@@ -781,6 +1010,19 @@ bool MountManager::RemoveJunction(const std::wstring& FileRootPath, ULONG sessio
         memset(&ReparseBuffer, 0, REPARSE_MOUNTPOINT_HEADER_SIZE);
         ReparseBuffer.ReparseTag = IO_REPARSE_TAG_MOUNT_POINT;
         ok = !!::DeviceIoControl(handle, FSCTL_DELETE_REPARSE_POINT, &ReparseBuffer, REPARSE_MOUNTPOINT_HEADER_SIZE, NULL, 0, &dwRet, NULL);
+
+        //
+        // SVC-48: the old code closed the handle and then called
+        // NtDeleteFile(&objattrs), a by-name re-open that (a) runs as SYSTEM,
+        // (b) follows reparse points, and (c) opens a TOCTOU window in which a
+        // caller who controls FileRootPath could re-point it at a victim and
+        // have SYSTEM delete that instead.  Delete through the handle we
+        // already hold instead - no second open, so no reparse-follow and no
+        // race.  And only when the FSCTL actually removed OUR mount-point tag:
+        // if an intermediate junction redirected this open to some other
+        // object, that object is not our mount point, the FSCTL fails, and we
+        // leave it alone rather than deleting a caller-chosen target.
+        //
 
         if (ok) {
             FILE_DISPOSITION_INFORMATION disp;
@@ -959,9 +1201,17 @@ NTSTATUS UpdateCommandLine(HANDLE hProcess, NTSTATUS(*Update)(std::wstring& s, P
     return STATUS_SUCCESS;
 }
 
-std::shared_ptr<BOX_MOUNT> MountManager::MountImDisk(const std::wstring& ImageFile, const wchar_t* pPassword, ULONG64 sizeKb, ULONG session_id, const wchar_t* drvLetter, ULONG DeviceNumber)
+std::shared_ptr<BOX_MOUNT> MountManager::MountImDisk(const std::wstring& ImageFile, const wchar_t* pPassword, ULONG64 sizeKb, ULONG session_id, const wchar_t* drvLetter, ULONG DeviceNumber, HANDLE hImage)
 {
     bool ok = false;
+
+    //
+    // an image is only ever handed over already opened for the caller,
+    // see OpenImageFile;  never let ImBox (SYSTEM) open the path itself
+    //
+
+    if (!ImageFile.empty() && !hImage)
+        return NULL;
 
     std::shared_ptr<BOX_MOUNT> pMount = std::make_shared<BOX_MOUNT>();
 
@@ -1025,6 +1275,13 @@ std::shared_ptr<BOX_MOUNT> MountManager::MountImDisk(const std::wstring& ImageFi
 
     cmd += L" mem=0x0000000000000000";
 
+    //
+    // the image as opened for the caller (see OpenImageFile);  ImBox runs as
+    // SYSTEM and must not open the caller supplied path itself
+    //
+
+    if (hImage) cmd += L" handle=0x0000000000000000";
+
     VOID* pMem = NULL;
 
     WCHAR app[768];
@@ -1054,6 +1311,27 @@ std::shared_ptr<BOX_MOUNT> MountManager::MountImDisk(const std::wstring& ImageFi
                 }
                 return STATUS_UNSUCCESSFUL;
                 }, pMem);
+        }
+
+        if (NT_SUCCESS(status) && hImage)
+        {
+            HANDLE hRemote = NULL;
+            if (!DuplicateHandle(GetCurrentProcess(), hImage, pi.hProcess, &hRemote, 0, FALSE, DUPLICATE_SAME_ACCESS))
+                status = STATUS_UNSUCCESSFUL;
+            else
+            {
+                status = UpdateCommandLine(pi.hProcess, [](std::wstring& s, PVOID p) {
+                    // Note: Do not change the string length, that would require a different update mechanism.
+                    size_t pos = s.find(L"handle=0x0000000000000000");
+                    if (pos != std::wstring::npos) {
+                        wchar_t Value[17];
+                        toHexadecimal((ULONG64)p, Value);
+                        s.replace(pos + 9, 16, Value);
+                        return STATUS_SUCCESS;
+                    }
+                    return STATUS_UNSUCCESSFUL;
+                    }, hRemote);
+            }
         }
 
         if (!NT_SUCCESS(status)) {
@@ -1301,10 +1579,25 @@ bool MountManager::AcquireBoxRoot(const WCHAR* boxname, const WCHAR* reg_root, c
 
             //WCHAR Password[128 + 1];
             //SbieApi_QueryConfAsIs(boxname, L"BoxPassword", 0, Password, sizeof(Password)); // todo
+            //
+            // file_root is the box's FileRootPath from the user-editable ini,
+            // so open the image as the session user and hand ImBox only the
+            // handle, see OpenImageFile;  an image that is already mounted
+            // is reused only when that user can read it
+            //
+
             pRoot->Mount = FindImDisk(ImageFile, session_id);
-            if (!pRoot->Mount) {
+            if (pRoot->Mount) {
+                if (!CheckImageAccess(ImageFile, eImpSessionUser, session_id))
+                    pRoot->Mount = NULL;
+            }
+            else {
                 //ULONG sizeKb = SbieApi_QueryConfNumber(NULL, L"BoxImageSizeKb", 4194304);
-                pRoot->Mount = MountImDisk(ImageFile, NULL, 0, session_id);
+                HANDLE hImage = OpenImageFile(ImageFile, GENERIC_READ | GENERIC_WRITE, false, eImpSessionUser, session_id);
+                if (hImage) {
+                    pRoot->Mount = MountImDisk(ImageFile, NULL, 0, session_id, NULL, 0, hImage);
+                    CloseHandle(hImage); // ImBox has its own duplicate
+                }
             }
 
             //pRoot->AutoUnmount = SbieApi_QueryConfBool(boxname, L"AutoUnmount", FALSE);
@@ -1338,6 +1631,12 @@ bool MountManager::AcquireBoxRoot(const WCHAR* boxname, const WCHAR* reg_root, c
 
             //
             // Setup box root folder junction
+            //
+            // This runs on the DriverAssist inject thread (no pipe client), so
+            // impersonate the session's interactive user around the host-path
+            // create: file_root comes from the box's FileRootPath in the
+            // non-admin-writable ini, and must not let a standard user steer
+            // SYSTEM into creating a world-writable directory outside their reach.
             //
 
             errlvl = CreateJunction(TargetNtPath, file_root, session_id, eImpSessionUser);

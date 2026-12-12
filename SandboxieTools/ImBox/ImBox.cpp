@@ -84,6 +84,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     std::wstring type = GetArgument(arguments, L"type");
     std::wstring size = GetArgument(arguments, L"size");
     std::wstring image = GetArgument(arguments, L"image");
+    // handle=0x... an already opened image file, duplicated into this process by the service
+    std::wstring handle = GetArgument(arguments, L"handle");
     std::wstring key = GetArgument(arguments, L"key");
     std::wstring cipher = GetArgument(arguments, L"cipher");
     std::wstring format = GetArgument(arguments, L"format");
@@ -117,7 +119,12 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     else if (_wcsicmp(type.c_str(), L"physical") == 0 || _wcsicmp(type.c_str(), L"awe") == 0)
         pIO = new CPhysicalMemoryIO(uSize);
     else if (_wcsicmp(type.c_str(), L"image") == 0 || _wcsicmp(type.c_str(), L"img") == 0)
-        pIO = new CImageFileIO(image, uSize);
+    {
+        HANDLE hImage = NULL;
+        if (handle.substr(0, 2) == L"0x")
+            hImage = (HANDLE)wcstoull(handle.c_str() + 2, NULL, 16);
+        pIO = new CImageFileIO(image, uSize, hImage);
+    }
     else {
         DbgPrint(L"Invalid disk type.\n");
         return -1;

@@ -27,9 +27,13 @@ public:
 	virtual bool		GetBool(const QString& Setting, bool Default = false, bool bWithGlobal = false, bool withTemplates = false, bool getProperty = false) const;
 
 	virtual QStringList GetTextList(const QString &Setting, bool withTemplates, bool bExpand = false, bool bWithGlobal = false) const;
+	// Status-aware reads return no partial values on failure; a missing list is not an error.
+	QStringList GetTextList(const QString &Setting, bool withTemplates, bool bExpand, bool bWithGlobal, qint32* pStatus) const;
 	virtual SB_STATUS	UpdateTextList(const QString &Setting, const QStringList& List, bool withTemplates);
 	virtual QStringList GetTemplates() const;
 	virtual QStringList GetTextListTmpl(const QString &Setting, const QString& Template) const;
+	// Reads a literal template name; global rules use the global section's GetTextList.
+	QStringList GetTextListTmpl(const QString &Setting, const QString& Template, qint32* pStatus) const;
 
 	virtual SB_STATUS	InsertText(const QString& Setting, const QString& Value);
 	virtual SB_STATUS	AppendText(const QString& Setting, const QString& Value);
@@ -63,6 +67,10 @@ public:
 	virtual QString		SbieIniGetEx(const QString& Section, const QString& Setting) const;
 
 	CSbieAPI*			GetAPI() { return m_pAPI; }
+
+private:
+
+	QStringList ReadTextList(const QString& Section, const QString& Setting, quint32 Flags, qint32* pStatus) const;
 
 protected:
 

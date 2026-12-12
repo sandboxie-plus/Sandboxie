@@ -1013,6 +1013,16 @@ void CSbieAPI::UpdateDriveLetters()
 
 QString CSbieAPI::Nt2DosPath(QString NtPath, bool* pOk) const
 {
+	SBoxPathContext Context;
+	{
+		QReadLocker Lock(&m_DriveLettersMutex);
+		Context.Drives = m_DriveLetters;
+	}
+	return Nt2DosPath(Context, NtPath, pOk);
+}
+
+QString CSbieAPI::Nt2DosPath(const SBoxPathContext& Context, QString NtPath, bool* pOk)
+{
 	if (NtPath.left(11) == "\\??\\Volume{") {
 		wchar_t DeviceName [MAX_PATH];
 		std::wstring VolumeName = NtPath.mid(4, 44).toStdWString();
@@ -1023,9 +1033,7 @@ QString CSbieAPI::Nt2DosPath(QString NtPath, bool* pOk) const
 	if (NtPath.indexOf("\\device\\mup", 0, Qt::CaseInsensitive) == 0)
 		NtPath = "\\Device\\LanmanRedirector" + NtPath.mid(11);
 
-	QReadLocker Lock(&m_DriveLettersMutex);
-
-	for (QMap<QString, SDrive>::const_iterator I = m_DriveLetters.begin(); I != m_DriveLetters.end(); ++I)
+	for (QMap<QString, SDrive>::const_iterator I = Context.Drives.begin(); I != Context.Drives.end(); ++I)
 	{
 		const SDrive& Drive = I.value();
 		if (Drive.NtPath.compare(NtPath.left(Drive.NtPath.length()), Qt::CaseInsensitive) == 0) {
@@ -2149,9 +2157,32 @@ QString CSbieAPI::GetBoxedPath(const QString& BoxName, const QString& Path)
 
 //#pragma comment(lib, "mpr.lib")
 
+CSbieAPI::SBoxPathContext CSbieAPI::GetBoxPathContext(CSandBox* pBox) const
+{
+	SBoxPathContext Context;
+	if (pBox) {
+		Context.FileRoot = pBox->m_FilePath;
+		Context.SeparateUserFolders = pBox->GetBool("SeparateUserFolders", true, true);
+		Context.UseVolumeSerialNumbers = pBox->GetBool("UseVolumeSerialNumbers", false);
+	}
+	Context.UserDir = m_UserDir;
+	Context.ProgramDataDir = m_ProgramDataDir;
+	Context.PublicDir = m_PublicDir;
+	{
+		QReadLocker Lock(&m_DriveLettersMutex);
+		Context.Drives = m_DriveLetters;
+	}
+	return Context;
+}
+
 QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QString& Snapshot)
 {
-	QString BoxRoot = pBox->m_FilePath;
+	return GetBoxedPath(GetBoxPathContext(pBox), Path, Snapshot);
+}
+
+QString CSbieAPI::GetBoxedPath(const SBoxPathContext& Context, const QString& Path, const QString& Snapshot)
+{
+	QString BoxRoot = Context.FileRoot;
 
 	if (!Snapshot.isEmpty())
 		BoxRoot += QString("\\snapshot-%1").arg(Snapshot);
@@ -2165,14 +2196,14 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 	//if (Path.indexOf("\\device\\mup", 0, Qt::CaseInsensitive) == 0)
 	//	return QStringList(BoxRoot + "\\share" + Path.mid(11));
 
-	if (pBox->GetBool("SeparateUserFolders", true, true))
+	if (Context.SeparateUserFolders)
 	{
-		if (Path.indexOf(m_UserDir, 0, Qt::CaseInsensitive) == 0)
-			return BoxRoot + "\\user\\current" + Path.mid(m_UserDir.length());
-		else if (Path.indexOf(m_ProgramDataDir, 0, Qt::CaseInsensitive) == 0)
-			return BoxRoot + "\\user\\all" + Path.mid(m_ProgramDataDir.length());
-		else if (Path.indexOf(m_PublicDir, 0, Qt::CaseInsensitive) == 0)
-			return BoxRoot + "\\user\\public" + Path.mid(m_PublicDir.length());
+		if (Path.indexOf(Context.UserDir, 0, Qt::CaseInsensitive) == 0)
+			return BoxRoot + "\\user\\current" + Path.mid(Context.UserDir.length());
+		else if (Path.indexOf(Context.ProgramDataDir, 0, Qt::CaseInsensitive) == 0)
+			return BoxRoot + "\\user\\all" + Path.mid(Context.ProgramDataDir.length());
+		else if (Path.indexOf(Context.PublicDir, 0, Qt::CaseInsensitive) == 0)
+			return BoxRoot + "\\user\\public" + Path.mid(Context.PublicDir.length());
 	}
 
 	if (Path.length() >= 3 && Path.left(2) == "\\\\")
@@ -2181,13 +2212,12 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 	if (Path.length() < 3 || Path.at(1) != ':')
 		return QString();
 	
-	QReadLocker Lock(&m_DriveLettersMutex);
-	QMap<QString, SDrive>::const_iterator I = m_DriveLetters.find(Path.left(3).toUpper());
-	if (I != m_DriveLetters.end())
+	QMap<QString, SDrive>::const_iterator I = Context.Drives.find(Path.left(3).toUpper());
+	if (I != Context.Drives.end())
 	{
 		if (I->Type == SDrive::EShare)
 			return BoxRoot + "\\share\\" + I->Aux + Path.mid(2);
-		else if (pBox->GetBool("UseVolumeSerialNumbers", false) && !I->Aux.isEmpty())
+		else if (Context.UseVolumeSerialNumbers && !I->Aux.isEmpty())
 			return BoxRoot + "\\drive\\" + Path.at(0) + "~" + I->Aux + Path.mid(2);
 	}
 
@@ -2197,7 +2227,7 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 
 	// todo: include snapshot locations
 
-	if (pBox->GetBool("UseVolumeSerialNumbers", false))
+	if (Context.UseVolumeSerialNumbers)
 	{
 		QDir Dir(BoxRoot + "\\drive\\");
 		foreach(const QFileInfo & Info, Dir.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot))
@@ -2212,10 +2242,11 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 	return Paths;*/
 }
 
-QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
+template <typename F>
+static QString CSbieAPI__GetRealPath(const CSbieAPI::SBoxPathContext& Context, const QString& Path, F TranslateNtPath)
 {
 	QString RealPath;
-	QString BoxRoot = pBox->m_FilePath;
+	QString BoxRoot = Context.FileRoot;
 	if (BoxRoot.right(1) == "\\") BoxRoot.truncate(BoxRoot.length() - 1);
 
 	if (Path.length() < BoxRoot.length())
@@ -2234,7 +2265,7 @@ QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
 		bool bBs = false;
 		if ((bBs = (NtFolder.count("\\") < 3))) NtFolder += "\\";
 		bool bOk;
-		QString Folder = Nt2DosPath("\\Device\\LanmanRedirector" + NtFolder, &bOk);
+		QString Folder = TranslateNtPath("\\Device\\LanmanRedirector" + NtFolder, &bOk);
 		if (!bOk) return "\\" + NtFolder;
 		if (bBs) Folder.truncate(Folder.length() - 1);
 		return Folder;
@@ -2243,11 +2274,11 @@ QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
 	if (RealPath.left(5) == "\\user")
 	{
 		if (RealPath.mid(5, 8) == "\\current")
-			return m_UserDir + RealPath.mid(5 + 8);
+			return Context.UserDir + RealPath.mid(5 + 8);
 		else if (RealPath.mid(5, 4) == "\\all")
-			return m_ProgramDataDir + RealPath.mid(5 + 4);
+			return Context.ProgramDataDir + RealPath.mid(5 + 4);
 		else if (RealPath.mid(5, 7) == "\\public")
-			return m_PublicDir + RealPath.mid(5 + 7);
+			return Context.PublicDir + RealPath.mid(5 + 7);
 	}
 
 	if (RealPath.left(6) == "\\drive") 
@@ -2257,6 +2288,18 @@ QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
 	}
 
 	return QString();
+}
+
+QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
+{
+	SBoxPathContext Context = GetBoxPathContext(NULL);
+	Context.FileRoot = pBox->m_FilePath;
+	return CSbieAPI__GetRealPath(Context, Path, [this](const QString& NtPath, bool* pOk) { return Nt2DosPath(NtPath, pOk); });
+}
+
+QString CSbieAPI::GetRealPath(const SBoxPathContext& Context, const QString& Path)
+{
+	return CSbieAPI__GetRealPath(Context, Path, [&Context](const QString& NtPath, bool* pOk) { return Nt2DosPath(Context, NtPath, pOk); });
 }
 
 ///////////////////////////////////////////////////////////////////////////////

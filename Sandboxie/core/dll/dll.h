@@ -254,6 +254,8 @@ typedef struct _THREAD_DATA {
 
     ULONG_PTR       rpc_caller;
 
+    LIST_ELEM       tls_link;
+
 } THREAD_DATA;
 
 
@@ -379,6 +381,8 @@ extern const WCHAR *DllName_winmm;
 //void *Ldr_GetProcAddr_4(ULONG_PTR DllBase, char *ProcName, int *flag);
 _FX void * myGetProcAddress(HMODULE DllBase, char *ProcName);
 BOOLEAN Dll_InitMem(void);
+void Dll_FreeMem(void);
+BOOLEAN Dll_FreeUnusedHooks(void);
 
 void *Dll_Alloc(ULONG size);
 void *Dll_AllocTemp(ULONG size);

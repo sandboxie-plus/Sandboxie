@@ -1957,6 +1957,13 @@ _FX NTSTATUS File_GetFullInformation(
                 // the FileID for files in the sandbox
                 //
 
+                if (status == STATUS_SUCCESS && IoStatusBlock.Information == 0) {
+                    // A remote directory can return success without an entry
+                    // when the next name does not fit. Retry on the same scan.
+                    status = qfile->info_len < 0x10000
+                        ? STATUS_BUFFER_OVERFLOW : STATUS_UNSUCCESSFUL;
+                }
+
                 if (NT_SUCCESS(status)) {
 
                     FILE_ID_BOTH_DIR_INFORMATION *dst = qfile->info;

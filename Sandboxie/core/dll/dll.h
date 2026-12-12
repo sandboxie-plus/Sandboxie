@@ -500,6 +500,8 @@ void File_DoAutoRecover(BOOLEAN force);
 
 NTSTATUS File_CreateBoxedPath(const WCHAR *PathToCreate);
 
+NTSTATUS File_ResolveAfUnixPath(const WCHAR *Path, BOOLEAN Bind, WCHAR **ResolvedPath);
+
 HANDLE File_GetTrueHandle(HANDLE FileHandle, BOOLEAN *pIsOpenPath);
 
 void *File_AllocAndInitEnvironment(

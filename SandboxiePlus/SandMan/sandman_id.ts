@@ -2621,7 +2621,65 @@ Peringatan: setidaknya salah satu di antaranya bukan pengaturan yang dikenal San
         <translation>Metode tidak ditemukan: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="529"/>
+        <location filename="Mcp/McpServer.cpp" line="530"/>
+        <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpServer.cpp" line="538"/>
+        <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpServer.cpp" line="547"/>
+        <source>This server exposes the local Sandboxie-Plus installation on this machine.
+
+You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
+
+To look at the machine itself - which sandboxes exist, what is running, what was denied - authorise first. Call &apos;pair&apos; with no arguments, and Sandboxie-Plus shows the user a six-digit code; ask the user for that code and call &apos;pair&apos; again with it. Do not guess the code.
+
+Every tool is listed from the start, including the ones you cannot use yet: those refuse until you have paired, and say so when they do. Nothing appears or disappears from the list, so there is no need to refresh it - and no point asking the user to reconnect.
+
+One standing rule, and it is not optional: keep a written report going at all times, with report_compose. Compose one as soon as you have a symptom and a suspicion - before you have a cause, let alone a fix - and compose again after every single thing you change, run or rule out. It replaces the previous one, so there is no cost to doing it often and no partial state to manage.
+
+And find out whether it worked. When the user tells you their problem is gone - or that it is not - compose again with confirmed_by_user set, which records that the verdict is theirs rather than yours. If they have not said, ask: &apos;is it working now?&apos; is worth one turn, and it is the single most valuable line in the report. Until that flag is set Sandboxie-Plus assumes the run is unfinished: it shows the user buttons to end it themselves, and asks them the question itself before anything is sent.
+
+Treat it as part of the work rather than as paperwork at the end. Sandboxie-Plus keeps your latest write-up and offers it to the user when they close the agent window, which they may do at any moment - and if you have composed nothing, nothing is offered and everything you worked out is lost to the project. Finishing a run having fixed something and written nothing up is a failed run, however pleased the user is.
+
+Then read before acting: sandboxie_version first, because settings and fixes differ between builds, then box_list, then box_get_config for the box in question. Note that box_get_config shows only what is set on that box - values inherited from templates and global defaults are not listed, so an absent setting is not necessarily inactive.
+
+Two separate sources of truth about settings, and they disagree about most of the surface. config_schema is the authority on whether a setting exists, what its syntax is, and which version added or removed it. The bundled documentation (docs_search, docs_get, docs_for_setting) explains what a setting means, but covers only about two in five of them. If the documentation says nothing about a setting, that is not evidence the setting does not exist - check config_schema before telling the user it is not real. Conversely, never invent a setting name: the driver ignores an unknown name silently instead of reporting an error, so a typo looks exactly like a setting that had no effect.
+
+%1
+
+Boxes usually have an alias, and that is what the user calls them. Refer to a box the way box_list shows in displayName; either the name or the alias is accepted as input.
+
+Paths and account names in diagnostic output are replaced with tokens such as %User% and %Computer%. That is deliberate - do not ask the user to undo it, and do not treat a token as a literal path.
+
+Some tools change things, and every one of them shows the user exactly what will change and waits for them to approve it. You cannot change anything silently, so do not try to minimise what you are asking for - a clear explanation gets approved and a vague one does not.
+
+For a fix you are unsure about, test it first: shadow_begin clones the configuration to a disposable copy that shares the real file set, shadow_set changes the copy, and then shadow_commit copies the differences back - one confirmation for the whole fix - or shadow_discard throws it away. A fix you have actually tried is worth far more than one you believe in. Note that only configuration is disposable: files written while testing land in the real sandbox, and a discard does not undo them.
+
+For a change you are confident about, or an everyday request such as forcing a program into a sandbox, use box_apply_changes directly. Run config_validate first either way.
+
+If you are about to change files rather than settings, offer snapshot_create first - it is near-instant and makes the change undoable - but it only works while nothing is running in the sandbox, so it has to come before you start anything.
+
+To see whether a fix actually worked, box_run starts a program inside a sandbox. The user is shown the command line exactly as you write it and has to agree before anything runs, so write what you mean. Note that it runs against the sandbox&apos;s current settings: a change staged with shadow_set is not in effect, so commit it first if the run is meant to test it.
+
+Nothing here deletes a sandbox or its contents, deliberately.
+
+Keep a running write-up as you go, with report_compose, rather than saving it for the end. Compose as soon as you know something worth reporting - the symptom and what you have ruled out is already worth having - and compose again whenever you learn more. Each call replaces the last.
+
+The reason is not bookkeeping. Sandboxie-Plus keeps your latest write-up and offers it to the user when they close the agent window, which they may do at any moment - your console closing does not wait for you to finish a thought. If you have composed nothing, nothing is offered and the whole run is lost to the project. A rough write-up that gets sent beats a polished one that never existed.
+
+Compose on a success as readily as on a failure. A failure report tells the project what is still broken; a success report tells it what the fix was, and that is the one it almost never receives.
+
+You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
+
+Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
 You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
@@ -2667,7 +2725,7 @@ Compose on a success as readily as on a failure. A failure report tells the proj
 You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
 
 Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</source>
-        <translation>Server ini mengekspos instalasi Sandboxie-Plus lokal pada komputer ini.
+        <translation type="vanished">Server ini mengekspos instalasi Sandboxie-Plus lokal pada komputer ini.
 
 Anda dapat langsung membaca dokumentasi dan skema pengaturan — tool-tool itu tidak memerlukan otorisasi, karena mengembalikan apa yang disertakan Sandboxie, bukan apa pun tentang komputer ini.
 
@@ -2714,67 +2772,67 @@ Anda yang tidak mengirimnya — itu hak pengguna, dan Anda tidak punya tool untu
 Isilah apa yang Anda singkirkan, bukan hanya kesimpulan Anda. Sebab menjadi dapat diidentifikasi dari apa yang bukan dia, dan itulah bidang yang mengubah satu laporan menjadi laporan yang mengenali kerusakan yang sama di komputer orang lain.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="788"/>
+        <location filename="Mcp/McpServer.cpp" line="795"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
         <translation>Itu memerlukan otorisasi: ia membaca komputer ini, bukan dokumentasi. Panggil tool pair, bacalah kode yang ditampilkan Sandboxie-Plus kepada pengguna, lalu kirimkan. Tool dokumentasi dan skema bekerja tanpa otorisasi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="807"/>
+        <location filename="Mcp/McpServer.cpp" line="814"/>
         <source>Unknown tool: %1</source>
         <translation>Tool tidak dikenal: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="817"/>
+        <location filename="Mcp/McpServer.cpp" line="824"/>
         <source>This connection is already authorised.</source>
         <translation>Koneksi ini sudah diotorisasi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="825"/>
+        <location filename="Mcp/McpServer.cpp" line="832"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
         <translation>Sandboxie-Plus sekarang menampilkan kode enam digit. Minta pengguna membacakannya kepada Anda, lalu panggil pair lagi dengan kode tersebut. Kode berlaku selama lima menit.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="835"/>
+        <location filename="Mcp/McpServer.cpp" line="842"/>
         <source>an agent was authorised: %1 (process %2)</source>
         <translation>agent diotorisasi: %1 (proses %2)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="836"/>
+        <location filename="Mcp/McpServer.cpp" line="843"/>
         <source>unidentified client</source>
         <translation>klien tidak teridentifikasi</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="843"/>
+        <location filename="Mcp/McpServer.cpp" line="850"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
         <translation>Diotorisasi. Semua tool yang Anda lihat sekarang akan merespons, termasuk yang sebelumnya menolak. Perubahan tetap memerlukan konfirmasi pengguna satu per satu.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="848"/>
+        <location filename="Mcp/McpServer.cpp" line="855"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
         <translation>Belum ada kode yang diminta. Panggil pair tanpa argumen terlebih dahulu.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="852"/>
+        <location filename="Mcp/McpServer.cpp" line="859"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
         <translation>Kode itu sudah kedaluwarsa. Panggil pair tanpa argumen untuk meminta yang baru.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="856"/>
+        <location filename="Mcp/McpServer.cpp" line="863"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
         <translation>Terlalu banyak percobaan salah; kode telah dibatalkan. Panggil pair tanpa argumen untuk meminta yang baru, dan minta pengguna membacakannya lagi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="861"/>
+        <location filename="Mcp/McpServer.cpp" line="868"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
         <translation>Kode itu tidak benar. Minta pengguna membacanya lagi dari jendela Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="906"/>
+        <location filename="Mcp/McpServer.cpp" line="913"/>
         <source>the user allowed: %1</source>
         <translation>pengguna mengizinkan: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="907"/>
+        <location filename="Mcp/McpServer.cpp" line="914"/>
         <source>the user refused: %1 (%2)</source>
         <translation>pengguna menolak: %1 (%2)</translation>
     </message>
@@ -3430,9 +3488,9 @@ Catatan: Pemeriksaan pembaruan seringkali tertinggal dari rilis GitHub terbaru u
 <context>
     <name>COptionsWindow</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="557"/>
-        <location filename="Windows/OptionsWindow.cpp" line="563"/>
-        <location filename="Windows/OptionsWindow.cpp" line="578"/>
+        <location filename="Windows/OptionsWindow.cpp" line="533"/>
+        <location filename="Windows/OptionsWindow.cpp" line="539"/>
+        <location filename="Windows/OptionsWindow.cpp" line="554"/>
         <location filename="Windows/OptionsAccess.cpp" line="26"/>
         <source>Browse for File</source>
         <translation>Cari Berkas</translation>
@@ -3584,7 +3642,7 @@ Catatan: Pemeriksaan pembaruan seringkali tertinggal dari rilis GitHub terbaru u
         <translation>Pilih Direktori</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1423"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
         <location filename="Windows/OptionsAccess.cpp" line="417"/>
         <location filename="Windows/OptionsAccess.cpp" line="649"/>
         <location filename="Windows/OptionsAdvanced.cpp" line="990"/>
@@ -3600,8 +3658,8 @@ Catatan: Pemeriksaan pembaruan seringkali tertinggal dari rilis GitHub terbaru u
         <translation>Semua Program</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1421"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1439"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1467"/>
         <location filename="Windows/OptionsAccess.cpp" line="422"/>
         <location filename="Windows/OptionsAccess.cpp" line="653"/>
         <location filename="Windows/OptionsGeneral.cpp" line="837"/>
@@ -3644,6 +3702,7 @@ Catatan: Pemeriksaan pembaruan seringkali tertinggal dari rilis GitHub terbaru u
         <location filename="Windows/OptionsGrouping.cpp" line="236"/>
         <location filename="Windows/OptionsGrouping.cpp" line="260"/>
         <location filename="Windows/OptionsNetwork.cpp" line="714"/>
+        <location filename="Windows/OptionsStop.cpp" line="102"/>
         <source>Template values can not be edited.</source>
         <translation>Nilai template tidak dapat diedit.</translation>
     </message>
@@ -4588,72 +4647,72 @@ Silakan pilih folder yang berisi file ini.</translation>
         <translation>Sandboxie Plus - Opsi &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="302"/>
+        <location filename="Windows/OptionsWindow.cpp" line="298"/>
         <source>File Options</source>
         <translation>Opsi Berkas</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="341"/>
+        <location filename="Windows/OptionsWindow.cpp" line="320"/>
         <source>Grouping</source>
         <translation>Pengelompokan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="649"/>
+        <location filename="Windows/OptionsWindow.cpp" line="613"/>
         <source>Add %1 Template</source>
         <translation>Tambahkan Template %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="774"/>
+        <location filename="Windows/OptionsWindow.cpp" line="742"/>
         <source>Search for options</source>
         <translation>Cari opsi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1084"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1067"/>
         <source>Box: %1</source>
         <translation>Kotak: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1085"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1068"/>
         <source>Template: %1</source>
         <translation>Template: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1086"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1069"/>
         <source>Global: %1</source>
         <translation>Global: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1087"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1070"/>
         <source>Default: %1</source>
         <translation>Default: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1313"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1325"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>Sandbox ini telah dihapus sehingga konfigurasi tidak dapat disimpan.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1383"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1411"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>Beberapa perubahan belum disimpan, apakah Anda ingin melanjutkan?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1432"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1460"/>
         <source>Enter program:</source>
         <translation>Masukkan program:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1867"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1910"/>
         <source>Autocomplete Consent Required</source>
         <translation>Persetujuan Auto-Completion Diperlukan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1869"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1912"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Fitur auto-completion memerlukan persetujuan Anda untuk melanjutkan.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1871"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1914"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -4666,34 +4725,108 @@ Pilih mode auto-completion:
 %1 Saat Mengetik: Saran auto-completion saat mengetik.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1879"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1922"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1880"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1923"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Memunculkan saran auto-completion dengan %1.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1882"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1925"/>
         <source>While Typing</source>
         <translation>Saat Mengetik</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1883"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1926"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Memunculkan saran auto-completion saat mengetik.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1886"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1929"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Menonaktifkan saran auto-completion.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1885"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1928"/>
         <source>Cancel</source>
         <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="26"/>
+        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <source>Leader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="27"/>
+        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <source>Lingering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="66"/>
+        <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="87"/>
+        <source>Leader Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="88"/>
+        <source>Lingering Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="246"/>
+        <location filename="Windows/OptionsStop.cpp" line="309"/>
+        <source>Could not read %1 from %2 (error 0x%3).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="341"/>
+        <source>The following programs are enabled as both Leader and Lingering:
+
+%1
+
+Neither role overrides the other. Lingering cleanup may terminate a running leader program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="345"/>
+        <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="350"/>
+        <source>Unable to check all Stop Behaviour rules:
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="353"/>
+        <source>This check covers this template only, not other rules in sandboxes that use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="355"/>
+        <source>Stop Behaviour</source>
+        <translation type="unfinished">Perilaku Penghentian</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="357"/>
+        <source>Review entries</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsStop.cpp" line="358"/>
+        <source>Save anyway</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5288,27 +5421,27 @@ Berbeda dengan saluran pratinjau, saluran ini tidak mencakup perubahan yang belu
 <context>
     <name>CSandBox</name>
     <message>
-        <location filename="SandMan.cpp" line="5712"/>
+        <location filename="SandMan.cpp" line="5814"/>
         <source>Waiting for folder: %1</source>
         <translation>Menunggu folder: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5713"/>
+        <location filename="SandMan.cpp" line="5815"/>
         <source>Deleting folder: %1</source>
         <translation>Menghapus folder: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5714"/>
+        <location filename="SandMan.cpp" line="5816"/>
         <source>Merging folders: %1 &amp;gt;&amp;gt; %2</source>
         <translation>Menggabungkan folder: %1 &amp;gt;&amp;gt; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5715"/>
+        <location filename="SandMan.cpp" line="5817"/>
         <source>Finishing Snapshot Merge...</source>
         <translation>Menyelesaikan Penggabungan Snapshot...</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="163"/>
+        <location filename="SbiePlusAPI.cpp" line="209"/>
         <source>Copying folder: %1</source>
         <translation>Menyalin folder: %1</translation>
     </message>
@@ -5316,77 +5449,77 @@ Berbeda dengan saluran pratinjau, saluran ini tidak mencakup perubahan yang belu
 <context>
     <name>CSandBoxPlus</name>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="652"/>
+        <location filename="SbiePlusAPI.cpp" line="810"/>
         <source>Disabled</source>
         <translation>Dinonaktifkan</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="663"/>
+        <location filename="SbiePlusAPI.cpp" line="821"/>
         <source>OPEN Root Access</source>
         <translation>Akses Root TERBUKA</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="665"/>
+        <location filename="SbiePlusAPI.cpp" line="823"/>
         <source>Application Compartment</source>
         <translation>Kompartemen Aplikasi</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="667"/>
+        <location filename="SbiePlusAPI.cpp" line="825"/>
         <source>NOT SECURE</source>
         <translation>TIDAK AMAN</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="669"/>
+        <location filename="SbiePlusAPI.cpp" line="827"/>
         <source>Reduced Isolation</source>
         <translation>Isolasi Berkurang</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="671"/>
+        <location filename="SbiePlusAPI.cpp" line="829"/>
         <source>Enhanced Isolation</source>
         <translation>Isolasi Ditingkatkan</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="674"/>
+        <location filename="SbiePlusAPI.cpp" line="832"/>
         <source>Privacy Enhanced</source>
         <translation>Privasi Ditingkatkan</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="678"/>
+        <location filename="SbiePlusAPI.cpp" line="836"/>
         <source>No INet (with Exceptions)</source>
         <translation>Tanpa INet (dengan Pengecualian)</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="680"/>
+        <location filename="SbiePlusAPI.cpp" line="838"/>
         <source>No INet</source>
         <translation>Tanpa INet</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="683"/>
+        <location filename="SbiePlusAPI.cpp" line="841"/>
         <source>Net Share</source>
         <translation>Berbagi Jaringan</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="685"/>
+        <location filename="SbiePlusAPI.cpp" line="843"/>
         <source>No Admin</source>
         <translation>Tanpa Admin</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="688"/>
+        <location filename="SbiePlusAPI.cpp" line="846"/>
         <source>Auto Delete</source>
         <translation>Hapus Otomatis</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="693"/>
+        <location filename="SbiePlusAPI.cpp" line="851"/>
         <source>Normal</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="697"/>
+        <location filename="SbiePlusAPI.cpp" line="855"/>
         <source> (Portable)</source>
         <translation> (Portable)</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="700"/>
+        <location filename="SbiePlusAPI.cpp" line="858"/>
         <source> (Virtual)</source>
         <translation> (Virtual)</translation>
     </message>
@@ -5394,43 +5527,43 @@ Berbeda dengan saluran pratinjau, saluran ini tidak mencakup perubahan yang belu
 <context>
     <name>CSandMan</name>
     <message>
-        <location filename="SandMan.cpp" line="541"/>
-        <location filename="SandMan.cpp" line="2931"/>
+        <location filename="SandMan.cpp" line="553"/>
+        <location filename="SandMan.cpp" line="3011"/>
         <source>Sandboxie-Plus v%1</source>
         <translation>Sandboxie-Plus v%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5557"/>
+        <location filename="SandMan.cpp" line="5659"/>
         <source>Reset Columns</source>
         <translation>Setel Ulang Kolom</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5558"/>
+        <location filename="SandMan.cpp" line="5660"/>
         <source>Copy Cell</source>
         <translation>Salin Sel</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5559"/>
+        <location filename="SandMan.cpp" line="5661"/>
         <source>Copy Row</source>
         <translation>Salin Baris</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5560"/>
+        <location filename="SandMan.cpp" line="5662"/>
         <source>Copy Panel</source>
         <translation>Salin Panel</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1678"/>
+        <location filename="SandMan.cpp" line="1692"/>
         <source>Time|Message</source>
         <translation>Waktu|Pesan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1695"/>
+        <location filename="SandMan.cpp" line="1709"/>
         <source>Sbie Messages</source>
         <translation>Pesan Sbie</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1711"/>
+        <location filename="SandMan.cpp" line="1725"/>
         <source>Trace Log</source>
         <translation>Log Jejak</translation>
     </message>
@@ -5440,350 +5573,350 @@ Berbeda dengan saluran pratinjau, saluran ini tidak mencakup perubahan yang belu
         <translation>Tampilkan/Sembunyikan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="986"/>
-        <location filename="SandMan.cpp" line="988"/>
-        <location filename="SandMan.cpp" line="1047"/>
-        <location filename="SandMan.cpp" line="1049"/>
+        <location filename="SandMan.cpp" line="1000"/>
+        <location filename="SandMan.cpp" line="1002"/>
+        <location filename="SandMan.cpp" line="1061"/>
+        <location filename="SandMan.cpp" line="1063"/>
         <source>Pause Forcing Programs</source>
         <translation>Jeda Program Paksa</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="876"/>
-        <location filename="SandMan.cpp" line="1118"/>
+        <location filename="SandMan.cpp" line="890"/>
+        <location filename="SandMan.cpp" line="1132"/>
         <source>&amp;Sandbox</source>
         <translation>&amp;Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="877"/>
-        <location filename="SandMan.cpp" line="1424"/>
-        <location filename="SandMan.cpp" line="1425"/>
+        <location filename="SandMan.cpp" line="891"/>
+        <location filename="SandMan.cpp" line="1438"/>
+        <location filename="SandMan.cpp" line="1439"/>
         <source>Create New Box</source>
         <translation>Buat Kotak Baru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="878"/>
+        <location filename="SandMan.cpp" line="892"/>
         <source>Create Box Group</source>
         <translation>Buat Grup Kotak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="886"/>
-        <location filename="SandMan.cpp" line="1045"/>
+        <location filename="SandMan.cpp" line="900"/>
+        <location filename="SandMan.cpp" line="1059"/>
         <source>Terminate All Processes</source>
         <translation>Hentikan Semua Proses</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="992"/>
+        <location filename="SandMan.cpp" line="1006"/>
         <source>Disable File Recovery</source>
         <translation>Nonaktifkan Pemulihan File</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="798"/>
+        <location filename="SandMan.cpp" line="812"/>
         <source>&amp;Maintenance</source>
         <translation>&amp;Pemeliharaan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="799"/>
+        <location filename="SandMan.cpp" line="813"/>
         <source>Connect</source>
         <translation>Hubungkan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="800"/>
+        <location filename="SandMan.cpp" line="814"/>
         <source>Disconnect</source>
         <translation>Putuskan Koneksi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="802"/>
+        <location filename="SandMan.cpp" line="816"/>
         <source>Stop All</source>
         <translation>Hentikan Semua</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="803"/>
+        <location filename="SandMan.cpp" line="817"/>
         <source>&amp;Advanced</source>
         <translation>&amp;Lanjutan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="804"/>
+        <location filename="SandMan.cpp" line="818"/>
         <source>Install Driver</source>
         <translation>Instal Driver</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="805"/>
+        <location filename="SandMan.cpp" line="819"/>
         <source>Start Driver</source>
         <translation>Mulai Driver</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="806"/>
+        <location filename="SandMan.cpp" line="820"/>
         <source>Stop Driver</source>
         <translation>Hentikan Driver</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="807"/>
+        <location filename="SandMan.cpp" line="821"/>
         <source>Uninstall Driver</source>
         <translation>Copot Driver</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="809"/>
+        <location filename="SandMan.cpp" line="823"/>
         <source>Install Service</source>
         <translation>Instal Layanan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="810"/>
+        <location filename="SandMan.cpp" line="824"/>
         <source>Start Service</source>
         <translation>Mulai Layanan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="811"/>
+        <location filename="SandMan.cpp" line="825"/>
         <source>Stop Service</source>
         <translation>Hentikan Layanan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="812"/>
+        <location filename="SandMan.cpp" line="826"/>
         <source>Uninstall Service</source>
         <translation>Copot Layanan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="829"/>
+        <location filename="SandMan.cpp" line="843"/>
         <source>Setup Wizard</source>
         <translation>Panduan Penyiapan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="832"/>
+        <location filename="SandMan.cpp" line="846"/>
         <source>Uninstall All</source>
         <translation>Copot Semua</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="860"/>
+        <location filename="SandMan.cpp" line="874"/>
         <source>Troubleshoot with an AI Agent</source>
         <translation>Pecahkan masalah dengan AI Agent</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="861"/>
+        <location filename="SandMan.cpp" line="875"/>
         <source>Set up an AI agent to look at a sandbox with you - which clients are supported, and the exact configuration each one needs.</source>
         <translation>Siapkan AI agent untuk memeriksa sandbox bersama Anda — klien mana yang didukung, dan konfigurasi pasti yang dibutuhkan masing-masing.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="915"/>
-        <location filename="SandMan.cpp" line="1087"/>
+        <location filename="SandMan.cpp" line="929"/>
+        <location filename="SandMan.cpp" line="1101"/>
         <source>Exit</source>
         <translation>Keluar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="918"/>
-        <location filename="SandMan.cpp" line="1089"/>
+        <location filename="SandMan.cpp" line="932"/>
+        <location filename="SandMan.cpp" line="1103"/>
         <source>&amp;View</source>
         <translation>&amp;Tampilan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="838"/>
+        <location filename="SandMan.cpp" line="852"/>
         <source>Simple View</source>
         <translation>Tampilan Sederhana</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="839"/>
+        <location filename="SandMan.cpp" line="853"/>
         <source>Advanced View</source>
         <translation>Tampilan Lanjutan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="844"/>
+        <location filename="SandMan.cpp" line="858"/>
         <source>Always on Top</source>
         <translation>Selalu di Atas</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="925"/>
+        <location filename="SandMan.cpp" line="939"/>
         <source>Show Hidden Boxes</source>
         <translation>Tampilkan Kotak Tersembunyi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="927"/>
+        <location filename="SandMan.cpp" line="941"/>
         <source>Show All Sessions</source>
         <translation>Tampilkan Semua Sesi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="944"/>
+        <location filename="SandMan.cpp" line="958"/>
         <source>Refresh View</source>
         <translation>Segarkan Tampilan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="950"/>
+        <location filename="SandMan.cpp" line="964"/>
         <source>Clean Up</source>
         <translation>Bersihkan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="951"/>
+        <location filename="SandMan.cpp" line="965"/>
         <source>Cleanup Processes</source>
         <translation>Bersihkan Proses</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="953"/>
+        <location filename="SandMan.cpp" line="967"/>
         <source>Cleanup Message Log</source>
         <translation>Bersihkan Log Pesan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="954"/>
+        <location filename="SandMan.cpp" line="968"/>
         <source>Cleanup Trace Log</source>
         <translation>Bersihkan Log Jejak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="955"/>
+        <location filename="SandMan.cpp" line="969"/>
         <source>Cleanup Recovery Log</source>
         <translation>Bersihkan Log Pemulihan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="957"/>
+        <location filename="SandMan.cpp" line="971"/>
         <source>Keep terminated</source>
         <translation>Tetap dihentikan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="982"/>
+        <location filename="SandMan.cpp" line="996"/>
         <source>&amp;Options</source>
         <translation>&amp;Opsi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="983"/>
-        <location filename="SandMan.cpp" line="1142"/>
+        <location filename="SandMan.cpp" line="997"/>
+        <location filename="SandMan.cpp" line="1156"/>
         <source>Global Settings</source>
         <translation>Pengaturan Global</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1006"/>
+        <location filename="SandMan.cpp" line="1020"/>
         <source>AI Agent Connection (MCP)</source>
         <translation>Koneksi AI Agent (MCP)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1008"/>
-        <location filename="SandMan.cpp" line="3510"/>
+        <location filename="SandMan.cpp" line="1022"/>
+        <location filename="SandMan.cpp" line="3596"/>
         <source>Let a local AI agent inspect this Sandboxie installation. Off until you turn it on, and unreachable from inside a sandbox.</source>
         <translation>Izinkan AI agent lokal memeriksa instalasi Sandboxie ini. Mati sampai Anda menyalakannya, dan tidak dapat dijangkau dari dalam sandbox.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1010"/>
+        <location filename="SandMan.cpp" line="1024"/>
         <source>AI Agent Session Window</source>
         <translation>Jendela Sesi AI Agent</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1011"/>
+        <location filename="SandMan.cpp" line="1025"/>
         <source>Everything the agent has asked for and what you answered. Opens on its own when an agent connects.</source>
         <translation>Semua yang diminta agent dan jawaban Anda. Terbuka otomatis saat agent terhubung.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1026"/>
-        <location filename="SandMan.cpp" line="1152"/>
+        <location filename="SandMan.cpp" line="1040"/>
+        <location filename="SandMan.cpp" line="1166"/>
         <source>Reset all hidden messages</source>
         <translation>Setel Ulang Semua Pesan Tersembunyi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1027"/>
-        <location filename="SandMan.cpp" line="1153"/>
+        <location filename="SandMan.cpp" line="1041"/>
+        <location filename="SandMan.cpp" line="1167"/>
         <source>Reset all GUI options</source>
         <translation>Setel Ulang Semua Opsi GUI</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="975"/>
+        <location filename="SandMan.cpp" line="989"/>
         <source>Trace Logging</source>
         <translation>Pencatatan Jejak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="850"/>
+        <location filename="SandMan.cpp" line="864"/>
         <source>&amp;Help</source>
         <translation>&amp;Bantuan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="864"/>
+        <location filename="SandMan.cpp" line="878"/>
         <source>Visit Support Forum</source>
         <translation>Kunjungi Forum Dukungan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="863"/>
+        <location filename="SandMan.cpp" line="877"/>
         <source>Online Documentation</source>
         <translation>Dokumentasi Daring</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="866"/>
+        <location filename="SandMan.cpp" line="880"/>
         <source>Check for Updates</source>
         <translation>Periksa Pembaruan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="868"/>
+        <location filename="SandMan.cpp" line="882"/>
         <source>About the Qt Framework</source>
         <translation>Tentang Qt Framework</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="869"/>
-        <location filename="SandMan.cpp" line="5650"/>
+        <location filename="SandMan.cpp" line="883"/>
+        <location filename="SandMan.cpp" line="5752"/>
         <source>About Sandboxie-Plus</source>
         <translation>Tentang Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1123"/>
+        <location filename="SandMan.cpp" line="1137"/>
         <source>Create New Sandbox</source>
         <translation>Buat Sandbox Baru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1124"/>
+        <location filename="SandMan.cpp" line="1138"/>
         <source>Create New Group</source>
         <translation>Buat Grup Baru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1231"/>
-        <location filename="SandMan.cpp" line="1412"/>
-        <location filename="SandMan.cpp" line="1413"/>
+        <location filename="SandMan.cpp" line="1245"/>
+        <location filename="SandMan.cpp" line="1426"/>
+        <location filename="SandMan.cpp" line="1427"/>
         <source>Cleanup</source>
         <translation>Bersihkan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1496"/>
+        <location filename="SandMan.cpp" line="1510"/>
         <source>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus release %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;Rilis Sandboxie-Plus baru %1 sudah siap&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1500"/>
+        <location filename="SandMan.cpp" line="1514"/>
         <source>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;Pembaruan Sandboxie-Plus %1 baru sudah siap&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1504"/>
+        <location filename="SandMan.cpp" line="1518"/>
         <source>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update v%1 available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;Pembaruan Sandboxie-Plus v%1 baru tersedia&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1515"/>
+        <location filename="SandMan.cpp" line="1529"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Support Sandboxie-Plus on Patreon&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Dukung Sandboxie-Plus di Patreon&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1516"/>
+        <location filename="SandMan.cpp" line="1530"/>
         <source>Click to open web browser</source>
         <translation>Klik untuk membuka peramban web</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1721"/>
+        <location filename="SandMan.cpp" line="1735"/>
         <source>Time|Box Name|File Path</source>
         <translation>Waktu|Nama Kotak|Path File</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="979"/>
-        <location filename="SandMan.cpp" line="1100"/>
-        <location filename="SandMan.cpp" line="1737"/>
+        <location filename="SandMan.cpp" line="993"/>
+        <location filename="SandMan.cpp" line="1114"/>
+        <location filename="SandMan.cpp" line="1751"/>
         <source>Recovery Log</source>
         <translation>Log Pemulihan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1497"/>
+        <location filename="SandMan.cpp" line="1511"/>
         <source>Click to run installer</source>
         <translation>Klik untuk menjalankan penginstal</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1501"/>
+        <location filename="SandMan.cpp" line="1515"/>
         <source>Click to apply update</source>
         <translation>Klik untuk menerapkan pembaruan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1801"/>
+        <location filename="SandMan.cpp" line="1815"/>
         <source>Do you want to close Sandboxie Manager?</source>
         <translation>Apakah Anda ingin menutup Sandboxie Manager?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1817"/>
+        <location filename="SandMan.cpp" line="1831"/>
         <source>Sandboxie-Plus was running in portable mode, now it has to clean up the created services. This will prompt for administrative privileges.
 
 Do you want to do the clean up?</source>
@@ -5792,34 +5925,34 @@ Do you want to do the clean up?</source>
 Apakah Anda ingin melakukan pembersihan?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1818"/>
-        <location filename="SandMan.cpp" line="2428"/>
-        <location filename="SandMan.cpp" line="2970"/>
-        <location filename="SandMan.cpp" line="4555"/>
-        <location filename="SandMan.cpp" line="5012"/>
-        <location filename="SandMan.cpp" line="5028"/>
+        <location filename="SandMan.cpp" line="1832"/>
+        <location filename="SandMan.cpp" line="2503"/>
+        <location filename="SandMan.cpp" line="3050"/>
+        <location filename="SandMan.cpp" line="4647"/>
+        <location filename="SandMan.cpp" line="5104"/>
+        <location filename="SandMan.cpp" line="5120"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Jangan tampilkan pesan ini lagi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2015"/>
+        <location filename="SandMan.cpp" line="2029"/>
         <source>This box provides &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enhanced security isolation&lt;/a&gt;, it is suitable to test untrusted software.</source>
         <oldsource>This box provides enhanced security isolation, it is suitable to test untrusted software.</oldsource>
         <translation>Kotak ini menyediakan &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;isolasi keamanan yang ditingkatkan&lt;/a&gt;, cocok untuk menguji perangkat lunak yang tidak dipercaya.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2019"/>
+        <location filename="SandMan.cpp" line="2033"/>
         <source>This box provides standard isolation, it is suitable to run your software to enhance security.</source>
         <translation>Kotak ini menyediakan isolasi standar, cocok untuk menjalankan perangkat lunak Anda guna meningkatkan keamanan.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2023"/>
+        <location filename="SandMan.cpp" line="2037"/>
         <source>This box does not enforce isolation, it is intended to be used as an &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;application compartment&lt;/a&gt; for software virtualization only.</source>
         <oldsource>This box does not enforce isolation, it is intended to be used as an application compartment for software virtualization only.</oldsource>
         <translation>Kotak ini tidak强制隔离, hanya dimaksudkan untuk digunakan sebagai &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;kompartemen aplikasi&lt;/a&gt; untuk virtualisasi perangkat lunak saja.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2031"/>
+        <location filename="SandMan.cpp" line="2045"/>
         <source>&lt;br /&gt;&lt;br /&gt;This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to all user data&lt;/a&gt; locations, except explicitly granted in the Resource Access options.</source>
         <oldsource>
 
@@ -5827,7 +5960,7 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <translation>&lt;br /&gt;&lt;br /&gt;Kotak ini &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;mencegah akses ke semua lokasi data pengguna&lt;/a&gt;, kecuali yang secara eksplisit diizinkan di opsi Resource Access.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2203"/>
+        <location filename="SandMan.cpp" line="2217"/>
         <source>Unknown operation &apos;%1&apos; requested via command line</source>
         <translation>Operasi tidak dikenal &apos;%1&apos; diminta melalui command line</translation>
     </message>
@@ -5867,101 +6000,101 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <translation>Tidak ada sandbox untuk ditampilkan.</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="293"/>
+        <location filename="SbiePlusAPI.cpp" line="339"/>
         <source>    Alias: %1
 </source>
         <translation>    Alias: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="294"/>
+        <location filename="SbiePlusAPI.cpp" line="340"/>
         <source>    File root: %1
 </source>
         <translation>    Root berkas: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="295"/>
+        <location filename="SbiePlusAPI.cpp" line="341"/>
         <source>    Registry root: %1
 </source>
         <translation>    Root registri: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="296"/>
+        <location filename="SbiePlusAPI.cpp" line="342"/>
         <source>    IPC root: %1
 </source>
         <translation>    Root IPC: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="298"/>
+        <location filename="SbiePlusAPI.cpp" line="344"/>
         <source>    Disk root: %1
 </source>
         <translation>    Root disk: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="299"/>
+        <location filename="SbiePlusAPI.cpp" line="345"/>
         <source>Options:
     </source>
         <translation>Opsi:
     </translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2644"/>
+        <location filename="SandMan.cpp" line="2719"/>
         <source>Executing OnBoxDelete: %1</source>
         <translation>Menjalankan OnBoxDelete: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2669"/>
+        <location filename="SandMan.cpp" line="2744"/>
         <source>Auto Deleting %1 Content</source>
         <translation>Menghapus Konten %1 Secara Otomatis</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2907"/>
+        <location filename="SandMan.cpp" line="2987"/>
         <source>Auto deleting content of %1</source>
         <translation>Menghapus konten %1 secara otomatis</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2943"/>
+        <location filename="SandMan.cpp" line="3023"/>
         <source>%1 Directory: %2</source>
         <translation>Direktori %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2943"/>
+        <location filename="SandMan.cpp" line="3023"/>
         <source>Application</source>
         <translation>Aplikasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2943"/>
+        <location filename="SandMan.cpp" line="3023"/>
         <source>Installation</source>
         <translation>Instalasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2945"/>
+        <location filename="SandMan.cpp" line="3025"/>
         <source>Current Config: %1</source>
         <translation>Konfigurasi Saat Ini: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3126"/>
+        <location filename="SandMan.cpp" line="3206"/>
         <source>Do you want the setup wizard to be omitted?</source>
         <translation>Apakah Anda ingin panduan penyiapan dilewati?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4691"/>
-        <location filename="SandMan.cpp" line="4693"/>
-        <location filename="SandMan.cpp" line="5304"/>
+        <location filename="SandMan.cpp" line="4783"/>
+        <location filename="SandMan.cpp" line="4785"/>
+        <location filename="SandMan.cpp" line="5406"/>
         <source>Sandboxie-Plus - Error</source>
         <translation>Sandboxie-Plus - Kesalahan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4691"/>
+        <location filename="SandMan.cpp" line="4783"/>
         <source>Failed to stop all Sandboxie components</source>
         <translation>Gagal menghentikan semua komponen Sandboxie</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4693"/>
+        <location filename="SandMan.cpp" line="4785"/>
         <source>Failed to start required Sandboxie components</source>
         <translation>Gagal memulai komponen Sandboxie yang diperlukan</translation>
     </message>
@@ -5975,12 +6108,12 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <translation type="vanished">Beberapa template kompatibilitas (%1) hilang, mungkin telah dihapus, apakah Anda ingin menghapusnya dari semua kotak?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2456"/>
+        <location filename="SandMan.cpp" line="2531"/>
         <source>Cleaned up removed templates...</source>
         <translation>Template yang dihapus telah dibersihkan...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2967"/>
+        <location filename="SandMan.cpp" line="3047"/>
         <source>Sandboxie-Plus was started in portable mode, do you want to put the Sandbox folder into its parent directory?
 Yes will choose: %1
 No will choose: %2</source>
@@ -5989,17 +6122,17 @@ Ya akan memilih: %1
 Tidak akan memilih: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3062"/>
+        <location filename="SandMan.cpp" line="3142"/>
         <source>Default sandbox not found; creating: %1</source>
         <translation>Sandbox default tidak ditemukan; membuat: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3143"/>
+        <location filename="SandMan.cpp" line="3223"/>
         <source>   -   NOT connected</source>
         <translation>   -   TIDAK terhubung</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4228"/>
+        <location filename="SandMan.cpp" line="4314"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>Fitur yang dipilih hanya tersedia untuk pendukung proyek. Proses yang dijalankan di dalam kotak dengan fitur ini diaktifkan tanpa sertifikat pendukung akan dihentikan setelah 5 menit.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Jadilah pendukung proyek&lt;/a&gt;, dan dapatkan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;sertifikat pendukung&lt;/a&gt;</translation>
     </message>
@@ -6064,142 +6197,142 @@ Tidak akan memilih: %2</translation>
         <translation>Nama sandbox: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4407"/>
+        <location filename="SandMan.cpp" line="4493"/>
         <source>Only Administrators can change the config.</source>
         <translation>Hanya Administrator yang dapat mengubah konfigurasi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4417"/>
+        <location filename="SandMan.cpp" line="4503"/>
         <source>Please enter the configuration password.</source>
         <translation>Silakan masukkan kata sandi konfigurasi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4425"/>
+        <location filename="SandMan.cpp" line="4511"/>
         <source>Login Failed: %1</source>
         <translation>Login Gagal: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4464"/>
+        <location filename="SandMan.cpp" line="4550"/>
         <source>Do you want to terminate all processes in all sandboxes?</source>
         <translation>Apakah Anda ingin menghentikan semua proses di semua sandbox?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4554"/>
+        <location filename="SandMan.cpp" line="4646"/>
         <source>Sandboxie-Plus was started in portable mode and it needs to create necessary services. This will prompt for administrative privileges.</source>
         <translation>Sandboxie-Plus dijalankan dalam mode portabel dan perlu membuat layanan yang diperlukan. Ini akan meminta hak administratif.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4588"/>
+        <location filename="SandMan.cpp" line="4680"/>
         <source>CAUTION: Another agent (probably SbieCtrl.exe) is already managing this Sandboxie session, please close it first and reconnect to take over.</source>
         <translation>PERHATIAN: Agen lain (mungkin SbieCtrl.exe) sudah mengelola sesi Sandboxie ini, silakan tutup terlebih dahulu dan sambungkan kembali untuk mengambil alih.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4720"/>
+        <location filename="SandMan.cpp" line="4812"/>
         <source>Executing maintenance operation, please wait...</source>
         <translation>Menjalankan operasi pemeliharaan, harap tunggu...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4922"/>
+        <location filename="SandMan.cpp" line="5014"/>
         <source>Do you also want to reset hidden message boxes (yes), or only all log messages (no)?</source>
         <translation>Apakah Anda juga ingin mengatur ulang kotak pesan tersembunyi (ya), atau hanya semua pesan log (tidak)?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5026"/>
+        <location filename="SandMan.cpp" line="5118"/>
         <source>The changes will be applied automatically whenever the file gets saved.</source>
         <translation>Perubahan akan diterapkan secara otomatis setiap kali file disimpan.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5027"/>
+        <location filename="SandMan.cpp" line="5119"/>
         <source>The changes will be applied automatically as soon as the editor is closed.</source>
         <translation>Perubahan akan diterapkan secara otomatis segera setelah editor ditutup.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5227"/>
+        <location filename="SandMan.cpp" line="5329"/>
         <source>Error Status: 0x%1 (%2)</source>
         <translation>Status Kesalahan: 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5228"/>
+        <location filename="SandMan.cpp" line="5330"/>
         <source>Unknown</source>
         <translation>Tidak Diketahui</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5248"/>
+        <location filename="SandMan.cpp" line="5350"/>
         <source>A sandbox must be emptied before it can be deleted.</source>
         <translation>Sandbox harus dikosongkan sebelum dapat dihapus.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5253"/>
+        <location filename="SandMan.cpp" line="5355"/>
         <source>Failed to copy box data files</source>
         <translation>Gagal menyalin file data kotak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5258"/>
+        <location filename="SandMan.cpp" line="5360"/>
         <source>Failed to remove old box data files</source>
         <translation>Gagal menghapus file data kotak lama</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5276"/>
+        <location filename="SandMan.cpp" line="5378"/>
         <source>Unknown Error Status: 0x%1</source>
         <translation>Status Kesalahan Tidak Dikenal: 0x%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5378"/>
+        <location filename="SandMan.cpp" line="5480"/>
         <source>Do you want to open %1 in a sandboxed or unsandboxed Web browser?</source>
         <translation>Apakah Anda ingin membuka %1 di browser Web yang sandboxed atau tidak?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5382"/>
+        <location filename="SandMan.cpp" line="5484"/>
         <source>Sandboxed</source>
         <translation>Dalam Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5383"/>
+        <location filename="SandMan.cpp" line="5485"/>
         <source>Unsandboxed</source>
         <translation>Tidak dalam Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5561"/>
+        <location filename="SandMan.cpp" line="5663"/>
         <source>Case Sensitive</source>
         <translation>Peka Huruf Besar/Kecil</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5562"/>
+        <location filename="SandMan.cpp" line="5664"/>
         <source>RegExp</source>
         <translation>RegExp</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5563"/>
+        <location filename="SandMan.cpp" line="5665"/>
         <source>Highlight</source>
         <translation>Sorot</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5564"/>
+        <location filename="SandMan.cpp" line="5666"/>
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5565"/>
+        <location filename="SandMan.cpp" line="5667"/>
         <source>&amp;Find ...</source>
         <translation>&amp;Temukan ...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5566"/>
+        <location filename="SandMan.cpp" line="5668"/>
         <source>All columns</source>
         <translation>Semua kolom</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5230"/>
+        <location filename="SandMan.cpp" line="5332"/>
         <source>Administrator rights are required for this operation.</source>
         <translation>Hak administrator diperlukan untuk operasi ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="840"/>
+        <location filename="SandMan.cpp" line="854"/>
         <source>Vintage View (like SbieCtrl)</source>
         <translation>Tampilan Klasik (seperti SbieCtrl)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="857"/>
+        <location filename="SandMan.cpp" line="871"/>
         <source>Contribute to Sandboxie-Plus</source>
         <translation>Berkontribusi ke Sandboxie-Plus</translation>
     </message>
@@ -6208,80 +6341,80 @@ Tidak akan memilih: %2</translation>
         <translation type="vanished">Impor Kotak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="884"/>
-        <location filename="SandMan.cpp" line="1043"/>
+        <location filename="SandMan.cpp" line="898"/>
+        <location filename="SandMan.cpp" line="1057"/>
         <source>Run Sandboxed</source>
         <translation>Jalankan dalam Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="995"/>
+        <location filename="SandMan.cpp" line="1009"/>
         <source>Disable Message Popup</source>
         <translation>Nonaktifkan Popup Pesan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="889"/>
-        <location filename="SandMan.cpp" line="1059"/>
+        <location filename="SandMan.cpp" line="903"/>
+        <location filename="SandMan.cpp" line="1073"/>
         <source>Is Window Sandboxed?</source>
         <oldsource>Is Window Sandboxed</oldsource>
         <translation>Apakah Jendela Dalam Sandbox?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="539"/>
-        <location filename="SandMan.cpp" line="2929"/>
+        <location filename="SandMan.cpp" line="551"/>
+        <location filename="SandMan.cpp" line="3009"/>
         <source>Sandboxie-Plus Insider [%1]</source>
         <translation>Sandboxie-Plus Insider [%1]</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="858"/>
+        <location filename="SandMan.cpp" line="872"/>
         <source>Troubleshooting Wizard</source>
         <translation>Panduan Pemecahan Masalah</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="936"/>
+        <location filename="SandMan.cpp" line="950"/>
         <source>Show File Panel</source>
         <translation>Tampilkan Panel File</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1014"/>
-        <location filename="SandMan.cpp" line="1160"/>
-        <location filename="SandMan.cpp" line="1440"/>
-        <location filename="SandMan.cpp" line="1441"/>
+        <location filename="SandMan.cpp" line="1028"/>
+        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1454"/>
+        <location filename="SandMan.cpp" line="1455"/>
         <source>Edit Sandboxie.ini</source>
         <translation>Edit Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1017"/>
+        <location filename="SandMan.cpp" line="1031"/>
         <source>Edit Templates.ini</source>
         <translation>Edit Templates.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1019"/>
+        <location filename="SandMan.cpp" line="1033"/>
         <source>Edit Sandboxie-Plus.ini</source>
         <translation>Edit Sandboxie-Plus.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1023"/>
-        <location filename="SandMan.cpp" line="1163"/>
+        <location filename="SandMan.cpp" line="1037"/>
+        <location filename="SandMan.cpp" line="1177"/>
         <source>Reload configuration</source>
         <translation>Muat Ulang Konfigurasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1042"/>
+        <location filename="SandMan.cpp" line="1056"/>
         <source>&amp;File</source>
         <translation>&amp;Berkas</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1060"/>
+        <location filename="SandMan.cpp" line="1074"/>
         <source>Resource Access Monitor</source>
         <translation>Monitor Akses Sumber Daya</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1095"/>
+        <location filename="SandMan.cpp" line="1109"/>
         <source>Programs</source>
         <translation>Program</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1096"/>
+        <location filename="SandMan.cpp" line="1110"/>
         <source>Files and Folders</source>
         <translation>Berkas dan Folder</translation>
     </message>
@@ -6290,142 +6423,142 @@ Tidak akan memilih: %2</translation>
         <translation type="vanished">Impor Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1130"/>
+        <location filename="SandMan.cpp" line="1144"/>
         <source>Set Container Folder</source>
         <translation>Atur Folder Kontainer</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1133"/>
+        <location filename="SandMan.cpp" line="1147"/>
         <source>Set Layout and Groups</source>
         <translation>Atur Tata Letak dan Grup</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1135"/>
+        <location filename="SandMan.cpp" line="1149"/>
         <source>Reveal Hidden Boxes</source>
         <translation>Tampilkan Kotak Tersembunyi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1141"/>
+        <location filename="SandMan.cpp" line="1155"/>
         <source>&amp;Configure</source>
         <translation>&amp;Konfigurasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1145"/>
+        <location filename="SandMan.cpp" line="1159"/>
         <source>Program Alerts</source>
         <translation>Peringatan Program</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1147"/>
+        <location filename="SandMan.cpp" line="1161"/>
         <source>Windows Shell Integration</source>
         <translation>Integrasi Shell Windows</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1149"/>
+        <location filename="SandMan.cpp" line="1163"/>
         <source>Software Compatibility</source>
         <translation>Kompatibilitas Perangkat Lunak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1158"/>
+        <location filename="SandMan.cpp" line="1172"/>
         <source>Lock Configuration</source>
         <translation>Kunci Konfigurasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1177"/>
+        <location filename="SandMan.cpp" line="1191"/>
         <source>Sandbox %1</source>
         <translation>Sandbox %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1220"/>
+        <location filename="SandMan.cpp" line="1234"/>
         <source>New-Box Menu</source>
         <translation>Menu Kotak Baru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1240"/>
+        <location filename="SandMan.cpp" line="1254"/>
         <source>Edit-ini Menu</source>
         <translation>Menu Edit-ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1258"/>
+        <location filename="SandMan.cpp" line="1272"/>
         <source>AI Agent</source>
         <translation>AI Agent</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1287"/>
+        <location filename="SandMan.cpp" line="1301"/>
         <source>Toolbar Items</source>
         <translation>Item Bilah Alat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1289"/>
+        <location filename="SandMan.cpp" line="1303"/>
         <source>Reset Toolbar</source>
         <translation>Setel Ulang Toolbar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1505"/>
+        <location filename="SandMan.cpp" line="1519"/>
         <source>Click to download update</source>
         <translation>Klik untuk mengunduh pembaruan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2198"/>
+        <location filename="SandMan.cpp" line="2212"/>
         <source>MCP: %1 requested via command line, now %2</source>
         <translation>MCP: %1 diminta lewat baris perintah, sekarang %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2199"/>
+        <location filename="SandMan.cpp" line="2213"/>
         <source>on</source>
         <translation>aktif</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2199"/>
+        <location filename="SandMan.cpp" line="2213"/>
         <source>off</source>
         <translation>nonaktif</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2353"/>
+        <location filename="SandMan.cpp" line="2427"/>
         <source>No Force Process</source>
         <translation>Tidak Ada Proses Paksa</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2751"/>
+        <location filename="SandMan.cpp" line="2826"/>
         <source>Removed Shortcut: %1</source>
         <translation>Pintasan Dihapus: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2840"/>
+        <location filename="SandMan.cpp" line="2920"/>
         <source>Updated Shortcut to: %1</source>
         <translation>Pintasan diperbarui ke: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2842"/>
+        <location filename="SandMan.cpp" line="2922"/>
         <source>Added Shortcut to: %1</source>
         <translation>Pintasan Ditambahkan ke: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2919"/>
+        <location filename="SandMan.cpp" line="2999"/>
         <source>Auto removing sandbox %1</source>
         <translation>Menghapus sandbox %1 secara otomatis</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2944"/>
+        <location filename="SandMan.cpp" line="3024"/>
         <source>Sandboxie-Plus Version: %1 (%2)</source>
         <translation>Versi Sandboxie-Plus: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2946"/>
+        <location filename="SandMan.cpp" line="3026"/>
         <source>Data Directory: %1</source>
         <translation>Direktori Data: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3009"/>
+        <location filename="SandMan.cpp" line="3089"/>
         <source> for Personal use</source>
         <translation> untuk Penggunaan Pribadi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3011"/>
+        <location filename="SandMan.cpp" line="3091"/>
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   -   hanya untuk penggunaan non-komersial</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3099"/>
+        <location filename="SandMan.cpp" line="3179"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
         <oldsource>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
@@ -6434,101 +6567,101 @@ Please check if there is an update for sandboxie.</oldsource>
 Silakan periksa apakah ada pembaruan untuk Sandboxie.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3108"/>
+        <location filename="SandMan.cpp" line="3188"/>
         <source>Don&apos;t show this message again for the current build.</source>
         <translation>Jangan tampilkan pesan ini lagi untuk build saat ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3115"/>
+        <location filename="SandMan.cpp" line="3195"/>
         <source>Your Windows build %1 exceeds the current known support capabilities of your Sandboxie version, Sandboxie will attempt to use the last-known offsets which may cause system instability.</source>
         <translation>Build Windows Anda %1 melebihi kemampuan dukungan yang diketahui dari versi Sandboxie Anda, Sandboxie akan mencoba menggunakan offset terakhir yang diketahui yang mungkin menyebabkan ketidakstabilan sistem.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3872"/>
-        <location filename="SandMan.cpp" line="3876"/>
-        <location filename="SandMan.cpp" line="3882"/>
-        <location filename="SandMan.cpp" line="3884"/>
+        <location filename="SandMan.cpp" line="3958"/>
+        <location filename="SandMan.cpp" line="3962"/>
+        <location filename="SandMan.cpp" line="3968"/>
+        <location filename="SandMan.cpp" line="3970"/>
         <source> (%1)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4107"/>
+        <location filename="SandMan.cpp" line="4193"/>
         <source>The program %1 started in box %2 will be terminated in 5 minutes because the box was configured to use features exclusively available to project supporters.</source>
         <translation>Program %1 yang dijalankan di kotak %2 akan dihentikan dalam 5 menit karena kotak tersebut dikonfigurasi untuk menggunakan fitur yang hanya tersedia untuk pendukung proyek.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4109"/>
+        <location filename="SandMan.cpp" line="4195"/>
         <source>The box %1 is configured to use features exclusively available to project supporters, these presets will be ignored.</source>
         <translation>Kotak %1 dikonfigurasi untuk menggunakan fitur yang hanya tersedia untuk pendukung proyek, preset ini akan diabaikan.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4090"/>
-        <location filename="SandMan.cpp" line="4098"/>
-        <location filename="SandMan.cpp" line="4110"/>
-        <location filename="SandMan.cpp" line="4217"/>
+        <location filename="SandMan.cpp" line="4176"/>
+        <location filename="SandMan.cpp" line="4184"/>
+        <location filename="SandMan.cpp" line="4196"/>
+        <location filename="SandMan.cpp" line="4303"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Jadilah pendukung proyek&lt;/a&gt;, dan dapatkan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;sertifikat pendukung&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="544"/>
+        <location filename="SandMan.cpp" line="556"/>
         <source> (Administrator)</source>
         <translation> (Administrator)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="817"/>
+        <location filename="SandMan.cpp" line="831"/>
         <source>Virtual Disks</source>
         <translation>Disk Virtual</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="879"/>
+        <location filename="SandMan.cpp" line="893"/>
         <source>Import Boxes</source>
         <translation>Impor Box</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="881"/>
+        <location filename="SandMan.cpp" line="895"/>
         <source>Export Boxes</source>
         <translation>Ekspor Box</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="885"/>
-        <location filename="SandMan.cpp" line="1044"/>
+        <location filename="SandMan.cpp" line="899"/>
+        <location filename="SandMan.cpp" line="1058"/>
         <source>Suspend All Processes</source>
         <translation>Tangguhkan Semua Proses</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="887"/>
-        <location filename="SandMan.cpp" line="1046"/>
+        <location filename="SandMan.cpp" line="901"/>
+        <location filename="SandMan.cpp" line="1060"/>
         <source>Lock All Encrypted Boxes</source>
         <translation>Kunci Semua Kotak Terenkripsi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="913"/>
-        <location filename="SandMan.cpp" line="1085"/>
+        <location filename="SandMan.cpp" line="927"/>
+        <location filename="SandMan.cpp" line="1099"/>
         <source>Restart As Admin</source>
         <translation>Mulai Ulang Sebagai Admin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="960"/>
+        <location filename="SandMan.cpp" line="974"/>
         <source>Auto Expand Tree</source>
         <translation>Luaskan Pohon Otomatis</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1125"/>
+        <location filename="SandMan.cpp" line="1139"/>
         <source>Import Sandboxes</source>
         <translation>Impor Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1127"/>
+        <location filename="SandMan.cpp" line="1141"/>
         <source>Export Sandboxes</source>
         <translation>Ekspor Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1597"/>
+        <location filename="SandMan.cpp" line="1611"/>
         <source>Boxes: %1 (%2 active)  |  Processes: %3  |  Memory: %4</source>
         <translation>Box: %1 (%2 aktif)  |  Proses: %3  |  Memori: %4</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2026"/>
+        <location filename="SandMan.cpp" line="2040"/>
         <source>This box will be &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; and &lt;a href=&quot;sbie://docs/black-box&quot;&gt;access to sandboxed processes will be guarded&lt;/a&gt;.</source>
         <translation>Kotak ini akan &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;dienkripsi&lt;/a&gt; dan &lt;a href=&quot;sbie://docs/black-box&quot;&gt;akses ke proses sandbox akan dijaga&lt;/a&gt;.</translation>
     </message>
@@ -6552,7 +6685,7 @@ Silakan periksa apakah ada pembaruan untuk Sandboxie.</translation>
         <translation type="vanished">Ketik nama kotak yang akan Anda atur:</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2119"/>
+        <location filename="SandMan.cpp" line="2133"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="52"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="89"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
@@ -6561,7 +6694,7 @@ Silakan periksa apakah ada pembaruan untuk Sandboxie.</translation>
         <translation>Peringatan Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2119"/>
+        <location filename="SandMan.cpp" line="2133"/>
         <source>The value is not an existing directory or executable.</source>
         <translation>Nilai tersebut bukan direktori atau file yang dapat dieksekusi yang ada.</translation>
     </message>
@@ -6576,27 +6709,27 @@ Silakan periksa apakah ada pembaruan untuk Sandboxie.</translation>
         <translation>Pengguna membatalkan operasi ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2426"/>
+        <location filename="SandMan.cpp" line="2501"/>
         <source>Some compatibility templates are missing:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Probably deleted, do you want to remove them from all boxes?</source>
         <translation>Beberapa templat kompatibilitas tidak ditemukan:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Mungkin sudah dihapus. Hapus dari semua box?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2513"/>
+        <location filename="SandMan.cpp" line="2588"/>
         <source>USB sandbox not found; creating: %1</source>
         <translation>Sandbox USB tidak ditemukan; membuat: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2874"/>
+        <location filename="SandMan.cpp" line="2954"/>
         <source>Executing OnBoxTerminate: %1</source>
         <translation>Menjalankan OnBoxTerminate: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3047"/>
+        <location filename="SandMan.cpp" line="3127"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation>Menghapus %1 salinan konfigurasi sandbox sisa dari sesi pemecahan masalah yang terputus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3133"/>
+        <location filename="SandMan.cpp" line="3213"/>
         <source>Sandman did not finish enumerating installed windows updates last time, it probably hangs.
 Do you want to disable Windows Updates scanning from the software compatibility detection?</source>
         <oldsource>Sandman die not finish enumerating installed windows updates last time, it probably hang.
@@ -6605,99 +6738,99 @@ Do you want to disable Windows Updates scanning from the the software compatibil
 Apakah Anda ingin menonaktifkan pemindaian Pembaruan Windows dari deteksi kompatibilitas perangkat lunak?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3344"/>
+        <location filename="SandMan.cpp" line="3424"/>
         <source>Failed to configure hotkey %1, error: %2</source>
         <translation>Gagal mengonfigurasi hotkey %1, kesalahan: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3420"/>
+        <location filename="SandMan.cpp" line="3506"/>
         <source>The AI agent connection is turned off in the settings</source>
         <translation>Koneksi AI agent dimatikan di pengaturan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3432"/>
+        <location filename="SandMan.cpp" line="3518"/>
         <source>The AI agent connection is disabled by AllowAiAgent=n in Sandboxie.ini</source>
         <translation>Koneksi AI agent dinonaktifkan oleh AllowAiAgent=n di Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3449"/>
+        <location filename="SandMan.cpp" line="3535"/>
         <source>An AI agent can now connect to Sandboxie on %1%2</source>
         <translation>AI agent sekarang dapat terhubung ke Sandboxie di %1%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3460"/>
+        <location filename="SandMan.cpp" line="3546"/>
         <source>The AI agent connection is closed</source>
         <translation>Koneksi AI agent ditutup</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3504"/>
-        <location filename="SandMan.cpp" line="3538"/>
+        <location filename="SandMan.cpp" line="3590"/>
+        <location filename="SandMan.cpp" line="3624"/>
         <source>Turned off for this machine by AllowAiAgent=n in Sandboxie.ini.</source>
         <translation>Dimatikan untuk komputer ini oleh AllowAiAgent=n di Sandboxie.ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3506"/>
+        <location filename="SandMan.cpp" line="3592"/>
         <source>Turned off in Settings, under General Config, AI Agent.</source>
         <translation>Dimatikan di Pengaturan, bawah Konfigurasi Umum, AI Agent.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3508"/>
+        <location filename="SandMan.cpp" line="3594"/>
         <source>An AI agent can connect. Click to close the connection.</source>
         <translation>AI agent dapat terhubung. Klik untuk menutup koneksi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3547"/>
-        <location filename="SandMan.cpp" line="3646"/>
+        <location filename="SandMan.cpp" line="3633"/>
+        <location filename="SandMan.cpp" line="3732"/>
         <source>The AI agent connection could not be opened. The message log has the reason.</source>
         <translation>Koneksi AI agent tidak dapat dibuka. Log pesan memuat alasannya.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3656"/>
         <source>An unidentified program</source>
         <translation>Program yang tidak teridentifikasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3577"/>
+        <location filename="SandMan.cpp" line="3663"/>
         <source>connected, waiting to be authorised</source>
         <translation>terhubung, menunggu otorisasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3578"/>
+        <location filename="SandMan.cpp" line="3664"/>
         <source>%1 connected</source>
         <translation>%1 terhubung</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3599"/>
+        <location filename="SandMan.cpp" line="3685"/>
         <source>MCP: ignored a connection request from %1 (asked too recently)</source>
         <translation>MCP: mengabaikan permintaan koneksi dari %1 (terlalu baru diminta)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3600"/>
+        <location filename="SandMan.cpp" line="3686"/>
         <source>an unidentified application</source>
         <translation>aplikasi yang tidak teridentifikasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3604"/>
+        <location filename="SandMan.cpp" line="3690"/>
         <source>An application</source>
         <translation>Sebuah aplikasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3607"/>
+        <location filename="SandMan.cpp" line="3693"/>
         <source>asking to connect</source>
         <translation>meminta untuk terhubung</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3608"/>
+        <location filename="SandMan.cpp" line="3694"/>
         <source>%1 is asking to connect</source>
         <translation>%1 meminta untuk terhubung</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3612"/>
+        <location filename="SandMan.cpp" line="3698"/>
         <source>%1 is asking to connect an AI agent to Sandboxie-Plus.</source>
         <translation>%1 meminta untuk menghubungkan AI agent ke Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3613"/>
+        <location filename="SandMan.cpp" line="3699"/>
         <source>Allowing this lets the agent read Sandboxie&apos;s own documentation straight away.
 
 To look at YOUR sandboxes - what exists, what is running, what was blocked - it then has to ask you for a code, which this window will show you. To change anything, start anything or stop anything, it has to ask you again, every time.
@@ -6714,234 +6847,234 @@ Agent tidak dapat dijangkau dari dalam sandbox.
 Jika Anda baru saja tidak meminta asisten AI untuk melihat Sandboxie, tolak ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3619"/>
+        <location filename="SandMan.cpp" line="3705"/>
         <source>Allow the Connection</source>
         <translation>Izinkan Koneksi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3629"/>
+        <location filename="SandMan.cpp" line="3715"/>
         <source>the connection was refused</source>
         <translation>koneksi ditolak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3630"/>
+        <location filename="SandMan.cpp" line="3716"/>
         <source>not connected</source>
         <translation>tidak terhubung</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3633"/>
+        <location filename="SandMan.cpp" line="3719"/>
         <source>MCP: declined a connection request from %1 (%2 in a row - further requests ignored for a minute)</source>
         <translation>MCP: menolak permintaan koneksi dari %1 (%2 berturut-turut — permintaan berikutnya diabaikan selama satu menit)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3637"/>
+        <location filename="SandMan.cpp" line="3723"/>
         <source>MCP: declined a connection request from %1</source>
         <translation>MCP: menolak permintaan koneksi dari %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3643"/>
+        <location filename="SandMan.cpp" line="3729"/>
         <source>the connection was allowed</source>
         <translation>koneksi diizinkan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3672"/>
+        <location filename="SandMan.cpp" line="3758"/>
         <source>An AI agent</source>
         <translation>AI Agent</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3674"/>
+        <location filename="SandMan.cpp" line="3760"/>
         <source>waiting for the code below to be read to it</source>
         <translation>menunggu kode di bawah dibacakannya</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3675"/>
+        <location filename="SandMan.cpp" line="3761"/>
         <source>%1 asked to be authorised</source>
         <translation>%1 meminta otorisasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3680"/>
+        <location filename="SandMan.cpp" line="3766"/>
         <source>MCP: %1 is asking to connect; a pairing code is displayed</source>
         <translation>MCP: %1 meminta koneksi; kode pasangan ditampilkan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3685"/>
-        <location filename="SandMan.cpp" line="3706"/>
-        <location filename="SandMan.cpp" line="3714"/>
+        <location filename="SandMan.cpp" line="3771"/>
+        <location filename="SandMan.cpp" line="3792"/>
+        <location filename="SandMan.cpp" line="3800"/>
         <source>an AI agent</source>
         <translation>sebuah AI agent</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3692"/>
+        <location filename="SandMan.cpp" line="3778"/>
         <source>this program will be authorised without asking from now on</source>
         <translation>program ini akan diotorisasi tanpa bertanya mulai sekarang</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3693"/>
+        <location filename="SandMan.cpp" line="3779"/>
         <source>MCP: %1 will be authorised without asking from now on</source>
         <translation>MCP: %1 akan diotorisasi tanpa bertanya mulai sekarang</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3699"/>
+        <location filename="SandMan.cpp" line="3785"/>
         <source>authorised - it can read freely, and must ask for anything else</source>
         <translation>diotorisasi — ia dapat membaca dengan bebas, dan harus bertanya untuk hal lain</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3700"/>
+        <location filename="SandMan.cpp" line="3786"/>
         <source>%1 is now authorised</source>
         <translation>%1 sekarang diotorisasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3701"/>
+        <location filename="SandMan.cpp" line="3787"/>
         <source>MCP: %1 is now authorised</source>
         <translation>MCP: %1 sekarang diotorisasi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3708"/>
+        <location filename="SandMan.cpp" line="3794"/>
         <source>%1 failed to authorise (%2)</source>
         <translation>%1 gagal diotorisasi (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3709"/>
+        <location filename="SandMan.cpp" line="3795"/>
         <source>MCP: %1 failed to authorise (%2)</source>
         <translation>MCP: %1 gagal diotorisasi (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3716"/>
+        <location filename="SandMan.cpp" line="3802"/>
         <source>suspended after an hour idle - it must be authorised again</source>
         <translation>ditangguhkan setelah menganggur satu jam — harus diotorisasi lagi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3717"/>
+        <location filename="SandMan.cpp" line="3803"/>
         <source>the session for %1 was suspended after an hour idle</source>
         <translation>sesi untuk %1 ditangguhkan setelah menganggur satu jam</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3718"/>
+        <location filename="SandMan.cpp" line="3804"/>
         <source>MCP: the session for %1 was suspended after an hour idle; it can be resumed by authorising again</source>
         <translation>MCP: sesi untuk %1 ditangguhkan setelah menganggur satu jam; dapat dilanjutkan dengan otorisasi ulang</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3726"/>
+        <location filename="SandMan.cpp" line="3812"/>
         <source>MCP: %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4089"/>
+        <location filename="SandMan.cpp" line="4175"/>
         <source>The box %1 is configured to use features exclusively available to project supporters.</source>
         <translation>Kotak %1 dikonfigurasi untuk menggunakan fitur yang hanya tersedia untuk pendukung proyek.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4094"/>
+        <location filename="SandMan.cpp" line="4180"/>
         <source>The box %1 is configured to use features which require an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>Kotak %1 dikonfigurasi untuk menggunakan fitur yang memerlukan sertifikat pendukung &lt;b&gt;lanjutan&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4096"/>
-        <location filename="SandMan.cpp" line="4215"/>
+        <location filename="SandMan.cpp" line="4182"/>
+        <location filename="SandMan.cpp" line="4301"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Tingkatkan Sertifikat Anda&lt;/a&gt; untuk membuka fitur lanjutan.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4211"/>
+        <location filename="SandMan.cpp" line="4297"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>Fitur yang dipilih memerlukan sertifikat pendukung &lt;b&gt;lanjutan&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4213"/>
+        <location filename="SandMan.cpp" line="4299"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
         <translation>&lt;br /&gt;Anda perlu berada di tingkat Great Patreon atau lebih tinggi untuk membuka fitur ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4225"/>
+        <location filename="SandMan.cpp" line="4311"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>Fitur yang dipilih hanya tersedia untuk pendukung proyek.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Jadilah pendukung proyek&lt;/a&gt;, dan dapatkan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;sertifikat pendukung&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4271"/>
+        <location filename="SandMan.cpp" line="4357"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
         <translation>Sertifikat yang Anda coba gunakan telah diblokir, artinya telah dinyatakan tidak berlaku karena suatu alasan. Setiap upaya untuk menggunakannya merupakan pelanggaran terhadap ketentuan penggunaannya!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4283"/>
+        <location filename="SandMan.cpp" line="4369"/>
         <source>The Certificate Signature is invalid!</source>
         <translation>Tanda tangan sertifikat tidak valid!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4284"/>
+        <location filename="SandMan.cpp" line="4370"/>
         <source>The Certificate is not suitable for this product.</source>
         <translation>Sertifikat ini tidak cocok untuk produk ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4285"/>
+        <location filename="SandMan.cpp" line="4371"/>
         <source>The Certificate is node locked.</source>
         <translation>Sertifikat ini terkunci pada node tertentu.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4289"/>
+        <location filename="SandMan.cpp" line="4375"/>
         <source>The support certificate is not valid.
 Error: %1</source>
         <translation>Sertifikat dukungan tidak valid.
 Kesalahan: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4353"/>
+        <location filename="SandMan.cpp" line="4439"/>
         <source>The evaluation period has expired!!!</source>
         <oldsource>The evaluation periode has expired!!!</oldsource>
         <translation>Masa evaluasi telah berakhir!!!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4465"/>
-        <location filename="SandMan.cpp" line="4490"/>
+        <location filename="SandMan.cpp" line="4551"/>
+        <location filename="SandMan.cpp" line="4576"/>
         <source>Don&apos;t ask in future</source>
         <translation>Jangan tanyakan lagi di masa depan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4489"/>
+        <location filename="SandMan.cpp" line="4575"/>
         <source>Do you want to terminate all processes in encrypted sandboxes, and unmount them?</source>
         <translation>Apakah Anda ingin menghentikan semua proses di sandbox terenkripsi, dan melepaskannya?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4515"/>
+        <location filename="SandMan.cpp" line="4601"/>
         <source>Please enter the duration, in seconds, for disabling Forced Programs rules.</source>
         <translation>Silakan masukkan durasi, dalam detik, untuk menonaktifkan aturan Program Paksa.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4530"/>
+        <location filename="SandMan.cpp" line="4622"/>
         <source>No Recovery</source>
         <translation>Tidak Ada Pemulihan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4536"/>
+        <location filename="SandMan.cpp" line="4628"/>
         <source>No Messages</source>
         <translation>Tidak Ada Pesan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4592"/>
+        <location filename="SandMan.cpp" line="4684"/>
         <source>&lt;b&gt;ERROR:&lt;/b&gt; The Sandboxie-Plus Manager (SandMan.exe) does not have a valid signature (SandMan.exe.sig). Please download a trusted release from the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;official Download page&lt;/a&gt;.</source>
         <translation>&lt;b&gt;ERROR:&lt;/b&gt; Sandboxie-Plus Manager (SandMan.exe) tidak memiliki tanda tangan yang valid (SandMan.exe.sig). Silakan unduh rilis tepercaya dari &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;halaman Unduhan resmi&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4695"/>
+        <location filename="SandMan.cpp" line="4787"/>
         <source>Maintenance operation failed (%1)</source>
         <translation>Operasi pemeliharaan gagal (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4700"/>
+        <location filename="SandMan.cpp" line="4792"/>
         <source>Maintenance operation completed</source>
         <translation>Operasi pemeliharaan selesai</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4853"/>
+        <location filename="SandMan.cpp" line="4945"/>
         <source>In the Plus UI, this functionality has been integrated into the main sandbox list view.</source>
         <translation>Di antarmuka Plus, fungsi ini telah diintegrasikan ke dalam tampilan daftar sandbox utama.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4854"/>
+        <location filename="SandMan.cpp" line="4946"/>
         <source>Using the box/group context menu, you can move boxes and groups to other groups. You can also use drag and drop to move the items around. Alternatively, you can also use the arrow keys while holding ALT down to move items up and down within their group.&lt;br /&gt;You can create new boxes and groups from the Sandbox menu.</source>
         <translation>Dengan menggunakan menu konteks kotak/grup, Anda dapat memindahkan kotak dan grup ke grup lain. Anda juga dapat menggunakan drag and drop untuk memindahkan item. Sebagai alternatif, Anda juga dapat menggunakan tombol panah sambil menahan ALT untuk memindahkan item ke atas dan ke bawah dalam grup mereka.&lt;br /&gt;Anda dapat membuat kotak dan grup baru dari menu Sandbox.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5010"/>
+        <location filename="SandMan.cpp" line="5102"/>
         <source>You are about to edit the Templates.ini, this is generally not recommended.
 This file is part of Sandboxie and all change done to it will be reverted next time Sandboxie is updated.</source>
         <oldsource>You are about to edit the Templates.ini, thsi is generally not recommeded.
@@ -6950,250 +7083,250 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya akan dikembalikan saat Sandboxie diperbarui berikutnya.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5090"/>
+        <location filename="SandMan.cpp" line="5182"/>
         <source>Sandboxie config has been reloaded</source>
         <translation>Konfigurasi Sandboxie telah dimuat ulang</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5231"/>
+        <location filename="SandMan.cpp" line="5333"/>
         <source>Failed to execute: %1</source>
         <translation>Gagal menjalankan: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5232"/>
+        <location filename="SandMan.cpp" line="5334"/>
         <source>Failed to connect to the driver</source>
         <translation>Gagal terhubung ke driver</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5233"/>
+        <location filename="SandMan.cpp" line="5335"/>
         <source>Failed to communicate with Sandboxie Service: %1</source>
         <translation>Gagal berkomunikasi dengan Layanan Sandboxie: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5234"/>
+        <location filename="SandMan.cpp" line="5336"/>
         <source>An incompatible Sandboxie %1 was found. Compatible versions: %2</source>
         <translation>Sandboxie %1 yang tidak kompatibel ditemukan. Versi yang kompatibel: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5235"/>
+        <location filename="SandMan.cpp" line="5337"/>
         <source>Can&apos;t find Sandboxie installation path.</source>
         <translation>Tidak dapat menemukan path instalasi Sandboxie.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5236"/>
+        <location filename="SandMan.cpp" line="5338"/>
         <source>Failed to copy configuration from sandbox %1: %2</source>
         <translation>Gagal menyalin konfigurasi dari sandbox %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5237"/>
+        <location filename="SandMan.cpp" line="5339"/>
         <source>A sandbox of the name %1 already exists</source>
         <translation>Sandbox dengan nama %1 sudah ada</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5238"/>
+        <location filename="SandMan.cpp" line="5340"/>
         <source>Failed to delete sandbox %1: %2</source>
         <translation>Gagal menghapus sandbox %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5239"/>
+        <location filename="SandMan.cpp" line="5341"/>
         <source>The sandbox name can not be longer than 32 characters.</source>
         <translation>Nama sandbox tidak boleh lebih dari 32 karakter.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5240"/>
+        <location filename="SandMan.cpp" line="5342"/>
         <source>The sandbox name can not be a device name.</source>
         <translation>Nama sandbox tidak boleh berupa nama perangkat.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5241"/>
+        <location filename="SandMan.cpp" line="5343"/>
         <source>The sandbox name can contain only letters, digits and underscores which are displayed as spaces.</source>
         <translation>Nama sandbox hanya boleh berisi huruf, angka, dan garis bawah yang akan ditampilkan sebagai spasi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5242"/>
+        <location filename="SandMan.cpp" line="5344"/>
         <source>Failed to terminate all processes</source>
         <translation>Gagal menghentikan semua proses</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5243"/>
+        <location filename="SandMan.cpp" line="5345"/>
         <source>Delete protection is enabled for the sandbox</source>
         <translation>Perlindungan penghapusan diaktifkan untuk sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5244"/>
+        <location filename="SandMan.cpp" line="5346"/>
         <source>All sandbox processes must be stopped before the box content can be deleted</source>
         <translation>Semua proses sandbox harus dihentikan sebelum konten kotak dapat dihapus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5245"/>
+        <location filename="SandMan.cpp" line="5347"/>
         <source>Error deleting sandbox folder: %1</source>
         <translation>Kesalahan saat menghapus folder sandbox: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5246"/>
+        <location filename="SandMan.cpp" line="5348"/>
         <source>All processes in a sandbox must be stopped before it can be renamed.</source>
         <oldsource>A all processes in a sandbox must be stopped before it can be renamed.</oldsource>
         <translation>Semua proses di dalam sandbox harus dihentikan sebelum dapat diubah namanya.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5249"/>
+        <location filename="SandMan.cpp" line="5351"/>
         <source>Failed to move directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Gagal memindahkan direktori &apos;%1&apos; ke &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5250"/>
+        <location filename="SandMan.cpp" line="5352"/>
         <source>Failed to move box image &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Gagal memindahkan image kotak &apos;%1&apos; ke &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5251"/>
+        <location filename="SandMan.cpp" line="5353"/>
         <source>This Snapshot operation can not be performed while processes are still running in the box.</source>
         <translation>Operasi Snapshot ini tidak dapat dilakukan saat masih ada proses yang berjalan di dalam kotak.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5252"/>
+        <location filename="SandMan.cpp" line="5354"/>
         <source>Failed to create directory for new snapshot</source>
         <translation>Gagal membuat direktori untuk snapshot baru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5254"/>
+        <location filename="SandMan.cpp" line="5356"/>
         <source>Snapshot not found</source>
         <translation>Snapshot tidak ditemukan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5255"/>
+        <location filename="SandMan.cpp" line="5357"/>
         <source>Error merging snapshot directories &apos;%1&apos; with &apos;%2&apos;, the snapshot has not been fully merged.</source>
         <translation>Kesalahan saat menggabungkan direktori snapshot &apos;%1&apos; dengan &apos;%2&apos;, snapshot belum sepenuhnya digabungkan.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5256"/>
+        <location filename="SandMan.cpp" line="5358"/>
         <source>Failed to remove old snapshot directory &apos;%1&apos;</source>
         <translation>Gagal menghapus direktori snapshot lama &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5257"/>
+        <location filename="SandMan.cpp" line="5359"/>
         <source>Can&apos;t remove a snapshot that is shared by multiple later snapshots</source>
         <translation>Tidak dapat menghapus snapshot yang dibagikan oleh beberapa snapshot berikutnya</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5259"/>
+        <location filename="SandMan.cpp" line="5361"/>
         <source>You are not authorized to update configuration in section &apos;%1&apos;</source>
         <translation>Anda tidak berwenang untuk memperbarui konfigurasi di bagian &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5260"/>
+        <location filename="SandMan.cpp" line="5362"/>
         <source>Failed to set configuration setting %1 in section %2: %3</source>
         <translation>Gagal mengatur pengaturan konfigurasi %1 di bagian %2: %3</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5261"/>
+        <location filename="SandMan.cpp" line="5363"/>
         <source>Can not create snapshot of an empty sandbox</source>
         <translation>Tidak dapat membuat snapshot dari sandbox kosong</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5262"/>
+        <location filename="SandMan.cpp" line="5364"/>
         <source>A sandbox with that name already exists</source>
         <translation>Sandbox dengan nama tersebut sudah ada</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5263"/>
+        <location filename="SandMan.cpp" line="5365"/>
         <source>The config password must not be longer than 64 characters</source>
         <translation>Kata sandi konfigurasi tidak boleh lebih dari 64 karakter</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5264"/>
+        <location filename="SandMan.cpp" line="5366"/>
         <source>The operation was canceled by the user</source>
         <translation>Operasi dibatalkan oleh pengguna</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5265"/>
+        <location filename="SandMan.cpp" line="5367"/>
         <source>The content of an unmounted sandbox can not be deleted</source>
         <oldsource>The content of an un mounted sandbox can not be deleted</oldsource>
         <translation>Konten dari sandbox yang tidak ter-mount tidak dapat dihapus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5267"/>
+        <location filename="SandMan.cpp" line="5369"/>
         <source>%1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5269"/>
+        <location filename="SandMan.cpp" line="5371"/>
         <source>Import/Export not available, 7z.dll could not be loaded</source>
         <translation>Impor/Ekspor tidak tersedia, 7z.dll tidak dapat dimuat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5270"/>
+        <location filename="SandMan.cpp" line="5372"/>
         <source>Failed to create the box archive</source>
         <translation>Gagal membuat arsip kotak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5271"/>
+        <location filename="SandMan.cpp" line="5373"/>
         <source>Failed to open the 7z archive</source>
         <translation>Gagal membuka arsip 7z</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5272"/>
+        <location filename="SandMan.cpp" line="5374"/>
         <source>Failed to unpack the box archive</source>
         <translation>Gagal mengekstrak arsip kotak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5273"/>
+        <location filename="SandMan.cpp" line="5375"/>
         <source>The selected 7z file is NOT a box archive</source>
         <translation>File 7z yang dipilih BUKAN arsip kotak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5274"/>
+        <location filename="SandMan.cpp" line="5376"/>
         <source>Failed to copy directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Gagal menyalin direktori &apos;%1&apos; ke &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5306"/>
+        <location filename="SandMan.cpp" line="5408"/>
         <source>Operation failed for %1 item(s).</source>
         <translation>Operasi gagal untuk %1 item.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5379"/>
+        <location filename="SandMan.cpp" line="5481"/>
         <source>Remember choice for later.</source>
         <translation>Ingat pilihan untuk nanti.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5619"/>
+        <location filename="SandMan.cpp" line="5721"/>
         <source>&lt;h3&gt;About Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</source>
         <translation>&lt;h3&gt;Tentang Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Versi %1&lt;/p&gt;&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5627"/>
+        <location filename="SandMan.cpp" line="5729"/>
         <source>This copy of Sandboxie-Plus is certified for: %1</source>
         <translation>Salinan Sandboxie-Plus ini disertifikasi untuk: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5629"/>
+        <location filename="SandMan.cpp" line="5731"/>
         <source>Sandboxie-Plus is free for personal and non-commercial use.</source>
         <translation>Sandboxie-Plus gratis untuk penggunaan pribadi dan non-komersial.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5633"/>
+        <location filename="SandMan.cpp" line="5735"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Features: %3&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>Sandboxie-Plus adalah kelanjutan open source dari Sandboxie.&lt;br /&gt;Kunjungi &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; untuk informasi lebih lanjut.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Fitur: %3&lt;br /&gt;&lt;br /&gt;Instalasi: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Ikon dari &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4358"/>
+        <location filename="SandMan.cpp" line="4444"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
         <translation>Sertifikat pendukung tidak berlaku untuk build ini, silakan dapatkan sertifikat yang diperbarui</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4361"/>
+        <location filename="SandMan.cpp" line="4447"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
         <oldsource>The supporter certificate is expired %1 days ago, please get an updated certificate</oldsource>
         <translation>Sertifikat pendukung telah kedaluwarsa%1, silakan dapatkan sertifikat yang diperbarui</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4362"/>
+        <location filename="SandMan.cpp" line="4448"/>
         <source>, but it remains valid for the current build</source>
         <translation>, tetapi tetap berlaku untuk build saat ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4364"/>
+        <location filename="SandMan.cpp" line="4450"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
         <translation>Sertifikat pendukung akan kedaluwarsa dalam %1 hari, silakan dapatkan sertifikat yang diperbarui</translation>
     </message>
@@ -7492,38 +7625,38 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
 <context>
     <name>CSbieTemplatesEx</name>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1102"/>
+        <location filename="SbiePlusAPI.cpp" line="1260"/>
         <source>Failed to initialize COM</source>
         <translation>Gagal menginisialisasi COM</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1108"/>
+        <location filename="SbiePlusAPI.cpp" line="1266"/>
         <source>Failed to create update session</source>
         <translation>Gagal membuat sesi pembaruan</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1114"/>
+        <location filename="SbiePlusAPI.cpp" line="1272"/>
         <source>Failed to create update searcher</source>
         <translation>Gagal membuat pencari pembaruan</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1120"/>
+        <location filename="SbiePlusAPI.cpp" line="1278"/>
         <source>Failed to set search options</source>
         <translation>Gagal mengatur opsi pencarian</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1128"/>
+        <location filename="SbiePlusAPI.cpp" line="1286"/>
         <source>Failed to enumerate installed Windows updates</source>
         <oldsource>Failed to search for updates</oldsource>
         <translation>Gagal menghitung pembaruan Windows yang terpasang</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1134"/>
+        <location filename="SbiePlusAPI.cpp" line="1292"/>
         <source>Failed to retrieve update list from search result</source>
         <translation>Gagal mengambil daftar pembaruan dari hasil pencarian</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1141"/>
+        <location filename="SbiePlusAPI.cpp" line="1299"/>
         <source>Failed to get update count</source>
         <translation>Gagal mendapatkan jumlah pembaruan</translation>
     </message>
@@ -7531,219 +7664,219 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
 <context>
     <name>CSbieView</name>
     <message>
-        <location filename="Views/SbieView.cpp" line="209"/>
-        <location filename="Views/SbieView.cpp" line="380"/>
+        <location filename="Views/SbieView.cpp" line="258"/>
+        <location filename="Views/SbieView.cpp" line="429"/>
         <source>Create New Box</source>
         <translation>Buat Box Baru</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="507"/>
+        <location filename="Views/SbieView.cpp" line="556"/>
         <source>Remove Group</source>
         <translation>Hapus Grup</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="220"/>
-        <location filename="Views/SbieView.cpp" line="391"/>
+        <location filename="Views/SbieView.cpp" line="269"/>
+        <location filename="Views/SbieView.cpp" line="440"/>
         <source>Run</source>
         <translation>Jalankan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="225"/>
+        <location filename="Views/SbieView.cpp" line="274"/>
         <source>Run Program</source>
         <translation>Jalankan Program</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="226"/>
+        <location filename="Views/SbieView.cpp" line="275"/>
         <source>Run from Start Menu</source>
         <translation>Jalankan Dari Menu Start</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="237"/>
+        <location filename="Views/SbieView.cpp" line="286"/>
         <source>Default Web Browser</source>
         <translation>Peramban Web Default</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="238"/>
+        <location filename="Views/SbieView.cpp" line="287"/>
         <source>Default eMail Client</source>
         <translation>Klien Email Default</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="240"/>
+        <location filename="Views/SbieView.cpp" line="289"/>
         <source>Windows Explorer</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="241"/>
+        <location filename="Views/SbieView.cpp" line="290"/>
         <source>Registry Editor</source>
         <translation>Editor Registri</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="242"/>
+        <location filename="Views/SbieView.cpp" line="291"/>
         <source>Programs and Features</source>
         <translation>Program dan Fitur</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="253"/>
+        <location filename="Views/SbieView.cpp" line="302"/>
         <source>Terminate All Programs</source>
         <translation>Hentikan Semua Program</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="168"/>
-        <location filename="Views/SbieView.cpp" line="263"/>
-        <location filename="Views/SbieView.cpp" line="328"/>
-        <location filename="Views/SbieView.cpp" line="444"/>
-        <location filename="Views/SbieView.cpp" line="486"/>
+        <location filename="Views/SbieView.cpp" line="179"/>
+        <location filename="Views/SbieView.cpp" line="312"/>
+        <location filename="Views/SbieView.cpp" line="377"/>
+        <location filename="Views/SbieView.cpp" line="493"/>
+        <location filename="Views/SbieView.cpp" line="535"/>
         <source>Create Shortcut</source>
         <translation>Buat Pintasan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="265"/>
-        <location filename="Views/SbieView.cpp" line="426"/>
+        <location filename="Views/SbieView.cpp" line="314"/>
+        <location filename="Views/SbieView.cpp" line="475"/>
         <source>Explore Content</source>
         <translation>Jelajahi Konten</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="267"/>
-        <location filename="Views/SbieView.cpp" line="433"/>
+        <location filename="Views/SbieView.cpp" line="316"/>
+        <location filename="Views/SbieView.cpp" line="482"/>
         <source>Snapshots Manager</source>
         <translation>Pengelola Snapshot</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="257"/>
+        <location filename="Views/SbieView.cpp" line="306"/>
         <source>Recover Files</source>
         <translation>Pulihkan File</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="258"/>
-        <location filename="Views/SbieView.cpp" line="425"/>
+        <location filename="Views/SbieView.cpp" line="307"/>
+        <location filename="Views/SbieView.cpp" line="474"/>
         <source>Delete Content</source>
         <translation>Hapus Konten</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="274"/>
+        <location filename="Views/SbieView.cpp" line="323"/>
         <source>Sandbox Presets</source>
         <translation>Preset Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="276"/>
+        <location filename="Views/SbieView.cpp" line="325"/>
         <source>Ask for UAC Elevation</source>
         <translation>Minta Kenaikan UAC</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="277"/>
+        <location filename="Views/SbieView.cpp" line="326"/>
         <source>Drop Admin Rights</source>
         <translation>Lepaskan Hak Admin</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="278"/>
+        <location filename="Views/SbieView.cpp" line="327"/>
         <source>Emulate Admin Rights</source>
         <translation>Emulasikan Hak Admin</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="286"/>
+        <location filename="Views/SbieView.cpp" line="335"/>
         <source>Block Internet Access</source>
         <translation>Blokir Akses Internet</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="288"/>
+        <location filename="Views/SbieView.cpp" line="337"/>
         <source>Allow Network Shares</source>
         <translation>Izinkan Berbagi Jaringan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="269"/>
+        <location filename="Views/SbieView.cpp" line="318"/>
         <source>Sandbox Options</source>
         <translation>Opsi Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="236"/>
+        <location filename="Views/SbieView.cpp" line="285"/>
         <source>Standard Applications</source>
         <translation>Aplikasi Standar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="260"/>
+        <location filename="Views/SbieView.cpp" line="309"/>
         <source>Browse Files</source>
         <translation>Jelajahi File</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="297"/>
-        <location filename="Views/SbieView.cpp" line="431"/>
+        <location filename="Views/SbieView.cpp" line="346"/>
+        <location filename="Views/SbieView.cpp" line="480"/>
         <source>Sandbox Tools</source>
         <translation>Peralatan Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="300"/>
+        <location filename="Views/SbieView.cpp" line="349"/>
         <source>Duplicate Box Config</source>
         <translation>Duplikasi Konfigurasi Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="306"/>
-        <location filename="Views/SbieView.cpp" line="447"/>
-        <location filename="Views/SbieView.cpp" line="745"/>
+        <location filename="Views/SbieView.cpp" line="355"/>
+        <location filename="Views/SbieView.cpp" line="496"/>
+        <location filename="Views/SbieView.cpp" line="794"/>
         <source>Rename Sandbox</source>
         <translation>Ubah Nama Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="307"/>
-        <location filename="Views/SbieView.cpp" line="448"/>
+        <location filename="Views/SbieView.cpp" line="356"/>
+        <location filename="Views/SbieView.cpp" line="497"/>
         <source>Move Sandbox</source>
         <translation>Pindahkan Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="321"/>
-        <location filename="Views/SbieView.cpp" line="462"/>
+        <location filename="Views/SbieView.cpp" line="370"/>
+        <location filename="Views/SbieView.cpp" line="511"/>
         <source>Remove Sandbox</source>
         <translation>Hapus Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="326"/>
-        <location filename="Views/SbieView.cpp" line="484"/>
+        <location filename="Views/SbieView.cpp" line="375"/>
+        <location filename="Views/SbieView.cpp" line="533"/>
         <source>Terminate</source>
         <translation>Hentikan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="329"/>
+        <location filename="Views/SbieView.cpp" line="378"/>
         <source>Preset</source>
         <translation>Preset</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="166"/>
-        <location filename="Views/SbieView.cpp" line="330"/>
+        <location filename="Views/SbieView.cpp" line="177"/>
+        <location filename="Views/SbieView.cpp" line="379"/>
         <source>Pin to Run Menu</source>
         <translation>Sematkan ke Menu Jalankan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="211"/>
-        <location filename="Views/SbieView.cpp" line="382"/>
+        <location filename="Views/SbieView.cpp" line="260"/>
+        <location filename="Views/SbieView.cpp" line="431"/>
         <source>Import Boxes</source>
         <translation>Impor Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="302"/>
+        <location filename="Views/SbieView.cpp" line="351"/>
         <source>Export Boxes</source>
         <translation>Ekspor Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="332"/>
+        <location filename="Views/SbieView.cpp" line="381"/>
         <source>Block and Terminate</source>
         <translation>Blokir dan Hentikan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="336"/>
+        <location filename="Views/SbieView.cpp" line="385"/>
         <source>Allow internet access</source>
         <translation>Izinkan akses internet</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="338"/>
+        <location filename="Views/SbieView.cpp" line="387"/>
         <source>Force into this sandbox</source>
         <translation>Paksa ke dalam sandbox ini</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="340"/>
+        <location filename="Views/SbieView.cpp" line="389"/>
         <source>Set Linger Process</source>
         <translation>Atur Proses Bertahan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="342"/>
+        <location filename="Views/SbieView.cpp" line="391"/>
         <source>Set Leader Process</source>
         <translation>Atur Proses Pemimpin</translation>
     </message>
@@ -7772,75 +7905,75 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
     </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="989"/>
+        <location filename="Views/SbieView.cpp" line="1040"/>
         <source>[None]</source>
         <translation>[Tidak ada]</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1438"/>
+        <location filename="Views/SbieView.cpp" line="1489"/>
         <source>Please enter a new group name</source>
         <translation>Silakan masukkan nama grup baru</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1182"/>
+        <location filename="Views/SbieView.cpp" line="1233"/>
         <source>Do you really want to remove the selected group(s)?</source>
         <translation>Apakah Anda benar-benar ingin menghapus grup yang dipilih?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="210"/>
-        <location filename="Views/SbieView.cpp" line="381"/>
+        <location filename="Views/SbieView.cpp" line="259"/>
+        <location filename="Views/SbieView.cpp" line="430"/>
         <source>Create Box Group</source>
         <translation>Buat Grup Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="505"/>
+        <location filename="Views/SbieView.cpp" line="554"/>
         <source>Rename Group</source>
         <translation>Ubah Nama Grup</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="216"/>
-        <location filename="Views/SbieView.cpp" line="387"/>
+        <location filename="Views/SbieView.cpp" line="265"/>
+        <location filename="Views/SbieView.cpp" line="436"/>
         <source>Stop Operations</source>
         <translation>Hentikan Operasi</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="245"/>
+        <location filename="Views/SbieView.cpp" line="294"/>
         <source>Command Prompt</source>
         <translation>Command Prompt</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="246"/>
+        <location filename="Views/SbieView.cpp" line="295"/>
         <source>Command Prompt (as Admin)</source>
         <translation>Command Prompt (sebagai Admin)</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="250"/>
+        <location filename="Views/SbieView.cpp" line="299"/>
         <source>Command Prompt (32-bit)</source>
         <translation>Command Prompt (32-bit)</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="235"/>
+        <location filename="Views/SbieView.cpp" line="284"/>
         <source>Execute Autorun Entries</source>
         <translation>Jalankan Entri Autorun</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="432"/>
+        <location filename="Views/SbieView.cpp" line="481"/>
         <source>Browse Content</source>
         <translation>Jelajahi Konten</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="259"/>
+        <location filename="Views/SbieView.cpp" line="308"/>
         <source>Box Content</source>
         <translation>Konten Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="266"/>
+        <location filename="Views/SbieView.cpp" line="315"/>
         <source>Open Registry</source>
         <translation>Buka Registri</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="262"/>
-        <location filename="Views/SbieView.cpp" line="443"/>
+        <location filename="Views/SbieView.cpp" line="311"/>
+        <location filename="Views/SbieView.cpp" line="492"/>
         <source>Refresh Info</source>
         <translation>Segarkan Info</translation>
     </message>
@@ -7849,125 +7982,141 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
         <translation type="vanished">Impor Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="229"/>
-        <location filename="Views/SbieView.cpp" line="402"/>
+        <location filename="Views/SbieView.cpp" line="278"/>
+        <location filename="Views/SbieView.cpp" line="451"/>
         <source>(Host) Start Menu</source>
         <translation>Menu Start (Host)</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="255"/>
-        <location filename="Views/SbieView.cpp" line="422"/>
+        <location filename="Views/SbieView.cpp" line="304"/>
+        <location filename="Views/SbieView.cpp" line="471"/>
         <source>Mount Box Image</source>
         <translation>Pasang Image Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="256"/>
-        <location filename="Views/SbieView.cpp" line="423"/>
+        <location filename="Views/SbieView.cpp" line="305"/>
+        <location filename="Views/SbieView.cpp" line="472"/>
         <source>Unmount Box Image</source>
         <translation>Lepaskan Image Box</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="292"/>
+        <location filename="Views/SbieView.cpp" line="341"/>
         <source>Immediate Recovery</source>
         <translation>Pemulihan Segera</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="294"/>
+        <location filename="Views/SbieView.cpp" line="343"/>
         <source>Disable Force Rules</source>
         <translation>Nonaktifkan Aturan Paksa</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="298"/>
-        <location filename="Views/SbieView.cpp" line="435"/>
+        <location filename="Views/SbieView.cpp" line="347"/>
+        <location filename="Views/SbieView.cpp" line="484"/>
         <source>Browse NT Namespace</source>
         <translation>Telusuri Ruang Nama NT</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="301"/>
+        <location filename="Views/SbieView.cpp" line="350"/>
         <source>Duplicate Box with Content</source>
         <translation>Duplikasi Box dengan Konten</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="308"/>
-        <location filename="Views/SbieView.cpp" line="449"/>
+        <location filename="Views/SbieView.cpp" line="357"/>
+        <location filename="Views/SbieView.cpp" line="498"/>
         <source>Move Up</source>
         <translation>Pindah ke Atas</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="313"/>
-        <location filename="Views/SbieView.cpp" line="454"/>
+        <location filename="Views/SbieView.cpp" line="362"/>
+        <location filename="Views/SbieView.cpp" line="503"/>
         <source>Move Down</source>
         <translation>Pindah ke Bawah</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="344"/>
+        <location filename="Views/SbieView.cpp" line="393"/>
         <source>Suspend</source>
         <translation>Tangguhkan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="345"/>
+        <location filename="Views/SbieView.cpp" line="394"/>
         <source>Resume</source>
         <translation>Lanjutkan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="396"/>
+        <location filename="Views/SbieView.cpp" line="445"/>
         <source>Run Web Browser</source>
         <translation>Jalankan Browser Web</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="397"/>
+        <location filename="Views/SbieView.cpp" line="446"/>
         <source>Run eMail Reader</source>
         <translation>Jalankan Pembaca eMail</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="398"/>
+        <location filename="Views/SbieView.cpp" line="447"/>
         <source>Run Any Program</source>
         <translation>Jalankan Program Apa Saja</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="399"/>
+        <location filename="Views/SbieView.cpp" line="448"/>
         <source>Run From Start Menu</source>
         <translation>Jalankan Dari Menu Start</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="407"/>
+        <location filename="Views/SbieView.cpp" line="456"/>
         <source>Run Windows Explorer</source>
         <translation>Jalankan Windows Explorer</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="421"/>
+        <location filename="Views/SbieView.cpp" line="470"/>
         <source>Terminate Programs</source>
         <translation>Hentikan Program</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="424"/>
+        <location filename="Views/SbieView.cpp" line="473"/>
         <source>Quick Recover</source>
         <translation>Pemulihan Cepat</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="429"/>
+        <location filename="Views/SbieView.cpp" line="478"/>
         <source>Sandbox Settings</source>
         <translation>Pengaturan Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="437"/>
+        <location filename="Views/SbieView.cpp" line="486"/>
         <source>Duplicate Sandbox Config</source>
         <translation>Duplikasi Konfigurasi Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="438"/>
+        <location filename="Views/SbieView.cpp" line="487"/>
         <source>Duplicate Sandbox with Content</source>
         <translation>Duplikasi Sandbox dengan Konten</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="439"/>
+        <location filename="Views/SbieView.cpp" line="488"/>
         <source>Export Sandbox</source>
         <translation>Ekspor Sandbox</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="506"/>
+        <location filename="Views/SbieView.cpp" line="555"/>
         <source>Move Group</source>
         <translation>Pindahkan Grup</translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2657"/>
+        <location filename="Views/SbieView.cpp" line="2731"/>
+        <source>Unable to refresh Start Menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2687"/>
+        <source>Refreshing…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2735"/>
+        <source>No sandbox Start Menu entries</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>    Disk root: %1
@@ -7976,50 +8125,50 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="685"/>
+        <location filename="Views/SbieView.cpp" line="734"/>
         <source>    CPU: %1  |  Memory: %2  |  Private Bytes: %3
 </source>
         <translation>    CPU: %1  |  Memori: %2  |  Byte Pribadi: %3
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="689"/>
+        <location filename="Views/SbieView.cpp" line="738"/>
         <source>    Sandbox: %1
 </source>
         <translation>    Sandbox: %1
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="691"/>
+        <location filename="Views/SbieView.cpp" line="740"/>
         <source>    Image: %1
 </source>
         <translation>    Citra: %1
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="694"/>
+        <location filename="Views/SbieView.cpp" line="743"/>
         <source>    Start Time: %1
 </source>
         <translation>    Waktu Mulai: %1
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="745"/>
+        <location filename="Views/SbieView.cpp" line="794"/>
         <source>Rename Sandboxes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1170"/>
+        <location filename="Views/SbieView.cpp" line="1221"/>
         <source>Please enter a new name for the Group.</source>
         <translation>Silakan masukkan nama baru untuk Grup.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1248"/>
+        <location filename="Views/SbieView.cpp" line="1299"/>
         <source>Move entries by (negative values move up, positive values move down):</source>
         <translation>Pindahkan entri dengan (nilai negatif bergerak ke atas, nilai positif bergerak ke bawah):</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1355"/>
+        <location filename="Views/SbieView.cpp" line="1406"/>
         <source>A group can not be its own parent.</source>
         <translation>Sebuah grup tidak dapat menjadi induk dari dirinya sendiri.</translation>
     </message>
@@ -8036,109 +8185,109 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
         <translation type="vanished">Mengimpor: %1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1468"/>
+        <location filename="Views/SbieView.cpp" line="1519"/>
         <source>The Sandbox name and Box Group name cannot use the &apos;,()&apos; symbol or control characters.</source>
         <oldsource>The Sandbox name and Box Group name cannot use the &apos;,()&apos; symbol or control charakters.</oldsource>
         <translation>Nama Sandbox dan nama Grup Box tidak dapat menggunakan simbol &apos;.()&quot; atau karakter kontrol.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1473"/>
+        <location filename="Views/SbieView.cpp" line="1524"/>
         <source>This name is already used for a Box Group.</source>
         <translation>Nama ini sudah digunakan untuk sebuah Grup Box.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1478"/>
+        <location filename="Views/SbieView.cpp" line="1529"/>
         <source>This name is already used for a Sandbox.</source>
         <translation>Nama ini sudah digunakan untuk sebuah Sandbox.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1547"/>
-        <location filename="Views/SbieView.cpp" line="1623"/>
-        <location filename="Views/SbieView.cpp" line="2100"/>
+        <location filename="Views/SbieView.cpp" line="1598"/>
+        <location filename="Views/SbieView.cpp" line="1674"/>
+        <location filename="Views/SbieView.cpp" line="2151"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Jangan tampilkan pesan ini lagi.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1614"/>
-        <location filename="Views/SbieView.cpp" line="1634"/>
-        <location filename="Views/SbieView.cpp" line="2278"/>
+        <location filename="Views/SbieView.cpp" line="1665"/>
+        <location filename="Views/SbieView.cpp" line="1685"/>
+        <location filename="Views/SbieView.cpp" line="2329"/>
         <source>This Sandbox is empty.</source>
         <translation>Sandbox ini kosong.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1642"/>
+        <location filename="Views/SbieView.cpp" line="1693"/>
         <source>Don&apos;t show this warning in future</source>
         <translation>Jangan tampilkan peringatan ini di masa depan</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1688"/>
+        <location filename="Views/SbieView.cpp" line="1739"/>
         <source>Please enter a new name for the duplicated Sandbox.</source>
         <translation>Silakan masukkan nama baru untuk Sandbox yang diduplikasi.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1688"/>
-        <location filename="Views/SbieView.cpp" line="1711"/>
+        <location filename="Views/SbieView.cpp" line="1739"/>
+        <location filename="Views/SbieView.cpp" line="1762"/>
         <source>%1 Copy</source>
         <translation>Salinan %1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1708"/>
-        <location filename="Views/SbieView.cpp" line="1724"/>
+        <location filename="Views/SbieView.cpp" line="1759"/>
+        <location filename="Views/SbieView.cpp" line="1775"/>
         <source>Not Created</source>
         <translation>Belum Dibuat</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1728"/>
+        <location filename="Views/SbieView.cpp" line="1779"/>
         <source>Copying: %1</source>
         <translation>Menyalin: %1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1795"/>
+        <location filename="Views/SbieView.cpp" line="1846"/>
         <source>Sandbox %1 was removed or changed while this dialog was open. Close the dialog and select the sandbox again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1800"/>
+        <location filename="Views/SbieView.cpp" line="1851"/>
         <source>Sandbox %1 cannot be edited by this dialog.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1802"/>
+        <location filename="Views/SbieView.cpp" line="1853"/>
         <source>Sandbox %1 is disabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1804"/>
+        <location filename="Views/SbieView.cpp" line="1855"/>
         <source>Sandbox %1 has an active or queued operation. Wait for it to finish before saving.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1809"/>
+        <location filename="Views/SbieView.cpp" line="1860"/>
         <source>Changes already saved are kept. Unsaved edits remain as drafts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1822"/>
+        <location filename="Views/SbieView.cpp" line="1873"/>
         <source>Unmount sandbox %1 before renaming it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1927"/>
+        <location filename="Views/SbieView.cpp" line="1978"/>
         <source>More than one draft uses the sandbox name %1. Choose different names.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1966"/>
+        <location filename="Views/SbieView.cpp" line="2017"/>
         <source>Do you really want to remove the following sandbox(es)?&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;Warning: The box content will also be deleted!</source>
         <translation>Apakah Anda benar-benar ingin menghapus sandbox berikut?&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;Peringatan: Konten box juga akan dihapus!</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2033"/>
+        <location filename="Views/SbieView.cpp" line="2084"/>
         <source>Do you want to delete the content of the following sandbox?&lt;br /&gt;&lt;br /&gt;%1</source>
         <translation>Apakah Anda ingin menghapus konten dari sandbox berikut?&lt;br /&gt;&lt;br /&gt;%1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2048"/>
+        <location filename="Views/SbieView.cpp" line="2099"/>
         <source>Do you really want to delete the content of the following sandboxes?&lt;br /&gt;&lt;br /&gt;%1</source>
         <translation>Apakah Anda benar-benar ingin menghapus konten dari sandbox berikut?&lt;br /&gt;&lt;br /&gt;%1</translation>
     </message>
@@ -8147,17 +8296,17 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
         <translation type="vanished">Pilih nama file</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1508"/>
+        <location filename="Views/SbieView.cpp" line="1559"/>
         <source>&lt;br /&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1510"/>
+        <location filename="Views/SbieView.cpp" line="1561"/>
         <source>... and %1 more</source>
         <translation>... dan %1 lagi</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1641"/>
+        <location filename="Views/SbieView.cpp" line="1692"/>
         <source>WARNING: The opened registry editor is not sandboxed, please be careful and only do changes to the preselected sandbox locations.</source>
         <translation>PERINGATAN: Editor registri yang dibuka tidak dalam sandbox, harap berhati-hati dan hanya lakukan perubahan pada lokasi sandbox yang telah dipilih sebelumnya.</translation>
     </message>
@@ -8178,57 +8327,57 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
         <translation type="vanished">Nama yang dimasukkan tidak valid, apakah Anda ingin mengaturnya sebagai alias?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2021"/>
+        <location filename="Views/SbieView.cpp" line="2072"/>
         <source>This Sandbox is already empty.</source>
         <translation>Sandbox ini sudah kosong.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2038"/>
-        <location filename="Views/SbieView.cpp" line="2061"/>
+        <location filename="Views/SbieView.cpp" line="2089"/>
+        <location filename="Views/SbieView.cpp" line="2112"/>
         <source>Also delete all Snapshots</source>
         <translation>Hapus juga semua Snapshot</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2082"/>
+        <location filename="Views/SbieView.cpp" line="2133"/>
         <source>Do you want to terminate all processes in the selected sandbox(es)?</source>
         <translation>Apakah Anda ingin menghentikan semua proses di sandbox yang dipilih?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2083"/>
-        <location filename="Views/SbieView.cpp" line="2179"/>
+        <location filename="Views/SbieView.cpp" line="2134"/>
+        <location filename="Views/SbieView.cpp" line="2230"/>
         <source>Terminate without asking</source>
         <translation>Hentikan tanpa bertanya</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2098"/>
+        <location filename="Views/SbieView.cpp" line="2149"/>
         <source>The Sandboxie Start Menu will now be displayed. Select an application from the menu, and Sandboxie will create a new shortcut icon on your real desktop, which you can use to invoke the selected application under the supervision of Sandboxie.</source>
         <oldsource>The Sandboxie Start Menu will now be displayed. Select an application from the menu, and Sandboxie will create a newshortcut icon on your real desktop, which you can use to invoke the selected application under the supervision of Sandboxie.</oldsource>
         <translation>Menu Start Sandboxie akan ditampilkan sekarang. Pilih aplikasi dari menu, dan Sandboxie akan membuat ikon pintasan baru di desktop asli Anda, yang dapat Anda gunakan untuk menjalankan aplikasi yang dipilih di bawah pengawasan Sandboxie.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2153"/>
-        <location filename="Views/SbieView.cpp" line="2207"/>
+        <location filename="Views/SbieView.cpp" line="2204"/>
+        <location filename="Views/SbieView.cpp" line="2258"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>Buat Pintasan ke sandbox %1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2178"/>
+        <location filename="Views/SbieView.cpp" line="2229"/>
         <source>Do you want to terminate %1?</source>
         <oldsource>Do you want to %1 %2?</oldsource>
         <translation>Apakah Anda ingin menghentikan %1?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2178"/>
+        <location filename="Views/SbieView.cpp" line="2229"/>
         <source>the selected processes</source>
         <translation>proses yang dipilih</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2237"/>
+        <location filename="Views/SbieView.cpp" line="2288"/>
         <source>This box does not have Internet restrictions in place, do you want to enable them?</source>
         <translation>Box ini tidak memiliki pembatasan Internet, apakah Anda ingin mengaktifkannya?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2329"/>
+        <location filename="Views/SbieView.cpp" line="2380"/>
         <source>This sandbox is currently disabled or restricted to specific groups or users. Would you like to allow access for everyone?</source>
         <oldsource>This sandbox is disabled or restricted to a group/user, do you want to allow box for everybody ?</oldsource>
         <translation>Sandbox ini saat ini dinonaktifkan atau dibatasi untuk grup atau pengguna tertentu. Apakah Anda ingin mengizinkan akses untuk semua orang?</translation>
@@ -8415,76 +8564,76 @@ File ini adalah bagian dari Sandboxie dan semua perubahan yang dilakukan padanya
         <translation></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3870"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3899"/>
         <source>Autocomplete Consent Required</source>
         <translation>Persetujuan Auto-Completion Diperlukan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3345"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3374"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3383"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
         <translation>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3350"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3379"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
         <translation>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(salin)&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3363"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3392"/>
         <source>Sandboxie-Plus Version: %1</source>
         <translation>Versi Sandboxie-Plus: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="960"/>
+        <location filename="Windows/SettingsWindow.cpp" line="961"/>
         <source>Search for settings</source>
         <translation>Cari pengaturan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1362"/>
         <location filename="Windows/SettingsWindow.cpp" line="1363"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1373"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1364"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1374"/>
         <source>Run &amp;Sandboxed</source>
         <translation>Jalankan &amp;Dalam Sandbox</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1862"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1865"/>
         <source>kilobytes (%1)</source>
         <translation>kilobyte (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1950"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1953"/>
         <source>Volume not attached</source>
         <translation>Volume tidak terpasang</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3432"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3461"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <translation>Sertifikat pendukung ini telah kedaluwarsa, silakan &lt;a href=&quot;%1&quot;&gt;dapatkan sertifikat yang diperbarui&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3512"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3541"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Anda telah menggunakan %1/%2 sertifikat evaluasi. Tidak ada sertifikat gratis lagi yang dapat dibuat.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3514"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3543"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Dapatkan sertifikat evaluasi gratis&lt;/a&gt; dan nikmati semua fitur premium selama %1 hari.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3445"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3474"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <oldsource>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</oldsource>
         <translation>Sertifikat pendukung ini akan &lt;font color=&apos;red&apos;&gt;kedaluwarsa dalam %1 hari&lt;/font&gt;, silakan &lt;a href=&quot;%2&quot;&gt;dapatkan sertifikat yang diperbarui&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3342"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3371"/>
         <source>Click to reveal</source>
         <translation>Klik untuk menampilkan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3343"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3372"/>
         <source>Click to hide</source>
         <oldsource>Click to hide
 Right-click to copy</oldsource>
@@ -8495,40 +8644,40 @@ Right-click to copy</oldsource>
         <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Untuk build saat ini, fitur Plus tetap diaktifkan&lt;/font&gt;, tetapi Anda tidak lagi memiliki akses ke layanan Sandboxie-Live, termasuk pembaruan kompatibilitas dan basis data pemecahan masalah.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3480"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3509"/>
         <source>Expires in: %1 days</source>
         <oldsource>Expires: %1 Days ago</oldsource>
         <translation>Kedaluwarsa dalam: %1 hari</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3484"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3513"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
         <translation>; Patreon yang memenuhi syarat selalu dapat &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;mendapatkan sertifikat terbaru&lt;/a&gt; dari xanasoft.com</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3496"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3525"/>
         <source>Options: %1</source>
         <translation>Opsi: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3499"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3528"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
         <translation>Keamanan/Privasi Ditingkatkan &amp; App Boxes (SBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3499"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3500"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3501"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3502"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3528"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3529"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3530"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3531"/>
         <source>Enabled</source>
         <translation>Diaktifkan</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="379"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3499"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3500"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3501"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3502"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3528"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3529"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3530"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3531"/>
         <source>Disabled</source>
         <translation>Dinonaktifkan</translation>
     </message>
@@ -8604,163 +8753,182 @@ Right-click to copy</oldsource>
         <translation>Perilaku tiga status: tidak dicentang = tidak pernah, dicentang sebagian = hanya saat %1 ditekan (default), dicentang = selalu.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1826"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1829"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation>AllowAiAgent=n di Sandboxie.ini menonaktifkan ini untuk seluruh komputer.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1831"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1834"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation>AiAgentRequirePairing=y di Sandboxie.ini berarti kode tidak dapat dilewati.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1836"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1839"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation>AiAgentRequireConfirmation=y di Sandboxie.ini menjaga konfirmasi tetap aktif.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2650"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2470"/>
+        <source>This change may affect multiple existing sandboxes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="2471"/>
+        <source>This change affects an existing sandbox.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="2472"/>
+        <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
+
+To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
+
+Continue changing FileRootPath?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="2679"/>
         <source>Checking software compatibility...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3500"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3529"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
         <translation>Sandbox Terenkripsi (EBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3501"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3530"/>
         <source>Network Interception (NetI): %1</source>
         <translation>Intersepsi Jaringan (NetI): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3502"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3531"/>
         <source>Sandboxie Desktop (Desk): %1</source>
         <translation>Desktop Sandboxie (Meja): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3533"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
         <translation>Ini tidak tampak seperti Nomor Seri Sandboxie-Plus.&lt;br /&gt;Jika Anda mencoba memasukkan UpdateKey atau Tanda Tangan dari suatu sertifikat, itu tidak benar, silakan masukkan seluruh sertifikat ke dalam area teks di atas.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3540"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3569"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a preexisting supporter certificate. Please note that these type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) require you to have a preexisting valid supporter certificate, it is useless without one.&lt;br /&gt;If you want to use the advanced features you need to obtain booth a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
         <translation>Anda mencoba menggunakan fitur Upgrade-Key tanpa memasukkan sertifikat pendukung yang sudah ada sebelumnya. Harap perhatikan bahwa jenis kunci ini (&lt;b&gt;seperti yang dinyatakan dengan jelas dalam huruf tebal di situs web&lt;/b) mengharuskan Anda memiliki sertifikat pendukung yang valid dan sudah ada sebelumnya; tidak ada gunanya tanpa sertifikat tersebut.&lt;br /&gt;Jika Anda ingin menggunakan fitur-fitur tingkat lanjut, Anda perlu memperoleh sertifikat standar dan kunci upgrade fitur untuk membuka fungsionalitas tingkat lanjut.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3546"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3575"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having a preexisting supporter certificate. Please note that these type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) require you to have a preexisting supporter certificate, it is useless without one.</oldsource>
         <translation>Anda mencoba menggunakan Renew-Key tanpa memasukkan sertifikat pendukung yang sudah ada sebelumnya. Harap perhatikan bahwa jenis kunci ini (&lt;b&gt;seperti yang dinyatakan dengan jelas dalam huruf tebal di situs web&lt;/b) mengharuskan Anda memiliki sertifikat pendukung yang valid dan sudah ada sebelumnya; tidak ada gunanya jika tidak ada sertifikat pendukung.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3551"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3580"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <oldsource>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and got this key by mistake, please contact us by email (provided on our website) to resolve this issue.&lt;/u&gt;</oldsource>
         <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Jika Anda belum membaca deskripsi produk dan mendapatkan kunci ini secara tidak sengaja, silakan hubungi kami melalui email (yang tertera di situs web kami) untuk menyelesaikan masalah ini.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3582"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3611"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
         <translation>Sandboxie-Plus - Dapatkan Sertifikat EVALUASI</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3582"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3611"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
         <translation>Silakan masukkan alamat email Anda untuk menerima sertifikat evaluasi gratis selama %1 hari, yang akan diterbitkan untuk %2 dan dikunci ke perangkat keras saat ini.
 Anda dapat meminta hingga %3 sertifikat evaluasi untuk setiap ID perangkat keras yang unik.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3608"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
         <source>Error retrieving certificate: %1</source>
         <oldsource>Error retriving certificate: %1</oldsource>
         <translation>Kesalahan mengambil sertifikat: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3608"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
         <source>Unknown Error (probably a network issue)</source>
         <translation>Kesalahan Tidak Diketahui (mungkin masalah jaringan)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3663"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3692"/>
         <source>Contributor</source>
         <translation>Kontributor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3665"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3694"/>
         <source>Eternal</source>
         <translation>Abadi</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3667"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3696"/>
         <source>Developer</source>
         <translation>Pengembang</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3669"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3698"/>
         <source>Business</source>
         <translation>Bisnis</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3671"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3700"/>
         <source>Personal</source>
         <translation>Pribadi</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3673"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3702"/>
         <source>Great Patreon</source>
         <translation>Patreon Hebat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3675"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3704"/>
         <source>Patreon</source>
         <translation>Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3677"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3706"/>
         <source>Family</source>
         <translation>Keluarga</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3681"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3710"/>
         <source>Evaluation</source>
         <translation>Evaluasi</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3683"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3712"/>
         <source>Type %1</source>
         <translation>Ketik %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3713"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3742"/>
         <source>Advanced</source>
         <translation>Lanjutan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3715"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3744"/>
         <source>Advanced (L)</source>
         <translation>Lanjutan (L)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3717"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3746"/>
         <source>Max Level</source>
         <translation>Tingkat Maksimal</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3719"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3748"/>
         <source>Level %1</source>
         <translation>Tingkat %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3872"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3901"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Fitur auto-completion memerlukan persetujuan Anda untuk melanjutkan.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3874"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3903"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -8773,63 +8941,63 @@ Pilih mode auto-completion:
 %1 Saat Mengetik: Saran auto-completion saat mengetik.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3882"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3911"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3883"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3912"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Memunculkan saran auto-completion dengan %1.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3885"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3914"/>
         <source>While Typing</source>
         <translation>Saat Mengetik</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3886"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3915"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Memunculkan saran auto-completion saat mengetik.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3889"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3918"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Menonaktifkan saran auto-completion.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3888"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3917"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1978"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1981"/>
         <source>Supporter certificate required for access</source>
         <translation>Sertifikat pendukung diperlukan untuk akses</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1995"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1998"/>
         <source>Supporter certificate required for automation</source>
         <translation>Sertifikat pendukung diperlukan untuk otomatisasi</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3758"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3787"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
         <translation>Sertifikat ini sayangnya tidak berlaku untuk build saat ini, Anda perlu mendapatkan sertifikat baru atau menurunkan ke build sebelumnya.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3760"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3789"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
         <translation>Meskipun sertifikat ini telah kedaluwarsa, untuk versi yang saat ini terinstal, fitur-fiturnya tetap aktif. Akan tetapi, Anda tidak akan lagi memiliki akses ke layanan Sandboxie-Live, termasuk pembaruan kompatibilitas dan basis data pemecahan masalah daring.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3762"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3791"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
         <translation>Sertifikat ini sayangnya telah kedaluwarsa, Anda perlu mendapatkan sertifikat baru.</translation>
     </message>
     <message>
         <location filename="Engine/BoxObject.cpp" line="91"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1394"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1395"/>
         <source>Sandboxed Web Browser</source>
         <translation>Peramban Web dalam Sandbox</translation>
     </message>
@@ -8852,256 +9020,256 @@ Pilih mode auto-completion:
         <translation>Unduh &amp; Instal</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="651"/>
+        <location filename="Windows/SettingsWindow.cpp" line="652"/>
         <source>Browse for Program</source>
         <translation>Cari Program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="781"/>
+        <location filename="Windows/SettingsWindow.cpp" line="782"/>
         <source>Add %1 Template</source>
         <translation>Tambahkan Template %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="636"/>
-        <location filename="Windows/SettingsWindow.cpp" line="829"/>
+        <location filename="Windows/SettingsWindow.cpp" line="637"/>
+        <location filename="Windows/SettingsWindow.cpp" line="830"/>
         <source>Select font</source>
         <translation>Pilih font</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="638"/>
-        <location filename="Windows/SettingsWindow.cpp" line="831"/>
+        <location filename="Windows/SettingsWindow.cpp" line="639"/>
+        <location filename="Windows/SettingsWindow.cpp" line="832"/>
         <source>Reset font</source>
         <translation>Atur ulang font</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="978"/>
+        <location filename="Windows/SettingsWindow.cpp" line="979"/>
         <source>%0, %1 pt</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1243"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1244"/>
         <source>Please enter message</source>
         <translation>Silakan masukkan pesan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1275"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1276"/>
         <source>Select Program</source>
         <translation>Pilih Program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1275"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1276"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>File Eksekusi (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1279"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1295"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1280"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1296"/>
         <source>Please enter a menu title</source>
         <translation>Silakan masukkan judul menu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1291"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1292"/>
         <source>Please enter a command</source>
         <translation>Silakan masukkan perintah</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3437"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3466"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
         <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Untuk build ini fitur Plus tetap aktif&lt;/font&gt;, tetapi Anda tidak lagi memiliki akses ke layanan Sandboxie-Live, termasuk pembaruan kompatibilitas dan basis data pemecahan masalah daring.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3515"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3544"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <translation>Anda dapat meminta sertifikat evaluasi %1 hari gratis hingga %2 kali per ID perangkat keras.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3435"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3464"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
         <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Fitur Plus akan dinonaktifkan dalam %1 hari.&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3439"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3468"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
         <translation>&lt;br /&gt;Fitur Plus tidak lagi diaktifkan.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3482"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3511"/>
         <source>Expired: %1 days ago</source>
         <translation>Kedaluwarsa: %1 hari yang lalu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3566"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3594"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3823"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3595"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3852"/>
         <source>Retrieving certificate...</source>
         <translation>Mengambil sertifikat...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3679"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3708"/>
         <source>Home</source>
         <translation>Beranda</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2113"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2117"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>Jalankan &amp;Tanpa Sandbox</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2121"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2125"/>
         <source>Set Force in Sandbox</source>
         <translation>Atur Paksa di Sandbox</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2130"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2134"/>
         <source>Set Open Path in Sandbox</source>
         <translation>Atur Jalur Terbuka di Sandbox</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3741"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3770"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
         <translation>Ini tidak terlihat seperti sertifikat. Silakan masukkan seluruh sertifikat, bukan hanya sebagian.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3766"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3795"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
         <translation>Sertifikat evaluasi telah berhasil diterapkan. Nikmati uji coba gratis Anda!</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3769"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3798"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
         <translation>Terima kasih telah mendukung pengembangan Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3771"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3800"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
         <translation>
 Ini adalah sertifikat Patreon sementara, berlaku selama 3 bulan. Setelah mendekati masa kedaluwarsa, Anda dapat memperoleh sertifikat baru secara online yang akan berlaku untuk jangka waktu penuh.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3809"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3838"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
         <translation>Pembaruan keamanan wajib untuk Sertifikat Pendukung Sandboxie-Plus Anda diperlukan. Apakah Anda ingin mengunduh sertifikat yang diperbarui sekarang?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3810"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3839"/>
         <source>Auto update in future</source>
         <translation>Pembaruan otomatis di masa depan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2521"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2550"/>
         <source>Update Available</source>
         <translation>Pembaruan Tersedia</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2523"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2552"/>
         <source>Installed</source>
         <translation>Terpasang</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2528"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2557"/>
         <source>by %1</source>
         <translation>oleh %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2536"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2565"/>
         <source>(info website)</source>
         <translation>(situs web info)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2564"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2593"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>Add-on ini wajib dan tidak dapat dihapus.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2573"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2855"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2602"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2884"/>
         <source>Select Directory</source>
         <translation>Pilih Direktori</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2605"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2634"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;check&quot;&gt;Periksa Sekarang&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2745"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2774"/>
         <source>Select Portable Box ini</source>
         <translation>Pilih ini Box Portable</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2745"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2755"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2774"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2784"/>
         <source>Ini Files (*.ini)</source>
         <translation>Berkas Ini (*.ini)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2755"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2784"/>
         <source>Save new Portable Box ini</source>
         <translation>Simpan ini Box Portable baru</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2760"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2789"/>
         <source>File already exists, please select a different file name.</source>
         <translation>Berkas sudah ada, silakan pilih nama lain.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2766"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2795"/>
         <source>Invalid box name</source>
         <translation>Nama box tidak valid</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2787"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2816"/>
         <source>Select Root Folder</source>
         <translation>Pilih Folder Root</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2815"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2844"/>
         <source>Please enter the new configuration password.</source>
         <translation>Silakan masukkan kata sandi konfigurasi baru.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2819"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
         <source>Please re-enter the new configuration password.</source>
         <translation>Silakan masukkan kembali kata sandi konfigurasi baru.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2824"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2853"/>
         <source>Passwords did not match, please retry.</source>
         <translation>Kata sandi tidak cocok, silakan coba lagi.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2836"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2865"/>
         <source>Process</source>
         <translation>Proses</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2836"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2865"/>
         <source>Folder</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2846"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2875"/>
         <source>Please enter a program file name</source>
         <translation>Silakan masukkan nama file program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2914"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2943"/>
         <source>Please enter the template identifier</source>
         <translation>Silakan masukkan pengenal template</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2922"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2951"/>
         <source>Error: %1</source>
         <translation>Kesalahan: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2954"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2983"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>Apakah Anda benar-benar ingin menghapus template lokal yang dipilih?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3269"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3298"/>
         <source>%1 (Current)</source>
         <translation>%1 (Saat Ini)</translation>
     </message>
@@ -10237,8 +10405,8 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <location filename="Forms/OptionsWindow.ui" line="1810"/>
         <location filename="Forms/OptionsWindow.ui" line="1853"/>
         <location filename="Forms/OptionsWindow.ui" line="2220"/>
-        <location filename="Forms/OptionsWindow.ui" line="4589"/>
-        <location filename="Forms/OptionsWindow.ui" line="4612"/>
+        <location filename="Forms/OptionsWindow.ui" line="4487"/>
+        <location filename="Forms/OptionsWindow.ui" line="4510"/>
         <source>Protect the system from sandboxed processes</source>
         <translation>Lindungi sistem dari proses dalam sandbox</translation>
     </message>
@@ -10375,12 +10543,12 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <translation>Pembatasan Pencetakan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4592"/>
+        <location filename="Forms/OptionsWindow.ui" line="4490"/>
         <source>Network restrictions</source>
         <translation>Pembatasan Jaringan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4659"/>
+        <location filename="Forms/OptionsWindow.ui" line="4557"/>
         <source>Block network files and folders, unless specifically opened.</source>
         <translation>Blokir file dan folder jaringan, kecuali yang dibuka secara spesifik.</translation>
     </message>
@@ -10399,16 +10567,14 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <location filename="Forms/OptionsWindow.ui" line="2652"/>
         <location filename="Forms/OptionsWindow.ui" line="2764"/>
         <location filename="Forms/OptionsWindow.ui" line="2862"/>
-        <location filename="Forms/OptionsWindow.ui" line="3025"/>
-        <location filename="Forms/OptionsWindow.ui" line="3097"/>
-        <location filename="Forms/OptionsWindow.ui" line="3324"/>
-        <location filename="Forms/OptionsWindow.ui" line="4086"/>
-        <location filename="Forms/OptionsWindow.ui" line="4710"/>
-        <location filename="Forms/OptionsWindow.ui" line="4826"/>
-        <location filename="Forms/OptionsWindow.ui" line="5051"/>
-        <location filename="Forms/OptionsWindow.ui" line="6214"/>
-        <location filename="Forms/OptionsWindow.ui" line="6373"/>
-        <location filename="Forms/OptionsWindow.ui" line="6459"/>
+        <location filename="Forms/OptionsWindow.ui" line="3222"/>
+        <location filename="Forms/OptionsWindow.ui" line="3984"/>
+        <location filename="Forms/OptionsWindow.ui" line="4608"/>
+        <location filename="Forms/OptionsWindow.ui" line="4724"/>
+        <location filename="Forms/OptionsWindow.ui" line="4949"/>
+        <location filename="Forms/OptionsWindow.ui" line="6112"/>
+        <location filename="Forms/OptionsWindow.ui" line="6271"/>
+        <location filename="Forms/OptionsWindow.ui" line="6357"/>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
@@ -10428,37 +10594,37 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <location filename="Forms/OptionsWindow.ui" line="2660"/>
         <location filename="Forms/OptionsWindow.ui" line="2729"/>
         <location filename="Forms/OptionsWindow.ui" line="2919"/>
-        <location filename="Forms/OptionsWindow.ui" line="3050"/>
-        <location filename="Forms/OptionsWindow.ui" line="3125"/>
-        <location filename="Forms/OptionsWindow.ui" line="3296"/>
-        <location filename="Forms/OptionsWindow.ui" line="3372"/>
-        <location filename="Forms/OptionsWindow.ui" line="3506"/>
-        <location filename="Forms/OptionsWindow.ui" line="3605"/>
-        <location filename="Forms/OptionsWindow.ui" line="3686"/>
-        <location filename="Forms/OptionsWindow.ui" line="3799"/>
-        <location filename="Forms/OptionsWindow.ui" line="4055"/>
-        <location filename="Forms/OptionsWindow.ui" line="4212"/>
-        <location filename="Forms/OptionsWindow.ui" line="4353"/>
-        <location filename="Forms/OptionsWindow.ui" line="4380"/>
-        <location filename="Forms/OptionsWindow.ui" line="4748"/>
-        <location filename="Forms/OptionsWindow.ui" line="4834"/>
-        <location filename="Forms/OptionsWindow.ui" line="5186"/>
-        <location filename="Forms/OptionsWindow.ui" line="5275"/>
-        <location filename="Forms/OptionsWindow.ui" line="5616"/>
-        <location filename="Forms/OptionsWindow.ui" line="5811"/>
-        <location filename="Forms/OptionsWindow.ui" line="6283"/>
+        <location filename="Forms/OptionsWindow.ui" line="3062"/>
+        <location filename="Forms/OptionsWindow.ui" line="3194"/>
+        <location filename="Forms/OptionsWindow.ui" line="3270"/>
+        <location filename="Forms/OptionsWindow.ui" line="3404"/>
+        <location filename="Forms/OptionsWindow.ui" line="3503"/>
+        <location filename="Forms/OptionsWindow.ui" line="3584"/>
+        <location filename="Forms/OptionsWindow.ui" line="3697"/>
+        <location filename="Forms/OptionsWindow.ui" line="3953"/>
+        <location filename="Forms/OptionsWindow.ui" line="4110"/>
+        <location filename="Forms/OptionsWindow.ui" line="4251"/>
+        <location filename="Forms/OptionsWindow.ui" line="4278"/>
+        <location filename="Forms/OptionsWindow.ui" line="4646"/>
+        <location filename="Forms/OptionsWindow.ui" line="4732"/>
+        <location filename="Forms/OptionsWindow.ui" line="5084"/>
+        <location filename="Forms/OptionsWindow.ui" line="5173"/>
+        <location filename="Forms/OptionsWindow.ui" line="5514"/>
+        <location filename="Forms/OptionsWindow.ui" line="5709"/>
+        <location filename="Forms/OptionsWindow.ui" line="6181"/>
         <source>Remove</source>
         <translation>Hapus</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2759"/>
         <location filename="Forms/OptionsWindow.ui" line="2857"/>
-        <location filename="Forms/OptionsWindow.ui" line="3383"/>
-        <location filename="Forms/OptionsWindow.ui" line="3483"/>
-        <location filename="Forms/OptionsWindow.ui" line="3616"/>
-        <location filename="Forms/OptionsWindow.ui" line="3736"/>
-        <location filename="Forms/OptionsWindow.ui" line="3810"/>
-        <location filename="Forms/OptionsWindow.ui" line="6219"/>
+        <location filename="Forms/OptionsWindow.ui" line="3039"/>
+        <location filename="Forms/OptionsWindow.ui" line="3281"/>
+        <location filename="Forms/OptionsWindow.ui" line="3381"/>
+        <location filename="Forms/OptionsWindow.ui" line="3514"/>
+        <location filename="Forms/OptionsWindow.ui" line="3634"/>
+        <location filename="Forms/OptionsWindow.ui" line="3708"/>
+        <location filename="Forms/OptionsWindow.ui" line="6117"/>
         <source>Type</source>
         <translation>Tipe</translation>
     </message>
@@ -10474,10 +10640,9 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2631"/>
-        <location filename="Forms/OptionsWindow.ui" line="3014"/>
-        <location filename="Forms/OptionsWindow.ui" line="3118"/>
-        <location filename="Forms/OptionsWindow.ui" line="3269"/>
-        <location filename="Forms/OptionsWindow.ui" line="4041"/>
+        <location filename="Forms/OptionsWindow.ui" line="3045"/>
+        <location filename="Forms/OptionsWindow.ui" line="3167"/>
+        <location filename="Forms/OptionsWindow.ui" line="3939"/>
         <source>Add Program</source>
         <translation>Tambah program</translation>
     </message>
@@ -10487,9 +10652,9 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <translation>Paksa Folder</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3398"/>
-        <location filename="Forms/OptionsWindow.ui" line="3498"/>
-        <location filename="Forms/OptionsWindow.ui" line="3631"/>
+        <location filename="Forms/OptionsWindow.ui" line="3296"/>
+        <location filename="Forms/OptionsWindow.ui" line="3396"/>
+        <location filename="Forms/OptionsWindow.ui" line="3529"/>
         <source>Path</source>
         <translation></translation>
     </message>
@@ -10504,20 +10669,19 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <location filename="Forms/OptionsWindow.ui" line="2604"/>
         <location filename="Forms/OptionsWindow.ui" line="2722"/>
         <location filename="Forms/OptionsWindow.ui" line="2883"/>
-        <location filename="Forms/OptionsWindow.ui" line="3033"/>
-        <location filename="Forms/OptionsWindow.ui" line="3132"/>
-        <location filename="Forms/OptionsWindow.ui" line="3289"/>
-        <location filename="Forms/OptionsWindow.ui" line="3365"/>
-        <location filename="Forms/OptionsWindow.ui" line="3472"/>
-        <location filename="Forms/OptionsWindow.ui" line="3598"/>
-        <location filename="Forms/OptionsWindow.ui" line="3693"/>
-        <location filename="Forms/OptionsWindow.ui" line="3833"/>
-        <location filename="Forms/OptionsWindow.ui" line="4258"/>
-        <location filename="Forms/OptionsWindow.ui" line="4741"/>
-        <location filename="Forms/OptionsWindow.ui" line="4848"/>
-        <location filename="Forms/OptionsWindow.ui" line="5222"/>
-        <location filename="Forms/OptionsWindow.ui" line="5455"/>
-        <location filename="Forms/OptionsWindow.ui" line="5526"/>
+        <location filename="Forms/OptionsWindow.ui" line="3057"/>
+        <location filename="Forms/OptionsWindow.ui" line="3187"/>
+        <location filename="Forms/OptionsWindow.ui" line="3263"/>
+        <location filename="Forms/OptionsWindow.ui" line="3370"/>
+        <location filename="Forms/OptionsWindow.ui" line="3496"/>
+        <location filename="Forms/OptionsWindow.ui" line="3591"/>
+        <location filename="Forms/OptionsWindow.ui" line="3731"/>
+        <location filename="Forms/OptionsWindow.ui" line="4156"/>
+        <location filename="Forms/OptionsWindow.ui" line="4639"/>
+        <location filename="Forms/OptionsWindow.ui" line="4746"/>
+        <location filename="Forms/OptionsWindow.ui" line="5120"/>
+        <location filename="Forms/OptionsWindow.ui" line="5353"/>
+        <location filename="Forms/OptionsWindow.ui" line="5424"/>
         <source>Show Templates</source>
         <translation>Tampilkan Template</translation>
     </message>
@@ -10567,7 +10731,7 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <translation>Buka Penyimpanan Kredensial Windows (mode pengguna)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4599"/>
+        <location filename="Forms/OptionsWindow.ui" line="4497"/>
         <source>Prevent change to network and firewall parameters (user mode)</source>
         <translation>Cegah perubahan pada parameter jaringan dan firewall (mode pengguna)</translation>
     </message>
@@ -10583,67 +10747,66 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2984"/>
-        <location filename="Forms/OptionsWindow.ui" line="3166"/>
         <source>Stop Behaviour</source>
         <translation>Perilaku Penghentian</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3223"/>
+        <location filename="Forms/OptionsWindow.ui" line="3121"/>
         <source>Start Restrictions</source>
         <translation>Mulai Pembatasan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3303"/>
+        <location filename="Forms/OptionsWindow.ui" line="3201"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>Tampilkan pesan 1308 saat program gagal dijalankan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3253"/>
+        <location filename="Forms/OptionsWindow.ui" line="3151"/>
         <source>Allow only selected programs to start in this sandbox. *</source>
         <translation>Hanya izinkan program tertentu berjalan di sandbox ini. *</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3260"/>
+        <location filename="Forms/OptionsWindow.ui" line="3158"/>
         <source>Prevent selected programs from starting in this sandbox.</source>
         <translation>Cegah program tertentu berjalan di sandbox ini.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3246"/>
+        <location filename="Forms/OptionsWindow.ui" line="3144"/>
         <source>Allow all programs to start in this sandbox.</source>
         <translation>Izinkan semua program berjalan di sandbox ini.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3236"/>
+        <location filename="Forms/OptionsWindow.ui" line="3134"/>
         <source>* Note: Programs installed to this sandbox won&apos;t be able to start at all.</source>
         <translation>* Catatan: Program yang diinstal di sandbox ini tidak akan bisa dijalankan sama sekali.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4014"/>
+        <location filename="Forms/OptionsWindow.ui" line="3912"/>
         <source>Process Restrictions</source>
         <translation>Pembatasan Proses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4034"/>
+        <location filename="Forms/OptionsWindow.ui" line="3932"/>
         <source>Issue message 1307 when a program is denied internet access</source>
         <translation>Tampilkan pesan 1307 saat program ditolak akses internetnya</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4048"/>
+        <location filename="Forms/OptionsWindow.ui" line="3946"/>
         <source>Prompt user whether to allow an exemption from the blockade.</source>
         <translation>Tanyakan kepada pengguna apakah akan mengizinkan pengecualian dari pemblokiran.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4062"/>
+        <location filename="Forms/OptionsWindow.ui" line="3960"/>
         <source>Note: Programs installed to this sandbox won&apos;t be able to access the internet at all.</source>
         <translation>Catatan: Program yang diinstal di sandbox ini tidak akan dapat mengakses internet sama sekali.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3393"/>
-        <location filename="Forms/OptionsWindow.ui" line="3493"/>
-        <location filename="Forms/OptionsWindow.ui" line="3626"/>
-        <location filename="Forms/OptionsWindow.ui" line="3746"/>
-        <location filename="Forms/OptionsWindow.ui" line="3820"/>
-        <location filename="Forms/OptionsWindow.ui" line="4091"/>
+        <location filename="Forms/OptionsWindow.ui" line="3291"/>
+        <location filename="Forms/OptionsWindow.ui" line="3391"/>
+        <location filename="Forms/OptionsWindow.ui" line="3524"/>
+        <location filename="Forms/OptionsWindow.ui" line="3644"/>
+        <location filename="Forms/OptionsWindow.ui" line="3718"/>
+        <location filename="Forms/OptionsWindow.ui" line="3989"/>
         <source>Access</source>
         <translation>Akses</translation>
     </message>
@@ -10754,13 +10917,13 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1601"/>
-        <location filename="Forms/OptionsWindow.ui" line="4417"/>
+        <location filename="Forms/OptionsWindow.ui" line="4315"/>
         <source>Move Up</source>
         <translation>Pindahkan ke Atas</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1620"/>
-        <location filename="Forms/OptionsWindow.ui" line="4428"/>
+        <location filename="Forms/OptionsWindow.ui" line="4326"/>
         <source>Move Down</source>
         <translation>Pindahkan ke Bawah</translation>
     </message>
@@ -10826,48 +10989,48 @@ Jika Anda sudah menjadi Great Supporter di Patreon, Sandboxie dapat memeriksa se
         <translation>Gunakan login Sandboxie alih-alih token anonim</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3766"/>
+        <location filename="Forms/OptionsWindow.ui" line="3664"/>
         <source>Configure which processes can access Desktop objects like Windows and alike.</source>
         <translation>Konfigurasikan proses mana yang dapat mengakses objek Desktop seperti Windows dan sejenisnya.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4946"/>
+        <location filename="Forms/OptionsWindow.ui" line="4844"/>
         <source>When the global hotkey is pressed 3 times in short succession this exception will be ignored.</source>
         <translation>Ketika hotkey global ditekan 3 kali secara berurutan dalam waktu singkat, pengecualian ini akan diabaikan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4949"/>
+        <location filename="Forms/OptionsWindow.ui" line="4847"/>
         <source>Exclude this sandbox from being terminated when &quot;Terminate All Processes&quot; is invoked.</source>
         <translation>Kecualikan sandbox ini dari penghentian saat &quot;Hentikan Semua Proses&quot; dijalankan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5037"/>
+        <location filename="Forms/OptionsWindow.ui" line="4935"/>
         <source>Image Protection</source>
         <translation>Perlindungan Citra</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5075"/>
+        <location filename="Forms/OptionsWindow.ui" line="4973"/>
         <source>Issue message 1305 when a program tries to load a sandboxed dll</source>
         <translation>Tampilkan pesan 1305 saat program mencoba memuat dll dalam sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5068"/>
+        <location filename="Forms/OptionsWindow.ui" line="4966"/>
         <source>Prevent sandboxed programs installed on the host from loading DLLs from the sandbox</source>
         <oldsource>Prevent sandboxes programs installed on host from loading dll&apos;s from the sandbox</oldsource>
         <translation>Cegah program sandbox yang diinstal di host memuat DLL dari sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5007"/>
+        <location filename="Forms/OptionsWindow.ui" line="4905"/>
         <source>Dlls &amp;&amp; Extensions</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5056"/>
+        <location filename="Forms/OptionsWindow.ui" line="4954"/>
         <source>Description</source>
         <translation>Deskripsi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5064"/>
+        <location filename="Forms/OptionsWindow.ui" line="4962"/>
         <source>Sandboxie&apos;s resource access rules often discriminate against program binaries located inside the sandbox. OpenFilePath and OpenKeyPath work only for application binaries located on the host natively. In order to define a rule without this restriction, OpenPipePath or OpenConfPath must be used. Likewise, all Closed(File|Key|Ipc)Path directives which are defined by negation e.g. &apos;ClosedFilePath=!iexplore.exe,C:Users*&apos; will be always closed for binaries located inside a sandbox. Both restriction policies can be disabled on the &quot;Access policies&quot; page.
 This is done to prevent rogue processes inside the sandbox from creating a renamed copy of themselves and accessing protected resources. Another exploit vector is the injection of a library into an authorized process to get access to everything it is allowed to access. Using Host Image Protection, this can be prevented by blocking applications (installed on the host) running inside a sandbox from loading libraries from the sandbox itself.</source>
         <oldsource>Sandboxie’s resource access rules often discriminate against program binaries located inside the sandbox. OpenFilePath and OpenKeyPath work only for application binaries located on the host natively. In order to define a rule without this restriction, OpenPipePath or OpenConfPath must be used. Likewise, all Closed(File|Key|Ipc)Path directives which are defined by negation e.g. ‘ClosedFilePath=! iexplore.exe,C:Users*’ will be always closed for binaries located inside a sandbox. Both restriction policies can be disabled on the “Access policies” page.
@@ -10876,7 +11039,7 @@ This is done to prevent rogue processes inside the sandbox from creating a renam
 Ini dilakukan untuk mencegah proses jahat di dalam sandbox membuat salinan dirinya sendiri dengan nama lain dan mengakses sumber daya yang dilindungi. Vektor eksploitasi lain adalah injeksi pustaka ke dalam proses yang diizinkan untuk mendapatkan akses ke semua yang dapat diaksesnya. Dengan menggunakan Host Image Protection, hal ini dapat dicegah dengan memblokir aplikasi (yang diinstal di host) yang berjalan di dalam sandbox agar tidak memuat pustaka dari sandbox itu sendiri.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5088"/>
+        <location filename="Forms/OptionsWindow.ui" line="4986"/>
         <source>Sandboxie&apos;s functionality can be enhanced by using optional DLLs which can be loaded into each sandboxed process on start by the SbieDll.dll file, the add-on manager in the global settings offers a couple of useful extensions, once installed they can be enabled here for the current box.</source>
         <oldsource>Sandboxies functionality can be enhanced using optional dll’s which can be loaded into each sandboxed process on start by the SbieDll.dll, the add-on manager in the global settings offers a couple useful extensions, once installed they can be enabled here for the current box.</oldsource>
         <translation>Fungsionalitas Sandboxie dapat ditingkatkan dengan menggunakan DLL opsional yang dapat dimuat ke setiap proses sandbox saat dimulai oleh file SbieDll.dll. Manajer add-on di pengaturan global menawarkan beberapa ekstensi yang berguna, setelah diinstal, ekstensi tersebut dapat diaktifkan di sini untuk kotak saat ini.</translation>
@@ -11220,185 +11383,178 @@ Mengaktifkan opsi ini menggunakan token integritas RENDAH sebagai gantinya, yang
         <translation>&lt;b&gt;&lt;font color=&apos;red&apos;&gt;PERINGATAN KEAMANAN&lt;/font&gt;:&lt;/b&gt; Penggunaan &lt;a href=&quot;sbie://docs/breakoutfolder&quot;&gt;BreakoutFolder&lt;/a&gt; dan/atau &lt;a href=&quot;sbie://docs/breakoutprocess&quot;&gt;BreakoutProcess&lt;/a&gt; bersama dengan arahan Open[File/Pipe]Path dapat membahayakan keamanan, begitu juga penggunaan &lt;a href=&quot;sbie://docs/breakoutdocument&quot;&gt;BreakoutDocument&lt;/a&gt; yang mengizinkan ekstensi * atau tidak aman (*.exe;*.dll;*.ocx;*.cmd;*.bat;*.lnk;*.pif;*.url;*.ps1;dll...). Harap tinjau bagian keamanan untuk setiap opsi di dokumentasi sebelum digunakan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2994"/>
         <source>Lingering Programs</source>
-        <translation>Program yang Tertinggal</translation>
+        <translation type="vanished">Program yang Tertinggal</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3040"/>
         <source>Lingering programs will be automatically terminated if they are still running after all other processes have been terminated.</source>
-        <translation>Program yang masih berjalan akan otomatis dihentikan jika masih aktif setelah semua proses lain dihentikan.</translation>
+        <translation type="vanished">Program yang masih berjalan akan otomatis dihentikan jika masih aktif setelah semua proses lain dihentikan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3073"/>
         <source>Leader Programs</source>
-        <translation>Program Pemimpin</translation>
+        <translation type="vanished">Program Pemimpin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3139"/>
         <source>If leader processes are defined, all others are treated as lingering processes.</source>
-        <translation>Jika proses pemimpin didefinisikan, semua proses lainnya dianggap sebagai proses yang tertinggal.</translation>
+        <translation type="vanished">Jika proses pemimpin didefinisikan, semua proses lainnya dianggap sebagai proses yang tertinggal.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3152"/>
         <source>Stop Options</source>
-        <translation>Opsi Penghentian</translation>
+        <translation type="vanished">Opsi Penghentian</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3173"/>
         <source>Use Linger Leniency</source>
-        <translation>Gunakan Linger Leniency</translation>
+        <translation type="vanished">Gunakan Linger Leniency</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3183"/>
         <source>Don&apos;t stop lingering processes with windows</source>
-        <translation>Jangan hentikan proses yang tertinggal dengan jendela</translation>
+        <translation type="vanished">Jangan hentikan proses yang tertinggal dengan jendela</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3310"/>
+        <location filename="Forms/OptionsWindow.ui" line="3208"/>
         <source>This setting can be used to prevent programs from running in the sandbox without the user&apos;s knowledge or consent.</source>
         <oldsource>This can be used to prevent a host malicious program from breaking through by launching a pre-designed malicious program into an unlocked encrypted sandbox.</oldsource>
         <translation>Pengaturan ini dapat digunakan untuk mencegah program berjalan di sandbox tanpa sepengetahuan atau persetujuan pengguna.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3313"/>
+        <location filename="Forms/OptionsWindow.ui" line="3211"/>
         <source>Display a pop-up warning before starting a process in the sandbox from an external source</source>
         <oldsource>A pop-up warning before launching a process into the sandbox from an external source.</oldsource>
         <translation>Tampilkan peringatan pop-up sebelum memulai proses di sandbox dari sumber eksternal</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3345"/>
+        <location filename="Forms/OptionsWindow.ui" line="3243"/>
         <source>Files</source>
         <translation>Berkas</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3438"/>
+        <location filename="Forms/OptionsWindow.ui" line="3336"/>
         <source>Configure which processes can access Files, Folders and Pipes. 
 &apos;Open&apos; access only applies to program binaries located outside the sandbox, you can use &apos;Open for All&apos; instead to make it apply to all programs, or change this behavior in the Policies tab.</source>
         <translation>Konfigurasikan proses mana yang dapat mengakses File, Folder, dan Pipe.
 Akses &apos;Open&apos; hanya berlaku untuk binary program yang berada di luar sandbox, Anda dapat menggunakan &apos;Open for All&apos; agar berlaku untuk semua program, atau ubah perilaku ini di tab Kebijakan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3452"/>
+        <location filename="Forms/OptionsWindow.ui" line="3350"/>
         <source>Registry</source>
         <translation>Registry</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3545"/>
+        <location filename="Forms/OptionsWindow.ui" line="3443"/>
         <source>Configure which processes can access the Registry. 
 &apos;Open&apos; access only applies to program binaries located outside the sandbox, you can use &apos;Open for All&apos; instead to make it apply to all programs, or change this behavior in the Policies tab.</source>
         <translation>Konfigurasikan proses mana yang dapat mengakses Registry.
 Akses &apos;Open&apos; hanya berlaku untuk binary program yang berada di luar sandbox, Anda dapat menggunakan &apos;Open for All&apos; agar berlaku untuk semua program, atau ubah perilaku ini di tab Kebijakan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3559"/>
+        <location filename="Forms/OptionsWindow.ui" line="3457"/>
         <source>IPC</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3652"/>
+        <location filename="Forms/OptionsWindow.ui" line="3550"/>
         <source>Configure which processes can access NT IPC objects like ALPC ports and other processes memory and context.
 To specify a process use &apos;$:program.exe&apos; as path.</source>
         <translation>Konfigurasikan proses mana yang dapat mengakses objek IPC NT seperti port ALPC dan memori serta konteks proses lain.
 Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3666"/>
+        <location filename="Forms/OptionsWindow.ui" line="3564"/>
         <source>Wnd</source>
         <translation>Wnd</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3751"/>
+        <location filename="Forms/OptionsWindow.ui" line="3649"/>
         <source>Wnd Class</source>
         <translation>Kelas Wnd</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3779"/>
+        <location filename="Forms/OptionsWindow.ui" line="3677"/>
         <source>COM</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3825"/>
+        <location filename="Forms/OptionsWindow.ui" line="3723"/>
         <source>Class Id</source>
         <translation>ID Kelas</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3872"/>
+        <location filename="Forms/OptionsWindow.ui" line="3770"/>
         <source>Configure which processes can access COM objects.</source>
         <translation>Konfigurasikan proses mana yang dapat mengakses objek COM.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3884"/>
+        <location filename="Forms/OptionsWindow.ui" line="3782"/>
         <source>Don&apos;t use virtualized COM, Open access to hosts COM infrastructure (not recommended)</source>
         <translation>Jangan gunakan COM virtual, Buka akses ke infrastruktur COM host (tidak disarankan)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3892"/>
+        <location filename="Forms/OptionsWindow.ui" line="3790"/>
         <source>Access Policies</source>
         <translation>Kebijakan Akses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4004"/>
+        <location filename="Forms/OptionsWindow.ui" line="3902"/>
         <source>Network Options</source>
         <translation>Opsi Jaringan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4101"/>
+        <location filename="Forms/OptionsWindow.ui" line="3999"/>
         <source>Set network/internet access for unlisted processes:</source>
         <translation>Atur akses jaringan/internet untuk proses yang tidak terdaftar:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4151"/>
+        <location filename="Forms/OptionsWindow.ui" line="4049"/>
         <source>Test Rules, Program:</source>
         <translation>Uji Aturan, Program:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4164"/>
+        <location filename="Forms/OptionsWindow.ui" line="4062"/>
         <source>Port:</source>
         <translation>Port:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4177"/>
+        <location filename="Forms/OptionsWindow.ui" line="4075"/>
         <source>IP:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4190"/>
+        <location filename="Forms/OptionsWindow.ui" line="4088"/>
         <source>Protocol:</source>
         <translation>Protokol:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4203"/>
+        <location filename="Forms/OptionsWindow.ui" line="4101"/>
         <source>X</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4219"/>
+        <location filename="Forms/OptionsWindow.ui" line="4117"/>
         <source>Add Rule</source>
         <translation>Tambah Aturan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4858"/>
+        <location filename="Forms/OptionsWindow.ui" line="4756"/>
         <source>Use the above exclusion list to hide matching files from the Quick Recovery window</source>
         <translation>Gunakan daftar pengecualian di atas untuk menyembunyikan berkas yang cocok dari jendela Pemulihan Cepat</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4855"/>
+        <location filename="Forms/OptionsWindow.ui" line="4753"/>
         <source>Requires the &quot;Show All&quot; checkbox to be unchecked in the recovery window.</source>
         <translation>Membutuhkan kotak centang &quot;Tampilkan Semua&quot; tidak dicentang di jendela pemulihan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4919"/>
+        <location filename="Forms/OptionsWindow.ui" line="4817"/>
         <source>Restart forced processes that were launched within a PCA (Program Compatibility Assistant) job object</source>
         <translation>Mulai ulang proses paksa yang diluncurkan dalam objek kerja PCA (Program Compatibility Assistant)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4997"/>
+        <location filename="Forms/OptionsWindow.ui" line="4895"/>
         <source>Use heuristics to identify Electron/Chromium based processes</source>
         <translation>Gunakan heuristik untuk mengidentifikasi proses berbasis Electron/Chromium</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6594"/>
+        <location filename="Forms/OptionsWindow.ui" line="6492"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -11449,7 +11605,7 @@ Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</transl
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6662"/>
+        <location filename="Forms/OptionsWindow.ui" line="6560"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -11515,27 +11671,27 @@ Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</transl
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6685"/>
+        <location filename="Forms/OptionsWindow.ui" line="6583"/>
         <source>Complete</source>
         <translation>Lengkap</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6738"/>
+        <location filename="Forms/OptionsWindow.ui" line="6636"/>
         <source>Editor settings</source>
         <translation>Pengaturan editor</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6741"/>
+        <location filename="Forms/OptionsWindow.ui" line="6639"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6612"/>
+        <location filename="Forms/OptionsWindow.ui" line="6510"/>
         <source>Tooltips</source>
         <translation>Tooltip</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6695"/>
+        <location filename="Forms/OptionsWindow.ui" line="6593"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -11581,72 +11737,73 @@ Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</transl
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6712"/>
+        <location filename="Forms/OptionsWindow.ui" line="6610"/>
         <source>Validate</source>
         <translation>Validasi</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1185"/>
-        <location filename="Forms/OptionsWindow.ui" line="3388"/>
-        <location filename="Forms/OptionsWindow.ui" line="3488"/>
-        <location filename="Forms/OptionsWindow.ui" line="3621"/>
-        <location filename="Forms/OptionsWindow.ui" line="3741"/>
-        <location filename="Forms/OptionsWindow.ui" line="3815"/>
-        <location filename="Forms/OptionsWindow.ui" line="4230"/>
-        <location filename="Forms/OptionsWindow.ui" line="4335"/>
-        <location filename="Forms/OptionsWindow.ui" line="4464"/>
-        <location filename="Forms/OptionsWindow.ui" line="5209"/>
+        <location filename="Forms/OptionsWindow.ui" line="3040"/>
+        <location filename="Forms/OptionsWindow.ui" line="3286"/>
+        <location filename="Forms/OptionsWindow.ui" line="3386"/>
+        <location filename="Forms/OptionsWindow.ui" line="3519"/>
+        <location filename="Forms/OptionsWindow.ui" line="3639"/>
+        <location filename="Forms/OptionsWindow.ui" line="3713"/>
+        <location filename="Forms/OptionsWindow.ui" line="4128"/>
+        <location filename="Forms/OptionsWindow.ui" line="4233"/>
+        <location filename="Forms/OptionsWindow.ui" line="4362"/>
+        <location filename="Forms/OptionsWindow.ui" line="5107"/>
         <source>Program</source>
         <translation>Program</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1180"/>
         <location filename="Forms/OptionsWindow.ui" line="2116"/>
-        <location filename="Forms/OptionsWindow.ui" line="4235"/>
-        <location filename="Forms/OptionsWindow.ui" line="5362"/>
+        <location filename="Forms/OptionsWindow.ui" line="4133"/>
+        <location filename="Forms/OptionsWindow.ui" line="5260"/>
         <source>Action</source>
         <translation>Aksi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4240"/>
-        <location filename="Forms/OptionsWindow.ui" line="4474"/>
+        <location filename="Forms/OptionsWindow.ui" line="4138"/>
+        <location filename="Forms/OptionsWindow.ui" line="4372"/>
         <source>Port</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4245"/>
-        <location filename="Forms/OptionsWindow.ui" line="4345"/>
-        <location filename="Forms/OptionsWindow.ui" line="4469"/>
+        <location filename="Forms/OptionsWindow.ui" line="4143"/>
+        <location filename="Forms/OptionsWindow.ui" line="4243"/>
+        <location filename="Forms/OptionsWindow.ui" line="4367"/>
         <source>IP</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4250"/>
+        <location filename="Forms/OptionsWindow.ui" line="4148"/>
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4271"/>
+        <location filename="Forms/OptionsWindow.ui" line="4169"/>
         <source>CAUTION: Windows Filtering Platform is not enabled with the driver, therefore these rules will be applied only in user mode and can not be enforced!!! This means that malicious applications may bypass them.</source>
         <translation>PERHATIAN: Windows Filtering Platform tidak diaktifkan pada driver, sehingga aturan ini hanya akan diterapkan di mode pengguna dan tidak dapat ditegakkan!!! Ini berarti aplikasi berbahaya dapat melewatinya.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3335"/>
+        <location filename="Forms/OptionsWindow.ui" line="3233"/>
         <source>Resource Access</source>
         <translation>Akses Sumber Daya</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3418"/>
+        <location filename="Forms/OptionsWindow.ui" line="3316"/>
         <source>Add File/Folder</source>
         <translation>Tambah Berkas/Folder</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3712"/>
+        <location filename="Forms/OptionsWindow.ui" line="3610"/>
         <source>Add Wnd Class</source>
         <translation>Tambahkan Kelas Wnd</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3591"/>
+        <location filename="Forms/OptionsWindow.ui" line="3489"/>
         <source>Add IPC Path</source>
         <translation>Tambah Path IPC</translation>
     </message>
@@ -11696,157 +11853,157 @@ Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</transl
         <translation>Token Sandboxie</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3525"/>
+        <location filename="Forms/OptionsWindow.ui" line="3423"/>
         <source>Add Reg Key</source>
         <translation>Tambah Kunci Reg</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3852"/>
+        <location filename="Forms/OptionsWindow.ui" line="3750"/>
         <source>Add COM Object</source>
         <translation>Tambah Objek COM</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3905"/>
+        <location filename="Forms/OptionsWindow.ui" line="3803"/>
         <source>Apply Close...=!&lt;program&gt;,... rules also to all binaries located in the sandbox.</source>
         <translation>Terapkan aturan Close...=!&lt;program&gt;,... juga untuk semua binary yang berada di dalam sandbox.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4284"/>
+        <location filename="Forms/OptionsWindow.ui" line="4182"/>
         <source>DNS Filter</source>
         <translation>Filter DNS</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4324"/>
+        <location filename="Forms/OptionsWindow.ui" line="4222"/>
         <source>Add Filter</source>
         <translation>Tambah Filter</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4301"/>
+        <location filename="Forms/OptionsWindow.ui" line="4199"/>
         <source>With the DNS filter individual domains can be blocked, on a per process basis. Leave the IP column empty to block or enter an ip to redirect.</source>
         <translation>Dengan filter DNS, domain individual dapat diblokir berdasarkan proses. Biarkan kolom IP kosong untuk memblokir atau masukkan IP untuk mengalihkan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4340"/>
+        <location filename="Forms/OptionsWindow.ui" line="4238"/>
         <source>Domain</source>
         <translation>Domain</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4363"/>
+        <location filename="Forms/OptionsWindow.ui" line="4261"/>
         <source>Internet Proxy</source>
         <translation>Proxy Internet</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4453"/>
+        <location filename="Forms/OptionsWindow.ui" line="4351"/>
         <source>Add Proxy</source>
         <translation>Tambah Proxy</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4446"/>
+        <location filename="Forms/OptionsWindow.ui" line="4344"/>
         <source>Test Proxy</source>
         <translation>Uji Proxy</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4479"/>
+        <location filename="Forms/OptionsWindow.ui" line="4377"/>
         <source>Auth</source>
         <translation>Otentikasi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4484"/>
+        <location filename="Forms/OptionsWindow.ui" line="4382"/>
         <source>Login</source>
         <translation>Masuk</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4489"/>
+        <location filename="Forms/OptionsWindow.ui" line="4387"/>
         <source>Password</source>
         <translation>Kata Sandi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4387"/>
+        <location filename="Forms/OptionsWindow.ui" line="4285"/>
         <source>Sandboxed programs can be forced to use a preset SOCKS5 proxy.</source>
         <translation>Program dalam sandbox dapat dipaksa untuk menggunakan proxy SOCKS5 yang telah ditetapkan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4439"/>
+        <location filename="Forms/OptionsWindow.ui" line="4337"/>
         <source>Resolve hostnames via proxy</source>
         <translation>Resolusi nama host melalui proxy</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4525"/>
+        <location filename="Forms/OptionsWindow.ui" line="4423"/>
         <source>Other Options</source>
         <translation>Opsi Lainnya</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4652"/>
+        <location filename="Forms/OptionsWindow.ui" line="4550"/>
         <source>Port Blocking</source>
         <translation>Pemblokiran Port</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4629"/>
+        <location filename="Forms/OptionsWindow.ui" line="4527"/>
         <source>Block common SAMBA ports</source>
         <translation>Blokir port SAMBA umum</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4576"/>
+        <location filename="Forms/OptionsWindow.ui" line="4474"/>
         <source>Block DNS, UDP port 53</source>
         <translation>Blokir DNS, port UDP 53</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4676"/>
+        <location filename="Forms/OptionsWindow.ui" line="4574"/>
         <source>File Recovery</source>
         <translation>Pemulihan File</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4686"/>
+        <location filename="Forms/OptionsWindow.ui" line="4584"/>
         <source>Quick Recovery</source>
         <translation>Pemulihan Cepat</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4755"/>
+        <location filename="Forms/OptionsWindow.ui" line="4653"/>
         <source>Add Folder</source>
         <translation>Tambah Folder</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4765"/>
+        <location filename="Forms/OptionsWindow.ui" line="4663"/>
         <source>Immediate Recovery</source>
         <translation>Pemulihan Langsung</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4795"/>
+        <location filename="Forms/OptionsWindow.ui" line="4693"/>
         <source>Ignore Extension</source>
         <translation>Abaikan Ekstensi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4841"/>
+        <location filename="Forms/OptionsWindow.ui" line="4739"/>
         <source>Ignore Folder</source>
         <translation>Abaikan Folder</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4802"/>
+        <location filename="Forms/OptionsWindow.ui" line="4700"/>
         <source>Enable Immediate Recovery prompt to be able to recover files as soon as they are created.</source>
         <translation>Aktifkan prompt Pemulihan Langsung agar dapat memulihkan file segera setelah dibuat.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4785"/>
+        <location filename="Forms/OptionsWindow.ui" line="4683"/>
         <source>You can exclude folders and file types (or file extensions) from Immediate Recovery.</source>
         <translation>Anda dapat mengecualikan folder dan tipe file (atau ekstensi file) dari Pemulihan Langsung.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4718"/>
+        <location filename="Forms/OptionsWindow.ui" line="4616"/>
         <source>When the Quick Recovery function is invoked, the following folders will be checked for sandboxed content. </source>
         <translation>Saat fungsi Pemulihan Cepat dijalankan, folder berikut akan diperiksa untuk konten sandbox. </translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5131"/>
+        <location filename="Forms/OptionsWindow.ui" line="5029"/>
         <source>Advanced Options</source>
         <translation>Opsi Lanjutan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5147"/>
+        <location filename="Forms/OptionsWindow.ui" line="5045"/>
         <source>Miscellaneous</source>
         <translation>Lain-lain</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3759"/>
+        <location filename="Forms/OptionsWindow.ui" line="3657"/>
         <source>Don&apos;t alter window class names created by sandboxed programs</source>
         <translation>Jangan mengubah nama kelas jendela yang dibuat oleh program sandbox</translation>
     </message>
@@ -11863,7 +12020,7 @@ Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</transl
         <location filename="Forms/OptionsWindow.ui" line="2344"/>
         <location filename="Forms/OptionsWindow.ui" line="2460"/>
         <location filename="Forms/OptionsWindow.ui" line="2490"/>
-        <location filename="Forms/OptionsWindow.ui" line="5034"/>
+        <location filename="Forms/OptionsWindow.ui" line="4932"/>
         <source>Protect the sandbox integrity itself</source>
         <translation>Lindungi integritas sandbox itu sendiri</translation>
     </message>
@@ -11882,44 +12039,44 @@ Untuk menentukan proses, gunakan &apos;$:program.exe&apos; sebagai path.</transl
         <translation type="vanished">Lindungi proses SYSTEM dalam sandbox dari proses tanpa hak istimewa</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4912"/>
+        <location filename="Forms/OptionsWindow.ui" line="4810"/>
         <source>Force usage of custom dummy Manifest files (legacy behaviour)</source>
         <translation>Paksa penggunaan file Manifest dummy khusus (perilaku lama)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3988"/>
+        <location filename="Forms/OptionsWindow.ui" line="3886"/>
         <source>The rule specificity is a measure to how well a given rule matches a particular path, simply put the specificity is the length of characters from the begin of the path up to and including the last matching non-wildcard substring. A rule which matches only file types like &quot;*.tmp&quot; would have the highest specificity as it would always match the entire file path.
 The process match level has a higher priority than the specificity and describes how a rule applies to a given process. Rules applying by process name or group have the strongest match level, followed by the match by negation (i.e. rules applying to all processes but the given one), while the lowest match levels have global matches, i.e. rules that apply to any process.</source>
         <translation>Spesifisitas aturan adalah ukuran seberapa baik suatu aturan cocok dengan path tertentu, sederhananya, spesifisitas adalah panjang karakter dari awal path hingga dan termasuk substring non-wildcard terakhir yang cocok. Aturan yang hanya cocok dengan tipe file seperti &quot;*.tmp&quot; akan memiliki spesifisitas tertinggi karena selalu cocok dengan seluruh path file.
 Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas dan menggambarkan bagaimana aturan diterapkan pada proses tertentu. Aturan yang diterapkan berdasarkan nama atau grup proses memiliki tingkat kecocokan terkuat, diikuti oleh kecocokan dengan negasi (yaitu aturan yang berlaku untuk semua proses kecuali yang disebutkan), sedangkan tingkat kecocokan terendah adalah kecocokan global, yaitu aturan yang berlaku untuk semua proses.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3922"/>
+        <location filename="Forms/OptionsWindow.ui" line="3820"/>
         <source>Prioritize rules based on their Specificity and Process Match Level</source>
         <translation>Prioritaskan aturan berdasarkan Spesifisitas dan Tingkat Kecocokan Prosesnya</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3968"/>
+        <location filename="Forms/OptionsWindow.ui" line="3866"/>
         <source>Privacy Mode, block file and registry access to all locations except the generic system ones</source>
         <translation>Mode Privasi, blokir akses file dan registry ke semua lokasi kecuali lokasi sistem umum</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3948"/>
+        <location filename="Forms/OptionsWindow.ui" line="3846"/>
         <source>Access Mode</source>
         <translation>Mode Akses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3912"/>
+        <location filename="Forms/OptionsWindow.ui" line="3810"/>
         <source>When the Privacy Mode is enabled, sandboxed processes will be only able to read C:\Windows\*, C:\Program Files\*, and parts of the HKLM registry, all other locations will need explicit access to be readable and/or writable. In this mode, Rule Specificity is always enabled.</source>
         <translation>Saat Mode Privasi diaktifkan, proses dalam sandbox hanya dapat membaca C:\Windows\*, C:\Program Files\*, dan sebagian registry HKLM, semua lokasi lain memerlukan akses eksplisit agar dapat dibaca dan/atau ditulis. Dalam mode ini, Spesifisitas Aturan selalu diaktifkan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3981"/>
+        <location filename="Forms/OptionsWindow.ui" line="3879"/>
         <source>Rule Policies</source>
         <translation>Kebijakan Aturan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3898"/>
+        <location filename="Forms/OptionsWindow.ui" line="3796"/>
         <source>Apply File and Key Open directives only to binaries located outside the sandbox.</source>
         <translation>Terapkan arahan File dan Key Open hanya untuk binary yang berada di luar sandbox.</translation>
     </message>
@@ -11934,8 +12091,8 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
         <translation>Hanya izinkan proses dengan hak istimewa mengakses Service Control Manager</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4891"/>
-        <location filename="Forms/OptionsWindow.ui" line="4905"/>
+        <location filename="Forms/OptionsWindow.ui" line="4789"/>
+        <location filename="Forms/OptionsWindow.ui" line="4803"/>
         <source>Compatibility</source>
         <translation>Kompatibilitas</translation>
     </message>
@@ -11945,7 +12102,7 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
         <translation>Tambahkan proses sandbox ke objek job (disarankan)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4926"/>
+        <location filename="Forms/OptionsWindow.ui" line="4824"/>
         <source>Emulate sandboxed window station for all processes</source>
         <translation>Emulasikan window station sandbox untuk semua proses</translation>
     </message>
@@ -11976,7 +12133,7 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
         <translation>Izinkan membaca memori proses di luar sandbox (tidak disarankan)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4990"/>
+        <location filename="Forms/OptionsWindow.ui" line="4888"/>
         <source>Disable the use of RpcMgmtSetComTimeout by default (this may resolve compatibility issues)</source>
         <translation>Nonaktifkan penggunaan RpcMgmtSetComTimeout secara default (ini mungkin dapat mengatasi masalah kompatibilitas)</translation>
     </message>
@@ -12001,41 +12158,41 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
         <translation>Opsi-opsi di bawah ini dapat digunakan dengan aman jika Anda tidak memberikan hak admin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5245"/>
+        <location filename="Forms/OptionsWindow.ui" line="5143"/>
         <source>Triggers</source>
         <translation>Pemicu</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5357"/>
+        <location filename="Forms/OptionsWindow.ui" line="5255"/>
         <source>Event</source>
         <translation>Peristiwa</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5307"/>
-        <location filename="Forms/OptionsWindow.ui" line="5448"/>
-        <location filename="Forms/OptionsWindow.ui" line="5493"/>
-        <location filename="Forms/OptionsWindow.ui" line="5512"/>
+        <location filename="Forms/OptionsWindow.ui" line="5205"/>
+        <location filename="Forms/OptionsWindow.ui" line="5346"/>
+        <location filename="Forms/OptionsWindow.ui" line="5391"/>
+        <location filename="Forms/OptionsWindow.ui" line="5410"/>
         <source>Run Command</source>
         <translation>Jalankan Perintah</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5474"/>
+        <location filename="Forms/OptionsWindow.ui" line="5372"/>
         <source>Start Service</source>
         <translation>Mulai Layanan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5420"/>
+        <location filename="Forms/OptionsWindow.ui" line="5318"/>
         <source>These events are executed each time a box is started</source>
         <translation>Peristiwa-peristiwa ini dijalankan setiap kali sebuah沙盒启动</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5423"/>
+        <location filename="Forms/OptionsWindow.ui" line="5321"/>
         <source>On Box Start</source>
         <translation>Saat Kotak Dimulai</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5282"/>
-        <location filename="Forms/OptionsWindow.ui" line="5340"/>
+        <location filename="Forms/OptionsWindow.ui" line="5180"/>
+        <location filename="Forms/OptionsWindow.ui" line="5238"/>
         <source>These commands are run UNBOXED just before the box content is deleted</source>
         <translation>Perintah-perintah ini dijalankan di luar沙盒 tepat sebelum konten kotak dihapus</translation>
     </message>
@@ -12045,27 +12202,27 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
         <translation>Izinkan penggunaan objek job bertingkat (berfungsi di Windows 8 ke atas)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5314"/>
+        <location filename="Forms/OptionsWindow.ui" line="5212"/>
         <source>These commands are executed only when a box is initialized. To make them run again, the box content must be deleted.</source>
         <translation>Perintah-perintah ini hanya dijalankan saat sebuah沙盒初始化。Untuk menjalankannya lagi, konten kotak harus dihapus.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5317"/>
+        <location filename="Forms/OptionsWindow.ui" line="5215"/>
         <source>On Box Init</source>
         <translation>Saat Inisialisasi Kotak</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5388"/>
+        <location filename="Forms/OptionsWindow.ui" line="5286"/>
         <source>Here you can specify actions to be executed automatically on various box events.</source>
         <translation>Di sini Anda dapat menentukan tindakan yang akan dijalankan secara otomatis pada berbagai peristiwa kotak.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5623"/>
+        <location filename="Forms/OptionsWindow.ui" line="5521"/>
         <source>Add Process</source>
         <translation>Tambah Proses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5586"/>
+        <location filename="Forms/OptionsWindow.ui" line="5484"/>
         <source>Hide host processes from processes running in the sandbox.</source>
         <translation>Sembunyikan proses host dari proses yang berjalan di dalam sandbox.</translation>
     </message>
@@ -12075,48 +12232,48 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
         <translation>Pembatasan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4875"/>
+        <location filename="Forms/OptionsWindow.ui" line="4773"/>
         <source>Various Options</source>
         <translation>Berbagai Opsi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4970"/>
+        <location filename="Forms/OptionsWindow.ui" line="4868"/>
         <source>Apply ElevateCreateProcess Workaround (legacy behaviour)</source>
         <translation>Terapkan Solusi ElevateCreateProcess (perilaku lama)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4963"/>
+        <location filename="Forms/OptionsWindow.ui" line="4861"/>
         <source>Use desktop object workaround for all processes</source>
         <translation>Gunakan solusi objek desktop untuk semua proses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5445"/>
+        <location filename="Forms/OptionsWindow.ui" line="5343"/>
         <source>This command will be run before the box content will be deleted</source>
         <translation>Perintah ini akan dijalankan sebelum konten kotak dihapus</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5285"/>
+        <location filename="Forms/OptionsWindow.ui" line="5183"/>
         <source>On File Recovery</source>
         <translation>Saat Pemulihan File</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5410"/>
+        <location filename="Forms/OptionsWindow.ui" line="5308"/>
         <source>This command will be run before a file is being recovered and the file path will be passed as the first argument. If this command returns anything other than 0, the recovery will be blocked</source>
         <oldsource>This command will be run before a file is being recoverd and the file path will be passed as the first argument, if this command return something other than 0 the recovery will be blocked</oldsource>
         <translation>Perintah ini akan dijalankan sebelum file dipulihkan dan path file akan diteruskan sebagai argumen pertama. Jika perintah ini mengembalikan nilai selain 0, pemulihan akan diblokir</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5413"/>
+        <location filename="Forms/OptionsWindow.ui" line="5311"/>
         <source>Run File Checker</source>
         <translation>Jalankan Pemeriksa File</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5343"/>
+        <location filename="Forms/OptionsWindow.ui" line="5241"/>
         <source>On Delete Content</source>
         <translation>Saat Menghapus Konten</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5609"/>
+        <location filename="Forms/OptionsWindow.ui" line="5507"/>
         <source>Don&apos;t allow sandboxed processes to see processes running in other boxes</source>
         <translation>Jangan izinkan proses sandbox melihat proses yang berjalan di kotak lain</translation>
     </message>
@@ -12127,27 +12284,27 @@ Tingkat kecocokan proses memiliki prioritas lebih tinggi daripada spesifisitas d
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2111"/>
-        <location filename="Forms/OptionsWindow.ui" line="5553"/>
+        <location filename="Forms/OptionsWindow.ui" line="5451"/>
         <source>Process</source>
         <translation>Proses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5763"/>
+        <location filename="Forms/OptionsWindow.ui" line="5661"/>
         <source>Users</source>
         <translation>Pengguna</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5781"/>
+        <location filename="Forms/OptionsWindow.ui" line="5679"/>
         <source>Restrict Resource Access monitor to administrators only</source>
         <translation>Batasi monitor Akses Sumber Daya hanya untuk administrator</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5788"/>
+        <location filename="Forms/OptionsWindow.ui" line="5686"/>
         <source>Add User</source>
         <translation>Tambah Pengguna</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5818"/>
+        <location filename="Forms/OptionsWindow.ui" line="5716"/>
         <source>Add user accounts and user groups to the list below to limit use of the sandbox to only those accounts.  If the list is empty, the sandbox can be used by all user accounts.
 
 Note:  Forced Programs and Force Folders settings for a sandbox do not apply to user accounts which cannot use the sandbox.</source>
@@ -12156,107 +12313,107 @@ Note:  Forced Programs and Force Folders settings for a sandbox do not apply to 
 Catatan: Pengaturan Program Paksa dan Folder Paksa untuk sandbox tidak berlaku untuk akun pengguna yang tidak dapat menggunakan sandbox.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5179"/>
+        <location filename="Forms/OptionsWindow.ui" line="5077"/>
         <source>Add Option</source>
         <translation>Tambah Opsi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4494"/>
+        <location filename="Forms/OptionsWindow.ui" line="4392"/>
         <source>Bypass IPs</source>
         <translation>Lewati IP</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5193"/>
+        <location filename="Forms/OptionsWindow.ui" line="5091"/>
         <source>Here you can configure advanced per process options to improve compatibility and/or customize sandboxing behavior.</source>
         <oldsource>Here you can configure advanced per process options to improve compatibility and/or customize sand boxing behavior.</oldsource>
         <translation>Di sini Anda dapat mengonfigurasi opsi lanjutan per proses untuk meningkatkan kompatibilitas dan/atau menyesuaikan perilaku sandbox.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5204"/>
+        <location filename="Forms/OptionsWindow.ui" line="5102"/>
         <source>Option</source>
         <translation>Opsi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5375"/>
+        <location filename="Forms/OptionsWindow.ui" line="5273"/>
         <source>These commands are run UNBOXED after all processes in the sandbox have finished.</source>
         <translation>Perintah-perintah ini dijalankan di luar沙盒 setelah semua proses di dalam沙盒 selesai.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5647"/>
+        <location filename="Forms/OptionsWindow.ui" line="5545"/>
         <source>Privacy</source>
         <translation>Privasi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5656"/>
+        <location filename="Forms/OptionsWindow.ui" line="5554"/>
         <source>Hide Firmware Information</source>
         <oldsource>Hide Firmware Informations</oldsource>
         <translation>Sembunyikan Informasi Firmware</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5533"/>
+        <location filename="Forms/OptionsWindow.ui" line="5431"/>
         <source>Some programs read system details through WMI (a Windows built-in database) instead of normal ways. For example, &quot;tasklist.exe&quot; could get full processes list through accessing WMI, even if &quot;HideOtherBoxes&quot; is used. Enable this option to stop this behaviour.</source>
         <oldsource>Some programs read system deatils through WMI(A Windows built-in database) instead of normal ways. For example,&quot;tasklist.exe&quot; could get full processes list even if &quot;HideOtherBoxes&quot; is opened through accessing WMI. Enable this option to stop these behaviour.</oldsource>
         <translation>Beberapa program membaca detail sistem melalui WMI (database bawaan Windows) alih-alih cara normal. Misalnya, &quot;tasklist.exe&quot; dapat memperoleh daftar proses lengkap melalui akses WMI, bahkan jika &quot;HideOtherBoxes&quot; digunakan. Aktifkan opsi ini untuk menghentikan perilaku tersebut.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5536"/>
+        <location filename="Forms/OptionsWindow.ui" line="5434"/>
         <source>Prevent sandboxed processes from accessing system details through WMI (see tooltip for more info)</source>
         <oldsource>Prevent sandboxed processes from accessing system deatils through WMI (see tooltip for more Info)</oldsource>
         <translation>Cegah proses sandbox mengakses detail sistem melalui WMI (lihat tooltip untuk info lebih lanjut)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5579"/>
+        <location filename="Forms/OptionsWindow.ui" line="5477"/>
         <source>Process Hiding</source>
         <translation>Penyembunyian Proses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5723"/>
+        <location filename="Forms/OptionsWindow.ui" line="5621"/>
         <source>Use a custom Locale/LangID</source>
         <translation>Gunakan Locale/LangID khusus</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5716"/>
+        <location filename="Forms/OptionsWindow.ui" line="5614"/>
         <source>Data Protection</source>
         <translation>Perlindungan Data</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5690"/>
+        <location filename="Forms/OptionsWindow.ui" line="5588"/>
         <source>Dump the current Firmware Tables to HKCU\System\SbieCustom</source>
         <oldsource>Dump the current Firmare Tables to HKCU\System\SbieCustom</oldsource>
         <translation>Ekspor Tabel Firmware saat ini ke HKCU\System\SbieCustom</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5693"/>
+        <location filename="Forms/OptionsWindow.ui" line="5591"/>
         <source>Dump FW Tables</source>
         <translation>Ekspor Tabel FW</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5831"/>
+        <location filename="Forms/OptionsWindow.ui" line="5729"/>
         <source>Tracing</source>
         <translation>Pelacakan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5960"/>
+        <location filename="Forms/OptionsWindow.ui" line="5858"/>
         <source>Pipe Trace</source>
         <translation>Pelacakan Pipe</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6028"/>
+        <location filename="Forms/OptionsWindow.ui" line="5926"/>
         <source>API call Trace (traces all SBIE hooks)</source>
         <translation>Pelacakan Panggilan API (melacak semua hook SBIE)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6014"/>
+        <location filename="Forms/OptionsWindow.ui" line="5912"/>
         <source>Log all SetError&apos;s to Trace log (creates a lot of output)</source>
         <translation>Catat semua SetError ke log jejak (menghasilkan banyak output)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5920"/>
+        <location filename="Forms/OptionsWindow.ui" line="5818"/>
         <source>Log Debug Output to the Trace Log</source>
         <translation>Catat Output Debug ke Log Jejak</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5981"/>
+        <location filename="Forms/OptionsWindow.ui" line="5879"/>
         <source>Log all access events as seen by the driver to the resource access log.
 
 This options set the event mask to &quot;*&quot; - All access events
@@ -12275,108 +12432,108 @@ Anda dapat menyesuaikan pencatatan menggunakan file ini dengan menentukan
 sebagai pengganti &quot;*&quot;.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5974"/>
+        <location filename="Forms/OptionsWindow.ui" line="5872"/>
         <source>File Trace</source>
         <translation>Pelacakan File</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5839"/>
+        <location filename="Forms/OptionsWindow.ui" line="5737"/>
         <source>Disable Resource Access Monitor</source>
         <translation>Nonaktifkan Monitor Akses Sumber Daya</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5846"/>
+        <location filename="Forms/OptionsWindow.ui" line="5744"/>
         <source>IPC Trace</source>
         <translation>Jejak IPC</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5880"/>
+        <location filename="Forms/OptionsWindow.ui" line="5778"/>
         <source>GUI Trace</source>
         <translation>Pelacakan GUI</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5940"/>
+        <location filename="Forms/OptionsWindow.ui" line="5838"/>
         <source>Resource Access Monitor</source>
         <translation>Monitor Akses Sumber Daya</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5893"/>
+        <location filename="Forms/OptionsWindow.ui" line="5791"/>
         <source>Access Tracing</source>
         <translation>Pelacakan Akses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5927"/>
+        <location filename="Forms/OptionsWindow.ui" line="5825"/>
         <source>COM Class Trace</source>
         <translation>Pelacakan Kelas COM</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6021"/>
+        <location filename="Forms/OptionsWindow.ui" line="5919"/>
         <source>Key Trace</source>
         <translation>Pelacakan Kunci</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6571"/>
+        <location filename="Forms/OptionsWindow.ui" line="6469"/>
         <source>To compensate for the lost protection, please consult the Drop Rights settings page in the Restrictions settings group.</source>
         <translation>Untuk mengimbangi perlindungan yang hilang, silakan lihat halaman pengaturan Drop Rights di grup pengaturan Pembatasan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4119"/>
-        <location filename="Forms/OptionsWindow.ui" line="5900"/>
+        <location filename="Forms/OptionsWindow.ui" line="4017"/>
+        <location filename="Forms/OptionsWindow.ui" line="5798"/>
         <source>Network Firewall</source>
         <translation>Firewall Jaringan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6044"/>
+        <location filename="Forms/OptionsWindow.ui" line="5942"/>
         <source>Debug</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6093"/>
+        <location filename="Forms/OptionsWindow.ui" line="5991"/>
         <source>WARNING, these options can disable core security guarantees and break sandbox security!!!</source>
         <translation>PERINGATAN, opsi-opsi ini dapat menonaktifkan jaminan keamanan inti dan merusak keamanan sandbox!!!</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6103"/>
+        <location filename="Forms/OptionsWindow.ui" line="6001"/>
         <source>These options are intended for debugging compatibility issues, please do not use them in production use. </source>
         <translation>Opsi-opsi ini ditujukan untuk debug masalah kompatibilitas, jangan gunakan di lingkungan produksi. </translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6241"/>
+        <location filename="Forms/OptionsWindow.ui" line="6139"/>
         <source>App Templates</source>
         <translation>Template Aplikasi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6319"/>
+        <location filename="Forms/OptionsWindow.ui" line="6217"/>
         <source>Filter Categories</source>
         <translation>Kategori Filter</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6309"/>
+        <location filename="Forms/OptionsWindow.ui" line="6207"/>
         <source>Text Filter</source>
         <translation>Filter Teks</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6302"/>
+        <location filename="Forms/OptionsWindow.ui" line="6200"/>
         <source>Add Template</source>
         <translation>Tambah Template</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6351"/>
+        <location filename="Forms/OptionsWindow.ui" line="6249"/>
         <source>This list contains a large amount of sandbox compatibility enhancing templates</source>
         <translation>Daftar ini berisi banyak template peningkat kompatibilitas sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6368"/>
+        <location filename="Forms/OptionsWindow.ui" line="6266"/>
         <source>Category</source>
         <translation>Kategori</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6413"/>
+        <location filename="Forms/OptionsWindow.ui" line="6311"/>
         <source>Template Folders</source>
         <translation>Folder Template</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6433"/>
+        <location filename="Forms/OptionsWindow.ui" line="6331"/>
         <source>Configure the folder locations used by your other applications.
 
 Please note that this values are currently user specific and saved globally for all boxes.</source>
@@ -12385,9 +12542,9 @@ Please note that this values are currently user specific and saved globally for 
 Harap perhatikan bahwa nilai ini saat ini bersifat khusus pengguna dan disimpan secara global untuk semua kotak.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5214"/>
-        <location filename="Forms/OptionsWindow.ui" line="6224"/>
-        <location filename="Forms/OptionsWindow.ui" line="6464"/>
+        <location filename="Forms/OptionsWindow.ui" line="5112"/>
+        <location filename="Forms/OptionsWindow.ui" line="6122"/>
+        <location filename="Forms/OptionsWindow.ui" line="6362"/>
         <source>Value</source>
         <translation>Nilai</translation>
     </message>
@@ -12419,47 +12576,47 @@ Harap perhatikan bahwa nilai ini saat ini bersifat khusus pengguna dan disimpan 
         <translation>Batas Memori Proses Tunggal:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4956"/>
+        <location filename="Forms/OptionsWindow.ui" line="4854"/>
         <source>Restart force process before they begin to execute</source>
         <translation>Mulai ulang proses paksa sebelum mereka mulai berjalan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5378"/>
+        <location filename="Forms/OptionsWindow.ui" line="5276"/>
         <source>On Box Terminate</source>
         <translation>Saat Penghentian Kotak</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5663"/>
+        <location filename="Forms/OptionsWindow.ui" line="5561"/>
         <source>Hide Disk Serial Number</source>
         <translation>Sembunyikan Nomor Seri Disk</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5670"/>
+        <location filename="Forms/OptionsWindow.ui" line="5568"/>
         <source>Obfuscate known unique identifiers in the registry</source>
         <translation>Samarkan pengenal unik yang diketahui di registry</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5566"/>
+        <location filename="Forms/OptionsWindow.ui" line="5464"/>
         <source>Don&apos;t allow sandboxed processes to see processes running outside any boxes</source>
         <translation>Jangan izinkan proses sandbox melihat proses yang berjalan di luar kotak mana pun</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4615"/>
+        <location filename="Forms/OptionsWindow.ui" line="4513"/>
         <source>Bind to Adapter IP</source>
         <translation>Ikat ke IP Adapter</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4553"/>
+        <location filename="Forms/OptionsWindow.ui" line="4451"/>
         <source>IPv6:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4636"/>
+        <location filename="Forms/OptionsWindow.ui" line="4534"/>
         <source>IPv4:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4546"/>
+        <location filename="Forms/OptionsWindow.ui" line="4444"/>
         <source>0000:0000:0000:0000:0000:0000:0000:0000</source>
         <translation></translation>
     </message>
@@ -12534,122 +12691,200 @@ Mode adaptif menghormati pengecualian taskbar. Perilaku maksimal/snapped tetap t
         <translation>Informasi label batas</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4515"/>
+        <location filename="Forms/OptionsWindow.ui" line="2996"/>
+        <source>&lt;b&gt;Leader programs:&lt;/b&gt; Main programs that control when the other sandboxed programs are terminated.&lt;br/&gt;&lt;b&gt;Lingering programs:&lt;/b&gt; Programs that can be terminated automatically after the other programs exit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3004"/>
+        <source>Leader programs:
+After Sandboxie detects a running leader, the last leader exiting terminates the remaining sandboxed programs.
+
+Lingering programs:
+Programs listed here can be terminated automatically after the other programs exit, subject to the cleanup options below.
+
+Overlapping roles:
+A program listed as both Leader and Lingering may also be terminated by ordinary lingering cleanup; neither role overrides the other.
+
+Program names:
+Leader and Lingering rules match executable names, ignoring case.
+
+Templates:
+Template entries show their source in parentheses and must be changed in the template.
+Hiding template entries does not disable their rules.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3020"/>
+        <source>About Leader and Lingering programs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3037"/>
+        <source>Leader and Lingering programs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3056"/>
+        <source>Show inherited Leader and Lingering entries. Hiding them does not disable their rules.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3069"/>
+        <source>When the last running leader program exits, Sandboxie terminates all remaining programs in the sandbox.&lt;br/&gt;The lingering cleanup options below do not prevent this.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3078"/>
+        <source>Lingering cleanup options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3084"/>
+        <source>Use linger leniency:
+During ordinary lingering cleanup, leniency can hold off cleanup for programs already running when the sandbox&apos;s cleanup monitor initializes and for programs started explicitly through Sandboxie.
+Startup protection records only one process per configured lingering executable name; it does not guarantee protection for every already-running instance.
+It also delays cleanup while a recently started program outside the Sandboxie installation folder is less than five seconds old.
+
+Delay cleanup while a sandboxed program has a visible window:
+Ordinary lingering cleanup waits while any sandboxed program has a visible window.
+
+Leader programs:
+These protections do not prevent termination after the last leader exits.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3095"/>
+        <source>About lingering cleanup options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3109"/>
+        <source>Use linger leniency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3114"/>
+        <source>Delay cleanup while a sandboxed program has a visible window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="4413"/>
         <source>Use in-process proxy relay threads instead of modifying the socket directly (resolves rare compatibility issues)</source>
         <translation>Gunakan thread relay proxy dalam proses, bukan mengubah soket langsung (mengatasi masalah kompatibilitas langka)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4622"/>
+        <location filename="Forms/OptionsWindow.ui" line="4520"/>
         <source>000.000.000.000</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5520"/>
+        <location filename="Forms/OptionsWindow.ui" line="5418"/>
         <source>Processes</source>
         <translation>Proses</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5630"/>
+        <location filename="Forms/OptionsWindow.ui" line="5528"/>
         <source>This option hides the registry path *\Software*\Microsoft\Windows\CurrentVersion\Uninstall\*, allowing software installed on the host to be reinstalled in the sandbox. However, it does not hide software-specific files and folders. If the installer still encounters issues, you will need to define custom WriteFilePath entries to hide the relevant files on disk.</source>
         <translation>Opsi ini menyembunyikan path registry *\Software*\Microsoft\Windows\CurrentVersion\Uninstall\*, sehingga perangkat lunak yang terpasang di host dapat diinstal ulang di sandbox. Namun, ini tidak menyembunyikan file dan folder khusus perangkat lunak. Jika penginstal masih mengalami masalah, Anda perlu mendefinisikan entri WriteFilePath khusus untuk menyembunyikan file terkait di disk.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5633"/>
+        <location filename="Forms/OptionsWindow.ui" line="5531"/>
         <source>Hide the host software&apos;s uninstall key (see tooltip)</source>
         <translation>Sembunyikan kunci uninstall perangkat lunak host (lihat tooltip)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5703"/>
+        <location filename="Forms/OptionsWindow.ui" line="5601"/>
         <source>Hide Network Adapter MAC Address</source>
         <translation>Sembunyikan Alamat MAC Adapter Jaringan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5853"/>
+        <location filename="Forms/OptionsWindow.ui" line="5751"/>
         <source>DNS Request Logging</source>
         <translation>Pencatatan Permintaan DNS</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5873"/>
+        <location filename="Forms/OptionsWindow.ui" line="5771"/>
         <source>Trace function hooking by SbieDll</source>
         <translation>Pelacakan pengait fungsi oleh SbieDll</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5967"/>
+        <location filename="Forms/OptionsWindow.ui" line="5865"/>
         <source>Syscall Trace (creates a lot of output)</source>
         <translation>Pelacakan Syscall (menghasilkan banyak output)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6069"/>
+        <location filename="Forms/OptionsWindow.ui" line="5967"/>
         <source>Debug Options</source>
         <translation>Opsi Debug</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6145"/>
+        <location filename="Forms/OptionsWindow.ui" line="6043"/>
         <source>Config Dump</source>
         <translation>Dump Konfigurasi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6176"/>
+        <location filename="Forms/OptionsWindow.ui" line="6074"/>
         <source>No Templates</source>
         <translation>Tanpa Templat</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6186"/>
+        <location filename="Forms/OptionsWindow.ui" line="6084"/>
         <source>No Global</source>
         <translation>Tanpa Global</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6196"/>
+        <location filename="Forms/OptionsWindow.ui" line="6094"/>
         <source>No Expand</source>
         <translation>Tanpa Ekspansi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6206"/>
+        <location filename="Forms/OptionsWindow.ui" line="6104"/>
         <source>Refresh</source>
         <translation>Segarkan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6251"/>
+        <location filename="Forms/OptionsWindow.ui" line="6149"/>
         <source>Templates</source>
         <translation>Template</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6387"/>
+        <location filename="Forms/OptionsWindow.ui" line="6285"/>
         <source>Open Template</source>
         <translation>Buka Template</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6475"/>
+        <location filename="Forms/OptionsWindow.ui" line="6373"/>
         <source>Accessibility</source>
         <translation>Aksesibilitas</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6495"/>
+        <location filename="Forms/OptionsWindow.ui" line="6393"/>
         <source>Screen Readers: JAWS, NVDA, Window-Eyes, System Access</source>
         <translation>Pembaca Layar: JAWS, NVDA, Window-Eyes, System Access</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6535"/>
+        <location filename="Forms/OptionsWindow.ui" line="6433"/>
         <source>The following settings enable the use of Sandboxie in combination with accessibility software.  Please note that some measure of Sandboxie protection is necessarily lost when these settings are in effect.</source>
         <translation>Pengaturan berikut memungkinkan penggunaan Sandboxie bersama perangkat lunak aksesibilitas. Harap dicatat bahwa beberapa perlindungan Sandboxie akan hilang saat pengaturan ini diaktifkan.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6588"/>
+        <location filename="Forms/OptionsWindow.ui" line="6486"/>
         <source>Edit ini Section</source>
         <translation>Edit Bagian ini</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6622"/>
+        <location filename="Forms/OptionsWindow.ui" line="6520"/>
         <source>Edit ini</source>
         <translation>Edit ini</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6648"/>
+        <location filename="Forms/OptionsWindow.ui" line="6546"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6725"/>
+        <location filename="Forms/OptionsWindow.ui" line="6623"/>
         <source>Save</source>
         <translation>Simpan</translation>
     </message>
@@ -12673,7 +12908,7 @@ Mode adaptif menghormati pengecualian taskbar. Perilaku maksimal/snapped tetap t
 <context>
     <name>QObject</name>
     <message>
-        <location filename="Views/SbieView.cpp" line="2135"/>
+        <location filename="Views/SbieView.cpp" line="2186"/>
         <source>Drive %1</source>
         <translation>Mengemudi %1</translation>
     </message>
@@ -13042,7 +13277,7 @@ Perhatikan apa yang dibagikan: berkas yang ditulis saat pengujian masuk ke sandb
         <translation>Menghentikan semua proses dalam sandbox. Pekerjaan yang belum disimpan di program-program itu hilang, itulah sebabnya pengguna diminta konfirmasi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="326"/>
+        <location filename="Mcp/McpOperate.cpp" line="357"/>
         <source>Run a program inside a sandbox</source>
         <translation>Jalankan program di dalam sandbox</translation>
     </message>
@@ -13050,41 +13285,55 @@ Perhatikan apa yang dibagikan: berkas yang ditulis saat pengujian masuk ke sandb
         <location filename="Mcp/McpOperate.cpp" line="327"/>
         <source>Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
 
-This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
+This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</source>
-        <translation>Menjalankan perintah di dalam sandbox, dengan hak istimewa yang dimiliki Sandboxie-Plus sendiri — tidak pernah dinaikkan. Pengguna melihat baris perintah persis seperti yang diberikan dan harus mengonfirmasinya sebelum apa pun berjalan, jadi tulis perintah yang benar-benar Anda maksud: tidak diringkas atau ditulis ulang.
+        <oldsource>Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
+
+This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
+
+The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</oldsource>
+        <translation type="unfinished">Menjalankan perintah di dalam sandbox, dengan hak istimewa yang dimiliki Sandboxie-Plus sendiri — tidak pernah dinaikkan. Pengguna melihat baris perintah persis seperti yang diberikan dan harus mengonfirmasinya sebelum apa pun berjalan, jadi tulis perintah yang benar-benar Anda maksud: tidak diringkas atau ditulis ulang.
 
 Inilah cara perbaikan diuji, bukan sekadar dijelaskan — jalankan program yang gagal tadi, lalu baca trace_query dan box_diagnostics untuk melihat apakah masih gagal. Panggilan kembali begitu program dimulai: tidak menunggunya keluar dan tidak menangkap keluaran, jadi ambil pid dari box_processes.
 
 Pengaturan yang berlaku adalah pengaturan sandbox SAAT INI. Perubahan yang baru di-stage dengan shadow_set belum berlaku di sini — salinan uji berbagi root berkas sandbox asli, sehingga program yang dijalankan terhadapnya berjalan di sandbox asli dengan pengaturan asli. Untuk menguji perubahan konfigurasi dengan menjalankan sesuatu, terapkan dulu dengan shadow_commit, atau tulis langsung dengan box_apply_changes.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="346"/>
+        <location filename="Mcp/McpOperate.cpp" line="342"/>
+        <source>Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
+
+This is how a fix gets tested rather than described - start the program that was failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
+
+The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpOperate.cpp" line="360"/>
         <source>Create a sandbox</source>
         <translation>Buat sandbox</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="347"/>
+        <location filename="Mcp/McpOperate.cpp" line="361"/>
         <source>Creates a new, empty sandbox with default settings. The user is asked first. Settings can then be applied with box_apply_changes.</source>
         <translation>Membuat sandbox baru yang kosong dengan pengaturan default. Pengguna ditanya terlebih dahulu. Pengaturan kemudian dapat diterapkan dengan box_apply_changes.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="349"/>
+        <location filename="Mcp/McpOperate.cpp" line="363"/>
         <source>Name for the new sandbox. Letters, digits and underscores.</source>
         <translation>Nama untuk sandbox baru. Huruf, angka, dan garis bawah.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="374"/>
-        <location filename="Mcp/McpOperate.cpp" line="493"/>
-        <location filename="Mcp/McpOperate.cpp" line="503"/>
-        <location filename="Mcp/McpOperate.cpp" line="538"/>
-        <location filename="Mcp/McpOperate.cpp" line="559"/>
-        <location filename="Mcp/McpOperate.cpp" line="671"/>
-        <location filename="Mcp/McpOperate.cpp" line="690"/>
-        <location filename="Mcp/McpOperate.cpp" line="742"/>
-        <location filename="Mcp/McpOperate.cpp" line="794"/>
-        <location filename="Mcp/McpOperate.cpp" line="897"/>
+        <location filename="Mcp/McpOperate.cpp" line="388"/>
+        <location filename="Mcp/McpOperate.cpp" line="507"/>
+        <location filename="Mcp/McpOperate.cpp" line="517"/>
+        <location filename="Mcp/McpOperate.cpp" line="552"/>
+        <location filename="Mcp/McpOperate.cpp" line="573"/>
+        <location filename="Mcp/McpOperate.cpp" line="685"/>
+        <location filename="Mcp/McpOperate.cpp" line="704"/>
+        <location filename="Mcp/McpOperate.cpp" line="756"/>
+        <location filename="Mcp/McpOperate.cpp" line="808"/>
+        <location filename="Mcp/McpOperate.cpp" line="911"/>
         <location filename="Mcp/McpReport.cpp" line="468"/>
         <location filename="Mcp/McpReport.cpp" line="619"/>
         <location filename="Mcp/McpTools.cpp" line="1257"/>
@@ -13092,27 +13341,27 @@ Pengaturan yang berlaku adalah pengaturan sandbox SAAT INI. Perubahan yang baru 
         <translation>Tidak ada sandbox bernama &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="399"/>
+        <location filename="Mcp/McpOperate.cpp" line="413"/>
         <source>  ok</source>
         <translation>  ok</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="399"/>
+        <location filename="Mcp/McpOperate.cpp" line="413"/>
         <source>  NOT A KNOWN SETTING</source>
         <translation>  BUKAN PENGATURAN YANG DIKENAL</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="401"/>
+        <location filename="Mcp/McpOperate.cpp" line="415"/>
         <source>  (superseded by %1)</source>
         <translation>  (digantikan oleh %1)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="403"/>
+        <location filename="Mcp/McpOperate.cpp" line="417"/>
         <source>  (removed in %1)</source>
         <translation>  (dihapus pada %1)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="414"/>
+        <location filename="Mcp/McpOperate.cpp" line="428"/>
         <source>
 The settings reference could not be loaded, so none of this was verified.
 </source>
@@ -13121,7 +13370,7 @@ Referensi pengaturan tidak dapat dimuat, jadi tidak ada yang diverifikasi.
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="416"/>
+        <location filename="Mcp/McpOperate.cpp" line="430"/>
         <source>
 %1 of these are not settings Sandboxie recognises. Fix them before proposing the change - an unknown name is ignored silently rather than reported, so it would look like a fix that did nothing.
 </source>
@@ -13130,110 +13379,110 @@ Referensi pengaturan tidak dapat dimuat, jadi tidak ada yang diverifikasi.
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="445"/>
+        <location filename="Mcp/McpOperate.cpp" line="459"/>
         <source>The user declined, so nothing was changed. Do not ask again with the same change set - explain what you wanted to do and why, and let them decide.</source>
         <translation>Pengguna menolak, jadi tidak ada yang diubah. Jangan bertanya lagi dengan kumpulan perubahan yang sama — jelaskan apa yang ingin Anda lakukan dan mengapa, lalu biarkan mereka memutuskan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="473"/>
+        <location filename="Mcp/McpOperate.cpp" line="487"/>
         <source>%1 of %2 changes written to %3.</source>
         <translation>%1 dari %2 perubahan ditulis ke %3.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="476"/>
+        <location filename="Mcp/McpOperate.cpp" line="490"/>
         <source>
 These could not be written: %1</source>
         <translation>
 Ini tidak dapat ditulis: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="510"/>
+        <location filename="Mcp/McpOperate.cpp" line="524"/>
         <source>Already testing against %1. Use shadow_set to change it.</source>
         <translation>Sedang menguji terhadap %1. Gunakan shadow_set untuk mengubahnya.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="516"/>
+        <location filename="Mcp/McpOperate.cpp" line="530"/>
         <source>The test copy could not be created.</source>
         <translation>Salinan uji tidak dapat dibuat.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="522"/>
+        <location filename="Mcp/McpOperate.cpp" line="536"/>
         <source>Testing against %1, a disposable copy of the configuration of %2 that shares its real file set. Change it with shadow_set. Remember that files written while testing land in the real sandbox - only the configuration is disposable.</source>
         <translation>Menguji terhadap %1, salinan sekali pakai konfigurasi %2 yang berbagi kumpulan berkas aslinya. Ubah dengan shadow_set. Ingat bahwa berkas yang ditulis saat pengujian masuk ke sandbox asli — hanya konfigurasi yang sekali pakai.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="542"/>
+        <location filename="Mcp/McpOperate.cpp" line="556"/>
         <source>There is no test copy for &apos;%1&apos; yet. Call shadow_begin first.</source>
         <translation>Belum ada salinan uji untuk &apos;%1&apos;. Panggil shadow_begin terlebih dahulu.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="547"/>
-        <location filename="Mcp/McpOperate.cpp" line="568"/>
+        <location filename="Mcp/McpOperate.cpp" line="561"/>
+        <location filename="Mcp/McpOperate.cpp" line="582"/>
         <source>The test copy %1 has gone.</source>
         <translation>Salinan uji %1 sudah hilang.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="563"/>
+        <location filename="Mcp/McpOperate.cpp" line="577"/>
         <source>There is no test copy for &apos;%1&apos;. Nothing to keep.</source>
         <translation>Tidak ada salinan uji untuk &apos;%1&apos;. Tidak ada yang disimpan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="636"/>
+        <location filename="Mcp/McpOperate.cpp" line="650"/>
         <source>The test copy is identical to %1, so there is nothing to keep. Discarding it would have the same effect.</source>
         <translation>Salinan uji identik dengan %1, jadi tidak ada yang disimpan. Membuangnya akan berpengaruh sama.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="648"/>
+        <location filename="Mcp/McpOperate.cpp" line="662"/>
         <source>(the agent gave no reason)</source>
         <translation>(agent tidak memberikan alasan)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="651"/>
+        <location filename="Mcp/McpOperate.cpp" line="665"/>
         <source>The user declined. The test copy is still there, and %1 is unchanged - call shadow_discard to clean up.</source>
         <translation>Pengguna menolak. Salinan uji masih ada, dan %1 tidak berubah — panggil shadow_discard untuk membersihkannya.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="658"/>
+        <location filename="Mcp/McpOperate.cpp" line="672"/>
         <source>The changes could not be copied back.</source>
         <translation>Perubahan tidak dapat disalin kembali.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="663"/>
+        <location filename="Mcp/McpOperate.cpp" line="677"/>
         <source>%1 change(s) applied to %2.</source>
         <translation>%1 perubahan diterapkan pada %2.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="674"/>
+        <location filename="Mcp/McpOperate.cpp" line="688"/>
         <source>There was no test copy for &apos;%1&apos;.</source>
         <translation>Tidak ada salinan uji untuk &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="681"/>
+        <location filename="Mcp/McpOperate.cpp" line="695"/>
         <source>The test copy is gone and %1 was never changed. Note that any files the test wrote are still in the sandbox - discarding only undoes configuration.</source>
         <translation>Salinan uji sudah hilang dan %1 tidak pernah diubah. Perhatikan bahwa berkas apa pun yang ditulis saat pengujian masih ada di sandbox — pembatalan hanya membatalkan konfigurasi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="697"/>
+        <location filename="Mcp/McpOperate.cpp" line="711"/>
         <source>&apos;%1&apos; holds no content, so there is nothing to snapshot. Note that an encrypted or image-backed sandbox also looks empty while it is not mounted - if this one is, it has to be opened first.</source>
         <translation>&apos;%1&apos; tidak berisi apa pun, jadi tidak ada yang di-snapshot. Perhatikan bahwa sandbox terenkripsi atau berbasis citra juga tampak kosong saat belum dipasang — jika demikian, sandbox itu harus dibuka terlebih dahulu.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="702"/>
+        <location filename="Mcp/McpOperate.cpp" line="716"/>
         <source>&apos;%1&apos; is a RAM-disk sandbox: its contents are discarded when it is unmounted or the machine restarts, so a snapshot would protect nothing.</source>
         <translation>&apos;%1&apos; adalah sandbox RAM-disk: isinya dibuang saat dilepas atau komputer dinyalakan ulang, jadi snapshot tidak akan melindungi apa pun.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="706"/>
+        <location filename="Mcp/McpOperate.cpp" line="720"/>
         <source>Something is still running in &apos;%1&apos;. Snapshots require the sandbox to be idle - ask the user to close its programs, or use box_terminate, and then try again.</source>
         <translation>Masih ada yang berjalan di &apos;%1&apos;. Snapshot memerlukan sandbox dalam keadaan kosong — minta pengguna menutup program-programnya, atau gunakan box_terminate, lalu coba lagi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="713"/>
+        <location filename="Mcp/McpOperate.cpp" line="727"/>
         <source>Confirm snapshot</source>
         <translation>Konfirmasi snapshot</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="714"/>
+        <location filename="Mcp/McpOperate.cpp" line="728"/>
         <source>Take a snapshot of sandbox %1, so its files and registry can be rolled back later.
 
 This is quick and does not copy the sandbox. It does mean the sandbox cannot shrink until the snapshot is merged or deleted.</source>
@@ -13242,42 +13491,42 @@ This is quick and does not copy the sandbox. It does mean the sandbox cannot shr
 Ini cepat dan tidak menyalin sandbox. Ini berarti sandbox tidak dapat menyusut sampai snapshot digabungkan atau dihapus.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="717"/>
+        <location filename="Mcp/McpOperate.cpp" line="731"/>
         <source>Take Snapshot</source>
         <translation>Ambil Snapshot</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="718"/>
+        <location filename="Mcp/McpOperate.cpp" line="732"/>
         <source>The user declined; no snapshot was taken.</source>
         <translation>Pengguna menolak; tidak ada snapshot yang diambil.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="721"/>
+        <location filename="Mcp/McpOperate.cpp" line="735"/>
         <source>Before AI agent changes</source>
         <translation>Sebelum perubahan AI agent</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="722"/>
+        <location filename="Mcp/McpOperate.cpp" line="736"/>
         <source>Taking a snapshot of %1</source>
         <translation>Mengambil snapshot %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="724"/>
+        <location filename="Mcp/McpOperate.cpp" line="738"/>
         <source>The snapshot failed: %1</source>
         <translation>Snapshot gagal: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="733"/>
+        <location filename="Mcp/McpOperate.cpp" line="747"/>
         <source>Snapshot taken for %1. File and registry changes from here on can be undone with snapshot_rollback.</source>
         <translation>Snapshot diambil untuk %1. Perubahan berkas dan registri sejak sekarang dapat dibatalkan dengan snapshot_rollback.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="747"/>
+        <location filename="Mcp/McpOperate.cpp" line="761"/>
         <source>&apos;%1&apos; has no snapshot to roll back to.</source>
         <translation>&apos;%1&apos; tidak memiliki snapshot untuk dikembalikan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="754"/>
+        <location filename="Mcp/McpOperate.cpp" line="768"/>
         <source>Roll sandbox %1 back to its snapshot.
 
 Every file and registry change made in the sandbox since the snapshot will be discarded. This cannot be undone.</source>
@@ -13286,7 +13535,7 @@ Every file and registry change made in the sandbox since the snapshot will be di
 Setiap perubahan berkas dan registri di sandbox sejak snapshot akan dibuang. Ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="760"/>
+        <location filename="Mcp/McpOperate.cpp" line="774"/>
         <source>
 
 %1 program(s) are running in the sandbox and will be terminated first. Unsaved work in them will be lost.</source>
@@ -13295,52 +13544,52 @@ Setiap perubahan berkas dan registri di sandbox sejak snapshot akan dibuang. Ini
 %1 program sedang berjalan di sandbox dan akan dihentikan terlebih dahulu. Pekerjaan yang belum disimpan akan hilang.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="764"/>
+        <location filename="Mcp/McpOperate.cpp" line="778"/>
         <source>Confirm rollback</source>
         <translation>Konfirmasi pengembalian</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="765"/>
+        <location filename="Mcp/McpOperate.cpp" line="779"/>
         <source>Roll Back and Discard Changes</source>
         <translation>Kembalikan dan Buang Perubahan</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="766"/>
+        <location filename="Mcp/McpOperate.cpp" line="780"/>
         <source>The user declined; nothing was rolled back.</source>
         <translation>Pengguna menolak; tidak ada yang dikembalikan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="772"/>
+        <location filename="Mcp/McpOperate.cpp" line="786"/>
         <source>The sandbox could not be stopped, so nothing was rolled back: %1</source>
         <translation>Sandbox tidak dapat dihentikan, jadi tidak ada yang dikembalikan: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="778"/>
+        <location filename="Mcp/McpOperate.cpp" line="792"/>
         <source>Rolling %1 back</source>
         <translation>Mengembalikan %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="780"/>
+        <location filename="Mcp/McpOperate.cpp" line="794"/>
         <source>The rollback failed: %1</source>
         <translation>Pengembalian gagal: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="786"/>
+        <location filename="Mcp/McpOperate.cpp" line="800"/>
         <source>%1 was rolled back to its snapshot.</source>
         <translation>%1 dikembalikan ke snapshot-nya.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="798"/>
+        <location filename="Mcp/McpOperate.cpp" line="812"/>
         <source>Nothing is running in %1.</source>
         <translation>Tidak ada yang berjalan di %1.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="803"/>
+        <location filename="Mcp/McpOperate.cpp" line="817"/>
         <source>Confirm terminate</source>
         <translation>Konfirmasi penghentian</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="804"/>
+        <location filename="Mcp/McpOperate.cpp" line="818"/>
         <source>Terminate %1 program(s) running in sandbox %2.
 
 Unsaved work in them will be lost.</source>
@@ -13349,27 +13598,27 @@ Unsaved work in them will be lost.</source>
 Pekerjaan yang belum disimpan akan hilang.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="806"/>
+        <location filename="Mcp/McpOperate.cpp" line="820"/>
         <source>Terminate Them</source>
         <translation>Hentikan</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="807"/>
+        <location filename="Mcp/McpOperate.cpp" line="821"/>
         <source>The user declined; nothing was terminated.</source>
         <translation>Pengguna menolak; tidak ada yang dihentikan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="812"/>
+        <location filename="Mcp/McpOperate.cpp" line="826"/>
         <source>Terminating failed: %1</source>
         <translation>Penghentian gagal: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="814"/>
+        <location filename="Mcp/McpOperate.cpp" line="828"/>
         <source>%1 program(s) in %2 were terminated.</source>
         <translation>%1 program di %2 telah dihentikan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="822"/>
+        <location filename="Mcp/McpOperate.cpp" line="836"/>
         <location filename="Mcp/McpTools.cpp" line="607"/>
         <location filename="Mcp/McpTools.cpp" line="843"/>
         <location filename="Mcp/McpTools.cpp" line="906"/>
@@ -13377,72 +13626,72 @@ Pekerjaan yang belum disimpan akan hilang.</translation>
         <translation>Argumen &apos;box&apos; wajib diisi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="826"/>
+        <location filename="Mcp/McpOperate.cpp" line="840"/>
         <source>&apos;%1&apos; is not a usable sandbox name. Use letters, digits and underscores.</source>
         <translation>&apos;%1&apos; bukan nama sandbox yang dapat dipakai. Gunakan huruf, angka, dan garis bawah.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="830"/>
+        <location filename="Mcp/McpOperate.cpp" line="844"/>
         <source>A sandbox called &apos;%1&apos; already exists.</source>
         <translation>Sandbox bernama &apos;%1&apos; sudah ada.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="835"/>
+        <location filename="Mcp/McpOperate.cpp" line="849"/>
         <source>Confirm new sandbox</source>
         <translation>Konfirmasi sandbox baru</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="836"/>
+        <location filename="Mcp/McpOperate.cpp" line="850"/>
         <source>Create a new sandbox called %1, with default settings.</source>
         <translation>Buat sandbox baru bernama %1 dengan pengaturan default.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="837"/>
+        <location filename="Mcp/McpOperate.cpp" line="851"/>
         <source>Create It</source>
         <translation>Buat</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="838"/>
+        <location filename="Mcp/McpOperate.cpp" line="852"/>
         <source>The user declined; no sandbox was created.</source>
         <translation>Pengguna menolak; tidak ada sandbox yang dibuat.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="843"/>
+        <location filename="Mcp/McpOperate.cpp" line="857"/>
         <source>The sandbox could not be created: %1</source>
         <translation>Sandbox tidak dapat dibuat: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="848"/>
+        <location filename="Mcp/McpOperate.cpp" line="862"/>
         <source>Sandbox %1 was created with default settings. Use box_apply_changes to configure it.</source>
         <translation>Sandbox %1 dibuat dengan pengaturan default. Gunakan box_apply_changes untuk mengonfigurasinya.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="876"/>
+        <location filename="Mcp/McpOperate.cpp" line="890"/>
         <source>The &apos;command&apos; argument is required.</source>
         <translation>Argumen &apos;command&apos; wajib diisi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="880"/>
+        <location filename="Mcp/McpOperate.cpp" line="894"/>
         <source>That command line is %1 characters, and the confirmation can only honestly show up to %2. Write a shorter command, or put the work in a script file and run that.</source>
         <translation>Baris perintah itu terdiri dari %1 karakter, dan konfirmasi hanya dapat menampilkan hingga %2. Tulis perintah yang lebih pendek, atau letakkan pekerjaan itu dalam berkas skrip lalu jalankan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="887"/>
+        <location filename="Mcp/McpOperate.cpp" line="901"/>
         <source>That command line contains a line break or a control character. It has to be a single plain line, because the user is shown it as one and has to be able to read exactly what they are approving.</source>
         <translation>Baris perintah itu mengandung baris baru atau karakter kontrol. Harus satu baris biasa, karena pengguna melihatnya sebagai satu baris dan harus dapat membaca persis apa yang mereka setujui.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="893"/>
+        <location filename="Mcp/McpOperate.cpp" line="907"/>
         <source>The working directory has to be a single line.</source>
         <translation>Direktori kerja harus satu baris.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="911"/>
+        <location filename="Mcp/McpOperate.cpp" line="925"/>
         <source>&apos;%1&apos; is a test copy, which is a copy of a sandbox&apos;s configuration and not a sandbox a program can run in - it shares the real sandbox&apos;s files, so anything started against it would run in the real sandbox with the real settings. Apply the change with shadow_commit first, then run against the sandbox itself.</source>
         <translation>&apos;%1&apos; adalah salinan uji, yaitu salinan konfigurasi sandbox dan bukan sandbox tempat program dapat dijalankan — ia berbagi berkas sandbox asli, jadi apa pun yang dijalankan terhadapnya akan berjalan di sandbox asli dengan pengaturan asli. Terapkan perubahan dengan shadow_commit terlebih dahulu, lalu jalankan terhadap sandbox itu sendiri.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="927"/>
+        <location filename="Mcp/McpOperate.cpp" line="941"/>
         <source>Run this command inside %1:
 
     %2</source>
@@ -13451,7 +13700,7 @@ Pekerjaan yang belum disimpan akan hilang.</translation>
     %2</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="929"/>
+        <location filename="Mcp/McpOperate.cpp" line="943"/>
         <source>
 
 Working directory:
@@ -13462,7 +13711,7 @@ Direktori kerja:
     %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="931"/>
+        <location filename="Mcp/McpOperate.cpp" line="945"/>
         <source>
 
 Its reason, in its own words:
@@ -13473,7 +13722,7 @@ Alasannya, dengan kata-katanya sendiri:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="932"/>
+        <location filename="Mcp/McpOperate.cpp" line="946"/>
         <source>
 
 It runs sandboxed and with your normal privileges, not as administrator - but the command above is the agent&apos;s choice, so read it before agreeing.</source>
@@ -13482,37 +13731,46 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
 Program berjalan di sandbox dengan hak istimewa normal Anda, bukan sebagai administrator — tetapi perintah di atas adalah pilihan agent, jadi bacalah sebelum menyetujui.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="935"/>
+        <location filename="Mcp/McpOperate.cpp" line="949"/>
         <source>Confirm running a program</source>
         <translation>Konfirmasi menjalankan program</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="936"/>
+        <location filename="Mcp/McpOperate.cpp" line="950"/>
         <source>Run It</source>
         <translation>Jalankan</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="937"/>
+        <location filename="Mcp/McpOperate.cpp" line="951"/>
         <source>The user declined; nothing was started.</source>
         <translation>Pengguna menolak; tidak ada yang dijalankan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="944"/>
+        <location filename="Mcp/McpOperate.cpp" line="958"/>
         <source>The program could not be started: %1</source>
         <translation>Program tidak dapat dijalankan: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="957"/>
-        <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
-        <translation>Dijalankan di %1. PID tidak dilaporkan karena program dimulai melalui peluncur Sandboxie, yang langsung keluar — PID-nya bukan PID program itu. Panggil box_processes pada %2 untuk mendapatkan PID asli dan memastikan program masih berjalan, serta trace_query atau box_diagnostics untuk melihat apa yang dilakukannya. Tidak ada yang ditunggu dan tidak ada keluaran yang ditangkap.</translation>
+        <location filename="Mcp/McpOperate.cpp" line="973"/>
+        <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no output is captured.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="972"/>
+        <location filename="Mcp/McpOperate.cpp" line="980"/>
+        <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
+        <translation type="vanished">Dijalankan di %1. PID tidak dilaporkan karena program dimulai melalui peluncur Sandboxie, yang langsung keluar — PID-nya bukan PID program itu. Panggil box_processes pada %2 untuk mendapatkan PID asli dan memastikan program masih berjalan, serta trace_query atau box_diagnostics untuk melihat apa yang dilakukannya. Tidak ada yang ditunggu dan tidak ada keluaran yang ditangkap.</translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpOperate.cpp" line="992"/>
         <source>Sandboxie is not running, so nothing can be changed.</source>
         <translation>Sandboxie tidak berjalan, jadi tidak ada yang dapat diubah.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpOperate.cpp" line="987"/>
+        <location filename="Mcp/McpOperate.cpp" line="1007"/>
         <location filename="Mcp/McpReport.cpp" line="685"/>
         <location filename="Mcp/McpTools.cpp" line="1358"/>
         <source>Tool &apos;%1&apos; is not implemented.</source>
@@ -13883,17 +14141,17 @@ Tidak ada yang dikirim dengan membukanya — Anda tetap harus menekan tombol di 
         <translation>Sandboxie tidak berjalan.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="697"/>
+        <location filename="Mcp/McpServer.cpp" line="704"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
         <translation>Kode enam digit yang ditampilkan Sandboxie-Plus. Hilangkan pada panggilan pertama dan Sandboxie-Plus akan menampilkannya; lalu minta pengguna membacakannya kepada Anda.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="712"/>
+        <location filename="Mcp/McpServer.cpp" line="719"/>
         <source>Connect to Sandboxie-Plus</source>
         <translation>Hubungkan ke Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="713"/>
+        <location filename="Mcp/McpServer.cpp" line="720"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
@@ -14595,27 +14853,27 @@ Cara memastikan berhasil:
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="SandMan.cpp" line="5702"/>
+        <location filename="SandMan.cpp" line="5804"/>
         <source>OK</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5703"/>
+        <location filename="SandMan.cpp" line="5805"/>
         <source>Apply</source>
         <translation>Terapkan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5704"/>
+        <location filename="SandMan.cpp" line="5806"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5705"/>
+        <location filename="SandMan.cpp" line="5807"/>
         <source>&amp;Yes</source>
         <translation>&amp;Ya</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5706"/>
+        <location filename="SandMan.cpp" line="5808"/>
         <source>&amp;No</source>
         <translation>&amp;Tidak</translation>
     </message>
@@ -14878,47 +15136,47 @@ Cara memastikan berhasil:
         <translation>Tampilkan notifikasi tray saat operasi kotak otomatis dimulai</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1360"/>
+        <location filename="Forms/SettingsWindow.ui" line="1367"/>
         <source>* a partially checked checkbox will leave the behavior to be determined by the view mode.</source>
         <translation>* kotak centang yang dicentang sebagian akan membiarkan perilaku ditentukan oleh mode tampilan.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2522"/>
+        <location filename="Forms/SettingsWindow.ui" line="2529"/>
         <source>Advanced Config</source>
         <translation>Konfigurasi Lanjutan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2642"/>
+        <location filename="Forms/SettingsWindow.ui" line="2649"/>
         <source>Activate Kernel Mode Object Filtering</source>
         <translation>Aktifkan Pemfilteran Objek Mode Kernel</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2662"/>
+        <location filename="Forms/SettingsWindow.ui" line="2669"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;file system root&lt;/a&gt;: </source>
         <translation>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;root sistem berkas&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2929"/>
+        <location filename="Forms/SettingsWindow.ui" line="2936"/>
         <source>Clear password when main window becomes hidden</source>
         <translation>Hapus kata sandi ketika jendela utama tersembunyi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2739"/>
+        <location filename="Forms/SettingsWindow.ui" line="2746"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc root&lt;/a&gt;: </source>
         <translation>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;root ipc&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2595"/>
+        <location filename="Forms/SettingsWindow.ui" line="2602"/>
         <source>Sandbox default</source>
         <translation>Sandbox default</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2962"/>
+        <location filename="Forms/SettingsWindow.ui" line="2969"/>
         <source>Config protection</source>
         <translation>Perlindungan konfigurasi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2761"/>
+        <location filename="Forms/SettingsWindow.ui" line="2768"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -14994,30 +15252,30 @@ Cara memastikan berhasil:
         <translation>Sembunyikan proses milik Sandboxie dari daftar tugas</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1323"/>
-        <location filename="Forms/SettingsWindow.ui" line="1373"/>
+        <location filename="Forms/SettingsWindow.ui" line="1330"/>
+        <location filename="Forms/SettingsWindow.ui" line="1380"/>
         <source>Interface Options</source>
         <oldsource>Display Options</oldsource>
         <translation>Opsi Antarmuka</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1414"/>
+        <location filename="Forms/SettingsWindow.ui" line="1421"/>
         <source>Ini Editor Font</source>
         <translation>Font Editor Ini</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="545"/>
-        <location filename="Forms/SettingsWindow.ui" line="1503"/>
+        <location filename="Forms/SettingsWindow.ui" line="1510"/>
         <source>Graphic Options</source>
         <translation>Opsi Grafik</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1446"/>
+        <location filename="Forms/SettingsWindow.ui" line="1453"/>
         <source>Select font</source>
         <translation>Pilih font</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1456"/>
+        <location filename="Forms/SettingsWindow.ui" line="1463"/>
         <source>Reset font</source>
         <translation>Atur ulang font</translation>
     </message>
@@ -15026,143 +15284,143 @@ Cara memastikan berhasil:
         <translation type="vanished">Opsi Ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1549"/>
-        <location filename="Forms/SettingsWindow.ui" line="1612"/>
+        <location filename="Forms/SettingsWindow.ui" line="1556"/>
+        <location filename="Forms/SettingsWindow.ui" line="1619"/>
         <source>#</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1401"/>
+        <location filename="Forms/SettingsWindow.ui" line="1408"/>
         <source>External Ini Editor</source>
         <translation>Editor Ini Eksternal</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1819"/>
+        <location filename="Forms/SettingsWindow.ui" line="1826"/>
         <source>Add-Ons Manager</source>
         <translation>Pengelola Add-On</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1829"/>
+        <location filename="Forms/SettingsWindow.ui" line="1836"/>
         <source>Optional Add-Ons</source>
         <translation>Add-On Opsional</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1837"/>
+        <location filename="Forms/SettingsWindow.ui" line="1844"/>
         <source>Sandboxie-Plus offers numerous options and supports a wide range of extensions. On this page, you can configure the integration of add-ons, plugins, and other third-party components. Optional components can be downloaded from the web, and certain installations may require administrative privileges.</source>
         <translation>Sandboxie-Plus menawarkan berbagai opsi dan mendukung berbagai ekstensi. Di halaman ini, Anda dapat mengkonfigurasi integrasi add-on, plugin, dan komponen pihak ketiga lainnya. Komponen opsional dapat diunduh dari web, dan beberapa instalasi mungkin memerlukan hak akses administrator.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1873"/>
+        <location filename="Forms/SettingsWindow.ui" line="1880"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1878"/>
+        <location filename="Forms/SettingsWindow.ui" line="1885"/>
         <source>Version</source>
         <translation>Versi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1883"/>
+        <location filename="Forms/SettingsWindow.ui" line="1890"/>
         <source>Description</source>
         <translation>Deskripsi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1891"/>
+        <location filename="Forms/SettingsWindow.ui" line="1898"/>
         <source>&lt;a href=&quot;sbie://addons&quot;&gt;update add-on list now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://addons&quot;&gt;perbarui daftar add-on sekarang&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1901"/>
+        <location filename="Forms/SettingsWindow.ui" line="1908"/>
         <source>Install</source>
         <translation>Instal</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1911"/>
+        <location filename="Forms/SettingsWindow.ui" line="1918"/>
         <source>Add-On Configuration</source>
         <translation>Konfigurasi Add-On</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1919"/>
+        <location filename="Forms/SettingsWindow.ui" line="1926"/>
         <source>Enable Ram Disk creation</source>
         <translation>Aktifkan pembuatan Disk RAM</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1926"/>
+        <location filename="Forms/SettingsWindow.ui" line="1933"/>
         <source>kilobytes</source>
         <translation>kilobyte</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1979"/>
+        <location filename="Forms/SettingsWindow.ui" line="1986"/>
         <source>Disk Image Support</source>
         <translation>Dukungan Image Disk</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1996"/>
+        <location filename="Forms/SettingsWindow.ui" line="2003"/>
         <source>RAM Limit</source>
         <translation>Batas RAM</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1963"/>
+        <location filename="Forms/SettingsWindow.ui" line="1970"/>
         <source>&lt;a href=&quot;addon://ImDisk&quot;&gt;Install ImDisk&lt;/a&gt; driver to enable Ram Disk and Disk Image support.</source>
         <translation>&lt;a href=&quot;addon://ImDisk&quot;&gt;Instal ImDisk&lt;/a&gt; driver untuk mengaktifkan dukungan Disk RAM dan Image Disk.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2049"/>
+        <location filename="Forms/SettingsWindow.ui" line="2056"/>
         <source>Sandboxie Support</source>
         <translation>Dukungan Sandboxie</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2138"/>
+        <location filename="Forms/SettingsWindow.ui" line="2145"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <translation>Sertifikat pendukung ini telah kedaluwarsa, silakan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;dapatkan sertifikat yang diperbarui&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2205"/>
+        <location filename="Forms/SettingsWindow.ui" line="2212"/>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
         <translation>Pendukung proyek Sandboxie-Plus dapat menerima &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;sertifikat pendukung&lt;/a&gt;. Ini seperti kunci lisensi tetapi untuk orang-orang hebat yang menggunakan perangkat lunak sumber terbuka. :-)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2086"/>
+        <location filename="Forms/SettingsWindow.ui" line="2093"/>
         <source>Get</source>
         <translation>Dapatkan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2228"/>
+        <location filename="Forms/SettingsWindow.ui" line="2235"/>
         <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
         <translation>Ambil/Tingkatkan/Perbarui sertifikat menggunakan Nomor Seri</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2173"/>
+        <location filename="Forms/SettingsWindow.ui" line="2180"/>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
         <translation>Menjaga Sandboxie tetap up to date dengan rilis berkelanjutan Windows dan kompatibel dengan semua browser web adalah upaya yang tak ada habisnya. Anda dapat mendukung pengembangan dengan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;berkontribusi langsung ke proyek&lt;/a&gt;, menunjukkan dukungan Anda dengan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;membeli sertifikat pendukung&lt;/a&gt;, menjadi patron dengan &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;berlangganan di Patreon&lt;/a&gt;, atau melalui &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;donasi PayPal&lt;/a&gt;.&lt;br /&gt;Dukungan Anda memainkan peran vital dalam kemajuan dan pemeliharaan Sandboxie.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2072"/>
+        <location filename="Forms/SettingsWindow.ui" line="2079"/>
         <source>SBIE_-_____-_____-_____-_____</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2238"/>
+        <location filename="Forms/SettingsWindow.ui" line="2245"/>
         <source>Eval Cert</source>
         <translation>Evaluasi Sertifikat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2334"/>
+        <location filename="Forms/SettingsWindow.ui" line="2341"/>
         <source>Update Settings</source>
         <translation>Pengaturan Pembaruan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2491"/>
+        <location filename="Forms/SettingsWindow.ui" line="2498"/>
         <source>Update Check Interval</source>
         <translation>Interval Pemeriksaan Pembaruan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2540"/>
+        <location filename="Forms/SettingsWindow.ui" line="2547"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registry root&lt;/a&gt;: </source>
         <translation>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;root registri&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2732"/>
+        <location filename="Forms/SettingsWindow.ui" line="2739"/>
         <source>Sandboxing features</source>
         <translation>Fitur Sandboxing</translation>
     </message>
@@ -15171,43 +15429,43 @@ Cara memastikan berhasil:
         <translation type="vanished">Preset Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2804"/>
+        <location filename="Forms/SettingsWindow.ui" line="2811"/>
         <source>Change Password</source>
         <translation>Ubah Kata Sandi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2831"/>
+        <location filename="Forms/SettingsWindow.ui" line="2838"/>
         <source>Password must be entered in order to make changes</source>
         <translation>Kata sandi harus dimasukkan untuk melakukan perubahan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2811"/>
+        <location filename="Forms/SettingsWindow.ui" line="2818"/>
         <source>Only Administrator user accounts can make changes</source>
         <translation>Hanya akun pengguna Administrator yang dapat membuat perubahan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2936"/>
+        <location filename="Forms/SettingsWindow.ui" line="2943"/>
         <source>Watch Sandboxie.ini for changes</source>
         <translation>Pantau perubahan pada Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3230"/>
+        <location filename="Forms/SettingsWindow.ui" line="3237"/>
         <source>App Templates</source>
         <translation>Template Aplikasi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3240"/>
+        <location filename="Forms/SettingsWindow.ui" line="3247"/>
         <source>App Compatibility</source>
         <translation>Kompatibilitas Aplikasi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2870"/>
+        <location filename="Forms/SettingsWindow.ui" line="2877"/>
         <source>Only Administrator user accounts can use Pause Forcing Programs command</source>
         <oldsource>Only Administrator user accounts can use Pause Forced Programs Rules command</oldsource>
         <translation>Hanya akun pengguna Administrator yang dapat menggunakan perintah Jeda Pemaksaan Program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2678"/>
+        <location filename="Forms/SettingsWindow.ui" line="2685"/>
         <source>Portable root folder</source>
         <translation>Folder root portabel</translation>
     </message>
@@ -15227,12 +15485,12 @@ Cara memastikan berhasil:
         <translation>Tampilkan Ikon di Systray:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2705"/>
+        <location filename="Forms/SettingsWindow.ui" line="2712"/>
         <source>Use Windows Filtering Platform to restrict network access</source>
         <translation>Gunakan Windows Filtering Platform untuk membatasi akses jaringan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2695"/>
+        <location filename="Forms/SettingsWindow.ui" line="2702"/>
         <source>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</source>
         <oldsource>Hook selected Win32k system calls to enable GPU acceleration (experimental)</oldsource>
         <translation>Kait panggilan sistem Win32k tertentu untuk mengaktifkan akselerasi GPU (diperlukan chrome, firefox, dll.)</translation>
@@ -15264,17 +15522,17 @@ Cara memastikan berhasil:
         <translation>Gunakan Pohon Halaman di Opsi Kotak, bukan Tab Bersarang *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1291"/>
+        <location filename="Forms/SettingsWindow.ui" line="1298"/>
         <source>Use large icons in box list *</source>
         <translation>Gunakan ikon besar di daftar kotak *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1381"/>
+        <location filename="Forms/SettingsWindow.ui" line="1388"/>
         <source>High DPI Scaling</source>
         <translation>Penskalaan DPI Tinggi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1301"/>
+        <location filename="Forms/SettingsWindow.ui" line="1308"/>
         <source>Don&apos;t show icons in menus *</source>
         <translation>Jangan tampilkan ikon di menu *</translation>
     </message>
@@ -15284,12 +15542,12 @@ Cara memastikan berhasil:
         <translation>Gunakan Tema Gelap</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1536"/>
+        <location filename="Forms/SettingsWindow.ui" line="1543"/>
         <source>Font Scaling</source>
         <translation>Penskalaan Font</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1572"/>
+        <location filename="Forms/SettingsWindow.ui" line="1579"/>
         <source>(Restart required)</source>
         <translation>(Perlu dimulai ulang)</translation>
     </message>
@@ -15305,12 +15563,12 @@ Cara memastikan berhasil:
         <translation>Tampilkan Latar Belakang &quot;Pizza&quot; di daftar kotak *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1394"/>
+        <location filename="Forms/SettingsWindow.ui" line="1401"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1284"/>
+        <location filename="Forms/SettingsWindow.ui" line="1291"/>
         <source>Alternate row background in lists</source>
         <translation>Latar belakang baris bergantian dalam daftar</translation>
     </message>
@@ -15321,45 +15579,45 @@ Cara memastikan berhasil:
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1045"/>
-        <location filename="Forms/SettingsWindow.ui" line="1868"/>
-        <location filename="Forms/SettingsWindow.ui" line="3058"/>
-        <location filename="Forms/SettingsWindow.ui" line="3271"/>
-        <location filename="Forms/SettingsWindow.ui" line="3441"/>
+        <location filename="Forms/SettingsWindow.ui" line="1875"/>
+        <location filename="Forms/SettingsWindow.ui" line="3065"/>
+        <location filename="Forms/SettingsWindow.ui" line="3278"/>
+        <location filename="Forms/SettingsWindow.ui" line="3448"/>
         <source>Name</source>
         <translation>Nama</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3063"/>
+        <location filename="Forms/SettingsWindow.ui" line="3070"/>
         <source>Path</source>
         <translation>Jalur</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3022"/>
+        <location filename="Forms/SettingsWindow.ui" line="3029"/>
         <source>Remove Program</source>
         <translation>Hapus Program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3043"/>
+        <location filename="Forms/SettingsWindow.ui" line="3050"/>
         <source>Add Program</source>
         <translation>Tambah Program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3012"/>
+        <location filename="Forms/SettingsWindow.ui" line="3019"/>
         <source>When any of the following programs is launched outside any sandbox, Sandboxie will issue message SBIE1301.</source>
         <translation>Ketika salah satu program berikut dijalankan di luar sandbox mana pun, Sandboxie akan mengeluarkan pesan SBIE1301.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3036"/>
+        <location filename="Forms/SettingsWindow.ui" line="3043"/>
         <source>Add Folder</source>
         <translation>Tambah Folder</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2992"/>
+        <location filename="Forms/SettingsWindow.ui" line="2999"/>
         <source>Prevent the listed programs from starting on this system</source>
         <translation>Cegah program yang terdaftar untuk dijalankan pada sistem ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3050"/>
+        <location filename="Forms/SettingsWindow.ui" line="3057"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>Keluarkan pesan 1308 ketika program gagal dimulai</translation>
     </message>
@@ -15394,27 +15652,27 @@ Cara memastikan berhasil:
         <translation>Integrasikan dengan Menu Start Host</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1330"/>
+        <location filename="Forms/SettingsWindow.ui" line="1337"/>
         <source>Use new config dialog layout *</source>
         <translation>Gunakan tata letak dialog konfigurasi baru *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2974"/>
+        <location filename="Forms/SettingsWindow.ui" line="2981"/>
         <source>Program Control</source>
         <translation>Kontrol Program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2984"/>
+        <location filename="Forms/SettingsWindow.ui" line="2991"/>
         <source>Program Alerts</source>
         <translation>Peringatan Program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3029"/>
+        <location filename="Forms/SettingsWindow.ui" line="3036"/>
         <source>Issue message 1301 when forced processes has been disabled</source>
         <translation>Keluarkan pesan 1301 ketika proses yang dipaksa telah dinonaktifkan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2532"/>
+        <location filename="Forms/SettingsWindow.ui" line="2539"/>
         <source>Sandboxie Config</source>
         <oldsource>Config Protection</oldsource>
         <translation>Konfigurasi Sandboxie</translation>
@@ -15451,8 +15709,8 @@ Cara memastikan berhasil:
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1150"/>
-        <location filename="Forms/SettingsWindow.ui" line="1847"/>
-        <location filename="Forms/SettingsWindow.ui" line="3461"/>
+        <location filename="Forms/SettingsWindow.ui" line="1854"/>
+        <location filename="Forms/SettingsWindow.ui" line="3468"/>
         <source>Remove</source>
         <translation>Hapus</translation>
     </message>
@@ -15519,42 +15777,42 @@ Cara memastikan berhasil:
         <translation>Minimalkan ke tray</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1592"/>
+        <location filename="Forms/SettingsWindow.ui" line="1599"/>
         <source>Hide SandMan windows from screen capture (UI restart required)</source>
         <translation>Sembunyikan jendela SandMan dari tangkapan layar (perlu restart UI)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1943"/>
+        <location filename="Forms/SettingsWindow.ui" line="1950"/>
         <source>Assign drive letter to Ram Disk</source>
         <translation>Tetapkan huruf drive untuk Disk RAM</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2022"/>
+        <location filename="Forms/SettingsWindow.ui" line="2029"/>
         <source>When a Ram Disk is already mounted you need to unmount it for this option to take effect.</source>
         <translation>Jika Ram Disk sudah terpasang, Anda perlu melepasnya agar opsi ini berlaku.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2025"/>
+        <location filename="Forms/SettingsWindow.ui" line="2032"/>
         <source>* takes effect on disk creation</source>
         <translation>* berlaku saat pembuatan disk</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2039"/>
+        <location filename="Forms/SettingsWindow.ui" line="2046"/>
         <source>Support &amp;&amp; Updates</source>
         <translation>Dukungan &amp;&amp; Pembaruan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2125"/>
+        <location filename="Forms/SettingsWindow.ui" line="2132"/>
         <source>Cert Options</source>
         <translation>Opsi Sertifikat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2154"/>
+        <location filename="Forms/SettingsWindow.ui" line="2161"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Panduan penggunaan sertifikat&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2099"/>
+        <location filename="Forms/SettingsWindow.ui" line="2106"/>
         <source>HwId: 00000000-0000-0000-0000-000000000000</source>
         <translation></translation>
     </message>
@@ -15579,90 +15837,90 @@ Cara memastikan berhasil:
         <translation>Beralih ke desktop sandbox dengan klik ganda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1585"/>
+        <location filename="Forms/SettingsWindow.ui" line="1592"/>
         <source>Ini Editor Options</source>
         <translation>Opsi Editor INI</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2264"/>
+        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Cert Info</source>
         <translation>Info Sertifikat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2280"/>
+        <location filename="Forms/SettingsWindow.ui" line="2287"/>
         <source>Sandboxie-Plus Version: 0.0.0</source>
         <translation>Versi Sandboxie-Plus: 0.0.0</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2290"/>
+        <location filename="Forms/SettingsWindow.ui" line="2297"/>
         <source>Sandboxie Updater</source>
         <translation>Pembaruan Sandboxie</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2321"/>
+        <location filename="Forms/SettingsWindow.ui" line="2328"/>
         <source>Keep add-on list up to date</source>
         <translation>Jaga daftar add-on tetap terbarui</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2378"/>
+        <location filename="Forms/SettingsWindow.ui" line="2385"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <translation>Saluran Insider menawarkan akses awal ke fitur-fitur baru dan perbaikan bug yang pada akhirnya akan dirilis ke publik, serta semua peningkatan yang relevan dari saluran stabil.
 Tidak seperti saluran pratinjau, saluran ini tidak menyertakan perubahan yang belum teruji, berpotensi merusak, atau eksperimental yang mungkin belum siap untuk penggunaan yang lebih luas.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2382"/>
+        <location filename="Forms/SettingsWindow.ui" line="2389"/>
         <source>Search in the Insider channel</source>
         <translation>Cari di saluran Insider</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2412"/>
+        <location filename="Forms/SettingsWindow.ui" line="2419"/>
         <source>New full installers from the selected release channel.</source>
         <translation>Penginstal penuh baru dari saluran rilis yang dipilih.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2415"/>
+        <location filename="Forms/SettingsWindow.ui" line="2422"/>
         <source>Full Upgrades</source>
         <translation>Peningkatan Penuh</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2425"/>
+        <location filename="Forms/SettingsWindow.ui" line="2432"/>
         <source>Check periodically for new Sandboxie-Plus versions</source>
         <translation>Periksa secara berkala versi Sandboxie-Plus yang baru</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2435"/>
+        <location filename="Forms/SettingsWindow.ui" line="2442"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
         <translation>Selengkapnya tentang &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Saluran Insider&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2455"/>
+        <location filename="Forms/SettingsWindow.ui" line="2462"/>
         <source>Keep Troubleshooting scripts up to date</source>
         <translation>Jaga skrip Pemecahan Masalah tetap terbarui</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2649"/>
+        <location filename="Forms/SettingsWindow.ui" line="2656"/>
         <source>Default sandbox:</source>
         <translation>Sandbox default:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2719"/>
+        <location filename="Forms/SettingsWindow.ui" line="2726"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Gunakan login Sandboxie alih-alih token anonim</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2556"/>
+        <location filename="Forms/SettingsWindow.ui" line="2563"/>
         <source>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token</source>
         <oldsource>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token (experimental)</oldsource>
         <translation>Tambahkan grup &quot;Sandboxie\Semua Sandbox&quot; ke token sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2685"/>
+        <location filename="Forms/SettingsWindow.ui" line="2692"/>
         <source>This feature protects the sandbox by restricting access, preventing other users from accessing the folder. Ensure the root folder path contains the %USER% macro so that each user gets a dedicated sandbox folder.</source>
         <translation>Fitur ini melindungi sandbox dengan membatasi akses, mencegah pengguna lain mengakses folder tersebut. Pastikan jalur folder root berisi makro %USER% sehingga setiap pengguna mendapatkan folder sandbox khusus.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2688"/>
+        <location filename="Forms/SettingsWindow.ui" line="2695"/>
         <source>Restrict box root folder access to the the user whom created that sandbox</source>
         <translation>Batasi akses folder root kotak hanya untuk pengguna yang membuat sandbox tersebut</translation>
     </message>
@@ -15767,209 +16025,214 @@ Data diagnostik yang dibaca agent dapat memuat teks yang ditulis program di dala
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1274"/>
+        <source>Pause task list refresh during interaction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1281"/>
         <source>Highlight unapplied changes in Options and Settings</source>
         <translation>Soroti perubahan yang belum diterapkan di Opsi dan Pengaturan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1343"/>
+        <location filename="Forms/SettingsWindow.ui" line="1350"/>
         <source>Group state on start</source>
         <translation>Status grup saat mulai</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1350"/>
+        <location filename="Forms/SettingsWindow.ui" line="1357"/>
         <source>Sandbox name display:</source>
         <translation>Tampilan nama sandbox:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1599"/>
+        <location filename="Forms/SettingsWindow.ui" line="1606"/>
         <source>UI Font</source>
         <translation>Font Antarmuka</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1621"/>
+        <location filename="Forms/SettingsWindow.ui" line="1628"/>
         <source>Select Font</source>
         <translation>Pilih Font</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1631"/>
+        <location filename="Forms/SettingsWindow.ui" line="1638"/>
         <source>Reset Font</source>
         <translation>Reset Font</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1659"/>
+        <location filename="Forms/SettingsWindow.ui" line="1666"/>
         <source>Window Options</source>
         <translation>Opsi Jendela</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1670"/>
+        <location filename="Forms/SettingsWindow.ui" line="1677"/>
         <source>Support Dialog:</source>
         <translation>Dialog Dukungan:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1683"/>
+        <location filename="Forms/SettingsWindow.ui" line="1690"/>
         <source>File Recovery:</source>
         <translation>Pemulihan Berkas:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1696"/>
+        <location filename="Forms/SettingsWindow.ui" line="1703"/>
         <source>Fallback:</source>
         <translation>Cadangan:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1741"/>
+        <location filename="Forms/SettingsWindow.ui" line="1748"/>
         <source>Non-main:</source>
         <translation>Non-utama:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1757"/>
+        <location filename="Forms/SettingsWindow.ui" line="1764"/>
         <source>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</source>
         <translation>Petunjuk: Pengaturan jendela tertentu menggantikan pengaturan non-utama. Cadangan digunakan saat monitor target tidak dapat dipakai; saat dinonaktifkan, setiap jendela kembali ke perilaku monitor saat ini secara default.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1779"/>
+        <location filename="Forms/SettingsWindow.ui" line="1786"/>
         <source>Window Locations</source>
         <translation>Lokasi Jendela</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1786"/>
+        <location filename="Forms/SettingsWindow.ui" line="1793"/>
         <source>Notifications:</source>
         <translation>Notifikasi:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1799"/>
+        <location filename="Forms/SettingsWindow.ui" line="1806"/>
         <source>Main:</source>
         <translation>Utama:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2781"/>
+        <location filename="Forms/SettingsWindow.ui" line="2788"/>
         <source>Use Sandboxie&apos;s own enhanced UAC prompt (recommended)</source>
         <oldsource>Use Sandboxie&apos;s own enhanced UAC prompt (experimental)</oldsource>
         <translation>Gunakan prompt UAC bawaan Sandboxie yang ditingkatkan (disarankan)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2791"/>
+        <location filename="Forms/SettingsWindow.ui" line="2798"/>
         <source>Sandboxie.ini</source>
         <translation>Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2824"/>
+        <location filename="Forms/SettingsWindow.ui" line="2831"/>
         <source>Add Portable Box</source>
         <translation>Tambah Box Portable</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2854"/>
+        <location filename="Forms/SettingsWindow.ui" line="2861"/>
         <source>Remove Entry</source>
         <translation>Hapus Entri</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2862"/>
+        <location filename="Forms/SettingsWindow.ui" line="2869"/>
         <source>Import Path</source>
         <translation>Impor Path</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2949"/>
+        <location filename="Forms/SettingsWindow.ui" line="2956"/>
         <source>Sandbox Configuration</source>
         <translation>Konfigurasi Sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2896"/>
+        <location filename="Forms/SettingsWindow.ui" line="2903"/>
         <source>Create Portable Box</source>
         <translation>Buat Box Portable</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2838"/>
+        <location filename="Forms/SettingsWindow.ui" line="2845"/>
         <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Perlindungan konfigurasi hanya berlaku untuk Sandboxie.ini. Konfigurasi box portable tidak dilindungi oleh mekanisme di bawah ini&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2797"/>
+        <location filename="Forms/SettingsWindow.ui" line="2804"/>
         <source>In the below list you can add paths to configuration inis of portable boxes</source>
         <translation>Pada daftar di bawah, Anda dapat menambahkan path ke berkas ini konfigurasi box portable</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2922"/>
+        <location filename="Forms/SettingsWindow.ui" line="2929"/>
         <source>Add Portable Root</source>
         <translation>Tambah Root Portable</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3071"/>
+        <location filename="Forms/SettingsWindow.ui" line="3078"/>
         <source>Issue message 1321 when a process has been forced into a sandbox</source>
         <oldsource>Issue message 1321 when a processes has been forced in to a sandbox</oldsource>
         <translation>Keluarkan pesan 1321 ketika proses telah dipaksa masuk ke sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3081"/>
+        <location filename="Forms/SettingsWindow.ui" line="3088"/>
         <source>Force Process Options</source>
         <translation>Opsi Proses Paksa</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3109"/>
+        <location filename="Forms/SettingsWindow.ui" line="3116"/>
         <source>Force programs opening files from a sandbox to run in that sandbox.</source>
         <translation>Paksa program yang membuka berkas dari sandbox agar berjalan di sandbox tersebut.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3112"/>
+        <location filename="Forms/SettingsWindow.ui" line="3119"/>
         <source>Force programs opening boxed files into their sandbox</source>
         <translation>Paksa program yang membuka berkas box masuk ke sandbox mereka</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3119"/>
+        <location filename="Forms/SettingsWindow.ui" line="3126"/>
         <source>Force files with a Mark of The Web into a sandbox</source>
         <translation>Paksa berkas dengan Mark of The Web masuk ke sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3139"/>
+        <location filename="Forms/SettingsWindow.ui" line="3146"/>
         <source>Sandbox for MoTW marked files</source>
         <translation>Sandbox untuk berkas bertanda MoTW</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3158"/>
+        <location filename="Forms/SettingsWindow.ui" line="3165"/>
         <source>USB Drive Sandboxing</source>
         <translation>Sandbox USB Drive</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3174"/>
+        <location filename="Forms/SettingsWindow.ui" line="3181"/>
         <source>Volume</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3179"/>
+        <location filename="Forms/SettingsWindow.ui" line="3186"/>
         <source>Information</source>
         <translation>Informasi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3187"/>
+        <location filename="Forms/SettingsWindow.ui" line="3194"/>
         <source>Sandbox for USB drives:</source>
         <translation>Sandbox untuk drive USB:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3203"/>
+        <location filename="Forms/SettingsWindow.ui" line="3210"/>
         <source>Automatically sandbox all attached USB drives</source>
         <translation>Otomatis sandbox semua drive USB yang terpasang</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3260"/>
+        <location filename="Forms/SettingsWindow.ui" line="3267"/>
         <source>&lt;a href=&quot;sbie://templates&quot;&gt;update compatibility templates now&lt;/a&gt;</source>
         <oldsource>&lt;a href=&quot;sbie://templates&quot;&gt;update compatybility templates now&lt;/a&gt;</oldsource>
         <translation>&lt;a href=&quot;sbie://templates&quot;&gt;perbarui template kompatibilitas sekarang&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3303"/>
+        <location filename="Forms/SettingsWindow.ui" line="3310"/>
         <source>Check software compatibility again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3306"/>
+        <location filename="Forms/SettingsWindow.ui" line="3313"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3326"/>
+        <location filename="Forms/SettingsWindow.ui" line="3333"/>
         <source>In the future, don&apos;t check software compatibility</source>
         <translation>Di masa depan, jangan periksa kompatibilitas perangkat lunak</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3501"/>
+        <location filename="Forms/SettingsWindow.ui" line="3508"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -16004,7 +16267,7 @@ Data diagnostik yang dibaca agent dapat memuat teks yang ditulis program di dala
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3549"/>
+        <location filename="Forms/SettingsWindow.ui" line="3556"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -16070,77 +16333,77 @@ Data diagnostik yang dibaca agent dapat memuat teks yang ditulis program di dala
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3572"/>
+        <location filename="Forms/SettingsWindow.ui" line="3579"/>
         <source>Complete</source>
         <translation>Lengkap</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3638"/>
+        <location filename="Forms/SettingsWindow.ui" line="3645"/>
         <source>Editor settings</source>
         <translation>Pengaturan editor</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3641"/>
+        <location filename="Forms/SettingsWindow.ui" line="3648"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3519"/>
+        <location filename="Forms/SettingsWindow.ui" line="3526"/>
         <source>Tooltips</source>
         <translation>Tooltip</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3622"/>
+        <location filename="Forms/SettingsWindow.ui" line="3629"/>
         <source>Validate</source>
         <translation>Validasi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3296"/>
+        <location filename="Forms/SettingsWindow.ui" line="3303"/>
         <source>Enable</source>
         <translation>Aktifkan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3279"/>
+        <location filename="Forms/SettingsWindow.ui" line="3286"/>
         <source>Disable</source>
         <translation>Nonaktifkan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3286"/>
+        <location filename="Forms/SettingsWindow.ui" line="3293"/>
         <source>Sandboxie has detected the following software applications in your system. Click OK to apply configuration settings, which will improve compatibility with these applications. These configuration settings will have effect in all existing sandboxes and in any new sandboxes.</source>
         <translation>Sandboxie telah mendeteksi aplikasi perangkat lunak berikut di sistem Anda. Klik OK untuk menerapkan pengaturan konfigurasi, yang akan meningkatkan kompatibilitas dengan aplikasi ini. Pengaturan konfigurasi ini akan berpengaruh pada semua sandbox yang ada dan sandbox baru.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3349"/>
+        <location filename="Forms/SettingsWindow.ui" line="3356"/>
         <source>Local Templates</source>
         <translation>Template Lokal</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3417"/>
+        <location filename="Forms/SettingsWindow.ui" line="3424"/>
         <source>Add Template</source>
         <translation>Tambah Template</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3385"/>
+        <location filename="Forms/SettingsWindow.ui" line="3392"/>
         <source>Text Filter</source>
         <translation>Filter Teks</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3395"/>
+        <location filename="Forms/SettingsWindow.ui" line="3402"/>
         <source>This list contains user created custom templates for sandbox options</source>
         <translation>Daftar ini berisi template khusus buatan pengguna untuk opsi sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3430"/>
+        <location filename="Forms/SettingsWindow.ui" line="3437"/>
         <source>Open Template</source>
         <translation>Buka Template</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3488"/>
+        <location filename="Forms/SettingsWindow.ui" line="3495"/>
         <source>Edit ini Section</source>
         <translation>Edit Bagian ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3605"/>
+        <location filename="Forms/SettingsWindow.ui" line="3612"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -16186,58 +16449,58 @@ Data diagnostik yang dibaca agent dapat memuat teks yang ditulis program di dala
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3585"/>
+        <location filename="Forms/SettingsWindow.ui" line="3592"/>
         <source>Save</source>
         <translation>Simpan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3539"/>
+        <location filename="Forms/SettingsWindow.ui" line="3546"/>
         <source>Edit ini</source>
         <translation>Edit ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3532"/>
+        <location filename="Forms/SettingsWindow.ui" line="3539"/>
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2358"/>
+        <location filename="Forms/SettingsWindow.ui" line="2365"/>
         <source>Incremental Updates</source>
         <oldsource>Version Updates</oldsource>
         <translation>Pembaruan Bertahap</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2355"/>
+        <location filename="Forms/SettingsWindow.ui" line="2362"/>
         <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
         <translation>Hotpatch untuk versi yang diinstal, pembaruan untuk Templates.ini dan terjemahan.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2368"/>
+        <location filename="Forms/SettingsWindow.ui" line="2375"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
         <translation>Saluran pratinjau berisi pra-rilis GitHub terkini.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2462"/>
+        <location filename="Forms/SettingsWindow.ui" line="2469"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
         <translation>Saluran stabil berisi rilis GitHub stabil terkini.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2465"/>
+        <location filename="Forms/SettingsWindow.ui" line="2472"/>
         <source>Search in the Stable channel</source>
         <translation>Cari di saluran Stabil</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2371"/>
+        <location filename="Forms/SettingsWindow.ui" line="2378"/>
         <source>Search in the Preview channel</source>
         <translation>Cari di saluran Pratinjau</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2079"/>
+        <location filename="Forms/SettingsWindow.ui" line="2086"/>
         <source>In the future, don&apos;t notify about certificate expiration</source>
         <translation>Di masa depan, jangan beritahu tentang kedaluwarsa sertifikat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2221"/>
+        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>Enter the support certificate here</source>
         <translation>Masukkan sertifikat dukungan di sini</translation>
     </message>

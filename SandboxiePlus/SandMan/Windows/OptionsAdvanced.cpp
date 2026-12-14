@@ -76,6 +76,7 @@ void COptionsWindow::CreateAdvanced()
 	m_AdvOptions.insert("FakeAdminRights",				SAdvOption{eOnlySpec, QStringList() << "y" << "n", tr("Make specified processes think they have admin permissions.")});
 	m_AdvOptions.insert("WaitForDebugger",				SAdvOption{eList, QStringList(), tr("Force specified processes to wait for a debugger to attach.")});
 	m_AdvOptions.insert("BoxNameTitle",					SAdvOption{eOnlySpec, QStringList() << "y" << "n" << "-", tr("")});
+	m_AdvOptions.insert("PreserveMappedImagePath", SAdvOption{eNoSpec, QStringList() << "y" << "n", tr("If the launch command uses a mapped drive letter, Sandboxie preserves that letter in the executable path reported to the application after verifying that the launch path and the resolved UNC path identify the same file. A launch path supplied in UNC form stays in UNC form.")});
 	m_AdvOptions.insert("FileRootPath",					SAdvOption{eNoSpec, QStringList(), tr("Sandbox file system root")});
 	m_AdvOptions.insert("KeyRootPath",					SAdvOption{eNoSpec, QStringList(), tr("Sandbox registry root")});
 	m_AdvOptions.insert("IpcRootPath",					SAdvOption{eNoSpec, QStringList(), tr("Sandbox ipc root")});

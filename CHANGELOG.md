@@ -10,6 +10,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - added `IfParent`/`SkipParent` and `ParentSameName=y|n` executable-name conditions for `CustomProcessCommandLine`
 - added a `DisableMitigationClearing=y` global setting as a fallback to stop the driver from relaxing a boxed process' mitigations (dynamic-code / CFG / signature level); off by default, so normal sandboxing (primary-token replacement) is unaffected
+- added the per-box advanced option `PreserveMappedImagePath` to preserve the drive letter used to launch the executable on a network share. Default: off.
 - added shared log auto-scroll controls with pause/resume, including Notifications, and independent preferences for Sbie Messages and Recovery Log
 - added optional auto-scroll and Resume controls to the File Recovery window
 - added pause task list refresh while menus are open or the list is being scrolled; configurable with `Options/PauseRefreshOnInteraction`

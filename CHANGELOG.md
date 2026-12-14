@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 
 
-## [1.19.2 / 5.74.2] - 2026-12-??
+## [1.19.2 / 5.74.2] - 2026-12-14
 
 ### Added
 - added `IfParent`/`SkipParent` and `ParentSameName=y|n` executable-name conditions for `CustomProcessCommandLine`

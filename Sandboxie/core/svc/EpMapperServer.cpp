@@ -95,6 +95,45 @@ namespace
         }
         return false;
     }
+
+    constexpr WCHAR RpcControlPrefix[] = L"\\RPC Control\\";
+
+    bool BuildRpcPortPath(const WCHAR *name, WCHAR *port)
+    {
+        constexpr size_t prefixLength = ARRAYSIZE(RpcControlPrefix) - 1;
+        const size_t nameLength = wcslen(name);
+        if (!nameLength || nameLength >= DYNAMIC_PORT_NAME_CHARS - prefixLength)
+            return false;
+
+        // The client supplies this name through the narrow RPC_PROTSEQ_ENDPOINT.
+        for (const WCHAR *p = name; *p; ++p)
+            if (*p > 0x7f)
+                return false;
+
+        // Process_AddPath parses image qualifiers, expands variables and compiles patterns.
+        if (wcspbrk(name, L"\\/:,%*?") || ContainsHexWildcard(name))
+            return false;
+
+        wmemcpy(port, RpcControlPrefix, prefixLength);
+        wmemcpy(port + prefixLength, name, nameLength + 1);
+        return true;
+    }
+
+    bool ParseLocalRpcBinding(RPC_WSTR binding, WCHAR *port)
+    {
+        RPC_WSTR endpoint = NULL;
+        RPC_WSTR protocol = NULL;
+        const RPC_STATUS status = RpcStringBindingParseW(binding, NULL, &protocol, NULL, &endpoint, NULL);
+        const bool resolved = status == RPC_S_OK && protocol && endpoint &&
+            wcscmp((const WCHAR *)protocol, L"ncalrpc") == 0 &&
+            BuildRpcPortPath((const WCHAR *)endpoint, port);
+
+        if (endpoint)
+            RpcStringFreeW(&endpoint);
+        if (protocol)
+            RpcStringFreeW(&protocol);
+        return resolved;
+    }
 }
 
 

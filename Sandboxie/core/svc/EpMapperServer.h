@@ -38,6 +38,7 @@ protected:
     static MSG_HEADER *Handler(void *_this, MSG_HEADER *msg);
 
     MSG_HEADER *EpmapperGetPortNameHandler(MSG_HEADER *msg);
+    MSG_HEADER *ResolveOnDemandHandler(MSG_HEADER *msg);
 };
 
 

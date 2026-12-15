@@ -29,6 +29,7 @@
 #include "core/drv/api_defs.h"
 #include <vector>
 #include <string>
+#include <memory>
 #include <rpcdcep.h>
 #include "common/str_util.h"
 
@@ -54,6 +55,8 @@ MSG_HEADER *EpMapperServer::Handler(void *_this, MSG_HEADER *msg)
 
     if (msg->msgid == MSGID_EPMAPPER_GET_PORT_NAME)
         return pThis->EpmapperGetPortNameHandler(msg);
+    if (msg->msgid == MSGID_EPMAPPER_RESOLVE_ON_DEMAND)
+        return pThis->ResolveOnDemandHandler(msg);
 
     return NULL;
 }
@@ -173,6 +176,45 @@ namespace
         RpcStringFreeW(&stringBinding);
         return resolved ? STATUS_SUCCESS : STATUS_NOT_FOUND;
     }
+}
+
+
+//---------------------------------------------------------------------------
+// ResolveOnDemandHandler
+//---------------------------------------------------------------------------
+
+
+MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
+{
+    const EPMAPPER_RESOLVE_ON_DEMAND_REQ *req = (const EPMAPPER_RESOLVE_ON_DEMAND_REQ *)msg;
+    if (msg->length != sizeof(*req) || !req->wszPortId[0] ||
+        !wmemchr(req->wszPortId, L'\0', DYNAMIC_PORT_ID_CHARS))
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+
+    const ULONG processId = PipeServer::GetCallerProcessId();
+    // Pin the caller process object before querying its box and image.
+    std::unique_ptr<void, decltype(&CloseHandle)> process(
+        OpenProcess(SYNCHRONIZE, FALSE, processId), CloseHandle);
+    if (!process || WaitForSingleObject(process.get(), 0) != WAIT_TIMEOUT)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR box[BOXNAME_COUNT];
+    WCHAR image[96];
+    if (!NT_SUCCESS(SbieApi_QueryProcess((HANDLE)(ULONG_PTR)processId, box, image, NULL, NULL)))
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR rule[CONF_LINE_LEN];
+    if (!SbieDll_GetStringForStringList(req->wszPortId, box, L"RpcPortBindingOnDemand", rule, sizeof(rule)))
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR *uuid = wcschr(rule, L',');
+    if (!uuid)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    *uuid++ = L'\0';
+    if (!*rule || _wcsicmp(rule, image) != 0)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    return SHORT_REPLY(STATUS_NOT_IMPLEMENTED);
 }
 
 

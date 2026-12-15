@@ -61,6 +61,7 @@ jobs:
           token: ${{ secrets.WINGET_TOKEN }}
 
       - name: Normalize Sandboxie-Plus manifest
+        # Safeguard measure added in response to https://github.com/russellbanks/Komac/issues/1841#issuecomment-7068930733
         if: steps.check_plus.outputs.ready == 'true'
         shell: bash
         env:

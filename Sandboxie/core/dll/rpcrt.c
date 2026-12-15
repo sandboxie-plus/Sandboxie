@@ -586,6 +586,45 @@ WCHAR* GetDynamicLpcPortName(const WCHAR* wszPortId)
 }
 
 
+static const WCHAR RpcRt_RpcControlPrefix[] = L"\\RPC Control\\";
+
+static RPC_STATUS RpcRt_ResolveOnDemand(const WCHAR* portId, const RPC_IF_ID* id, WCHAR* port)
+{
+    EPMAPPER_RESOLVE_ON_DEMAND_REQ req = {0};
+    if (wcslen(portId) >= ARRAYSIZE(req.wszPortId))
+        return RPC_S_INVALID_ARG;
+    req.h.length = sizeof(req);
+    req.h.msgid = MSGID_EPMAPPER_RESOLVE_ON_DEMAND;
+    req.interfaceId = *id;
+    wcscpy_s(req.wszPortId, ARRAYSIZE(req.wszPortId), portId);
+
+    EPMAPPER_GET_PORT_NAME_RPL* reply = (EPMAPPER_GET_PORT_NAME_RPL*)SbieDll_CallServer(&req.h);
+    if (!reply)
+        return RPC_S_SERVER_UNAVAILABLE;
+
+    const size_t prefixLength = ARRAYSIZE(RpcRt_RpcControlPrefix) - 1;
+    RPC_STATUS status = RPC_S_SERVER_UNAVAILABLE;
+    if (reply->h.status == STATUS_NOT_FOUND)
+        status = EPT_S_NOT_REGISTERED;
+    else if (reply->h.status == STATUS_ACCESS_DENIED)
+        status = RPC_S_ACCESS_DENIED;
+    else if (reply->h.status == STATUS_SUCCESS && reply->h.length == sizeof(*reply) &&
+        wcsncmp(reply->wszPortName, RpcRt_RpcControlPrefix, prefixLength) == 0 &&
+        reply->wszPortName[prefixLength] &&
+        wmemchr(reply->wszPortName, L'\0', ARRAYSIZE(reply->wszPortName))) {
+        if (StoreLpcPortName(req.wszPortId, reply->wszPortName)) {
+            wcscpy_s(port, DYNAMIC_PORT_NAME_CHARS, reply->wszPortName);
+            status = RPC_S_OK;
+        } else {
+            status = RPC_S_OUT_OF_MEMORY;
+        }
+    }
+
+    Dll_Free(reply);
+    return status;
+}
+
+
 //---------------------------------------------------------------------------
 // RpcRt_IsDynamicPortOpen
 //---------------------------------------------------------------------------

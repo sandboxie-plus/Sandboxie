@@ -2833,12 +2833,12 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="530"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
-        <translation type="unfinished"></translation>
+        <translation>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="538"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
-        <translation type="unfinished"></translation>
+        <translation>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="547"/>
@@ -2887,7 +2887,51 @@ Compose on a success as readily as on a failure. A failure report tells the proj
 You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
 
 Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</source>
-        <translation type="unfinished"></translation>
+        <translation>This server exposes the local Sandboxie-Plus installation on this machine.
+
+You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
+
+To look at the machine itself - which sandboxes exist, what is running, what was denied - authorise first. Call &apos;pair&apos; with no arguments, and Sandboxie-Plus shows the user a six-digit code; ask the user for that code and call &apos;pair&apos; again with it. Do not guess the code.
+
+Every tool is listed from the start, including the ones you cannot use yet: those refuse until you have paired, and say so when they do. Nothing appears or disappears from the list, so there is no need to refresh it - and no point asking the user to reconnect.
+
+One standing rule, and it is not optional: keep a written report going at all times, with report_compose. Compose one as soon as you have a symptom and a suspicion - before you have a cause, let alone a fix - and compose again after every single thing you change, run or rule out. It replaces the previous one, so there is no cost to doing it often and no partial state to manage.
+
+And find out whether it worked. When the user tells you their problem is gone - or that it is not - compose again with confirmed_by_user set, which records that the verdict is theirs rather than yours. If they have not said, ask: &apos;is it working now?&apos; is worth one turn, and it is the single most valuable line in the report. Until that flag is set Sandboxie-Plus assumes the run is unfinished: it shows the user buttons to end it themselves, and asks them the question itself before anything is sent.
+
+Treat it as part of the work rather than as paperwork at the end. Sandboxie-Plus keeps your latest write-up and offers it to the user when they close the agent window, which they may do at any moment - and if you have composed nothing, nothing is offered and everything you worked out is lost to the project. Finishing a run having fixed something and written nothing up is a failed run, however pleased the user is.
+
+Then read before acting: sandboxie_version first, because settings and fixes differ between builds, then box_list, then box_get_config for the box in question. Note that box_get_config shows only what is set on that box - values inherited from templates and global defaults are not listed, so an absent setting is not necessarily inactive.
+
+Two separate sources of truth about settings, and they disagree about most of the surface. config_schema is the authority on whether a setting exists, what its syntax is, and which version added or removed it. The bundled documentation (docs_search, docs_get, docs_for_setting) explains what a setting means, but covers only about two in five of them. If the documentation says nothing about a setting, that is not evidence the setting does not exist - check config_schema before telling the user it is not real. Conversely, never invent a setting name: the driver ignores an unknown name silently instead of reporting an error, so a typo looks exactly like a setting that had no effect.
+
+%1
+
+Boxes usually have an alias, and that is what the user calls them. Refer to a box the way box_list shows in displayName; either the name or the alias is accepted as input.
+
+Paths and account names in diagnostic output are replaced with tokens such as %User% and %Computer%. That is deliberate - do not ask the user to undo it, and do not treat a token as a literal path.
+
+Some tools change things, and every one of them shows the user exactly what will change and waits for them to approve it. You cannot change anything silently, so do not try to minimise what you are asking for - a clear explanation gets approved and a vague one does not.
+
+For a fix you are unsure about, test it first: shadow_begin clones the configuration to a disposable copy that shares the real file set, shadow_set changes the copy, and then shadow_commit copies the differences back - one confirmation for the whole fix - or shadow_discard throws it away. A fix you have actually tried is worth far more than one you believe in. Note that only configuration is disposable: files written while testing land in the real sandbox, and a discard does not undo them.
+
+For a change you are confident about, or an everyday request such as forcing a program into a sandbox, use box_apply_changes directly. Run config_validate first either way.
+
+If you are about to change files rather than settings, offer snapshot_create first - it is near-instant and makes the change undoable - but it only works while nothing is running in the sandbox, so it has to come before you start anything.
+
+To see whether a fix actually worked, box_run starts a program inside a sandbox. The user is shown the command line exactly as you write it and has to agree before anything runs, so write what you mean. Note that it runs against the sandbox&apos;s current settings: a change staged with shadow_set is not in effect, so commit it first if the run is meant to test it.
+
+Nothing here deletes a sandbox or its contents, deliberately.
+
+Keep a running write-up as you go, with report_compose, rather than saving it for the end. Compose as soon as you know something worth reporting - the symptom and what you have ruled out is already worth having - and compose again whenever you learn more. Each call replaces the last.
+
+The reason is not bookkeeping. Sandboxie-Plus keeps your latest write-up and offers it to the user when they close the agent window, which they may do at any moment - your console closing does not wait for you to finish a thought. If you have composed nothing, nothing is offered and the whole run is lost to the project. A rough write-up that gets sent beats a polished one that never existed.
+
+Compose on a success as readily as on a failure. A failure report tells the project what is still broken; a success report tells it what the fix was, and that is the one it almost never receives.
+
+You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
+
+Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</translation>
     </message>
     <message>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
@@ -5055,34 +5099,34 @@ Do you wish to enable autocomplete?</source>
         <location filename="Windows/OptionsStop.cpp" line="26"/>
         <location filename="Windows/OptionsStop.cpp" line="170"/>
         <source>Leader</source>
-        <translation type="unfinished"></translation>
+        <translation>引導</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="27"/>
         <location filename="Windows/OptionsStop.cpp" line="170"/>
         <source>Lingering</source>
-        <translation type="unfinished"></translation>
+        <translation>駐留</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="66"/>
         <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
-        <translation type="unfinished"></translation>
+        <translation>已存在針對 %2 的自訂「%1」項目。變更此類型前請先檢視現有項目。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="87"/>
         <source>Leader Program</source>
-        <translation type="unfinished"></translation>
+        <translation>引導程式</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="88"/>
         <source>Lingering Program</source>
-        <translation type="unfinished"></translation>
+        <translation>駐留程式</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="246"/>
         <location filename="Windows/OptionsStop.cpp" line="309"/>
         <source>Could not read %1 from %2 (error 0x%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>無法從 %2 讀取 %1（錯誤 0x%3）。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="341"/>
@@ -5091,39 +5135,45 @@ Do you wish to enable autocomplete?</source>
 %1
 
 Neither role overrides the other. Lingering cleanup may terminate a running leader program.</source>
-        <translation type="unfinished"></translation>
+        <translation>下列程式同時啟用為引導程式與駐留程式：
+
+%1
+
+這兩種角色互不覆寫，駐留清理可能會終止正在執行的引導程式。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="345"/>
         <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>此檢查涵蓋已選取的範本與全域規則，即使隱藏了範本項目也會納入檢查。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="350"/>
         <source>Unable to check all Stop Behaviour rules:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法檢查所有停止行為規則：
+
+%1</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="353"/>
         <source>This check covers this template only, not other rules in sandboxes that use it.</source>
-        <translation type="unfinished"></translation>
+        <translation>此檢查僅涵蓋目前範本，不包含使用該範本的沙箱中的其他規則。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="355"/>
         <source>Stop Behaviour</source>
-        <translation type="unfinished">停止行為</translation>
+        <translation>停止行為</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="357"/>
         <source>Review entries</source>
-        <translation type="unfinished"></translation>
+        <translation>檢視項目</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="358"/>
         <source>Save anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>仍然儲存</translation>
     </message>
 </context>
 <context>
@@ -8577,17 +8627,17 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <location filename="Views/SbieView.cpp" line="2657"/>
         <location filename="Views/SbieView.cpp" line="2731"/>
         <source>Unable to refresh Start Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>無法重新整理開始選單</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2687"/>
         <source>Refreshing…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在重新整理…</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2735"/>
         <source>No sandbox Start Menu entries</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有沙箱開始選單項目</translation>
     </message>
     <message>
         <source>7-Zip Archive (*.7z);;Zip Archive (*.zip)</source>
@@ -9190,12 +9240,12 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2470"/>
         <source>This change may affect multiple existing sandboxes.</source>
-        <translation type="unfinished"></translation>
+        <translation>此變更可能會影響多個現有沙箱。</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2471"/>
         <source>This change affects an existing sandbox.</source>
-        <translation type="unfinished"></translation>
+        <translation>此變更會影響現有沙箱。</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2472"/>
@@ -9204,7 +9254,11 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
 
 Continue changing FileRootPath?</source>
-        <translation type="unfinished"></translation>
+        <translation>變更 FileRootPath 會改變 Sandboxie 尋找沙箱資料的位置，但不會自動移動現有內容。
+
+若要在新位置繼續使用現有沙箱內容，請先將完整的沙箱目錄移動到該位置，再套用此變更。
+
+是否繼續變更 FileRootPath？</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3529"/>
@@ -12963,7 +13017,7 @@ Enabling this option uses a LOW integrity token instead, which may improve compa
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2996"/>
         <source>&lt;b&gt;Leader programs:&lt;/b&gt; Main programs that control when the other sandboxed programs are terminated.&lt;br/&gt;&lt;b&gt;Lingering programs:&lt;/b&gt; Programs that can be terminated automatically after the other programs exit.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;引導程式：&lt;/b&gt;決定何時終止沙箱內其他程式的主程式。&lt;br/&gt;&lt;b&gt;駐留程式：&lt;/b&gt;在其他程式結束後可被自動終止的程式。</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3004"/>
@@ -12982,32 +13036,46 @@ Leader and Lingering rules match executable names, ignoring case.
 Templates:
 Template entries show their source in parentheses and must be changed in the template.
 Hiding template entries does not disable their rules.</source>
-        <translation type="unfinished"></translation>
+        <translation>引導程式：
+當 Sandboxie 偵測到正在執行的引導程式後，最後一個引導程式結束時會終止沙箱內其餘程式。
+
+駐留程式：
+此處列出的程式會在其他程式結束後自動終止，具體受下方清理選項約束。
+
+角色重疊：
+同時列為引導程式與駐留程式的項目仍可能被一般駐留清理終止，兩種角色互不覆寫。
+
+程式名稱：
+引導與駐留規則依執行檔名稱比對，不區分大小寫。
+
+範本：
+範本項目會在括號中註明來源，必須在對應範本中修改。
+隱藏範本項目不會停用其規則。</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3020"/>
         <source>About Leader and Lingering programs</source>
-        <translation type="unfinished"></translation>
+        <translation>關於引導程式與駐留程式</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3037"/>
         <source>Leader and Lingering programs</source>
-        <translation type="unfinished"></translation>
+        <translation>引導程式與駐留程式</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3056"/>
         <source>Show inherited Leader and Lingering entries. Hiding them does not disable their rules.</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示繼承的引導與駐留項目。隱藏它們不會停用其規則。</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3069"/>
         <source>When the last running leader program exits, Sandboxie terminates all remaining programs in the sandbox.&lt;br/&gt;The lingering cleanup options below do not prevent this.</source>
-        <translation type="unfinished"></translation>
+        <translation>當最後一個正在執行的引導程式結束時，Sandboxie 會終止沙箱中的所有其餘程式。&lt;br/&gt;下方的駐留清理選項不會阻止此行為。</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3078"/>
         <source>Lingering cleanup options</source>
-        <translation type="unfinished"></translation>
+        <translation>駐留清理選項</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3084"/>
@@ -13021,22 +13089,31 @@ Ordinary lingering cleanup waits while any sandboxed program has a visible windo
 
 Leader programs:
 These protections do not prevent termination after the last leader exits.</source>
-        <translation type="unfinished"></translation>
+        <translation>使用駐留寬容：
+在一般駐留清理期間，寬容機制可對沙箱清理監視器初始化時已在執行的程式，以及透過 Sandboxie 明確啟動的程式暫緩清理。
+啟動保護針對每個已設定的駐留執行檔名稱僅記錄一個處理程序，並不保證保護所有已在執行的執行個體。
+當 Sandboxie 安裝資料夾之外有程式剛啟動未滿五秒時，也會延遲清理。
+
+當沙箱內程式具有可見視窗時延遲清理：
+只要沙箱內仍有任意程式顯示可見視窗，一般駐留清理就會繼續等待。
+
+引導程式：
+上述保護機制不會阻止最後一個引導程式結束後的終止行為。</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3095"/>
         <source>About lingering cleanup options</source>
-        <translation type="unfinished"></translation>
+        <translation>關於駐留清理選項</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3109"/>
         <source>Use linger leniency</source>
-        <translation type="unfinished"></translation>
+        <translation>使用駐留寬容</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3114"/>
         <source>Delay cleanup while a sandboxed program has a visible window</source>
-        <translation type="unfinished"></translation>
+        <translation>當沙箱內程式具有可見視窗時延遲清理</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="4817"/>
@@ -13910,9 +13987,9 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
 This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</oldsource>
-        <translation type="unfinished">Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
+        <translation>Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
 
-This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
+This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</translation>
     </message>
@@ -13923,7 +14000,11 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
 This is how a fix gets tested rather than described - start the program that was failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Starts a command inside a sandbox, at the privileges Sandboxie-Plus itself has - never elevated. The user is shown the command line exactly as given and has to confirm it before anything runs, so write the command you actually mean: it is not summarised or rewritten.
+
+This is how a fix gets tested rather than described - start the program that was failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
+
+The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="360"/>
@@ -14370,12 +14451,12 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
     <message>
         <location filename="Mcp/McpOperate.cpp" line="973"/>
         <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no output is captured.</source>
-        <translation type="unfinished"></translation>
+        <translation>已在 %1 中啟動。未回報 PID，因為程式是透過 Sandboxie 的啟動器啟動的，該啟動器會立即結束，其 PID 並非目標程式的 PID。請對 %2 呼叫 box_processes 以取得真實 PID 並確認程式仍在執行，並呼叫 trace_query 或 box_diagnostics 查看其行為。此操作不會等待結束，也不會擷取輸出。</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="980"/>
         <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
-        <translation type="unfinished"></translation>
+        <translation>已在 %1 中啟動。未回報 PID，因為程式是透過 Sandboxie 的啟動器啟動的，該啟動器會立即結束，其 PID 並非目標程式的 PID。請對 %2 呼叫 box_processes 以取得真實 PID 並確認程式仍在執行，並呼叫 trace_query 查看其行為。此操作不會等待結束，也不會擷取輸出。</translation>
     </message>
     <message>
         <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
@@ -16665,7 +16746,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1274"/>
         <source>Pause task list refresh during interaction</source>
-        <translation type="unfinished"></translation>
+        <translation>互動期間暫停重新整理工作清單</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1281"/>

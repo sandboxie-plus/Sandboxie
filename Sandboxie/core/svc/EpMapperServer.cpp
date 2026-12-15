@@ -214,6 +214,38 @@ MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
     if (!*rule || _wcsicmp(rule, image) != 0)
         return SHORT_REPLY(STATUS_ACCESS_DENIED);
 
+    WCHAR *version = wcschr(uuid, L',');
+    if (!version)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    *version++ = L'\0';
+    if (wcslen(uuid) != 38 || uuid[0] != L'{' || uuid[37] != L'}')
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    uuid[37] = L'\0';
+
+    RPC_IF_ID interfaceId = {};
+    if (UuidFromStringW((RPC_WSTR)(uuid + 1), &interfaceId.Uuid) != RPC_S_OK)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+
+    WCHAR *end = NULL;
+    const ULONG major = wcstoul(version, &end, 10);
+    if (end == version || *end != L'.' || major > USHRT_MAX)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    version = end + 1;
+    const ULONG minor = wcstoul(version, &end, 10);
+    if (end == version || *end || minor > USHRT_MAX)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    interfaceId.VersMajor = (USHORT)major;
+    interfaceId.VersMinor = (USHORT)minor;
+
+    if (interfaceId.Uuid != req->interfaceId.Uuid ||
+        interfaceId.VersMajor != req->interfaceId.VersMajor ||
+        interfaceId.VersMinor != req->interfaceId.VersMinor)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    // The driver's per-process port permission does not attach RPC message filters.
+    if (SbieDll_GetStringForStringList(req->wszPortId, box, L"RpcPortFilter", rule, sizeof(rule)))
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
     return SHORT_REPLY(STATUS_NOT_IMPLEMENTED);
 }
 

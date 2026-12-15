@@ -296,6 +296,17 @@ _FX BOOLEAN RpcRt_Init(HMODULE module)
         Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingCreateA", "RpcBindingCreateA");
     SBIEDLL_HOOK(RpcRt_, RpcBindingCreateA);
 
+    WCHAR rule[CONF_LINE_LEN];
+    if (NT_SUCCESS(SbieApi_QueryConfAsIs(NULL, L"RpcPortBindingOnDemand", 0, rule, sizeof(rule)))) {
+        void* RpcBindingBind = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingBind", "RpcBindingBind");
+        __sys_RpcIfInqId = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcIfInqId", "RpcIfInqId");
+        __sys_RpcBindingInqObject = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingInqObject", "RpcBindingInqObject");
+        __sys_RpcEpResolveBinding = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcEpResolveBinding", "RpcEpResolveBinding");
+        if (RpcBindingBind && __sys_RpcIfInqId && __sys_RpcBindingInqObject && __sys_RpcEpResolveBinding) {
+            SBIEDLL_HOOK(RpcRt_, RpcBindingBind);
+        }
+    }
+
     P_RpcBindingCopy RpcBindingCopy = (P_RpcBindingCopy)
         Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingCopy", "RpcBindingCopy");
     SBIEDLL_HOOK(RpcRt_, RpcBindingCopy);

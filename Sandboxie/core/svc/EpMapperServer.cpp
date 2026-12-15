@@ -280,6 +280,54 @@ MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
     if (SbieDll_GetStringForStringList(req->wszPortId, box, L"RpcPortFilter", rule, sizeof(rule)))
         return SHORT_REPLY(STATUS_ACCESS_DENIED);
 
+    MSG_HEADER *reply = NULL;
+    if (PipeServer::ImpersonateCaller(&reply) != 0)
+        return reply;
+    HANDLE token = NULL;
+    OpenThreadToken(GetCurrentThread(), TOKEN_QUERY | TOKEN_IMPERSONATE, TRUE, &token);
+    RevertToSelf();
+    if (!token)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    // Local endpoint resolution can remain pending in the RPC runtime.
+    // Limit both the wait on the pipe server and the number of outstanding RPCs.
+    if (InterlockedIncrement(&ActiveResolveOnDemandWorkers) > MaxResolveOnDemandWorkers) {
+        InterlockedDecrement(&ActiveResolveOnDemandWorkers);
+        CloseHandle(token);
+        return SHORT_REPLY(STATUS_DEVICE_BUSY);
+    }
+
+    std::unique_ptr<HostEndpointLookup, decltype(&ReleaseHostEndpointLookup)> lookup(
+        (HostEndpointLookup *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(HostEndpointLookup)),
+        ReleaseHostEndpointLookup);
+    if (!lookup) {
+        InterlockedDecrement(&ActiveResolveOnDemandWorkers);
+        CloseHandle(token);
+        return SHORT_REPLY(STATUS_INSUFFICIENT_RESOURCES);
+    }
+
+    // The handler and worker each own one reference. The worker may outlive the wait.
+    lookup->references = 2;
+    lookup->callerToken = token;
+    lookup->interfaceId = interfaceId;
+
+    HANDLE worker = CreateThread(NULL, 0, ResolveHostEndpointWorker, lookup.get(), 0, NULL);
+    if (!worker) {
+        ReleaseHostEndpointLookup(lookup.get()); // No worker to release its reference.
+        return SHORT_REPLY(STATUS_INSUFFICIENT_RESOURCES);
+    }
+
+    const DWORD wait = WaitForSingleObject(worker, ResolveOnDemandTimeoutMs);
+    CloseHandle(worker);
+    if (wait == WAIT_TIMEOUT)
+        return SHORT_REPLY(STATUS_IO_TIMEOUT);
+    if (wait != WAIT_OBJECT_0)
+        return SHORT_REPLY(STATUS_UNSUCCESSFUL);
+    if (lookup->status != STATUS_SUCCESS)
+        return SHORT_REPLY(lookup->status);
+    if (WaitForSingleObject(process.get(), 0) != WAIT_TIMEOUT)
+        return SHORT_REPLY(STATUS_NOT_FOUND);
+
     return SHORT_REPLY(STATUS_NOT_IMPLEMENTED);
 }
 

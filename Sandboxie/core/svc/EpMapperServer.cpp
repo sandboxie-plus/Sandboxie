@@ -328,7 +328,20 @@ MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
     if (WaitForSingleObject(process.get(), 0) != WAIT_TIMEOUT)
         return SHORT_REPLY(STATUS_NOT_FOUND);
 
-    return SHORT_REPLY(STATUS_NOT_IMPLEMENTED);
+    EPMAPPER_GET_PORT_NAME_RPL *result =
+        (EPMAPPER_GET_PORT_NAME_RPL *)LONG_REPLY(sizeof(EPMAPPER_GET_PORT_NAME_RPL));
+    if (!result)
+        return SHORT_REPLY(STATUS_INSUFFICIENT_RESOURCES);
+
+    // A null port ID limits the grant to this PID and skips the driver's global port list.
+    result->h.status = SbieApi_Call(API_OPEN_DYNAMIC_PORT, 5,
+        (ULONG_PTR)lookup->port, (ULONG_PTR)processId,
+        (ULONG_PTR)0, (ULONG_PTR)0, (ULONG_PTR)0);
+    if (result->h.status == STATUS_SUCCESS)
+        wmemcpy(result->wszPortName, lookup->port, DYNAMIC_PORT_NAME_CHARS);
+    else
+        ZeroMemory(result->wszPortName, sizeof(result->wszPortName));
+    return &result->h;
 }
 
 

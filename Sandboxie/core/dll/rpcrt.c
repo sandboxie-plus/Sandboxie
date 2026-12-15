@@ -872,6 +872,36 @@ DEFINE_GUID(
     0x906B0CE0, 0xC70B, 0x1067, 0xB3, 0x17, 0x00, 0xDD, 0x01, 0x06, 0x62, 0xDA);
     
 
+// The rule identifies an allowed interface. The service rechecks the image,
+// sandbox, interface and version independently before opening the endpoint.
+static BOOLEAN RpcRt_FindOnDemandRule(const RPC_IF_ID* id, WCHAR* portId)
+{
+    RPC_WSTR uuid = NULL;
+    if (__sys_UuidToStringW(&id->Uuid, &uuid) != RPC_S_OK)
+        return FALSE;
+
+    WCHAR match[MAX_PATH + 64];
+    int length = Sbie_snwprintf(match, ARRAYSIZE(match), L"%s,{%s},%u.%u",
+        Dll_ImageName, (const WCHAR*)uuid, id->VersMajor, id->VersMinor);
+    __sys_RpcStringFreeW(&uuid);
+    if (length < 0 || (size_t)length >= ARRAYSIZE(match))
+        return FALSE;
+
+    WCHAR line[CONF_LINE_LEN];
+    for (ULONG i = 0; NT_SUCCESS(SbieApi_QueryConfAsIs(NULL,
+        L"RpcPortBindingOnDemand", i, line, sizeof(line))); ++i) {
+        WCHAR* comma = wcschr(line, L',');
+        if (!comma || comma == line || comma - line >= DYNAMIC_PORT_ID_CHARS)
+            continue;
+        if (_wcsicmp(comma + 1, match) == 0) {
+            *comma = L'\0';
+            wcscpy(portId, line);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 _FX RPC_STATUS RpcRt_RpcBindingCreateW(
     __in RPC_BINDING_HANDLE_TEMPLATE_V1_W* Template,
     __in_opt RPC_BINDING_HANDLE_SECURITY_V1_W* Security,

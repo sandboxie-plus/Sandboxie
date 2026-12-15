@@ -29,6 +29,7 @@
 #include "core/drv/api_defs.h"
 #include <vector>
 #include <string>
+#include <rpcdcep.h>
 #include "common/str_util.h"
 
 //---------------------------------------------------------------------------
@@ -60,6 +61,12 @@ MSG_HEADER *EpMapperServer::Handler(void *_this, MSG_HEADER *msg)
 
 namespace
 {
+    // NDR transfer syntax identifier from MS-RPCE section 2.2.4.12.
+    struct __declspec(uuid("8a885d04-1ceb-11c9-9fe8-08002b104860")) NdrTransferSyntaxUuid;
+    const RPC_SYNTAX_IDENTIFIER NdrTransferSyntax = {
+        __uuidof(NdrTransferSyntaxUuid), {2, 0}
+    };
+
     // Match the driver's digit-only conversion in Pattern_wcstol.
     ULONG ReadHexLength(const WCHAR *&text)
     {
@@ -133,6 +140,38 @@ namespace
         if (protocol)
             RpcStringFreeW(&protocol);
         return resolved;
+    }
+
+    NTSTATUS ResolveHostEndpoint(const RPC_IF_ID &interfaceId, WCHAR *port)
+    {
+        RPC_CLIENT_INTERFACE spec = {};
+        spec.Length = sizeof(spec);
+        spec.InterfaceId.SyntaxGUID = interfaceId.Uuid;
+        spec.InterfaceId.SyntaxVersion.MajorVersion = interfaceId.VersMajor;
+        spec.InterfaceId.SyntaxVersion.MinorVersion = interfaceId.VersMinor;
+        spec.TransferSyntax = NdrTransferSyntax;
+
+        RPC_BINDING_HANDLE binding = NULL;
+        RPC_STATUS status = RpcBindingFromStringBindingW((RPC_WSTR)L"ncalrpc:", &binding);
+        if (status != RPC_S_OK)
+            return STATUS_UNSUCCESSFUL;
+
+        status = RpcEpResolveBinding(binding, &spec);
+        RPC_WSTR stringBinding = NULL;
+        if (status == RPC_S_OK)
+            status = RpcBindingToStringBindingW(binding, &stringBinding);
+        RpcBindingFree(&binding);
+
+        if (status == EPT_S_NOT_REGISTERED)
+            return STATUS_NOT_FOUND;
+        if (status == ERROR_ACCESS_DENIED)
+            return STATUS_ACCESS_DENIED;
+        if (status != RPC_S_OK)
+            return STATUS_UNSUCCESSFUL;
+
+        const bool resolved = ParseLocalRpcBinding(stringBinding, port);
+        RpcStringFreeW(&stringBinding);
+        return resolved ? STATUS_SUCCESS : STATUS_NOT_FOUND;
     }
 }
 

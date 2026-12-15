@@ -235,6 +235,7 @@ VOID*             __sys_NdrAsyncClientCall = NULL;
 static  P_RpcAsyncCompleteCall  __sys_RpcAsyncCompleteCall = NULL;
 
 extern LIST Ipc_DynamicPortNames;
+extern CRITICAL_SECTION Ipc_DynamicPortLock;
 
 typedef struct _IPC_DYNAMIC_PORT {
     LIST_ELEM list_elem;
@@ -514,6 +515,7 @@ _FX NTSTATUS RpcRt_FindModulePreset(
 
 WCHAR* StoreLpcPortName(const WCHAR* wszPortId, const WCHAR* wszPortName)
 {
+    EnterCriticalSection(&Ipc_DynamicPortLock);
     IPC_DYNAMIC_PORT* port = List_Head(&Ipc_DynamicPortNames);
     while (port)
     {
@@ -537,6 +539,7 @@ WCHAR* StoreLpcPortName(const WCHAR* wszPortId, const WCHAR* wszPortName)
             List_Insert_After(&Ipc_DynamicPortNames, NULL, port);
         }
     }
+    LeaveCriticalSection(&Ipc_DynamicPortLock);
     return port ? port->wstrPortName : NULL;
 }
 
@@ -590,6 +593,7 @@ WCHAR* GetDynamicLpcPortName(const WCHAR* wszPortId)
 
 _FX BOOLEAN RpcRt_IsDynamicPortOpen(const WCHAR* wszPortName)
 {
+    EnterCriticalSection(&Ipc_DynamicPortLock);
     IPC_DYNAMIC_PORT* port = List_Head(&Ipc_DynamicPortNames);
     while (port) 
     {    
@@ -597,12 +601,14 @@ _FX BOOLEAN RpcRt_IsDynamicPortOpen(const WCHAR* wszPortName)
         {
             // see also RpcBindingFromStringBindingW in core/dll/rpcrt.c
             // and core/drv/ipc_spl.c
+            LeaveCriticalSection(&Ipc_DynamicPortLock);
             return TRUE;
         }
 
         port = List_Next(port);
     }
 
+    LeaveCriticalSection(&Ipc_DynamicPortLock);
     return FALSE;
 }
 

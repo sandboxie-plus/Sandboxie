@@ -201,6 +201,13 @@ P_RpcBindingFromStringBindingW __sys_RpcBindingFromStringBindingW = NULL;
 
 P_RpcBindingFromStringBindingA __sys_RpcBindingFromStringBindingA = NULL;
 
+static RPC_STATUS RPC_ENTRY RpcRt_RpcBindingBind(
+    PRPC_ASYNC_STATE async, RPC_BINDING_HANDLE binding, RPC_IF_HANDLE spec);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcBindingBind)(PRPC_ASYNC_STATE, RPC_BINDING_HANDLE, RPC_IF_HANDLE);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcIfInqId)(RPC_IF_HANDLE, RPC_IF_ID*);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcBindingInqObject)(RPC_BINDING_HANDLE, UUID*);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcEpResolveBinding)(RPC_BINDING_HANDLE, RPC_IF_HANDLE);
+
 P_RpcBindingCreateW __sys_RpcBindingCreateW = NULL;
 P_RpcBindingCreateA __sys_RpcBindingCreateA = NULL;
 
@@ -858,7 +865,7 @@ _FX RPC_STATUS RpcRt_RpcBindingCreateA(
 }
 
 //---------------------------------------------------------------------------
-// RpcRt_RpcBindingCreateW
+// RPC binding identifiers
 //---------------------------------------------------------------------------
 
 
@@ -901,6 +908,65 @@ static BOOLEAN RpcRt_FindOnDemandRule(const RPC_IF_ID* id, WCHAR* portId)
     }
     return FALSE;
 }
+
+// MS-RPCE endpoint mapper interface, version 3.0.
+static const UUID RpcRt_MapperId =
+    {0xe1af8308, 0x5d1f, 0x11c9, {0x91, 0xa4, 0x08, 0x00, 0x2b, 0x14, 0xa0, 0xfa}};
+
+
+//---------------------------------------------------------------------------
+// RpcRt_RpcBindingBind
+//---------------------------------------------------------------------------
+
+_FX RPC_STATUS RPC_ENTRY RpcRt_RpcBindingBind(
+    PRPC_ASYNC_STATE async, RPC_BINDING_HANDLE binding, RPC_IF_HANDLE spec)
+{
+    RPC_IF_ID id;
+    if (async || !spec || !Dll_ImageName || __sys_RpcIfInqId(spec, &id) != RPC_S_OK)
+        return __sys_RpcBindingBind(async, binding, spec);
+
+    THREAD_DATA* tls = Dll_GetTlsData(NULL);
+    if (!tls)
+        return __sys_RpcBindingBind(async, binding, spec);
+    if (tls->rpc_mapper_requested) {
+        if (id.VersMajor == 3 && !id.VersMinor &&
+            memcmp(&id.Uuid, &RpcRt_MapperId, sizeof(UUID)) == 0) {
+            // RpcEpResolveBinding can bind the mapper on this thread. Record
+            // the request here because the outer error alone is ambiguous.
+            *tls->rpc_mapper_requested = TRUE;
+            return EPT_S_NOT_REGISTERED;
+        }
+        return __sys_RpcBindingBind(async, binding, spec);
+    }
+
+    UUID object;
+    WCHAR portId[DYNAMIC_PORT_ID_CHARS];
+    const RPC_CLIENT_INTERFACE* client = (const RPC_CLIENT_INTERFACE*)spec;
+    if (client->Length != sizeof(*client) || client->RpcProtseqEndpointCount ||
+        !RpcRt_FindOnDemandRule(&id, portId) ||
+        __sys_RpcBindingInqObject(binding, &object) != RPC_S_OK ||
+        memcmp(&object, &EMPTY_UUID, sizeof(UUID)) != 0)
+        return __sys_RpcBindingBind(async, binding, spec);
+
+    // An explicit endpoint resolves locally. Watch only the synchronous
+    // resolution, never the application bind or the call to SbieSvc.
+    BOOLEAN asked = FALSE;
+    RPC_STATUS status = RPC_S_CALL_FAILED;
+    tls->rpc_mapper_requested = &asked;
+    __try {
+        status = __sys_RpcEpResolveBinding(binding, spec);
+    } __finally {
+        tls->rpc_mapper_requested = NULL;
+    }
+    if (status == RPC_S_OK)
+        return __sys_RpcBindingBind(async, binding, spec);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// RpcRt_RpcBindingCreateW
+//---------------------------------------------------------------------------
 
 _FX RPC_STATUS RpcRt_RpcBindingCreateW(
     __in RPC_BINDING_HANDLE_TEMPLATE_V1_W* Template,

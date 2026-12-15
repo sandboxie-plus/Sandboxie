@@ -70,6 +70,28 @@ namespace
         __uuidof(NdrTransferSyntaxUuid), {2, 0}
     };
 
+    const DWORD ResolveOnDemandTimeoutMs = 5000;
+    const LONG MaxResolveOnDemandWorkers = 2;
+    volatile LONG ActiveResolveOnDemandWorkers = 0;
+
+    struct HostEndpointLookup
+    {
+        volatile LONG references;
+        HANDLE callerToken;
+        RPC_IF_ID interfaceId;
+        NTSTATUS status;
+        WCHAR port[DYNAMIC_PORT_NAME_CHARS];
+    };
+
+    void ReleaseHostEndpointLookup(HostEndpointLookup *lookup)
+    {
+        if (InterlockedDecrement(&lookup->references) == 0) {
+            CloseHandle(lookup->callerToken);
+            HeapFree(GetProcessHeap(), 0, lookup);
+            InterlockedDecrement(&ActiveResolveOnDemandWorkers);
+        }
+    }
+
     // Match the driver's digit-only conversion in Pattern_wcstol.
     ULONG ReadHexLength(const WCHAR *&text)
     {
@@ -175,6 +197,18 @@ namespace
         const bool resolved = ParseLocalRpcBinding(stringBinding, port);
         RpcStringFreeW(&stringBinding);
         return resolved ? STATUS_SUCCESS : STATUS_NOT_FOUND;
+    }
+
+    DWORD WINAPI ResolveHostEndpointWorker(void *parameter)
+    {
+        HostEndpointLookup *lookup = (HostEndpointLookup *)parameter;
+        lookup->status = STATUS_ACCESS_DENIED;
+        if (SetThreadToken(NULL, lookup->callerToken)) {
+            lookup->status = ResolveHostEndpoint(lookup->interfaceId, lookup->port);
+            RevertToSelf();
+        }
+        ReleaseHostEndpointLookup(lookup);
+        return 0;
     }
 }
 

@@ -717,7 +717,7 @@ Try submitting without the log attached.</source>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="367"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
-        <translation>새 GUID를 생성합니다. GUID가 아닌 이름을 별칭 필드에 복사할 수 있습니다. 이전 이름을 복원하려면 이 항목의 선택을 해제하십시오. 별칭에 대한 수정 내용은 유지됩니다.</translation>
+        <translation>새 GUID를 생성합니다. GUID가 아닌 이름을 별칭 필드에 복사할 수 있습니다. 이전 이름을 복원하려면 이 항목의 선택을 해제하세요. 별칭에 대한 수정 내용은 유지됩니다.</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="400"/>
@@ -2607,12 +2607,12 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="530"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
-        <translation type="unfinished"></translation>
+        <translation>샌드박스에서 어떤 것이 작동하지 않을 때, 효과적인 순서는 다음과 같습니다. box_processes로 해당 작업이 실행 중인지 확인하고, box_diagnostics로 Sandboxie 자체가 어떤 항목에 대해 거부했는지 확인한 뒤, trace_query로 그 박스에 대해 거부된 접근을 추적합니다. 트레이싱이 잘못되었다면 trace_query가 이를 알려줍니다. 빈 트레이스를 바탕으로 추론하기보다는 사용자에게 활성화를 요청하고 문제를 재현해 보시기 바랍니다.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="538"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
-        <translation type="unfinished"></translation>
+        <translation>샌드박스에서 어떤 것이 작동하지 않을 때, 효과적인 순서는 다음과 같습니다. 먼저 box_processes로 해당 박스가 실행 중인지 확인하고, 그다음 log_query로 Sandboxie가 보고한 내용을 확인하며, 마지막으로 trace_query로 거부된 접근을 해당 박스별로 필터링합니다. 트레이싱이 잘못되었다면 trace_query가 이를 알려줍니다. 빈 트레이스를 바탕으로 추론하기보다는 사용자에게 활성화를 요청하고 문제를 재현해 보시기 바랍니다.</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="547"/>
@@ -2661,7 +2661,55 @@ Compose on a success as readily as on a failure. A failure report tells the proj
 You do not send it - that is the user&apos;s, and you have no tool for it. When you are done, tell them to press Finish, the green tick at the bottom of the Sandboxie-Plus agent window: it opens your report for them to read, correct and send to the project&apos;s own tracker, which needs no account of any kind. Say once that sending it is worth doing and why, then leave it with them - they may say no, and that is a normal answer.
 
 Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 서버는 이 컴퓨터에 설치된 로컬 Sandboxie-Plus를 노출합니다.
+
+문서와 설정 스키마를 바로 확인하실 수 있습니다. 이 도구들은 권한 요청이 필요 없는데, 이 기기에 관한 정보가 아니라 Sandboxie가 제공하는 데이터를 반환하기 때문입니다.
+
+기계 자체를 살펴보려면, 어떤 샌드박스가 있는지, 무엇이 작동 중인지, 무엇이 거부되었는지 먼저 확인하세요. 인자 없이 &apos;pair&apos;를 호출하면 Sandboxie-Plus가 6자리 코드를 보여줍니다. 사용자에게 그 코드를 물어본 뒤, 그 코드로 &apos;pair&apos;를 다시 호출하세요. 비밀번호를 추측하지 마세요.
+
+처음부터 사용하실 수 없는 도구까지 모두 나와 있습니다. 아직 페어링하지 않으신 도구들은 페어링하실 때까지 사용하실 수 없으며, 페어링하셨을 때 그 사실을 알려 드립니다. 목록에 새로 고침할 항목이 없으니 갱신할 필요도 없고, 사용자에게 다시 연결하라고 요청할 이유도 없습니다.
+
+유일한 확실한 규칙이 하나 있는데, 선택 사항이 아닙니다. 항상 report_compose로 작성 중인 보고서를 유지하세요. 증상과 의심이 생기면 바로 증상을 기록하세요. 원인은커녕 해결책조차 없을 때부터 시작하시고, 바꾸거나 실행하거나 배제하신 모든 일마다 다시 기록하세요. 이전 것을 대체하기 때문에 자주 해도 비용이 들지 않고, 관리해야 할 부분 상태도 없습니다.
+
+그리고 그것이 효과가 있었는지 알아보세요. 사용자가 문제가 해결되었다고 하시거나 그렇지 않다고 하시면, 확인자가 본인이 아닌 사용자임을 기록하는 confirmed_by_user 설정으로 다시 컴포즈하세요. 그들이 말하지 않았다면, &apos;지금 효과가 있나요?&apos;라고 물어보세요. 이 질문은 한 번의 턴으로 가치가 있으며, 보고서에서 가장 중요한 한 줄입니다. 그 깃발이 설정될 때까지 Sandboxie-Plus는 실행이 완료되지 않은 것으로 간주합니다. 사용자가 직접 종료할 수 있도록 버튼을 보여주고, 아무것도 전송되기 전에 사용자에게 직접 질문을 합니다.
+
+마지막에 하는 서류 작업이 아니라 업무의 일부로 생각하세요. Sandboxie-Plus는 최신 작성 내용을 보관하며, 사용자가 에이전트 창을 닫을 때 이를 제공합니다. 사용자는 언제든지 창을 닫을 수 있고, 만약 아무것도 작성하지 않으셨다면 제공되는 내용은 없으며, 작업하신 모든 내용이 프로젝트에서 사라지게 됩니다. 무언가를 고정하고 아무것도 작성하지 않은 채로 실행을 마치는 것은, 사용자가 아무리 만족하더라도 실패한 실행입니다.
+
+그다음, 설정과 수정 사항이 빌드마다 다르므로 sandboxie_version을 먼저 읽고, 그다음 box_list, 마지막으로 해당 박스에 대해 box_get_config를 실행하세요. box_get_config는 해당 박스에 설정된 값만 보여주며, 템플릿이나 전역 기본값은 포함되지 않으므로 누락된 설정이 반드시 비활성 상태인 것은 아닙니다.
+
+설정에 관한 두 개의 별개의 진실의 출처가 있는데, 대부분의 표면에 대해 서로 의견이 다릅니다. config_schema는 설정이 존재하는지, 문법이 무엇인지, 그리고 어떤 버전에서 추가되거나 제거되었는지에 대해 권위 있는 정보를 제공합니다. 통합 문서(docs_search, docs_get, docs_for_setting)는 설정이 무엇을 의미하는지 설명하지만, 그중 약 5개 중 2개 정도만 다룹니다. 설정에 대해 문서에 아무것도 명시되어 있지 않다고 해서 그 설정이 존재하지 않는다는 증거는 아닙니다. 사용자에게 존재하지 않는다고 알리기 전에 config_schema를 확인하세요.
+
+반대로, 설정 이름을 임의로 생성하지 마세요. 드라이버가 오류를 보고하는 대신 알 수 없는 이름을 조용히 무시하기 때문에, 오타가 마치 아무 영향도 없는 설정처럼 보일 수 있습니다.
+
+%1
+
+박스는 보통 별칭이 있으며, 사용자가 그것을 부르는 이름입니다. displayName에 box_list가 표시하는 것처럼 box를 참조하세요. 이름이나 별칭 중 어느 것이든 입력값으로 받을 수 있습니다.
+
+진단 출력의 경로와 계정 이름은 %User% 및 %Computer%와 같은 토큰으로 대체됩니다. 이는 의도된 것이니 사용자에게 되돌리라고 요청하지 마시고, 토큰을 리터럴 경로로 처리하지 마세요.
+
+어떤 도구들은 변경을 수행하며, 각각의 도구는 사용자에게 어떤 부분이 바뀔지 정확히 알려주고 승인을 기다립니다. 조용히 아무것도 바꿀 수 없으니, 요청하시는 내용을 축소하려 하지 마세요. 명확한 설명만 승인되고, 모호한 설명은 승인되지 않습니다.
+
+어떤 문제를 해결하셨는지 확실하지 않다면, 먼저 테스트해 보세요. shadow_begin은 설정을 실제 파일 세트를 공유하는 일회용 복사본으로 복제하고, shadow_set은 그 복사본을 변경한 뒤, shadow_commit은 차이점을 다시 복사하여 전체 수정 사항을 한 번 확인합니다. 또는 shadow_discard는 이를 버립니다. 실제로 시도해 보신 해결책은 생각하시는 것보다 훨씬 더 큰 가치가 있습니다. 일회성 설정만 가능하다는 점에 유의하세요. 테스트 중에 작성한 파일은 실제 샌드박스에 저장되며, 삭제해도 이전 설정이 되돌려지지 않습니다.
+
+자신 있는 작업이나 프로그램을 샌드박스로 강제로 옮기는 것 같은 일상적인 요청에는 box_apply_changes를 직접 사용하세요. 어느 방법이든 먼저 config_validate를 실행하세요.
+
+설정 대신 파일을 변경하실 예정이라면 먼저 snapshot_create를 실행하세요. 거의 즉시 작동하며 변경 사항을 되돌릴 수 없게 만듭니다. 다만 샌드박스에서 아무것도 실행 중이지 않을 때만 작동하므로, 어떤 작업을 시작하시기 전에 실행하셔야 합니다.
+
+수정이 실제로 작동하는지 확인하기 위해 box_run은 샌드박스 안에서 프로그램을 실행합니다. 사용자는 입력하신 그대로의 명령어 라인을 보게 되며, 실행 전에 반드시 동의하셔야 하므로 의도하신 대로 작성해 주세요. 이 테스트는 샌드박스의 현재 설정을 기준으로 실행된다는 점에 유의하세요. shadow_set으로 스테이징된 변경 사항은 적용되지 않으므로, 테스트용이라면 먼저 커밋해 주세요.
+
+여기서는 샌드박스나 그 내용물을 의도적으로 삭제하지 않습니다.
+
+보고서를 나중에 저장하는 대신, report_compose를 사용해 진행 상황을 계속 기록해 두세요. 보도할 가치가 있다고 생각되는 내용, 즉 증상과 이미 배제된 것을 알게 되는 즉시 작성하시고, 더 알게 되실 때마다 다시 작성하세요. 각 통화는 이전 통화를 대체합니다.
+
+그 이유는 회계 처리 때문이 아닙니다. Sandboxie-Plus는 최신 작성 내용을 저장하며, 사용자가 에이전트 창을 닫을 때 이를 제공합니다. 사용자는 언제든지 창을 닫을 수 있으며, 콘솔이 닫힐 때 생각이 끝나기를 기다리지 않습니다. 작성하신 내용이 아무것도 없다면, 제공되는 것이 없으며 전체 작업이 프로젝트에서 사라지게 됩니다. 존재하지도 않은 다듬어진 글보다, 대충 작성되어 보내지는 글이 더 낫습니다.
+
+성공했을 때나 실패했을 때나 똑같이 글을 쓰세요.
+
+장애 보고서는 프로젝트에 무엇이 여전히 문제인지 알려주고, 성공 보고서는 어떤 수정이 이루어졌는지 알려주는데, 후자는 거의 받지 못하는 보고서입니다.
+
+그것을 보내시지 마세요. 그것은 사용자의 것이며, 이를 위한 도구가 없습니다. 모든 작업이 끝나면 Sandboxie-Plus 에이전트 창 하단의 초록색 체크 표시인 &apos;Finish&apos;를 눌러 보고서를 열어 읽고 수정한 뒤, 계정 없이도 사용할 수 있는 프로젝트 전용 트래커로 전송하도록 하세요. 한 번만 보내는 것이 왜 가치 있는 일인지 말씀해 주시고, 그다음에는 그들에게 맡기세요. 그들이 거절할 수도 있는데, 그것이 정상적인 반응입니다.
+
+결론만이 아니라 배제하신 것까지 채워 넣으세요. 원인은 그것이 무엇이 아닌지로 식별할 수 있는데, 바로 한 보고서를 다른 사람의 기기에서도 동일한 결함을 인식하는 것으로 바꾸는 분야입니다.</translation>
     </message>
     <message>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
@@ -2729,7 +2777,7 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
 
 샌드박스에서 어떤 것이 작동하지 않을 때, 효과적인 순서는 다음과 같습니다: box_processes로 해당 작업이 실제로 실행 중인지 확인하고, box_diagnostics로 Sandboxie 자체가 무엇에 대해 이의를 제기했는지 확인한 다음, trace_query로 해당 박스에 대해 거부된 접근을 필터링합니다. 추적이 제대로 되지 않는 경우 trace_query가 이를 알려줍니다. user_box_processes로 해당 박스가 실제로 실행 중인지 확인한 다음, Sandboxie 자체가 보고한 값에 따라 log_query를 사용하고, 그다음 trace_query로 해당 박스에서 거부된 접근을 필터링했습니다. 추적이 제대로 되지 않는다면 trace_query가 그렇게 말합니다. 빈 추적만으로 추론하기보다, 사용자에게 이를 활성화하도록 요청하고 문제를 다시 발생시켜 보세요.
 
-박스에는 보통 별칭이 있으며, 사용자가 그것으로 부르는 이름입니다. displayName에 box_list가 표시하는 방식대로 상자를 참조하세요. 이름 또는 별칭 중 어느 것이든 입력값으로 허용됩니다.
+박스에는 보통 별칭이 있으며, 사용자가 그것으로 부르는 이름입니다. displayName에 box_list가 표시하는 방식대로 박스를 참조하세요. 이름 또는 별칭 중 어느 것이든 입력값으로 허용됩니다.
 
 진단 출력의 경로와 계정 이름은 %User% 및 %Computer%와 같은 토큰으로 대체됩니다. 이는 의도된 것입니다. 사용자에게 이를 되돌리라고 요청하지 마시고, 토큰을 리터럴 경로로 처리하지 마세요.
 
@@ -4735,34 +4783,34 @@ Choose autocomplete mode:
         <location filename="Windows/OptionsStop.cpp" line="26"/>
         <location filename="Windows/OptionsStop.cpp" line="170"/>
         <source>Leader</source>
-        <translation type="unfinished"></translation>
+        <translation>리더</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="27"/>
         <location filename="Windows/OptionsStop.cpp" line="170"/>
         <source>Lingering</source>
-        <translation type="unfinished"></translation>
+        <translation>잔류</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="66"/>
         <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
-        <translation type="unfinished"></translation>
+        <translation>%2에 대해 이미 사용자 정의 %1 항목이 존재합니다. 이 유형을 변경하기 전에 기존 항목을 검토하세요.</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="87"/>
         <source>Leader Program</source>
-        <translation type="unfinished"></translation>
+        <translation>리더 프로그램</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="88"/>
         <source>Lingering Program</source>
-        <translation type="unfinished"></translation>
+        <translation>잔류 프로그램</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="246"/>
         <location filename="Windows/OptionsStop.cpp" line="309"/>
         <source>Could not read %1 from %2 (error 0x%3).</source>
-        <translation type="unfinished"></translation>
+        <translation>%2에서 %1을 읽을 수 없었습니다(오류 0x%3).</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="341"/>
@@ -4771,39 +4819,45 @@ Choose autocomplete mode:
 %1
 
 Neither role overrides the other. Lingering cleanup may terminate a running leader program.</source>
-        <translation type="unfinished"></translation>
+        <translation>다음 프로그램들은 리더와 잔류 모두에서 활성화됩니다:
+
+%1
+
+어느 역할도 다른 역할을 대체하지 않습니다. 정리 작업이 오래 지속되면 진행 중인 리더 프로그램이 종료될 수 있습니다.</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="345"/>
         <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 검사는 템플릿 항목이 숨겨져 있어도 선택된 템플릿과 전역 규칙을 포함합니다.</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="350"/>
         <source>Unable to check all Stop Behaviour rules:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>모든 행동 중지 규칙을 확인할 수 없습니다:
+
+%1</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="353"/>
         <source>This check covers this template only, not other rules in sandboxes that use it.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 검사는 이 템플릿에만 적용되며, 이를 사용하는 샌드박스의 다른 규칙에는 적용되지 않습니다.</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="355"/>
         <source>Stop Behaviour</source>
-        <translation type="unfinished">동작 중지</translation>
+        <translation>동작 중지</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="357"/>
         <source>Review entries</source>
-        <translation type="unfinished"></translation>
+        <translation>리뷰 항목</translation>
     </message>
     <message>
         <location filename="Windows/OptionsStop.cpp" line="358"/>
         <source>Save anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>어쨌든 저장</translation>
     </message>
 </context>
 <context>
@@ -8144,7 +8198,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="Views/SbieView.cpp" line="1846"/>
         <source>Sandbox %1 was removed or changed while this dialog was open. Close the dialog and select the sandbox again.</source>
-        <translation>이 대화상자가 열려 있는 동안 Sandbox %1이 제거되거나 변경되었습니다. 대화 상자를 닫고 샌드박스를 다시 선택하세요.</translation>
+        <translation>이 대화상자가 열려 있는 동안 Sandbox %1이 제거되거나 변경되었습니다. 대화상자를 닫고 샌드박스를 다시 선택하세요.</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="1851"/>
@@ -8195,17 +8249,17 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <location filename="Views/SbieView.cpp" line="2657"/>
         <location filename="Views/SbieView.cpp" line="2731"/>
         <source>Unable to refresh Start Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>시작 메뉴를 새로 고침할 수 없습니다</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2687"/>
         <source>Refreshing…</source>
-        <translation type="unfinished"></translation>
+        <translation>새로 고침 중...</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2735"/>
         <source>No sandbox Start Menu entries</source>
-        <translation type="unfinished"></translation>
+        <translation>샌드박스 시작 메뉴 항목 없음</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="1559"/>
@@ -8662,12 +8716,12 @@ Right-click to copy</oldsource>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2470"/>
         <source>This change may affect multiple existing sandboxes.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 변경 사항은 여러 기존 샌드박스에 영향을 미칠 수 있습니다.</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2471"/>
         <source>This change affects an existing sandbox.</source>
-        <translation type="unfinished"></translation>
+        <translation>이 변경 사항은 기존 샌드박스에 영향을 미칩니다.</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2472"/>
@@ -8676,7 +8730,11 @@ Right-click to copy</oldsource>
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
 
 Continue changing FileRootPath?</source>
-        <translation type="unfinished"></translation>
+        <translation>FileRootPath를 변경하면 Sandboxie가 샌드박스 데이터를 찾는 위치가 바뀝니다. 기존 콘텐츠를 자동으로 이동하지 않습니다.
+
+기존 샌드박스 콘텐츠를 새 위치에서 계속 사용하려면, 이 변경 사항을 적용하기 전에 샌드박스 전체 디렉터리를 그곳으로 옮기세요.
+
+FileRootPath 변경을 계속하시겠습니까?</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="2679"/>
@@ -12583,7 +12641,7 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2996"/>
         <source>&lt;b&gt;Leader programs:&lt;/b&gt; Main programs that control when the other sandboxed programs are terminated.&lt;br/&gt;&lt;b&gt;Lingering programs:&lt;/b&gt; Programs that can be terminated automatically after the other programs exit.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;리더 프로그램:&lt;/b&gt; 다른 샌드박스 프로그램들이 언제 종료될지 제어하는 주요 프로그램입니다.&lt;br/&gt;&lt;b&gt;계속 실행 프로그램:&lt;/b&gt; 다른 프로그램이 종료된 후 자동으로 종료될 수 있는 프로그램입니다.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3004"/>
@@ -12602,32 +12660,46 @@ Leader and Lingering rules match executable names, ignoring case.
 Templates:
 Template entries show their source in parentheses and must be changed in the template.
 Hiding template entries does not disable their rules.</source>
-        <translation type="unfinished"></translation>
+        <translation>리더 프로그램:
+Sandboxie가 실행 중인 리더를 감지하면, 마지막으로 종료하는 리더가 남아 있는 샌드박스 프로그램들을 종료합니다.
+
+잔류 프로그램:
+여기에 나열된 프로그램들은 아래 정리 옵션에 따라 다른 프로그램이 종료된 후 자동으로 종료될 수 있습니다.
+
+중복되는 역할:
+리더와 잔류 두 역할이 모두 지정된 프로그램은 일반 링거링 정리로 종료될 수 있으며, 어느 역할도 다른 역할을 무효화하지 않습니다.
+
+프로그램 이름:
+리더와 잔류 규칙은 대소문자를 무시하고 실행 가능한 이름과 일치합니다.
+
+템플릿:
+템플릿 항목은 출처를 괄호 안에 표시하며, 템플릿 내에서 변경해야 합니다.
+템플릿 항목을 숨긴다고 해서 그 규칙이 비활성화되는 것은 아닙니다.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3020"/>
         <source>About Leader and Lingering programs</source>
-        <translation type="unfinished"></translation>
+        <translation>리더 및 잔류 프로그램에 대하여</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3037"/>
         <source>Leader and Lingering programs</source>
-        <translation type="unfinished"></translation>
+        <translation>리더 및 잔류 프로그램</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3056"/>
         <source>Show inherited Leader and Lingering entries. Hiding them does not disable their rules.</source>
-        <translation type="unfinished"></translation>
+        <translation>상속된 리더 및 맴돌기 항목 표시. 숨긴다고 해서 규칙이 무효화되지는 않습니다.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3069"/>
         <source>When the last running leader program exits, Sandboxie terminates all remaining programs in the sandbox.&lt;br/&gt;The lingering cleanup options below do not prevent this.</source>
-        <translation type="unfinished"></translation>
+        <translation>마지막으로 실행 중인 리더 프로그램이 종료되면, Sandboxie는 샌드박스 내 남아 있는 모든 프로그램을 종료합니다.&lt;br/&gt;아래에 나오는 남은 정리 옵션들은 이를 방지하지 못합니다.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3078"/>
         <source>Lingering cleanup options</source>
-        <translation type="unfinished"></translation>
+        <translation>잔류 정리 옵션</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3084"/>
@@ -12641,22 +12713,31 @@ Ordinary lingering cleanup waits while any sandboxed program has a visible windo
 
 Leader programs:
 These protections do not prevent termination after the last leader exits.</source>
-        <translation type="unfinished"></translation>
+        <translation>지연 허용치 사용:
+일반적인 지연 정리 중에는, 샌드박스 정리 모니터가 초기화될 때 이미 실행 중인 프로그램이나 Sandboxie를 통해 명시적으로 시작된 프로그램에 대해 정리를 유예할 수 있습니다.
+시작 보호는 설정된 잔여 실행 파일 이름당 하나의 프로세스만 기록하며, 이미 실행 중인 모든 인스턴스를 보호한다고 보장하지는 않습니다.
+또한 Sandboxie 설치 폴더 외부에서 최근 시작된 프로그램이 5초 미만일 때 정리 작업이 지연됩니다.
+
+샌드박스 프로그램에 가시 창이 있는 동안 정리를 지연시키려면:
+일반적인 잔여 정리는 샌드박스된 프로그램이 윈도우에 보이게 되는 동안 기다립니다.
+
+리더 프로그램:
+이러한 보호 조치는 마지막 리더가 퇴장한 후의 해산을 막지 않습니다.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3095"/>
         <source>About lingering cleanup options</source>
-        <translation type="unfinished"></translation>
+        <translation>잔류 정리 옵션에 대하여</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3109"/>
         <source>Use linger leniency</source>
-        <translation type="unfinished"></translation>
+        <translation>지연 허용치 사용</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3114"/>
         <source>Delay cleanup while a sandboxed program has a visible window</source>
-        <translation type="unfinished"></translation>
+        <translation>샌드박스 프로그램에 보이는 창이 있는 동안에는 정리 지연</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="4413"/>
@@ -13183,11 +13264,11 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
 This is how a fix gets tested rather than described - start the program that was failing, then read trace_query and box_diagnostics to see whether it still fails. failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</oldsource>
-        <translation type="unfinished">샌드박스 안에서 명령을 실행하며, 권한은 Sandboxie-Plus 자체가 가진 것만 적용되고 절대 상승되지 않습니다. 사용자에게는 주어진 그대로의 명령줄이 표시되며, 어떤 작업도 실행되기 전에 이를 확인해야 하므로, 실제로 의미하는 명령을 작성해 주세요. 요약되거나 다시 작성된 것이 아닙니다.
+        <translation>샌드박스 내에서 명령을 실행하며, Sandboxie-Plus가 가진 권한으로만 실행되고 절대 권한이 상승하지 않습니다. 사용자에게는 명령이 그대로 표시되며, 실행 전에 확인을 받아야 하므로 실제로 입력하신 명령어를 정확히 작성해 주세요. 요약되거나 다시 작성된 것이 아닙니다.
 
-이 방법은 설명하는 대신 수정 사항을 테스트하는 방식입니다. 실패하던 프로그램을 실행한 다음 trace_query와 box_diagnostics를 읽어 여전히 실패하는지 확인해 보세요. 실패한다면 trace_query를 읽어 여전히 실패하는지 확인하세요. 프로그램이 시작되는 즉시 호출이 반환됩니다. 종료될 때까지 기다리지 않으며 출력도 캡처하지 않으므로, box_processes에서 pid를 가져오세요.
+이 방법은 문제를 설명하는 대신 해결책을 테스트하는 방식입니다. 실패하던 프로그램을 실행한 뒤 trace_query와 box_diagnostics를 읽어 여전히 실패하는지 확인하세요. 프로그램이 시작되면 바로 종료 신호가 돌아오며, 종료될 때까지 기다리지 않고 출력도 캡처하지 않으므로 box_processes에서 pid를 가져오세요.
 
-적용되는 설정은 샌드박스의 CURRENT 설정입니다. 여기서 shadow_set으로 스테이징한 변경 사항은 실제로 적용되지 않습니다. 테스트 복사본이 실제 샌드박스의 파일 루트를 공유하므로, 이를 대상으로 시작된 프로그램은 실제 샌드박스에서 실제 설정으로 실행됩니다. 구성 변경을 실행으로 테스트하려면 먼저 shadow_commit으로 적용하거나, box_apply_changes로 직접 적용하세요.</translation>
+사용 중인 설정은 샌드박스의 현재 설정입니다. 여기서 shadow_set으로 스테이징된 변경 사항은 실제로 적용되지 않습니다. 테스트 복사본이 실제 샌드박스의 파일 루트를 공유하기 때문에, 이 복사본을 대상으로 실행된 프로그램은 실제 샌드박스에서 실제 설정으로 동작합니다. 무언가를 실행해서 구성 변경을 테스트하려면 먼저 shadow_commit으로 적용하시거나, box_apply_changes로 직접 작성하세요.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="342"/>
@@ -13196,7 +13277,11 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
 This is how a fix gets tested rather than described - start the program that was failing, then read trace_query to see whether it still fails. The call returns as soon as the program has started: it does not wait for it to exit and captures no output, so get the pid from box_processes.
 
 The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with shadow_set is not in effect here - a test copy shares the real sandbox&apos;s file root, so a program started against it runs in the real sandbox with the real settings. To test a configuration change by running something, apply it first with shadow_commit, or write it directly with box_apply_changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>샌드박스 내에서 명령을 실행하며, Sandboxie-Plus가 가진 권한으로만 실행되고 절대 권한이 상승하지 않습니다. 사용자에게는 명령이 그대로 표시되며, 실행 전에 확인을 받아야 하므로 실제로 입력하신 명령어를 정확히 작성해 주세요. 요약되거나 다시 작성된 것이 아닙니다.
+
+이 방법은 문제를 설명하는 대신 해결책을 테스트하는 방식입니다. 실패하던 프로그램을 실행한 뒤 trace_query를 읽어 여전히 실패하는지 확인하세요. 프로그램이 시작되면 바로 종료 신호가 돌아오며, 종료될 때까지 기다리지 않고 출력도 캡처하지 않으므로 box_processes에서 pid를 가져오세요.
+
+사용 중인 설정은 샌드박스의 현재 설정입니다. 여기서 shadow_set으로 스테이징된 변경 사항은 실제로 적용되지 않습니다. 테스트 복사본이 실제 샌드박스의 파일 루트를 공유하기 때문에, 이 복사본을 대상으로 실행된 프로그램은 실제 샌드박스에서 실제 설정으로 동작합니다. 무언가를 실행해서 구성 변경을 테스트하려면 먼저 shadow_commit으로 적용하시거나, box_apply_changes로 직접 작성하세요.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="360"/>
@@ -13644,12 +13729,12 @@ It runs sandboxed and with your normal privileges, not as administrator - but th
     <message>
         <location filename="Mcp/McpOperate.cpp" line="973"/>
         <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no output is captured.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1로 실행되었습니다. PID가 보고되지 않는 이유는 프로그램이 Sandboxie 런처를 통해 실행되며, 런처가 즉시 종료되기 때문입니다. 따라서 PID는 프로그램의 PID가 아닙니다. %2에 box_processes를 호출하시면 실제 pid를 얻으실 수 있고, 여전히 실행 중인지 확인하실 수 있습니다. 또한 trace_query나 box_diagnostics를 호출하셔서 어떤 작업을 했는지 확인하실 수 있습니다. 기다리는 것이 없으며 출력도 캡처되지 않습니다.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="980"/>
         <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1로 실행되었습니다. PID가 보고되지 않는 이유는 프로그램이 Sandboxie 런처를 통해 실행되며, 런처가 즉시 종료되기 때문입니다. 따라서 PID는 프로그램의 PID가 아닙니다. %2에 box_processes를 호출해 실제 pid를 확인하고, 여전히 실행 중인지 확인하세요. 그리고 trace_query를 실행해 어떤 작업을 했는지 확인하세요. 기다리는 것이 없으며 출력도 캡처되지 않습니다.</translation>
     </message>
     <message>
         <source>Launched in %1. The pid is not reported because the program is started through Sandboxie&apos;s launcher, which exits immediately - its pid is not the program&apos;s. Call box_processes on %2 to get the real pid and to confirm it is still running, and trace_query or box_diagnostics to see what it did. Nothing is waited for and no and trace_query to see what it did. Nothing is waited for and no output is captured.</source>
@@ -14852,7 +14937,7 @@ How to confirm it worked:
     <message>
         <location filename="Forms/RenameSandboxDialog.ui" line="59"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
-        <translation>새 GUID를 생성합니다. GUID가 아닌 이름을 별칭 필드에 복사할 수 있습니다. 이전 이름으로 되돌리려면 이 항목의 선택을 해제하십시오. 별칭에 대한 수정 내용은 유지됩니다.</translation>
+        <translation>새 GUID를 생성합니다. GUID가 아닌 이름을 별칭 필드에 복사할 수 있습니다. 이전 이름으로 되돌리려면 이 항목의 선택을 해제하세요. 별칭에 대한 수정 내용은 유지됩니다.</translation>
     </message>
     <message>
         <location filename="Forms/RenameSandboxDialog.ui" line="70"/>
@@ -15909,7 +15994,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1274"/>
         <source>Pause task list refresh during interaction</source>
-        <translation type="unfinished"></translation>
+        <translation>작업 목록 일시 정지 상호작용 중 새로 고침</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1281"/>
@@ -16398,7 +16483,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/ShellBoxSelector.ui" line="26"/>
         <source>Applies to both Set Open and Set Force. The dialog is always shown when more than one sandbox is enabled.</source>
-        <translation>열기 설정 및 강제 설정 모두에 적용됩니다. 두 개 이상의 샌드박스를 활성화하면 대화 상자가 항상 표시됩니다.</translation>
+        <translation>열기 설정 및 강제 설정 모두에 적용됩니다. 두 개 이상의 샌드박스를 활성화하면 대화상자가 항상 표시됩니다.</translation>
     </message>
     <message>
         <location filename="Forms/ShellBoxSelector.ui" line="29"/>

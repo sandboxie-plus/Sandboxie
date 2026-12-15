@@ -2473,9 +2473,7 @@ void CSettingsWindow::OnInstallAddon()
 		return;
 
 	QString Id = pItem->data(0, Qt::UserRole).toString();
-	SB_PROGRESS Status = theGUI->GetAddonManager()->TryInstallAddon(Id, this);
-	if (Status.GetStatus() == OP_ASYNC)
-		connect(Status.GetValue().data(), &CSbieProgress::Finished, this, &CSettingsWindow::OnLoadAddon);
+	theGUI->GetAddonManager()->TryInstallAddon(Id, this);
 }
 
 void CSettingsWindow::OnRemoveAddon()
@@ -2489,9 +2487,7 @@ void CSettingsWindow::OnRemoveAddon()
 		QMessageBox::warning(this, "Sandboxie-Plus", tr("This Add-on is mandatory and can not be removed."));
 		return;
 	}
-	SB_PROGRESS Status = theGUI->GetAddonManager()->TryRemoveAddon(Id, this);
-	if (Status.GetStatus() == OP_ASYNC)
-		connect(Status.GetValue().data(), &CSbieProgress::Finished, this, &CSettingsWindow::OnLoadAddon);
+	theGUI->GetAddonManager()->TryRemoveAddon(Id, this);
 }
 
 void CSettingsWindow::OnBrowse()

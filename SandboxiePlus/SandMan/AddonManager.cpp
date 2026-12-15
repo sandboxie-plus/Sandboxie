@@ -44,12 +44,8 @@ void CAddonManager::UpdateAddons()
 
 void CAddonManager::OnUpdateData(const QVariantMap& Data, const QVariantMap& Params)
 {
-    if (Data.isEmpty() || Data["error"].toBool()) {
-        if (Data.contains("errorMsg"))
-            QMessageBox::warning(theGUI, "Sandboxie-Plus",
-                tr("Updater failed to perform add-on operation, error: %1").arg(Data["errorMsg"].toString()));
+    if (Data.isEmpty() || Data["error"].toBool())
         return;
-    }
 
     QVariantMap Addons = Data["addons"].toMap();
 
@@ -207,6 +203,8 @@ SB_PROGRESS CAddonManager::InstallAddon(const QString& Id)
 	Params.append("/temp:" + theGUI->m_pUpdater->GetUpdateDir().replace("/", "\\"));
 
 	pAddon->pProgress = CSbieProgressPtr(new CSbieProgress());
+	// Connect before starting the worker so a quick completion cannot be missed.
+	connect(pAddon->pProgress.data(), &CSbieProgress::Finished, this, [this]() { emit DataUpdated(); });
 	QtConcurrent::run(CAddonManager::RunUpdaterAsync, pAddon, Params);
 	//QTimer::singleShot(10, this, [=]() { CAddonManager::RunUpdaterAsync(pAddon, Params); });
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);
@@ -225,6 +223,8 @@ SB_PROGRESS CAddonManager::RemoveAddon(const QString& Id)
 	Params.append("/embedded");
 
 	pAddon->pProgress = CSbieProgressPtr(new CSbieProgress());
+	// Connect before starting the worker so a quick completion cannot be missed.
+	connect(pAddon->pProgress.data(), &CSbieProgress::Finished, this, [this]() { emit DataUpdated(); });
 	QtConcurrent::run(CAddonManager::RunUpdaterAsync, pAddon, Params);
 	//QTimer::singleShot(10, this, [=]() { CAddonManager::RunUpdaterAsync(pAddon, Params); });
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);

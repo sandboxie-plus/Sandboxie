@@ -1578,6 +1578,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 					std::wcout << L"No update found !!!" << std::endl;
 					return ERROR_GET;
 				}
+				else if (bModify && !add_addons.empty() && !jsonAddons) {
+					std::wcout << L"No add-on data found" << std::endl;
+					return ERROR_GET;
+				}
 			}
 			else if (bModify && !add_addons.empty()) {
 				std::wcout << L"Failed to download add-on data" << std::endl;

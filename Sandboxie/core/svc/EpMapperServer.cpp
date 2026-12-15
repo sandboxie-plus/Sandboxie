@@ -58,6 +58,46 @@ MSG_HEADER *EpMapperServer::Handler(void *_this, MSG_HEADER *msg)
 }
 
 
+namespace
+{
+    // Match the driver's digit-only conversion in Pattern_wcstol.
+    ULONG ReadHexLength(const WCHAR *&text)
+    {
+        ULONG length = 0;
+        while (*text >= L'0' && *text <= L'9') {
+            length = length * 10 + (*text - L'0');
+            ++text;
+        }
+        return length;
+    }
+
+    bool ContainsHexWildcard(const WCHAR *name)
+    {
+        constexpr WCHAR prefix[] = L"__hex";
+        constexpr ULONG maxDigits = 255;
+
+        for (const WCHAR *token = wcsistr(name, prefix); token; token = wcsistr(token + 1, prefix)) {
+            const WCHAR *suffix = token + (ARRAYSIZE(prefix) - 1);
+            if (wcsncmp(suffix, L"__", 2) == 0)
+                return true;
+
+            const ULONG minimum = ReadHexLength(suffix);
+            if (!minimum || minimum > maxDigits || !*suffix)
+                continue;
+            if (wcsncmp(suffix, L"__", 2) == 0)
+                return true;
+
+            // Pattern_Match3 skips one separator before the upper bound.
+            ++suffix;
+            const ULONG maximum = ReadHexLength(suffix);
+            if (minimum <= maximum && maximum <= maxDigits && wcsncmp(suffix, L"__", 2) == 0)
+                return true;
+        }
+        return false;
+    }
+}
+
+
 //---------------------------------------------------------------------------
 // EpmapperGetPortNameHandler
 //---------------------------------------------------------------------------

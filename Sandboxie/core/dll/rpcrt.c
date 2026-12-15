@@ -960,7 +960,34 @@ _FX RPC_STATUS RPC_ENTRY RpcRt_RpcBindingBind(
     }
     if (status == RPC_S_OK)
         return __sys_RpcBindingBind(async, binding, spec);
-    return status;
+    if (!asked || status == RPC_S_ACCESS_DENIED || status == RPC_S_CALL_CANCELLED)
+        return status;
+
+    WCHAR port[DYNAMIC_PORT_NAME_CHARS];
+    status = RpcRt_ResolveOnDemand(portId, &id, port);
+    if (status != RPC_S_OK)
+        return status;
+
+    // RPC_PROTSEQ_ENDPOINT uses narrow strings. The service accepts ASCII
+    // names only, so no best-fit conversion can change the destination.
+    const WCHAR* name = port + (ARRAYSIZE(RpcRt_RpcControlPrefix) - 1);
+    unsigned char endpoint[DYNAMIC_PORT_NAME_CHARS];
+    for (size_t i = 0; ; ++i) {
+        if (name[i] > 0x7f)
+            return RPC_S_INVALID_ENDPOINT_FORMAT;
+        endpoint[i] = (unsigned char)name[i];
+        if (!endpoint[i])
+            break;
+    }
+
+    RPC_PROTSEQ_ENDPOINT local = { (RPC_CSTR)"ncalrpc", endpoint };
+    RPC_CLIENT_INTERFACE copy = *client;
+    copy.RpcProtseqEndpointCount = 1;
+    copy.RpcProtseqEndpoint = &local;
+    status = __sys_RpcEpResolveBinding(binding, &copy);
+    if (status != RPC_S_OK)
+        return status;
+    return __sys_RpcBindingBind(async, binding, spec);
 }
 
 

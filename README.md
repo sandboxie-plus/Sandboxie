@@ -172,6 +172,7 @@ If you find Sandboxie useful, then feel free to contribute through our [Contribu
 - czoins - Arabic
 - yuhao2348732, 0x391F, nkh0472, yfdyh000, gexgd0419, Zerorigin, UnnamedOrange, DevSplash, Becods, okrc, 4rt3mi5, sepcnt, fzxx, Vstory, GT-Stardust, habatake, mihomoQ - Simplified Chinese
 - TragicLifeHu, Hulen, xiongsp, habatake, mihomoQ - Traditional Chinese
+- vrablikr-max - Czech
 - RockyTDR - Dutch
 - imalyzer - Farsi
 - clexanis, Mmoi-Fr, hippalectryon-0, Monsieur Pissou - French (provided by email)

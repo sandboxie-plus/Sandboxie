@@ -26,7 +26,7 @@ If the language maintainer is unavailable or agreement cannot be reached, ask th
 |Chinese Simplified|Yes - Nov 22, 2024|Yes - Dec 15, 2026|Yes - Dec 5, 2026|Yes - 2025|
 |Chinese Traditional|Yes - Dec 4, 2026|Yes - Dec 15, 2026|Yes - Dec 4, 2026|Yes - Aug 23, 2026|
 |Croatian|Yes|No|No|No|
-|Czech|Yes|No|No|No|
+|Czech|Yes|Yes - Dec 16, 2026|No|Yes - Dec 16, 2026|
 |Danish|Yes|No|No|No|
 |Dutch|Yes - Jan 10, 2022|Yes - Feb 18, 2022|No|Yes - 2024|
 |English|Yes - latest|Yes - latest|Yes - latest|Yes - latest|

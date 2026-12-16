@@ -172,6 +172,7 @@ FORMS += ./Forms/EditorSettingsWindow.ui \
     ./Forms/TestProxyDialog.ui
 
 TRANSLATIONS += sandman_ar.ts \
+    sandman_cs.ts \
     sandman_de.ts \
     sandman_en.ts \
     sandman_es.ts \

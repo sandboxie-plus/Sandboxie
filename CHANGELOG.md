@@ -4,6 +4,13 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 
 
+## [1.19.3 / 5.74.3] - 2026-12-??
+
+### Added
+- added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800)
+
+
+
 ## [1.19.2 / 5.74.2] - 2026-12-14
 
 ### Added

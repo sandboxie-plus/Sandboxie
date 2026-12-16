@@ -8427,7 +8427,7 @@ Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou 
         <message>
             <location filename="Windows/SettingsWindow.cpp" line="3543" />
             <source>&lt;b&gt;&lt;a href="_"&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
-            <translation>&lt;b&gt;&lt;a href="_"&gt;&lt;font color='red'&gt;Získejte bezplatný zkušební certifikát&lt;/font&gt;&lt;/a&gt; a užívejte si všechny prémiové funkce po dobu %1 dnů.&lt;/b&gt;</translation>
+            <translation>&lt;b&gt;&lt;a href="_"&gt;Získejte bezplatný zkušební certifikát&lt;/a&gt; a užívejte si všechny prémiové funkce po dobu %1 dnů.&lt;/b&gt;</translation>
         </message>
         <message>
             <location filename="Windows/SettingsWindow.cpp" line="3474" />
@@ -8636,14 +8636,14 @@ Pokračovat ve změně FileRootPath?</translation>
             <translation>Toto nevypadá jako sériové číslo Sandboxie-Plus.&lt;br /&gt;Pokud jste se pokusili zadat UpdateKey nebo Signature z certifikátu, není to správné; zadejte místo toho do textového pole výše celý certifikát.</translation>
         </message>
         <message>
-            <location filename="Windows/SettingsWindow.cpp" line="3569" />
-            <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
+            <location filename="Windows/SettingsWindow.cpp" line="3811" />
+            <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
             <oldsource>You are attempting to use a feature Upgrade-Key without having entered a preexisting supporter certificate. Please note that these type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) require you to have a preexisting valid supporter certificate, it is useless without one.&lt;br /&gt;If you want to use the advanced features you need to obtain booth a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
             <translation>Pokoušíte se použít klíč pro upgrade funkcí (Upgrade-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.&lt;br /&gt;Chcete-li používat pokročilé funkce, musíte získat jak standardní certifikát, tak klíč pro upgrade funkcí k odemčení pokročilé funkcionality.</translation>
         </message>
         <message>
-            <location filename="Windows/SettingsWindow.cpp" line="3575" />
-            <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
+            <location filename="Windows/SettingsWindow.cpp" line="3817" />
+            <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
             <oldsource>You are attempting to use a Renew-Key without having a preexisting supporter certificate. Please note that these type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) require you to have a preexisting supporter certificate, it is useless without one.</oldsource>
             <translation>Pokoušíte se použít klíč pro obnovení (Renew-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.</translation>
         </message>
@@ -15160,7 +15160,7 @@ Jak ověřit, že to zafungovalo:
         <message>
             <location filename="Forms/SettingsWindow.ui" line="2145" />
             <source>This supporter certificate has expired, please &lt;a href="https://sandboxie-plus.com/go.php?to=sbie-renew-cert"&gt;get an updated certificate&lt;/a&gt;.</source>
-            <translation>Tento certifikát podporovatele vypršel; &lt;a href="%1"&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
+            <translation>Tento certifikát podporovatele vypršel; &lt;a href="https://sandboxie-plus.com/go.php?to=sbie-renew-cert"&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
         </message>
         <message>
             <location filename="Forms/SettingsWindow.ui" line="2212" />

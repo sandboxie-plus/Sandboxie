@@ -71,6 +71,31 @@ english.RefreshBuild=Download latest Templates.ini and translations
 english.InstallImDisk=Install (or Update) ImDisk 3.0 driver (for RamDisk and Encrypted Sandboxes)
 english.Qt6Win10Unsupported=Qt 6 framework does not support Windows 10 versions 1507, 1511, or 1607.%nPlease update to Windows 10 1809 (build 17763) or newer.%nSee issue #5079 for details:%nhttps://github.com/sandboxie-plus/Sandboxie/issues/5079%nDo you still want to continue with the installation?
 
+; Czech
+czech.AddSandboxedMenu=Přidat „Spustit v sandboxu“ do kontextové nabídky
+czech.AddSandboxedBrowser=Přidat zástupce na plochu pro spuštění webového prohlížeče v Sandboxie
+czech.SandboxieStartMenu1=Spustit libovolný program v sandboxu
+czech.SandboxieStartMenu2=Spustit webový prohlížeč v sandboxu
+czech.SandboxieStartMenu3=Nabídka Start Sandboxie
+czech.SandboxedBrowser=Webový prohlížeč v sandboxu
+czech.CustomPageLabel1=Vyberte typ instalace
+czech.CustomPageLabel2=Jak se má nainstalovat
+czech.CustomPageLabel3=Zvolte režim instalace
+czech.CustomPageInstallMode=Nainstalovat {#MyAppName} na tento počítač
+czech.CustomPageUpgradeMode=Aktualizovat stávající instalaci {#MyAppName}
+czech.CustomPagePortableMode=Rozbalit všechny soubory do složky pro přenosné použití
+czech.RequiresWin7OrLater=Sandboxie-Plus vyžaduje Windows 7 nebo novější.
+czech.ClassicFound=Byla zjištěna instalace Sandboxie Classic; před pokračováním je nutné ji nejprve odinstalovat. Chcete ji nyní odinstalovat?
+czech.RunSandboxedMenu=Spustit v &sandboxu
+czech.UninstallTaskLabel1=Vyberte typ odinstalace
+czech.UninstallTaskLabel2=Jak chcete odinstalovat Sandboxie-Plus?
+czech.UninstallTaskLabel3=&Ponechat konfigurační soubory a sandboxy%nToto je nejvíce doporučená možnost, pokud plánujete Sandboxie-Plus přeinstalovat a zachovat své konfigurační soubory i sandboxy.
+czech.UninstallTaskLabel4=Odebrat &konfigurační soubory%nZvolte tuto možnost pro odstranění konfiguračních souborů Sandboxie.ini a Sandboxie-Plus.ini při zachování sandboxů beze změny.
+czech.UninstallTaskLabel5=Odebrat konfigurační soubory a &sandboxy%nZvolte tuto možnost pro odstranění všech konfiguračních souborů i sandboxů, včetně složky Sandbox umístěné ve vlastních cestách pomocí FileRootPath.
+czech.RefreshBuild=Stáhnout nejnovější Templates.ini a překlady
+czech.InstallImDisk=Nainstalovat (nebo aktualizovat) ovladač ImDisk 3.0 (pro RamDisk a šifrované sandboxy)
+czech.Qt6Win10Unsupported=Framework Qt 6 nepodporuje verze Windows 10 1507, 1511 nebo 1607.%nAktualizujte prosím na Windows 10 1809 (build 17763) nebo novější.%nPodrobnosti viz issue #5079:%nhttps://github.com/sandboxie-plus/Sandboxie/issues/5079%nPřesto chcete v instalaci pokračovat?
+
 ; Hindi
 hindi.AddSandboxedMenu=संदर्भ मेनू में "सैंडबॉक्स में चलाएँ" जोड़ें
 hindi.AddSandboxedBrowser=Sandboxie के अंतर्गत वेब ब्राउज़र शुरू करने के लिए डेस्कटॉप शॉर्टकट जोड़ें

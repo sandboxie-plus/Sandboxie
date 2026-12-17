@@ -737,8 +737,27 @@ check_sandbox_prefix:
 
     if (Dll_ImageType == DLL_IMAGE_SANDBOXIE_RPCSS) {
 
-        if (_wcsnicmp(*OutTruePath, _bfe, wcslen(_bfe)) == 0)
+        static const WCHAR MachineSoftware[] = L"\\registry\\machine\\software\\";
+        static const WCHAR RpcTriggers[] =
+            L"Microsoft\\Windows\\CurrentVersion\\NetworkServiceTriggers\\Triggers\\"
+            L"bc90d167-9470-4139-a9ba-be0bbbf5b74d";  // RPC_INTERFACE_EVENT_GUID
+        const WCHAR *path = *OutTruePath;
+
+        if (_wcsnicmp(path, _bfe, wcslen(_bfe)) == 0)
             return STATUS_OBJECT_NAME_NOT_FOUND;
+
+        // The private endpoint mapper can only complete pending lookups
+        // from its own registrations. Hide the host's RPC trigger catalog.
+        if (_wcsnicmp(path, MachineSoftware, ARRAYSIZE(MachineSoftware) - 1) == 0) {
+            const SIZE_T wowPrefixLength = wcslen(Key_Wow6432Node + 1);
+            path += ARRAYSIZE(MachineSoftware) - 1;
+            if (_wcsnicmp(path, Key_Wow6432Node + 1, wowPrefixLength) == 0)
+                path += wowPrefixLength;
+            if (_wcsnicmp(path, RpcTriggers, ARRAYSIZE(RpcTriggers) - 1) == 0 &&
+                    (path[ARRAYSIZE(RpcTriggers) - 1] == L'\0' ||
+                     path[ARRAYSIZE(RpcTriggers) - 1] == L'\\'))
+                return STATUS_OBJECT_NAME_NOT_FOUND;
+        }
     }
 
     //

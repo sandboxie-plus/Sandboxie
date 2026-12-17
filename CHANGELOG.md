@@ -9,6 +9,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800) (thanks vrablikr-max)
 
+### Fixed
+- fixed missing RPC endpoints in the sandbox triggering host services and leaving the caller waiting [#5793](https://github.com/sandboxie-plus/Sandboxie/pull/5793)
+
 
 
 ## [1.19.2 / 5.74.2] - 2026-12-14

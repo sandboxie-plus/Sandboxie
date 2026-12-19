@@ -1,0 +1,245 @@
+name: Publish to WinGet
+
+on:
+  release:
+    types: [released]
+  # Optional: allow manual runs for testing the sync or to retry publishing
+  workflow_dispatch:
+
+jobs:
+  # Trigger upstream sync in sandboxie-plus/winget-pkgs (non-default branch)
+  sync-upstream-winget-pkgs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Trigger winget-pkgs sync workflow on upstream_sync branch
+        env:
+          GH_TOKEN: ${{ secrets.WINGET_TOKEN }} # PAT with public_repo and workflow scopes
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Missing secret WINGET_TOKEN with public_repo + workflow scopes." >&2
+            exit 1
+          fi
+          curl -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            https://api.github.com/repos/sandboxie-plus/winget-pkgs/actions/workflows/sync.yml/dispatches \
+            -d '{"ref":"upstream_sync","inputs":{"sync_test_mode":"false"}}'
+
+  publish-plus:
+    needs: sync-upstream-winget-pkgs
+    runs-on: windows-latest # action can only be run on Windows
+    permissions:
+      contents: read
+    steps:
+      - name: Check Sandboxie-Plus version
+        id: check_plus
+        run: |
+          # Skip if not a release event
+          if ("${{ github.event_name }}" -eq "release") {
+            echo "ready=true" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "Plus publish is only executed on release runs; skipping on manual run."
+            echo "ready=false" >> $env:GITHUB_OUTPUT
+          }
+        shell: pwsh
+      - name: Get Sandboxie-Plus version
+        id: get_version
+        run: |
+          $VERSION="${{ github.event.release.tag_name }}" -replace '^v'
+          echo "PLUS_VER=$VERSION" >> $env:GITHUB_OUTPUT
+        shell: pwsh
+      - name: Publish Sandboxie-Plus
+        id: publish_plus
+        if: steps.check_plus.outputs.ready == 'true'
+        uses: vedantmgoyal9/winget-releaser@main
+        with:
+          version: ${{ steps.get_version.outputs.PLUS_VER }}
+          identifier: Sandboxie.Plus
+          installers-regex: "Sandboxie-Plus.*.exe$"
+          token: ${{ secrets.WINGET_TOKEN }}
+
+      - name: Normalize Sandboxie-Plus manifest
+        # Safeguard measure added in response to https://github.com/russellbanks/Komac/issues/1841#issuecomment-7068930733
+        if: steps.check_plus.outputs.ready == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          PR_URL: ${{ steps.publish_plus.outputs.pr-url }}
+          PACKAGE_VERSION: ${{ steps.get_version.outputs.PLUS_VER }}
+        run: |
+          set -euo pipefail
+          python -m pip install 'ruamel.yaml==0.18.10'
+
+          python - <<'PY'
+          import base64
+          import io
+          import json
+          import os
+          import re
+          import subprocess
+
+          from ruamel.yaml import YAML
+
+          def gh(*args, data=None):
+              result = subprocess.run(
+                  ["gh", "api", *args],
+                  input=json.dumps(data) if data is not None else None,
+                  text=True,
+                  encoding="utf-8",
+                  capture_output=True,
+              )
+              if result.returncode:
+                  raise RuntimeError(result.stderr.strip() or "gh api failed")
+              return json.loads(result.stdout)
+
+          pr_match = re.fullmatch(
+              r"https://github\.com/microsoft/winget-pkgs/pull/(\d+)",
+              os.environ["PR_URL"],
+          )
+          version = os.environ["PACKAGE_VERSION"]
+          if not pr_match or not re.fullmatch(r"\d+(?:\.\d+)+", version):
+              raise ValueError("Unexpected PR URL or package version")
+
+          pr = gh(f"repos/microsoft/winget-pkgs/pulls/{pr_match.group(1)}")
+          repo = pr["head"]["repo"]["full_name"]
+          branch = pr["head"]["ref"]
+          if (
+              pr["state"] != "open"
+              or pr["base"]["repo"]["full_name"].lower() != "microsoft/winget-pkgs"
+              or repo.lower() != "sandboxie-plus/winget-pkgs"
+          ):
+              raise ValueError("PR state or repository does not match the expected values")
+
+          path = f"manifests/s/Sandboxie/Plus/{version}/Sandboxie.Plus.installer.yaml"
+          endpoint = f"repos/{repo}/contents/{path}"
+          file = gh(endpoint, "--method", "GET", "-f", f"ref={branch}")
+          original = base64.b64decode(file["content"]).decode("utf-8")
+
+          yaml = YAML()
+          yaml.preserve_quotes = True; yaml.width = 2**31 - 1
+          yaml.indent(mapping=2, sequence=2, offset=0)
+          manifest = yaml.load(original)
+
+          if (
+              manifest["PackageIdentifier"] != "Sandboxie.Plus"
+              or str(manifest["PackageVersion"]) != version
+          ):
+              raise ValueError("Unexpected manifest identity")
+
+          installers = manifest["Installers"]
+          expected_arches = {"x64", "arm64"}
+          root_switches = {"Custom": "/ALLUSERS"}
+
+          normalized = (
+              manifest.get("Scope") == "machine"
+              and manifest.get("InstallerSwitches") == root_switches
+              and len(installers) == 2
+              and {item.get("Architecture") for item in installers} == expected_arches
+              and all("Scope" not in item and "InstallerSwitches" not in item for item in installers)
+          )
+
+          if not normalized:
+              pairs = {}
+              for item in installers:
+                  key = (item.get("Architecture"), item.get("Scope"))
+                  if key in pairs:
+                      raise ValueError(f"Duplicate installer variant: {key}")
+                  pairs[key] = item
+
+              expected = {
+                  (arch, scope)
+                  for arch in expected_arches
+                  for scope in ("user", "machine")
+              }
+              if set(pairs) != expected or "Scope" in manifest or "InstallerSwitches" in manifest:
+                  raise ValueError("Unexpected Komac installer manifest structure")
+
+              machine_installers = []
+              for arch in ("x64", "arm64"):
+                  user = pairs[(arch, "user")]
+                  machine = pairs[(arch, "machine")]
+                  if (
+                      user.get("InstallerSwitches") != {"Custom": "/CURRENTUSER"}
+                      or machine.get("InstallerSwitches") != root_switches
+                  ):
+                      raise ValueError(f"Unexpected installer switches for {arch}")
+                  for field in ("InstallerUrl", "InstallerSha256"):
+                      if user.get(field) != machine.get(field):
+                          raise ValueError(f"Installer variants differ in {field}: {arch}")
+
+                  del machine["Scope"]
+                  del machine["InstallerSwitches"]
+                  machine_installers.append(machine)
+
+              manifest["Installers"][:] = machine_installers
+              manifest.insert(list(manifest).index("InstallerType") + 1, "Scope", "machine")
+              manifest.insert(
+                  list(manifest).index("UpgradeBehavior"),
+                  "InstallerSwitches",
+                  root_switches,
+              )
+
+          if normalized and not re.search(r"(?m)^[ \t]*InstallerUrl:[ \t]*\r?$", original) and not any(
+              str(entry.get("DisplayVersion", "")) == version
+              for entry in manifest.get("AppsAndFeaturesEntries", [])
+          ):
+              print("Manifest already normalized; no commit needed.")
+              raise SystemExit(0)
+
+          for entry in manifest.get("AppsAndFeaturesEntries", []):
+              if str(entry.get("DisplayVersion", "")) == version:
+                  del entry["DisplayVersion"]
+
+          output = io.StringIO()
+          yaml.dump(manifest, output)
+          updated = output.getvalue().replace("\r\n", "\n").replace("\n", "\r\n")
+          if updated == original:
+              print("Manifest already normalized; no commit needed.")
+              raise SystemExit(0)
+
+          gh(
+              endpoint,
+              "--method", "PUT",
+              "--input", "-",
+              data={
+                  "message": "Normalize Sandboxie.Plus installer scope",
+                  "content": base64.b64encode(updated.encode()).decode(),
+                  "sha": file["sha"],
+                  "branch": branch,
+              },
+          )
+          PY
+
+  publish-classic:
+    needs: sync-upstream-winget-pkgs
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check Sandboxie-Classic version
+        id: check_classic
+        run: |
+          # Skip if not a release event
+          if ("${{ github.event_name }}" -eq "release") {
+            echo "ready=true" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "Classic publish is only executed on release runs; skipping on manual run."
+            echo "ready=false" >> $env:GITHUB_OUTPUT
+          }
+        shell: pwsh
+      - name: Get Sandboxie-Classic version
+        id: get_version
+        run: |
+          $VERSION="${{ github.event.release.name }}" -replace '^.*/ '
+          echo "CLASSIC_VER=$VERSION" >> $env:GITHUB_OUTPUT
+        shell: pwsh
+      - name: Publish Sandboxie-Classic
+        if: steps.check_classic.outputs.ready == 'true'
+        uses: vedantmgoyal9/winget-releaser@main
+        with:
+          version: ${{ steps.get_version.outputs.CLASSIC_VER }}
+          identifier: Sandboxie.Classic
+          installers-regex: "Sandboxie-Classic.*.exe$"
+          token: ${{ secrets.WINGET_TOKEN }}

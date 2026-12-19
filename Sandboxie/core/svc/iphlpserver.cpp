@@ -187,6 +187,14 @@ MSG_HEADER *IpHlpServer::CreateHandler(MSG_HEADER *msg, HANDLE idProcess)
     if ((! p_IcmpCreateFile) || (! m_IcmpCloseHandle))
         return SHORT_REPLY(ERROR_NOT_SUPPORTED);
 
+    WCHAR boxname[BOXNAME_COUNT];
+    WCHAR exename[99];
+    if (!NT_SUCCESS(SbieApi_QueryProcess(idProcess, boxname, exename, NULL, NULL)))
+        return SHORT_REPLY(E_FAIL);
+
+    if (!SbieDll_GetSettingsForName_bool(boxname, exename, L"AllowNetworkAccess", TRUE))
+        return SHORT_REPLY(ERROR_ACCESS_DENIED);
+
     if (0 != SbieApi_CheckInternetAccess(
                                 idProcess, req->ip6 ? L"Ip6" : L"Ip", TRUE))
         return SHORT_REPLY(ERROR_ACCESS_DENIED);
@@ -273,6 +281,11 @@ MSG_HEADER *IpHlpServer::SendEchoHandler(MSG_HEADER *msg, HANDLE idProcess)
     if ((req->request_size > 0xFFFF) || (req->reply_size > 0x0FFFFF))
         return SHORT_REPLY(ERROR_INVALID_PARAMETER);
 
+
+    if (FIELD_OFFSET(IPHLP_SEND_ECHO_REQ, request_data) + req->request_size
+                                                        > req->h.length)
+        return SHORT_REPLY(ERROR_INVALID_PARAMETER);
+
     PROXY_ICMP_HANDLE *ProxyIcmp =
         (PROXY_ICMP_HANDLE *)m_ProxyHandle->Find(idProcess, req->handle);
     if (! ProxyIcmp)
@@ -356,9 +369,15 @@ MSG_HEADER *IpHlpServer::SendEchoHandler(MSG_HEADER *msg, HANDLE idProcess)
 
         if (num_replies == 0) {
             rpl->h.status = GetLastError();
-            reply_size = 0;
+            num_replies = 1; // even on error we need to return one valid result buffer
         } else
             rpl->h.status = ERROR_SUCCESS;
+
+        //
+
+        ULONG max_replies = reply_size / sizeof(ICMP_ECHO_REPLY);
+        if (num_replies > max_replies)
+            num_replies = max_replies;
 
         //
         // for an IPv4 reply buffer, we need to adjust the pointers.

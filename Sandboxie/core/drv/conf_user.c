@@ -284,6 +284,8 @@ _FX BOOLEAN Conf_GetGroupsForSid(WCHAR *PageSizeBuffer, ULONG SessionId)
                 break;
         }
 
+        ExFreePool(groups);
+
         //
         // on Windows Vista, check for UAC split token
         //
@@ -563,19 +565,33 @@ _FX NTSTATUS Conf_Api_IsBoxEnabled(PROCESS *proc, ULONG64 *parms)
     NTSTATUS status;
     ULONG SessionId;
     UNICODE_STRING SidString;
-    WCHAR boxname[34];
+    const WCHAR* sid;
+    WCHAR boxname[BOXNAME_COUNT];
+    WCHAR sid_buf[96];
 
     if (! Api_CopyBoxNameFromUser(boxname, (WCHAR *)args->box_name.val))
         return STATUS_INVALID_PARAMETER;
 
-    status = Process_GetSidStringAndSessionId(
+    if (args->sid_string.val != NULL) {
+        if (! Api_CopySidStringFromUser(sid_buf, (WCHAR *)args->sid_string.val))
+            return STATUS_INVALID_PARAMETER;
+        sid = sid_buf;
+        SessionId = args->session_id.val;
+        SidString.Buffer = NULL;
+        status = STATUS_SUCCESS;
+    }
+    else {
+        status = Process_GetSidStringAndSessionId(
                         NtCurrentProcess(), NULL, &SidString, &SessionId);
+        sid = SidString.Buffer;
+    }
+
     if (NT_SUCCESS(status)) {
 
         status = Conf_IsValidBox(boxname);
         if (NT_SUCCESS(status)) {
 
-            if (! Conf_IsBoxEnabled(boxname, SidString.Buffer, SessionId))
+            if (! Conf_IsBoxEnabled(boxname, sid, SessionId))
                 status = STATUS_ACCOUNT_RESTRICTION;
         }
 

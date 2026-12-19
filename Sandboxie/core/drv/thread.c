@@ -1,6 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020-2021 David Xanatos, xanasoft.com
+ * Copyright 2020-2024 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -25,45 +25,11 @@
 #include "process.h"
 #include "syscall.h"
 #include "token.h"
+#include "obj.h"
 #include "session.h"
 #include "api.h"
-
-
-//---------------------------------------------------------------------------
-// Defines
-//---------------------------------------------------------------------------
-
-
-#define PROCESS_DENIED_ACCESS_MASK                              \
-        ~(  STANDARD_RIGHTS_READ | SYNCHRONIZE |                \
-            PROCESS_VM_READ | PROCESS_QUERY_INFORMATION |       \
-            PROCESS_QUERY_LIMITED_INFORMATION )
-
-#define THREAD_DENIED_ACCESS_MASK                               \
-        ~(  STANDARD_RIGHTS_READ | SYNCHRONIZE |                \
-            THREAD_GET_CONTEXT | THREAD_QUERY_INFORMATION |     \
-            THREAD_QUERY_LIMITED_INFORMATION )
-
-
-//---------------------------------------------------------------------------
-// Structures and Types
-//---------------------------------------------------------------------------
-
-
-struct _THREAD {
-
-#ifndef USE_PROCESS_MAP
-    LIST_ELEM list_elem;
-#endif 
-
-    HANDLE tid;
-
-    void *token_object;
-    BOOLEAN token_CopyOnOpen;
-    BOOLEAN token_EffectiveOnly;
-    SECURITY_IMPERSONATION_LEVEL token_ImpersonationLevel;
-
-};
+#include "util.h"
+#include "dyn_data.h"
 
 
 //---------------------------------------------------------------------------
@@ -76,9 +42,7 @@ static void Thread_Notify(HANDLE ProcessId, HANDLE ThreadId, BOOLEAN Create);
 static PROCESS *Thread_FindAndInitProcess(
     PROCESS *proc1, void *ProcessObject2, KIRQL *out_irql);
 
-static THREAD *Thread_GetCurrent(PROCESS *proc);
-
-static THREAD *Thread_GetOrCreate(PROCESS *proc, HANDLE tid, BOOLEAN create);
+THREAD *Thread_GetOrCreate(PROCESS *proc, HANDLE tid, BOOLEAN create);
 
 static NTSTATUS Thread_MyImpersonateClient(
     PETHREAD ThreadObject, void *TokenObject,
@@ -91,15 +55,11 @@ static NTSTATUS Thread_MyImpersonateClient(
 
 static NTSTATUS Thread_CheckProcessObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess);
+    ULONG Operation, ACCESS_MASK GrantedAccess);
 
 static NTSTATUS Thread_CheckThreadObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess);
-
-static NTSTATUS Thread_CheckObject_Common(
-    PROCESS *proc, PEPROCESS ProcessObject,
-    ACCESS_MASK GrantedAccess, ACCESS_MASK WriteAccess, WCHAR Letter1);
+    ULONG Operation, ACCESS_MASK GrantedAccess);
 
 
 //---------------------------------------------------------------------------
@@ -190,6 +150,7 @@ _FX BOOLEAN Thread_Init(void)
                     "ImpersonateAnonymousToken", Thread_ImpersonateAnonymousToken))
         return FALSE;
 
+
     //
     // set object open handlers
     //
@@ -210,6 +171,7 @@ _FX BOOLEAN Thread_Init(void)
                     "AlpcOpenSenderThread",     Thread_CheckThreadObject))
             return FALSE;
     }
+
 
     //
     // set API handlers
@@ -249,10 +211,11 @@ _FX void Thread_Unload(void)
 _FX void Thread_Notify(HANDLE ProcessId, HANDLE ThreadId, BOOLEAN Create)
 {
     void *TokenObject = NULL;
-    PROCESS *proc;
-    THREAD *thrd;
+    PROCESS *proc = NULL;
+    THREAD *thrd = NULL;
     KIRQL irql;
 
+#ifdef XP_SUPPORT
     //
     // implement Gui_ThreadModifyCount watchdog hook for gui_xp module
     //
@@ -266,6 +229,7 @@ _FX void Thread_Notify(HANDLE ProcessId, HANDLE ThreadId, BOOLEAN Create)
     }
 
 #endif _WIN64
+#endif
 
     //
     //
@@ -276,19 +240,10 @@ _FX void Thread_Notify(HANDLE ProcessId, HANDLE ThreadId, BOOLEAN Create)
 
         ExAcquireResourceExclusiveLite(proc->threads_lock, TRUE);
 
-#ifdef USE_PROCESS_MAP
         if (Create)
             thrd = map_get(&proc->thread_map, ThreadId);
         else // remove
-            thrd = map_remove(&proc->thread_map, ThreadId);
-#else
-        thrd = List_Head(&proc->threads);
-        while (thrd) {
-            if (thrd->tid == ThreadId)
-                break;
-            thrd = List_Next(thrd);
-        }
-#endif
+            map_take(&proc->thread_map, ThreadId, &thrd, 0);
 
         if (thrd) {
 
@@ -301,10 +256,8 @@ _FX void Thread_Notify(HANDLE ProcessId, HANDLE ThreadId, BOOLEAN Create)
 
                 TokenObject = InterlockedExchangePointer(
                                             &thrd->token_object, NULL);
+                InterlockedIncrement(&proc->token_generation);
 
-#ifndef USE_PROCESS_MAP
-                List_Remove(&proc->threads, thrd);
-#endif
                 Mem_Free(thrd, sizeof(THREAD));
             }
         }
@@ -332,12 +285,8 @@ _FX BOOLEAN Thread_InitProcess(PROCESS *proc)
 
     if (! proc->threads_lock) {
 
-#ifdef USE_PROCESS_MAP
         map_init(&proc->thread_map, proc->pool);
 	    map_resize(&proc->thread_map, 32); // prepare some buckets for better performance
-#else
-        List_Init(&proc->threads);
-#endif
 
         ok = Mem_GetLockResource(&proc->threads_lock, FALSE);
         if (! ok)
@@ -373,23 +322,15 @@ _FX void Thread_ReleaseProcess(PROCESS *proc)
             KeRaiseIrql(APC_LEVEL, &irql);
             ExAcquireResourceExclusiveLite(proc->threads_lock, TRUE);
 
-#ifdef USE_PROCESS_MAP
 	        map_iter_t iter = map_iter();
 	        while (map_next(&proc->thread_map, &iter)) {
                 thrd = iter.value;
-#else
-            thrd = List_Head(&proc->threads);
-            while (thrd) {
-#endif
 
                 TokenObject = InterlockedExchangePointer(
                                             &thrd->token_object, NULL);
+                InterlockedIncrement(&proc->token_generation);
                 if (TokenObject)
                     break;
-
-#ifndef USE_PROCESS_MAP
-                thrd = List_Next(thrd);
-#endif
             }
 
             ExReleaseResourceLite(proc->threads_lock);
@@ -417,7 +358,11 @@ _FX PROCESS *Thread_FindAndInitProcess(
     PROCESS *proc2 = Process_Find(PsGetProcessId(ProcessObject2), out_irql);
     if (proc2) {
 
-        if (! Process_IsSameBox(proc1, proc2, 0))
+        if (! Process_IsSameBox(proc1, proc2, 0) 
+#ifdef DRV_BREAKOUT
+            && ! Process_IsStarter(proc1, proc2)
+#endif
+        )
             proc2 = NULL;
 
         else if (! proc2->threads_lock) {
@@ -433,6 +378,7 @@ _FX PROCESS *Thread_FindAndInitProcess(
 }
 
 
+#ifdef XP_SUPPORT
 //---------------------------------------------------------------------------
 // Thread_AdjustGrantedAccess
 //---------------------------------------------------------------------------
@@ -447,7 +393,7 @@ _FX BOOLEAN Thread_AdjustGrantedAccess(void)
 
     //
     // on Windows XP, the kernel caches a granted access value for use
-    // with the psuedo handle NtCurrentThread(), but this value is
+    // with the pseudo handle NtCurrentThread(), but this value is
     // computed using the real primary token which is highly restricted.
     // we have to fix this value
     //
@@ -496,36 +442,29 @@ _FX BOOLEAN Thread_AdjustGrantedAccess(void)
 
     return TRUE;
 }
+#endif
 
 
 //---------------------------------------------------------------------------
-// Thread_GetCurrent
+// Thread_GetByThreadId
 //---------------------------------------------------------------------------
 
 
-_FX THREAD *Thread_GetCurrent(PROCESS *proc)
+_FX THREAD *Thread_GetByThreadId(PROCESS *proc, HANDLE tid)
 {
     THREAD *thrd;
-    HANDLE tid;
     KIRQL irql;
 
     if (! proc->threads_lock)
         return NULL;
+    
+    if (! tid)
+        tid = PsGetCurrentThreadId();
 
-    tid = PsGetCurrentThreadId();
     KeRaiseIrql(APC_LEVEL, &irql);
     ExAcquireResourceExclusiveLite(proc->threads_lock, TRUE);
 
-#ifdef USE_PROCESS_MAP
     thrd = map_get(&proc->thread_map, tid);
-#else
-    thrd = List_Head(&proc->threads);
-    while (thrd) {
-        if (thrd->tid == tid)
-            break;
-        thrd = List_Next(thrd);
-    }
-#endif
 
     ExReleaseResourceLite(proc->threads_lock);
     KeLowerIrql(irql);
@@ -545,27 +484,14 @@ _FX THREAD *Thread_GetOrCreate(PROCESS *proc, HANDLE tid, BOOLEAN create)
     if (! tid)
         tid = PsGetCurrentThreadId();
 
-#ifdef USE_PROCESS_MAP
     thrd = map_get(&proc->thread_map, tid);
-#else
-    thrd = List_Head(&proc->threads);
-    while (thrd) {
-        if (thrd->tid == tid)
-            break;
-        thrd = List_Next(thrd);
-    }
-#endif
 
     if ((! thrd) && create) {
         thrd = Mem_Alloc(proc->pool, sizeof(THREAD));
         if (thrd) {
             memzero(thrd, sizeof(THREAD));
             thrd->tid = tid;
-#ifdef USE_PROCESS_MAP
             map_insert(&proc->thread_map, tid, thrd, 0);
-#else
-            List_Insert_After(&proc->threads, NULL, thrd);
-#endif
         }
     }
 
@@ -615,78 +541,19 @@ _FX NTSTATUS Thread_MyImpersonateClient(
     NTSTATUS status = PsImpersonateClient(ThreadObject, TokenObject,
                         CopyOnOpen, EffectiveOnly, SecurityIdentification);
 
-    // Hard Offset Dependency
+    // $Offset$
 
     // ***** ImpersonationInfo_offset is the offset of ClientSecurity field in nt!ETHREAD structure *****
 
     if (NT_SUCCESS(status) && TokenObject) {
 
         ULONG ImpersonationInfo_offset = 0;
+        if(Dyndata_Active)
+            ImpersonationInfo_offset = Dyndata_Config.ImpersonationData_offset;
 
-#ifdef _WIN64
+#ifdef XP_SUPPORT
+#ifndef  _WIN64
 
-        // offset of ClientSecurity field in nt!ETHREAD structure
-
-        if (Driver_OsVersion == DRIVER_WINDOWS_VISTA)
-            ImpersonationInfo_offset = 0x3B0;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_7)
-            ImpersonationInfo_offset = 0x3E0;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_8)
-            ImpersonationInfo_offset = 0x3C8;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_81)
-            ImpersonationInfo_offset = 0x650;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_10) {
-            if (Driver_OsBuild < 14316)
-                ImpersonationInfo_offset = 0x658;
-            else if (Driver_OsBuild < 15031)
-                ImpersonationInfo_offset = 0x660;
-            else if (Driver_OsBuild < 18312)
-                ImpersonationInfo_offset = 0x668;
-            else if (Driver_OsBuild <= 18363)
-                ImpersonationInfo_offset = 0x678;
-            else if (Driver_OsBuild < 18980)
-                ImpersonationInfo_offset = 0x688;
-            else if (Driver_OsBuild < 21286)
-                ImpersonationInfo_offset = 0x4a8;
-            else
-                ImpersonationInfo_offset = 0x4f8;
-        }
-#else ! _WIN64
-
-        if (Driver_OsVersion == DRIVER_WINDOWS_XP)
-            ImpersonationInfo_offset = 0x20C;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_2003)
-            ImpersonationInfo_offset = 0x204;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_VISTA)
-            ImpersonationInfo_offset = 0x228;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_7)
-            ImpersonationInfo_offset = 0x248;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_8)
-            ImpersonationInfo_offset = 0x230;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_81)
-            ImpersonationInfo_offset = 0x380;
-
-        else if (Driver_OsVersion == DRIVER_WINDOWS_10) {
-            if (Driver_OsBuild < 14965)
-                ImpersonationInfo_offset = 0x390;
-            else if (Driver_OsBuild <= 18309) 
-                ImpersonationInfo_offset = 0x398;
-            else  if (Driver_OsBuild < 18980) 
-                ImpersonationInfo_offset = 0x3A0;
-            else if (Driver_OsBuild < 21286)
-                ImpersonationInfo_offset = 0x2c8;
-            else
-                ImpersonationInfo_offset = 0x2f0;
-        }
         //
         // on Windows XP (which is supported only in a 32-bit)
         // impersonation information is a structure
@@ -717,6 +584,7 @@ _FX NTSTATUS Thread_MyImpersonateClient(
         }
 
 #endif _WIN64
+#endif
 
         //
         // on Windows Vista and later, impersonation info is a ULONG_PTR
@@ -761,7 +629,7 @@ _FX NTSTATUS Thread_MyImpersonateClient(
                     if ((*ImpersonationInfo & ~7) == (ULONG_PTR)TokenObject)
                     {
                         WCHAR str[64];
-                        swprintf(str, L"BAM! found: %d", i);
+                        RtlStringCbPrintfW(str, 64, L"BAM! found: %d for %d", i, Driver_OsBuild);
                         Session_MonitorPut(MONITOR_OTHER, str, PsGetCurrentProcessId());
                     }
                 }
@@ -809,7 +677,7 @@ _FX void Thread_SetThreadToken(PROCESS *proc)
 
     DerefToken = FALSE;
 
-    thrd = Thread_GetCurrent(proc);
+    thrd = Thread_GetByThreadId(proc, 0);
     if (thrd) {
 
         //
@@ -921,7 +789,7 @@ _FX NTSTATUS Thread_StoreThreadToken(PROCESS *proc)
     KeRaiseIrql(APC_LEVEL, &irql);
     ExAcquireResourceExclusiveLite(proc->threads_lock, TRUE);
 
-    thrd = Thread_GetCurrent(proc);
+    thrd = Thread_GetByThreadId(proc, 0);
     if (thrd) {
 
         //
@@ -945,6 +813,7 @@ _FX NTSTATUS Thread_StoreThreadToken(PROCESS *proc)
 
         TokenObject = InterlockedExchangePointer(
                                         &thrd->token_object, TokenObject);
+        InterlockedIncrement(&proc->token_generation);
         thrd->token_CopyOnOpen = CopyOnOpen;
         thrd->token_EffectiveOnly = EffectiveOnly;
         thrd->token_ImpersonationLevel = SecurityImpersonation;
@@ -973,18 +842,152 @@ _FX NTSTATUS Thread_StoreThreadToken(PROCESS *proc)
 
 
 //---------------------------------------------------------------------------
+// Thread_SaveMuiState
+//---------------------------------------------------------------------------
+
+
+//
+// TEB.MuiImpersonation is at the same offset on every build from Windows 7
+// RTM to Windows 11 25H2 (checked against the _TEB/_TEB32 symbol layouts):
+// 0x17E8 in the 64-bit TEB and 0xFC4 in the 32-bit TEB.  ARM64 uses the x64
+// TEB layout, which ARM64EC requires.  the WoW64 TEB32 is located at
+// TEB + ROUND_TO_PAGES(sizeof(TEB)), which is 0x2000 on all these builds
+// (sizeof(TEB) ranges from 0x1818 to 0x1878).
+//
+// note that in a WoW64 process the cache is tracked in the 64-bit TEB;
+// the TEB32 copy stays zero on current builds and is handled only so that
+// a build which uses it is covered as well
+//
+
+#ifdef _WIN64
+#define TEB_MUI_IMPERSONATION_OFFSET    0x17E8
+#define TEB32_OFFSET                    0x2000  // Wow64 TEB follows the native TEB
+#define TEB32_MUI_IMPERSONATION_OFFSET  0x0FC4
+#else
+#define TEB_MUI_IMPERSONATION_OFFSET    0x0FC4
+#endif
+
+
+_FX void Thread_SaveMuiState(PROCESS *proc, THREAD_MUI_STATE *state)
+{
+    UCHAR *Teb;
+
+    //
+    // ntdll caches the user interface language settings (as used by
+    // GetUserDefaultUILanguage, LoadString, FindResource, FormatMessage)
+    // and validates the cache against TEB.MuiImpersonation, which the
+    // kernel resets to zero on every impersonation change.
+    //
+    // Thread_SetThreadToken and Thread_ClearThreadToken impersonate and
+    // revert around every system call, which would otherwise invalidate
+    // this cache on each call and cause ntdll to re-read the language
+    // settings from the registry on every lookup.
+    //
+    // this function records the value before the system call, so that
+    // Thread_RestoreMuiState can put it back afterwards
+    //
+
+    memzero(state, sizeof(THREAD_MUI_STATE));
+
+    if (! proc->primary_token)
+        return;
+
+    Teb = (UCHAR *)PsGetCurrentThreadTeb();
+    if (! Teb)
+        return;
+
+    __try {
+
+        ULONG *ptr = (ULONG *)(Teb + TEB_MUI_IMPERSONATION_OFFSET);
+        ProbeForRead(ptr, sizeof(ULONG), sizeof(ULONG));
+        if (*ptr) {
+            state->mui_value = *ptr;
+            state->mui_ptr = ptr;
+        }
+
+#ifdef _WIN64
+        if (IoIs32bitProcess(NULL)) {
+
+            ptr = (ULONG *)(Teb + TEB32_OFFSET + TEB32_MUI_IMPERSONATION_OFFSET);
+            ProbeForRead(ptr, sizeof(ULONG), sizeof(ULONG));
+            if (*ptr) {
+                state->mui_value32 = *ptr;
+                state->mui_ptr32 = ptr;
+            }
+        }
+#endif
+
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+
+        state->mui_ptr = NULL;
+        state->mui_ptr32 = NULL;
+    }
+
+    //
+    // remember the impersonation generation instead of looking up the
+    // thread's recorded token, which would need the exclusive threads_lock
+    // on every system call
+    //
+
+    if (state->mui_ptr || state->mui_ptr32)
+        state->token_generation = proc->token_generation;
+}
+
+
+//---------------------------------------------------------------------------
+// Thread_RestoreMuiState
+//---------------------------------------------------------------------------
+
+
+_FX void Thread_RestoreMuiState(PROCESS *proc, THREAD_MUI_STATE *state)
+{
+    if (! state->mui_ptr && ! state->mui_ptr32)
+        return;
+
+    //
+    // if an impersonation token recorded in this process changed during the
+    // system call (e.g. SetThreadToken or RevertToSelf), keep the reset so
+    // ntdll re-evaluates the language settings, as it would outside the
+    // sandbox.  proc->token_generation is incremented on every change of a
+    // THREAD.token_object, so a change made by this thread is always seen.
+    // a change made by another thread in the meantime also skips the
+    // restore, which only costs one cache refresh
+    //
+
+    if (proc->token_generation != state->token_generation)
+        return;
+
+    __try {
+
+        if (state->mui_ptr) {
+            ProbeForWrite(state->mui_ptr, sizeof(ULONG), sizeof(ULONG));
+            if (*state->mui_ptr == 0)
+                *state->mui_ptr = state->mui_value;
+        }
+
+        if (state->mui_ptr32) {
+            ProbeForWrite(state->mui_ptr32, sizeof(ULONG), sizeof(ULONG));
+            if (*state->mui_ptr32 == 0)
+                *state->mui_ptr32 = state->mui_value32;
+        }
+
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+}
+
+
+//---------------------------------------------------------------------------
 // Thread_CheckProcessObject
 //---------------------------------------------------------------------------
 
 
 _FX NTSTATUS Thread_CheckProcessObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess)
+    ULONG Operation, ACCESS_MASK GrantedAccess)
 {
+    if (Obj_CallbackInstalled) return STATUS_SUCCESS; // ObCallbacks takes care of that already
     PEPROCESS ProcessObject = (PEPROCESS)Object;
-    ACCESS_MASK WriteAccess = (GrantedAccess & PROCESS_DENIED_ACCESS_MASK);
-    return Thread_CheckObject_Common(
-                proc, ProcessObject, GrantedAccess, WriteAccess, L'P');
+    return Thread_CheckObject_Common(proc, ProcessObject, GrantedAccess, TRUE, TRUE);
 }
 
 
@@ -995,12 +998,11 @@ _FX NTSTATUS Thread_CheckProcessObject(
 
 _FX NTSTATUS Thread_CheckThreadObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess)
+    ULONG Operation, ACCESS_MASK GrantedAccess)
 {
+    if (Obj_CallbackInstalled) return STATUS_SUCCESS; // ObCallbacks takes care of that already
     PEPROCESS ProcessObject = PsGetThreadProcess(Object);
-    ACCESS_MASK WriteAccess = (GrantedAccess & THREAD_DENIED_ACCESS_MASK);
-    return Thread_CheckObject_Common(
-                proc, ProcessObject, GrantedAccess, WriteAccess, L'T');
+    return Thread_CheckObject_Common(proc, ProcessObject, GrantedAccess, FALSE, TRUE);
 }
 
 
@@ -1011,14 +1013,43 @@ _FX NTSTATUS Thread_CheckThreadObject(
 
 _FX NTSTATUS Thread_CheckObject_Common(
     PROCESS *proc, PEPROCESS ProcessObject,
-    ACCESS_MASK GrantedAccess, ACCESS_MASK WriteAccess, WCHAR Letter1)
+    ACCESS_MASK GrantedAccess, BOOLEAN EntireProcess,
+    BOOLEAN ExplicitAccess)
 {
     ULONG_PTR pid;
     const WCHAR *pSetting;
     NTSTATUS status;
+    WCHAR Letter1;
+    ACCESS_MASK WriteAccess;
+    ACCESS_MASK ReadAccess;
+
+    BOOLEAN ShouldMonitorAccess = FALSE;
+    void *nbuf;
+    ULONG nlen;
+    WCHAR *nptr;
+
+    if (EntireProcess) {
+        Letter1 = L'P';
+        WriteAccess = (GrantedAccess & PROCESS_DENIED_ACCESS_MASK);
+        ReadAccess = (GrantedAccess & PROCESS_VM_READ); 
+
+        //
+        // PROCESS_QUERY_INFORMATION allows to steal an attached debug object
+        // using object filtering mitigates this issue 
+        // but when its not active we should block that access
+        //
+
+        if(!Obj_CallbackInstalled)
+            ReadAccess |= (GrantedAccess & PROCESS_QUERY_INFORMATION); 
+    }
+    else {
+        Letter1 = L'T';
+        WriteAccess = (GrantedAccess & THREAD_DENIED_ACCESS_MASK);
+        ReadAccess = 0;
+    }
 
     //
-    // if an error occured and can't find pid, then don't allow
+    // if an error occurred and can't find pid, then don't allow
     //
 
     pid = (ULONG_PTR)PsGetProcessId(ProcessObject);
@@ -1026,24 +1057,14 @@ _FX NTSTATUS Thread_CheckObject_Common(
     if (! pid)
         return STATUS_ACCESS_DENIED;
 
-    //
-    // for read-only access to the target process, we don't care
-    // if/which boxes are involved
-    //
-
-    if (pid && (WriteAccess == 0)) {
-        status = STATUS_SUCCESS;
-        goto trace;
-    }
+    status = STATUS_SUCCESS;
 
     //
-    // otherwise this is write access, confirm if same box
+    // allow access if it's within the same box
     //
 
-    if (Process_IsSameBox(proc, NULL, pid)) {
-        status = STATUS_SUCCESS;
-        goto trace;
-    }
+    if (Process_IsSameBox(proc, NULL, pid))
+        goto finish;
 
     //
     // also permit if process is exiting, because it is possible that
@@ -1052,52 +1073,59 @@ _FX NTSTATUS Thread_CheckObject_Common(
     // (e.g. VS2012 MSBuild.exe does this with the csc.exe compiler)
     //
 
-    if (PsGetProcessExitProcessCalled(ProcessObject)) {
-        status = STATUS_SUCCESS;
-        goto trace;
-    }
+    if (ExplicitAccess && PsGetProcessExitProcessCalled(ProcessObject))
+        goto finish;
+
 
     //
-    // write access outside box, check if we have the following setting
+    // access outside box, check if we have the following setting
     // OpenIpcPath=$:ProcessName.exe
     //
 
-    status = Process_CheckProcessName(
-                    proc, &proc->open_ipc_paths, pid, &pSetting);
+    if (Process_CheckProcessName(proc, &proc->closed_ipc_paths, pid, &pSetting)) {
 
+        status = STATUS_ACCESS_DENIED;
+
+    } else if (WriteAccess != 0 || ReadAccess != 0) {
+
+        if (!Process_CheckProcessName(proc, &proc->open_ipc_paths, pid, &pSetting)) {
+
+            if (WriteAccess != 0) {
+
+                status = STATUS_ACCESS_DENIED;
+
+            } else if (!Process_CheckProcessName(proc, &proc->read_ipc_paths, pid, &pSetting)) {
+
+                status = STATUS_ACCESS_DENIED;
+            }
+        }
+    }
+    
     //
     // log the cross-sandbox access attempt, based on the status code
     //
 
-    if (Session_MonitorCount && !proc->disable_monitor) {
+    ShouldMonitorAccess = TRUE;
 
-        void *nbuf;
-        ULONG nlen;
-        WCHAR *nptr;
+finish:
 
-        Process_GetProcessName(proc->pool, pid, &nbuf, &nlen, &nptr);
-        if (nbuf) {
-
-            ULONG mon_type = MONITOR_IPC;
-            if (NT_SUCCESS(status))
-                mon_type |= MONITOR_OPEN;
-            else
-                mon_type |= MONITOR_DENY;
-
-            --nptr; *nptr = L':';
-            --nptr; *nptr = L'$';
-
-            Session_MonitorPut(mon_type, nptr, proc->pid);
-
-            Mem_Free(nbuf, nlen);
-        }
+    Process_GetProcessName(proc->pool, pid, &nbuf, &nlen, &nptr);
+    if (nbuf) {
+        --nptr; *nptr = L':';
+        --nptr; *nptr = L'$';
     }
+
+    ULONG mon_type = MONITOR_IPC;
+    if(!NT_SUCCESS(status))
+        mon_type |= MONITOR_DENY;
+    else if (WriteAccess || ReadAccess)
+        mon_type |= MONITOR_OPEN;
+    if (!ShouldMonitorAccess)
+        mon_type |= MONITOR_TRACE;
 
     //
     // trace
     //
-
-trace:
 
     if (proc->ipc_trace & (TRACE_ALLOW | TRACE_DENY)) {
 
@@ -1114,11 +1142,220 @@ trace:
         if (Letter2) {
             RtlStringCbPrintfW(str, sizeof(str), L"(%c%c) %08X %06d",
                                 Letter1, Letter2, GrantedAccess, (int)pid);
-            Log_Debug_Msg(MONITOR_IPC | MONITOR_TRACE, str, Driver_Empty);
+            Log_Debug_Msg(mon_type, str, nptr ? nptr : Driver_Empty);
+        }
+    }
+    else if (ShouldMonitorAccess && Session_MonitorCount && !proc->disable_monitor && nbuf != NULL) {
+
+        Session_MonitorPut(mon_type, nptr, proc->pid);
+    }
+
+    if (ExplicitAccess && proc->ipc_warn_open_proc && (status != STATUS_SUCCESS) && (status != STATUS_BAD_INITIAL_PC)) {
+
+        WCHAR msg[256];
+        RtlStringCbPrintfW(msg, sizeof(msg), L"%s (%08X) access=%08X initialized=%d", EntireProcess ? L"OpenProcess" : L"OpenThread", status, GrantedAccess, proc->initialized);
+		Log_Msg_Process(MSG_2111, msg, nptr != NULL ? nptr : L"Unnamed process", -1, proc->pid);
+    }
+
+    if (nbuf) 
+        Mem_Free(nbuf, nlen);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Process_IsSbieImage
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Thread_IsSystemImage(const WCHAR* image_path, WCHAR* image)
+{
+    if (image_path) {
+
+        ULONG len = (ULONG)wcslen(image_path);
+        if ((len > Driver_SystemRootPathNt_Len) &&
+            (_wcsnicmp(image_path, Driver_SystemRootPathNt, Driver_SystemRootPathNt_Len) == 0)) {
+
+            if (_wcsicmp(image_path + Driver_SystemRootPathNt_Len, image) == 0) {
+
+                return TRUE;
+            }
         }
     }
 
-    return status;
+    return FALSE;
+}
+
+
+//---------------------------------------------------------------------------
+// Thread_CheckObject_CommonEx
+//---------------------------------------------------------------------------
+
+
+_FX ACCESS_MASK Thread_CheckObject_CommonEx(
+    HANDLE pid, PEPROCESS ProcessObject,
+    ACCESS_MASK DesiredAccess, BOOLEAN EntireProcess,
+    BOOLEAN ExplicitAccess)
+{
+    //
+    // Ignore requests for threads belonging to the current processes.
+    //
+
+    HANDLE cur_pid = PsGetCurrentProcessId();
+    if (pid == cur_pid)
+        return DesiredAccess;
+
+    //
+    // Get the sandboxed process if this request comes form one
+    //
+
+    PROCESS *proc = Process_Find(NULL, NULL);
+
+    //
+    // This functionality allows to protect boxed processes from host processes
+    // we need to grant access to sbiesvc.exe and csrss.exe
+    // 
+    // If the calling process is sandboxed the later common check will do the blocking
+    //
+
+    if (!proc || (proc == PROCESS_TERMINATED) || proc->bHostInject) { // caller is not sandboxed
+
+        if (pid != NULL && Process_Find(pid, NULL)) {  // target is sandboxed - lock free check
+        
+            void* nbuf = 0;
+            ULONG nlen = 0;
+            WCHAR* nptr = 0;
+            Process_GetProcessName(Driver_Pool, (ULONG_PTR)cur_pid, &nbuf, &nlen, &nptr); // driver verifier: when calling this IRQL must be PASSIVE_LEVEL
+            if (nbuf) {
+
+                BOOLEAN protect_process = FALSE;
+
+                KIRQL irql;
+                PROCESS* proc2 = Process_Find(pid, &irql);
+
+                //
+                // Process_CreateTerminated creates a process object without a box,
+                // in that case we need to ignore it.
+                //
+
+                if (proc2 && proc2->box && !proc2->bHostInject) {
+
+                    ACCESS_MASK WriteAccess;
+                    if (EntireProcess)
+                        WriteAccess = (DesiredAccess & PROCESS_DENIED_ACCESS_MASK);
+                    else
+                        WriteAccess = (DesiredAccess & THREAD_DENIED_ACCESS_MASK);
+
+                    if (WriteAccess || proc2->confidential_box) {
+
+                        protect_process = Process_GetConfEx_bool(proc2->box, nptr, L"DenyHostAccess", proc2->confidential_box);
+						BOOLEAN admin_only = Process_GetConfEx_bool(proc2->box, nptr, L"ProtectAdminOnly", TRUE);
+
+                        //
+                        // in case use specified wildcard "*" always grant access to sbiesvc.exe and csrss.exe
+                        // and a few others
+                        //
+
+                        if (protect_process /*&& MyIsProcessRunningAsSystemAccount(cur_pid)*/) {
+                            if (Util_IsSystemProcess(cur_pid, "sbiesvc.exe") || Util_IsSystemProcess(cur_pid, "start.exe")
+                                || Util_IsSystemProcess(cur_pid, "csrss.exe")
+                                || Util_IsSystemProcess(cur_pid, "lsass.exe")
+                                || Util_IsProtectedProcess(cur_pid)
+                                || Thread_IsSystemImage(((UNICODE_STRING *)nbuf)->Buffer, L"\\System32\\conhost.exe")
+                                || Thread_IsSystemImage(((UNICODE_STRING *)nbuf)->Buffer, L"\\System32\\taskmgr.exe")
+                                || (Session_GetLeadSession(cur_pid) != 0 && (!admin_only || Session_CheckAdminAccess(TRUE))))
+                                protect_process = FALSE;
+                        }
+
+                        //DbgPrintEx(DPFLTR_IHVDRIVER_ID, DPFLTR_INFO_LEVEL, "ProtectProcess: %d from %S (%d) requesting 0x%08X\n", protect_process, ((UNICODE_STRING *)nbuf)->Buffer, (ULONG)cur_pid, DesiredAccess);
+
+                        if (protect_process && cur_pid == proc2->starter_id && !proc2->initialized)
+                            protect_process = FALSE;
+
+                        if (protect_process) {
+
+                            if (Conf_Get_Boolean(proc2->box->name, L"NotifyBoxProtected", 0, FALSE)) {
+
+                                //WCHAR msg_str[256];
+                                //RtlStringCbPrintfW(msg_str, sizeof(msg_str), L"Protect boxed processes %s (%d) from %s (%d) requesting 0x%08X", proc2->image_name, (ULONG)pid, nptr, (ULONG)cur_pid, DesiredAccess);
+                                //Session_MonitorPut(MONITOR_IMAGE | MONITOR_TRACE, msg_str, pid);
+
+                                Log_Msg_Process(MSG_1318, nptr, proc2->image_name, -1, PsGetCurrentProcessId());
+
+                            }
+                        }
+                    }
+                }
+
+                ExReleaseResourceLite(Process_ListLock);
+                KeLowerIrql(irql);
+
+                Mem_Free(nbuf, nlen);
+
+                if (protect_process)
+                    return 0; // deny access
+            }
+        }
+    }
+
+    //
+    // filter only requests from sandboxed processes
+    //
+
+    if (!proc || (proc == PROCESS_TERMINATED) || proc->bHostInject || proc->disable_object_flt)
+        return DesiredAccess;
+
+    if (!NT_SUCCESS(Thread_CheckObject_Common(proc, ProcessObject, DesiredAccess, EntireProcess, ExplicitAccess))) {
+
+#ifdef DRV_BREAKOUT
+        if (EntireProcess) {
+            //
+            // Check if this is a break out process
+            //
+
+            BOOLEAN is_breakout = FALSE;
+            PROCESS* proc2;
+            KIRQL irql;
+
+            proc2 = Process_Find(pid, &irql);
+            if (proc2 && Process_IsStarter(proc, proc2)) {
+                is_breakout = TRUE;
+            }
+
+            ExReleaseResourceLite(Process_ListLock);
+            KeLowerIrql(irql);
+
+            if (is_breakout) {
+
+                //
+                // this is a BreakoutProcess in this case we need to grant some permissions
+                //
+
+                return DesiredAccess & (STANDARD_RIGHTS_REQUIRED | SYNCHRONIZE |
+                    /**/PROCESS_TERMINATE |
+                    //PROCESS_CREATE_THREAD |
+                    //PROCESS_SET_SESSIONID | 
+                    /**/PROCESS_VM_OPERATION | // needed
+                    PROCESS_VM_READ |
+                    /**/PROCESS_VM_WRITE | // needed
+                    //PROCESS_DUP_HANDLE |
+                    PROCESS_CREATE_PROCESS |
+                    //PROCESS_SET_QUOTA | 
+                    /**/PROCESS_SET_INFORMATION | // needed
+                    PROCESS_QUERY_INFORMATION |
+                    /**/PROCESS_SUSPEND_RESUME | // needed
+                    PROCESS_QUERY_LIMITED_INFORMATION |
+                    //PROCESS_SET_LIMITED_INFORMATION |
+                    0);
+            }
+        }
+#endif
+
+        return 0;
+    }
+
+    return DesiredAccess;
 }
 
 
@@ -1151,6 +1388,9 @@ _FX NTSTATUS Thread_Api_OpenProcess(PROCESS *proc, ULONG64 *parms)
 
     user_pid = args->process_id.val;
 
+    if (! user_pid || user_pid == PsGetCurrentProcessId())
+        return STATUS_INVALID_PARAMETER;
+
     user_handle = args->process_handle.val;
 
     ProbeForWrite(user_handle, sizeof(HANDLE), sizeof(ULONG_PTR));
@@ -1165,10 +1405,10 @@ _FX NTSTATUS Thread_Api_OpenProcess(PROCESS *proc, ULONG64 *parms)
 
         //
         // scenario 1:  requesting access to another process in
-        // the same sandbox.  give full access.
+        // the same sandbox.
         //
 
-        DesiredAccess = PROCESS_ALL_ACCESS;
+        DesiredAccess = PROCESS_QUERY_INFORMATION;
 
     } else {
 

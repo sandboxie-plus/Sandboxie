@@ -1,5 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
+ * Copyright 2021-2026 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -28,13 +29,14 @@
 #include "common/defines.h"
 #include "common/my_version.h"
 #include <psapi.h> // For access to GetModuleFileNameEx
+#include "sbieiniserver.h"
 
 //---------------------------------------------------------------------------
 // Defines
 //---------------------------------------------------------------------------
 
 
-#define MAX_REQUEST_LENGTH      (2048 * 1024)
+#define MAX_REQUEST_LENGTH      (0x40000000) // 1GB
 #define MSG_DATA_LEN            (MAX_PORTMSG_LENGTH - sizeof(PORT_MESSAGE))
 
 
@@ -42,7 +44,7 @@
 // Structures
 //---------------------------------------------------------------------------
 
-
+#ifndef USE_NEW_LPC_IMPL
 typedef struct tagTARGET
 {
     LIST_ELEM list_elem;
@@ -54,24 +56,14 @@ typedef struct tagTARGET
 
 typedef struct tagCLIENT_PROCESS
 {
-#ifndef USE_PROCESS_MAP
-    LIST_ELEM list_elem;
-#endif
     HANDLE idProcess;
     LARGE_INTEGER CreateTime;
-#ifdef USE_PROCESS_MAP
     HASH_MAP thread_map;
-#else
-    LIST threads;
-#endif
 } CLIENT_PROCESS;
 
 
 typedef struct tagCLIENT_THREAD
 {
-#ifndef USE_PROCESS_MAP
-    LIST_ELEM list_elem;
-#endif
     HANDLE idThread;
     BOOLEAN replying;
     volatile BOOLEAN in_use;
@@ -80,7 +72,7 @@ typedef struct tagCLIENT_THREAD
     MSG_HEADER *buf_hdr;
     UCHAR *buf_ptr;
 } CLIENT_THREAD;
-
+#endif
 
 typedef struct tagCLIENT_TLS_DATA
 {
@@ -134,11 +126,9 @@ PipeServer *PipeServer::GetPipeServer()
 PipeServer::PipeServer()
 {
     InitializeCriticalSectionAndSpinCount(&m_lock, 1000);
+#ifndef USE_NEW_LPC_IMPL
     List_Init(&m_targets);
-#ifdef USE_PROCESS_MAP
     map_init(&m_client_map, NULL);
-#else
-    List_Init(&m_clients);
 #endif
 
     m_hServerPort = NULL;
@@ -163,7 +153,7 @@ bool PipeServer::Init()
     if (!m_instance->m_pool)
         return false;
 
-#ifdef USE_PROCESS_MAP
+#ifndef USE_NEW_LPC_IMPL
     m_client_map.mem_pool = m_pool;
 	map_resize(&m_client_map, 128); // prepare some buckets for better performance
 #endif
@@ -216,6 +206,9 @@ PipeServer::~PipeServer()
 
     if (m_pool)
         Pool_Delete(m_pool);
+
+	// cleanup CS
+	DeleteCriticalSection(&m_lock);
 }
 
 
@@ -226,6 +219,9 @@ PipeServer::~PipeServer()
 
 void PipeServer::Register(ULONG serverId, void *context, Handler handler)
 {
+#ifdef USE_NEW_LPC_IMPL
+	m_Targets[serverId] = { serverId, context, handler };
+#else
     TARGET *target = (TARGET *)Pool_Alloc(m_pool, sizeof(TARGET));
     if (target) {
         target->serverId = serverId;
@@ -233,6 +229,7 @@ void PipeServer::Register(ULONG serverId, void *context, Handler handler)
         target->handler = handler;
         List_Insert_After(&m_targets, NULL, target);
     }
+#endif
 }
 
 
@@ -323,6 +320,7 @@ void PipeServer::Thread()
     PORT_MESSAGE *msg = (PORT_MESSAGE *)space;
     HANDLE hReplyPort;
     PORT_MESSAGE *ReplyMsg;
+    PVOID PortContext;
 
     //
     // initially we have no reply to send.  we will also revert to
@@ -348,7 +346,7 @@ void PipeServer::Thread()
             ReplyMsg = (PORT_MESSAGE *)spaceReply;
         }
 
-        status = NtReplyWaitReceivePort(hReplyPort, NULL, ReplyMsg, msg);
+        status = NtReplyWaitReceivePort(hReplyPort, &PortContext, ReplyMsg, msg);
 
         if (! m_hServerPort)    // service is shutting down
             break;
@@ -376,9 +374,31 @@ void PipeServer::Thread()
 
         } else if (msg->u2.s2.Type == LPC_REQUEST) {
 
+#ifdef USE_NEW_LPC_IMPL
+            SClientPtr client = PortFindClient(PortContext);
+#else
             CLIENT_THREAD *client = (CLIENT_THREAD *)PortFindClient(msg);
+#endif
             if (! client)
                 continue;
+
+#ifdef USE_NEW_LPC_IMPL
+            //
+            // serialize the requests of one connection.  the reassembly
+            // state (buf_hdr / buf_ptr / replying / sequence) lives in the
+            // client structure, and this implementation keys clients per
+            // connection rather than per thread, so two threads of the same
+            // client sending at the same time would otherwise race it into
+            // a double free.  the old implementation got this for free by
+            // keying on the thread id
+            //
+            // released below, before the SClientPtr goes out of scope, so a
+            // concurrent PortDisconnect can never run the destructor - and
+            // with it DeleteCriticalSection - while this is held
+            //
+
+            EnterCriticalSection(&client->req_lock);
+#endif
 
             if (! client->replying)
                 PortRequest(client->hPort, msg, client);
@@ -397,10 +417,18 @@ void PipeServer::Thread()
 
             client->in_use = FALSE;
 
+#ifdef USE_NEW_LPC_IMPL
+            LeaveCriticalSection(&client->req_lock);
+#endif
+
         } else if (msg->u2.s2.Type == LPC_PORT_CLOSED ||
                    msg->u2.s2.Type == LPC_CLIENT_DIED) {
 
+#ifdef USE_NEW_LPC_IMPL
+            PortDisconnect(PortContext);
+#else
             PortDisconnect(msg);
+#endif
         }
     }
 }
@@ -411,6 +439,89 @@ void PipeServer::Thread()
 //---------------------------------------------------------------------------
 
 
+#ifdef USE_NEW_LPC_IMPL
+
+PipeServer::SClient::SClient()
+{
+    idProcess = NULL;
+    idThread = NULL;
+    replying = FALSE;
+    in_use = FALSE;
+    sequence = 0;
+    hPort = NULL;
+    buf_hdr = NULL;
+    buf_ptr = NULL;
+
+    InitializeCriticalSection(&req_lock);
+}
+
+PipeServer::SClient::~SClient()
+{
+    //
+    // the port handle and any half assembled request belong to this
+    // connection.  releasing them here rather than in PortDisconnect means
+    // they go away exactly when the last reference does, so a worker that is
+    // still handling a request cannot have them pulled out from under it -
+    // and the early returns in PortConnect are covered as well
+    //
+
+    if (buf_hdr)
+        PipeServer::GetPipeServer()->FreeMsg(buf_hdr);
+
+    if (hPort)
+        NtClose(hPort);
+
+    DeleteCriticalSection(&req_lock);
+}
+
+
+void PipeServer::PortConnect(PORT_MESSAGE* msg)
+{
+    NTSTATUS status;
+
+    SClientPtr client = std::make_shared<SClient>();
+    PVOID PortContext = client.get();
+
+    //
+    // if we couldn't create a new connection (not enough memory)
+    // reject the new connection
+    //
+    if (!client) {
+
+        HANDLE hPort;
+        NtAcceptConnectPort(&hPort, NULL, msg, FALSE, NULL, NULL);
+        return;
+    }
+
+    client->idProcess = msg->ClientId.UniqueProcess;
+    client->idThread = msg->ClientId.UniqueThread;
+    client->replying = FALSE;
+    client->in_use = FALSE;
+    client->sequence = 0;
+    client->hPort = NULL;
+    client->buf_hdr = NULL;
+    client->buf_ptr = NULL;
+
+    //
+	// accept the connection, set the address of the client structure as PortContext
+	// Note: PortContext is returned in NtReplyWaitReceivePort for all subsequet messages for this connection
+    //
+    status = NtAcceptConnectPort(&client->hPort, PortContext, msg, TRUE, NULL, NULL);
+    if (!NT_SUCCESS(status))
+        return;
+    
+    status = NtCompleteConnectPort(client->hPort);
+        
+    //
+    // store the client info
+    //
+    EnterCriticalSection(&m_lock);
+
+    m_Clients[PortContext] = client;
+
+	LeaveCriticalSection(&m_lock);
+}
+#else
 void PipeServer::PortConnect(PORT_MESSAGE *msg)
 {
     NTSTATUS status;
@@ -436,15 +547,10 @@ void PipeServer::PortConnect(PORT_MESSAGE *msg)
         if (clientProcess) {
 
             clientProcess->idProcess = msg->ClientId.UniqueProcess;
-#ifdef USE_PROCESS_MAP
             map_init(&clientProcess->thread_map, m_pool);
 	        map_resize(&clientProcess->thread_map, 16); // prepare some buckets for better performance
 
             map_insert(&m_client_map, msg->ClientId.UniqueProcess, clientProcess, 0);
-#else
-            List_Init(&clientProcess->threads);
-            List_Insert_After(&m_clients, NULL, clientProcess);
-#endif
 
             //
             // prepare for the case where a disconnect message only
@@ -483,11 +589,7 @@ void PipeServer::PortConnect(PORT_MESSAGE *msg)
 
             memset(clientThread, 0, sizeof(CLIENT_THREAD));
             clientThread->idThread = msg->ClientId.UniqueThread;
-#ifdef USE_PROCESS_MAP
             map_insert(&clientProcess->thread_map, msg->ClientId.UniqueThread, clientThread, 0);
-#else
-            List_Insert_After(&clientProcess->threads, NULL, clientThread);
-#endif
         }
     }
 
@@ -539,12 +641,14 @@ void PipeServer::PortConnect(PORT_MESSAGE *msg)
 
     LeaveCriticalSection(&m_lock);
 }
+#endif
 
 
 //---------------------------------------------------------------------------
 // PortDisconnectHelper
 //---------------------------------------------------------------------------
 
+#ifndef USE_NEW_LPC_IMPL
 void PipeServer::PortDisconnectHelper(CLIENT_PROCESS *clientProcess, CLIENT_THREAD *clientThread)
 {
     if (!clientProcess)
@@ -555,11 +659,8 @@ void PipeServer::PortDisconnectHelper(CLIENT_PROCESS *clientProcess, CLIENT_THRE
         while (clientThread->in_use)
             Sleep(3);
 
-#ifdef USE_PROCESS_MAP
         map_remove(&clientProcess->thread_map, clientThread->idThread);
-#else
-        List_Remove(&clientProcess->threads, clientThread);
-#endif
+
         NtClose(clientThread->hPort);
         if (clientThread->buf_hdr)
             FreeMsg(clientThread->buf_hdr);
@@ -567,28 +668,64 @@ void PipeServer::PortDisconnectHelper(CLIENT_PROCESS *clientProcess, CLIENT_THRE
     }
 
     
-#ifdef USE_PROCESS_MAP
     if (clientProcess->thread_map.nnodes == 0) {
-#else
-    if (! List_Head(&clientProcess->threads)) {
-#endif
 
         NotifyTargets(clientProcess->idProcess);
 
-#ifdef USE_PROCESS_MAP
         map_remove(&m_client_map, clientProcess->idProcess);
-#else
-        List_Remove(&m_clients, clientProcess);
-#endif
+
         Pool_Free(clientProcess, sizeof(CLIENT_PROCESS));
     }
 }
+#endif
+
 
 //---------------------------------------------------------------------------
 // PortDisconnect
 //---------------------------------------------------------------------------
 
 
+#ifdef USE_NEW_LPC_IMPL
+void PipeServer::PortDisconnect(PVOID PortContext)
+{
+    EnterCriticalSection(&m_lock);
+
+    //
+    // dropping the map's reference is all that is needed:  SClient's
+    // destructor closes hPort and frees any pending reassembly buffer, and
+    // it runs only once the last reference goes, so a worker still handling
+    // a request on this connection keeps them alive.  do NOT close them
+    // here - that would pull them out from under such a worker
+    //
+
+    HANDLE idProcess = NULL;
+    auto F = m_Clients.find(PortContext);
+    if (F != m_Clients.end()) {
+        idProcess = F->second->idProcess;
+		m_Clients.erase(F);
+    }
+
+    BOOLEAN lastForPid = (idProcess != NULL);
+    if (lastForPid) {
+        for (auto& pair : m_Clients) {
+            if (pair.second->idProcess == idProcess) {
+                lastForPid = FALSE;
+                break;
+            }
+        }
+    }
+
+    LeaveCriticalSection(&m_lock);
+
+    //
+    // run the notification outside m_lock: the sub-server handlers take their
+    // own locks, and we must not invert lock order against them
+    //
+
+    if (lastForPid)
+        NotifyTargets(idProcess);
+}
+#else
 void PipeServer::PortDisconnect(PORT_MESSAGE *msg)
 {
     CLIENT_PROCESS *clientProcess;
@@ -621,6 +758,7 @@ void PipeServer::PortDisconnect(PORT_MESSAGE *msg)
 
     LeaveCriticalSection(&m_lock);
 }
+#endif
 
 
 //---------------------------------------------------------------------------
@@ -628,6 +766,7 @@ void PipeServer::PortDisconnect(PORT_MESSAGE *msg)
 //---------------------------------------------------------------------------
 
 
+#ifndef USE_NEW_LPC_IMPL
 void PipeServer::PortDisconnectByCreateTime(LARGE_INTEGER *CreateTime)
 {
     typedef HANDLE (*P_GetProcessIdOfThread)(HANDLE Thread);
@@ -663,29 +802,18 @@ void PipeServer::PortDisconnectByCreateTime(LARGE_INTEGER *CreateTime)
 
     CLIENT_PROCESS *clientProcess = NULL;
     CLIENT_THREAD *clientThread = NULL;
-#ifdef USE_PROCESS_MAP
     map_iter_t iter = map_iter();
 	while (map_next(&m_client_map, &iter)) {
 
         clientProcess = (CLIENT_PROCESS *)iter.value;
-#else
-    clientProcess = (CLIENT_PROCESS *)List_Head(&m_clients);
-
-    while (clientProcess) {
-#endif
         if (clientProcess->CreateTime.HighPart == CreateTime->HighPart &&
             clientProcess->CreateTime.LowPart  == CreateTime->LowPart) {
 
-#ifdef USE_PROCESS_MAP
             map_iter_t sub_iter = map_iter();
 	        while (map_next(&clientProcess->thread_map, &sub_iter)) {
 
                 clientThread = (CLIENT_THREAD *)sub_iter.value;
-#else
-            clientThread = (CLIENT_THREAD *)List_Head(&clientProcess->threads);
 
-            while (clientThread) {
-#endif
                 //
                 // for each thread in the process, assume it is stale,
                 // unless we can open it, and it still has the same
@@ -714,27 +842,20 @@ void PipeServer::PortDisconnectByCreateTime(LARGE_INTEGER *CreateTime)
                     break;
                 }
 
-#ifndef USE_PROCESS_MAP
-                clientThread = (CLIENT_THREAD *)List_Next(clientThread);
-#else
                 clientThread = NULL;
-#endif
             }
 
             break;
         }
 
-#ifndef USE_PROCESS_MAP
-        clientProcess = (CLIENT_PROCESS *)List_Next(clientProcess);
-#else
         clientProcess = NULL;
-#endif
     }
 
     PortDisconnectHelper(clientProcess, clientThread);
 
     LeaveCriticalSection(&m_lock);
 }
+#endif
 
 
 //---------------------------------------------------------------------------
@@ -742,10 +863,15 @@ void PipeServer::PortDisconnectByCreateTime(LARGE_INTEGER *CreateTime)
 //---------------------------------------------------------------------------
 
 
-void PipeServer::PortRequest(
-    HANDLE PortHandle, PORT_MESSAGE *msg, void *voidClient)
+#ifdef USE_NEW_LPC_IMPL
+void PipeServer::PortRequest(HANDLE PortHandle, PORT_MESSAGE *msg, const SClientPtr& client)
+#else
+void PipeServer::PortRequest(HANDLE PortHandle, PORT_MESSAGE *msg, void *voidClient)
+#endif
 {
+#ifndef USE_NEW_LPC_IMPL
     CLIENT_THREAD *client = (CLIENT_THREAD *)voidClient;
+#endif
     ULONG buf_len;
     void *buf_ptr = NULL;
 
@@ -808,39 +934,17 @@ finish:
 //---------------------------------------------------------------------------
 
 
+#ifndef USE_NEW_LPC_IMPL
 void PipeServer::PortFindClientUnsafe(const CLIENT_ID& ClientId, CLIENT_PROCESS *&clientProcess, CLIENT_THREAD *&clientThread)
 {
     //
     // Note: this is not thread safe, you must lock m_lock before calling this function
     //
 
-#ifdef USE_PROCESS_MAP
     clientProcess = (CLIENT_PROCESS *)map_get(&m_client_map, ClientId.UniqueProcess);
     clientThread = clientProcess ? (CLIENT_THREAD *)map_get(&clientProcess->thread_map, ClientId.UniqueThread) : NULL;
-#else
-    clientProcess = (CLIENT_PROCESS *)List_Head(&m_clients);
-    clientThread = NULL;
-
-    while (clientProcess) {
-
-        if (clientProcess->idProcess == ClientId.UniqueProcess) {
-
-            clientThread =
-                (CLIENT_THREAD *)List_Head(&clientProcess->threads);
-            while (clientThread) {
-
-                if (clientThread->idThread == ClientId.UniqueThread)
-                    break;
-                clientThread = (CLIENT_THREAD *)List_Next(clientThread);
-            }
-
-            break;
-        }
-
-        clientProcess = (CLIENT_PROCESS *)List_Next(clientProcess);
-    }
-#endif
 }
+#endif
 
 
 //---------------------------------------------------------------------------
@@ -848,6 +952,24 @@ void PipeServer::PortFindClientUnsafe(const CLIENT_ID& ClientId, CLIENT_PROCESS 
 //---------------------------------------------------------------------------
 
 
+#ifdef USE_NEW_LPC_IMPL
+PipeServer::SClientPtr PipeServer::PortFindClient(PVOID PortContext)
+{
+    SClientPtr clientThread;
+
+    EnterCriticalSection(&m_lock);
+
+	auto F = m_Clients.find(PortContext);
+    if (F != m_Clients.end()){
+		clientThread = F->second;
+        clientThread->in_use = TRUE;
+    }
+
+    LeaveCriticalSection(&m_lock);
+
+    return clientThread;
+}
+#else
 void *PipeServer::PortFindClient(PORT_MESSAGE *msg)
 {
     CLIENT_PROCESS *clientProcess;
@@ -864,6 +986,7 @@ void *PipeServer::PortFindClient(PORT_MESSAGE *msg)
 
     return clientThread;
 }
+#endif
 
 
 //---------------------------------------------------------------------------
@@ -879,18 +1002,28 @@ MSG_HEADER *PipeServer::CallTarget(
     // don't let a caller specify a NOTIFICATION message id
     //
 
+#ifdef USE_NEW_LPC_IMPL
+	SPipeTarget* target = NULL;
+#else
     TARGET *target = NULL;
+#endif
 
     ULONG msgid = msg->msgid;
     if ((msgid & 0xFF) != 0xFF) {
 
         ULONG serverId = msgid & 0xFFFFFF00;
+#ifdef USE_NEW_LPC_IMPL
+        auto F = m_Targets.find(serverId);
+        if (F != m_Targets.end())
+            target = &F->second;
+#else
         target = (TARGET *)List_Head(&m_targets);
         while (target) {
             if (target->serverId == serverId)
                 break;
             target = (TARGET *)List_Next(target);
         }
+#endif
     }
 
     if (! target)
@@ -929,9 +1062,15 @@ MSG_HEADER *PipeServer::CallTarget(
 //---------------------------------------------------------------------------
 
 
+#ifdef USE_NEW_LPC_IMPL
+void PipeServer::PortReply(PORT_MESSAGE *msg, const SClientPtr& client)
+#else
 void PipeServer::PortReply(PORT_MESSAGE *msg, void *voidClient)
+#endif
 {
+#ifndef USE_NEW_LPC_IMPL
     CLIENT_THREAD *client = (CLIENT_THREAD *)voidClient;
+#endif
     ULONG buf_len;
 
     if (! client->buf_ptr) {
@@ -984,6 +1123,16 @@ void PipeServer::NotifyTargets(HANDLE idProcess)
     MSG_HEADER msg;
     msg.length = sizeof(MSG_HEADER);
 
+#ifdef USE_NEW_LPC_IMPL
+    for (auto& pair : m_Targets) 
+    {
+        SPipeTarget& target = pair.second;
+        
+        msg.msgid = target.serverId | 0xFF;
+
+        (*target.handler)(target.context, &msg);
+	}
+#else
     TARGET *target = (TARGET *)List_Head(&m_targets);
     while (target) {
 
@@ -993,6 +1142,7 @@ void PipeServer::NotifyTargets(HANDLE idProcess)
 
         target = (TARGET *)List_Next(target);
     }
+#endif
 }
 
 
@@ -1132,11 +1282,40 @@ MSG_HEADER *PipeServer::Call(MSG_HEADER *msg)
 
 
 //---------------------------------------------------------------------------
+// IsCallerAdmin
+//---------------------------------------------------------------------------
+
+
+bool PipeServer::IsCallerAdmin()
+{
+    CLIENT_TLS_DATA *TlsData =
+               (CLIENT_TLS_DATA *)TlsGetValue(m_instance->m_TlsIndex);
+
+    bool IsAdmin = false;
+
+    ULONG processId = (ULONG)(ULONG_PTR)TlsData->PortMessage->ClientId.UniqueProcess;
+    HANDLE processHandle = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, processId);
+    if (processHandle != NULL) {
+        HANDLE hToken;
+        if (OpenProcessToken(processHandle, TOKEN_QUERY, &hToken)) {
+            IsAdmin = SbieIniServer::TokenIsAdmin(hToken, true);
+
+            CloseHandle(hToken);
+        }
+        CloseHandle(processHandle);
+    }
+
+    return IsAdmin;
+}
+
+
+//---------------------------------------------------------------------------
 // IsCallerSigned
 //---------------------------------------------------------------------------
 
 extern "C" {
     NTSTATUS VerifyFileSignature(const wchar_t* FilePath);
+    WINBASEAPI BOOL WINAPI QueryFullProcessImageNameW(HANDLE hProcess, DWORD dwFlags, LPWSTR lpExeName, PDWORD lpdwSize);
 }
 
 bool PipeServer::IsCallerSigned()
@@ -1149,8 +1328,9 @@ bool PipeServer::IsCallerSigned()
     ULONG processId = (ULONG)(ULONG_PTR)TlsData->PortMessage->ClientId.UniqueProcess;
     HANDLE processHandle = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, processId);
     if (processHandle != NULL) {
-        TCHAR fileName[MAX_PATH];
-        if (GetModuleFileNameEx(processHandle, NULL, fileName, MAX_PATH)) {
+        WCHAR fileName[MAX_PATH];
+        DWORD fileNameLen = MAX_PATH;
+        if (QueryFullProcessImageNameW(processHandle, 0, fileName, &fileNameLen)) {
 
             status = VerifyFileSignature(fileName);
         }

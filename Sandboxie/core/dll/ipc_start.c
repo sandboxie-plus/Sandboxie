@@ -42,6 +42,34 @@ _FX HANDLE Ipc_GetServerEvent(const WCHAR *service, BOOLEAN *create_flag)
     HANDLE hEvent;
 
     Sbie_snwprintf(event_name, 64, SBIE_BOXED_ L"ServiceInitComplete_%s", service);
+
+    //
+    // in an AppContainer process kernelbase resolves the name below
+    // AppContainerNamedObjects, so we would never see the event signaled by
+    // the boxed service.  open it by its BaseNamedObjects path instead, our
+    // NtOpenEvent hook maps that to the same boxed object everyone else uses.
+    // never create it: an AppContainer process cannot reach SbieSvc, so it
+    // could not start the service anyway
+    //
+
+    if (Dll_AppContainerToken) {
+
+        WCHAR path[128];
+        UNICODE_STRING objname;
+        OBJECT_ATTRIBUTES objattrs;
+
+        if (create_flag)
+            *create_flag = FALSE;
+
+        Sbie_snwprintf(path, 128, L"\\Sessions\\%d\\BaseNamedObjects\\%s", Dll_SessionId, event_name);
+        RtlInitUnicodeString(&objname, path);
+        InitializeObjectAttributes(&objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+        if (! NT_SUCCESS(NtOpenEvent(&hEvent, SYNCHRONIZE, &objattrs)))
+            hEvent = NULL;
+        return hEvent;
+    }
+
     if (create_flag) {
         *create_flag = FALSE;
         hEvent = CreateEvent(NULL, TRUE, FALSE, event_name);
@@ -68,6 +96,9 @@ _FX BOOLEAN Ipc_StartServer(const WCHAR *TruePath, BOOLEAN Async)
     HANDLE hServerEvent, hServerProcess;
     BOOLEAN event_created = FALSE;
     BOOLEAN bRet = TRUE;
+
+    if (SbieApi_QueryConfBool(NULL, L"NoSandboxieRpcSs", FALSE))
+        return FALSE;
 
     //
     // in async mode, several args are passed through the TruePath pointer
@@ -146,40 +177,41 @@ _FX BOOLEAN Ipc_StartServer(const WCHAR *TruePath, BOOLEAN Async)
             STARTUPINFO si;
             PROCESS_INFORMATION pi;
 
-            WCHAR program[64];
-            wcscpy(program, SANDBOXIE);
-            wcscat(program, service);
-            wcscat(program, L".exe");
-
             memzero(&si, sizeof(STARTUPINFO));
             si.cb = sizeof(STARTUPINFO);
             si.dwFlags = STARTF_FORCEOFFFEEDBACK;
             si.dwXCountChars = si.dwYCountChars = tzuk;
 
+            WCHAR program[64];
+            wcscpy(program, SANDBOXIE);
+            wcscat(program, service);
+            wcscat(program, L".exe");
+
             if (service == _rpcss) {
 
                 //
-                // starting rpcss: go thrugh SbieSvc ProcessServer
+                // starting rpcss: go through SbieSvc ProcessServer
                 //
-
-                WCHAR homedir[MAX_PATH];
-                SbieApi_GetHomePath(NULL, 0, homedir, MAX_PATH);
 
                 if (! Proc_ImpersonateSelf(TRUE))
                     errnum = ERROR_NO_IMPERSONATION_TOKEN;
                 else {
 
-                    WCHAR *fullpath = Dll_AllocTemp(512 * sizeof(WCHAR));
-                    Sbie_snwprintf(fullpath, 512, L"\"%s\\%s\"", homedir, program);
+                    //WCHAR *fullpath = Dll_AllocTemp(512 * sizeof(WCHAR));
+                    //Sbie_snwprintf(fullpath, 512, L"\"%s\\%s\"", Dll_HomeDosPath, program);
+
+                    //
+					// Note: ServiceServer::CanAccessSCM has a special case to permit DcomLaunch to start services without being system
+					//
 
                     if (! SbieDll_RunSandboxed(
-                            L"*THREAD*", fullpath, homedir, 0, &si, &pi))
+                              L"", L"*RPCSS*", Dll_HomeDosPath, 0, &si, &pi))
                         errnum = GetLastError();
                     else
                         errnum = -1;
                     Proc_ImpersonateSelf(FALSE);
 
-                    Dll_Free(fullpath);
+                    //Dll_Free(fullpath);
                 }
 
             } else {

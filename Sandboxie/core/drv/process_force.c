@@ -43,13 +43,14 @@ typedef struct _FORCE_BOX {
     BOX *box;
     LIST ForceFolder;
     LIST ForceProcess;
+    LIST ForceChildren;
 	LIST AlertFolder;
     LIST AlertProcess;
     LIST HostInjectProcess;
 
 } FORCE_BOX;
 
-typedef struct _FORCE_FOLDER {
+typedef struct _FORCE_ENTRY {
 
     LIST_ELEM list_elem;
     ULONG buf_len;
@@ -57,7 +58,7 @@ typedef struct _FORCE_FOLDER {
     WCHAR *buf;
     PATTERN *pat;
 
-} FORCE_FOLDER;
+} FORCE_ENTRY;
 
 #define MAX_FORCE_PROCESS_VALUE_LEN 1024
 
@@ -70,14 +71,18 @@ typedef struct _FORCE_PROCESS {
 
 typedef struct _FORCE_PROCESS_2 {
 
-#ifndef USE_PROCESS_MAP
-    LIST_ELEM list_elem;
-#endif
     HANDLE pid;
     BOOLEAN silent;
 
 } FORCE_PROCESS_2;
 
+
+typedef struct _FORCE_PROCESS_3 {
+
+    HANDLE pid;
+    WCHAR boxname[BOXNAME_COUNT];
+
+} FORCE_PROCESS_3;
 
 //---------------------------------------------------------------------------
 // Functions
@@ -90,10 +95,6 @@ PEPROCESS Process_OpenAndQuery(
 static NTSTATUS Process_TranslateDosToNt(
     const WCHAR *in_path, WCHAR **out_path, ULONG *out_len);
 
-static void Process_GetStringFromPeb(
-    PEPROCESS ProcessObject, ULONG StringOffset, ULONG StringMaxLenInChars,
-    WCHAR **OutBuffer, ULONG *OutLength);
-
 static void Process_GetCurDir(
     PEPROCESS ProcessObject, WCHAR **pCurDir, ULONG *pCurDirLen);
 
@@ -102,10 +103,12 @@ static void Process_GetDocArg(
 
 static BOOLEAN Process_IsDcomLaunchParent(HANDLE ParentId);
 
-static BOOLEAN Process_IsWindowsExplorerParent(HANDLE ParentId);
+//static BOOLEAN Process_IsWindowsExplorerParent(HANDLE ParentId);
 
 static BOOLEAN Process_IsImmersiveProcess(
     PEPROCESS ProcessObject, HANDLE ParentId, ULONG SessionId);
+
+//static BOOLEAN Process_IsProcessParent(HANDLE ParentId, WCHAR* Name);
 
 void Process_CreateForceData(
     LIST *boxes, const WCHAR *SidString, ULONG SessionId);
@@ -118,16 +121,19 @@ static BOX *Process_CheckForceFolder(
     LIST *boxes, const WCHAR *path, BOOLEAN alert, ULONG *IsAlert);
 
 static BOX *Process_CheckForceProcess(
-    LIST *boxes, const WCHAR *name, BOOLEAN alert, ULONG *IsAlert);
+    LIST *boxes, const WCHAR *name, const WCHAR* path, BOOLEAN alert, ULONG *IsAlert, const WCHAR *ParentName, const WCHAR *ParentPath);
 
 static void Process_CheckAlertFolder(
 	LIST *boxes, const WCHAR *path, ULONG *IsAlert);
 
 static void Process_CheckAlertProcess(
-    LIST *boxes, const WCHAR *name, ULONG *IsAlert);
+    LIST *boxes, const WCHAR *name, const WCHAR *path, ULONG *IsAlert);
 
 static BOX *Process_CheckHostInjectProcess(
     LIST *boxes, const WCHAR *name);
+
+static BOOLEAN Process_CheckMoTW(const WCHAR *path);
+
 
 //---------------------------------------------------------------------------
 // Process_GetForcedStartBox
@@ -135,7 +141,7 @@ static BOX *Process_CheckHostInjectProcess(
 
 
 _FX BOX *Process_GetForcedStartBox(
-    HANDLE ProcessId, HANDLE ParentId, const WCHAR *ImagePath, BOOLEAN bHostInject)
+    HANDLE ProcessId, HANDLE ParentId, const WCHAR *ImagePath, BOOLEAN* pHostInject, const WCHAR *pSidString)
 {
     NTSTATUS status;
     ULONG SessionId;
@@ -151,9 +157,18 @@ _FX BOX *Process_GetForcedStartBox(
     BOX *box;
     ULONG alert;
     BOOLEAN check_force;
+    BOOLEAN is_start_exe;
+    BOOLEAN image_sbie;
     BOOLEAN force_alert;
     BOOLEAN dfp_already_added;
     BOOLEAN same_image_name;
+
+	void* nbuf = NULL;
+	ULONG nlen = 0;
+	WCHAR* ParentName = NULL;
+    WCHAR* ParentPath = NULL;
+
+    check_force = TRUE;
 
     //
     // get process object to access SID string, session ID and PEB data
@@ -165,34 +180,35 @@ _FX BOX *Process_GetForcedStartBox(
 
     ProcessObject = Process_OpenAndQuery(ProcessId, &SidString, &SessionId);
 
+    if (! pSidString)
+        pSidString = SidString.Buffer;
+
     if (! ProcessObject)
         return NULL;
 
-    if (    !bHostInject && (
-            (_wcsicmp(SidString.Buffer, Driver_S_1_5_18) == 0 ||
-             _wcsicmp(SidString.Buffer, Driver_S_1_5_19) == 0 ||
-             _wcsicmp(SidString.Buffer, Driver_S_1_5_20) == 0)
-                && (! Process_IsDcomLaunchParent(ParentId))) ){
+    if ((! Conf_Get_Boolean(NULL, L"AllowForceSystem", 0, FALSE)) &&
+            (_wcsicmp(pSidString, Driver_S_1_5_18) == 0 || //	System
+             _wcsicmp(pSidString, Driver_S_1_5_19) == 0 || //	Local Service
+             _wcsicmp(pSidString, Driver_S_1_5_20) == 0)   //	Network Service
+                && (! Process_IsDcomLaunchParent(ParentId)) ){
 
-        status = STATUS_SERVER_SID_MISMATCH;    // random status code
+        check_force = FALSE;
+    } 
+    
+    //
+    // get adjusted image path and image name
+    //
 
-    } else {
+    status = Process_TranslateDosToNt(
+                                ImagePath, &ImagePath2, &ImagePath2_len);
 
-        //
-        // get adjusted image path and image name
-        //
+    if (NT_SUCCESS(status)) {
 
-        status = Process_TranslateDosToNt(
-                                    ImagePath, &ImagePath2, &ImagePath2_len);
-
-        if (NT_SUCCESS(status)) {
-
-            ImageName = wcsrchr(ImagePath2, L'\\');
-            if (ImageName && ImageName[1])
-                ++ImageName;
-            else
-                status = STATUS_OBJECT_PATH_SYNTAX_BAD;     // random
-        }
+        ImageName = wcsrchr(ImagePath2, L'\\');
+        if (ImageName && ImageName[1])
+            ++ImageName;
+        else
+            status = STATUS_OBJECT_PATH_SYNTAX_BAD;     // random
     }
 
     if (! NT_SUCCESS(status)) {
@@ -200,6 +216,18 @@ _FX BOX *Process_GetForcedStartBox(
         RtlFreeUnicodeString(&SidString);
         ObDereferenceObject(ProcessObject);
         return NULL;
+    }
+
+    //
+    // initialize ParentName but only if the parent is not a system process
+    // 
+
+    if (!MyIsProcessRunningAsSystemAccount(ParentId)) {
+
+        Process_GetProcessName(
+            Driver_Pool, (ULONG_PTR)ParentId, &nbuf, &nlen, &ParentName);
+        if (nbuf)
+            ParentPath = ((UNICODE_STRING *)nbuf)->Buffer;
     }
 
     //
@@ -213,49 +241,59 @@ _FX BOX *Process_GetForcedStartBox(
 
     Process_GetDocArg(ProcessObject, &DocArg, &DocArg_len);
 
-    check_force = TRUE;
     dfp_already_added = Process_DfpCheck(ProcessId, &same_image_name);
     if (dfp_already_added)
         force_alert = TRUE;
     else
         force_alert = Session_IsForceDisabled(SessionId);
 
+    box = NULL;
     alert = 0;
 
-    Process_CreateForceData(&boxes, SidString.Buffer, SessionId);
+    Process_CreateForceData(&boxes, pSidString, SessionId);
 
     //
     // check if process can be forced
     //
 
-    if (!bHostInject)
-    {
+    if (check_force) {
+
         box = Process_CheckBoxPath(&boxes, ImagePath2);
 
-        if ((! box) && CurDir)
+        //
+        // when the process is start.exe we ignore the CurDir and DocArg
+        //
+
+        Process_IsSbieImage(ImagePath, &image_sbie, &is_start_exe);
+
+        if ((! box) && CurDir && !is_start_exe)
             box = Process_CheckBoxPath(&boxes, CurDir);
 
-        if ((! box) && check_force) {
+        if ((! box) && DocArg && !is_start_exe && Conf_Get_Boolean(NULL, L"ForceBoxDocs", 0, FALSE))
+            box = Process_CheckBoxPath(&boxes, DocArg);
+
+        if (!box) {
 
             box = Process_CheckForceFolder(
                         &boxes, ImagePath2, force_alert, &alert);
 
-            if ((! box) && CurDir && (! alert)) {
+            if ((! box) && (! alert)) {
+                box = Process_CheckForceProcess(
+                    &boxes, ImageName, ImagePath2, force_alert, &alert, ParentName, ParentPath);
+            }
+
+            if ((! box) && CurDir && !is_start_exe && (! alert)) {
                 box = Process_CheckForceFolder(
                         &boxes, CurDir, force_alert, &alert);
             }
 
-            if ((! box) && DocArg && (! alert)) {
+            if ((! box) && DocArg && !is_start_exe && (! alert)) {
                 box = Process_CheckForceFolder(
                         &boxes, DocArg, force_alert, &alert);
             }
 
-            if ((! box) && (! alert)) {
-                box = Process_CheckForceProcess(
-                    &boxes, ImageName, force_alert, &alert);
-            }
-
-            if (box && Process_IsImmersiveProcess(
+            if (box && (! Conf_Get_Boolean(NULL, L"AllowForceImmersive", 0, FALSE)) &&
+                        Process_IsImmersiveProcess(
                                         ProcessObject, ParentId, SessionId)) {
                 box = NULL;
                 alert = 1;
@@ -264,6 +302,31 @@ _FX BOX *Process_GetForcedStartBox(
 
             if ((alert == 1) && (! dfp_already_added))
                 Process_DfpInsert(PROCESS_TERMINATED, ProcessId);
+        }
+
+        //
+        // Check if the parent process has its children forced to be sandboxes
+        // exempt sandboxie components from this as start.exe can be used to 
+        // open selected processes in other boxes or set Dfp when desired.
+        // 
+        // we also must exempt conhost.exe for console applications
+        //
+
+        if (!box && !image_sbie && _wcsicmp(ImageName, L"conhost.exe") != 0) {
+
+            WCHAR boxname[BOXNAME_COUNT];
+
+            if (Process_FcpCheck(ParentId, boxname)) {
+
+                ULONG boxname_len = (wcslen(boxname) + 1) * sizeof(WCHAR);
+                for (FORCE_BOX* cur_box = List_Head(&boxes); cur_box; cur_box = List_Next(cur_box)) {
+                    if (cur_box->box->name_len == boxname_len
+                        && _wcsicmp(cur_box->box->name, boxname) == 0) {
+                        box = cur_box->box;
+                        break;
+                    }
+                }
+            }
         }
 
 		if (alert != 1)
@@ -277,18 +340,61 @@ _FX BOX *Process_GetForcedStartBox(
 		//
 
         if ((! box) && (alert != 1))
-            Process_CheckAlertProcess(&boxes, ImageName, &alert);
+            Process_CheckAlertProcess(&boxes, ImageName, ImagePath2, &alert);
+    
+
+        //
+        // check mark of the web (MoTW)
+        //
+
+        if (! box && (alert != 1)) {
+
+            if (Conf_Get_Boolean(NULL, L"ForceMarkOfTheWeb", 0, FALSE)) {
+
+                //
+                // Check the program and check the passed document (except for start.exe)
+                //
+
+                if (Process_CheckMoTW(ImagePath2) || (!(is_start_exe || _wcsicmp(ImageName, L"sandman.exe") == 0) && DocArg && Process_CheckMoTW(DocArg))) {
+
+                    const WCHAR* MoTW_Box = Conf_Get(NULL, L"MarkOfTheWebBox", 0);
+                    if (!MoTW_Box || !*MoTW_Box)
+                        MoTW_Box = L"DefaultBox";
+
+                    box = (BOX*)-1; // when box not found cancel process
+
+                    ULONG MoTW_Box_len = (wcslen(MoTW_Box) + 1) * sizeof(WCHAR);
+                    FORCE_BOX* fbox = List_Head(&boxes);
+                    while (fbox) {
+                        if (MoTW_Box_len == fbox->box->name_len && _wcsicmp(MoTW_Box, fbox->box->name) == 0) {
+                            box = fbox->box;
+                            break;
+                        }
+                        fbox = List_Next(fbox);
+                    }
+                }
+            }
+        }
+
     }
-    else
-    {
+
+    //
+    // check if process should be injected
+    //
+
+    if ((! box) && (alert != 1) && pHostInject != NULL) {
+        
         box = Process_CheckHostInjectProcess(&boxes, ImageName);
+
+        if (box)
+            *pHostInject = TRUE;
     }
 
     //
-    // sss
+    // complete evaluation
     //
 
-    if (box) {
+    if (box && box != (BOX *)-1) {
 
         box = Box_Clone(Driver_Pool, box);
         if (!box)
@@ -299,15 +405,20 @@ _FX BOX *Process_GetForcedStartBox(
 
 		if ((force_alert == 0) && Conf_Get_Boolean(NULL, L"StartRunAlertDenied", 0, FALSE))
 		{
-			if(Conf_Get_Boolean(NULL, L"NotifyStartRunAccessDenied", 0, TRUE))
+			if(Conf_Get_Boolean(NULL, L"AlertStartRunAccessDenied", 0, TRUE))
 				Log_Msg_Process(MSG_1308, ImageName, NULL, SessionId, ProcessId);
 
 			box = (BOX *)-1;
 		}
-		else
+		else if ((force_alert == 0) || ((force_alert == 1) && Conf_Get_Boolean(NULL, L"NotifyForceProcessDisabled", 0, FALSE)))
 		{
 			Log_Msg_Process(MSG_1301, ImageName, NULL, SessionId, ProcessId);
 		}
+    }
+
+    if (box && box != (BOX *)-1 && Conf_Get_Boolean(NULL, L"NotifyForceProcessEnabled", 0, FALSE))
+    {
+        Log_Msg_Process(MSG_1321, ImageName, box->name, SessionId, ProcessId);
     }
 
     //
@@ -315,6 +426,9 @@ _FX BOX *Process_GetForcedStartBox(
     //
 
     Process_DeleteForceData(&boxes);
+
+    if (nbuf)
+		Mem_Free(nbuf, nlen);
 
     if (DocArg)
         Mem_Free(DocArg, DocArg_len);
@@ -352,14 +466,17 @@ _FX PEPROCESS Process_OpenAndQuery(
 
         *SessionId = PsGetProcessSessionId(ProcessObject);
 
-        TokenObject = PsReferencePrimaryToken(ProcessObject);
-        status = Token_QuerySidString(TokenObject, SidString);
-        PsDereferencePrimaryToken(TokenObject);
+        if (SidString) {
 
-        if (! NT_SUCCESS(status)) {
+            TokenObject = PsReferencePrimaryToken(ProcessObject);
+            status = Token_QuerySidString(TokenObject, SidString);
+            PsDereferencePrimaryToken(TokenObject);
 
-            ObDereferenceObject(ProcessObject);
-            ProcessObject = NULL;
+            if (! NT_SUCCESS(status)) {
+
+                ObDereferenceObject(ProcessObject);
+                ProcessObject = NULL;
+            }
         }
     }
 
@@ -477,12 +594,20 @@ _FX void Process_GetStringFromPeb(
 
             *OutBuffer = LocalBuffer;
             *OutLength = LocalBufferLength;
+            LocalBuffer = NULL;
         }
 
     } __except (EXCEPTION_EXECUTE_HANDLER) {
     }
 
     KeUnstackDetachProcess(&ApcState);
+
+    //
+    // free when not used
+    //
+
+    if (LocalBuffer)
+        Mem_Free(LocalBuffer, LocalBufferLength);
 }
 
 
@@ -672,6 +797,35 @@ _FX void Process_GetDocArg(
 
 
 //---------------------------------------------------------------------------
+// Process_GetCommandLine
+//---------------------------------------------------------------------------
+
+
+_FX void Process_GetCommandLine(
+    HANDLE ProcessId,
+    WCHAR** OutBuffer, ULONG* OutLength)
+{
+    const ULONG CmdLin_offset =
+#ifdef _WIN64
+                                0x70;   // 64-bit
+#else
+                                0x40;   // 32-bit
+#endif
+
+    PEPROCESS ProcessObject;
+    NTSTATUS status =
+        PsLookupProcessByProcessId(ProcessId, &ProcessObject);
+    if (NT_SUCCESS(status)) {
+
+        Process_GetStringFromPeb(
+                ProcessObject, CmdLin_offset, 600, OutBuffer, OutLength);
+
+        ObDereferenceObject(ProcessObject);
+    }
+}
+
+
+//---------------------------------------------------------------------------
 // Process_IsDcomLaunchParent
 //---------------------------------------------------------------------------
 
@@ -689,28 +843,19 @@ _FX BOOLEAN Process_IsDcomLaunchParent(HANDLE ParentId)
 
     if (! DcomLaunchPid) {
 
-        PEPROCESS ProcessObject;
-        NTSTATUS status =
-            PsLookupProcessByProcessId(ParentId, &ProcessObject);
-        if (NT_SUCCESS(status)) {
+        WCHAR *Buffer;
+        ULONG Length;
+        Process_GetCommandLine(ParentId, &Buffer, &Length);
+        if (Buffer && Length) {
 
-            WCHAR *Buffer;
-            ULONG Length;
-            Process_GetStringFromPeb(
-                    ProcessObject, CmdLin_offset, 600, &Buffer, &Length);
-            if (Buffer && Length) {
+            ULONG len = wcslen(Buffer);
+            if (len > 10 &&
+                    _wcsicmp(Buffer + len - 10, L"DcomLaunch") == 0) {
 
-                ULONG len = wcslen(Buffer);
-                if (len > 10 &&
-                        _wcsicmp(Buffer + len - 10, L"DcomLaunch") == 0) {
-
-                    DcomLaunchPid = ParentId;
-                }
-
-                Mem_Free(Buffer, Length);
+                DcomLaunchPid = ParentId;
             }
 
-            ObDereferenceObject(ProcessObject);
+            Mem_Free(Buffer, Length);
         }
     }
 
@@ -719,35 +864,43 @@ _FX BOOLEAN Process_IsDcomLaunchParent(HANDLE ParentId)
 
 
 //---------------------------------------------------------------------------
-// Process_IsWindowsExplorerParent
-//
-// Note: Not used at the moment but leaving in place
-//       as it may prove to be useful later.
+// Process_IsProcessParent
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN Process_IsWindowsExplorerParent(HANDLE ParentId)
-{
-    BOOLEAN retval = FALSE;
+//_FX BOOLEAN Process_IsProcessParent(HANDLE ParentId, WCHAR* Name)
+//{
+//	BOOLEAN retval = FALSE;
+//
+//	void* nbuf;
+//	ULONG nlen;
+//	WCHAR* nptr;
+//
+//	Process_GetProcessName(
+//		Driver_Pool, (ULONG_PTR)ParentId, &nbuf, &nlen, &nptr);
+//	if (nbuf) {
+//
+//		if (_wcsicmp(nptr, Name) == 0) {
+//
+//			retval = TRUE;
+//		}
+//
+//		Mem_Free(nbuf, nlen);
+//	}
+//
+//	return retval;
+//}
 
-    void *nbuf;
-    ULONG nlen;
-    WCHAR *nptr;
 
-    Process_GetProcessName(
-                    Driver_Pool, (ULONG_PTR)ParentId, &nbuf, &nlen, &nptr);
-    if (nbuf) {
+//---------------------------------------------------------------------------
+// Process_IsWindowsExplorerParent
+//---------------------------------------------------------------------------
 
-        if (_wcsicmp(nptr, L"explorer.exe") == 0) {
 
-            retval = TRUE;
-        }
-
-        Mem_Free(nbuf, nlen);
-    }
-
-    return retval;
-}
+//_FX BOOLEAN Process_IsWindowsExplorerParent(HANDLE ParentId)
+//{
+//    return Process_IsProcessParent(ParentId,L"explorer.exe");
+//}
 
 
 //---------------------------------------------------------------------------
@@ -830,6 +983,164 @@ _FX BOOLEAN Process_IsImmersiveProcess(
 
 
 //---------------------------------------------------------------------------
+// Process_AddForceFolders
+//---------------------------------------------------------------------------
+
+
+_FX void Process_AddForceFolders(
+    LIST* Folders, const WCHAR* Setting, BOX *box, const WCHAR *section)
+{
+    ULONG index2;
+    const WCHAR *value;
+    FORCE_ENTRY *folder;
+
+    index2 = 0;
+
+    while (1) {
+
+        WCHAR *expnd, *buf;
+        ULONG buf_len;
+
+        value = Conf_Get(section, Setting, index2);
+        if (! value)
+            break;
+        ++index2;
+
+        if (wcschr(value, L'\\') != NULL) { // folder, full_path or path_pattern
+
+            expnd = Conf_Expand(box->expand_args, value, Setting);
+
+            buf = NULL;
+
+            if (expnd) {
+
+                //
+                // remove duplicate backslashes and translate reparse points
+                //
+
+                WCHAR* tmp1, * tmp2;
+                buf_len = (wcslen(expnd) + 1) * sizeof(WCHAR);
+                tmp1 = Mem_Alloc(Driver_Pool, buf_len);
+
+                if (tmp1) {
+
+                    WCHAR* src_ptr = expnd;
+                    WCHAR* dst_ptr = tmp1;
+                    while (*src_ptr) {
+                        if (src_ptr[0] == L'\\' && src_ptr[1] == L'\\') {
+                            ++src_ptr;
+                            continue;
+                        }
+                        *dst_ptr = *src_ptr;
+                        ++src_ptr;
+                        ++dst_ptr;
+                    }
+                    *dst_ptr = L'\0';
+
+                    tmp2 = File_TranslateReparsePoints(tmp1, Driver_Pool);
+                    if (tmp2) {
+
+                        Mem_Free(tmp1, buf_len);
+                        buf = tmp2;
+                        buf_len = (wcslen(buf) + 1) * sizeof(WCHAR);
+
+                    }
+                    else
+                        buf = tmp1;
+                }
+
+                Mem_FreeString(expnd);
+            }
+        }
+        else { // image name
+
+            buf_len = (wcslen(value) + 1) * sizeof(WCHAR);
+            buf = Mem_Alloc(Driver_Pool, buf_len);
+            if (buf)
+                wcscpy(buf, value);
+        }
+
+        if (! buf)
+            continue;
+
+        folder = Mem_Alloc(Driver_Pool, sizeof(FORCE_ENTRY));
+        if (! folder) {
+            Mem_Free(buf, buf_len);
+            break;
+        }
+
+        if (wcschr(buf, L'*')) {
+
+            folder->pat =
+                Pattern_Create(box->expand_args->pool, buf, TRUE, 0);
+
+            Mem_Free(buf, buf_len);
+
+            if (! folder->pat) {
+                Mem_Free(folder, sizeof(FORCE_ENTRY));
+                break;
+            }
+
+            folder->buf_len = 0;
+            folder->len = 0;
+            folder->buf = NULL;
+
+        } else {
+
+            ULONG len = wcslen(buf);
+            while (len && buf[len - 1] == L'\\')
+                --len;
+
+            folder->buf_len = buf_len;
+            folder->len = len;
+            folder->buf = buf;
+
+            folder->pat = NULL;
+        }
+
+        List_Insert_After(Folders, NULL, folder);
+    }
+}
+
+
+//---------------------------------------------------------------------------
+// Process_AddForceProcesses
+//---------------------------------------------------------------------------
+
+
+_FX void Process_AddForceProcesses(
+    LIST* Processes, const WCHAR* Setting, const WCHAR *section)
+{
+    ULONG index2;
+    const WCHAR *value;
+    FORCE_PROCESS *process;
+
+    index2 = 0;
+
+    while (1) {
+
+        value = Conf_Get(section, Setting, index2);
+        if (! value)
+            break;
+        ++index2;
+
+        process = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS));
+        if (! process)
+            break;
+
+        // Ideally, RtlStringCchCopy() would be used here - Build issues
+        RtlZeroMemory(process->value, sizeof(process->value));
+        if (wcslen(value) < MAX_FORCE_PROCESS_VALUE_LEN)
+        {
+            wcscpy(process->value, value);
+        }
+
+        List_Insert_After(Processes, NULL, process);
+    }
+}
+
+
+//---------------------------------------------------------------------------
 // Process_CreateForceData
 //---------------------------------------------------------------------------
 
@@ -837,13 +1148,10 @@ _FX BOOLEAN Process_IsImmersiveProcess(
 _FX void Process_CreateForceData(
     LIST *boxes, const WCHAR *SidString, ULONG SessionId)
 {
-    ULONG index1, index2;
+    ULONG index1;
     const WCHAR *section;
-    const WCHAR *value;
     FORCE_BOX *box;
-    FORCE_FOLDER *folder;
-    FORCE_PROCESS *process;
-
+    
     //
     // scan list of boxes and create FORCE_BOX elements
     //
@@ -856,12 +1164,15 @@ _FX void Process_CreateForceData(
 
     while (1) {
 
-        section = Conf_Get(NULL, NULL, index1);
+        section = Conf_Get(NULL, NULL, index1 | CONF_GET_NO_TEMPLS);
         if (! section)
             break;
         ++index1;
 
         if (! Conf_IsBoxEnabled(section, SidString, SessionId))
+            continue;
+
+        if (Conf_Get_Boolean(section, L"DisableForceRules", 0, FALSE))
             continue;
 
         //
@@ -881,6 +1192,7 @@ _FX void Process_CreateForceData(
 
         List_Init(&box->ForceFolder);
         List_Init(&box->ForceProcess);
+        List_Init(&box->ForceChildren);
 		List_Init(&box->AlertFolder);
         List_Init(&box->AlertProcess);
         List_Init(&box->HostInjectProcess);
@@ -891,288 +1203,91 @@ _FX void Process_CreateForceData(
         // scan list of ForceFolder settings for the box
         //
 
-        index2 = 0;
-
-        while (1) {
-
-            static const WCHAR *_ForceFolder = L"ForceFolder";
-            WCHAR *expnd, *buf;
-            ULONG buf_len;
-
-            value = Conf_Get(section, _ForceFolder, index2);
-            if (! value)
-                break;
-            ++index2;
-
-            expnd = Conf_Expand(box->box->expand_args, value, _ForceFolder);
-
-            buf = NULL;
-
-            if (expnd) {
-
-                //
-                // remove duplicate backslashes and translate reparse points
-                //
-
-                WCHAR *tmp1, *tmp2;
-                buf_len = (wcslen(expnd) + 1) * sizeof(WCHAR);
-                tmp1 = Mem_Alloc(Driver_Pool, buf_len);
-
-                if (tmp1) {
-
-                    WCHAR *src_ptr = expnd;
-                    WCHAR *dst_ptr = tmp1;
-                    while (*src_ptr) {
-                        if (src_ptr[0] == L'\\' && src_ptr[1] == L'\\') {
-                            ++src_ptr;
-                            continue;
-                        }
-                        *dst_ptr = *src_ptr;
-                        ++src_ptr;
-                        ++dst_ptr;
-                    }
-                    *dst_ptr = L'\0';
-
-                    tmp2 = File_TranslateReparsePoints(tmp1, Driver_Pool);
-                    if (tmp2) {
-
-                        Mem_Free(tmp1, buf_len);
-                        buf = tmp2;
-                        buf_len = (wcslen(buf) + 1) * sizeof(WCHAR);
-
-                    } else
-                        buf = tmp1;
-                }
-
-                Mem_FreeString(expnd);
-            }
-
-            if (! buf)
-                continue;
-
-            folder = Mem_Alloc(Driver_Pool, sizeof(FORCE_FOLDER));
-            if (! folder) {
-                Mem_Free(buf, buf_len);
-                break;
-            }
-
-            if (wcschr(buf, L'*')) {
-
-                folder->pat =
-                    Pattern_Create(box->box->expand_args->pool, buf, TRUE);
-
-                Mem_Free(buf, buf_len);
-
-                if (! folder->pat) {
-                    Mem_Free(folder, sizeof(FORCE_FOLDER));
-                    break;
-                }
-
-                folder->buf_len = 0;
-                folder->len = 0;
-                folder->buf = NULL;
-
-            } else {
-
-                ULONG len = wcslen(buf);
-                while (len && buf[len - 1] == L'\\')
-                    --len;
-
-                folder->buf_len = buf_len;
-                folder->len = len;
-                folder->buf = buf;
-
-                folder->pat = NULL;
-            }
-
-            List_Insert_After(&box->ForceFolder, NULL, folder);
-        }
+        Process_AddForceFolders(&box->ForceFolder, L"ForceFolder", box->box, section);
 
         //
         // scan list of ForceProcess settings for the box
         //
 
-        index2 = 0;
+        //Process_AddForceProcesses(&box->ForceProcess, L"ForceProcess", section);
+        Process_AddForceFolders(&box->ForceProcess, L"ForceProcess", box->box, section);
 
-        while (1) {
+        //
+        // scan list of ForceChildren settings for the box
+        //
 
-            value = Conf_Get(section, L"ForceProcess", index2);
-            if (! value)
-                break;
-            ++index2;
-
-            process = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS));
-            if (! process)
-                break;
-
-            // Ideally, RtlStringCchCopy() would be used here - Build issues
-            RtlZeroMemory(process->value, sizeof(process->value));
-            if (wcslen(value) < MAX_FORCE_PROCESS_VALUE_LEN)
-            {
-                wcscpy(process->value, value);
-            }
-
-            List_Insert_After(&box->ForceProcess, NULL, process);
-        }
+        //Process_AddForceProcesses(&box->ForceChildren, L"ForceChildren", section);
+        Process_AddForceFolders(&box->ForceChildren, L"ForceChildren", box->box, section);
 
 		//
         // scan list of AlertFolder settings for the box
         //
 
-        index2 = 0;
-
-        while (1) {
-
-            static const WCHAR *_AlertFolder = L"AlertFolder";
-            WCHAR *expnd, *buf;
-            ULONG buf_len;
-
-            value = Conf_Get(section, _AlertFolder, index2);
-            if (! value)
-                break;
-            ++index2;
-
-            expnd = Conf_Expand(box->box->expand_args, value, _AlertFolder);
-
-            buf = NULL;
-
-            if (expnd) {
-
-                //
-                // remove duplicate backslashes and translate reparse points
-                //
-
-                WCHAR *tmp1, *tmp2;
-                buf_len = (wcslen(expnd) + 1) * sizeof(WCHAR);
-                tmp1 = Mem_Alloc(Driver_Pool, buf_len);
-
-                if (tmp1) {
-
-                    WCHAR *src_ptr = expnd;
-                    WCHAR *dst_ptr = tmp1;
-                    while (*src_ptr) {
-                        if (src_ptr[0] == L'\\' && src_ptr[1] == L'\\') {
-                            ++src_ptr;
-                            continue;
-                        }
-                        *dst_ptr = *src_ptr;
-                        ++src_ptr;
-                        ++dst_ptr;
-                    }
-                    *dst_ptr = L'\0';
-
-                    tmp2 = File_TranslateReparsePoints(tmp1, Driver_Pool);
-                    if (tmp2) {
-
-                        Mem_Free(tmp1, buf_len);
-                        buf = tmp2;
-                        buf_len = (wcslen(buf) + 1) * sizeof(WCHAR);
-
-                    } else
-                        buf = tmp1;
-                }
-
-                Mem_FreeString(expnd);
-            }
-
-            if (! buf)
-                continue;
-
-            folder = Mem_Alloc(Driver_Pool, sizeof(FORCE_FOLDER));
-            if (! folder) {
-                Mem_Free(buf, buf_len);
-                break;
-            }
-
-            if (wcschr(buf, L'*')) {
-
-                folder->pat =
-                    Pattern_Create(box->box->expand_args->pool, buf, TRUE);
-
-                Mem_Free(buf, buf_len);
-
-                if (! folder->pat) {
-                    Mem_Free(folder, sizeof(FORCE_FOLDER));
-                    break;
-                }
-
-                folder->buf_len = 0;
-                folder->len = 0;
-                folder->buf = NULL;
-
-            } else {
-
-                ULONG len = wcslen(buf);
-                while (len && buf[len - 1] == L'\\')
-                    --len;
-
-                folder->buf_len = buf_len;
-                folder->len = len;
-                folder->buf = buf;
-
-                folder->pat = NULL;
-            }
-
-            List_Insert_After(&box->AlertFolder, NULL, folder);
-        }
+        Process_AddForceFolders(&box->AlertFolder, L"AlertFolder", box->box, section);
 
         //
         // scan list of AlertProcess settings for the box
         //
 
-        index2 = 0;
-
-        while (1) {
-
-            value = Conf_Get(section, L"AlertProcess", index2);
-            if (! value)
-                break;
-            ++index2;
-
-            process = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS));
-            if (! process)
-                break;
-
-            // Ideally, RtlStringCchCopy() would be used here - Build issues
-            RtlZeroMemory(process->value, sizeof(process->value));
-            if (wcslen(value) < MAX_FORCE_PROCESS_VALUE_LEN)
-            {
-                wcscpy(process->value, value);
-            }
-
-            List_Insert_After(&box->AlertProcess, NULL, process);
-        }
+        //Process_AddForceProcesses(&box->AlertProcess, L"AlertProcess", section);
+        Process_AddForceFolders(&box->AlertProcess, L"AlertProcess", box->box, section);
 
         //
         // scan list of HostInjectProcess settings for the box
         //
 
-        index2 = 0;
-
-        while (1) {
-
-            value = Conf_Get(section, L"HostInjectProcess", index2);
-            if (! value)
-                break;
-            ++index2;
-
-            process = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS));
-            if (! process)
-                break;
-
-            // Ideally, RtlStringCchCopy() would be used here - Build issues
-            RtlZeroMemory(process->value, sizeof(process->value));
-            if (wcslen(value) < MAX_FORCE_PROCESS_VALUE_LEN)
-            {
-                wcscpy(process->value, value);
-            }
-
-            List_Insert_After(&box->HostInjectProcess, NULL, process);
-        }
-
+        Process_AddForceProcesses(&box->HostInjectProcess, L"HostInjectProcess", section);
     }
 
     Conf_AdjustUseCount(FALSE);
+}
+
+
+//---------------------------------------------------------------------------
+// Process_DeleteForceDataFolders
+//---------------------------------------------------------------------------
+
+
+_FX void Process_DeleteForceDataFolders(LIST* Folders)
+{
+    FORCE_ENTRY *folder;
+	while (1) {
+
+		folder = List_Head(Folders);
+		if (!folder)
+			break;
+
+		List_Remove(Folders, folder);
+
+		if (folder->pat)
+			Pattern_Free(folder->pat);
+		else
+			Mem_Free(folder->buf, folder->buf_len);
+
+		Mem_Free(folder, sizeof(FORCE_ENTRY));
+	}
+}
+
+
+//---------------------------------------------------------------------------
+// Process_DeleteForceDataProcesses
+//---------------------------------------------------------------------------
+
+
+_FX void Process_DeleteForceDataProcesses(LIST* Folders)
+{
+    FORCE_PROCESS *process;
+
+    while (1) {
+
+        process = List_Head(Folders);
+        if (! process)
+            break;
+
+        List_Remove(Folders, process);
+
+        Mem_Free(process, sizeof(FORCE_PROCESS));
+    }
 }
 
 
@@ -1184,8 +1299,6 @@ _FX void Process_CreateForceData(
 _FX void Process_DeleteForceData(LIST *boxes)
 {
     FORCE_BOX *box;
-    FORCE_FOLDER *folder;
-    FORCE_PROCESS *process;
 
     while (1) {
 
@@ -1195,70 +1308,15 @@ _FX void Process_DeleteForceData(LIST *boxes)
 
         List_Remove(boxes, box);
 
-        while (1) {
-
-            folder = List_Head(&box->ForceFolder);
-            if (! folder)
-                break;
-
-            List_Remove(&box->ForceFolder, folder);
-
-            if (folder->pat)
-                Pattern_Free(folder->pat);
-            else
-                Mem_Free(folder->buf, folder->buf_len);
-
-            Mem_Free(folder, sizeof(FORCE_FOLDER));
-        }
-
-        while (1) {
-
-            process = List_Head(&box->ForceProcess);
-            if (! process)
-                break;
-
-            List_Remove(&box->ForceProcess, process);
-
-            Mem_Free(process, sizeof(FORCE_PROCESS));
-        }
-
-		while (1) {
-
-			folder = List_Head(&box->AlertFolder);
-			if (!folder)
-				break;
-
-			List_Remove(&box->AlertFolder, folder);
-
-			if (folder->pat)
-				Pattern_Free(folder->pat);
-			else
-				Mem_Free(folder->buf, folder->buf_len);
-
-			Mem_Free(folder, sizeof(FORCE_FOLDER));
-		}
-
-        while (1) {
-
-            process = List_Head(&box->AlertProcess);
-            if (! process)
-                break;
-
-            List_Remove(&box->AlertProcess, process);
-
-            Mem_Free(process, sizeof(FORCE_PROCESS));
-        }
-
-        while (1) {
-
-            process = List_Head(&box->HostInjectProcess);
-            if (! process)
-                break;
-
-            List_Remove(&box->HostInjectProcess, process);
-
-            Mem_Free(process, sizeof(FORCE_PROCESS));
-        }
+        Process_DeleteForceDataFolders(&box->ForceFolder);
+        //Process_DeleteForceDataProcesses(&box->ForceProcess);
+        Process_DeleteForceDataFolders(&box->ForceProcess);
+        //Process_DeleteForceDataProcesses(&box->ForceChildren);
+        Process_DeleteForceDataFolders(&box->ForceChildren);
+        Process_DeleteForceDataFolders(&box->AlertFolder);
+        //Process_DeleteForceDataProcesses(&box->AlertProcess);
+        Process_DeleteForceDataFolders(&box->AlertProcess);
+        Process_DeleteForceDataProcesses(&box->HostInjectProcess);
 
         Box_Free(box->box);
 
@@ -1297,12 +1355,79 @@ _FX BOX *Process_CheckBoxPath(LIST *boxes, const WCHAR *path)
 //---------------------------------------------------------------------------
 
 
+_FX BOOLEAN Process_CheckForceFolderList(
+    BOX *box, LIST* ForceFolder, ULONG prefix_len, const WCHAR *path)
+{
+    ULONG path_lwr_len = 0;
+    WCHAR *path_lwr = NULL;
+
+    FORCE_ENTRY *folder = List_Head(ForceFolder);
+    while (folder) {
+
+        BOOLEAN match = FALSE;
+
+        if (folder->pat) {
+
+            //
+            // wildcards in ForceFolder:  match using pattern
+            //
+
+            if (! path_lwr) {
+                path_lwr = Mem_AllocString(Driver_Pool, path);
+                if (path_lwr) {
+                    path_lwr[prefix_len] = L'\0';
+                    _wcslwr(path_lwr);
+                    path_lwr_len = wcslen(path_lwr);
+                }
+            }
+
+            if (path_lwr) {
+                match = Pattern_Match(
+                                    folder->pat, path_lwr, path_lwr_len);
+            }
+
+        } else {
+
+            //
+            // no wildcards:  match using nls-aware string comparison
+            //
+
+            ULONG folder_len = folder->len;
+            if (folder_len && prefix_len >= folder_len &&
+                    path[folder_len] == L'\\' &&
+                    Box_NlsStrCmp(path, folder->buf, folder_len) == 0) {
+
+                match = TRUE;
+            }
+        }
+
+        if (match) {
+
+            break;
+        }
+
+        folder = List_Next(folder);
+    }
+
+    if (path_lwr)
+        Mem_FreeString(path_lwr);
+
+    if (folder) // found
+        return TRUE;
+    return FALSE;
+}
+
+
+//---------------------------------------------------------------------------
+// Process_CheckForceFolder
+//---------------------------------------------------------------------------
+
+
 _FX BOX *Process_CheckForceFolder(
     LIST *boxes, const WCHAR *path, BOOLEAN alert, ULONG *IsAlert)
 {
     const WCHAR *ptr;
-    ULONG prefix_len, path_lwr_len;
-    WCHAR *path_lwr;
+    ULONG prefix_len;
     FORCE_BOX *box;
 
     //
@@ -1334,75 +1459,96 @@ _FX BOX *Process_CheckForceFolder(
     // check if the folder is forced to any box
     //
 
-    path_lwr = NULL;
-    path_lwr_len = 0;
-
     box = List_Head(boxes);
     while (box) {
 
-        FORCE_FOLDER *folder = List_Head(&box->ForceFolder);
-        while (folder) {
+        if (Process_CheckForceFolderList(box->box, &box->ForceFolder, prefix_len, path)) {
 
-            BOOLEAN match = FALSE;
-
-            if (folder->pat) {
-
-                //
-                // wildcards in ForceFolder:  match using pattern
-                //
-
-                if (! path_lwr) {
-                    path_lwr = Mem_AllocString(Driver_Pool, path);
-                    if (path_lwr) {
-                        path_lwr[prefix_len] = L'\0';
-                        _wcslwr(path_lwr);
-                        path_lwr_len = wcslen(path_lwr);
-                    }
-                }
-
-                if (path_lwr) {
-                    match = Pattern_Match(
-                                        folder->pat, path_lwr, path_lwr_len);
-                }
-
-            } else {
-
-                //
-                // no wildcards:  match using nls-aware string comparison
-                //
-
-                ULONG folder_len = folder->len;
-                if (folder_len && prefix_len >= folder_len &&
-                        path[folder_len] == L'\\' &&
-                        Box_NlsStrCmp(path, folder->buf, folder_len) == 0) {
-
-                    match = TRUE;
-                }
+            if (alert) {
+                *IsAlert = 1;
+                return NULL;
             }
 
-            if (match) {
-
-                if (path_lwr)
-                    Mem_FreeString(path_lwr);
-
-                if (alert) {
-                    *IsAlert = 1;
-                    return NULL;
-                }
-
-                return box->box;
-            }
-
-            folder = List_Next(folder);
+            return box->box;
         }
 
         box = List_Next(box);
     }
 
+    return NULL;
+}
+
+
+//---------------------------------------------------------------------------
+// Process_CheckForceProcessList
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Process_CheckForceProcessList(
+    BOX *box, LIST* ForceProcess, const WCHAR* name, const WCHAR* path)
+{
+    //FORCE_PROCESS *process = List_Head(ForceProcess);
+    //while (process) {
+
+    //    const WCHAR *value = process->value;
+    //    if (Process_MatchImage(box, value, 0, name, 1)) {
+
+    //        return TRUE;
+    //    }
+
+    //    process = List_Next(process);
+    //}
+
+    ULONG path_lwr_len = 0;
+    WCHAR *path_lwr = NULL;
+
+    FORCE_ENTRY *folder = List_Head(ForceProcess);
+    while (folder) {
+
+        BOOLEAN match = FALSE;
+
+        if (folder->pat) {
+
+            //
+            // wildcards in ForceProcess:  match using pattern
+            //
+
+            if (! path_lwr) {
+                path_lwr = Mem_AllocString(Driver_Pool, path);
+                if (path_lwr) {
+                    _wcslwr(path_lwr);
+                    path_lwr_len = wcslen(path_lwr);
+                }
+            }
+
+            if (path_lwr) {
+                match = Pattern_Match(
+                                    folder->pat, path_lwr, path_lwr_len);
+            }
+
+        } else {
+
+            ULONG folder_len = folder->len;
+            if (Process_MatchImage(box, folder->buf, 0, name, 1)) {
+
+                match = TRUE;
+            }
+        }
+
+        if (match) {
+
+            break;
+        }
+
+        folder = List_Next(folder);
+    }
+
     if (path_lwr)
         Mem_FreeString(path_lwr);
 
-    return NULL;
+    if (folder) // found
+        return TRUE;
+    return FALSE;
 }
 
 
@@ -1412,9 +1558,21 @@ _FX BOX *Process_CheckForceFolder(
 
 
 _FX BOX *Process_CheckForceProcess(
-    LIST *boxes, const WCHAR *name, BOOLEAN alert, ULONG *IsAlert)
+    LIST *boxes, const WCHAR *name, const WCHAR* path, BOOLEAN alert, ULONG *IsAlert, const WCHAR *ParentName, const WCHAR *ParentPath)
 {
     FORCE_BOX *box;
+
+    //
+    // never force a program from the Sandboxie home directory
+    //
+
+    if (wcslen(path) > Driver_HomePathNt_Len + 1
+        && _wcsnicmp(path, Driver_HomePathNt, Driver_HomePathNt_Len) == 0
+        && path[Driver_HomePathNt_Len] == L'\\') {
+
+        *IsAlert = 2;
+        return NULL;
+    }
 
     //
     // check if the process name is forced to any box
@@ -1423,22 +1581,28 @@ _FX BOX *Process_CheckForceProcess(
     box = List_Head(boxes);
     while (box) {
 
-        FORCE_PROCESS *process = List_Head(&box->ForceProcess);
-        while (process) {
-
-           const WCHAR *value = process->value;
-            if (Process_MatchImage(box->box, value, 0, name, 1)) {
-
-                if (alert) {
-                    *IsAlert = 1;
-                    return NULL;
-                }
-
-                return box->box;
+        if (Process_CheckForceProcessList(box->box, &box->ForceProcess, name, path)) {
+            if (alert) {
+                *IsAlert = 1;
+                return NULL;
             }
 
-            process = List_Next(process);
+            return box->box;
         }
+
+        if (ParentName && Process_CheckForceProcessList(box->box, &box->ForceChildren, ParentName, ParentPath) && _wcsicmp(name, L"Sandman.exe") != 0) { // except for sandman exe
+            if (alert) {
+                *IsAlert = 1;
+                return NULL;
+            }
+
+            return box->box;
+        }
+
+        //if (Process_IsWindowsExplorerParent(ParentId) && Conf_Get_Boolean(box->box->name, L"ForceExplorerChild", 0, FALSE)) {
+        //    if (_wcsicmp(name, L"Sandman.exe") != 0)
+        //        return box->box;
+        //}
 
         box = List_Next(box);
     }
@@ -1456,8 +1620,7 @@ _FX void Process_CheckAlertFolder(
     LIST *boxes, const WCHAR *path, ULONG *IsAlert)
 {
     const WCHAR *ptr;
-    ULONG prefix_len, path_lwr_len;
-    WCHAR *path_lwr;
+    ULONG prefix_len;
     FORCE_BOX *box;
 
     //
@@ -1474,84 +1637,20 @@ _FX void Process_CheckAlertFolder(
         return;
 
     //
-    // never alert a program from the Sandboxie home directory
-    //
-
-    if (wcslen(path) > Driver_HomePathNt_Len + 1
-        && _wcsnicmp(path, Driver_HomePathNt, Driver_HomePathNt_Len) == 0
-        && path[Driver_HomePathNt_Len] == L'\\') {
-
-        *IsAlert = 2;
-        return;
-    }
-
-    //
     // check if the folder is alerted to any box
     //
-
-    path_lwr = NULL;
-    path_lwr_len = 0;
 
     box = List_Head(boxes);
     while (box) {
 
-        FORCE_FOLDER *folder = List_Head(&box->AlertFolder);
-        while (folder) {
+        if (Process_CheckForceFolderList(box->box, &box->AlertFolder, prefix_len, path)) {
 
-            BOOLEAN match = FALSE;
-
-            if (folder->pat) {
-
-                //
-                // wildcards in AlertFolder:  match using pattern
-                //
-
-                if (! path_lwr) {
-                    path_lwr = Mem_AllocString(Driver_Pool, path);
-                    if (path_lwr) {
-                        path_lwr[prefix_len] = L'\0';
-                        _wcslwr(path_lwr);
-                        path_lwr_len = wcslen(path_lwr);
-                    }
-                }
-
-                if (path_lwr) {
-                    match = Pattern_Match(
-                                        folder->pat, path_lwr, path_lwr_len);
-                }
-
-            } else {
-
-                //
-                // no wildcards:  match using nls-aware string comparison
-                //
-
-                ULONG folder_len = folder->len;
-                if (folder_len && prefix_len >= folder_len &&
-                        path[folder_len] == L'\\' &&
-                        Box_NlsStrCmp(path, folder->buf, folder_len) == 0) {
-
-                    match = TRUE;
-                }
-            }
-
-            if (match) {
-
-                if (path_lwr)
-                    Mem_FreeString(path_lwr);
-
-                *IsAlert = 1;
-				return;
-            }
-
-            folder = List_Next(folder);
+            *IsAlert = 1;
+			return;
         }
 
         box = List_Next(box);
     }
-
-    if (path_lwr)
-        Mem_FreeString(path_lwr);
 }
 
 
@@ -1561,7 +1660,7 @@ _FX void Process_CheckAlertFolder(
 
 
 static _FX void Process_CheckAlertProcess(
-    LIST *boxes, const WCHAR *name, ULONG *IsAlert)
+    LIST *boxes, const WCHAR *name, const WCHAR* path, ULONG *IsAlert)
 {
     FORCE_BOX *box;
 
@@ -1572,17 +1671,9 @@ static _FX void Process_CheckAlertProcess(
     box = List_Head(boxes);
     while (box) {
 
-        FORCE_PROCESS *process = List_Head(&box->AlertProcess);
-        while (process) {
-
-            const WCHAR *value = process->value;
-            if (Process_MatchImage(box->box, value, 0, name, 1)) {
-
-                *IsAlert = 1;
-                return;
-            }
-
-            process = List_Next(process);
+        if (Process_CheckForceProcessList(box->box, &box->AlertProcess, name, path)) {
+            *IsAlert = 1;
+            return;
         }
 
         box = List_Next(box);
@@ -1612,7 +1703,7 @@ _FX BOX *Process_CheckHostInjectProcess(
                 nImageLen = (ULONG)(image_end - value);
             if (Process_MatchImage(box->box, value, nImageLen, name, 1)) {
 
-                return box->box;;
+                return box->box;
             }
 
             process = List_Next(process);
@@ -1623,6 +1714,109 @@ _FX BOX *Process_CheckHostInjectProcess(
 
     return NULL;
 }
+
+
+//---------------------------------------------------------------------------
+// Process_IsBreakoutProcess
+//---------------------------------------------------------------------------
+
+#ifdef DRV_BREAKOUT
+_FX BOOLEAN Process_IsBreakoutProcess(
+    BOX *box, const WCHAR *ImagePath)
+{
+    NTSTATUS status;
+    LIST BreakoutFolder;
+    LIST BreakoutProcess;
+    WCHAR *ImagePath2 = L"";
+    ULONG ImagePath2_len;
+    const WCHAR *ImageName = L"";
+    BOOLEAN IsBreakout = FALSE;
+
+    //
+    // get adjusted image path and image name
+    //
+
+    status = Process_TranslateDosToNt(
+                                ImagePath, &ImagePath2, &ImagePath2_len);
+
+    if (NT_SUCCESS(status)) {
+
+        ImageName = wcsrchr(ImagePath2, L'\\');
+        if (ImageName && ImageName[1])
+            ++ImageName;
+        else
+            status = STATUS_OBJECT_PATH_SYNTAX_BAD;     // random
+    }
+
+    if (!NT_SUCCESS(status)) {
+        return FALSE;
+    }
+
+    //
+    // never break out a program from the Sandboxie home directory
+    //
+
+    if (wcslen(ImagePath2) > Driver_HomePathNt_Len + 1
+        && _wcsnicmp(ImagePath2, Driver_HomePathNt, Driver_HomePathNt_Len) == 0
+        && ImagePath2[Driver_HomePathNt_Len] == L'\\') {
+
+        goto finish;
+    }
+
+    //
+    // init breakout presets
+    //
+
+    List_Init(&BreakoutFolder);
+    List_Init(&BreakoutProcess);
+
+    Conf_AdjustUseCount(TRUE);
+
+    Process_AddForceFolders(&BreakoutFolder, L"BreakoutFolder", box, box->name);
+
+    Process_AddForceProcesses(&BreakoutProcess, L"BreakoutProcess", box->name);
+        
+    Conf_AdjustUseCount(FALSE);
+
+    IsBreakout = Process_CheckForceProcessList(box, &BreakoutProcess, ImageName);
+    if (!IsBreakout) {
+        const WCHAR *ptr;
+        ULONG prefix_len;
+
+        ptr = wcsrchr(ImagePath2, L'\\');
+        if (ptr && ptr[1])
+            prefix_len = (ULONG)(ptr - ImagePath2);
+        else
+            prefix_len = 0;
+
+        if (prefix_len > 0)
+            IsBreakout = Process_CheckForceFolderList(box, &BreakoutFolder, prefix_len, ImagePath2);
+    }
+
+    Process_DeleteForceDataFolders(&BreakoutFolder);
+    Process_DeleteForceDataProcesses(&BreakoutProcess);
+
+finish:
+    Mem_Free(ImagePath2, ImagePath2_len);
+
+    return IsBreakout;
+}
+#endif
+
+//---------------------------------------------------------------------------
+// Process_DfpDelete_Locked
+//---------------------------------------------------------------------------
+
+
+// Caller must hold Process_DfpFcpLock exclusive.
+static void Process_DfpDelete_Locked(HANDLE ProcessId)
+{
+    FORCE_PROCESS_2 *proc;
+
+    if(map_take(&Process_MapDfp, ProcessId, &proc, 0))
+        Mem_Free(proc, sizeof(FORCE_PROCESS_2));
+}
+
 
 //---------------------------------------------------------------------------
 // Process_DfpInsert
@@ -1635,72 +1829,40 @@ _FX BOOLEAN Process_DfpInsert(HANDLE ParentId, HANDLE ProcessId)
     KIRQL irql;
     BOOLEAN added;
 
+    KeRaiseIrql(APC_LEVEL, &irql);
+    ExAcquireResourceExclusiveLite(Process_DfpFcpLock, TRUE);
+
+    Process_DfpDelete_Locked(ProcessId);
+
     if (ParentId == PROCESS_TERMINATED) {
-
-        //
-        // called by Session_Api_DisableForce, process list not locked
-        //
-
-        KeRaiseIrql(APC_LEVEL, &irql);
-        ExAcquireResourceExclusiveLite(Process_ListLock, TRUE);
-
-        Process_DfpDelete(ProcessId);
 
         proc = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS_2));
         proc->pid = ProcessId;
         proc->silent = FALSE;
 
-#ifdef USE_PROCESS_MAP
         map_insert(&Process_MapDfp, ProcessId, proc, 0);
-#else
-        List_Insert_After(&Process_ListDfp, NULL, proc);
-#endif
-
-        ExReleaseResourceLite(Process_ListLock);
-        KeLowerIrql(irql);
 
         added = TRUE;
 
     } else {
 
-        //
-        // called by Process_NotifyProcess_Create, process list locked
-        //
-
-        Process_DfpDelete(ProcessId);
-
         added = FALSE;
 
-#ifdef USE_PROCESS_MAP
         proc = map_get(&Process_MapDfp, ParentId);
         if (proc) {
-#else
-        proc = List_Head(&Process_ListDfp);
-        while (proc) {
 
-            if (proc->pid == ParentId) {
-#endif
+            proc = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS_2));
+            proc->pid = ProcessId;
+            proc->silent = FALSE;
 
-                proc = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS_2));
-                proc->pid = ProcessId;
-                proc->silent = FALSE;
+            map_insert(&Process_MapDfp, ProcessId, proc, 0);
 
-#ifdef USE_PROCESS_MAP
-                map_insert(&Process_MapDfp, ProcessId, proc, 0);
-#else
-                List_Insert_After(&Process_ListDfp, NULL, proc);
-#endif
-
-                added = TRUE;
-
-#ifndef USE_PROCESS_MAP
-                break;
-            }
-
-            proc = List_Next(proc);
-#endif
+            added = TRUE;
         }
     }
+
+    ExReleaseResourceLite(Process_DfpFcpLock);
+    KeLowerIrql(irql);
 
     return added;
 }
@@ -1713,28 +1875,15 @@ _FX BOOLEAN Process_DfpInsert(HANDLE ParentId, HANDLE ProcessId)
 
 _FX void Process_DfpDelete(HANDLE ProcessId)
 {
-    FORCE_PROCESS_2 *proc;
+    KIRQL irql;
 
-#ifdef USE_PROCESS_MAP
-    proc = map_remove(&Process_MapDfp, ProcessId);
-    if(proc)
-        Mem_Free(proc, sizeof(FORCE_PROCESS_2));
-#else
-    proc = List_Head(&Process_ListDfp);
-    while (proc) {
+    KeRaiseIrql(APC_LEVEL, &irql);
+    ExAcquireResourceExclusiveLite(Process_DfpFcpLock, TRUE);
 
-        if (proc->pid == ProcessId) {
+    Process_DfpDelete_Locked(ProcessId);
 
-            List_Remove(&Process_ListDfp, proc);
-
-            Mem_Free(proc, sizeof(FORCE_PROCESS_2));
-
-            return;
-        }
-
-        proc = List_Next(proc);
-    }
-#endif
+    ExReleaseResourceLite(Process_DfpFcpLock);
+    KeLowerIrql(irql);
 }
 
 
@@ -1750,34 +1899,189 @@ _FX BOOLEAN Process_DfpCheck(HANDLE ProcessId, BOOLEAN *silent)
     BOOLEAN found = FALSE;
 
     KeRaiseIrql(APC_LEVEL, &irql);
-    ExAcquireResourceExclusiveLite(Process_ListLock, TRUE);
+    ExAcquireResourceExclusiveLite(Process_DfpFcpLock, TRUE);
 
-#ifdef USE_PROCESS_MAP
     proc = map_get(&Process_MapDfp, ProcessId);
     if (proc) {
-#else
-    proc = List_Head(&Process_ListDfp);
-    while (proc) {
 
-        if (proc->pid == ProcessId) {
-#endif
+        if (*silent)
+            proc->silent = TRUE;
+        else
+            *silent = proc->silent;
 
-            if (*silent)
-                proc->silent = TRUE;
-            else
-                *silent = proc->silent;
-
-            found = TRUE;
-#ifndef USE_PROCESS_MAP
-            break;
-        }
-
-        proc = List_Next(proc);
-#endif
+        found = TRUE;
     }
 
-    ExReleaseResourceLite(Process_ListLock);
+    ExReleaseResourceLite(Process_DfpFcpLock);
     KeLowerIrql(irql);
 
     return found;
+}
+
+
+//---------------------------------------------------------------------------
+// Process_FcpDelete_Locked
+//---------------------------------------------------------------------------
+
+
+// Caller must hold Process_DfpFcpLock exclusive.
+static void Process_FcpDelete_Locked(HANDLE ProcessId)
+{
+    FORCE_PROCESS_3 *proc;
+
+    if(map_take(&Process_MapFcp, ProcessId, &proc, 0))
+        Mem_Free(proc, sizeof(FORCE_PROCESS_3));
+}
+
+
+//---------------------------------------------------------------------------
+// Process_FcpInsert
+//---------------------------------------------------------------------------
+
+
+_FX VOID Process_FcpInsert(HANDLE ProcessId, const WCHAR* boxname)
+{
+    FORCE_PROCESS_3 *proc;
+    KIRQL irql;
+
+    //
+    // called by Session_Api_ForceChildren.  Serialized by Process_DfpFcpLock
+    // (see Process_DfpInsert).
+    //
+
+    KeRaiseIrql(APC_LEVEL, &irql);
+    ExAcquireResourceExclusiveLite(Process_DfpFcpLock, TRUE);
+
+    Process_FcpDelete_Locked(ProcessId);
+
+    proc = Mem_Alloc(Driver_Pool, sizeof(FORCE_PROCESS_3));
+    proc->pid = ProcessId;
+    wmemcpy(proc->boxname, boxname, BOXNAME_COUNT);
+
+    map_insert(&Process_MapFcp, ProcessId, proc, 0);
+
+    ExReleaseResourceLite(Process_DfpFcpLock);
+    KeLowerIrql(irql);
+}
+
+
+//---------------------------------------------------------------------------
+// Process_FcpDelete
+//---------------------------------------------------------------------------
+
+
+_FX void Process_FcpDelete(HANDLE ProcessId)
+{
+    KIRQL irql;
+
+    KeRaiseIrql(APC_LEVEL, &irql);
+    ExAcquireResourceExclusiveLite(Process_DfpFcpLock, TRUE);
+
+    Process_FcpDelete_Locked(ProcessId);
+
+    ExReleaseResourceLite(Process_DfpFcpLock);
+    KeLowerIrql(irql);
+}
+
+
+//---------------------------------------------------------------------------
+// Process_FcpCheck
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Process_FcpCheck(HANDLE ProcessId, WCHAR* boxname)
+{
+    FORCE_PROCESS_3 *proc;
+    KIRQL irql;
+    BOOLEAN found = FALSE;
+
+    KeRaiseIrql(APC_LEVEL, &irql);
+    ExAcquireResourceExclusiveLite(Process_DfpFcpLock, TRUE);
+
+    proc = map_get(&Process_MapFcp, ProcessId);
+    if (proc) {
+
+        if(boxname)
+            wmemcpy(boxname, proc->boxname, BOXNAME_COUNT);
+
+        found = TRUE;
+    }
+
+    ExReleaseResourceLite(Process_DfpFcpLock);
+    KeLowerIrql(irql);
+
+    return found;
+}
+
+
+//---------------------------------------------------------------------------
+// Process_FcpCheck
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Process_CheckMoTW(const WCHAR *path)
+{
+    NTSTATUS status;
+    UNICODE_STRING uni;
+    OBJECT_ATTRIBUTES objattrs;
+    IO_STATUS_BLOCK MyIoStatusBlock;
+    WCHAR* adsPath = NULL;
+    ULONG adsPath_len = 0;
+    const WCHAR ads_suffix[] = L":Zone.Identifier";
+    HANDLE handle = NULL;
+    //CHAR buffer[512] = {0};
+    
+    if (!path)
+        return FALSE;
+
+    adsPath_len = (wcslen(path) + 1) * sizeof(WCHAR) + sizeof(ads_suffix);
+    adsPath = Mem_Alloc(Driver_Pool, adsPath_len);
+    if (!adsPath)
+        return FALSE;
+    wcscpy(adsPath, path);
+    wcscat(adsPath, ads_suffix);
+    
+    RtlInitUnicodeString(&uni, adsPath);
+    InitializeObjectAttributes(&objattrs,
+        &uni, OBJ_CASE_INSENSITIVE | OBJ_KERNEL_HANDLE, NULL, NULL);
+
+    status = ZwCreateFile(
+        &handle,
+        FILE_GENERIC_READ,      // DesiredAccess
+        &objattrs,
+        &MyIoStatusBlock,
+        NULL,                   // AllocationSize
+        0,                      // FileAttributes
+        FILE_SHARE_READ,        // ShareAccess
+        FILE_OPEN,              // CreateDisposition
+        FILE_NON_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT,
+        NULL, 0);               // EaBuffer, EaLength
+    if (!NT_SUCCESS(status))
+        goto finish;
+
+    /*status = ZwReadFile(
+        handle,
+        NULL, NULL, NULL,
+        &MyIoStatusBlock,
+        buffer,
+        sizeof(buffer) - 1,
+        NULL,
+        NULL);
+
+    if (!NT_SUCCESS(status))
+        goto finish;
+
+    buffer[MyIoStatusBlock.Information] = '\0'; // null-terminate
+    DbgPrint("ADS content: %s\n", buffer);
+
+    status = STATUS_NOT_FOUND;*/
+    
+finish:
+    if (handle)
+        ZwClose(handle);
+
+    if (adsPath)
+        Mem_Free(adsPath, adsPath_len);
+
+    return NT_SUCCESS(status);
 }

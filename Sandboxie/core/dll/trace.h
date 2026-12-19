@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 DavidXanatos, xanasoft.com
+ * Copyright 2020-2024 DavidXanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -29,8 +29,18 @@
 
 int Trace_Init(void);
 
+void Trace_Entry(void);
+
 WCHAR* Trace_FindModuleByAddress(void* address);
 
+BOOLEAN Trace_FindExportByAddress(void* address, WCHAR** pModule, char** pExport, void** pAddress);
+
+void BufferToHexW(const void* lpBuffer, size_t nSize, wchar_t* outBuf, size_t outBufSize);
+
+
+//---------------------------------------------------------------------------
+
+extern BOOLEAN Dll_HookTrace;
 
 //---------------------------------------------------------------------------
 

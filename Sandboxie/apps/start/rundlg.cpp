@@ -32,6 +32,10 @@
 #include "common/my_version.h"
 #define INITGUID
 #include <guiddef.h>
+#include <commdlg.h>
+
+extern const WCHAR* GetBoxDisplayName(const WCHAR* boxName, WCHAR* buffer,
+    SIZE_T bufferChars, BOOL compact);
 
 
 //---------------------------------------------------------------------------
@@ -323,6 +327,7 @@ void PrepareRunAsAdmin(HWND hwnd, const WCHAR *BoxName, BOOLEAN JustAdmin)
     if (BoxName) {
 
         if ((BoxName == (WCHAR *)-1) ||
+                SbieApi_QueryConfBool(BoxName, L"UseSecurityMode", FALSE) ||
                 SbieApi_QueryConfBool(BoxName, L"DropAdminRights", FALSE)) {
 
             run_elevated_2 = FALSE;
@@ -348,6 +353,7 @@ void PrepareRunAsAdmin(HWND hwnd, const WCHAR *BoxName, BOOLEAN JustAdmin)
         ctrl = GetDlgItem(hwnd, IDRUNADMIN);
         if (ctrl) {
 
+            SetWindowText(ctrl, SbieDll_FormatMessage0(MSG_3414));
             SendMessage(ctrl, BM_SETCHECK,
                 run_elevated_2 ? BST_CHECKED : BST_UNCHECKED, 0);
             EnableWindow(ctrl, (! disable_button));
@@ -486,8 +492,11 @@ INT_PTR RunDialogProc(
     static HWND hwndToolTip = NULL;
     HWND ctrl;
     OPENFILENAME ofn;
-    WCHAR boxname[64];
-    WCHAR title[128];
+    WCHAR boxname[BOXNAME_COUNT];
+    WCHAR boxdisplay[MAX_PATH + BOXNAME_COUNT + 4];
+    WCHAR dialogTitle[128];
+    WCHAR title[512];
+    const WCHAR* displayName;
     TOOLINFO ti;
 
     switch (uMsg) {
@@ -508,11 +517,23 @@ INT_PTR RunDialogProc(
             SetDlgItemText(hwnd, IDCANCEL, SbieDll_FormatMessage0(MSG_3002));
             SetDlgItemText(hwnd, IDBROWSE, SbieDll_FormatMessage0(MSG_3003));
 
-            SetDlgItemText(hwnd, IDRUNDLGTEXT,
+            extern BOOL execute_open_with;
+            if (execute_open_with)
+            {
+                SetDlgItemText(hwnd, IDRUNDLGTEXT,
+                           SbieDll_FormatMessage0(MSG_3107));
+
+                extern PWSTR ChildCmdLine;
+                SetDlgItemText(hwnd, IDRUNDLGTEXT2, ChildCmdLine);
+            }
+            else
+            {
+                SetDlgItemText(hwnd, IDRUNDLGTEXT,
                            SbieDll_FormatMessage0(MSG_3103));
 
-            SetDlgItemText(hwnd, IDRUNDLGTEXT2,
+                SetDlgItemText(hwnd, IDRUNDLGTEXT2,
                            SbieDll_FormatMessage0(MSG_3104));
+            }
 
             //
             // position window
@@ -545,15 +566,17 @@ INT_PTR RunDialogProc(
             if (! SbieApi_QueryConfBool(NULL, L"BoxNameTitle", FALSE)) {
 
                 SbieApi_QueryProcess(NULL, boxname, NULL, NULL, NULL);
+                displayName = GetBoxDisplayName(boxname,
+                    boxdisplay, ARRAYSIZE(boxdisplay), FALSE);
 
                 if (layout_rtl) {
-                    wcscpy(title, boxname);
-                    wcscat(title, L" - ");
-                    GetWindowText(hwnd, title + wcslen(title), 100);
+                    GetWindowText(hwnd, dialogTitle, ARRAYSIZE(dialogTitle));
+                    swprintf_s(title, ARRAYSIZE(title), L"%s - %s",
+                        displayName, dialogTitle);
                 } else {
-                    GetWindowText(hwnd, title, 100);
-                    wcscat(title, L" - ");
-                    wcscat(title, boxname);
+                    GetWindowText(hwnd, dialogTitle, ARRAYSIZE(dialogTitle));
+                    swprintf_s(title, ARRAYSIZE(title), L"%s - %s",
+                        dialogTitle, displayName);
                 }
                 SetWindowText(hwnd, title);
             }

@@ -37,6 +37,10 @@ public:
 
     ~SbieIniServer();
 
+    static void NotifyConfigReloaded();
+
+    static bool TokenIsAdmin(HANDLE hToken, bool OnlyFull = false);
+
 protected:
 
     static MSG_HEADER *Handler(void *_this, MSG_HEADER *msg);
@@ -55,7 +59,13 @@ protected:
 
     bool SetUserSettingsSectionName(HANDLE hToken);
 
+    static bool SetUserSettingsSectionName(HANDLE hToken, WCHAR* m_username, WCHAR* m_sectionname);
+
     bool UserCanEdit(HANDLE hToken);
+
+    ULONG CacheConfig();
+
+    MSG_HEADER *GetSetting(MSG_HEADER *msg);
 
     ULONG SetSetting(MSG_HEADER *msg);
 
@@ -67,20 +77,11 @@ protected:
 
     ULONG SetOrTestPassword(MSG_HEADER *msg);
 
-    ULONG CallSetSetting(WCHAR *text, MSG_HEADER *msg);
-
-    bool AddText(const WCHAR *line);
-
-    bool AddCallerText(WCHAR *setting, WCHAR *value);
-
     ULONG RefreshConf();
 
-    bool GetIniPath(WCHAR **IniPath, WCHAR **TmpPath,
-                    BOOLEAN *IsHomePath = NULL, BOOLEAN* IsUTF8 = NULL);
+    bool GetIniPath(WCHAR **IniPath, BOOLEAN *IsHomePath = NULL);
 
-    bool TokenIsAdmin(HANDLE hToken);
-
-    ULONG IsCallerAuthorized(HANDLE hToken, const WCHAR *Password);
+    ULONG IsCallerAuthorized(HANDLE hToken, const WCHAR *Password, const WCHAR *Section = NULL);
 
     void LockConf(WCHAR *IniPath);
 
@@ -88,18 +89,29 @@ protected:
 
     bool HashPassword(const WCHAR *Password, WCHAR *Hash41);
 
-    MSG_HEADER *RunSbieCtrl(HANDLE idProcess, bool isSandboxed);
+    bool GenerateSalt(UCHAR Salt[16]);
+
+    bool HashPassword2(const WCHAR *Password, const UCHAR Salt[16], UCHAR Hash[32]);
+
+    MSG_HEADER *RunSbieCtrl(MSG_HEADER *msg, HANDLE idProcess, bool isSandboxed);
+
+    MSG_HEADER *SetDatFile(MSG_HEADER *msg, HANDLE idProcess);
+	
+    //MSG_HEADER *GetDatFile(MSG_HEADER *msg, HANDLE idProcess);
+
+    MSG_HEADER *RC4Crypt(MSG_HEADER *msg, HANDLE idProcess, bool isSandboxed);
+
+public:
+
+    static NTSTATUS RunSbieCtrl(HANDLE hToken, const WCHAR* DeskName, const WCHAR* CtrlCmd = NULL, size_t CtrlCmdLen = 0);
 
 protected:
 
     CRITICAL_SECTION m_critsec;
+    static SbieIniServer* m_instance;
     WCHAR m_username[256];
     WCHAR m_sectionname[128];
-    WCHAR *m_text, *m_text_base;
-    ULONG m_text_max_len;
-    WCHAR m_line[1500];
-    //BOOLEAN m_insertbom;
-    BOOLEAN m_admin;
+    class CIniFile* m_pSbieIni;
     HANDLE m_hLockFile;
     ULONG m_session_id;
 

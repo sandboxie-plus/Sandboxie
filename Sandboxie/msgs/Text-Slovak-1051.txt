@@ -1,7 +1,7 @@
 #----------------------------------------------------------------------------
 # SbieDrv
 #
-# Initialization errors issued to to the System event Log
+# Initialization errors issued to the System event Log
 #----------------------------------------------------------------------------
 
 1101;evt;inf;01
@@ -2864,7 +2864,7 @@ Predvolený zoznam blokovaných TCP/IP portov
 .
 
 4294;txt;01
-Povoliť programom, aby sa aktualizovali zoznamy odkazov na hlavnom panely vo Windows 7
+Povoliť programom, aby sa aktualizovali zoznamy odkazov na hlavnom panely vo Windows
 .
 
 #----------------------------------------------------------------------------
@@ -3642,6 +3642,10 @@ Prajete si ponechať Váš Sandboxie.ini konfiguračný súbor?
 Vyberte ÁNO na ponechanie konfiguračných nastavení v Sandboxie.ini súbore.
 
 Vyberte NIE na zmazanie súboru Sandboxie.ini a stratu Vaších konfiguračných nastavení.
+.
+
+8055;ins;01
+K dispozícii je online aktualizácia Templates.ini a/alebo prekladov pre túto verziu sandboxie, chcete si ju nainštalovať?
 .
 
 #----------------------------------------------------------------------------

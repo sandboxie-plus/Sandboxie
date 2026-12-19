@@ -1,6 +1,6 @@
 /*
  *
- * Copyright (c) 2020, David Xanatos
+ * Copyright 2020-2025 David Xanatos, xanasoft.com
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -18,6 +18,7 @@
 #include "stdafx.h"
 #include "SbieIni.h"
 #include "../SbieAPI.h"
+#include "../SbieDefs.h"
 
 #include <ntstatus.h>
 #define WIN32_NO_STATUS
@@ -27,8 +28,12 @@ typedef long NTSTATUS;
 
 CSbieIni::CSbieIni(const QString& Section, class CSbieAPI* pAPI, QObject* parent) : QObject(parent)
 {
+	Q_ASSERT(!Section.isEmpty());
 	m_Name = Section;
 	m_pAPI = pAPI;
+	m_RefreshOnChange = true;
+
+	m_IsVirtual = GetBool("IsVirtual", false, false, false, true);
 }
 
 CSbieIni::~CSbieIni()
@@ -39,7 +44,7 @@ SB_STATUS CSbieIni::SetText(const QString& Setting, const QString& Value)
 {
 	if (GetText(Setting) == Value)
 		return SB_OK;
-	return m_pAPI->SbieIniSet(m_Name, Setting, Value);
+	return SbieIniSet(m_Name, Setting, Value, eIniUpdate, m_RefreshOnChange);
 }
 
 SB_STATUS CSbieIni::SetNum(const QString& Setting, int Value)
@@ -57,61 +62,129 @@ SB_STATUS CSbieIni::SetBool(const QString& Setting, bool Value)
 	return SetText(Setting, Value ? "y" : "n");
 }
 
-QString CSbieIni::GetText(const QString& Setting, const QString& Default) const
+SB_STATUS CSbieIni::SetBoolSafe(const QString& Setting, bool Value)
 {
-	int flags = (m_Name.isEmpty() ? 0 : CONF_GET_NO_GLOBAL) | CONF_GET_NO_EXPAND;
-	QString Value = m_pAPI->SbieIniGet(m_Name, Setting, flags);
+	QString StrValue = Value ? "y" : "n";
+	bool bAdd = true;
+	QStringList Values = GetTextList(Setting, false);
+	foreach(const QString & CurValue, Values) {
+		if (CurValue.contains(","))
+			continue;
+		if (CurValue == StrValue)
+			bAdd = false;
+		else
+			DelValue(Setting, CurValue);
+	}
+	if(bAdd)
+		return AppendText(Setting, StrValue);
+	return SB_OK;
+}
+
+QString CSbieIni::GetText(const QString& Setting, const QString& Default, bool bWithGlobal, bool bNoExpand, bool withTemplates, bool getProperty) const
+{
+	int flags = (bWithGlobal ? 0 : CONF_GET_NO_GLOBAL);
+	if (!withTemplates)
+		flags |= CONF_GET_NO_TEMPLS;
+	if (bNoExpand)
+		flags |= CONF_GET_NO_EXPAND;
+	if (getProperty)
+		flags |= CONF_GET_PROPERTY;
+
+	QString Value = SbieIniGet(m_Name, Setting, flags);
 	if (Value.isNull()) Value = Default;
 	return Value;
 }
 
-int CSbieIni::GetNum(const QString& Setting, int Default) const
+int CSbieIni::GetNum(const QString& Setting, int Default, bool bWithGlobal, bool withTemplates, bool getProperty) const
 {
-	QString StrValue = GetText(Setting);
+	QString StrValue = GetText(Setting, QString(), bWithGlobal, true, withTemplates, getProperty);
 	bool ok;
 	int Value = StrValue.toInt(&ok);
 	if (!ok) return Default;
 	return Value;
 }
 
-__int64 CSbieIni::GetNum64(const QString& Setting, __int64 Default) const
+__int64 CSbieIni::GetNum64(const QString& Setting, __int64 Default, bool bWithGlobal, bool withTemplates, bool getProperty) const
 {
-	QString StrValue = GetText(Setting);
+	QString StrValue = GetText(Setting, QString(), bWithGlobal, true, withTemplates, getProperty);
 	bool ok;
-	__int64 Value = StrValue.toULongLong(&ok);
+	__int64 Value = StrValue.toLongLong(&ok);
 	if (!ok) return Default;
 	return Value;
 }
 
-bool CSbieIni::GetBool(const QString& Setting, bool Default) const
+bool CSbieIni::GetBool(const QString& Setting, bool Default, bool bWithGlobal, bool withTemplates, bool getProperty) const
 {
-	QString StrValue = GetText(Setting);
-	if (StrValue.compare("y", Qt::CaseInsensitive) == 0)
-		return true;
-	if (StrValue.compare("n", Qt::CaseInsensitive) == 0)
-		return false;
+	QStringList Values;
+	if (getProperty)
+		Values << GetText(Setting, QString(), false, true, false, true); // when querying properties bWithGlobal and bWithTempaltes are ignored
+	else
+		Values = GetTextList(Setting, withTemplates, false, bWithGlobal);
+	foreach(const QString &StrValue, Values) {
+		if (StrValue.contains(","))
+			continue;
+		if (StrValue.compare("y", Qt::CaseInsensitive) == 0)
+			return true;
+		if (StrValue.compare("n", Qt::CaseInsensitive) == 0)
+			return false;
+	}
 	return Default;
 }
 
-QStringList CSbieIni::GetTextList(const QString &Setting, bool withTemplates, bool expand) const
+QStringList CSbieIni::GetTextList(const QString &Setting, bool withTemplates, bool bExpand, bool bWithGlobal) const
 {
 	QStringList TextList;
 
-	int flags = (m_Name.isEmpty() ? 0 : CONF_GET_NO_GLOBAL);
+	int flags = (bWithGlobal ? 0 : CONF_GET_NO_GLOBAL);
 	if (!withTemplates)
 		flags |= CONF_GET_NO_TEMPLS;
-	if (!expand)
+	if (!bExpand)
 		flags |= CONF_GET_NO_EXPAND;
 
 	for (int index = 0; ; index++)
 	{
-		QString Value = m_pAPI->SbieIniGet(m_Name, Setting, index | flags);
+		QString Value = SbieIniGet(m_Name, Setting, index | flags);
 		if (Value.isNull())
 			break;
 		TextList.append(Value);
 	}
 
 	return TextList;
+}
+
+QStringList CSbieIni::GetTextList(const QString &Setting, bool withTemplates, bool bExpand, bool bWithGlobal, qint32* pStatus) const
+{
+	quint32 flags = (bWithGlobal ? 0 : CONF_GET_NO_GLOBAL);
+	if (!withTemplates)
+		flags |= CONF_GET_NO_TEMPLS;
+	if (!bExpand)
+		flags |= CONF_GET_NO_EXPAND;
+	return ReadTextList(m_Name, Setting, flags, pStatus);
+}
+
+QStringList CSbieIni::ReadTextList(const QString& Section, const QString& Setting, quint32 Flags, qint32* pStatus) const
+{
+	QStringList Values;
+	qint32 Status = STATUS_SUCCESS;
+	// API_QUERY_CONF copies at most 64 UTF-16 code units of the section name.
+	if (Section.size() > 64)
+		Status = STATUS_NAME_TOO_LONG;
+	else {
+		for (quint32 Index = 0; ; ++Index) {
+			const QString Value = SbieIniGet(Section, Setting, Index | Flags, &Status);
+			if (Status == STATUS_RESOURCE_NAME_NOT_FOUND) {
+				Status = STATUS_SUCCESS;
+				break;
+			}
+			if (Status != STATUS_SUCCESS) {
+				Values.clear();
+				break;
+			}
+			Values.append(Value);
+		}
+	}
+	if (pStatus) *pStatus = Status;
+	return Values;
 }
 
 SB_STATUS CSbieIni::UpdateTextList(const QString &Setting, const QStringList& List, bool withTemplates)
@@ -127,17 +200,18 @@ SB_STATUS CSbieIni::UpdateTextList(const QString &Setting, const QStringList& Li
 		DelValue(Setting, Value);
 	// add new or changed settings
 	foreach(const QString& Value, NewSettings)
-		InsertText(Setting, Value);
+		AppendText(Setting, Value);
 	return SB_OK;
 }
 
 QStringList CSbieIni::GetTemplates() const
 {
 	QStringList Templates;
+	Templates.append("GlobalSettings");
 
 	for (int tmpl_index = 0; ; tmpl_index++)
 	{
-		QString TmplName = m_pAPI->SbieIniGet(m_Name, "Template", tmpl_index | CONF_GET_NO_TEMPLS);
+		QString TmplName = SbieIniGet(m_Name, "Template", tmpl_index | CONF_GET_NO_TEMPLS);
 		if (TmplName.isNull())
 			break;
 		Templates.append(TmplName);
@@ -152,7 +226,7 @@ QStringList CSbieIni::GetTextListTmpl(const QString &Setting, const QString& Tem
 
 	for (int index = 0; ; index++)
 	{
-		QString Value = m_pAPI->SbieIniGet("Template_" + Template, Setting, index | CONF_GET_NO_GLOBAL);
+		QString Value = SbieIniGet((Template != "GlobalSettings") ? "Template_" + Template : Template, Setting, index | CONF_GET_NO_GLOBAL | CONF_GET_NO_EXPAND);
 		if (Value.isNull())
 			break;
 		TextList.append(Value);
@@ -161,43 +235,97 @@ QStringList CSbieIni::GetTextListTmpl(const QString &Setting, const QString& Tem
 	return TextList;
 }
 
+QStringList CSbieIni::GetTextListTmpl(const QString &Setting, const QString& Template, qint32* pStatus) const
+{
+	// Match Conf_Merge_Template, which ignores template names of 119 or more code units.
+	if (Template.size() >= 119) {
+		if (pStatus) *pStatus = STATUS_SUCCESS;
+		return QStringList();
+	}
+	return ReadTextList("Template_" + Template,
+		Setting, CONF_GET_NO_GLOBAL | CONF_GET_NO_EXPAND, pStatus);
+}
+
 SB_STATUS CSbieIni::InsertText(const QString& Setting, const QString& Value)
 {
-	return m_pAPI->SbieIniSet(m_Name, Setting, Value, CSbieAPI::eIniInsert);
+	return SbieIniSet(m_Name, Setting, Value, eIniInsert, m_RefreshOnChange);
 }
 
 SB_STATUS CSbieIni::AppendText(const QString& Setting, const QString& Value)
 {
-	return m_pAPI->SbieIniSet(m_Name, Setting, Value, CSbieAPI::eIniAppend);
+	return SbieIniSet(m_Name, Setting, Value, eIniAppend, m_RefreshOnChange);
 }
 
 SB_STATUS CSbieIni::DelValue(const QString& Setting, const QString& Value)
 {
-	return m_pAPI->SbieIniSet(m_Name, Setting, Value, CSbieAPI::eIniDelete);
+	return SbieIniSet(m_Name, Setting, Value, eIniDelete, m_RefreshOnChange);
 }
 
-QList<QPair<QString, QString>> CSbieIni::GetIniSection(qint32* pStatus, bool withTemplates) const
+void CSbieIni::SetTextMap(const QString& Setting, const QMap<QString, QStringList> Map)
+{
+	QStringList Mapping;
+	foreach(const QString& Group, Map.keys())
+	{
+		if (Map[Group].isEmpty()) {
+			Mapping.append(Group + ":");
+			continue;
+		}
+
+		QString CurrentLine;
+		foreach(const QString & Name, Map[Group]) {
+			if (Setting.length() + 1 + Group.length() + 1 + CurrentLine.length() + 1 + Name.length() >= CONF_LINE_LEN) { // limit line length
+				Mapping.append(Group + ":" + CurrentLine);
+				CurrentLine.clear();
+			}
+			if (!CurrentLine.isEmpty()) CurrentLine.append(",");
+			CurrentLine.append(Name);
+		}
+		if(!CurrentLine.isEmpty())
+			Mapping.append(Group + ":" + CurrentLine);
+	}
+	DelValue(Setting);
+	foreach(const QString & Value, Mapping)
+		AppendText(Setting, Value);
+}
+
+QMap<QString, QStringList> CSbieIni::GetTextMap(const QString& Setting)
+{
+	QMap<QString, QStringList> Map;
+	foreach(const QString &CurrentLine, GetTextList(Setting, false)) {
+		int pos = CurrentLine.lastIndexOf(":");
+		QString Group = (pos == -1) ? "" : CurrentLine.left(pos);
+		QString Payload = CurrentLine.mid(pos + 1);
+
+		if (Payload.isEmpty()) {
+			if (!Map.contains(Group))
+				Map.insert(Group, QStringList());
+			continue;
+		}
+
+		Map[Group].append(Payload.split(",", Qt::SkipEmptyParts));
+	}
+	return Map;
+}
+
+QList<CSbieIni::SbieIniValue> CSbieIni::GetIniSection(qint32* pStatus, bool withTemplates, bool withGlobals, bool noExpand) const
 {
 	qint32 status = STATUS_SUCCESS;
 
-	int flags = CONF_GET_NO_EXPAND;
+	int uFlags = 0;
+	if (noExpand)
+		uFlags |= CONF_GET_NO_EXPAND;
+	if (!withGlobals)
+		uFlags |= CONF_GET_NO_GLOBAL;
 	if (!withTemplates)
-		flags |= CONF_GET_NO_TEMPLS;
+		uFlags |= CONF_GET_NO_TEMPLS;
 
-	QList<QPair<QString, QString>> Settings;
-	for (int setting_index = 0; ; setting_index++)
+	QSet<QString> Names;
+
+	if (withGlobals)
 	{
-		QString setting_name = m_pAPI->SbieIniGet(m_Name, "", setting_index | flags, &status);
-		if (status == STATUS_RESOURCE_NAME_NOT_FOUND) {
-			status = STATUS_SUCCESS;
-			break;
-		}
-		if (status != STATUS_SUCCESS)
-			break;
-
-		for (int value_index = 0; ; value_index++)
+		for (int Index = 0; ; Index++)
 		{
-			QString setting_value = m_pAPI->SbieIniGet(m_Name, setting_name, value_index | CONF_GET_NO_GLOBAL | flags, &status);
+			QString Name = SbieIniGet("GlobalSettings", "", Index | uFlags, &status);
 			if (status == STATUS_RESOURCE_NAME_NOT_FOUND) {
 				status = STATUS_SUCCESS;
 				break;
@@ -205,7 +333,38 @@ QList<QPair<QString, QString>> CSbieIni::GetIniSection(qint32* pStatus, bool wit
 			if (status != STATUS_SUCCESS)
 				break;
 
-			Settings.append(qMakePair(setting_name, setting_value));
+			Names.insert(Name);
+		}
+	}
+
+	for (int Index = 0; ; Index++)
+	{
+		QString Name = SbieIniGet(m_Name, "", Index | uFlags, &status);
+		if (status == STATUS_RESOURCE_NAME_NOT_FOUND) {
+			status = STATUS_SUCCESS;
+			break;
+		}
+		if (status != STATUS_SUCCESS)
+			break;
+
+		Names.insert(Name);
+	}
+
+	QList<CSbieIni::SbieIniValue> Settings;
+	foreach(const QString& Name, Names)
+	{
+		for (int Index = 0; ; Index++)
+		{
+			quint32 Type = 0;
+			QString setting_value = SbieIniGet(m_Name, Name, Index | uFlags, &status, &Type);
+			if (status == STATUS_RESOURCE_NAME_NOT_FOUND) {
+				status = STATUS_SUCCESS;
+				break;
+			}
+			if (status != STATUS_SUCCESS)
+				break;
+
+			Settings.append(SbieIniValue{ Name, Type, setting_value });
 		}
 
 		if (status != STATUS_SUCCESS)
@@ -216,7 +375,7 @@ QList<QPair<QString, QString>> CSbieIni::GetIniSection(qint32* pStatus, bool wit
 	return Settings;
 }
 
-SB_STATUS CSbieIni::RenameSection( const QString& NewName, bool deleteOld) // Note: deleteOld is used when duplicating a box
+SB_STATUS CSbieIni::RenameSection(const QString& NewName, bool deleteOld) // Note: deleteOld is used when duplicating a box
 {
 	qint32 status = STATUS_SUCCESS;
 
@@ -224,38 +383,37 @@ SB_STATUS CSbieIni::RenameSection( const QString& NewName, bool deleteOld) // No
 		return SB_ERR();
 	bool SameName = (bool)(NewName.compare(m_Name, Qt::CaseInsensitive) == 0);
 
-	// Get all Settigns
-	QList<QPair<QString, QString>> Settings = GetIniSection(&status);
-	if (status != STATUS_SUCCESS)
-		return SB_ERR(SB_FailedCopyConf, QVariantList() << m_Name << (quint32)status, status);
-
 	// check if such a box already exists
 	if (!SameName)
 	{
-		m_pAPI->SbieIniGet(NewName, "", CONF_GET_NO_EXPAND, &status);
+		SbieIniGet(NewName, "", CONF_GET_NO_EXPAND, &status);
 		if (status != STATUS_RESOURCE_NAME_NOT_FOUND)
 			return SB_ERR(SB_AlreadyExists, QVariantList() << NewName);
 	}
 
+	// Get raw section content to preserve comments and order (like Duplicate Box does)
+	QString RawSection = SbieIniGetEx(m_Name, "");
+	if (RawSection.isEmpty())
+		return SB_ERR(SB_FailedCopyConf, QVariantList() << m_Name << "Empty section");
+
+	SB_STATUS Status;
+
 	// if the name is the same we first delete than write, 
-	// else we first write and than delete, fro safety reasons
+	// else we first write and than delete, for safety reasons
 	if (deleteOld && SameName)
 		goto do_delete;
 
 do_write:
-	// Apply all Settigns
-	for (QList<QPair<QString, QString>>::iterator I = Settings.begin(); I != Settings.end(); ++I)
-	{
-		SB_STATUS Status = m_pAPI->SbieIniSet(NewName, I->first, I->second, CSbieAPI::eIniInsert);
-		if (Status.IsError())
-			return Status;
-	}
+	// Write the entire raw section to preserve comments and order
+	Status = SbieIniSet(NewName, "", RawSection, eIniUpdate, true);
+	if (Status.IsError())
+		return Status;
 
 do_delete:
-	// Selete ini section
+	// Delete ini section
 	if (deleteOld)
 	{
-		SB_STATUS Status = m_pAPI->SbieIniSet(m_Name, "*", "");
+		Status = SbieIniSet(m_Name, "*", "", eIniUpdate, true);
 		if (Status.IsError())
 			return SB_ERR(SB_DeleteFailed, QVariantList() << m_Name << (quint32)Status.GetStatus(), Status.GetStatus());
 		deleteOld = false;
@@ -264,10 +422,37 @@ do_delete:
 			goto do_write;
 	}
 
+	if (m_RefreshOnChange)
+		CommitIniChanges();
+
+	m_Name = NewName;
+
 	return SB_OK;
 }
 
 SB_STATUS CSbieIni::RemoveSection()
 {
-	return m_pAPI->SbieIniSet(m_Name, "*", "");
+	return SbieIniSet(m_Name, "*", "", eIniUpdate, m_RefreshOnChange);
+}
+
+void CSbieIni::CommitIniChanges()
+{
+	m_pAPI->CommitIniChanges();
+}
+
+SB_STATUS CSbieIni::SbieIniSet(const QString& Section, const QString& Setting, const QString& Value, ESetMode Mode, bool bRefresh)
+{
+	if(m_IsVirtual)
+		return m_pAPI->SbieIniSetDrv(Section, Setting, Value, Mode);
+	return m_pAPI->SbieIniSet(Section, Setting, Value, Mode, bRefresh);
+}
+
+QString CSbieIni::SbieIniGet(const QString& Section, const QString& Setting, quint32 Index, qint32* ErrCode, quint32* pType) const
+{
+	return m_pAPI->SbieIniGet(Section, Setting, Index, ErrCode, pType);
+}
+
+QString CSbieIni::SbieIniGetEx(const QString& Section, const QString& Setting) const
+{
+	return m_pAPI->SbieIniGetEx(Section, Setting);
 }

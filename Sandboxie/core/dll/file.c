@@ -1,6 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020-2021 David Xanatos, xanasoft.com
+ * Copyright 2020-2023 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -23,11 +23,14 @@
 #define NOGDI
 #include "dll.h"
 #include "obj.h"
+#include "handle.h"
 #include <stdio.h>
 #include <dbt.h>
 #include "core/svc/FileWire.h"
 #include "core/svc/InteractiveWire.h"
-
+#include "core/svc/UserWire.h"
+#include "debug.h"
+#include "trace.h"
 
 //---------------------------------------------------------------------------
 // Defines
@@ -58,6 +61,7 @@
 #define TYPE_READ_ONLY      FILE_RESERVE_OPFILTER
 #define TYPE_SYSTEM         FILE_OPEN_FOR_FREE_SPACE_QUERY
 #define TYPE_REPARSE_POINT  FILE_OPEN_REPARSE_POINT
+#define TYPE_EFS            FILE_ATTRIBUTE_ENCRYPTED
 
 
 #define OBJECT_ATTRIBUTES_ATTRIBUTES                            \
@@ -80,6 +84,7 @@
 #define FGN_REPARSED_CLOSED_PATH    0x0200
 #define FGN_REPARSED_WRITE_PATH     0x0400
 
+#define NO_RELOCATION               ((PUNICODE_STRING)-1)
 
 #ifndef  _WIN64
 #define WOW64_FS_REDIR
@@ -93,27 +98,31 @@
 
 struct _FILE_DRIVE;
 struct _FILE_LINK;
+struct _FILE_GUID;
 typedef struct _FILE_LINK FILE_LINK;
 typedef struct _FILE_DRIVE FILE_DRIVE;
+typedef struct _FILE_GUID FILE_GUID;
 
-
-typedef struct _FILE_SNAPSHOT {
-	WCHAR					ID[17];
-	ULONG					IDlen;
-	ULONG					ScramKey;
-	//WCHAR					Name[34];
-	struct _FILE_SNAPSHOT*	Parent;
-} FILE_SNAPSHOT, *PFILE_SNAPSHOT;
 
 
 //---------------------------------------------------------------------------
 // Functions
 //---------------------------------------------------------------------------
 
+static ULONG File_FindBoxPrefix(const WCHAR* Path);
 
-NTSTATUS File_GetName(
+NTSTATUS File_GetCopyPath(WCHAR *TruePath, WCHAR **OutCopyPath);
+
+NTSTATUS File_GetTruePath(WCHAR *CopyPath, WCHAR **OutTruePath);
+
+WCHAR* File_FindSnapshotPath(WCHAR* CopyPath);
+
+SBIEDLL_EXPORT NTSTATUS File_GetName(
     HANDLE RootDirectory, UNICODE_STRING *ObjectName,
     WCHAR **OutTruePath, WCHAR **OutCopyPath, ULONG *OutFlags);
+
+static WCHAR *File_TranslateDosToNtPath2(
+    const WCHAR *DosPath, ULONG DosPathLen);
 
 static WCHAR *File_GetName_TranslateSymlinks(
     THREAD_DATA *TlsData, const WCHAR *objname_buf, ULONG objname_len,
@@ -121,6 +130,37 @@ static WCHAR *File_GetName_TranslateSymlinks(
 
 static WCHAR *File_GetName_ExpandShortNames(
     THREAD_DATA *TlsData, WCHAR *Path);
+
+static BOOLEAN File_IsLikelyShortNameComponent(
+    const WCHAR *Component, ULONG ComponentLen);
+
+static BOOLEAN File_ShortNameFallbackCacheLookup(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath,
+    const WCHAR *ShortComponent,
+    ULONG ShortComponentLen,
+    PFILE_BOTH_DIRECTORY_INFORMATION info,
+    ULONG info_size,
+    NTSTATUS *CachedStatus);
+
+static void File_ShortNameFallbackCacheStore(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath,
+    const WCHAR *ShortComponent,
+    ULONG ShortComponentLen,
+    NTSTATUS status,
+    PFILE_BOTH_DIRECTORY_INFORMATION info,
+    ULONG info_size);
+
+static BOOLEAN File_ShortNameFallbackParentMissingLookup(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath);
+
+static void File_ShortNameFallbackParentMissingStore(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath);
+
+static BOOLEAN File_EnsureShortNameFallbackCacheLock(void);
 
 static BOOLEAN File_GetName_ConvertLinks(
     THREAD_DATA *TlsData, WCHAR **OutTruePath, BOOLEAN ConvertWow64Link);
@@ -139,13 +179,11 @@ static NTSTATUS File_GetName_FromFileId(
     OBJECT_ATTRIBUTES *ObjectAttributes,
     WCHAR **OutTruePath, WCHAR **OutCopyPath);
 
-static WCHAR* File_MakeSnapshotPath(FILE_SNAPSHOT* Cur_Snapshot, WCHAR* CopyPath);
-
-static BOOLEAN File_FindSnapshotPath(WCHAR** CopyPath);
-
 static ULONG File_MatchPath(const WCHAR *path, ULONG *FileFlags);
 
 static ULONG File_MatchPath2(const WCHAR *path, ULONG *FileFlags, BOOLEAN bCheckObjectExists, BOOLEAN bMonitorLog);
+
+static NTSTATUS File_AddCurrentUserToSD(PSECURITY_DESCRIPTOR *pSD);
 
 static NTSTATUS File_NtOpenFile(
     HANDLE *FileHandle,
@@ -181,6 +219,45 @@ static NTSTATUS File_NtCreateFileImpl(
     void *EaBuffer,
     ULONG EaLength);
 
+static NTSTATUS File_NtCreateTrueFile(
+    HANDLE *FileHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    IO_STATUS_BLOCK *IoStatusBlock,
+    LARGE_INTEGER *AllocationSize,
+    ULONG FileAttributes,
+    ULONG ShareAccess,
+    ULONG CreateDisposition,
+    ULONG CreateOptions,
+    void *EaBuffer,
+    ULONG EaLength);
+
+static NTSTATUS File_NtCreateCopyFile(
+    PHANDLE FileHandle,
+    ACCESS_MASK DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PIO_STATUS_BLOCK IoStatusBlock,
+    PLARGE_INTEGER AllocationSize,
+    ULONG FileAttributes,
+    ULONG ShareAccess,
+    ULONG CreateDisposition,
+    ULONG CreateOptions,
+    PVOID EaBuffer,
+    ULONG EaLength);
+
+static NTSTATUS File_NtCreateFileProxy(
+    HANDLE *FileHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    IO_STATUS_BLOCK *IoStatusBlock,
+    LARGE_INTEGER *AllocationSize,
+    ULONG FileAttributes,
+    ULONG ShareAccess,
+    ULONG CreateDisposition,
+    ULONG CreateOptions,
+    void *EaBuffer,
+    ULONG EaLength);
+
 static NTSTATUS File_CheckCreateParameters(
     ACCESS_MASK DesiredAccess, ULONG CreateDisposition,
     ULONG CreateOptions, ULONG FileType);
@@ -193,16 +270,16 @@ static BOOLEAN File_CheckDeletedParent(WCHAR *CopyPath);
 
 static NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath);
 
-static NTSTATUS File_CreatePath_2(
-    HANDLE *handle, OBJECT_ATTRIBUTES *objattrs,
-    IO_STATUS_BLOCK *IoStatusBlock, ULONG FileAttributes);
-
 static NTSTATUS File_MigrateFile(
     const WCHAR *TruePath, const WCHAR *CopyPath,
     BOOLEAN IsWritePath, BOOLEAN WithContents);
 
-static const BOOLEAN File_MigrateFile_ManualBypass(
-    const WCHAR *TruePath, ULONGLONG file_size);
+static BOOLEAN File_RefreshNewerCopy(
+    const WCHAR *TruePath, const WCHAR *CopyPath);
+
+static NTSTATUS File_MigrateJunction(
+    const WCHAR *TruePath, const WCHAR *CopyPath,
+    BOOLEAN IsWritePath);
 
 static NTSTATUS File_CopyShortName(
     const WCHAR *TruePath, const WCHAR *CopyPath);
@@ -231,12 +308,27 @@ static NTSTATUS File_NtQueryFullAttributesFileImpl(
     OBJECT_ATTRIBUTES *ObjectAttributes,
     FILE_NETWORK_OPEN_INFORMATION *FileInformation);
 
+static BOOLEAN File_InfoClassHasFileId(
+    FILE_INFORMATION_CLASS FileInformationClass);
+
+static void File_ScrambleFileIdInfo(
+    void *FileInformation, ULONG Length,
+    FILE_INFORMATION_CLASS FileInformationClass);
+
 static NTSTATUS File_NtQueryInformationFile(
     HANDLE FileHandle,
     IO_STATUS_BLOCK *IoStatusBlock,
     void *FileInformation,
     ULONG Length,
     FILE_INFORMATION_CLASS FileInformationClass);
+
+static NTSTATUS File_NtQueryInformationByName(
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PIO_STATUS_BLOCK IoStatusBlock,
+    PVOID FileInformation,
+    ULONG Length,
+    FILE_INFORMATION_CLASS FileInformationClass
+);
 
 static ULONG File_GetFinalPathNameByHandleW(
     HANDLE hFile, WCHAR *lpszFilePath, ULONG cchFilePath, ULONG dwFlags);
@@ -258,7 +350,7 @@ static NTSTATUS File_SetAttributes(
     HANDLE FileHandle, const WCHAR *CopyPath,
     FILE_BASIC_INFORMATION *Information);
 
-static NTSTATUS File_SetDisposition(
+NTSTATUS File_SetDisposition(
     HANDLE FileHandle, IO_STATUS_BLOCK *IoStatusBlock,
     void *FileInformation, ULONG Length, FILE_INFORMATION_CLASS FileInformationClass);
 
@@ -266,38 +358,46 @@ static NTSTATUS File_NtDeleteFile(OBJECT_ATTRIBUTES *ObjectAttributes);
 
 static NTSTATUS File_NtDeleteFileImpl(OBJECT_ATTRIBUTES *ObjectAttributes);
 
+static WCHAR *File_ConcatPath2(
+    const WCHAR *Path1, ULONG Path1Len, const WCHAR *Path2, ULONG Path2Len);
+
+static WCHAR* File_CanonizePath(
+    const wchar_t* absolute_path, ULONG abs_path_len, const wchar_t* relative_path, ULONG rel_path_len);
+
+static NTSTATUS File_OpenForRenameFile(
+    HANDLE* pSourceHandle, const WCHAR *TruePath);
+
 static NTSTATUS File_RenameFile(
-    HANDLE FileHandle, FILE_RENAME_INFORMATION *info);
+    HANDLE FileHandle, void *info, BOOLEAN LinkOp);
 
 static BOOLEAN File_RecordRecover(HANDLE FileHandle, const WCHAR *TruePath);
 
 static NTSTATUS File_SetReparsePoint(
-    HANDLE FileHandle, UCHAR *Data, ULONG DataLen);
+    HANDLE FileHandle, PREPARSE_DATA_BUFFER Data, ULONG DataLen);
 
-static void File_ScrambleShortName(WCHAR* ShortName, CCHAR* ShortNameLength, ULONG ScramKey);
-
-static void File_UnScrambleShortName(WCHAR* ShortName, ULONG ScramKey);
+NTSTATUS File_GetFileName(HANDLE FileHandle, ULONG NameLen, WCHAR *NameBuf);
 
 //---------------------------------------------------------------------------
 
 
 static P_NtOpenFile                 __sys_NtOpenFile                = NULL;
-static P_NtCreateFile               __sys_NtCreateFile              = NULL;
+       P_NtCreateFile               __sys_NtCreateFile              = NULL;
 static P_NtQueryAttributesFile      __sys_NtQueryAttributesFile     = NULL;
 static P_NtQueryFullAttributesFile  __sys_NtQueryFullAttributesFile = NULL;
 static P_NtQueryInformationFile     __sys_NtQueryInformationFile    = NULL;
-static P_GetFinalPathNameByHandle   __sys_GetFinalPathNameByHandleW = NULL;
-static P_NtQueryDirectoryFile       __sys_NtQueryDirectoryFile      = NULL;
+static P_NtQueryInformationByName   __sys_NtQueryInformationByName  = NULL;
+       P_GetFinalPathNameByHandle   __sys_GetFinalPathNameByHandleW = NULL;
+       P_NtQueryDirectoryFile       __sys_NtQueryDirectoryFile      = NULL;
 static P_NtQueryDirectoryFileEx     __sys_NtQueryDirectoryFileEx    = NULL;
 static P_NtSetInformationFile       __sys_NtSetInformationFile      = NULL;
 static P_NtDeleteFile               __sys_NtDeleteFile              = NULL;
-static P_NtClose                    __sys_NtClose                   = NULL;
+       P_NtClose                    __sys_NtClose                   = NULL;
 static P_NtCreateNamedPipeFile      __sys_NtCreateNamedPipeFile     = NULL;
 static P_NtCreateMailslotFile       __sys_NtCreateMailslotFile      = NULL;
 static P_NtReadFile                 __sys_NtReadFile                = NULL;
 static P_NtWriteFile                __sys_NtWriteFile               = NULL;
 static P_NtFsControlFile            __sys_NtFsControlFile           = NULL;
-static P_NtDeviceIoControlFile      __sys_NtDeviceIoControlFile     = NULL;
+       P_NtDeviceIoControlFile      __sys_NtDeviceIoControlFile     = NULL;
 static P_RtlGetCurrentDirectory_U   __sys_RtlGetCurrentDirectory_U  = NULL;
 static P_RtlSetCurrentDirectory_U   __sys_RtlSetCurrentDirectory_U  = NULL;
 static P_RtlGetFullPathName_U       __sys_RtlGetFullPathName_U      = NULL;
@@ -331,13 +431,33 @@ static const ULONG File_MupLen = 12;
 
        const WCHAR *File_BQQB = L"\\??\\";
 
+static const ULONG _DeviceLen = 8;
+static const WCHAR *_Share = L"\\share\\";
+static const ULONG _ShareLen = 7;
+static const WCHAR *_Drive = L"\\drive\\";
+static const ULONG _DriveLen = 7;
+
+static const WCHAR *_User = L"\\user";
+static const ULONG _UserLen = 5;
+static const WCHAR *_UserAll = L"\\user\\all";
+static const ULONG _UserAllLen = 9;
+static const WCHAR *_UserCurrent = L"\\user\\current";
+static const ULONG _UserCurrentLen = 13;
+static const WCHAR *_UserPublic = L"\\user\\public";
+static const ULONG _UserPublicLen = 12;
+
 #ifdef WOW64_FS_REDIR
+static WCHAR *File_Wow64System32 = NULL;
+static ULONG  File_Wow64System32Len = 0;
 static WCHAR *File_Wow64SysNative = NULL;
 static ULONG  File_Wow64SysNativeLen = 0;
 static FILE_LINK *File_Wow64FileLink = NULL;
 static void *File_Wow64DisableWow64FsRedirection = NULL;
 static void *File_Wow64RevertWow64FsRedirection = NULL;
 #endif WOW64_FS_REDIR
+
+//static WCHAR *File_SysVolume = NULL;
+//static ULONG File_SysVolumeLen = 0;
 
 static WCHAR *File_AllUsers = NULL;
 static ULONG File_AllUsersLen = 0;
@@ -348,19 +468,43 @@ static ULONG File_CurrentUserLen = 0;
 static WCHAR *File_PublicUser = NULL;
 static ULONG File_PublicUserLen = 0;
 
-static WCHAR *File_HomeNtPath = NULL;
-static ULONG File_HomeNtPathLen = 0;
-
 static BOOLEAN File_DriveAddSN = FALSE;
+static BOOLEAN File_UseVolumeGuid = FALSE;
 
-static BOOLEAN File_Windows2000 = FALSE;
+BOOLEAN File_Delete_v2 = FALSE;
 
 static WCHAR *File_AltBoxPath = NULL;
 static ULONG File_AltBoxPathLen = 0;
 
+#define FILE_SHORTNAME_FALLBACK_CACHE_SIZE   32
+#define FILE_SHORTNAME_CACHE_PARENT_MAX      MAX_PATH
 
-static FILE_SNAPSHOT *File_Snapshot = NULL;
-static ULONG File_Snapshot_Count = 0;
+typedef struct _FILE_SHORTNAME_FALLBACK_CACHE_ENTRY {
+    ULONG_PTR SnapshotKey;
+    WCHAR ParentPath[FILE_SHORTNAME_CACHE_PARENT_MAX + 1];
+    WCHAR ShortComponent[13];
+    WCHAR LongName[FILE_SHORTNAME_CACHE_PARENT_MAX + 1];
+    NTSTATUS Status;
+    BOOLEAN Valid;
+} FILE_SHORTNAME_FALLBACK_CACHE_ENTRY;
+
+typedef struct _FILE_SHORTNAME_PARENT_MISSING_CACHE_ENTRY {
+    ULONG_PTR SnapshotKey;
+    WCHAR ParentPath[FILE_SHORTNAME_CACHE_PARENT_MAX + 1];
+    BOOLEAN Valid;
+} FILE_SHORTNAME_PARENT_MISSING_CACHE_ENTRY;
+
+static FILE_SHORTNAME_FALLBACK_CACHE_ENTRY
+    File_ShortNameFallbackCache[FILE_SHORTNAME_FALLBACK_CACHE_SIZE];
+static volatile LONG File_ShortNameFallbackCacheNext = 0;
+
+static FILE_SHORTNAME_PARENT_MISSING_CACHE_ENTRY
+    File_ShortNameFallbackParentMissingCache[FILE_SHORTNAME_FALLBACK_CACHE_SIZE];
+static volatile LONG File_ShortNameFallbackParentMissingCacheNext = 0;
+
+static CRITICAL_SECTION *File_ShortNameFallbackCache_CritSec = NULL;
+
+BOOLEAN Dll_UseChromeSecurePreferencesHack = FALSE;
 
 
 //---------------------------------------------------------------------------
@@ -371,10 +515,543 @@ static ULONG File_Snapshot_Count = 0;
 #include <winioctl.h>
 #include "file_link.c"
 #include "file_pipe.c"
+#include "file_del.c"
+#include "file_snapshots.c"
 #include "file_dir.c"
+#include "file_recovery.c"
 #include "file_misc.c"
 #include "file_copy.c"
 #include "file_init.c"
+
+
+//---------------------------------------------------------------------------
+// File_FindBoxPrefix
+//---------------------------------------------------------------------------
+
+
+_FX ULONG File_FindBoxPrefix(const WCHAR* Path)
+{
+    ULONG length = wcslen(Path);
+
+    struct {
+        const WCHAR* Path;
+        ULONG PathLen;
+    } BoxFilePaths[3] = {
+        Dll_BoxFilePath, Dll_BoxFilePathLen,
+        Dll_BoxFileRawPath, Dll_BoxFileRawPathLen,
+        File_AltBoxPath, File_AltBoxPathLen // ToDo: deprecated, remove - raw path is more reliable and covers all cases
+    }, *Dll_BoxFile;
+
+    for (int i = 0; i < ARRAYSIZE(BoxFilePaths); i++) {
+
+        Dll_BoxFile = &BoxFilePaths[i];
+        if (!Dll_BoxFile->Path)
+            continue;
+    
+        if (length >= Dll_BoxFile->PathLen &&
+                0 == Dll_NlsStrCmp(
+                    Path, Dll_BoxFile->Path, Dll_BoxFile->PathLen))
+        {
+            //if (Prefix) *Prefix = Dll_BoxFile->Path;
+            return Dll_BoxFile->PathLen;
+        }
+    }
+
+	return 0;
+}
+
+
+//---------------------------------------------------------------------------
+// File_GetCopyPathImpl
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_GetCopyPathImpl(WCHAR* TruePath, WCHAR **OutCopyPath, ULONG *OutFlags, WCHAR* snapshot_id, BOOLEAN have_trailing_backslash, BOOLEAN* p_add_trailing_backslash)
+{
+    THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+
+    ULONG length;
+    ULONGLONG name_len;
+    WCHAR* name;
+    const FILE_DRIVE *drive;
+    const FILE_GUID* guid;
+    ULONG PrefixLength;
+    
+    name_len = wcslen(TruePath);
+    length = (ULONG)name_len;
+
+    // Keep the full input plus the longest replacement prefix (a volume GUID).
+    name_len += (ULONGLONG)Dll_BoxFilePathLen + _DriveLen + 38 + 1;
+    if (snapshot_id && *snapshot_id)
+        name_len += (ULONGLONG)File_Snapshot_PrefixLen + wcslen(snapshot_id) + 1;
+
+    // The allocator takes bytes and adds padding before rounding to a page.
+    if (name_len > ((ULONG)-1 - 64 - (PAGE_SIZE - 1)) / sizeof(WCHAR))
+        return STATUS_NAME_TOO_LONG;
+
+    name = Dll_GetTlsNameBuffer(
+                TlsData, COPY_NAME_BUFFER, (ULONG)(name_len * sizeof(WCHAR)));
+
+    *OutCopyPath = name;
+
+    wmemcpy(name, Dll_BoxFilePath, Dll_BoxFilePathLen);
+    name += Dll_BoxFilePathLen;
+
+    //
+    // if we requested real paths, re add the snapshot prefix
+    //
+
+    if (snapshot_id && *snapshot_id) {
+
+        *name++ = L'\\';
+        wmemcpy(name, File_Snapshot_Prefix, File_Snapshot_PrefixLen);
+        name += File_Snapshot_PrefixLen;
+        ULONG len = wcslen(snapshot_id);
+        wmemcpy(name, snapshot_id, len);
+        name += len;
+    }
+
+
+    //
+    // if the true path points to a remote share or mapped drive,
+    // convert that to box the portable form "\share\computer\folder"
+    //
+
+    PrefixLength = 0;
+    if (length >= File_RedirectorLen && _wcsnicmp(TruePath, File_Redirector, File_RedirectorLen) == 0)
+        PrefixLength = File_RedirectorLen;
+    else if (length >= File_DfsClientRedirLen && _wcsnicmp(TruePath, File_DfsClientRedir, File_DfsClientRedirLen) == 0)
+        PrefixLength = File_DfsClientRedirLen;
+    else if (length >= File_HgfsRedirLen && _wcsnicmp(TruePath, File_HgfsRedir, File_HgfsRedirLen) == 0)
+        PrefixLength = File_HgfsRedirLen;
+    else if (length >= File_MupRedirLen && _wcsnicmp(TruePath, File_MupRedir, File_MupRedirLen) == 0)
+        PrefixLength = File_MupRedirLen;
+
+    if (PrefixLength) {
+
+        WCHAR *ptr = TruePath + PrefixLength;
+        if (*ptr == L';') {
+            ptr = wcschr(ptr, L'\\');
+            if (! ptr)
+                return STATUS_BAD_INITIAL_PC;
+            ++ptr;
+        }
+
+        wmemcpy(name, _Share, _ShareLen);
+        name += _ShareLen;
+
+        length = wcslen(ptr);
+        wmemcpy(name, ptr, length);
+
+        if (OutFlags)
+            *OutFlags |= FGN_NETWORK_SHARE;
+
+    // does this next section really need to be different than above?
+    } else if (length >= File_MupLen &&
+        _wcsnicmp(TruePath, File_Mup, File_MupLen) == 0) {
+
+        WCHAR *ptr = TruePath + File_MupLen;
+        if (*ptr == L';')   // like \Device\Mup\;RdpDr;:2\...
+            return STATUS_BAD_INITIAL_PC;
+        ptr = wcschr(ptr, L'\\');
+        if (File_IsPipeSuffix(ptr))
+            return STATUS_BAD_INITIAL_PC;
+
+        wmemcpy(name, _Share, _ShareLen);
+        name += _ShareLen;
+
+        length -= File_MupLen;
+        wmemcpy(name, TruePath + File_MupLen, length);
+
+        if (OutFlags)
+            *OutFlags |= FGN_NETWORK_SHARE;
+    }
+
+    //
+    // if the true path begins with the full path to the home folder
+    // for the AllUsers or for the current user, then we translate
+    // the copy path to the box portable form "\user\all" or
+    // "\user\current", respectively
+    //
+
+    else if (File_AllUsersLen && length >= File_AllUsersLen &&
+                0 == Dll_NlsStrCmp(
+                        TruePath, File_AllUsers, File_AllUsersLen))
+    {
+        wmemcpy(name, _UserAll, _UserAllLen);
+        name += _UserAllLen;
+
+        length -= File_AllUsersLen;
+        wmemcpy(name, TruePath + File_AllUsersLen, length);
+
+    }
+
+    else if (File_CurrentUserLen && length >= File_CurrentUserLen &&
+                0 == Dll_NlsStrCmp(
+                        TruePath, File_CurrentUser, File_CurrentUserLen))
+    {
+        wmemcpy(name, _UserCurrent, _UserCurrentLen);
+        name += _UserCurrentLen;
+
+        length -= File_CurrentUserLen;
+        wmemcpy(name, TruePath + File_CurrentUserLen, length);
+
+    }
+
+    else if (File_PublicUserLen && length >= File_PublicUserLen &&
+                0 == Dll_NlsStrCmp(
+                        TruePath, File_PublicUser, File_PublicUserLen))
+    {
+        wmemcpy(name, _UserPublic, _UserPublicLen);
+        name += _UserPublicLen;
+
+        length -= File_PublicUserLen;
+        wmemcpy(name, TruePath + File_PublicUserLen, length);
+    }
+
+    //
+    // otherwise, if the true path begins with the NT path for one of
+    // the known DosDevices drives, then translate to the box portable
+    // form "\drive\x"
+    //
+
+    else {
+
+        ULONG drive_len;
+
+        guid = NULL;
+        drive = File_GetDriveForPath(TruePath, length);
+        if (drive)
+            drive_len = drive->len;
+        else
+            drive = File_GetDriveForUncPath(TruePath, length, &drive_len);
+        if (!drive && File_UseVolumeGuid)
+            guid = File_GetGuidForPath(TruePath, length);
+
+        if (drive || guid) {
+
+            WCHAR drive_letter = 0;
+            WCHAR sn[10] = { 0 };
+            WCHAR drive_guid[38 + 1];
+
+            if (drive) {
+                drive_letter = drive->letter;
+                wcscpy(sn, drive->sn);
+            }
+            else { // if guid
+                wcscpy(drive_guid, guid->guid);
+                drive_len = guid->len;
+            }
+
+            LeaveCriticalSection(File_DrivesAndLinks_CritSec);
+
+            wmemcpy(name, _Drive, _DriveLen);
+            name += _DriveLen;
+            if (drive_letter) {
+
+                *name = drive_letter;
+                ++name;
+                
+                if (File_DriveAddSN && *sn) {
+
+                    *name = L'~';
+                    ++name;
+                    wcscpy(name, sn);
+                    name += 9;
+                }
+
+                *name = L'\0';
+            }
+            else { // if guid
+
+                wcscpy(name, drive_guid);
+                name += wcslen(drive_guid); // = 38
+            }
+
+            if (length == drive_len) {
+
+                //
+                // in the special case of a request to open the
+                // volume device itself, rather than any file within
+                // the device, we return a special status code
+                //
+
+                if (! have_trailing_backslash)
+                    return STATUS_BAD_INITIAL_PC;
+
+                //
+                // otherwise, caller must want to open the root
+                // directory of the device, so remember to add the
+                // trailing backslash before we're done
+                //
+
+                if (p_add_trailing_backslash) *p_add_trailing_backslash = TRUE;
+            }
+
+            length -= drive_len;
+            wmemcpy(name, TruePath + drive_len, length);
+
+        } else {
+
+            //
+            // if we couldn't find any matching logical drive, then
+            // we return STATUS_BAD_INITIAL_PC so this DLL does not
+            // try any further sandboxing.  (But the driver will still
+            // block any attempt to access disk devices.)
+            //
+
+            return STATUS_BAD_INITIAL_PC;
+        }
+    }
+
+    //
+    // null-terminate the copy path, and add the missing trailing
+    // backslash to the true path, if there was one
+    //
+
+    name += length;
+    *name = L'\0';
+
+    return STATUS_SUCCESS;
+}
+
+
+//---------------------------------------------------------------------------
+// File_GetCopyPath
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_GetCopyPath(WCHAR* TruePath, WCHAR **OutCopyPath)
+{
+    return File_GetCopyPathImpl(TruePath, OutCopyPath, NULL, NULL, FALSE, NULL);
+}
+
+
+//---------------------------------------------------------------------------
+// File_GetTruePathImpl
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_GetTruePathImpl(ULONG length, WCHAR **OutTruePath, ULONG *OutFlags, BOOLEAN* p_is_boxed_path, BOOLEAN no_relocation, WCHAR* snapshot_id, BOOLEAN* p_convert_links_again)
+{
+    THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+
+    ULONG prefixLen = 0;
+    WCHAR* name;
+    const FILE_DRIVE *drive;
+    const FILE_GUID* guid;
+
+check_sandbox_prefix:
+
+    prefixLen = File_FindBoxPrefix(*OutTruePath);
+    if (prefixLen) {
+
+        *OutTruePath += prefixLen;
+        length -= prefixLen;
+
+        if (! length) {
+            //
+            // caller specified just the sandbox prefix
+            //
+            *OutTruePath = NULL;
+            return STATUS_BAD_INITIAL_PC;
+        }
+
+        if (OutFlags)
+            *OutFlags |= FGN_IS_BOXED_PATH;
+        *p_is_boxed_path = TRUE;
+    }
+     
+	//
+	// If its a sandboxed file, check if its in the current image or in a snapshot
+	// If its in a snapshot remove the snapshot prefix
+	//
+
+	if (p_is_boxed_path) {
+		if (length >= 10 && 0 == Dll_NlsStrCmp(*OutTruePath + 1, File_Snapshot_Prefix, File_Snapshot_PrefixLen))
+		{
+			WCHAR* path = wcschr(*OutTruePath + 1 + File_Snapshot_PrefixLen, L'\\');
+			if (path == NULL) {
+				//
+				// caller specified just the sandbox snapshot prefix, or the path is to long
+				//
+                *OutTruePath = NULL;
+				return STATUS_BAD_INITIAL_PC;
+			}
+
+            if (no_relocation) {
+                ULONG len = (ULONG)(path - (*OutTruePath + 1 + File_Snapshot_PrefixLen));
+                if (len < FILE_MAX_SNAPSHOT_ID) {
+                    wmemcpy(snapshot_id, *OutTruePath + 1 + File_Snapshot_PrefixLen, len);
+                    snapshot_id[len] = L'\0';
+                }
+            }
+
+			length -= (ULONG)(path - *OutTruePath);
+			*OutTruePath = path;
+		}
+	}
+
+    //
+    // the true path may now begin with "\drive\x", for instance,
+    // if the process specified a RootDirectory handle that leads
+    // inside the box.  we have to change this box convention to
+    // full NT path of the drive letter.  a later section of code
+    // will change it back to \drive\x for the copy path.
+    //
+    // note that we temporarily use the COPY_NAME_BUFFER here, but
+    // that's ok because it hasn't been initialized yet
+    //
+
+    if (length >= (_DriveLen - 1) &&
+        _wcsnicmp(*OutTruePath, _Drive, _DriveLen - 1) == 0)
+    {
+        name = (*OutTruePath);
+
+        drive = NULL;
+        guid = NULL;
+        if (name[_DriveLen - 1] == L'\\') {
+            if (name[_DriveLen] == L'{' && File_UseVolumeGuid)
+                guid = File_GetLinkForGuid(&name[_DriveLen]);
+            else
+                drive = File_GetDriveForLetter(name[_DriveLen]);
+        }
+            
+
+        if (drive) {
+
+            ULONG len = _DriveLen + 1; /* drive letter */
+
+            // skip any suffix after the drive letter
+            if (File_DriveAddSN) {
+                WCHAR* ptr = wcschr(*OutTruePath + _DriveLen + 1, L'\\');
+                if (!ptr) ptr = wcschr(*OutTruePath + _DriveLen + 1, L'\0');
+                len = (ULONG)(ptr - *OutTruePath);
+            }
+
+            File_GetName_FixTruePrefix(TlsData,
+                OutTruePath, &length, len,
+                drive->path, drive->len);
+        }
+        else if (guid) {
+
+            ULONG len = _DriveLen + 38; /* drive guid*/
+
+            File_GetName_FixTruePrefix(TlsData,
+                OutTruePath, &length, len,
+                guid->path, guid->len);
+        }
+        else {
+
+            //
+            // caller specified invalid path for \sandbox\drive\x
+            //
+            *OutTruePath = NULL;
+            return STATUS_BAD_INITIAL_PC;
+        }
+
+        if (p_convert_links_again) *p_convert_links_again = TRUE;
+
+        LeaveCriticalSection(File_DrivesAndLinks_CritSec);
+
+        goto check_sandbox_prefix;
+    }
+
+    //
+    // alternatively, the true path may begin with "\user\all" which,
+    // is a box convention for the AllUsers home folder.  or, with
+    // "\user\current", which is a box convention for the home folder
+    // of the current user.  both cases must be translated similarly
+    // to the "\drive\x" case above.
+    //
+    // note that we temporarily use the COPY_NAME_BUFFER here, but
+    // that's ok because it hasn't been initialized yet
+    //
+
+    else if (length >= _UserLen &&
+                _wcsnicmp(*OutTruePath, _User, _UserLen) == 0) {
+
+        if (File_AllUsersLen && length >= _UserAllLen &&
+               _wcsnicmp(*OutTruePath, _UserAll, _UserAllLen) == 0) {
+
+            File_GetName_FixTruePrefix(TlsData,
+                OutTruePath, &length, _UserAllLen,
+                File_AllUsers, File_AllUsersLen);
+
+        } else if (File_CurrentUserLen &&
+                    length >= _UserCurrentLen && _wcsnicmp(
+                        *OutTruePath, _UserCurrent, _UserCurrentLen) == 0) {
+
+            File_GetName_FixTruePrefix(TlsData,
+                OutTruePath, &length, _UserCurrentLen,
+                File_CurrentUser, File_CurrentUserLen);
+
+        } else if (File_PublicUserLen &&
+                    length >= _UserPublicLen && _wcsnicmp(
+                        *OutTruePath, _UserPublic, _UserPublicLen) == 0) {
+
+            File_GetName_FixTruePrefix(TlsData,
+                OutTruePath, &length, _UserPublicLen,
+                File_PublicUser, File_PublicUserLen);
+
+        } else {
+
+            //
+            // the path is "...\box\user..." but not for user\current or
+            // user\all, so restore the sandbox prefix and return special
+            // status for read-only access
+            //
+
+            name = Dll_GetTlsNameBuffer(
+                        TlsData, TRUE_NAME_BUFFER,
+                        (Dll_BoxFilePathLen + length + 1) * sizeof(WCHAR));
+
+            wmemmove(name + Dll_BoxFilePathLen, *OutTruePath, length + 1);
+            wmemcpy(name, Dll_BoxFilePath, Dll_BoxFilePathLen);
+
+            *OutTruePath = name;
+
+            return STATUS_BAD_INITIAL_PC;
+        }
+
+        if (p_convert_links_again) *p_convert_links_again = TRUE;
+    }
+
+    //
+    // alternatively, the true path may begin with "\share\..." which,
+    // is a box convention for remote shares.  in this case it has to
+    // be translated similarly to the "\drive\x" case above.
+    //
+
+    else if (length >= _ShareLen  &&
+             _wcsnicmp(*OutTruePath, _Share, _ShareLen) == 0) {
+
+        File_GetName_FixTruePrefix(TlsData,
+            OutTruePath, &length, _ShareLen,
+            File_Mup, File_MupLen);
+
+        if (p_convert_links_again) *p_convert_links_again = TRUE;
+    }
+
+    return STATUS_SUCCESS;
+}
+
+
+//---------------------------------------------------------------------------
+// File_GetTruePath
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_GetTruePath(WCHAR *CopyPath, WCHAR **OutTruePath)
+{
+    ULONG length = wcslen(CopyPath);
+    BOOLEAN is_boxed_path = FALSE;
+    *OutTruePath = CopyPath;
+    NTSTATUS status = File_GetTruePathImpl(length, OutTruePath, NULL, &is_boxed_path, FALSE, NULL, NULL);
+    if (NT_SUCCESS(status) && !is_boxed_path)
+        return STATUS_BAD_INITIAL_STACK; // indicate with this error code that the path provided was already the true path
+    return status;
+}
 
 
 //---------------------------------------------------------------------------
@@ -385,22 +1062,7 @@ static ULONG File_Snapshot_Count = 0;
 _FX NTSTATUS File_GetName(
     HANDLE RootDirectory, UNICODE_STRING *ObjectName,
     WCHAR **OutTruePath, WCHAR **OutCopyPath, ULONG *OutFlags)
-{
-    static const ULONG _DeviceLen = 8;
-    static const WCHAR *_Share = L"\\share\\";
-    static const ULONG _ShareLen = 7;
-    static const WCHAR *_Drive = L"\\drive\\";
-    static const ULONG _DriveLen = 7;
-
-    static const WCHAR *_User = L"\\user";
-    static const ULONG _UserLen = 5;
-    static const WCHAR *_UserAll = L"\\user\\all";
-    static const ULONG _UserAllLen = 9;
-    static const WCHAR *_UserCurrent = L"\\user\\current";
-    static const ULONG _UserCurrentLen = 13;
-    static const WCHAR *_UserPublic = L"\\user\\public";
-    static const ULONG _UserPublicLen = 12;
-	
+{	
     THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
 
     NTSTATUS status;
@@ -409,24 +1071,30 @@ _FX NTSTATUS File_GetName(
     ULONG objname_len;
     WCHAR *objname_buf;
     const FILE_DRIVE *drive;
+    const FILE_GUID* guid;
     BOOLEAN have_trailing_backslash, add_trailing_backslash;
     BOOLEAN have_tilde;
     BOOLEAN convert_links_again;
     BOOLEAN is_boxed_path;
-    BOOLEAN free_true_path;
-    ULONG PrefixLength;
 
 #ifdef WOW64_FS_REDIR
     BOOLEAN convert_wow64_link = (File_Wow64FileLink) ? TRUE : FALSE;
 #else
     const BOOLEAN convert_wow64_link = FALSE;
 #endif WOW64_FS_REDIR
-
+    BOOLEAN no_relocation = FALSE;
+    WCHAR snapshot_id[FILE_MAX_SNAPSHOT_ID];
+    snapshot_id[0] = L'\0';
 
     *OutTruePath = NULL;
     *OutCopyPath = NULL;
     if (OutFlags)
         *OutFlags = 0;
+
+    if (ObjectName == NO_RELOCATION) {
+        no_relocation = TRUE;
+        ObjectName = NULL;
+    }
 
     if (ObjectName) {
         objname_len = ObjectName->Length & ~1;
@@ -437,8 +1105,7 @@ _FX NTSTATUS File_GetName(
     }
 
     drive = NULL;
-
-    free_true_path = FALSE;
+    guid = NULL;
 
     //
     // if a root handle is specified, we query the full name of the
@@ -447,7 +1114,7 @@ _FX NTSTATUS File_GetName(
 
     if (RootDirectory) {
 
-        UNICODE_STRING *uni;
+        UNICODE_STRING *uni = NULL;
 
         length = 256;
         name = Dll_GetTlsNameBuffer(
@@ -507,6 +1174,35 @@ _FX NTSTATUS File_GetName(
                 && (name[sys32len] == L'\\' || name[sys32len] == L'\0')) {
 
                 convert_wow64_link = FALSE;
+            }
+
+            else {
+
+                //
+                // if the file/directory is located in the sandbox, we still need to check the path
+                //
+
+                ULONG prefixLen = File_FindBoxPrefix(name);
+                if (prefixLen != 0) {
+
+                    name += prefixLen;
+                    length -= prefixLen;
+
+		            if (length >= 10 && 0 == Dll_NlsStrCmp(name + 1, File_Snapshot_Prefix, File_Snapshot_PrefixLen)) {
+			            WCHAR* ptr = wcschr(name + 1 + File_Snapshot_PrefixLen, L'\\');
+                        if (ptr) {
+                            length -= (ULONG)(ptr - name);
+                            name = ptr;
+                        }
+		            }
+
+                    if(length >= File_Wow64System32Len
+                        && _wcsnicmp(name, File_Wow64System32, File_Wow64System32Len) == 0
+                        && (name[File_Wow64System32Len] == L'\\' || name[File_Wow64System32Len] == L'\0')) {
+
+                        convert_wow64_link = FALSE;
+                    }
+                }
             }
         }
 #endif WOW64_FS_REDIR
@@ -581,9 +1277,13 @@ _FX NTSTATUS File_GetName(
             // the next section of code from trying to translate symlinks
             //
 
+            guid = NULL;
             drive = File_GetDriveForPath(
                                 objname_buf, objname_len / sizeof(WCHAR));
-            if (drive) {
+            if(!drive && File_UseVolumeGuid)
+                guid = File_GetGuidForPath(objname_buf, objname_len / sizeof(WCHAR));
+
+            if (drive || guid) {
 
                 name = Dll_GetTlsNameBuffer(
                         TlsData, TRUE_NAME_BUFFER,
@@ -597,7 +1297,7 @@ _FX NTSTATUS File_GetName(
             }
         }
 
-        if (drive) {
+        if (drive || guid) {
 
             File_GetName_ConvertLinks(
                 TlsData, OutTruePath, convert_wow64_link);
@@ -693,7 +1393,7 @@ _FX NTSTATUS File_GetName(
     // if this is a named pipe or mail slot, return special status
     //
 
-    if ((! drive) && File_IsNamedPipe(*OutTruePath, NULL)) {
+    if (!drive && !guid && File_IsNamedPipe(*OutTruePath, NULL)) {
 
         return STATUS_BAD_INITIAL_PC;
     }
@@ -724,195 +1424,11 @@ _FX NTSTATUS File_GetName(
 
 check_sandbox_prefix:
 
-    if (length >= Dll_BoxFilePathLen &&
-            0 == Dll_NlsStrCmp(
-                *OutTruePath, Dll_BoxFilePath, Dll_BoxFilePathLen))
-    {
-        *OutTruePath += Dll_BoxFilePathLen;
-        length -= Dll_BoxFilePathLen;
-
-        if (! length) {
-            //
-            // caller specified just the sandbox prefix
-            //
+    status = File_GetTruePathImpl(length, OutTruePath, OutFlags, &is_boxed_path, no_relocation, snapshot_id, &convert_links_again);
+    if (!NT_SUCCESS(status)) {
+        if(*OutTruePath == NULL)
             *OutTruePath = TruePath;
-            return STATUS_BAD_INITIAL_PC;
-        }
-
-        if (OutFlags)
-            *OutFlags |= FGN_IS_BOXED_PATH;
-        is_boxed_path = TRUE;
-    }
-
-    if (File_AltBoxPath &&
-            length >= File_AltBoxPathLen &&
-            0 == Dll_NlsStrCmp(
-                *OutTruePath, File_AltBoxPath, File_AltBoxPathLen))
-    {
-        *OutTruePath += File_AltBoxPathLen;
-        length -= File_AltBoxPathLen;
-
-        if (! length) {
-            //
-            // caller specified just the sandbox prefix
-            //
-            *OutTruePath = TruePath;
-            return STATUS_BAD_INITIAL_PC;
-        }
-
-        if (OutFlags)
-            *OutFlags |= FGN_IS_BOXED_PATH;
-        is_boxed_path = TRUE;
-    }
-
-	//
-	// If its a sandboxed file, check if its in the current image or in a snapshot
-	// If its in a snapshot remove teh snapshot prefix
-	//
-
-	if (is_boxed_path) {
-		if (length >= 10 &&
-			0 == Dll_NlsStrCmp(
-				*OutTruePath, L"\\snapshot-", 10))
-		{
-			WCHAR* path = wcschr(*OutTruePath + 10, L'\\');
-
-			if (path == NULL) {
-				//
-				// caller specified just the sandbox snapshot prefix
-				//
-				*OutTruePath = TruePath;
-				return STATUS_BAD_INITIAL_PC;
-			}
-
-			length -= (ULONG)(path - *OutTruePath);
-			*OutTruePath = path;
-		}
-	}
-
-    //
-    // the true path may now begin with "\drive\x", for instance,
-    // if the process specified a RootDirectory handle that leads
-    // inside the box.  we have to change this box convention to
-    // full NT path of the drive letter.  a later section of code
-    // will change it back to \drive\x for the copy path.
-    //
-    // note that we temporarily use the COPY_NAME_BUFFER here, but
-    // that's ok because it hasn't been initialized yet
-    //
-
-    if (length >= (_DriveLen - 1) &&
-        _wcsnicmp(*OutTruePath, _Drive, _DriveLen - 1) == 0)
-    {
-        name = (*OutTruePath);
-        if (name[_DriveLen - 1] == L'\\')
-            drive = File_GetDriveForLetter(name[_DriveLen]);
-        else
-            drive = NULL;
-
-        if (! drive) {
-            //
-            // caller specified invalid path for \sandbox\drive\x
-            //
-            *OutTruePath = TruePath;
-            return STATUS_BAD_INITIAL_PC;
-        }
-
-        ULONG len = _DriveLen + 1; /* drive letter */
-
-        // skip any suffix after the drive letter
-        if (File_DriveAddSN) {
-            WCHAR* ptr = wcschr(*OutTruePath + _DriveLen + 1, L'\\');
-            if (ptr)
-                len = (ULONG)(ptr - *OutTruePath);
-        }
-
-        File_GetName_FixTruePrefix(TlsData,
-            OutTruePath, &length, len,
-            drive->path, drive->len);
-
-        convert_links_again = TRUE;
-
-        LeaveCriticalSection(File_DrivesAndLinks_CritSec);
-
-        goto check_sandbox_prefix;
-    }
-
-    //
-    // alternatively, the true path may begin with "\user\all" which,
-    // is a box convention for the AllUsers home folder.  or, with
-    // "\user\current", which is a box convention for the home folder
-    // of the current user.  both cases must be translated similarly
-    // to the "\drive\x" case above.
-    //
-    // note that we temporarily use the COPY_NAME_BUFFER here, but
-    // that's ok because it hasn't been initialized yet
-    //
-
-    else if (//SbieApi_QueryConfBool(NULL, L"SeparateUserFolders", TRUE) && // if we disable File_InitUsers we dont need to do it here and below
-			 length >= _UserLen &&
-                _wcsnicmp(*OutTruePath, _User, _UserLen) == 0) {
-
-        if (File_AllUsersLen && length >= _UserAllLen &&
-               _wcsnicmp(*OutTruePath, _UserAll, _UserAllLen) == 0) {
-
-            File_GetName_FixTruePrefix(TlsData,
-                OutTruePath, &length, _UserAllLen,
-                File_AllUsers, File_AllUsersLen);
-
-        } else if (File_CurrentUserLen &&
-                    length >= _UserCurrentLen && _wcsnicmp(
-                        *OutTruePath, _UserCurrent, _UserCurrentLen) == 0) {
-
-            File_GetName_FixTruePrefix(TlsData,
-                OutTruePath, &length, _UserCurrentLen,
-                File_CurrentUser, File_CurrentUserLen);
-
-        } else if (File_PublicUserLen &&
-                    length >= _UserPublicLen && _wcsnicmp(
-                        *OutTruePath, _UserPublic, _UserPublicLen) == 0) {
-
-            File_GetName_FixTruePrefix(TlsData,
-                OutTruePath, &length, _UserPublicLen,
-                File_PublicUser, File_PublicUserLen);
-
-        } else {
-
-            //
-            // the path is "...\box\user..." but not for user\current or
-            // user\all, so restore the sandbox prefix and return special
-            // status for read-only access
-            //
-
-            name = Dll_GetTlsNameBuffer(
-                        TlsData, TRUE_NAME_BUFFER,
-                        (Dll_BoxFilePathLen + length + 1) * sizeof(WCHAR));
-
-            wmemmove(name + Dll_BoxFilePathLen, *OutTruePath, length + 1);
-            wmemcpy(name, Dll_BoxFilePath, Dll_BoxFilePathLen);
-
-            *OutTruePath = name;
-
-            return STATUS_BAD_INITIAL_PC;
-        }
-
-        convert_links_again = TRUE;
-    }
-
-    //
-    // alternatively, the true path may begin with "\share\..." which,
-    // is a box convention for remote shares.  in this case it has to
-    // be translated similarly to the "\drive\x" case above.
-    //
-
-    else if (length >= _ShareLen  &&
-             _wcsnicmp(*OutTruePath, _Share, _ShareLen) == 0) {
-
-        File_GetName_FixTruePrefix(TlsData,
-            OutTruePath, &length, _ShareLen,
-            File_Mup, File_MupLen);
-
-        convert_links_again = TRUE;
+        return status;
     }
 
     //
@@ -951,8 +1467,7 @@ check_sandbox_prefix:
                 && 0 == _wcsnicmp(
                         name, File_Wow64SysNative, File_Wow64SysNativeLen)
                 && (name[File_Wow64SysNativeLen] == L'\\' ||
-                        name[File_Wow64SysNativeLen] == L'\0')
-                && (! File_GetName_SkipWow64Link(L""))) {
+                        name[File_Wow64SysNativeLen] == L'\0')) {
 
             name = *OutTruePath;
 
@@ -971,10 +1486,7 @@ check_sandbox_prefix:
     // as the base for creating CopyPath
     //
 
-    if (is_boxed_path)
-        TruePath = NULL;
-    else
-        TruePath = File_TranslateTempLinks(*OutTruePath, TRUE);
+    TruePath = File_TranslateTempLinks(*OutTruePath, TRUE);
 
     if (TruePath) {
 
@@ -985,24 +1497,19 @@ check_sandbox_prefix:
         // we need to go back
         //
 
-        if (length >= Dll_BoxFilePathLen &&
-                0 == Dll_NlsStrCmp(
-                        TruePath, Dll_BoxFilePath, Dll_BoxFilePathLen))
+        if(File_FindBoxPrefix(TruePath))
             is_boxed_path = TRUE;
-        else if (File_AltBoxPath && length >= File_AltBoxPathLen &&
-                0 == Dll_NlsStrCmp(
-                        TruePath, File_AltBoxPath, File_AltBoxPathLen))
-            is_boxed_path = TRUE;
+        
+        name = Dll_GetTlsNameBuffer(
+                TlsData, TRUE_NAME_BUFFER, (length + 1) * sizeof(WCHAR));
+        wmemcpy(name, TruePath, length + 1);
+
+        Dll_Free(TruePath);
+
+        TruePath = name;
+        *OutTruePath = TruePath;
+
         if (is_boxed_path) {
-
-            name = Dll_GetTlsNameBuffer(
-                    TlsData, TRUE_NAME_BUFFER, (length + 1) * sizeof(WCHAR));
-            wmemcpy(name, TruePath, length + 1);
-
-            Dll_Free(TruePath);
-
-            TruePath = name;
-            *OutTruePath = TruePath;
             convert_links_again = FALSE;
 
             goto check_sandbox_prefix;
@@ -1012,8 +1519,6 @@ check_sandbox_prefix:
         // otherwise test the reparsed path for open/closed paths and
         // then continue to create the copy path
         //
-
-        free_true_path = TRUE;
 
         if (OutFlags) {
             ULONG mp_flags = File_MatchPath(TruePath, OutFlags);
@@ -1029,199 +1534,42 @@ check_sandbox_prefix:
         TruePath = *OutTruePath;
 
     //
+    // if this is a unboxed path, and we opened it by object,
+    // check path relocation and update true path accordingly.
+    //
+
+    if (!is_boxed_path && RootDirectory && !no_relocation) {
+      
+        name = Handle_GetRelocationPath(RootDirectory, objname_len);
+        if (name) {
+
+            *OutTruePath = name;
+            TruePath = *OutTruePath;
+
+            name = (*OutTruePath) + wcslen(*OutTruePath);
+
+            if (objname_len) {
+
+                *name = L'\\';
+                ++name;
+                memcpy(name, objname_buf, objname_len);
+
+                name += objname_len / sizeof(WCHAR);
+            }
+
+            *name = L'\0';
+        }
+    }
+
+    //
     // now create the copy path, which is the box prefix prepended
     // to the true path that we have.  note that the copy path will
     // still be missing its null terminator.
     //
 
-    name = Dll_GetTlsNameBuffer(
-                TlsData, COPY_NAME_BUFFER, Dll_BoxFilePathLen + length);
-
-    *OutCopyPath = name;
-
-    wmemcpy(name, Dll_BoxFilePath, Dll_BoxFilePathLen);
-    name += Dll_BoxFilePathLen;
-
-    //
-    // if the true path points to a remote share or mapped drive,
-    // convert that to box the portable form "\share\computer\folder"
-    //
-
-    PrefixLength = 0;
-    if (length >= File_RedirectorLen && _wcsnicmp(TruePath, File_Redirector, File_RedirectorLen) == 0)
-        PrefixLength = File_RedirectorLen;
-    else if (length >= File_DfsClientRedirLen && _wcsnicmp(TruePath, File_DfsClientRedir, File_DfsClientRedirLen) == 0)
-        PrefixLength = File_DfsClientRedirLen;
-    else if (length >= File_HgfsRedirLen && _wcsnicmp(TruePath, File_HgfsRedir, File_HgfsRedirLen) == 0)
-        PrefixLength = File_HgfsRedirLen;
-    else if (length >= File_MupRedirLen && _wcsnicmp(TruePath, File_MupRedir, File_MupRedirLen) == 0)
-        PrefixLength = File_MupRedirLen;
-
-    if (PrefixLength) {
-
-        WCHAR *ptr = TruePath + PrefixLength;
-        if (*ptr == L';') {
-            ptr = wcschr(ptr, L'\\');
-            if (! ptr)
-                return STATUS_BAD_INITIAL_PC;
-            ++ptr;
-        }
-
-        wmemcpy(name, _Share, _ShareLen);
-        name += _ShareLen;
-
-        length = wcslen(ptr);
-        wmemcpy(name, ptr, length);
-
-        if (OutFlags)
-            *OutFlags |= FGN_NETWORK_SHARE;
-
-    // does this next section really need to be different than above?
-    } else if (length >= File_MupLen &&
-        _wcsnicmp(TruePath, File_Mup, File_MupLen) == 0) {
-
-        WCHAR *ptr = TruePath + File_MupLen;
-        if (*ptr == L';')   // like \Device\Mup\;RdpDr;:2\...
-            return STATUS_BAD_INITIAL_PC;
-        ptr = wcschr(ptr, L'\\');
-        if (File_IsPipeSuffix(ptr))
-            return STATUS_BAD_INITIAL_PC;
-
-        wmemcpy(name, _Share, _ShareLen);
-        name += _ShareLen;
-
-        length -= File_MupLen;
-        wmemcpy(name, TruePath + File_MupLen, length);
-
-        if (OutFlags)
-            *OutFlags |= FGN_NETWORK_SHARE;
-    }
-
-    //
-    // if the true path begins with the full path to the home folder
-    // for the AllUsers or for the current user, then we translate
-    // the copy path to the box portable form "\user\all" or
-    // "\user\current", respectively
-    //
-
-    else if (//SbieApi_QueryConfBool(NULL, L"SeparateUserFolders", TRUE) && 
-			 File_AllUsersLen && length >= File_AllUsersLen &&
-                0 == Dll_NlsStrCmp(
-                        TruePath, File_AllUsers, File_AllUsersLen))
-    {
-        wmemcpy(name, _UserAll, _UserAllLen);
-        name += _UserAllLen;
-
-        length -= File_AllUsersLen;
-        wmemcpy(name, TruePath + File_AllUsersLen, length);
-
-    }
-
-    else if (//SbieApi_QueryConfBool(NULL, L"SeparateUserFolders", TRUE) && 
-			 File_CurrentUserLen && length >= File_CurrentUserLen &&
-                0 == Dll_NlsStrCmp(
-                        TruePath, File_CurrentUser, File_CurrentUserLen))
-    {
-        wmemcpy(name, _UserCurrent, _UserCurrentLen);
-        name += _UserCurrentLen;
-
-        length -= File_CurrentUserLen;
-        wmemcpy(name, TruePath + File_CurrentUserLen, length);
-
-    }
-
-    else if (//SbieApi_QueryConfBool(NULL, L"SeparateUserFolders", TRUE) && 
-			 File_PublicUserLen && length >= File_PublicUserLen &&
-                0 == Dll_NlsStrCmp(
-                        TruePath, File_PublicUser, File_PublicUserLen))
-    {
-        wmemcpy(name, _UserPublic, _UserPublicLen);
-        name += _UserPublicLen;
-
-        length -= File_PublicUserLen;
-        wmemcpy(name, TruePath + File_PublicUserLen, length);
-    }
-
-    //
-    // otherwise, if the true path begins with the NT path for one of
-    // the known DosDevices drives, then translate to the box portable
-    // form "\drive\x"
-    //
-
-    else {
-
-        ULONG drive_len;
-
-        drive = File_GetDriveForPath(TruePath, length);
-        if (drive)
-            drive_len = drive->len;
-        else
-            drive = File_GetDriveForUncPath(TruePath, length, &drive_len);
-
-        if (drive) {
-
-            WCHAR drive_letter = drive->letter;
-
-            LeaveCriticalSection(File_DrivesAndLinks_CritSec);
-
-            wmemcpy(name, _Drive, _DriveLen);
-            name += _DriveLen;
-            *name = drive_letter;
-            ++name;
-
-            if (File_DriveAddSN && *drive->sn)
-            {
-                *name = L'~';
-                ++name;
-                wcscpy(name, drive->sn);
-                name += 9;
-            }
-
-            *name = L'\0';
-
-            if (length == drive_len) {
-
-                //
-                // in the special case of a request to open the
-                // volume device itself, rather than any file within
-                // the device, we return a special status code
-                //
-
-                if (! have_trailing_backslash)
-                    return STATUS_BAD_INITIAL_PC;
-
-                //
-                // otherwise, caller must want to open the root
-                // directory of the device, so remember to add the
-                // trailing backslash before we're done
-                //
-
-                add_trailing_backslash = TRUE;
-            }
-
-            length -= drive_len;
-            wmemcpy(name, TruePath + drive_len, length);
-
-        } else {
-
-            //
-            // if we couldn't find any matching logical drive, then
-            // we return STATUS_BAD_INITIAL_PC so this DLL does not
-            // try any further sandboxing.  (But the driver will still
-            // block any attempt to access disk devices.)
-            //
-
-            return STATUS_BAD_INITIAL_PC;
-        }
-    }
-
-    //
-    // null-terminate the copy path, and add the missing trailing
-    // backslash to the true path, if there was one
-    //
-
-    name += length;
-    *name = L'\0';
+    status = File_GetCopyPathImpl(TruePath, OutCopyPath, OutFlags, snapshot_id, have_trailing_backslash, &add_trailing_backslash);
+    if (!NT_SUCCESS(status))
+        return status;
 
     if (add_trailing_backslash) {
         name = *OutTruePath;
@@ -1229,9 +1577,6 @@ check_sandbox_prefix:
         name[0] = L'\\';
         name[1] = L'\0';
     }
-
-    if (free_true_path)
-        Dll_Free(TruePath);
 
     //
     // debugging helper
@@ -1457,40 +1802,6 @@ copy_suffix:
 
 
 //---------------------------------------------------------------------------
-// File_MakeSnapshotPath
-//---------------------------------------------------------------------------
-
-
-_FX WCHAR* File_MakeSnapshotPath(FILE_SNAPSHOT* Cur_Snapshot, WCHAR* CopyPath)
-{
-	if (!Cur_Snapshot)
-		return NULL;
-
-	ULONG length = wcslen(CopyPath);
-	ULONG prefixLen = 0;
-	if (length >= Dll_BoxFilePathLen && 0 == Dll_NlsStrCmp(CopyPath, Dll_BoxFilePath, Dll_BoxFilePathLen))
-		prefixLen = Dll_BoxFilePathLen;
-	if (File_AltBoxPath && length >= File_AltBoxPathLen && 0 == Dll_NlsStrCmp(CopyPath, File_AltBoxPath, File_AltBoxPathLen))
-		prefixLen = File_AltBoxPathLen;
-
-	if (prefixLen == 0)
-		return NULL;
-
-
-	THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
-
-	WCHAR* TmplName = Dll_GetTlsNameBuffer(TlsData, TMPL_NAME_BUFFER, (wcslen(CopyPath) + 9 + 17 + 1) * sizeof(WCHAR));
-
-	wcsncpy(TmplName, CopyPath, prefixLen + 1);
-	wcscpy(TmplName + prefixLen + 1, L"snapshot-");
-	wcscpy(TmplName + prefixLen + 1 + 9, Cur_Snapshot->ID);
-	wcscpy(TmplName + prefixLen + 1 + 9 + Cur_Snapshot->IDlen, CopyPath + prefixLen);
-
-	return TmplName;
-}
-
-
-//---------------------------------------------------------------------------
 // File_GetName_ExpandShortNames2
 //---------------------------------------------------------------------------
 
@@ -1499,8 +1810,10 @@ _FX NTSTATUS File_GetName_ExpandShortNames2(
 	WCHAR *Path, ULONG index, ULONG backslash_index, PFILE_BOTH_DIRECTORY_INFORMATION info, const ULONG info_size, FILE_SNAPSHOT* Cur_Snapshot)
 {
 	NTSTATUS status;
+    NTSTATUS status2;
 
 	UNICODE_STRING uni;
+    UNICODE_STRING dir_uni;
 	OBJECT_ATTRIBUTES ObjAttrs;
 	HANDLE handle;
 	IO_STATUS_BLOCK IoStatusBlock;
@@ -1559,7 +1872,7 @@ _FX NTSTATUS File_GetName_ExpandShortNames2(
 	if (Cur_Snapshot && Cur_Snapshot->ScramKey && wcslen(&Path[backslash_index + 1]) <= 12)
 	{
 		//
-		// If we are checking in a snapshot we ned to unscramble the short name
+		// If we are checking in a snapshot we need to unscramble the short name
 		//
 
 		wcscpy(ShortName, &Path[backslash_index + 1]);
@@ -1579,6 +1892,100 @@ _FX NTSTATUS File_GetName_ExpandShortNames2(
 		TRUE, &uni, FALSE);
 
 	NtClose(handle);
+
+    if ((status == STATUS_NO_SUCH_FILE || status == STATUS_OBJECT_NAME_NOT_FOUND) &&
+        !File_FindBoxPrefix(Path))
+    {
+        const void *snapshot_key = Cur_Snapshot;
+        WCHAR *true_parent = Dll_AllocTemp((backslash_index + 2) * sizeof(WCHAR));
+        ULONG short_len = index - backslash_index - 1;
+        WCHAR *short_component = Path + backslash_index + 1;
+        NTSTATUS cached_status = STATUS_SUCCESS;
+        wmemcpy(true_parent, Path, backslash_index + 1);
+        true_parent[backslash_index + 1] = L'\0';
+
+        if (File_ShortNameFallbackCacheLookup(
+                snapshot_key, true_parent, short_component, short_len,
+                info, info_size, &cached_status)) {
+            status = cached_status;
+            Dll_Free(true_parent);
+            Path[index] = save_char;
+            return status;
+        }
+
+        if (File_ShortNameFallbackParentMissingLookup(snapshot_key, true_parent)) {
+            File_ShortNameFallbackCacheStore(
+                snapshot_key, true_parent, short_component, short_len,
+                status, info, info_size);
+
+            Dll_Free(true_parent);
+            Path[index] = save_char;
+            return status;
+        }
+
+        WCHAR *copy_parent = NULL;
+        status2 = File_GetCopyPath(true_parent, &copy_parent);
+
+        if (!NT_SUCCESS(status2)) {
+            if (status2 == STATUS_NO_SUCH_FILE ||
+                status2 == STATUS_OBJECT_NAME_NOT_FOUND ||
+                status2 == STATUS_OBJECT_PATH_NOT_FOUND) {
+                File_ShortNameFallbackParentMissingStore(snapshot_key, true_parent);
+            }
+
+            File_ShortNameFallbackCacheStore(
+                snapshot_key, true_parent, short_component, short_len,
+                status, info, info_size);
+
+            Dll_Free(true_parent);
+            Path[index] = save_char;
+            return status;
+        }
+
+        if (NT_SUCCESS(status2) && copy_parent) {
+
+            WCHAR *copy_tmpl = File_MakeSnapshotPath(Cur_Snapshot, copy_parent);
+            dir_uni.Buffer = copy_tmpl ? copy_tmpl : copy_parent;
+            dir_uni.Length = wcslen(dir_uni.Buffer) * sizeof(WCHAR);
+            dir_uni.MaximumLength = dir_uni.Length + sizeof(WCHAR);
+
+            InitializeObjectAttributes(
+                &ObjAttrs, &dir_uni, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+            status2 = __sys_NtCreateFile(
+                &handle,
+                GENERIC_READ | SYNCHRONIZE,
+                &ObjAttrs,
+                &IoStatusBlock,
+                NULL,
+                0,
+                FILE_SHARE_VALID_FLAGS,
+                FILE_OPEN,
+                FILE_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT,
+                NULL,
+                0);
+
+            if (NT_SUCCESS(status2)) {
+                status2 = __sys_NtQueryDirectoryFile(
+                    handle,
+                    NULL, NULL, NULL,
+                    &IoStatusBlock,
+                    info, info_size, FileBothDirectoryInformation,
+                    TRUE, &uni, FALSE);
+
+                NtClose(handle);
+
+                if (NT_SUCCESS(status2))
+                    status = status2;
+            }
+        }
+
+        File_ShortNameFallbackCacheStore(
+            snapshot_key, true_parent, short_component, short_len,
+            status, info, info_size);
+
+        Dll_Free(true_parent);
+    }
 
 	Path[index] = save_char;        // restore original path
 
@@ -1613,10 +2020,12 @@ _FX WCHAR *File_GetName_ExpandShortNames(
         // scan path string until a tilde (~) is found, but also keep
         // the position of the last backslash character before the tilde.
 
-        ULONG backslash_index;
+        ULONG backslash_index = 0;
         ULONG dot_count;
         ULONG len;
         WCHAR *copy;
+        ULONG component_start;
+        ULONG component_len;
 
         for (; Path[index] != L'\0' && Path[index] != L'~'; ++index)
             if (Path[index] == L'\\')
@@ -1642,7 +2051,14 @@ _FX WCHAR *File_GetName_ExpandShortNames(
         // if more than one dot found, or path component is longer than
         // 12 characters (for the 8.3 format), it's not a short name
 
-        if (dot_count > 1 || (index - backslash_index - 1) > 12)
+        component_start = backslash_index + 1;
+        component_len = index - component_start;
+
+        if (dot_count > 1 || component_len > 12)
+            continue;
+
+        // Avoid expensive fallback logic unless the token is likely a real 8.3 name.
+        if (!File_IsLikelyShortNameComponent(Path + component_start, component_len))
             continue;
 
         // otherwise open the directory containing the short name component
@@ -1718,6 +2134,283 @@ _FX WCHAR *File_GetName_ExpandShortNames(
         Dll_Free(info);
 
     return Path;
+}
+
+
+//---------------------------------------------------------------------------
+// File_IsLikelyShortNameComponent
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN File_IsLikelyShortNameComponent(
+    const WCHAR *Component, ULONG ComponentLen)
+{
+    ULONG i;
+    ULONG tilde_pos = (ULONG)-1;
+
+    if (!Component || ComponentLen < 3 || ComponentLen > 12)
+        return FALSE;
+
+    for (i = 0; i < ComponentLen; ++i) {
+        if (Component[i] == L'~') {
+            tilde_pos = i;
+            break;
+        }
+    }
+
+    if (tilde_pos == (ULONG)-1 || tilde_pos == 0 || tilde_pos + 1 >= ComponentLen)
+        return FALSE;
+
+    if (!iswdigit(Component[tilde_pos + 1]))
+        return FALSE;
+
+    return TRUE;
+}
+
+
+//---------------------------------------------------------------------------
+// File_ShortNameFallbackCacheLookup
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN File_ShortNameFallbackCacheLookup(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath,
+    const WCHAR *ShortComponent,
+    ULONG ShortComponentLen,
+    PFILE_BOTH_DIRECTORY_INFORMATION info,
+    ULONG info_size,
+    NTSTATUS *CachedStatus)
+{
+    ULONG i;
+    BOOLEAN found = FALSE;
+    const ULONG file_name_offset = (ULONG)FIELD_OFFSET(FILE_BOTH_DIRECTORY_INFORMATION, FileName);
+
+    if (!ParentPath || !ShortComponent || !CachedStatus)
+        return FALSE;
+
+    if (wcslen(ParentPath) > FILE_SHORTNAME_CACHE_PARENT_MAX ||
+        ShortComponentLen == 0 || ShortComponentLen > 12)
+        return FALSE;
+
+    if (!File_EnsureShortNameFallbackCacheLock())
+        return FALSE;
+
+    EnterCriticalSection(File_ShortNameFallbackCache_CritSec);
+
+    for (i = 0; i < FILE_SHORTNAME_FALLBACK_CACHE_SIZE; ++i) {
+        FILE_SHORTNAME_FALLBACK_CACHE_ENTRY *entry = &File_ShortNameFallbackCache[i];
+        if (!entry->Valid)
+            continue;
+
+        if (entry->SnapshotKey != (ULONG_PTR)SnapshotKey)
+            continue;
+
+        if (_wcsicmp(entry->ParentPath, ParentPath) != 0)
+            continue;
+
+        if (_wcsnicmp(entry->ShortComponent, ShortComponent, ShortComponentLen) != 0 ||
+            entry->ShortComponent[ShortComponentLen] != L'\0')
+            continue;
+
+        *CachedStatus = entry->Status;
+
+        if (NT_SUCCESS(entry->Status)) {
+            ULONG name_chars = (ULONG)wcslen(entry->LongName);
+            ULONG max_chars;
+
+            if (info_size < file_name_offset)
+                goto done;
+
+            max_chars = (info_size - file_name_offset) / sizeof(WCHAR);
+
+            if (!info || name_chars + 1 > max_chars)
+                goto done;
+
+            info->FileNameLength = name_chars * sizeof(WCHAR);
+            wmemcpy(info->FileName, entry->LongName, name_chars + 1);
+        }
+
+        found = TRUE;
+        break;
+    }
+
+done:
+    LeaveCriticalSection(File_ShortNameFallbackCache_CritSec);
+
+    if (found)
+        return TRUE;
+
+    return FALSE;
+}
+
+
+//---------------------------------------------------------------------------
+// File_ShortNameFallbackCacheStore
+//---------------------------------------------------------------------------
+
+
+_FX void File_ShortNameFallbackCacheStore(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath,
+    const WCHAR *ShortComponent,
+    ULONG ShortComponentLen,
+    NTSTATUS status,
+    PFILE_BOTH_DIRECTORY_INFORMATION info,
+    ULONG info_size)
+{
+    FILE_SHORTNAME_FALLBACK_CACHE_ENTRY *entry;
+    ULONG slot;
+    ULONG name_chars;
+    const ULONG long_name_capacity = FILE_SHORTNAME_CACHE_PARENT_MAX + 1;
+    const ULONG file_name_offset = (ULONG)FIELD_OFFSET(FILE_BOTH_DIRECTORY_INFORMATION, FileName);
+
+    if (!ParentPath || !ShortComponent)
+        return;
+
+    if (wcslen(ParentPath) > FILE_SHORTNAME_CACHE_PARENT_MAX ||
+        ShortComponentLen == 0 || ShortComponentLen > 12)
+        return;
+
+    if (NT_SUCCESS(status) && !info)
+        return;
+
+    if (NT_SUCCESS(status) && info) {
+        name_chars = info->FileNameLength / sizeof(WCHAR);
+        if (name_chars == 0 || name_chars >= long_name_capacity ||
+            info_size < file_name_offset ||
+            info->FileNameLength > info_size - file_name_offset) {
+            return;
+        }
+    }
+
+    if (!File_EnsureShortNameFallbackCacheLock())
+        return;
+
+    EnterCriticalSection(File_ShortNameFallbackCache_CritSec);
+
+    slot = (ULONG)InterlockedIncrement(&File_ShortNameFallbackCacheNext);
+    entry = &File_ShortNameFallbackCache[slot % FILE_SHORTNAME_FALLBACK_CACHE_SIZE];
+
+    entry->SnapshotKey = (ULONG_PTR)SnapshotKey;
+    wcscpy(entry->ParentPath, ParentPath);
+    wmemcpy(entry->ShortComponent, ShortComponent, ShortComponentLen);
+    entry->ShortComponent[ShortComponentLen] = L'\0';
+
+    if (NT_SUCCESS(status) && info) {
+        wmemcpy(entry->LongName, info->FileName, name_chars);
+        entry->LongName[name_chars] = L'\0';
+        entry->Status = STATUS_SUCCESS;
+    } else {
+        entry->LongName[0] = L'\0';
+        entry->Status = status;
+    }
+
+    entry->Valid = TRUE;
+
+    LeaveCriticalSection(File_ShortNameFallbackCache_CritSec);
+}
+
+
+//---------------------------------------------------------------------------
+// File_ShortNameFallbackParentMissingLookup
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN File_ShortNameFallbackParentMissingLookup(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath)
+{
+    ULONG i;
+
+    if (!ParentPath || wcslen(ParentPath) > FILE_SHORTNAME_CACHE_PARENT_MAX)
+        return FALSE;
+
+    if (!File_EnsureShortNameFallbackCacheLock())
+        return FALSE;
+
+    EnterCriticalSection(File_ShortNameFallbackCache_CritSec);
+
+    for (i = 0; i < FILE_SHORTNAME_FALLBACK_CACHE_SIZE; ++i) {
+        FILE_SHORTNAME_PARENT_MISSING_CACHE_ENTRY *entry =
+            &File_ShortNameFallbackParentMissingCache[i];
+
+        if (!entry->Valid)
+            continue;
+
+        if (entry->SnapshotKey != (ULONG_PTR)SnapshotKey)
+            continue;
+
+        if (_wcsicmp(entry->ParentPath, ParentPath) == 0)
+        {
+            LeaveCriticalSection(File_ShortNameFallbackCache_CritSec);
+            return TRUE;
+        }
+    }
+
+    LeaveCriticalSection(File_ShortNameFallbackCache_CritSec);
+
+    return FALSE;
+}
+
+
+//---------------------------------------------------------------------------
+// File_ShortNameFallbackParentMissingStore
+//---------------------------------------------------------------------------
+
+
+_FX void File_ShortNameFallbackParentMissingStore(
+    const void *SnapshotKey,
+    const WCHAR *ParentPath)
+{
+    FILE_SHORTNAME_PARENT_MISSING_CACHE_ENTRY *entry;
+    ULONG slot;
+
+    if (!ParentPath || wcslen(ParentPath) > FILE_SHORTNAME_CACHE_PARENT_MAX)
+        return;
+
+    if (!File_EnsureShortNameFallbackCacheLock())
+        return;
+
+    EnterCriticalSection(File_ShortNameFallbackCache_CritSec);
+
+    slot = (ULONG)InterlockedIncrement(&File_ShortNameFallbackParentMissingCacheNext);
+    entry = &File_ShortNameFallbackParentMissingCache[slot % FILE_SHORTNAME_FALLBACK_CACHE_SIZE];
+
+    entry->SnapshotKey = (ULONG_PTR)SnapshotKey;
+    wcscpy(entry->ParentPath, ParentPath);
+    entry->Valid = TRUE;
+
+    LeaveCriticalSection(File_ShortNameFallbackCache_CritSec);
+}
+
+
+//---------------------------------------------------------------------------
+// File_EnsureShortNameFallbackCacheLock
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN File_EnsureShortNameFallbackCacheLock(void)
+{
+    CRITICAL_SECTION *critsec;
+
+    critsec = File_ShortNameFallbackCache_CritSec;
+    if (!critsec) {
+        critsec = Dll_Alloc(sizeof(CRITICAL_SECTION));
+        if (!critsec)
+            return FALSE;
+
+        InitializeCriticalSectionAndSpinCount(critsec, 1000);
+
+        if (InterlockedCompareExchangePointer(
+                (PVOID *)&File_ShortNameFallbackCache_CritSec,
+                critsec, NULL) != NULL) {
+            DeleteCriticalSection(critsec);
+            Dll_Free(critsec);
+        }
+    }
+
+    return TRUE;
 }
 
 
@@ -1885,6 +2578,41 @@ _FX ULONG File_GetName_SkipWow64Link(const WCHAR *name)
 
 
 //---------------------------------------------------------------------------
+// File_Wow64FixProcImage
+//---------------------------------------------------------------------------
+
+
+#ifdef WOW64_FS_REDIR
+_FX VOID File_Wow64FixProcImage(WCHAR* proc_image_path)
+{
+    if (!proc_image_path)
+        return;
+
+    if (File_Wow64FileLink) {
+
+        const ULONG sys32len = File_Wow64FileLink->src_len;
+
+        WCHAR* name = File_TranslateDosToNtPath(proc_image_path);
+        ULONG length = wcslen(name);
+
+        if (length >= sys32len
+            && _wcsnicmp(name, File_Wow64FileLink->src, sys32len) == 0
+            && (name[sys32len] == L'\\' || name[sys32len] == L'\0')) {
+
+            wmemcpy(proc_image_path, File_Wow64SysNative, File_Wow64SysNativeLen);
+            wmemcpy(proc_image_path + File_Wow64SysNativeLen, name + sys32len, length - sys32len + 1);
+
+            SbieDll_TranslateNtToDosPath(proc_image_path);
+        }
+
+        Dll_Free(name);
+    }
+
+}
+#endif WOW64_FS_REDIR
+
+
+//---------------------------------------------------------------------------
 // File_GetName_FromFileId
 //---------------------------------------------------------------------------
 
@@ -1926,12 +2654,12 @@ _FX NTSTATUS File_GetName_FromFileId(
     if (1) {
 
         BOOLEAN IsBoxedPath;
-        WCHAR *path = Dll_AllocTemp(8192);
         status = SbieDll_GetHandlePath(
-                    ObjectAttributes->RootDirectory, path, &IsBoxedPath);
+                    ObjectAttributes->RootDirectory, NULL, &IsBoxedPath);
         if (IsBoxedPath && (
                 NT_SUCCESS(status) || (status == STATUS_BAD_INITIAL_PC))) {
 
+            WCHAR *path = Dll_AllocTemp(8192);
             status = SbieDll_GetHandlePath(
                 ObjectAttributes->RootDirectory, path, NULL);
             if (NT_SUCCESS(status)) {
@@ -1969,9 +2697,9 @@ _FX NTSTATUS File_GetName_FromFileId(
                     NtClose(hTrueRoot);
                 }
             }
-        }
 
-        Dll_Free(path);
+            Dll_Free(path);
+        }
     }
 
     //
@@ -2099,13 +2827,13 @@ _FX ULONG File_MatchPath2(const WCHAR *path, ULONG *FileFlags, BOOLEAN bCheckObj
     // disregarding any settings that might affect it
     //
 
-    if (File_HomeNtPathLen) {
+    if (Dll_HomeNtPathLen) {
         ULONG path_len = wcslen(path);
-        if (path_len >= File_HomeNtPathLen
-                && (path[File_HomeNtPathLen] == L'\\' ||
-                    path[File_HomeNtPathLen] == L'\0')
+        if (path_len >= Dll_HomeNtPathLen
+                && (path[Dll_HomeNtPathLen] == L'\\' ||
+                    path[Dll_HomeNtPathLen] == L'\0')
                 && 0 == Dll_NlsStrCmp(
-                            path, File_HomeNtPath, File_HomeNtPathLen)) {
+                            path, Dll_HomeNtPath, Dll_HomeNtPathLen)) {
 
             mp_flags = PATH_OPEN_FLAG;
             goto finish;
@@ -2134,6 +2862,53 @@ _FX ULONG File_MatchPath2(const WCHAR *path, ULONG *FileFlags, BOOLEAN bCheckObj
     }
 
     //
+    // check for network paths
+    //
+
+    if (_wcsnicmp(path, File_Redirector, File_RedirectorLen) == 0)
+        PrefixLen = File_RedirectorLen;
+    else if (_wcsnicmp(path, File_DfsClientRedir, File_DfsClientRedirLen) == 0)
+        PrefixLen = File_DfsClientRedirLen;
+    else if (_wcsnicmp(path, File_HgfsRedir, File_HgfsRedirLen) == 0)
+        PrefixLen = File_HgfsRedirLen;
+    else if (_wcsnicmp(path, File_MupRedir, File_MupRedirLen) == 0)
+        PrefixLen = File_MupRedirLen;
+    else
+        PrefixLen = 0;
+
+    //
+    // if we have a path that looks like
+    // \Device\LanmanRedirector\;Q:000000000000b09f\server\share\f1.txt
+    // \Device\Mup\;LanmanRedirector\;Q:000000000000b09f\server\share\f1.txt
+    // then translate to
+    // \Device\Mup\server\share\f1.txt
+    // and test again.  We do this because the SbieDrv records paths
+    // in the \Device\Mup format.  See SbieDrv::File_TranslateShares.
+    //
+
+    if (PrefixLen) {
+
+        ptr = path + PrefixLen;
+        if (*ptr == L';')
+            ptr = wcschr(ptr, L'\\');
+        else
+            --ptr;
+        if (ptr && ptr[0] && ptr[1]) {
+
+            ULONG len1 = wcslen(ptr + 1);
+            ULONG len2 = (File_MupLen + len1 + 8) * sizeof(WCHAR);
+            WCHAR* path2 = Dll_AllocTemp(len2);
+            wmemcpy(path2, File_Mup, File_MupLen);
+            wmemcpy(path2 + File_MupLen, ptr + 1, len1 + 1);
+
+            mp_flags = SbieDll_MatchPath2(L'f', path2, bCheckObjectExists, bMonitorLog);
+
+            Dll_Free(path2);
+            goto finish;
+        }
+    }
+
+    //
     // match path
     //
 
@@ -2143,7 +2918,7 @@ _FX ULONG File_MatchPath2(const WCHAR *path, ULONG *FileFlags, BOOLEAN bCheckObj
         goto finish;
 
     //
-    // if path references a mount point, wee see it as the mount location
+    // if path references a mount point, we see it as the mount location
     // \Device\HarddiskVolume1\MOUNT but the driver sees it as the target
     // location \Device\HarddiskVolume2, so check for this case
     //
@@ -2171,49 +2946,6 @@ _FX ULONG File_MatchPath2(const WCHAR *path, ULONG *FileFlags, BOOLEAN bCheckObj
     }
 
     //
-    // check for network paths
-    //
-
-    if (_wcsnicmp(path, File_Redirector, File_RedirectorLen) == 0)
-        PrefixLen = File_RedirectorLen;
-    else if (_wcsnicmp(path, File_DfsClientRedir, File_DfsClientRedirLen) == 0)
-        PrefixLen = File_DfsClientRedirLen;
-    else if (_wcsnicmp(path, File_HgfsRedir, File_HgfsRedirLen) == 0)
-        PrefixLen = File_HgfsRedirLen;
-    else if (_wcsnicmp(path, File_MupRedir, File_MupRedirLen) == 0)
-        PrefixLen = File_MupRedirLen;
-    else
-        goto finish;
-
-    //
-    // if we have a path that looks like
-    // \Device\LanmanRedirector\;Q:000000000000b09f\server\share\f1.txt
-    // \Device\Mup\;LanmanRedirector\;Q:000000000000b09f\server\share\f1.txt
-    // then translate to
-    // \Device\Mup\server\share\f1.txt
-    // and test again.  We do this because the SbieDrv records paths
-    // in the \Device\Mup format.  See SbieDrv::File_TranslateShares.
-    //
-
-    ptr = path + PrefixLen;
-    if (*ptr == L';')
-        ptr = wcschr(ptr, L'\\');
-    else
-        --ptr;
-    if (ptr && ptr[0] && ptr[1]) {
-
-        ULONG len1   = wcslen(ptr + 1);
-        ULONG len2   = (File_MupLen + len1 + 8) * sizeof(WCHAR);
-        WCHAR *path2 = Dll_AllocTemp(len2);
-        wmemcpy(path2, File_Mup, File_MupLen);
-        wmemcpy(path2 + File_MupLen, ptr + 1, len1 + 1);
-
-        mp_flags = SbieDll_MatchPath2(L'f', path2, bCheckObjectExists, bMonitorLog);
-
-        Dll_Free(path2);
-    }
-
-    //
     // finish
     //
 
@@ -2223,50 +2955,6 @@ finish:
         Dll_Free(temp_path);
 
     return mp_flags;
-}
-
-
-//---------------------------------------------------------------------------
-// File_FindSnapshotPath
-//---------------------------------------------------------------------------
-
-
-_FX BOOLEAN File_FindSnapshotPath(WCHAR** CopyPath)
-{
-	NTSTATUS status;
-	OBJECT_ATTRIBUTES objattrs;
-	UNICODE_STRING objname;
-	ULONG FileType;
-
-	InitializeObjectAttributes(&objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
-
-	//
-	// When working with snapshots the actual "CopyFile" may be located in a snapshot directory.
-	// To deal with that when the file is not in the active box directory we look through the snapshots,
-	// When we find it we update the path to point to the snapshot containing the file.
-	//
-
-	RtlInitUnicodeString(&objname, *CopyPath);
-	status = File_GetFileType(&objattrs, FALSE, &FileType, NULL);
-	if (!(status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND))
-		return FALSE; // file is present directly in copy path
-
-	for (FILE_SNAPSHOT* Cur_Snapshot = File_Snapshot; Cur_Snapshot != NULL; Cur_Snapshot = Cur_Snapshot->Parent)
-	{
-		WCHAR* TmplName = File_MakeSnapshotPath(Cur_Snapshot, *CopyPath);
-		if (!TmplName)
-			break;
-		
-		RtlInitUnicodeString(&objname, TmplName);
-		status = File_GetFileType(&objattrs, FALSE, &FileType, NULL);
-		if (!(status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND))
-		{
-			*CopyPath = TmplName;
-			return TRUE;
-		}
-	}
-
-	return FALSE; // this file is not sandboxed
 }
 
 
@@ -2283,7 +2971,31 @@ _FX NTSTATUS File_NtOpenFile(
     ULONG ShareAccess,
     ULONG OpenOptions)
 {
-    NTSTATUS status = File_NtCreateFileImpl(
+    NTSTATUS status;
+
+#ifdef _M_ARM64EC
+
+    //
+	// TODO: Fix-Me:
+    // In ARM64EC xtajit64.dll calls NtOpenFile and when this happens __chkstk_arm64ec
+	// crashes causing a stack overflow. To avoid this we call NtOpenFile directly.
+    //
+
+    extern UINT_PTR Dll_xtajit64;
+    ULONG_PTR pRetAddr = (ULONG_PTR)_ReturnAddress();
+
+    if (pRetAddr > Dll_xtajit64 && pRetAddr < Dll_xtajit64 + 0x180000) {
+
+        //SbieApi_Log(2301, L"NtOpenFile bypass on ARM64EC for %S", 
+        // ObjectAttributes && ObjectAttributes->ObjectName && ObjectAttributes->ObjectName->Buffer ? ObjectAttributes->ObjectName->Buffer : L"[UNNAMED]");
+
+        status = __sys_NtOpenFile(
+            FileHandle, DesiredAccess, ObjectAttributes, IoStatusBlock,
+            ShareAccess, OpenOptions);
+    } else
+#endif
+
+    status = File_NtCreateFileImpl(
         FileHandle, DesiredAccess, ObjectAttributes, IoStatusBlock,
         NULL, 0, ShareAccess, FILE_OPEN, OpenOptions, NULL, 0);
 
@@ -2323,10 +3035,167 @@ _FX NTSTATUS File_NtCreateFile(
 
 
 //---------------------------------------------------------------------------
+// File_DuplicateSecurityDescriptor
+//---------------------------------------------------------------------------
+
+
+PSECURITY_DESCRIPTOR File_DuplicateSecurityDescriptor(PSECURITY_DESCRIPTOR pOriginalSD)
+{
+    if (pOriginalSD == NULL || !RtlValidSecurityDescriptor(pOriginalSD))
+        return NULL;
+
+    SECURITY_DESCRIPTOR_CONTROL control;
+    ULONG revision;
+    if (!NT_SUCCESS(RtlGetControlSecurityDescriptor(pOriginalSD, &control, &revision)))
+        return NULL;
+
+    BOOL isSelfRelative = (control & SE_SELF_RELATIVE) != 0;
+
+    if (!isSelfRelative) 
+    {
+        ULONG sdSize = 0;
+        NTSTATUS status = RtlMakeSelfRelativeSD(pOriginalSD, NULL, &sdSize);
+        if (status != STATUS_BUFFER_TOO_SMALL)
+            return NULL;
+
+        PSECURITY_DESCRIPTOR pSelfRelativeSD = (PSECURITY_DESCRIPTOR)Dll_AllocTemp(sdSize);
+        if (pSelfRelativeSD == NULL)
+            return NULL;
+
+        status = RtlMakeSelfRelativeSD(pOriginalSD, pSelfRelativeSD, &sdSize);
+        if (!NT_SUCCESS(status)) {
+            LocalFree(pSelfRelativeSD);
+            return NULL;
+        }
+
+        return pSelfRelativeSD; 
+    }
+    else
+    {
+        ULONG sdSize = RtlLengthSecurityDescriptor(pOriginalSD);
+
+        PSECURITY_DESCRIPTOR pNewSD = (PSECURITY_DESCRIPTOR)Dll_AllocTemp(sdSize);
+        if (pNewSD == NULL)
+            return NULL;
+
+        memcpy(pNewSD, pOriginalSD, sdSize);
+
+        return pNewSD;
+    }
+}
+
+
+//---------------------------------------------------------------------------
+// File_AddCurrentUserToSD
+//---------------------------------------------------------------------------
+
+
+NTSTATUS File_AddCurrentUserToSD(PSECURITY_DESCRIPTOR *pSD)
+{
+    PACL pOldDACL = NULL;
+    PACL pNewDACL = NULL;
+    PSECURITY_DESCRIPTOR pAbsoluteSD = NULL;
+    ULONG daclLength = 0;
+    NTSTATUS status;
+    BOOLEAN daclPresent = FALSE, daclDefaulted = FALSE;
+    ULONG aceCount = 0;
+    ULONG absoluteSDSize = 0, daclSize = 0, saclSize = 0, ownerSize = 0, groupSize = 0;
+    PSID ownerSid = NULL, groupSid = NULL;
+    PACL sacl = NULL;
+
+    if (!Dll_SidString)
+        return STATUS_UNSUCCESSFUL;
+    PSID pSid = Dll_SidStringToSid(Dll_SidString);
+    if (!pSid)
+        return STATUS_UNSUCCESSFUL;
+
+    status = RtlSelfRelativeToAbsoluteSD(*pSD, NULL, &absoluteSDSize, NULL, &daclSize, NULL, &saclSize, NULL, &ownerSize, NULL, &groupSize);
+    if (status != STATUS_BUFFER_TOO_SMALL)
+        return status;
+
+    pAbsoluteSD = (PSECURITY_DESCRIPTOR)Dll_AllocTemp(absoluteSDSize);
+    pOldDACL = (PACL)Dll_AllocTemp(daclSize);
+    sacl = (PACL)Dll_AllocTemp(saclSize);
+    ownerSid = (PSID)Dll_AllocTemp(ownerSize);
+    groupSid = (PSID)Dll_AllocTemp(groupSize);
+
+    if (!pAbsoluteSD || !pOldDACL || !sacl || !ownerSid || !groupSid) {
+        status = STATUS_NO_MEMORY;
+        goto cleanup;
+    }
+
+    status = RtlSelfRelativeToAbsoluteSD(*pSD, pAbsoluteSD, &absoluteSDSize, pOldDACL, &daclSize, sacl, &saclSize, ownerSid, &ownerSize, groupSid, &groupSize);
+    if (!NT_SUCCESS(status))
+        goto cleanup;
+
+    status = RtlGetDaclSecurityDescriptor(pAbsoluteSD, &daclPresent, &pOldDACL, &daclDefaulted);
+    if (!NT_SUCCESS(status) || !daclPresent || !pOldDACL)
+        goto cleanup;
+
+    daclLength = pOldDACL->AclSize + sizeof(ACCESS_ALLOWED_ACE) + RtlLengthSid(pSid) - sizeof(DWORD);
+
+    pNewDACL = (PACL)Dll_AllocTemp(daclLength);
+    if (!pNewDACL) {
+        status = STATUS_NO_MEMORY;
+        goto cleanup;
+    }
+
+    status = RtlCreateAcl(pNewDACL, daclLength, pOldDACL->AclRevision);
+    if (!NT_SUCCESS(status))
+        goto cleanup;
+
+    for (aceCount = 0; aceCount < pOldDACL->AceCount; aceCount++) {
+        PVOID pAce;
+        if (NT_SUCCESS(RtlGetAce(pOldDACL, aceCount, &pAce))) {
+            status = RtlAddAce(pNewDACL, pOldDACL->AclRevision, -1, pAce, ((PACE_HEADER)pAce)->AceSize);
+            if (!NT_SUCCESS(status))
+                goto cleanup;
+        }
+    }
+
+    status = RtlAddAccessAllowedAceEx(pNewDACL, pNewDACL->AclRevision, CONTAINER_INHERIT_ACE | OBJECT_INHERIT_ACE | INHERITED_ACE, GENERIC_ALL, pSid );
+    if (!NT_SUCCESS(status))
+        goto cleanup;
+
+    status = RtlSetDaclSecurityDescriptor(pAbsoluteSD, TRUE, pNewDACL, FALSE);
+    if (!NT_SUCCESS(status))
+        goto cleanup;
+
+    ULONG selfRelativeSDSize = 0;
+    status = RtlMakeSelfRelativeSD(pAbsoluteSD, NULL, &selfRelativeSDSize);
+    if (status != STATUS_BUFFER_TOO_SMALL)
+        goto cleanup;
+
+    Dll_Free(*pSD);
+    *pSD = (PSECURITY_DESCRIPTOR)Dll_AllocTemp(selfRelativeSDSize);
+    if (!*pSD) {
+        status = STATUS_NO_MEMORY;
+        goto cleanup;
+    }
+
+    status = RtlMakeSelfRelativeSD(pAbsoluteSD, *pSD, &selfRelativeSDSize);
+    if (!NT_SUCCESS(status))
+        goto cleanup;
+
+cleanup:
+    if (pAbsoluteSD) Dll_Free(pAbsoluteSD);
+    if (pNewDACL) Dll_Free(pNewDACL);
+    if (ownerSid) Dll_Free(ownerSid);
+    if (groupSid) Dll_Free(groupSid);
+    if (sacl) Dll_Free(sacl);
+
+    Dll_Free(pSid);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
 // File_NtCreateFileImpl
 //---------------------------------------------------------------------------
 
-/*
+
+#ifdef WITH_DEBUG_
 static P_NtCreateFile               __sys_NtCreateFile_ = NULL;
 
 _FX NTSTATUS File_MyCreateFile(
@@ -2348,18 +3217,18 @@ _FX NTSTATUS File_MyCreateFile(
         CreateOptions, EaBuffer, EaLength);
 
     if (ObjectAttributes && ObjectAttributes->ObjectName && ObjectAttributes->ObjectName->Buffer
-        && _wcsicmp(ObjectAttributes->ObjectName->Buffer, L"\\??\\PhysicalDrive0") == 0)
+        && wcsstr(ObjectAttributes->ObjectName->Buffer, L"ext-ms-win-branding-winbrand-l1-1-0.dll") != 0)
     {
-        WCHAR text[1024];
-        Sbie_snwprintf(text, 1024, L"%s <%08X>", ObjectAttributes->ObjectName->Buffer, status);
-        SbieApi_MonitorPut(MONITOR_OTHER, text);
+        return status;
     }
+
+    //if (NT_SUCCESS(status)) DbgPrint("%p: %p\r\n", _ReturnAddress(), *FileHandle);
 
     status = StopTailCallOptimization(status);
 
     return status;
-}*/
-
+}
+#endif
 
 _FX NTSTATUS File_NtCreateFileImpl(
     HANDLE *FileHandle,
@@ -2390,8 +3259,13 @@ _FX NTSTATUS File_NtCreateFileImpl(
     BOOLEAN IsEmptyCopyFile;
     BOOLEAN AlreadyReparsed;
     UCHAR HaveTrueFile;
-	BOOLEAN HaveSnapshotFile, HaveSnapshotParent;
+	BOOLEAN HaveSnapshotParent;
+    ULONG TruePathFlags;
+    WCHAR* OriginalPath;
+    BOOLEAN TrueOpened;
     //char *pPtr = NULL;
+    BOOLEAN SkipOriginalTry;
+    PSECURITY_DESCRIPTOR pSecurityDescriptor = NULL;
 
     //if (wcsstr(Dll_ImageName, L"chrome.exe") != 0) {
     //  *pPtr = 34;
@@ -2399,19 +3273,27 @@ _FX NTSTATUS File_NtCreateFileImpl(
     //  //   __debugbreak();
     //}
 
-    /*if (__sys_NtCreateFile_ == NULL)
+#ifdef WITH_DEBUG_
+    if (__sys_NtCreateFile_ == NULL)
     {
         __sys_NtCreateFile_ = __sys_NtCreateFile;
         __sys_NtCreateFile = File_MyCreateFile;
     }
+#endif
 
-    if (ObjectAttributes && ObjectAttributes->ObjectName && ObjectAttributes->ObjectName->Buffer
+    /*if (ObjectAttributes && ObjectAttributes->ObjectName && ObjectAttributes->ObjectName->Buffer
         && _wcsicmp(ObjectAttributes->ObjectName->Buffer, L"\\??\\PhysicalDrive0") == 0)
     {
         return __sys_NtCreateFile(
             FileHandle, DesiredAccess, ObjectAttributes, IoStatusBlock,
             AllocationSize, FileAttributes, ShareAccess, CreateDisposition,
             CreateOptions, EaBuffer, EaLength);
+    }*/
+
+    /*if (ObjectAttributes && ObjectAttributes->ObjectName && ObjectAttributes->ObjectName->Buffer
+        && wcsstr(ObjectAttributes->ObjectName->Buffer, L"socket_") != NULL ) {
+        while (! IsDebuggerPresent()) { OutputDebugString(L"BREAK\n"); Sleep(500); }
+           __debugbreak();
     }*/
 
     //
@@ -2440,22 +3322,53 @@ _FX NTSTATUS File_NtCreateFileImpl(
     if (Dll_OsBuild >= 8400 && Dll_ImageType == DLL_IMAGE_TRUSTED_INSTALLER)
         DesiredAccess &= ~ACCESS_SYSTEM_SECURITY;   // for TiWorker.exe (W8)
 
+    // MSIServer without system
+    extern BOOLEAN Scm_MsiServer_Systemless;
+    if ((DesiredAccess & ACCESS_SYSTEM_SECURITY) != 0 && Dll_ImageType == DLL_IMAGE_MSI_INSTALLER && Scm_MsiServer_Systemless
+        && ObjectAttributes && ObjectAttributes->ObjectName && ObjectAttributes->ObjectName->Buffer
+        && _wcsicmp(ObjectAttributes->ObjectName->Buffer + (ObjectAttributes->ObjectName->Length / sizeof(WCHAR)) - 4, L".msi") == 0
+        ){
+
+        //
+        // MSIServer when accessing \??\C:\WINDOWS\Installer\???????.msi files will get a PRIVILEGE_NOT_HELD error when requesting ACCESS_SYSTEM_SECURITY
+        // However, if we broadly clear this flag we will get Warning 1946 Property 'System.AppUserModel.ID' could not be set on *.lnk files
+        //
+
+        DesiredAccess &= ~ACCESS_SYSTEM_SECURITY;
+    }
+
+    OriginalPath = NULL;
+    TrueOpened = FALSE;
+    SkipOriginalTry = FALSE;
+
     __try {
 
     IoStatusBlock->Information = FILE_DOES_NOT_EXIST;
     IoStatusBlock->Status = 0;
 
-    InitializeObjectAttributes(&objattrs,
-        &objname, OBJECT_ATTRIBUTES_ATTRIBUTES, NULL, Secure_NormalSD);
-    /*objattrs.SecurityQualityOfService =
-        ObjectAttributes->SecurityQualityOfService;*/
+    if (Secure_CopyACLs) {
+
+        pSecurityDescriptor = File_DuplicateSecurityDescriptor(ObjectAttributes->SecurityDescriptor);
+        if (pSecurityDescriptor)
+            File_AddCurrentUserToSD(&pSecurityDescriptor);
+
+        InitializeObjectAttributes(&objattrs,
+            &objname, OBJECT_ATTRIBUTES_ATTRIBUTES, NULL, pSecurityDescriptor);
+    }
+    else {
+        InitializeObjectAttributes(&objattrs,
+            &objname, OBJECT_ATTRIBUTES_ATTRIBUTES, NULL, Secure_NormalSD);
+        /*objattrs.SecurityQualityOfService =
+            ObjectAttributes->SecurityQualityOfService;*/
+    }
 
     //
     // remove creation options that can't be honored because the
     // SbieDrv has removed privileges
     //
 
-    CreateOptions &= ~FILE_OPEN_FOR_BACKUP_INTENT;
+    if (!Dll_CompartmentMode)
+        CreateOptions &= ~FILE_OPEN_FOR_BACKUP_INTENT;
 
     //
     // get the full paths for the true and copy files.
@@ -2474,7 +3387,46 @@ _FX NTSTATUS File_NtCreateFileImpl(
         status = File_GetName(
             ObjectAttributes->RootDirectory, ObjectAttributes->ObjectName,
             &TruePath, &CopyPath, &FileFlags);
+
+        //
+        // this is some sort of device access
+        //
+
+        if (status == STATUS_OBJECT_PATH_SYNTAX_BAD) {
+
+            //
+            // the driver usually blocks this anyways so try only in app mode
+            //
+
+            if (Dll_CompartmentMode){
+
+                SbieApi_MonitorPut2(MONITOR_PIPE, TruePath, FALSE);
+
+                Dll_PopTlsNameBuffer(TlsData);
+
+                TlsData->file_NtCreateFile_lock = FALSE;
+
+                if(pSecurityDescriptor)
+                    Dll_Free(pSecurityDescriptor);
+
+                return __sys_NtCreateFile(
+                    FileHandle, DesiredAccess, ObjectAttributes, IoStatusBlock,
+                    AllocationSize, FileAttributes, ShareAccess, CreateDisposition,
+                    CreateOptions, EaBuffer, EaLength);
+
+            } else {
+                SbieApi_MonitorPut2(MONITOR_PIPE | MONITOR_DENY, TruePath, FALSE);
+            }
+        }
     }
+
+    if (Dll_ApiTrace || Dll_FileTrace) {
+        WCHAR trace_str[2048];
+        ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_NtCreateFileImpl %s DesiredAccess=0x%08X CreateDisposition=0x%08X CreateOptions=0x%08X", TruePath, DesiredAccess, CreateDisposition, CreateOptions);
+        SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+    }
+
+    SkipOriginalTry = (status == STATUS_BAD_INITIAL_PC);
 
     //if ( (wcsstr(TruePath, L"Harddisk0\\DR0") != 0) || wcsstr(TruePath, L"HarddiskVolume3") != 0) {
     //  while (! IsDebuggerPresent()) { OutputDebugString(L"BREAK\n"); Sleep(500); }
@@ -2599,13 +3551,14 @@ ReparseLoop:
             ObjectAttributes->SecurityQualityOfService;
         */
 
-        status = __sys_NtCreateFile(
+        //status = __sys_NtCreateFile(
+        status = File_NtCreateTrueFile(
             FileHandle, DesiredAccess, &objattrs,
             IoStatusBlock, AllocationSize, FileAttributes,
             ShareAccess, CreateDisposition, CreateOptions,
             EaBuffer, EaLength);
 
-        if (status == STATUS_ACCESS_DENIED &&
+        if ((status == STATUS_ACCESS_DENIED || status == STATUS_OBJECT_NAME_NOT_FOUND) &&
                 (FileFlags & FGN_REPARSED_OPEN_PATH)) {
 
             //
@@ -2627,7 +3580,8 @@ ReparseLoop:
             if (ReparsedPath) {
                 RtlInitUnicodeString(&objname, ReparsedPath);
 
-                status = __sys_NtCreateFile(
+                //status = __sys_NtCreateFile(
+                status = File_NtCreateTrueFile(
                     FileHandle, DesiredAccess, &objattrs,
                     IoStatusBlock, AllocationSize, FileAttributes,
                     ShareAccess, CreateDisposition, CreateOptions,
@@ -2642,7 +3596,8 @@ ReparseLoop:
             // if we can't get maximum access, try read-only access
             //
 
-            status = __sys_NtCreateFile(
+            //status = __sys_NtCreateFile(
+            status = File_NtCreateTrueFile(
                 FileHandle, FILE_GENERIC_READ, &objattrs,
                 IoStatusBlock, AllocationSize, FileAttributes,
                 ShareAccess, CreateDisposition, CreateOptions,
@@ -2651,6 +3606,8 @@ ReparseLoop:
 
         if (ReparsedPath)
             Dll_Free(ReparsedPath);
+
+        if (NT_SUCCESS(status)) TrueOpened = TRUE;
 
         //
         // if we got STATUS_OBJECT_PATH_NOT_FOUND on an open path, meaning
@@ -2674,6 +3631,7 @@ ReparseLoop:
     // use the Everyone security descriptor
     //
 
+    // $Workaround$ - 3rd party fix
     if (Dll_ImageType == DLL_IMAGE_OFFICE_OUTLOOK &&
             wcsstr(TruePath, L"\\OICE_")) {
 
@@ -2688,25 +3646,6 @@ ReparseLoop:
         DesiredAccess, CreateDisposition, CreateOptions, -1);
     if (! NT_SUCCESS(status))
         __leave;
-
-	HaveSnapshotFile = FALSE;
-    HaveSnapshotParent = FALSE;
-
-	if (File_Snapshot != NULL) {
-
-		WCHAR* TmplPath = CopyPath;
-
-		File_FindSnapshotPath(&TmplPath);
-
-		if (TmplPath != CopyPath) {
-
-			HaveSnapshotFile = TRUE;
-
-			TruePath = Dll_GetTlsNameBuffer(TlsData, TRUE_NAME_BUFFER, (wcslen(TmplPath) + 1) * sizeof(WCHAR));
-			wcscpy(TruePath, TmplPath);
-		}
-	}
-
 
     //
     // if TruePath and CopyPath contain colons that indicate an NTFS
@@ -2731,6 +3670,7 @@ ReparseLoop:
     // abort early if the parent of CopyPath exists but marked deleted
     //
 
+    if (!File_Delete_v2)
     if (File_CheckDeletedParent(CopyPath)) {
         status = STATUS_OBJECT_PATH_NOT_FOUND;
         __leave;
@@ -2768,6 +3708,20 @@ ReparseLoop:
     RtlInitUnicodeString(&objname, CopyPath);
     status = File_GetFileType(&objattrs, FALSE, &FileType, &IsEmptyCopyFile);
 
+
+    HaveSnapshotParent = FALSE;
+
+    //
+    // Check true path relocation
+    //
+
+    WCHAR* OldTruePath = File_ResolveTruePath(TruePath, CopyPath, &TruePathFlags);
+    if (OldTruePath) {
+        OriginalPath = TruePath;
+        TruePath = OldTruePath;
+    }
+
+
     if (NT_SUCCESS(status)) {
 
         ULONG TrueFileType;
@@ -2783,6 +3737,7 @@ ReparseLoop:
 
         if (CreateOptions & FILE_DELETE_ON_CLOSE) {
 
+            // $Workaround$ - 3rd party fix
             if (Dll_DigitalGuardian && (PATH_IS_WRITE(mp_flags) || PATH_IS_CLOSED(mp_flags)))
             {
                 HaveTrueFile = 'N';
@@ -2808,8 +3763,7 @@ ReparseLoop:
         }
 
     }
-    else if (status == STATUS_OBJECT_NAME_NOT_FOUND ||
-        status == STATUS_OBJECT_PATH_NOT_FOUND) {
+    else if (status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND) {
 
         //
         // the CopyPath file does not exist, but its parent path may exist
@@ -2828,19 +3782,21 @@ ReparseLoop:
 
         if (! HaveCopyParent) {
 
-            WCHAR* TargetName = wcsrchr(CopyPath, L'\\');
-            *TargetName = L'\0';
+            WCHAR* ptr1 = wcsrchr(CopyPath, L'\\');
+            *ptr1 = L'\0';
+            //WCHAR* ptr2 = wcsrchr(TruePath, L'\\');
+            //*ptr2 = L'\0';
 
-            WCHAR* TmplPath = CopyPath;
+            Dll_PushTlsNameBuffer(TlsData);
 
-            File_FindSnapshotPath(&TmplPath);
-
-            if (TmplPath != CopyPath) {
-
+            WCHAR* TmplName = File_FindSnapshotPath(CopyPath);
+            if (TmplName != NULL) 
                 HaveSnapshotParent = TRUE;
-            }
 
-            *TargetName = L'\\';
+            Dll_PopTlsNameBuffer(TlsData);
+
+            //*ptr2 = L'\\';
+            *ptr1 = L'\\';
         }
 
         //
@@ -2851,36 +3807,73 @@ ReparseLoop:
 
         if (PATH_IS_WRITE(mp_flags)) {
 
-            //
-            // for a write-only path, the directory must be the
-            // first (or: highest level) directory which matches
-            // the write-only setting.  note that File_GetFileType
-            // will need to use SbieApi_OpenFile in this case
-            //
-            // if the request is for a path below the highest level,
-            // we pretend the path does not exist
-            //
+            BOOLEAN use_rule_specificity = (Dll_ProcessFlags & SBIE_FLAG_RULE_SPECIFICITY) != 0;
 
-            int depth = File_CheckDepthForIsWritePath(TruePath);
-            if (depth == 0) {
-                status = File_GetFileType(&objattrs, TRUE, &FileType, NULL);
+            if (use_rule_specificity && SbieDll_HasReadableSubPath(L'f', OriginalPath ? OriginalPath : TruePath)){
+
+                //
+                // When using Rule specificity we need to create some dummy directories 
+                //
+
+                File_CreateBoxedPath(OriginalPath ? OriginalPath : TruePath);
+            }
+            else if (OriginalPath) {
+
+                status = File_GetFileType(&objattrs, FALSE, &FileType, NULL);
                 if (status == STATUS_NOT_A_DIRECTORY)
                     status = STATUS_ACCESS_DENIED;
-            } else {
-                FileType = 0;
-                if (depth == 1 || HaveCopyParent || HaveSnapshotParent)
-                    status = STATUS_OBJECT_NAME_NOT_FOUND;
-                else
-                    status = STATUS_OBJECT_PATH_NOT_FOUND;
             }
+            else {
 
+                //
+                // for a write-only path, the directory must be the
+                // first (or: highest level) directory which matches
+                // the write-only setting.  note that File_GetFileType
+                // will need to use SbieApi_OpenFile in this case
+                //
+                // if the request is for a path below the highest level,
+                // we pretend the path does not exist
+                //
+
+                int depth = File_CheckDepthForIsWritePath(TruePath);
+                if (depth == 0) {
+                    FileType = 0;
+                    status = STATUS_SUCCESS;
+                    //status = File_GetFileType(&objattrs, TRUE, &FileType, NULL);
+                    //if (status == STATUS_NOT_A_DIRECTORY)
+                    //    status = STATUS_ACCESS_DENIED;
+                } else {
+                    FileType = 0;
+                    if (depth == 1 || HaveCopyParent || HaveSnapshotParent)
+                        status = STATUS_OBJECT_NAME_NOT_FOUND;
+                    else
+                        status = STATUS_OBJECT_PATH_NOT_FOUND;
+                }
+            }
         } else {
 
             //
             // otherwise not write-only, so do normal File_GetFileType
             //
 
-            status = File_GetFileType(&objattrs, FALSE, &FileType, NULL);
+            status = STATUS_SUCCESS;
+            FileType = 0;
+
+            if (TruePathFlags) {
+                if (FILE_PARENT_DELETED(TruePathFlags))
+                    status = STATUS_OBJECT_PATH_NOT_FOUND;
+                else if (FILE_IS_DELETED(TruePathFlags))
+                    status = STATUS_OBJECT_NAME_NOT_FOUND;
+            }
+
+            if (NT_SUCCESS(status)) {
+                status = File_GetFileType(&objattrs, FALSE, &FileType, NULL);
+            }
+        }
+
+        if (!Dll_CompartmentMode)
+        if ((FileType & TYPE_EFS) != 0) {
+            SbieApi_Log(2225, TruePath);
         }
 
 		//
@@ -2888,7 +3881,7 @@ ReparseLoop:
 		// check for this and act acrodingly.
 		//
 
-		if (HaveSnapshotFile) {
+		if (TruePathFlags & FILE_INSNAPSHOT_FLAG) {
 
 			if (FileType & TYPE_DELETED) {
 
@@ -2925,7 +3918,8 @@ ReparseLoop:
                     HaveTrueFile = 'Y';
                 else
                     HaveTrueFile = 'N';
-            }
+            } else if (NT_SUCCESS(status))
+                    HaveTrueFile = 'y';
 
             if (status == STATUS_OBJECT_PATH_NOT_FOUND)
                 HaveTrueParent = FALSE;
@@ -2939,7 +3933,7 @@ ReparseLoop:
             // to make sure File_CheckCreateParameters won't fail
             //
 
-            if (PATH_IS_WRITE(mp_flags) && NT_SUCCESS(status)) {
+            if (PATH_IS_WRITE(mp_flags) && NT_SUCCESS(status) && !OriginalPath) {
                 DesiredAccess |= FILE_GENERIC_WRITE;
                 FileType &= ~(TYPE_READ_ONLY | TYPE_SYSTEM);
             }
@@ -2989,10 +3983,43 @@ ReparseLoop:
             }
 
             //
+            // firefox starting with version 106 opens plugin exe's with GENERIC_WRITE
+            // to mitigate this issue we strip this flag when we detect that it tries to 
+            // do that with an exe that exists outside the sandbox
+            //
+
+            // $Workaround$ - 3rd party fix
+            if (Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX && (DesiredAccess & GENERIC_WRITE)) {
+                const WCHAR *dot = wcsrchr(TruePath, L'.');
+                if (dot && _wcsicmp(dot, L".exe") == 0)
+                    DesiredAccess &= ~GENERIC_WRITE;
+            }
+
+            //
             // having processed the exceptions we can decide if we are
             // going to work on the copy file, or if we are going to
             // let the system work on the true file
             //
+
+            //
+            // $Workaround$ - 3rd party fix - Chrome-Fix
+            // Chrome's Secure Preferences file must be migrated even on
+            // read-only access, so we can strip the encrypted hash entries.
+            // Without this, Chrome reads the original file with encrypted
+            // hashes that can't be validated in the sandbox, causing
+            // settings/extensions to be reset.
+            //
+
+            if (Dll_ImageType == DLL_IMAGE_GOOGLE_CHROME && Dll_UseChromeSecurePreferencesHack &&
+                    (DesiredAccess & FILE_DENIED_ACCESS) == 0) {
+
+                const WCHAR *filename = wcsrchr(TruePath, L'\\');
+                if (filename && _wcsicmp(filename, L"\\Secure Preferences") == 0) {
+
+                    // Force write access to trigger migration path
+                    DesiredAccess |= FILE_GENERIC_WRITE;
+                }
+            }
 
             if ((DesiredAccess & FILE_DENIED_ACCESS) == 0) {
 
@@ -3007,16 +4034,39 @@ ReparseLoop:
                 if (CreateDisposition == FILE_OPEN_IF)
                     CreateDisposition = FILE_OPEN;
 
-                status = __sys_NtCreateFile(
+                //status = __sys_NtCreateFile(
+                status = File_NtCreateTrueFile(
                     FileHandle, DesiredAccess, &objattrs,
                     IoStatusBlock, AllocationSize, FileAttributes,
                     ShareAccess, CreateDisposition, CreateOptions,
                     EaBuffer, EaLength);
 
+                if (NT_SUCCESS(status)) TrueOpened = TRUE;
+
                 //if (status == STATUS_ACCESS_DENIED)
                 //{
                 //  while(!IsDebuggerPresent()) Sleep(50); __debugbreak();
                 //}
+
+                // MSIServer without system
+                if (status == STATUS_ACCESS_DENIED && Dll_ImageType == DLL_IMAGE_MSI_INSTALLER //&& Scm_MsiServer_Systemless
+                    && ObjectAttributes->ObjectName->Buffer && ObjectAttributes->ObjectName->Length >= 34
+                    && _wcsicmp(ObjectAttributes->ObjectName->Buffer + (ObjectAttributes->ObjectName->Length / sizeof(WCHAR)) - 11, L"\\Config.Msi") == 0
+                    ) {
+                    
+                    //
+                    // MSI must not fail accessing \??\C:\WINDOWS\Installer\Config.msi but this folder is readable only for system,
+                    // so we create a boxed copy instead and open it
+                    //
+        
+                    RtlInitUnicodeString(&objname, CopyPath);
+                    //status = __sys_NtCreateFile(
+                    status = File_NtCreateCopyFile(
+                        FileHandle, DesiredAccess, &objattrs,
+                        IoStatusBlock, AllocationSize, FileAttributes,
+                        ShareAccess, FILE_OPEN_IF, FILE_DIRECTORY_FILE,
+                        EaBuffer, EaLength);
+                }
 
                 //
                 // special case for SandboxieCrypto on Windows Vista,
@@ -3047,8 +4097,39 @@ ReparseLoop:
 
     }
 
+    //
+    // abort early if the parent of CopyPath exists but marked deleted
+    //
+
+    if (FILE_PATH_DELETED(TruePathFlags)) { // actual file or its parent
+        if (!HaveCopyFile && (HaveTrueFile == 'Y' || HaveTrueFile == 'y')) { // if this is set status will be success
+
+            FileType = 0;
+            status = STATUS_OBJECT_PATH_NOT_FOUND;
+
+            //
+            // if this is a create operation check if the parent folder is ok and if so clear the error
+            //
+
+            if (CreateDisposition != FILE_OPEN && CreateDisposition != FILE_OVERWRITE) {
+                if (!FILE_PARENT_DELETED(TruePathFlags)) { // parent not deleted
+                    status = STATUS_SUCCESS;
+                }
+            }
+        }
+    }
+
     if (! NT_SUCCESS(status))
         __leave;
+
+    // CopyNewer refreshes an existing regular sandbox copy before it is
+    // opened.  A failed or deferred refresh intentionally leaves the current
+    // copy available to the application.
+    if (HaveCopyFile && (FileType & TYPE_FILE) &&
+            (CreateDisposition == FILE_OPEN || CreateDisposition == FILE_OPEN_IF) &&
+            PATH_NOT_WRITE(mp_flags) && !(FileType & TYPE_DELETED)) {
+        File_RefreshNewerCopy(TruePath, CopyPath);
+    }
 
     //
     // check creation parameters again, now that we know the file type
@@ -3124,11 +4205,14 @@ ReparseLoop:
 
             RtlInitUnicodeString(&objname, TruePath);
 
-            status = __sys_NtCreateFile(
+            //status = __sys_NtCreateFile(
+            status = File_NtCreateTrueFile(
                 FileHandle, FILE_GENERIC_READ, &objattrs,
                 IoStatusBlock, AllocationSize, FileAttributes,
                 ShareAccess, CreateDisposition, CreateOptions,
                 EaBuffer, EaLength);
+
+            if (NT_SUCCESS(status)) TrueOpened = TRUE;
 
             __leave;
         }
@@ -3144,9 +4228,20 @@ ReparseLoop:
 
     if (! HaveCopyParent) {
 
+        if (!HaveTrueParent && Dll_ImageType == DLL_IMAGE_MSI_INSTALLER && Scm_MsiServer_Systemless
+            && wcsstr(CopyPath, L"\\system32\\config\\systemprofile\\") != NULL) {
+
+            //
+            // MSI must not fail accessing \??\C:\WINDOWS\system32\config\systemprofile\AppData\Local\Temp\ 
+            // but this folder is readable only for system, so we create a boxed copy instead and open it
+            //
+
+            HaveTrueParent = TRUE;
+        }
+
         if (HaveTrueParent || HaveSnapshotParent) {
 
-            status = File_CreatePath(TruePath, CopyPath);
+            status = File_CreatePath(OriginalPath ? OriginalPath : TruePath, CopyPath);
 
         } else
             status = STATUS_OBJECT_PATH_NOT_FOUND;
@@ -3176,7 +4271,12 @@ ReparseLoop:
         // write access, or else it would have been handled earlier already)
         //
 
-        if (CreateDisposition == FILE_OPEN ||
+        if (FileType & TYPE_REPARSE_POINT) {
+
+            status = File_MigrateJunction(
+                            TruePath, CopyPath, IsWritePath);
+
+        } else if (CreateDisposition == FILE_OPEN ||
             CreateDisposition == FILE_OPEN_IF ||
             TruePathColon) {
 
@@ -3245,10 +4345,13 @@ ReparseLoop:
                 DesiredAccess &= ~FILE_DENIED_ACCESS;
                 CreateOptions &= ~FILE_DELETE_ON_CLOSE;
 
-                status = __sys_NtCreateFile(
+                //status = __sys_NtCreateFile(
+                status = File_NtCreateTrueFile(
                     FileHandle, DesiredAccess, &objattrs, IoStatusBlock,
                     AllocationSize, FileAttributes, ShareAccess,
                     CreateDisposition, CreateOptions, EaBuffer, EaLength);
+
+                if (NT_SUCCESS(status)) TrueOpened = TRUE;
             }
 
             __leave;
@@ -3261,37 +4364,41 @@ ReparseLoop:
     // in this case we physically delete the stale CopyPath.
     //
 
-    DeleteChildren = FALSE;
+    if (!File_Delete_v2) {
 
-    if (HaveCopyFile && (FileType & TYPE_DELETED) &&
-            (CreateDisposition != FILE_OPEN)) {
+        DeleteChildren = FALSE;
 
-        RtlInitUnicodeString(&objname, CopyPath);
-        status = __sys_NtDeleteFile(&objattrs);
+        if (HaveCopyFile && (FileType & TYPE_DELETED) &&
+                (CreateDisposition != FILE_OPEN)) {
 
-        if (! NT_SUCCESS(status))
-            __leave;
+            RtlInitUnicodeString(&objname, CopyPath);
+            status = __sys_NtDeleteFile(&objattrs);
 
-        FileType = 0;
+            if (! NT_SUCCESS(status))
+                __leave;
 
-        if ((CreateOptions & FILE_DIRECTORY_FILE) && (! CopyPathColon)) {
+            FileType = 0;
 
-            //
-            // if the caller is re-creating a directory that was already
-            // deleted (and marked so) in the sandbox, then we should mark
-            // everything in it as deleted, after it has been re-created
-            //
+            if ((CreateOptions & FILE_DIRECTORY_FILE) && (! CopyPathColon)) {
 
-            DeleteChildren = TRUE;
+                //
+                // if the caller is re-creating a directory that was already
+                // deleted (and marked so) in the sandbox, then we should mark
+                // everything in it as deleted, after it has been re-created
+                //
+
+                DeleteChildren = TRUE;
+            }
         }
     }
 
     //
+    // Note: This is disabled in the driver since Win 10 1903 (see my comments in file.c in File_Generic_MyParseProc).
     // if the caller specifies write attributes, this is only permitted
     // on non-directory files, so we must be sure to tell the driver
     //
 
-    if (DesiredAccess & DIRECTORY_JUNCTION_ACCESS) {
+    /*if (DesiredAccess & DIRECTORY_JUNCTION_ACCESS) {
 
         if ((CreateOptions & FILE_DIRECTORY_FILE) ||
                 (FileType & TYPE_DIRECTORY) &&
@@ -3304,7 +4411,7 @@ ReparseLoop:
 
             CreateOptions |= FILE_NON_DIRECTORY_FILE;
         }
-    }
+    }*/
 
     //
     // finally we are ready to execute the caller's request on CopyPath.
@@ -3317,23 +4424,25 @@ ReparseLoop:
         *CopyPathColon = L':';
     RtlInitUnicodeString(&objname, CopyPath);
 
-    if (DeleteOnClose && HaveTrueFile == 'N') {
+    if (DeleteOnClose && (File_Delete_v2 || HaveTrueFile == 'N')) {
 
         CreateOptions |= FILE_DELETE_ON_CLOSE;
         DesiredAccess |= DELETE;
     }
 
-    status = __sys_NtCreateFile(
+    //status = __sys_NtCreateFile(
+    status = File_NtCreateCopyFile(
         FileHandle, DesiredAccess | FILE_READ_ATTRIBUTES,
         &objattrs, IoStatusBlock, AllocationSize, FileAttributes,
         ShareAccess, CreateDisposition, CreateOptions, EaBuffer, EaLength);
 
-    if (DeleteOnClose && HaveTrueFile == 'N' && (! NT_SUCCESS(status))) {
+    if (!NT_SUCCESS(status) && DeleteOnClose && !File_Delete_v2 && HaveTrueFile == 'N') {
 
         CreateOptions &= ~FILE_DELETE_ON_CLOSE;
         DesiredAccess &= ~DELETE;
 
-        status = __sys_NtCreateFile(
+        //status = __sys_NtCreateFile(
+        status = File_NtCreateCopyFile(
             FileHandle, DesiredAccess | FILE_READ_ATTRIBUTES,
             &objattrs, IoStatusBlock, AllocationSize, FileAttributes,
             ShareAccess, CreateDisposition, CreateOptions,
@@ -3359,6 +4468,8 @@ ReparseLoop:
 
                 if (CopyPathColon)
                     status = STATUS_ACCESS_DENIED;
+                else if (File_Delete_v2)
+                    status = File_MarkDeleted_v2(OriginalPath ? OriginalPath : TruePath);
                 else
                     status = File_MarkDeleted(*FileHandle, CopyPath);
             }
@@ -3371,8 +4482,8 @@ ReparseLoop:
             // file was not opened for deletion, but NTFS file systems
             // may sometimes persist an (out of date) creation time
             //
-
-            status = File_SetCreateTime(*FileHandle, CopyPath);
+            if (!File_Delete_v2)
+                status = File_SetCreateTime(*FileHandle, CopyPath);
 
             if (NT_SUCCESS(status)) {
 
@@ -3383,11 +4494,13 @@ ReparseLoop:
                     // directory, then mark all its children deleted
                     //
 
-                    if (DeleteChildren) {
+                    if (!File_Delete_v2) {
+                        if (DeleteChildren) {
 
-                        TlsData->file_NtCreateFile_lock = FALSE;
+                            TlsData->file_NtCreateFile_lock = FALSE;
 
-                        File_MarkChildrenDeleted(TruePath);
+                            File_MarkChildrenDeleted(TruePath);
+                        }
                     }
 
                 } else {
@@ -3401,8 +4514,7 @@ ReparseLoop:
                         // or was deleted, then record it for recovery
                         //
 
-                        IsRecover =
-                            File_RecordRecover(*FileHandle, TruePath);
+                        IsRecover = File_RecordRecover(*FileHandle, TruePath);
                     }
                 }
 
@@ -3423,7 +4535,8 @@ ReparseLoop:
                         // file handle was closed in File_AdjustShortName
                         //
 
-                        status = __sys_NtCreateFile(
+                        //status = __sys_NtCreateFile(
+                        status = File_NtCreateCopyFile(
                             FileHandle, DesiredAccess | FILE_READ_ATTRIBUTES,
                             &objattrs, IoStatusBlock,
                             AllocationSize, FileAttributes,
@@ -3461,15 +4574,27 @@ ReparseLoop:
     // accessible, so try to access the real file
     //
 
-    if (Dll_RestrictedToken && status == STATUS_ACCESS_DENIED) {
+    if (Dll_RestrictedToken && status == STATUS_ACCESS_DENIED && !SkipOriginalTry) {
 
         status = __sys_NtCreateFile(
             FileHandle, DesiredAccess, ObjectAttributes, IoStatusBlock,
             AllocationSize, FileAttributes, ShareAccess, CreateDisposition,
             CreateOptions, EaBuffer, EaLength);
 
+        if (NT_SUCCESS(status)) TrueOpened = TRUE; // is that right?
+
         if (! NT_SUCCESS(status))
             status = STATUS_ACCESS_DENIED;
+    }
+
+    //
+    // Relocation, if we opened a relocated location we need to 
+    // store the original true path for the File_GetName function
+    //
+
+    if (TrueOpened && OriginalPath) {
+
+        Handle_SetRelocationPath(*FileHandle, OriginalPath);
     }
 
     //
@@ -3489,7 +4614,198 @@ ReparseLoop:
         status = GetExceptionCode();
     }
 
+    if (Dll_ApiTrace || Dll_FileTrace) {
+        WCHAR trace_str[2048];
+        ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_NtCreateFileImpl status = 0x%08X", status);
+        SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+    }
+
+    if(pSecurityDescriptor)
+        Dll_Free(pSecurityDescriptor);
+
     SetLastError(LastError);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// File_NtCreateTrueFile
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_NtCreateTrueFile(
+    HANDLE *FileHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    IO_STATUS_BLOCK *IoStatusBlock,
+    LARGE_INTEGER *AllocationSize,
+    ULONG FileAttributes,
+    ULONG ShareAccess,
+    ULONG CreateDisposition,
+    ULONG CreateOptions,
+    void *EaBuffer,
+    ULONG EaLength)
+{
+    NTSTATUS status = __sys_NtCreateFile(
+        FileHandle, DesiredAccess, ObjectAttributes,
+        IoStatusBlock, AllocationSize, FileAttributes,
+        ShareAccess, CreateDisposition, CreateOptions,
+        EaBuffer, EaLength);
+
+    if (!Dll_CompartmentMode)
+    if (status == STATUS_ACCESS_DENIED
+      && SbieApi_QueryConfBool(NULL, L"EnableEFS", FALSE)) {
+
+        WCHAR* TruePath = ObjectAttributes->ObjectName->Buffer;
+
+        //
+        // check if we are handling a EFS file or folder
+        //
+
+        ULONG FileType;
+        status = File_GetFileType(ObjectAttributes, FALSE, &FileType, NULL);
+
+        if (status == STATUS_OBJECT_NAME_NOT_FOUND && CreateDisposition != 0) {
+
+            //
+            // check status of parent directory
+            //
+
+            WCHAR* ptr1 = wcsrchr(TruePath, L'\\');
+            *ptr1 = L'\0';
+            RtlInitUnicodeString(ObjectAttributes->ObjectName, TruePath);
+
+            status = File_GetFileType(ObjectAttributes, FALSE, &FileType, NULL);
+
+            *ptr1 = L'\\';
+            RtlInitUnicodeString(ObjectAttributes->ObjectName, TruePath);
+        }
+
+        if (NT_SUCCESS(status) && (FileType & TYPE_EFS) != 0) {
+
+            //
+            // invoke NtCreateFile Proxy
+            //
+
+            status = File_NtCreateFileProxy(
+                FileHandle, DesiredAccess, ObjectAttributes,
+                IoStatusBlock, AllocationSize, FileAttributes,
+                ShareAccess, CreateDisposition, CreateOptions,
+                EaBuffer, EaLength);
+
+            if(!NT_SUCCESS(status))
+                SbieApi_Log(2225, TruePath);
+        }
+    }
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// File_NtCreateCopyFile
+//---------------------------------------------------------------------------
+
+
+static NTSTATUS File_NtCreateCopyFile(
+    PHANDLE FileHandle,
+    ACCESS_MASK DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PIO_STATUS_BLOCK IoStatusBlock,
+    PLARGE_INTEGER AllocationSize,
+    ULONG FileAttributes,
+    ULONG ShareAccess,
+    ULONG CreateDisposition,
+    ULONG CreateOptions,
+    PVOID EaBuffer,
+    ULONG EaLength)
+{
+    NTSTATUS status = __sys_NtCreateFile(
+        FileHandle, DesiredAccess, ObjectAttributes,
+        IoStatusBlock, AllocationSize, FileAttributes,
+        ShareAccess, CreateDisposition, CreateOptions,
+        EaBuffer, EaLength);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// File_NtCreateFileProxy
+//---------------------------------------------------------------------------
+
+
+NTSTATUS File_NtCreateFileProxy(
+    HANDLE *FileHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    IO_STATUS_BLOCK *IoStatusBlock,
+    LARGE_INTEGER *AllocationSize,
+    ULONG FileAttributes,
+    ULONG ShareAccess,
+    ULONG CreateDisposition,
+    ULONG CreateOptions,
+    void *EaBuffer,
+    ULONG EaLength)
+{
+    NTSTATUS status;
+    static WCHAR* _QueueName = NULL;
+
+    if (!_QueueName) {
+        _QueueName = Dll_Alloc(32 * sizeof(WCHAR));
+        Sbie_snwprintf(_QueueName, 32, L"*USERPROXY_%08X", Dll_SessionId);
+    }
+
+    if (ObjectAttributes->RootDirectory != NULL || ObjectAttributes->ObjectName == NULL) {
+
+        SbieApi_Log(2205, L"NtCreateFile (EFS)");
+        return STATUS_ACCESS_DENIED;
+    }
+
+    ULONG path_len = ObjectAttributes->ObjectName->Length + sizeof(WCHAR);
+    ULONG req_len = sizeof(USER_OPEN_FILE_REQ) + path_len + EaLength;
+    ULONG path_pos = sizeof(USER_OPEN_FILE_REQ);
+    ULONG ea_pos = path_pos + path_len;
+
+    USER_OPEN_FILE_REQ *req = (USER_OPEN_FILE_REQ *)Dll_AllocTemp(req_len);
+
+    WCHAR* path_buff = ((UCHAR*)req) + path_pos;
+    memcpy(path_buff, ObjectAttributes->ObjectName->Buffer, path_len);
+
+    if (EaBuffer && EaLength > 0) {
+        void* ea_buff = ((UCHAR*)req) + ea_pos;
+        memcpy(ea_buff, EaBuffer, EaLength);
+    }
+
+    req->msgid = USER_OPEN_FILE;
+
+    req->DesiredAccess = DesiredAccess;
+    req->FileNameOffset = path_pos;
+    //req->FileNameSize = path_len;
+    req->AllocationSize = AllocationSize ? AllocationSize->QuadPart : 0;
+    req->FileAttributes = FileAttributes;
+    req->ShareAccess = ShareAccess;
+    req->CreateDisposition = CreateDisposition;
+    req->CreateOptions = CreateOptions;
+    req->EaBufferOffset = EaBuffer ? ea_pos : 0;
+    req->EaLength = EaLength;
+
+    USER_OPEN_FILE_RPL *rpl = SbieDll_CallProxySvr(_QueueName, req, req_len, sizeof(*rpl), 100);
+    if (!rpl) {
+        status = STATUS_INTERNAL_ERROR;
+        goto finish;
+    }
+
+    if (NT_SUCCESS(rpl->status)) {
+        status = rpl->error;
+        *FileHandle = (HANDLE)rpl->FileHandle;
+        IoStatusBlock->Status = rpl->Status;
+        IoStatusBlock->Information = (ULONG_PTR)rpl->Information;
+    }
+
+    Dll_Free(rpl);
+finish:
+    Dll_Free(req);
     return status;
 }
 
@@ -3719,11 +5035,16 @@ _FX NTSTATUS File_GetFileType(
 
     *FileType = 0;
 
+    P_NtQueryFullAttributesFile pNtQueryFullAttributesFile = __sys_NtQueryFullAttributesFile;
+    // special case for File_InitRecoverFolders as it's called before we hook those functions
+    if (!pNtQueryFullAttributesFile)
+        pNtQueryFullAttributesFile = NtQueryFullAttributesFile;
+
     if (IsWritePath) {
         status = File_QueryFullAttributesDirectoryFile(
                             ObjectAttributes->ObjectName->Buffer, &info);
     } else {
-        status = __sys_NtQueryFullAttributesFile(ObjectAttributes, &info);
+        status = pNtQueryFullAttributesFile(ObjectAttributes, &info);
     }
 
     if (! NT_SUCCESS(status)) {
@@ -3754,8 +5075,13 @@ _FX NTSTATUS File_GetFileType(
     if (info.FileAttributes & FILE_ATTRIBUTE_SYSTEM)
         type |= TYPE_SYSTEM;
 
-    if (IS_DELETE_MARK(&info.CreationTime))
-        type |= TYPE_DELETED;
+    if (info.FileAttributes & FILE_ATTRIBUTE_ENCRYPTED)
+        type |= TYPE_EFS;
+
+    if (!File_Delete_v2) {
+        if (IS_DELETE_MARK(&info.CreationTime))
+            type |= TYPE_DELETED;
+    }
 
     *FileType = type;
 
@@ -3812,7 +5138,7 @@ _FX BOOLEAN File_CheckDeletedParent(WCHAR *CopyPath)
         }
 
 		//
-		// If we have snapshots check thair status, if we have a entry in the most recent snapshot
+		// If we have snapshots check their status, if we have a entry in the most recent snapshot
 		// than older delete markings are not relevant
 		//
 
@@ -3858,6 +5184,10 @@ _FX NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath)
     ULONG TruePath_len, CopyPath_len;
     IO_STATUS_BLOCK IoStatusBlock;
     FILE_BASIC_INFORMATION basic_info;
+    BOOLEAN IsDeleted = FALSE;
+    OBJECT_ATTRIBUTES objattrs2;
+    UNICODE_STRING objname2;
+    PSECURITY_DESCRIPTOR pSecurityDescriptor = NULL;
 
     //
     // first we traverse backward along the path, removing the last
@@ -3870,6 +5200,11 @@ _FX NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath)
         &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, Secure_NormalSD);
 
     RtlInitUnicodeString(&objname, CopyPath);
+
+    InitializeObjectAttributes(
+        &objattrs2, &objname2, OBJ_CASE_INSENSITIVE, NULL, Secure_NormalSD);
+
+    RtlInitUnicodeString(&objname2, TruePath);
 
     TruePath_len = wcslen(TruePath);
     CopyPath_len = objname.Length / sizeof(WCHAR);
@@ -3901,6 +5236,50 @@ _FX NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath)
         savechar = *sep;
         *sep = L'\0';
 
+        sep2 = TruePath + TruePath_len - (CopyPath_len - (sep - CopyPath));
+        savechar2 = *sep2;
+        *sep2 = L'\0';
+
+        if (Secure_CopyACLs) {
+            
+            if (pSecurityDescriptor) {
+                Dll_Free(pSecurityDescriptor);
+                pSecurityDescriptor = NULL;
+            }
+
+            savelength = objname2.Length;
+            savemaximumlength = objname2.MaximumLength;
+            objname2.Length = (sep2 - TruePath) * sizeof(WCHAR);
+            objname2.MaximumLength = objname2.Length + sizeof(WCHAR);
+
+            status = __sys_NtCreateFile(
+                &handle, FILE_READ_ATTRIBUTES, &objattrs2,
+                &IoStatusBlock, NULL,
+                FILE_ATTRIBUTE_NORMAL, FILE_SHARE_VALID_FLAGS,
+                FILE_OPEN, FILE_DIRECTORY_FILE, NULL, 0);
+
+            if (NT_SUCCESS(status)) {
+
+                ULONG lengthNeeded = 0;
+                status = NtQuerySecurityObject(handle, DACL_SECURITY_INFORMATION | SACL_SECURITY_INFORMATION | /*OWNER_SECURITY_INFORMATION |*/ GROUP_SECURITY_INFORMATION, NULL, 0, &lengthNeeded);
+                if (status == STATUS_BUFFER_TOO_SMALL) {
+                    pSecurityDescriptor = (PSECURITY_DESCRIPTOR)Dll_AllocTemp(lengthNeeded);
+                    status = NtQuerySecurityObject(handle, DACL_SECURITY_INFORMATION | SACL_SECURITY_INFORMATION | /*OWNER_SECURITY_INFORMATION |*/ GROUP_SECURITY_INFORMATION, pSecurityDescriptor, lengthNeeded, &lengthNeeded);
+                    if (NT_SUCCESS(status)) 
+                        File_AddCurrentUserToSD(&pSecurityDescriptor);
+                    else {
+                        Dll_Free(pSecurityDescriptor);
+                        pSecurityDescriptor = NULL;
+                    }
+                }
+
+                NtClose(handle);
+            }
+
+            InitializeObjectAttributes(
+                &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, pSecurityDescriptor ? pSecurityDescriptor : Secure_NormalSD);
+        }
+
         savelength = objname.Length;
         savemaximumlength = objname.MaximumLength;
         objname.Length = (sep - path) * sizeof(WCHAR);
@@ -3911,20 +5290,33 @@ _FX NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath)
             &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
             FILE_OPEN_IF, FILE_DIRECTORY_FILE, NULL, 0);
 
+        if (File_Delete_v2) {
+            if (!NT_SUCCESS(status)) {
+                IsDeleted = FILE_IS_DELETED(File_IsDeletedEx(TruePath, CopyPath, NULL));
+            }
+        }
+
         objname.Length = savelength;
         objname.MaximumLength = savemaximumlength;
         *sep = savechar;
+        *sep2 = savechar2;
 
         if (NT_SUCCESS(status)) {
 
-            status = __sys_NtQueryInformationFile(
-                handle, &IoStatusBlock, &basic_info,
-                sizeof(FILE_BASIC_INFORMATION), FileBasicInformation);
+            if (!File_Delete_v2) {
+
+                status = __sys_NtQueryInformationFile(
+                    handle, &IoStatusBlock, &basic_info,
+                    sizeof(FILE_BASIC_INFORMATION), FileBasicInformation);
+
+                if (NT_SUCCESS(status)) {
+                    IsDeleted = IS_DELETE_MARK(&basic_info.CreationTime);
+                }
+            }
 
             NtClose(handle);
 
-            if (NT_SUCCESS(status) &&
-                    IS_DELETE_MARK(&basic_info.CreationTime)) {
+            if (IsDeleted) {
 
                 return STATUS_OBJECT_PATH_NOT_FOUND;
             }
@@ -3976,6 +5368,51 @@ _FX NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath)
         savechar = *sep;
         *sep = L'\0';
 
+        if (Secure_CopyACLs) {
+            
+            if (pSecurityDescriptor) {
+                Dll_Free(pSecurityDescriptor);
+                pSecurityDescriptor = NULL;
+            }
+
+            savechar2 = *sep2;
+            *sep2 = L'\0';
+
+            savelength = objname2.Length;
+            savemaximumlength = objname2.MaximumLength;
+            objname2.Length = (sep2 - TruePath) * sizeof(WCHAR);
+            objname2.MaximumLength = objname2.Length + sizeof(WCHAR);
+
+            status = __sys_NtCreateFile(
+                &handle, FILE_READ_ATTRIBUTES, &objattrs2,
+                &IoStatusBlock, NULL,
+                FILE_ATTRIBUTE_NORMAL, FILE_SHARE_VALID_FLAGS,
+                FILE_OPEN, FILE_DIRECTORY_FILE, NULL, 0);
+
+            if (NT_SUCCESS(status)) {
+
+                ULONG lengthNeeded = 0;
+                status = NtQuerySecurityObject(handle, DACL_SECURITY_INFORMATION | SACL_SECURITY_INFORMATION | /*OWNER_SECURITY_INFORMATION |*/ GROUP_SECURITY_INFORMATION, NULL, 0, &lengthNeeded);
+                if (status == STATUS_BUFFER_TOO_SMALL) {
+                    pSecurityDescriptor = (PSECURITY_DESCRIPTOR)Dll_AllocTemp(lengthNeeded);
+                    status = NtQuerySecurityObject(handle, DACL_SECURITY_INFORMATION | SACL_SECURITY_INFORMATION | /*OWNER_SECURITY_INFORMATION |*/ GROUP_SECURITY_INFORMATION, pSecurityDescriptor, lengthNeeded, &lengthNeeded);
+                    if (NT_SUCCESS(status)) 
+                        File_AddCurrentUserToSD(&pSecurityDescriptor);
+                    else {
+                        Dll_Free(pSecurityDescriptor);
+                        pSecurityDescriptor = NULL;
+                    }
+                }
+
+                NtClose(handle);
+            }
+
+            InitializeObjectAttributes(
+                &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, pSecurityDescriptor ? pSecurityDescriptor : Secure_NormalSD);
+
+            *sep2 = savechar2;
+        }
+
         savelength = objname.Length;
         savemaximumlength = objname.MaximumLength;
         objname.Length = (sep - path) * sizeof(WCHAR);
@@ -4007,6 +5444,9 @@ _FX NTSTATUS File_CreatePath(WCHAR *TruePath, WCHAR *CopyPath)
         if (! NT_SUCCESS(status))
             break;
     }
+    
+    if(pSecurityDescriptor)
+        Dll_Free(pSecurityDescriptor);
 
     return status;
 }
@@ -4589,6 +6029,7 @@ _FX NTSTATUS File_NtQueryAttributesFile(
 // File_NtQueryFullAttributesFile
 //---------------------------------------------------------------------------
 
+
 _FX NTSTATUS File_NtQueryFullAttributesFile(
     OBJECT_ATTRIBUTES *ObjectAttributes,
     FILE_NETWORK_OPEN_INFORMATION *FileInformation)
@@ -4616,6 +6057,7 @@ _FX NTSTATUS File_NtQueryFullAttributesFile(
     return status;
 }
 
+
 //---------------------------------------------------------------------------
 // File_NtQueryFullAttributesFileImpl
 //---------------------------------------------------------------------------
@@ -4634,6 +6076,8 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
     WCHAR *TruePath;
     WCHAR *CopyPath;
     ULONG FileFlags, FileAttrs, mp_flags;
+    ULONG TruePathFlags;
+    WCHAR* OriginalPath;
 
     //
     // special case:  when it starts, the Windows Explorer process looks
@@ -4673,6 +6117,12 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
     status = File_GetName(
         ObjectAttributes->RootDirectory, ObjectAttributes->ObjectName,
         &TruePath, &CopyPath, &FileFlags);
+
+    if (Dll_ApiTrace || Dll_FileTrace) {
+        WCHAR trace_str[2048];
+        ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_NtQueryFullAttributesFileImpl %s", TruePath);
+        SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+    }
 
     if (! NT_SUCCESS(status)) {
 
@@ -4738,13 +6188,11 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
     // try NtQueryFullAttributesFile on the CopyPath first
     //
 
+    if (!File_Delete_v2)
     if (File_CheckDeletedParent(CopyPath)) {
         status = STATUS_OBJECT_PATH_NOT_FOUND;
         __leave;
     }
-
-	if (File_Snapshot != NULL)
-		File_FindSnapshotPath(&CopyPath);
 
     RtlInitUnicodeString(&objname, CopyPath);
 
@@ -4754,14 +6202,28 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
             status != STATUS_OBJECT_NAME_NOT_FOUND &&
             status != STATUS_OBJECT_PATH_NOT_FOUND)) {
 
-        if (NT_SUCCESS(status) &&
+        if (!File_Delete_v2) {
+
+            if (NT_SUCCESS(status) &&
                 IS_DELETE_MARK(&FileInformation->CreationTime))
-            status = STATUS_OBJECT_NAME_NOT_FOUND;
+                status = STATUS_OBJECT_NAME_NOT_FOUND;
+        }
 
         if (NT_SUCCESS(status))
             FileAttrs = FileInformation->FileAttributes;
 
         __leave;
+    }
+
+    //
+    // Check true path relocation
+    //
+
+    OriginalPath = NULL;
+    WCHAR* OldTruePath = File_ResolveTruePath(TruePath, CopyPath, &TruePathFlags);
+    if (OldTruePath) {
+        OriginalPath = TruePath;
+        TruePath = OldTruePath;
     }
 
     //
@@ -4772,26 +6234,43 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
 
     if (PATH_IS_WRITE(mp_flags)) {
 
-        int depth = File_CheckDepthForIsWritePath(TruePath);
-        if (depth == 0) {
-            status = File_QueryFullAttributesDirectoryFile(
-                                                TruePath, FileInformation);
-            if (status == STATUS_NOT_A_DIRECTORY)
-                status = STATUS_OBJECT_NAME_NOT_FOUND;
-        } else if (depth == 1)
-            status = STATUS_OBJECT_NAME_NOT_FOUND;
-        else {
-            // if depth > 1 we leave the status from querying
-            // the copy path, which would be
-            // - STATUS_OBJECT_NAME_NOT_FOUND if copy parent exists
-            // - STATUS_OBJECT_PATH_NOT_FOUND if it does not exist
+        BOOLEAN use_rule_specificity = (Dll_ProcessFlags & SBIE_FLAG_RULE_SPECIFICITY) != 0;
+
+        if (use_rule_specificity && SbieDll_HasReadableSubPath(L'f', OriginalPath ? OriginalPath : TruePath)){
+
             //
+            // When using Rule specificity we need to create some dummy directories 
+            //
+
+            File_CreateBoxedPath(OriginalPath ? OriginalPath : TruePath);
         }
+        else if (OriginalPath) {
+            ; // try TruePath which points by now to the snapshot location
+        }
+        else {
 
-        if (NT_SUCCESS(status))
-            FileAttrs = FileInformation->FileAttributes;
+            int depth = File_CheckDepthForIsWritePath(TruePath);
+            if (depth == 0) {
+                status = File_QueryFullAttributesDirectoryFile(
+                    TruePath, FileInformation);
+                if (status == STATUS_NOT_A_DIRECTORY)
+                    status = STATUS_OBJECT_NAME_NOT_FOUND;
+            }
+            else if (depth == 1)
+                status = STATUS_OBJECT_NAME_NOT_FOUND;
+            else {
+                // if depth > 1 we leave the status from querying
+                // the copy path, which would be
+                // - STATUS_OBJECT_NAME_NOT_FOUND if copy parent exists
+                // - STATUS_OBJECT_PATH_NOT_FOUND if it does not exist
+                //
+            }
 
-        __leave;
+            if (NT_SUCCESS(status))
+                FileAttrs = FileInformation->FileAttributes;
+
+            __leave;
+        }
     }
 
     //
@@ -4802,6 +6281,21 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
     RtlInitUnicodeString(&objname, TruePath);
 
     status2 = __sys_NtQueryFullAttributesFile(&objattrs, FileInformation);
+
+    if (TruePathFlags && NT_SUCCESS(status2)) {
+
+        //
+        // if we found only the true file check if its listed as deleted
+        //
+
+        if (FILE_PARENT_DELETED(TruePathFlags)) { // parent deleted
+            status = STATUS_OBJECT_PATH_NOT_FOUND;
+            __leave;
+        } else if (FILE_IS_DELETED(TruePathFlags)) { // path deleted
+            status = STATUS_OBJECT_NAME_NOT_FOUND;
+            __leave;
+        }
+    }
 
     if (status2 != STATUS_OBJECT_PATH_NOT_FOUND) {
 
@@ -4826,9 +6320,140 @@ _FX NTSTATUS File_NtQueryFullAttributesFileImpl(
         status = STATUS_OBJECT_NAME_INVALID;
     }
 
+    if (Dll_ApiTrace || Dll_FileTrace) {
+        WCHAR trace_str[2048];
+        ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_NtQueryFullAttributesFileImpl status = 0x%08X", status);
+        SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+    }
+
     Dll_PopTlsNameBuffer(TlsData);
     SetLastError(LastError);
     return status;
+}
+
+
+#if (NTDDI_VERSION < NTDDI_WIN8)
+// FileIdInformation - FILE_ID_INFO is not provided with _WIN32_WINNT=0x0502
+typedef struct _FILE_ID_INFO {
+    ULONGLONG        VolumeSerialNumber;
+    UCHAR            FileId[16];
+} FILE_ID_INFO, *PFILE_ID_INFO;
+#endif
+
+
+// FileStatBasicInformation - FILE_STAT_BASIC_INFORMATION is only provided
+// with NTDDI_WIN11_ZN, so use a private copy of the layout.  the leading
+// fields up to NumberOfLinks match FILE_STAT_INFORMATION and
+// FILE_STAT_LX_INFORMATION, all of which start with the 64-bit FileId
+typedef struct _SBIE_FILE_STAT_BASIC_INFORMATION {
+    LARGE_INTEGER    FileId;
+    LARGE_INTEGER    CreationTime;
+    LARGE_INTEGER    LastAccessTime;
+    LARGE_INTEGER    LastWriteTime;
+    LARGE_INTEGER    ChangeTime;
+    LARGE_INTEGER    AllocationSize;
+    LARGE_INTEGER    EndOfFile;
+    ULONG            FileAttributes;
+    ULONG            ReparseTag;
+    ULONG            NumberOfLinks;
+    ULONG            DeviceType;
+    ULONG            DeviceCharacteristics;
+    ULONG            Reserved;
+    LARGE_INTEGER    VolumeSerialNumber;
+    UCHAR            FileId128[16];
+} SBIE_FILE_STAT_BASIC_INFORMATION;
+
+C_ASSERT(FIELD_OFFSET(SBIE_FILE_STAT_BASIC_INFORMATION, FileId128) == 88);
+C_ASSERT(sizeof(SBIE_FILE_STAT_BASIC_INFORMATION) == 104);
+
+
+//---------------------------------------------------------------------------
+// File_InfoClassHasFileId
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN File_InfoClassHasFileId(FILE_INFORMATION_CLASS FileInformationClass)
+{
+    return (FileInformationClass == FileInternalInformation     ||
+            FileInformationClass == FileAllInformation          ||
+            FileInformationClass == FileIdInformation           ||
+            FileInformationClass == FileStatInformation         ||
+            FileInformationClass == FileStatLxInformation       ||
+            FileInformationClass == FileStatBasicInformation);
+}
+
+
+//---------------------------------------------------------------------------
+// File_ScrambleFileIdInfo
+//---------------------------------------------------------------------------
+
+
+_FX void File_ScrambleFileIdInfo(
+    void *FileInformation, ULONG Length,
+    FILE_INFORMATION_CLASS FileInformationClass)
+{
+    LARGE_INTEGER *FileId = NULL;
+    LARGE_INTEGER *FileId2 = NULL;
+    ULONG MinLength = 0;
+
+    //
+    // scramble the FileId of a file in the sandbox, see the discussion
+    // in File_NtQueryInformationFile and also File_GetName_FromFileId.
+    //
+    // the 128-bit FileId in FILE_ID_INFO and FILE_STAT_BASIC_INFORMATION
+    // holds on most file systems the same value as the 64-bit FileId in
+    // its low 64 bits, hence scramble only those, the same way
+    //
+
+    if (FileInformationClass == FileInternalInformation) {
+
+        FileId = &((FILE_INTERNAL_INFORMATION *)FileInformation)
+                        ->IndexNumber;
+        MinLength = sizeof(FILE_INTERNAL_INFORMATION);
+
+    } else if (FileInformationClass == FileAllInformation) {
+
+        FileId = &(((FILE_ALL_INFORMATION *)FileInformation)->
+                        InternalInformation.IndexNumber);
+        MinLength = FIELD_OFFSET(FILE_ALL_INFORMATION, InternalInformation)
+                  + sizeof(FILE_INTERNAL_INFORMATION);
+
+    } else if (FileInformationClass == FileIdInformation) {
+
+        FileId = (LARGE_INTEGER *)
+            ((FILE_ID_INFO *)FileInformation)->FileId;
+        MinLength = sizeof(FILE_ID_INFO);
+
+    } else if (FileInformationClass == FileStatInformation ||
+               FileInformationClass == FileStatLxInformation) {
+
+        FileId = &((SBIE_FILE_STAT_BASIC_INFORMATION *)FileInformation)
+                        ->FileId;
+        MinLength = sizeof(LARGE_INTEGER);
+
+    } else if (FileInformationClass == FileStatBasicInformation) {
+
+        FileId = &((SBIE_FILE_STAT_BASIC_INFORMATION *)FileInformation)
+                        ->FileId;
+        FileId2 = (LARGE_INTEGER *)
+            ((SBIE_FILE_STAT_BASIC_INFORMATION *)FileInformation)->FileId128;
+        MinLength = sizeof(SBIE_FILE_STAT_BASIC_INFORMATION);
+    }
+
+    if (Length < MinLength)
+        return;
+
+    if (FileId && FileId->QuadPart) {
+
+        FileId->LowPart  ^= 0xFFFFFFFF;
+        FileId->HighPart ^= 0xFFFFFFFF;
+    }
+
+    if (FileId2 && FileId2->QuadPart) {
+
+        FileId2->LowPart  ^= 0xFFFFFFFF;
+        FileId2->HighPart ^= 0xFFFFFFFF;
+    }
 }
 
 
@@ -4891,8 +6516,6 @@ _FX NTSTATUS File_NtQueryInformationFile(
 
     else if (FileInformationClass != FileNameInformation) {
 
-        LARGE_INTEGER *FileId = NULL;
-
         status = __sys_NtQueryInformationFile(
             FileHandle, IoStatusBlock, FileInformation,
             Length, FileInformationClass);
@@ -4903,7 +6526,7 @@ _FX NTSTATUS File_NtQueryInformationFile(
         // that the file can be opened by it without unscrambling
         // (see also File_GetName_FromFileId)
         //
-        // the reason for this is the possibily of files on both C:
+        // the reason for this is the possibly of files on both C:
         // and D: drives having the same FileId.  the program may
         // wish to open use a handle on drive C: to open using the
         // FileId by might end up using a sandbox handle like
@@ -4911,37 +6534,24 @@ _FX NTSTATUS File_NtQueryInformationFile(
         // makes it impossible to figure out if the program wants
         // the file on C: or the sandboxed file on D:.  to make
         // this less likely to be a problem, we scrambe the FileId
-        // for files in the sandbox.  see also NtQueryDirectoryFile
-        // and File_GetFullInformation
+        // for files in the sandbox.  see also NtQueryDirectoryFile,
+        // File_GetFullInformation and File_NtQueryInformationByName
         //
 
-        if (FileInformationClass == FileInternalInformation &&
-                NT_SUCCESS(status)) {
-
-            FileId = &((FILE_INTERNAL_INFORMATION *)FileInformation)
-                            ->IndexNumber;
-
-        } else if (FileInformationClass == FileAllInformation &&
-            (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW)) {
-
-            FileId = &(((FILE_ALL_INFORMATION *)FileInformation)->
-                            InternalInformation.IndexNumber);
-        }
-
-        if (FileId && FileId->QuadPart) {
+        if (File_InfoClassHasFileId(FileInformationClass) &&
+                (NT_SUCCESS(status) ||
+                    (FileInformationClass == FileAllInformation &&
+                        status == STATUS_BUFFER_OVERFLOW))) {
 
             BOOLEAN IsBoxedPath;
-            WCHAR *path = Dll_AllocTemp(8192);
             NTSTATUS status2 =
-                SbieDll_GetHandlePath(FileHandle, path, &IsBoxedPath);
+                SbieDll_GetHandlePath(FileHandle, NULL, &IsBoxedPath);
             if (IsBoxedPath && (NT_SUCCESS(status2)
                                     || (status2 == STATUS_BAD_INITIAL_PC))) {
 
-                FileId->LowPart  ^= 0xFFFFFFFF;
-                FileId->HighPart ^= 0xFFFFFFFF;
+                File_ScrambleFileIdInfo(
+                    FileInformation, Length, FileInformationClass);
             }
-
-            Dll_Free(path);
         }
 
         return status;
@@ -5022,14 +6632,24 @@ _FX NTSTATUS File_NtQueryInformationFile(
             // otherwise we do normal drive letter processing
             //
 
-            SbieDll_TranslateNtToDosPath(TruePath);
-            TruePathLen = wcslen(TruePath);
-            if (TruePathLen >= 2 && TruePath[1] == L':') {
-                if (TruePathLen == 2)
-                    TruePathLen = 0;
-                else {
-                    TruePath += 2;
-                    TruePathLen -= 2;
+            if (SbieDll_TranslateNtToDosPath(TruePath)) {
+                TruePathLen = wcslen(TruePath);
+                if (TruePathLen >= 2 && TruePath[1] == L':') {
+                    if (TruePathLen == 2)
+                        TruePathLen = 0;
+                    else {
+                        TruePath += 2;
+                        TruePathLen -= 2;
+                    }
+                }
+            }
+            else { // todo: fix-me this is not elegant
+                TruePathLen = wcslen(TruePath);
+                const FILE_GUID* guid = File_GetGuidForPath(TruePath, TruePathLen);
+                if (guid) {
+                    TruePath += guid->len;
+                    TruePathLen -= guid->len;
+                    LeaveCriticalSection(File_DrivesAndLinks_CritSec);
                 }
             }
         }
@@ -5069,6 +6689,264 @@ _FX NTSTATUS File_NtQueryInformationFile(
 
 
 //---------------------------------------------------------------------------
+// File_NtQueryInformationByName
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_NtQueryInformationByName(
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PIO_STATUS_BLOCK IoStatusBlock,
+    PVOID FileInformation,
+    ULONG Length,
+    FILE_INFORMATION_CLASS FileInformationClass
+)
+{
+    ULONG LastError;
+    THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
+
+    NTSTATUS status, status2;
+    OBJECT_ATTRIBUTES objattrs;
+    UNICODE_STRING objname;
+    WCHAR *TruePath;
+    WCHAR *CopyPath;
+    ULONG FileFlags, mp_flags;
+    ULONG TruePathFlags;
+    WCHAR* OriginalPath;
+
+    Dll_PushTlsNameBuffer(TlsData);
+
+    InitializeObjectAttributes(
+        &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+    __try {
+
+        //
+        // get the file name we're trying to open
+        //
+
+        status = File_GetName(
+            ObjectAttributes->RootDirectory, ObjectAttributes->ObjectName,
+            &TruePath, &CopyPath, &FileFlags);
+
+        if (Dll_ApiTrace || Dll_FileTrace) {
+            WCHAR trace_str[2048];
+            ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_NtQueryInformationByName %s", TruePath);
+            SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+        }
+
+        if (! NT_SUCCESS(status)) {
+
+            if (status == STATUS_BAD_INITIAL_PC) {
+
+                //
+                // if we get STATUS_BAD_INITIAL_PC here, this is most likely
+                // an attempt to query the attributes of the root directory,
+                // so we can do it on the true path
+                //
+
+                wcscat(TruePath, L"\\");
+                RtlInitUnicodeString(&objname, TruePath);
+
+                status = __sys_NtQueryInformationByName(
+                    &objattrs, IoStatusBlock, FileInformation,
+                    Length, FileInformationClass);
+            }
+
+            __leave;
+        }
+
+        //
+        // check if this is a closed path
+        //
+
+        mp_flags = File_MatchPath(TruePath, &FileFlags);
+
+        if (PATH_IS_CLOSED(mp_flags)) {
+
+            status = STATUS_ACCESS_DENIED;
+
+            __leave;
+        }
+
+        //
+        // check if this is an open path
+        //
+
+        if (PATH_IS_OPEN(mp_flags)) {
+
+            RtlInitUnicodeString(&objname, TruePath);
+
+            status = __sys_NtQueryInformationByName(
+                &objattrs, IoStatusBlock, FileInformation,
+                Length, FileInformationClass);
+
+            __leave;
+        }
+
+        //
+        // try NtQueryInformationByName on the CopyPath first
+        //
+
+        if (!File_Delete_v2)
+            if (File_CheckDeletedParent(CopyPath)) {
+                status = STATUS_OBJECT_PATH_NOT_FOUND;
+                __leave;
+            }
+
+        RtlInitUnicodeString(&objname, CopyPath);
+
+        status = __sys_NtQueryInformationByName(
+            &objattrs, IoStatusBlock, FileInformation,
+            Length, FileInformationClass);
+
+        if (NT_SUCCESS(status) || (
+            status != STATUS_OBJECT_NAME_NOT_FOUND &&
+            status != STATUS_OBJECT_PATH_NOT_FOUND)) {
+
+            // todo
+            /*if (!File_Delete_v2) {
+
+                if (NT_SUCCESS(status) &&
+                    IS_DELETE_MARK(&FileInformation->CreationTime))
+                    status = STATUS_OBJECT_NAME_NOT_FOUND;
+            }*/
+
+            //
+            // the file is in the sandbox, so scramble the FileId the same
+            // way as File_NtQueryInformationFile does for a handle
+            //
+
+            if (NT_SUCCESS(status)) {
+
+                File_ScrambleFileIdInfo(
+                    FileInformation, Length, FileInformationClass);
+            }
+
+            __leave;
+        }
+
+        //
+        // Check true path relocation
+        //
+
+        OriginalPath = NULL;
+        WCHAR* OldTruePath = File_ResolveTruePath(TruePath, CopyPath, &TruePathFlags);
+        if (OldTruePath) {
+            OriginalPath = TruePath;
+            TruePath = OldTruePath;
+        }
+
+        //
+        // check if this is a write-only path.  if the path is not
+        // the highest level match on the write-only setting, we
+        // pretend the path does not exist; see also NtCreateFile
+        //
+
+        if (PATH_IS_WRITE(mp_flags)) {
+
+            BOOLEAN use_rule_specificity = (Dll_ProcessFlags & SBIE_FLAG_RULE_SPECIFICITY) != 0;
+
+            if (use_rule_specificity && SbieDll_HasReadableSubPath(L'f', OriginalPath ? OriginalPath : TruePath)){
+
+                //
+                // When using Rule specificity we need to create some dummy directories 
+                //
+
+                File_CreateBoxedPath(OriginalPath ? OriginalPath : TruePath);
+            }
+            else if (OriginalPath) {
+                ; // try TruePath which points by now to the snapshot location
+            }
+            else {
+
+                int depth = File_CheckDepthForIsWritePath(TruePath);
+                if (depth == 0) {
+
+                    RtlInitUnicodeString(&objname, TruePath);
+
+                    status = __sys_NtQueryInformationByName(
+                        &objattrs, IoStatusBlock, FileInformation,
+                        Length, FileInformationClass);
+                }
+                else if (depth == 1)
+                    status = STATUS_OBJECT_NAME_NOT_FOUND;
+                else {
+                    // if depth > 1 we leave the status from querying
+                    // the copy path, which would be
+                    // - STATUS_OBJECT_NAME_NOT_FOUND if copy parent exists
+                    // - STATUS_OBJECT_PATH_NOT_FOUND if it does not exist
+                    //
+                }
+
+                __leave;
+            }
+        }
+
+        //
+        // if we couldn't find CopyPath, or if it's an open path,
+        // then try on the TruePath
+        //
+
+        RtlInitUnicodeString(&objname, TruePath);
+
+        status2 = __sys_NtQueryInformationByName(
+            &objattrs, IoStatusBlock, FileInformation,
+            Length, FileInformationClass);
+
+        if (TruePathFlags && NT_SUCCESS(status2)) {
+
+            //
+            // if we found only the true file check if its listed as deleted
+            //
+
+            if (FILE_PARENT_DELETED(TruePathFlags)) { // parent deleted
+                status = STATUS_OBJECT_PATH_NOT_FOUND;
+                __leave;
+            } else if (FILE_IS_DELETED(TruePathFlags)) { // path deleted
+                status = STATUS_OBJECT_NAME_NOT_FOUND;
+                __leave;
+            }
+        }
+
+        if (status2 != STATUS_OBJECT_PATH_NOT_FOUND) {
+
+            status = status2;
+
+            //
+            // if the true path was relocated, it points to a snapshot
+            // inside the sandbox, so scramble the FileId as above
+            //
+
+            if (OriginalPath && NT_SUCCESS(status)) {
+
+                File_ScrambleFileIdInfo(
+                    FileInformation, Length, FileInformationClass);
+            }
+        }
+
+        //
+        // finish
+        //
+
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        status = GetExceptionCode();
+    }
+
+    if (Dll_ApiTrace || Dll_FileTrace) {
+        WCHAR trace_str[2048];
+        ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_NtQueryInformationByName status = 0x%08X", status);
+        SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+    }
+
+    Dll_PopTlsNameBuffer(TlsData);
+    SetLastError(LastError);
+    return status;
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
 // File_GetFinalPathNameByHandleW
 //---------------------------------------------------------------------------
 
@@ -5082,15 +6960,15 @@ _FX ULONG File_GetFinalPathNameByHandleW(
     WCHAR *path, *result;
     BOOLEAN IsBoxedPath;
 
-    path = Dll_AllocTemp(8192);
-    status = SbieDll_GetHandlePath(hFile, path, &IsBoxedPath);
+    status = SbieDll_GetHandlePath(hFile, NULL, &IsBoxedPath);
     if (IsBoxedPath &&
             (NT_SUCCESS(status) || (status == STATUS_BAD_INITIAL_PC))) {
 
         //
         // the specified file is inside the sandbox, so handle the request
         //
-
+        
+        path = Dll_AllocTemp(8192);
         status = SbieDll_GetHandlePath(hFile, path, NULL);
         if (! NT_SUCCESS(status)) {
 
@@ -5124,6 +7002,8 @@ _FX ULONG File_GetFinalPathNameByHandleW(
                     Dll_Free(result);
             }
         }
+
+        Dll_Free(path);
     }
 
     //
@@ -5137,7 +7017,12 @@ _FX ULONG File_GetFinalPathNameByHandleW(
         err = GetLastError();
     }
 
-    Dll_Free(path);
+    if (Dll_ApiTrace || Dll_FileTrace) {
+        WCHAR trace_str[2048];
+        ULONG len = Sbie_snwprintf(trace_str, 2048, L"File_GetFinalPathNameByHandleW %s", lpszFilePath);
+        SbieApi_MonitorPut2Ex(MONITOR_APICALL | MONITOR_TRACE, len, trace_str, FALSE, FALSE);
+    }
+
     SetLastError(err);
     return rc;
 }
@@ -5153,11 +7038,11 @@ _FX WCHAR *File_GetFinalPathNameByHandleW_2(WCHAR *TruePath, ULONG dwFlags)
     static const WCHAR *_DosPrefix = L"\\\\?\\UNC\\";
     const FILE_DRIVE *file_drive;
     const FILE_LINK *file_link;
-    const WCHAR *suffix;
+    const WCHAR *suffix, *suffix2;
     WCHAR *path;
     WCHAR *ReparsedPath;
     ULONG TruePath_len;
-    ULONG suffix_len;
+    ULONG suffix_len, suffix2_len;
     WCHAR drive_letter;
     BOOLEAN AddBackslash;
 
@@ -5254,6 +7139,7 @@ _FX WCHAR *File_GetFinalPathNameByHandleW_2(WCHAR *TruePath, ULONG dwFlags)
     ReparsedPath = NULL;
     AddBackslash = FALSE;
     drive_letter = 0;
+    suffix2 = NULL;
 
     file_link = File_FindPermLinksForMatchPath(TruePath, TruePath_len);
     if (file_link) {
@@ -5303,18 +7189,33 @@ _FX WCHAR *File_GetFinalPathNameByHandleW_2(WCHAR *TruePath, ULONG dwFlags)
 
             file_drive = File_GetDriveForPath(TruePath, TruePath_len);
             if (! file_drive) {
-                // release lock by File_FindPermLinksForMatchPath
-                LeaveCriticalSection(File_DrivesAndLinks_CritSec);
-                SetLastError(ERROR_PATH_NOT_FOUND);
-                return NULL;
+
+                file_drive = File_GetDriveForPath(file_link->src, file_link->src_len);
+                if (!file_drive) {
+
+                    // release lock by File_FindPermLinksForMatchPath
+                    LeaveCriticalSection(File_DrivesAndLinks_CritSec);
+                    SetLastError(ERROR_PATH_NOT_FOUND);
+                    return NULL;
+                }
+                else
+                {
+                    drive_letter = file_drive->letter;
+                    suffix = file_link->src + file_drive->len;
+                    suffix2 = TruePath + file_link->dst_len;
+
+                    // release lock by File_GetDriveForPath
+                    LeaveCriticalSection(File_DrivesAndLinks_CritSec);
+                }
             }
+            else
+            {
+                drive_letter = file_drive->letter;
+                suffix = TruePath + file_drive->len;
 
-            drive_letter = file_drive->letter;
-            suffix = TruePath + file_drive->len;
-
-            // release lock by File_GetDriveForPath
-            LeaveCriticalSection(File_DrivesAndLinks_CritSec);
-
+                // release lock by File_GetDriveForPath
+                LeaveCriticalSection(File_DrivesAndLinks_CritSec);
+            }
         }
 
         // release lock by File_FindPermLinksForMatchPath
@@ -5360,11 +7261,15 @@ _FX WCHAR *File_GetFinalPathNameByHandleW_2(WCHAR *TruePath, ULONG dwFlags)
     } else { // VOLUME_NAME_DOS
 
         suffix_len = wcslen(suffix);
-        path = Dll_AllocTemp((suffix_len + 16) * sizeof(WCHAR));
+        suffix2_len = suffix2 ? wcslen(suffix2) : 0;
+        path = Dll_AllocTemp((suffix_len + suffix2_len + 16) * sizeof(WCHAR));
         wmemcpy(path, _DosPrefix, 4);
         path[4] = drive_letter;
         path[5] = L':';
         wmemcpy(path + 6, suffix, suffix_len + 1);
+        if (suffix2)
+            wcscat(path, suffix2);
+
     }
 
     if (AddBackslash)
@@ -5548,7 +7453,12 @@ _FX NTSTATUS File_NtSetInformationFile(
     } else if (FileInformationClass == FileDispositionInformation ||
                 FileInformationClass == FileDispositionInformationEx) {
 
-        if (Length < sizeof(FILE_DISPOSITION_INFORMATION))
+        ULONG disposition_length =
+            FileInformationClass == FileDispositionInformationEx
+            ? sizeof(FILE_DISPOSITION_INFORMATION_EX)
+            : sizeof(FILE_DISPOSITION_INFORMATION);
+
+        if (Length < disposition_length)
             status = STATUS_INFO_LENGTH_MISMATCH;
         else
             status = File_SetDisposition(
@@ -5561,7 +7471,7 @@ _FX NTSTATUS File_NtSetInformationFile(
     } else if ( FileInformationClass == FileRenameInformation ||
                 FileInformationClass == FileRenameInformationEx ) {
 
-        status = File_RenameFile(FileHandle, FileInformation);
+        status = File_RenameFile(FileHandle, FileInformation, FALSE);
 
     //
     // pipe state request on a proxy pipe
@@ -5578,6 +7488,41 @@ _FX NTSTATUS File_NtSetInformationFile(
         status = File_SetProxyPipe(
             FileHandle, IoStatusBlock,
             FileInformation, Length, FileInformationClass);
+    //
+    // link request
+    //
+
+    } else if ( FileInformationClass == FileLinkInformation ||
+                FileInformationClass == FileLinkInformationEx || 
+                FileInformationClass == FileHardLinkInformation ||
+                FileInformationClass == FileHardLinkFullIdInformation) {
+
+        if (FileInformationClass == FileLinkInformation || 
+            FileInformationClass == FileLinkInformationEx) {
+
+            status = File_RenameFile(FileHandle, FileInformation, TRUE);
+
+        }
+        else // todo
+        {
+            FillIoStatusBlock = FALSE;
+
+            status = __sys_NtSetInformationFile(
+                FileHandle, IoStatusBlock,
+                FileInformation, Length, FileInformationClass);
+        }
+
+        if (!NT_SUCCESS(status)) {
+            //
+            // we don't support hard links in the sandbox, but return
+            // STATUS_INVALID_DEVICE_REQUEST and hopefully the caller will
+            // invoke CopyFile instead.  dfsvc.exe (ClickOnce) does that.
+            //
+
+            status = STATUS_INVALID_DEVICE_REQUEST;
+
+            FillIoStatusBlock = TRUE;
+        }
 
     //
     // any other request
@@ -5590,20 +7535,6 @@ _FX NTSTATUS File_NtSetInformationFile(
         status = __sys_NtSetInformationFile(
             FileHandle, IoStatusBlock,
             FileInformation, Length, FileInformationClass);
-
-        if ((FileInformationClass == FileLinkInformation ||
-            FileInformationClass == FileHardLinkFullIdInformation)
-                && (! NT_SUCCESS(status))) {
-            //
-            // we don't support hard links in the sandbox, but return
-            // STATUS_INVALID_DEVICE_REQUEST and hopefully the caller will
-            // invoke CopyFile instead.  dfsvc.exe (ClickOnce) does that.
-            //
-
-            status = STATUS_INVALID_DEVICE_REQUEST;
-
-            FillIoStatusBlock = TRUE;
-        }
     }
 
     if (FillIoStatusBlock) {
@@ -5839,34 +7770,29 @@ _FX NTSTATUS File_SetDisposition(
     THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
 
     UNICODE_STRING uni;
-    WCHAR *DosPath;
+    //WCHAR *DosPath;
     NTSTATUS status;
+    ULONG FileFlags;
     ULONG mp_flags;
+    FILE_ATTRIBUTE_TAG_INFORMATION taginfo;
 
     //
     // check if the specified path is an open or closed path
     //
 
     RtlInitUnicodeString(&uni, L"");
-
+    
     mp_flags = 0;
-    DosPath = NULL;
+    //DosPath = NULL;
 
     Dll_PushTlsNameBuffer(TlsData);
 
     __try {
 
         WCHAR *TruePath, *CopyPath;
-        ULONG FileFlags;
 
         status = File_GetName(
                     FileHandle, &uni, &TruePath, &CopyPath, &FileFlags);
-
-        //
-        // fix-me: this is broken, instead of deleting files on close it deletes them instantly
-        //          possible workarounds use __sys_NtSetInformationFile for files that reside only in the sandbox
-        //          or implement proper deletion on handle close in File_NtCloseImpl
-        //
 
         if (NT_SUCCESS(status)) {
 
@@ -5877,11 +7803,19 @@ _FX NTSTATUS File_SetDisposition(
 
             else if (PATH_NOT_OPEN(mp_flags)) {
 
+                status = __sys_NtQueryInformationFile(
+                    FileHandle, IoStatusBlock,
+                    &taginfo, sizeof(taginfo), FileAttributeTagInformation);
+
+                if (NT_SUCCESS(status) && (taginfo.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0)
+                    __leave;
+
                 status = File_DeleteDirectory(CopyPath, TRUE);
 
                 if (status != STATUS_DIRECTORY_NOT_EMPTY)
                     status = STATUS_SUCCESS;
 
+                /*
                 if (NT_SUCCESS(status) && Dll_ChromeSandbox) {
 
                     //
@@ -5902,6 +7836,7 @@ _FX NTSTATUS File_SetDisposition(
                         DosPath = NULL;
                     }
                 }
+                */
             }
         }
 
@@ -5914,33 +7849,65 @@ _FX NTSTATUS File_SetDisposition(
     //
     // handle the request appropriately
     //
-
-    if (PATH_IS_OPEN(mp_flags)) {
+  
+    if (PATH_IS_OPEN(mp_flags) /*|| ((FileFlags & FGN_IS_BOXED_PATH) != 0)*/) { // boxed path fails for directories
 
         status = __sys_NtSetInformationFile(
             FileHandle, IoStatusBlock,
-            FileInformation, Length, FileInformationClass); // FileDispositionInformation
+            FileInformation, Length, FileInformationClass);
 
     } else if (NT_SUCCESS(status)) {
+
+        BOOLEAN DeleteOnClose = FALSE;
+
+        if (FileInformationClass == FileDispositionInformation) {
+
+            DeleteOnClose = ((FILE_DISPOSITION_INFORMATION*)FileInformation)->DeleteFileOnClose;
+
+        } else if (FileInformationClass == FileDispositionInformationEx) { // Win 10 RS1 and later
+
+            ULONG Flags = ((FILE_DISPOSITION_INFORMATION_EX*)FileInformation)->Flags;
+
+            if ((Flags & FILE_DISPOSITION_DELETE) != 0)
+                DeleteOnClose = TRUE;
+            else if((Flags & FILE_DISPOSITION_ON_CLOSE) != 0) // FILE_DISPOSITION_ON_CLOSE with no FILE_DISPOSITION_DELETE means clear flag
+                DeleteOnClose = FALSE;
+        }
 
         OBJECT_ATTRIBUTES objattrs;
 
         InitializeObjectAttributes(
             &objattrs, &uni, OBJ_CASE_INSENSITIVE, FileHandle, NULL);
 
+        //
+        // check if the call to File_NtDeleteFileImpl from the delete handler is expected to fail 
+        // and return the appropriate error
+        //
+
+        FILE_NETWORK_OPEN_INFORMATION info;
+        if (NT_SUCCESS(__sys_NtQueryFullAttributesFile(&objattrs, &info)) && ((info.FileAttributes & FILE_ATTRIBUTE_READONLY) != 0)) {
+
+            status = STATUS_CANNOT_DELETE;
+        } else {
+
+            Handle_SetDeleteOnClose(FileHandle, DeleteOnClose);
+        }
+
+	    /*
         if (DosPath) {
             objattrs.RootDirectory = NULL;
             RtlInitUnicodeString(&uni, DosPath);
         }
 
         status = File_NtDeleteFileImpl(&objattrs);
+	    */
 
         IoStatusBlock->Status = 0;
         IoStatusBlock->Information = 8;
     }
 
-    if (DosPath)
-        Dll_Free(DosPath);
+    //if (DosPath)
+    //    Dll_Free(DosPath);
 
     SetLastError(LastError);
     return status;
@@ -5974,10 +7941,206 @@ _FX NTSTATUS File_NtDeleteFileImpl(OBJECT_ATTRIBUTES *ObjectAttributes)
 
     status = File_NtCreateFileImpl(
         &handle, DELETE, ObjectAttributes, &IoStatusBlock, NULL, 0,
-        FILE_SHARE_VALID_FLAGS, FILE_OPEN, FILE_DELETE_ON_CLOSE, NULL, 0);
+        FILE_SHARE_VALID_FLAGS, FILE_OPEN, FILE_DELETE_ON_CLOSE | FILE_OPEN_REPARSE_POINT, NULL, 0);
 
     if (NT_SUCCESS(status))
         NtClose(handle);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// File_RenameOpenFile
+//---------------------------------------------------------------------------
+
+
+_FX LONG File_RenameOpenFile(
+    HANDLE file_handle,
+    const WCHAR* user_dir, const WCHAR* user_name,
+    BOOLEAN replace_if_exists)
+{
+    //
+    // in compartment mode we don't need driver assistance we can do things ourselves
+    // this code is a port of the same routine in the driver
+    //
+
+    NTSTATUS status;
+    ULONG user_dir_len = (wcslen(user_dir) + 1) * sizeof(WCHAR);
+    ULONG user_name_len = (wcslen(user_name) + 1) * sizeof(WCHAR);
+    WCHAR *path, *name;
+    FILE_RENAME_INFORMATION *info;
+    ULONG path_len, name_len, info_len;
+    WCHAR save_char;
+    HANDLE dir_handle;
+    OBJECT_ATTRIBUTES objattrs;
+    UNICODE_STRING objname;
+    IO_STATUS_BLOCK IoStatusBlock;
+    ULONG mp_flags;
+
+    //
+    // copy user parameters into consolidated buffer:  dir"\"name
+    //
+
+    path_len = user_dir_len + user_name_len + sizeof(WCHAR) * 8;
+    path = Dll_AllocTemp(path_len);
+    if (! path)
+        return STATUS_INSUFFICIENT_RESOURCES;
+    memzero(path, path_len);
+
+    memcpy(path, user_dir, user_dir_len);
+    name = path + wcslen(path);
+    *name = L'\\';
+    memcpy(&name[1], user_name, user_name_len);
+
+    if (wcschr(&name[1], L'\\'))
+        return STATUS_INVALID_PARAMETER;
+
+    //
+    // check if the full target path is an open path, and stop if not
+    //
+
+    mp_flags = File_MatchPath(path, NULL);
+        
+    if (!PATH_IS_OPEN(mp_flags) || PATH_IS_CLOSED(mp_flags)) {
+        Dll_Free(path);
+        return STATUS_BAD_INITIAL_PC;
+    }
+
+    //
+    // check if the target directory is an open path, and stop if it is
+    //
+
+    *name = L'\0';
+
+    mp_flags = File_MatchPath(path, NULL);
+
+    if (PATH_IS_OPEN(mp_flags) || PATH_IS_CLOSED(mp_flags)) {    
+        Dll_Free(path);
+        return STATUS_BAD_INITIAL_PC;
+    }
+
+    //
+    // now we have established that the full target path name is an
+    // open path, but the parent directory in that path isn't open.
+    // therefore we will open the parent directory for write access
+    // from kernel mode, and do the rename here
+    //
+    // we put a the trailing backslash on the path, so that we can open
+    // the parent directory even when the parent is the root directory
+    //
+
+    save_char = name[1];
+    name[0] = L'\\';
+    name[1] = L'\0';
+
+    InitializeObjectAttributes(
+        &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+    RtlInitUnicodeString(&objname, path);
+
+    status = __sys_NtCreateFile(
+        &dir_handle, FILE_GENERIC_WRITE, &objattrs,
+        &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
+        FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
+
+    if (! NT_SUCCESS(status)) {
+        Dll_Free(path);
+        return status;
+    }
+
+    //
+    // allocate an information buffer, and issue rename request
+    //
+
+    ++name;
+    *name = save_char;
+    name_len = wcslen(name) * sizeof(WCHAR);
+
+    info_len = sizeof(FILE_RENAME_INFORMATION) + name_len + 8;
+    info = Dll_AllocTemp(info_len);
+    if (! info)
+        status = STATUS_INSUFFICIENT_RESOURCES;
+    else {
+
+        memzero(info, info_len);
+        info->ReplaceIfExists = replace_if_exists;
+        info->RootDirectory = dir_handle;
+        info->FileNameLength = name_len;
+        memcpy(info->FileName, name, name_len);
+
+		if (NT_SUCCESS(status)) {
+
+			status = __sys_NtSetInformationFile(
+				file_handle, &IoStatusBlock, //args->file_handle.val, &IoStatusBlock,
+				info, info_len, FileRenameInformation);
+		}
+
+        // FIXME, we may get STATUS_NOT_SAME_DEVICE, however, in most cases,
+        // this API call is used to rename a file inside a folder, rather
+        // than move files across folders, so that isn't a problem
+
+        Dll_Free(info);
+    }
+
+    NtClose(dir_handle);
+    Dll_Free(path);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// File_OpenForRenameFile
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_OpenForRenameFile(
+    HANDLE* pSourceHandle, const WCHAR *TruePath)
+{
+    THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+
+    NTSTATUS status;
+    OBJECT_ATTRIBUTES objattrs;
+    UNICODE_STRING objname;
+    IO_STATUS_BLOCK IoStatusBlock;
+
+    InitializeObjectAttributes(
+        &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, Secure_NormalSD);
+
+    //
+    // open the file for write access.  this should cause the file
+    // to be migrated into the sandbox, including its parent directories
+    //
+
+    RtlInitUnicodeString(&objname, TruePath);
+
+    ++TlsData->file_dont_strip_write_access;
+
+    status = NtCreateFile(
+        pSourceHandle, FILE_GENERIC_WRITE | DELETE, &objattrs,
+        &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
+        FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
+
+    if (status == STATUS_SHARING_VIOLATION ||
+        status == STATUS_ACCESS_DENIED) {
+
+        //
+        // Windows Mail opens *.eml files with a combination of
+        // FILE_SHARE_READ | FILE_SHARE_DELETE, but not FILE_SHARE_WRITE,
+        // which means we can't open them with FILE_GENERIC_WRITE
+        // during rename processing here
+        //
+        // also, for read-only files, we get an error when we open them
+        // for FILE_GENERIC_WRITE, but just DELETE should also work
+        //
+
+        status = NtCreateFile(
+            pSourceHandle, SYNCHRONIZE | DELETE, &objattrs,
+            &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
+            FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
+    }
+
+    --TlsData->file_dont_strip_write_access;
 
     return status;
 }
@@ -5989,7 +8152,7 @@ _FX NTSTATUS File_NtDeleteFileImpl(OBJECT_ATTRIBUTES *ObjectAttributes)
 
 
 _FX NTSTATUS File_RenameFile(
-    HANDLE FileHandle, FILE_RENAME_INFORMATION *info)
+    HANDLE FileHandle, void *info, BOOLEAN LinkOp)
 {
     THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
 
@@ -6008,11 +8171,12 @@ _FX NTSTATUS File_RenameFile(
     WCHAR *ReparsedPath;
     WCHAR save_char;
     ULONG info2_len;
-    FILE_RENAME_INFORMATION *info2;
+    void *info2;
     FILE_NETWORK_OPEN_INFORMATION open_info;
     ULONG SourceFlags;
     ULONG TargetFlags;
     ULONG len;
+    BOOLEAN ReplaceIfExists;
 
     SourceHandle = NULL;
     TargetHandle = NULL;
@@ -6041,51 +8205,22 @@ _FX NTSTATUS File_RenameFile(
         __leave;
 
     //
-    // open the file for write access.  this should cause the file
-    // to be migrated into the sandbox, including its parent directories
+    // migrate into the sandbox, including its parent directories
     //
 
-    RtlInitUnicodeString(&objname, TruePath);
+    status = File_OpenForRenameFile(&SourceHandle, TruePath);
 
-    ++TlsData->file_dont_strip_write_access;
+    //
+    // if we still get STATUS_SHARING_VIOLATION, give up on trying
+    // to make sure the file is migrated into the sandbox, and hope
+    // that the input FileHandle is suitable for a rename operation
+    //
 
-    status = NtCreateFile(
-        &SourceHandle, FILE_GENERIC_WRITE | DELETE, &objattrs,
-        &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
-        FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
+    if (status == STATUS_SHARING_VIOLATION) {
 
-    if (status == STATUS_SHARING_VIOLATION ||
-        status == STATUS_ACCESS_DENIED) {
-
-        //
-        // Windows Mail opens *.eml files with a combination of
-        // FILE_SHARE_READ | FILE_SHARE_DELETE, but not FILE_SHARE_WRITE,
-        // which means we can't open them with FILE_GENERIC_WRITE
-        // during rename processing here
-        //
-        // also, for read-only files, we get an error when we open them
-        // for FILE_GENERIC_WRITE, but just DELETE should also work
-        //
-
-        status = NtCreateFile(
-            &SourceHandle, SYNCHRONIZE | DELETE, &objattrs,
-            &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
-            FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
-
-        //
-        // if we still get STATUS_SHARING_VIOLATION, give up on trying
-        // to make sure the file is migrated into the sandbox, and hope
-        // that the input FileHandle is suitable for a rename operation
-        //
-
-        if (status == STATUS_SHARING_VIOLATION) {
-
-            SourceHandle = FileHandle;
-            status = STATUS_SUCCESS;
-        }
+        SourceHandle = FileHandle;
+        status = STATUS_SUCCESS;
     }
-
-    --TlsData->file_dont_strip_write_access;
 
     if (! NT_SUCCESS(status))
         __leave;
@@ -6118,9 +8253,6 @@ _FX NTSTATUS File_RenameFile(
     SourceTruePath = Dll_AllocTemp(len);
     memcpy(SourceTruePath, TruePath, len);
 
-	if (File_Snapshot != NULL)
-		File_FindSnapshotPath(&CopyPath);
-
     len = (wcslen(CopyPath) + 1) * sizeof(WCHAR);
     SourceCopyPath = Dll_AllocTemp(len);
     memcpy(SourceCopyPath, CopyPath, len);
@@ -6131,12 +8263,32 @@ _FX NTSTATUS File_RenameFile(
     // overwrite the shared name buffers
     //
 
-    objname.Length = (USHORT)info->FileNameLength;
-    objname.MaximumLength = objname.Length;
-    objname.Buffer = info->FileName;
+    if (LinkOp) {
 
-    status = File_GetName(
-        info->RootDirectory, &objname, &TruePath, &CopyPath, &TargetFlags);
+        FILE_LINK_INFORMATION *infoL = info;
+
+        objname.Length = (USHORT)infoL->FileNameLength;
+        objname.MaximumLength = objname.Length;
+        objname.Buffer = infoL->FileName;
+
+        status = File_GetName(
+            infoL->RootDirectory, &objname, &TruePath, &CopyPath, &TargetFlags);
+
+        ReplaceIfExists = infoL->ReplaceIfExists;
+
+    } else {
+
+        FILE_RENAME_INFORMATION *infoR = info;
+
+        objname.Length = (USHORT)infoR->FileNameLength;
+        objname.MaximumLength = objname.Length;
+        objname.Buffer = infoR->FileName;
+
+        status = File_GetName(
+            infoR->RootDirectory, &objname, &TruePath, &CopyPath, &TargetFlags);
+
+        ReplaceIfExists = infoR->ReplaceIfExists;
+    }
 
     if (! NT_SUCCESS(status))
         __leave;
@@ -6173,32 +8325,35 @@ _FX NTSTATUS File_RenameFile(
 
     ++TargetFileName;
 
-    //
-    // if the full path name for the target is an open path, we want
-    // to be able to rename outside the sandbox.  however, the parent
-    // directory in that full path may not be an open path itself.
-    // invoke the driver to do such a rename on our behalf
-    //
+    if(!LinkOp) {
 
-    TargetFileName[-1] = L'\0';
+        //
+        // if the full path name for the target is an open path, we want
+        // to be able to rename outside the sandbox.  however, the parent
+        // directory in that full path may not be an open path itself.
+        // invoke the driver to do such a rename on our behalf
+        //
 
-    ReparsedPath = File_FixPermLinksForMatchPath(TargetTruePath);
-    if (! ReparsedPath)
-        ReparsedPath = TargetTruePath;
+        TargetFileName[-1] = L'\0';
 
-    status = SbieApi_RenameFile(
-        SourceHandle, ReparsedPath, TargetFileName, info->ReplaceIfExists);
+        ReparsedPath = File_FixPermLinksForMatchPath(TargetTruePath);
+        if (! ReparsedPath)
+            ReparsedPath = TargetTruePath;
 
-    if (ReparsedPath != TargetTruePath)
-        Dll_Free(ReparsedPath);
+        status = SbieApi_RenameFile(SourceHandle, ReparsedPath, TargetFileName, ReplaceIfExists);
 
-    TargetFileName[-1] = L'\\';
+        if (ReparsedPath != TargetTruePath)
+            Dll_Free(ReparsedPath);
 
-    if (status != STATUS_BAD_INITIAL_PC) {
+        TargetFileName[-1] = L'\\';
 
-        if (NT_SUCCESS(status))
-            goto after_rename;
-        __leave;
+        if (status != STATUS_BAD_INITIAL_PC) {
+
+            if (NT_SUCCESS(status))
+                goto after_rename;
+            __leave;
+        }
+
     }
 
     //
@@ -6272,14 +8427,37 @@ _FX NTSTATUS File_RenameFile(
     // allocate a new information buffer
     //
 
-    info2_len = sizeof(FILE_RENAME_INFORMATION)
-              + wcslen(TargetFileName) * sizeof(WCHAR);
-    info2 = Dll_AllocTemp(info2_len);
+    if (LinkOp) {
 
-    info2->ReplaceIfExists = info->ReplaceIfExists;
-    info2->RootDirectory = TargetHandle;
-    info2->FileNameLength = wcslen(TargetFileName) * sizeof(WCHAR);
-    memcpy(info2->FileName, TargetFileName, info2->FileNameLength);
+        FILE_LINK_INFORMATION *infoL = info;
+        FILE_LINK_INFORMATION *info2L;
+
+        info2_len = sizeof(FILE_LINK_INFORMATION)
+                  + wcslen(TargetFileName) * sizeof(WCHAR);
+        info2 = Dll_AllocTemp(info2_len);
+
+        info2L = info2;
+        info2L->ReplaceIfExists = infoL->ReplaceIfExists;
+        info2L->RootDirectory = TargetHandle;
+        info2L->FileNameLength = wcslen(TargetFileName) * sizeof(WCHAR);
+        memcpy(info2L->FileName, TargetFileName, info2L->FileNameLength);
+
+    } else {
+
+        FILE_RENAME_INFORMATION *infoR = info;
+        FILE_RENAME_INFORMATION *info2R;
+
+        info2_len = sizeof(FILE_RENAME_INFORMATION)
+                  + wcslen(TargetFileName) * sizeof(WCHAR);
+        info2 = Dll_AllocTemp(info2_len);
+
+        info2R = info2;
+        info2R->ReplaceIfExists = infoR->ReplaceIfExists;
+        info2R->RootDirectory = TargetHandle;
+        info2R->FileNameLength = wcslen(TargetFileName) * sizeof(WCHAR);
+        memcpy(info2R->FileName, TargetFileName, info2R->FileNameLength);
+
+    }
 
     //
     // if the source and target paths are the same (in a case
@@ -6301,10 +8479,10 @@ _FX NTSTATUS File_RenameFile(
 
     RtlInitUnicodeString(&objname, TargetCopyPath);
 
-    if (! info2->ReplaceIfExists) {
+    if (! ReplaceIfExists) {
 
         //
-        // if caller did not explictly ask to replace, but the
+        // if caller did not explicitly ask to replace, but the
         // destination path name is marked deleted, then we also
         // physically delete the destination
         //
@@ -6313,9 +8491,11 @@ _FX NTSTATUS File_RenameFile(
 
         if (NT_SUCCESS(status)) {
 
-            if (IS_DELETE_MARK(&open_info.CreationTime)) {
+            if (IS_DELETE_MARK(&open_info.CreationTime)) { // !File_Delete_v2 &&
 
-                info2->ReplaceIfExists = TRUE;
+				ReplaceIfExists = TRUE;
+                if (LinkOp) ((FILE_LINK_INFORMATION*)info2)->ReplaceIfExists = TRUE;
+                else        ((FILE_RENAME_INFORMATION*)info2)->ReplaceIfExists = TRUE;
 
             } else {
                 status = STATUS_OBJECT_NAME_COLLISION;
@@ -6324,15 +8504,27 @@ _FX NTSTATUS File_RenameFile(
 
         } else {
 
-            RtlInitUnicodeString(&objname, TargetTruePath);
+            WCHAR* TargetTruePath2 = TargetTruePath;
 
-            if (!Dll_DigitalGuardian)
+            ULONG TargetTruePathFlags = 0;
+            WCHAR* OldTruePath = File_ResolveTruePath(TargetTruePath, TargetCopyPath, &TargetTruePathFlags);
+            if (OldTruePath)
+                TargetTruePath2 = OldTruePath;
+
+            RtlInitUnicodeString(&objname, TargetTruePath2);
+
+            if (FILE_PATH_DELETED(TargetTruePathFlags)) // File_Delete_v2 &&
+            {
+                status = STATUS_OBJECT_NAME_NOT_FOUND;
+            }
+            // $Workaround$ - 3rd party fix
+            else if (!Dll_DigitalGuardian)
             {
                 status = __sys_NtQueryFullAttributesFile(&objattrs, &open_info);
             }
             else
             {
-                ULONG mp_flags = File_MatchPath(TargetTruePath, &TargetFlags);
+                ULONG mp_flags = File_MatchPath(TargetTruePath2, &TargetFlags);
 
                 if (PATH_IS_OPEN(mp_flags) || !mp_flags)
                 {
@@ -6356,7 +8548,7 @@ _FX NTSTATUS File_RenameFile(
         }
     }
 
-    if (info2->ReplaceIfExists) {
+    if (ReplaceIfExists) {
 
         __sys_NtDeleteFile(&objattrs);
     }
@@ -6369,7 +8561,7 @@ issue_rename:
 
     status = __sys_NtSetInformationFile(
         SourceHandle, &IoStatusBlock,
-        info2, info2_len, FileRenameInformation);
+        info2, info2_len, LinkOp ? FileLinkInformation : FileRenameInformation);
 
     if (status == STATUS_SHARING_VIOLATION && SourceHandle != FileHandle) {
 
@@ -6384,7 +8576,7 @@ issue_rename:
 
         status = __sys_NtSetInformationFile(
             SourceHandle, &IoStatusBlock,
-            info2, info2_len, FileRenameInformation);
+            info2, info2_len, LinkOp ? FileLinkInformation : FileRenameInformation);
     }
 
     if (! NT_SUCCESS(status)) {
@@ -6408,22 +8600,26 @@ issue_rename:
     // is an open path
     //
 
-    RtlInitUnicodeString(&objname, TargetCopyPath);
+    if (!File_Delete_v2) {
 
-    status = __sys_NtCreateFile(
-        &TargetHandle, FILE_READ_ATTRIBUTES | SYNCHRONIZE,
-        &objattrs, &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
-        FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
+        RtlInitUnicodeString(&objname, TargetCopyPath);
 
-    if (NT_SUCCESS(status)) {
+        status = __sys_NtCreateFile(
+            &TargetHandle, FILE_READ_ATTRIBUTES | SYNCHRONIZE,
+            &objattrs, &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
+            FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
 
-        File_SetCreateTime(TargetHandle, TargetCopyPath);
+        if (NT_SUCCESS(status)) {
 
-        NtClose(TargetHandle);
-        TargetHandle = NULL;
+            File_SetCreateTime(TargetHandle, TargetCopyPath);
 
-    } else
-        status = STATUS_SUCCESS;
+            NtClose(TargetHandle);
+            TargetHandle = NULL;
+
+        }
+        else
+            status = STATUS_SUCCESS;
+    }
 
     //
     // record for recovery
@@ -6441,12 +8637,63 @@ after_rename:
     if (SourceFlags & FGN_IS_BOXED_PATH) {
 
         NTSTATUS status2;
-        HANDLE handle2;
-        FILE_NETWORK_OPEN_INFORMATION open_info;
+        WCHAR* SourceTruePath2 = SourceTruePath;
 
-        RtlInitUnicodeString(&objname, SourceTruePath);
+        WCHAR* OldTruePath = File_ResolveTruePath(SourceTruePath, SourceCopyPath, NULL);
+        if (OldTruePath)
+            SourceTruePath2 = OldTruePath;
+
+        RtlInitUnicodeString(&objname, SourceTruePath2);
         status2 = __sys_NtQueryFullAttributesFile(&objattrs, &open_info);
+
+        if (File_Delete_v2) {
+
+            BOOLEAN TrueExists = FALSE;
+            BOOLEAN IsDirectroy;
+
+            if (NT_SUCCESS(status2)) {
+
+                //
+                // if this file exist in the true path mark it as deleted,
+                // directories are handled by File_SetRelocation
+                //
+
+                TrueExists = TRUE;
+                IsDirectroy = (open_info.FileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+
+                if (!IsDirectroy)
+                    File_MarkDeleted_v2(SourceTruePath);
+            }
+            else {
+
+                //
+                // if it does not exist check if it was a directory, it may be a boxed directory 
+                // which is a relocation target in which case we will need to update the relocation data
+                //
+
+                IO_STATUS_BLOCK IoStatusBlock;
+                FILE_BASIC_INFORMATION info3;
+
+                status2 = __sys_NtQueryInformationFile(
+                    FileHandle, &IoStatusBlock, &info3,
+                    sizeof(FILE_BASIC_INFORMATION), FileBasicInformation);
+
+                IsDirectroy = (info3.FileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+            }
+
+            //
+            // if this is a directory and if so update/create the appropriate remapping
+            //
+
+            if (TrueExists && IsDirectroy) {
+
+                File_SetRelocation(SourceTruePath, TargetTruePath);
+            }
+        }
+        else
         if (NT_SUCCESS(status2)) {
+
+            HANDLE handle2;
 
             //
             // mark deleted only if there is a corresponding file
@@ -6575,7 +8822,7 @@ _FX HANDLE File_GetTrueHandle(HANDLE FileHandle, BOOLEAN *pIsOpenPath)
 
 
 _FX ULONG SbieDll_GetHandlePath(
-    HANDLE FileHandle, WCHAR *OutWchar8192, BOOLEAN *IsBoxedPath)
+    HANDLE FileHandle, WCHAR *OutPath, BOOLEAN *IsBoxedPath)
 {
     THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
 
@@ -6588,8 +8835,16 @@ _FX ULONG SbieDll_GetHandlePath(
 
     Dll_PushTlsNameBuffer(TlsData);
 
+    //
+    // This function returns actual paths as they exist in the real filesystem
+    // copy paths may point to the snapshot if the file is there
+    // and true paths will point to the original location if they're redirected
+    // therefore calling hooked file functions on these paths may run into file not found 
+    // when the original location is marked as deleted
+    //
+
     status = File_GetName(
-        FileHandle, NULL, &TruePath, &CopyPath, &FileFlags);
+        FileHandle, NO_RELOCATION, &TruePath, &CopyPath, &FileFlags);
 
     if (IsBoxedPath) {
 
@@ -6601,23 +8856,21 @@ _FX ULONG SbieDll_GetHandlePath(
     } else if (status == STATUS_BAD_INITIAL_PC)
         status = STATUS_SUCCESS;
 
-    if (NT_SUCCESS(status)) {
+    if (NT_SUCCESS(status) && OutPath) {
 
         ULONG len;
         WCHAR *src = TruePath;
         if (Dll_BoxName &&              // sandboxed process
                 IsBoxedPath && *IsBoxedPath) {
 
-			if (File_Snapshot != NULL)
-				File_FindSnapshotPath(&CopyPath);
-
             src = CopyPath;
         }
+
         len = wcslen(src);
-        if (len > 8192 / sizeof(WCHAR) - 4)
-            len = 8192 / sizeof(WCHAR) - 4;
-        wmemcpy(OutWchar8192, src, len);
-        OutWchar8192[len] = L'\0';
+        if (len > SBIE_DLL_HANDLE_PATH_BUFFER_BYTES / sizeof(WCHAR) - 4)
+            len = SBIE_DLL_HANDLE_PATH_BUFFER_BYTES / sizeof(WCHAR) - 4;
+        wmemcpy(OutPath, src, len);
+        OutPath[len] = L'\0';
     }
 
     Dll_PopTlsNameBuffer(TlsData);
@@ -6691,6 +8944,18 @@ _FX BOOLEAN SbieDll_TranslateNtToDosPath(WCHAR *path)
     const FILE_DRIVE *drive;
     ULONG path_len, prefix_len;
 
+    // 
+    // sometimes we get a DOS path with the \??\ prefix
+    // in such cases we just quickly strip it and are done
+    // 
+
+    if (_wcsnicmp(path, L"\\??\\", 4) == 0) {
+    
+        wmemmove(path, path + 4, wcslen(path) - 4 + 1);
+    
+        return TRUE;
+    }
+
     if (! File_DrivesAndLinks_CritSec) {    // if not sandboxed
 
         File_DrivesAndLinks_CritSec = Dll_Alloc(sizeof(CRITICAL_SECTION));
@@ -6708,6 +8973,21 @@ _FX BOOLEAN SbieDll_TranslateNtToDosPath(WCHAR *path)
     }
 
     path_len = wcslen(path);
+    
+    //
+    // workaround for hidden box root
+    //
+
+    if (Dll_BoxFileDosPathLen && Dll_BoxFilePathLen <= path_len && _wcsnicmp(path, Dll_BoxFilePath, Dll_BoxFilePathLen) == 0)
+    {
+        wmemmove(path + Dll_BoxFileDosPathLen, path + Dll_BoxFilePathLen, wcslen(path + Dll_BoxFilePathLen) + 1);
+        wmemcpy(path, Dll_BoxFileDosPath, Dll_BoxFileDosPathLen);
+        return TRUE;
+    }
+
+    //
+    // Find Dos Drive Letter
+    //
 
     drive = File_GetDriveForPath(path, path_len);
     if (drive)
@@ -6731,6 +9011,22 @@ _FX BOOLEAN SbieDll_TranslateNtToDosPath(WCHAR *path)
         return TRUE;
     }
 
+    // 
+    // sometimes we have to use a path which has no drive letter
+    // to make this work we use the \\.\ prefix which replaces \Device\
+    // and is accepted by regular non NT Win32 APIs
+    // 
+    // Note: fix me this makes chrome crash handler hang
+    // 
+
+    /*if (_wcsnicmp(path, L"\\Device\\", 8) == 0) {
+
+        wcscpy(path, L"\\\\.\\");
+        wmemmove(path + 4, path + 8, wcslen(path + 8) + 1);
+
+        return TRUE;
+    }*/
+
     return FALSE;
 }
 
@@ -6752,7 +9048,7 @@ _FX WCHAR *File_GetTruePathForBoxedPath(const WCHAR *Path, BOOLEAN IsDosPath)
 
     if (NtPath) {
 
-        if (_wcsnicmp(NtPath, Dll_BoxFilePath, Dll_BoxFilePathLen) == 0) {
+        if (_wcsnicmp(NtPath, Dll_BoxFilePath, Dll_BoxFilePathLen) == 0 || (Dll_BoxFileRawPath && _wcsnicmp(NtPath, Dll_BoxFileRawPath, Dll_BoxFileRawPathLen) == 0)) {
 
             NTSTATUS status;
             UNICODE_STRING uni;
@@ -6849,15 +9145,54 @@ _FX void SbieDll_DeviceChange(WPARAM wParam, LPARAM lParam)
             }
         }
 
-    } else if ((wParam & 0xFF80) == 0xAA00 && lParam == tzuk) {
+    } else if ((wParam & 0xFF80) == 0xAA00 && lParam == tzuk) { // see NetApi_NetUseAdd
 
         UCHAR drive_number = (UCHAR)(wParam & 0x1F);
         if (drive_number < 26) {
             File_InitDrives(1 << drive_number);
             Dll_RefreshPathList();
         }
+
+    } else if (wParam == 'sb' && lParam == 0) {
+
+        Dll_RefreshPathList();
     }
 }
+
+
+//---------------------------------------------------------------------------
+// SbieDll_QueryFileAttributes
+//---------------------------------------------------------------------------
+
+
+BOOL SbieDll_QueryFileAttributes(const WCHAR *NtPath, ULONG64 *size, ULONG64 *date, ULONG *attrs)
+{
+    NTSTATUS status;
+    UNICODE_STRING uni;
+    OBJECT_ATTRIBUTES objattrs;
+    FILE_NETWORK_OPEN_INFORMATION info;
+
+    uni.Buffer = (WCHAR *)NtPath;
+    uni.Length = wcslen(NtPath) * sizeof(WCHAR);
+    uni.MaximumLength = uni.Length + sizeof(WCHAR);
+
+    InitializeObjectAttributes(
+        &objattrs, &uni, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+    if(__sys_NtQueryFullAttributesFile)
+        status = __sys_NtQueryFullAttributesFile(&objattrs, &info);
+    else
+        status = NtQueryFullAttributesFile(&objattrs, &info);
+
+    if (! NT_SUCCESS(status))
+        return FALSE;
+
+    if(size) *size = info.EndOfFile.QuadPart;
+    if(date) *date = info.LastWriteTime.QuadPart;
+    if(attrs) *attrs = info.FileAttributes;
+    return TRUE;
+}
+
 
 // We don't want calls to StopTailCallOptimization to be optimized away
 #pragma optimize("", off)
@@ -6867,6 +9202,7 @@ _FX NTSTATUS StopTailCallOptimization(NTSTATUS status)
     return status;
 }
 
+// $Workaround$ - 3rd party fix
 _FX BOOLEAN DigitalGuardian_Init(HMODULE hModule)
 {
     Dll_DigitalGuardian = hModule;

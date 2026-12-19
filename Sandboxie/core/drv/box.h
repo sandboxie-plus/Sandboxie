@@ -32,9 +32,6 @@
 //---------------------------------------------------------------------------
 
 
-#define BOXNAME_MAXLEN  32
-
-
 //---------------------------------------------------------------------------
 // Structures and Types
 //---------------------------------------------------------------------------
@@ -48,13 +45,14 @@ struct _BOX {
     // a sandbox is identified by three components:
     // 1.  the name of this box
 
-    WCHAR name[BOXNAME_MAXLEN + 1];
+    WCHAR name[BOXNAME_COUNT];
     ULONG name_len;                     // in bytes, including NULL
 
     // 2.  the user account that started this sandbox
 
     WCHAR *sid;
     ULONG sid_len;                      // in bytes, including NULL
+    BOOLEAN fake_admin;
 
     // 3.  Terminal Services session number
 
@@ -70,6 +68,11 @@ struct _BOX {
 
     WCHAR *file_path;
     ULONG file_path_len;                // in bytes, including NULL
+
+    // when the file_path was redirected by a reparse point, we keep the original 
+
+    WCHAR *file_raw_path;
+    ULONG file_raw_path_len;            // in bytes, including NULL
 
     // 2.  the registry entry point into the sandbox
     // (but note that the Registry.dat file resides below file_path)

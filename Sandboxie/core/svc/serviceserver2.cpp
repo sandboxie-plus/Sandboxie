@@ -1,6 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020-2021 David Xanatos, xanasoft.com
+ * Copyright 2020-2023 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -31,6 +31,9 @@
 #include "core/dll/sbiedll.h"
 #include <aclapi.h>
 #include "ProcessServer.h"
+#include <wtsapi32.h>
+#include "sbieiniserver.h"
+#include <userenv.h>
 
 #define MISC_H_WITHOUT_WIN32_NTDDK_H
 #include "misc.h"
@@ -44,13 +47,13 @@
 bool ServiceServer::CanCallerDoElevation(
         HANDLE idProcess, const WCHAR *ServiceName, ULONG *pSessionId)
 {
-    WCHAR boxname[48];
+    WCHAR boxname[BOXNAME_COUNT];
     WCHAR exename[99];
 
     if (0 != SbieApi_QueryProcess(idProcess, boxname, exename, NULL, pSessionId))
         return false;
 
-    bool DropRights = CheckDropRights(boxname);
+    bool DropRights = CheckDropRights(boxname, exename);
 
     if (ServiceName) {
 
@@ -67,12 +70,14 @@ bool ServiceServer::CanCallerDoElevation(
         }
         else 
         {
+            ULONG64 ProcessFlags = SbieApi_QueryProcessInfo(idProcess, 0);
+
             //
             // If admin permission emulation is active and this service will 
             // not be started with a system token allow it to be start
             //
 
-            if (DropRights && SbieApi_QueryConfBool(boxname, L"FakeAdminRights", FALSE))
+            if (DropRights && SbieDll_GetSettingsForName_bool(boxname, exename, L"FakeAdminRights", (ProcessFlags & SBIE_FLAG_FAKE_ADMIN) != 0))
                 DropRights = false;
 
             // 
@@ -80,9 +85,16 @@ bool ServiceServer::CanCallerDoElevation(
             // by SandboxieRpcSs.exe allow it to be started
             //
 
-            if (DropRights && SbieDll_CheckStringInList(ServiceName, boxname, L"StartService"))
+            if (DropRights && (SbieDll_CheckStringInList(ServiceName, boxname, L"StartService") || SbieDll_CheckStringInList(ServiceName, boxname, L"RunServiceAsSystem")))
                 DropRights = false;
         }
+
+        //
+        // always allow to start cryptsvc if needed
+        //
+
+        if (DropRights && _wcsicmp(ServiceName, L"CryptSvc") == 0)
+            DropRights = false;
     }
                     
 
@@ -108,11 +120,13 @@ bool ServiceServer::CanCallerDoElevation(
 
 bool ServiceServer::CanAccessSCM(HANDLE idProcess)
 {
-	WCHAR boxname[48] = { 0 };
-	WCHAR exename[128] = { 0 };
+	WCHAR boxname[BOXNAME_COUNT] = { 0 };
+	WCHAR exename[99] = { 0 };
 	SbieApi_QueryProcess(idProcess, boxname, exename, NULL, NULL); // if this fail we take the global config if present
 	if (SbieApi_QueryConfBool(boxname, L"UnrestrictedSCM", FALSE))
 		return true;
+    ULONG64 ProcessFlags = SbieApi_QueryProcessInfo(idProcess, 0);
+    BOOLEAN CompartmentMode = (ProcessFlags & SBIE_FLAG_APP_COMPARTMENT) != 0;
 
 	//
 	// DcomLaunch runs as user but needs to be able to access the SCM 
@@ -132,14 +146,19 @@ bool ServiceServer::CanAccessSCM(HANDLE idProcess)
 	if (!securityDescriptor)
 		return bRet;
 
-	/*HANDLE hToken = NULL;
-	HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, (DWORD)(UINT_PTR)idProcess);
-	if (hProcess != NULL) {
-		OpenProcessToken(hProcess, TOKEN_IMPERSONATE | TOKEN_QUERY | TOKEN_DUPLICATE | STANDARD_RIGHTS_READ, &hToken);
-		CloseHandle(hProcess);
-	}*/
+	HANDLE hToken = NULL;
+    // OriginalToken BEGIN
+    if (CompartmentMode || SbieApi_QueryConfBool(boxname, L"OriginalToken", FALSE)) {
+        HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, (DWORD)(UINT_PTR)idProcess);
+        if (hProcess != NULL) {
+            OpenProcessToken(hProcess, TOKEN_IMPERSONATE | TOKEN_QUERY | TOKEN_DUPLICATE | STANDARD_RIGHTS_READ, &hToken);
+            CloseHandle(hProcess);
+        }
+    }
+    else
+    // OriginalToken END
+	    hToken = (HANDLE)SbieApi_QueryProcessInfo(idProcess, 'ptok');
 
-	HANDLE hToken = (HANDLE)SbieApi_QueryProcessInfo(idProcess, 'ptok');
 	if (hToken) {
 		HANDLE hImpersonatedToken = NULL;
 		if (DuplicateToken(hToken, SecurityImpersonation, &hImpersonatedToken)) {
@@ -172,7 +191,7 @@ void ServiceServer::ReportError2218(HANDLE idProcess, ULONG errlvl)
 {
     ULONG LastError = GetLastError();
 
-    WCHAR boxname[48];
+    WCHAR boxname[BOXNAME_COUNT];
     WCHAR imagename[99];
     ULONG session_id;
 
@@ -196,7 +215,9 @@ WCHAR *ServiceServer::BuildPathForStartExe(
 {
     const WCHAR *_env_fmt = L"/env:" ENV_VAR_PFX L"%s=\"%s\" ";
 
-    ULONG args_len = (wcslen(InArgs) + wcslen(devmap) + 192) * sizeof(WCHAR);
+    ULONG args_len = (wcslen(InArgs) + 192) * sizeof(WCHAR);
+    if (devmap)
+        args_len += wcslen(devmap) * sizeof(WCHAR);
     if (svcname)
         args_len += (wcslen(svcname) + 96) * sizeof(WCHAR);
 
@@ -285,19 +306,27 @@ MSG_HEADER *ServiceServer::RunHandler(MSG_HEADER *msg, HANDLE idProcess)
 int ServiceServer::RunServiceAsSystem(const WCHAR* svcname, const WCHAR* boxname)
 {
     // exception for MSIServer, see also core/drv/thread_token.c
-    if (svcname && _wcsicmp(svcname, L"MSIServer") == 0 && SbieApi_QueryConfBool(boxname, L"MsiInstallerExemptions", TRUE))
+    if (svcname && _wcsicmp(svcname, L"MSIServer") == 0 && SbieApi_QueryConfBool(boxname, L"MsiInstallerExemptions", FALSE))
         return 2;
 
-    // legacy behavioure option
-    if (SbieApi_QueryConfBool(boxname, L"RunServicesAsSystem", FALSE)) 
-        return 1;
-    
-    if (!svcname)
-        return 0;
+    // check custom exception list - exceptions bypass also drop rights
+    if (svcname && SbieDll_CheckStringInList(svcname, boxname, L"RunServiceAsSystem")) {
+        return 2;
+    }
 
-    // check exception list
-    return SbieDll_CheckStringInList(svcname, boxname, L"RunServiceAsSystem") ? 1 : 0;
+    // legacy behaviour option
+    if (SbieApi_QueryConfBool(boxname, L"RunServicesAsSystem", FALSE)) {
+
+        // with drop rights ensure CryptSvc can still run at least as user
+        if (svcname && _wcsicmp(svcname, L"CryptSvc") == 0 && CheckDropRights(boxname, NULL))
+            return 0;
+
+        return 1;
+    }
+    
+    return 0;
 }
+
 
 
 //---------------------------------------------------------------------------
@@ -320,15 +349,17 @@ ULONG ServiceServer::RunHandler2(
     ULONG error;
     ULONG errlvl;
     BOOL  ok = TRUE;
+    BOOL  asSys;
 
-    WCHAR boxname[48] = { 0 };
-
+    WCHAR boxname[BOXNAME_COUNT] = { 0 };
     SbieApi_QueryProcess(idProcess, boxname, NULL, NULL, NULL);
+    ULONG64 ProcessFlags = SbieApi_QueryProcessInfo(idProcess, 0);
+    BOOLEAN CompartmentMode = (ProcessFlags & SBIE_FLAG_APP_COMPARTMENT) != 0;
 
     if (ok) {
         errlvl = 0x21;
         ExePath = BuildPathForStartExe(idProcess, devmap, 
-                                        (type & SERVICE_WIN32_OWN_PROCESS) ? svcname : NULL, 
+                                        svcname ? (type & SERVICE_WIN32_OWN_PROCESS) ? svcname : L"*" : NULL, 
                                         path, NULL);
         if (! ExePath) {
             ok = FALSE;
@@ -336,16 +367,35 @@ ULONG ServiceServer::RunHandler2(
         }
     }
 
+    asSys = RunServiceAsSystem(svcname, boxname);
+
     if (ok) {
         errlvl = 0x22;
-        if (RunServiceAsSystem(svcname, boxname)) {
+        if (asSys) {
             // use our system token
             ok = OpenProcessToken(GetCurrentProcess(), TOKEN_RIGHTS, &hOldToken);
         }
         else {
+            // use the users default token
+            ok = WTSQueryUserToken(idSession, &hOldToken);
+        }
+        /*// OriginalToken BEGIN
+        else if (CompartmentMode || SbieApi_QueryConfBool(boxname, L"OriginalToken", FALSE)) {
+            HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, (ULONG)(ULONG_PTR)idProcess);
+            if (!hProcess)
+                ok = FALSE;
+            else
+            {
+                ok = OpenProcessToken(hProcess, TOKEN_RIGHTS, &hOldToken);
+
+                CloseHandle(hProcess);
+            }
+        }
+        // OriginalToken END
+        else {
             // use the callers original token
             hOldToken = (HANDLE)SbieApi_QueryProcessInfo(idProcess, 'ptok');
-        }
+        }*/
     }
 
     if (ok) {
@@ -361,27 +411,29 @@ ULONG ServiceServer::RunHandler2(
                 hNewToken, TokenSessionId, &idSession, sizeof(ULONG));
     }
 
-    if (ok) {
+    if (ok && asSys) { // we don't need to adapt DACL when we run this service as a regular user
         errlvl = 0x26;
         HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, (ULONG)(ULONG_PTR)idProcess);
         if (!hProcess)
             ok = FALSE;
         else
         {
-            if (SbieApi_QueryConfBool(boxname, L"ExposeBoxedSystem", FALSE))
-                ok = ProcessServer::RunSandboxedSetDacl(hProcess, hNewToken, GENERIC_ALL, TRUE, idProcess);
-            else
+            //if (SbieApi_QueryConfBool(boxname, L"ExposeBoxedSystem", FALSE))
+            //    ok = ProcessServer::RunSandboxedSetDacl(hProcess, hNewToken, GENERIC_ALL, TRUE, idProcess);
+            //else if (SbieApi_QueryConfBool(boxname, L"AdjustBoxedSystem", TRUE))
+                // OriginalToken BEGIN
+                if (!CompartmentMode && !SbieApi_QueryConfBool(boxname, L"OriginalToken", FALSE))
+                // OriginalToken END
                 ok = ProcessServer::RunSandboxedSetDacl(hProcess, hNewToken, GENERIC_READ, FALSE);
 
             CloseHandle(hProcess);
         }
+    
+        if (ok && SbieApi_QueryConfBool(boxname, L"StripSystemPrivileges", TRUE)) {
+            errlvl = 0x27;
+            ok = ProcessServer::RunSandboxedStripPrivileges(hNewToken);
+        }
     }
-
-    if (ok && SbieApi_QueryConfBool(boxname, L"StripSystemPrivileges", TRUE)) {
-        errlvl = 0x27;
-        ok = ProcessServer::RunSandboxedStripPrivileges(hNewToken);
-    }
-
 
     if (ok) {
 
@@ -463,6 +515,74 @@ MSG_HEADER *ServiceServer::UacHandler(
 
 
 //---------------------------------------------------------------------------
+// ServiceServer__GrantElevatedProxyAccess
+//---------------------------------------------------------------------------
+
+
+static bool ServiceServer__GrantElevatedProxyAccess(HANDLE idProcess)
+{
+    const DWORD ProxyAccess = PROCESS_VM_OPERATION | PROCESS_VM_READ
+                            | PROCESS_VM_WRITE | PROCESS_DUP_HANDLE
+                            | PROCESS_QUERY_INFORMATION
+                            | PROCESS_QUERY_LIMITED_INFORMATION
+                            | SYNCHRONIZE;
+
+    HANDLE hProcess = OpenProcess(READ_CONTROL | WRITE_DAC, FALSE,
+                                  (ULONG)(ULONG_PTR)idProcess);
+    if (! hProcess)
+        return false;
+
+    PACL pOldDacl = NULL;
+    PSECURITY_DESCRIPTOR pSD = NULL;
+    DWORD err;
+
+    err = GetSecurityInfo(hProcess, SE_KERNEL_OBJECT, DACL_SECURITY_INFORMATION,
+                          NULL, NULL, &pOldDacl, NULL, &pSD);
+    if (err == ERROR_SUCCESS) {
+
+        UCHAR AdminSid[SECURITY_MAX_SID_SIZE];
+        DWORD AdminSidLen = sizeof(AdminSid);
+
+        if (! CreateWellKnownSid(WinBuiltinAdministratorsSid, NULL,
+                                 AdminSid, &AdminSidLen))
+            err = GetLastError();
+        else {
+
+            EXPLICIT_ACCESS ea;
+            memzero(&ea, sizeof(ea));
+            ea.grfAccessPermissions = ProxyAccess;
+            ea.grfAccessMode        = GRANT_ACCESS;
+            ea.grfInheritance       = NO_INHERITANCE;
+            ea.Trustee.TrusteeForm  = TRUSTEE_IS_SID;
+            ea.Trustee.TrusteeType  = TRUSTEE_IS_WELL_KNOWN_GROUP;
+            ea.Trustee.ptstrName    = (LPWSTR)AdminSid;
+
+            PACL pNewDacl = NULL;
+            err = SetEntriesInAcl(1, &ea, pOldDacl, &pNewDacl);
+            if (err == ERROR_SUCCESS) {
+
+                err = SetSecurityInfo(hProcess, SE_KERNEL_OBJECT,
+                                      DACL_SECURITY_INFORMATION,
+                                      NULL, NULL, pNewDacl, NULL);
+
+                LocalFree(pNewDacl);
+            }
+        }
+
+        LocalFree(pSD);
+    }
+
+    CloseHandle(hProcess);
+
+    if (err != ERROR_SUCCESS) {
+        SetLastError(err);
+        return false;
+    }
+    return true;
+}
+
+
+//---------------------------------------------------------------------------
 // UacHandler2
 //---------------------------------------------------------------------------
 
@@ -483,25 +603,76 @@ ULONG ServiceServer::UacHandler2(
     ULONG error;
     ULONG errlvl;
     BOOL  ok = TRUE;
+    BOOL  quick = FALSE; // don't use UAC prompt
+    BOOL  fake = FALSE;
+    
+    if (SbieApi_QueryConfBool(NULL, L"UseSandboxieUAC", TRUE)) {
 
-    if (ok) {
+        ULONG SessionId;
+        //WCHAR BoxName[BOXNAME_COUNT];
+        //if (NT_SUCCESS(SbieApi_QueryProcess(idProcess, BoxName, NULL, NULL, &SessionId))) {
+        if (ProcessIdToSessionId((DWORD)(UINT_PTR)idProcess, &SessionId)) {
 
-        STARTUPINFO si;
-        LARGE_INTEGER pkt_addr_64;
-        WCHAR cmdline[256];
+            HANDLE hToken;
+            if (OpenProcessToken(GetCurrentProcess(), TOKEN_ALL_ACCESS, &hToken)) {
 
-        pkt_addr_64.QuadPart = pkt_addr;
-        wsprintf(cmdline, L"%s_UacProxy:%08X_%08X_%08X_%08X_@%s",
-            SANDBOXIE, (ULONG)(ULONG_PTR)idProcess,
-            pkt_addr_64.HighPart, pkt_addr_64.LowPart, pkt_len,
-            devmap);
+                HANDLE hNewToken;
+                if (DuplicateTokenEx(hToken, MAXIMUM_ALLOWED, nullptr, SecurityIdentification, TokenPrimary, &hNewToken)) {
 
-        errlvl = 0x41;
-        if (SbieDll_RunFromHome(SBIESVC_EXE, cmdline, &si, NULL))
-            ExePath = (WCHAR *)si.lpReserved;
-        else {
-            ok = FALSE;
-            SetLastError(ERROR_NOT_ENOUGH_MEMORY);
+                    // Set the new session ID on the duplicated token
+                    if (SetTokenInformation(hNewToken, TokenSessionId, (LPVOID)&SessionId, sizeof(SessionId))) {
+
+                        WCHAR args[128];
+                        LARGE_INTEGER pkt_addr_64;
+                        pkt_addr_64.QuadPart = pkt_addr;
+
+                        wsprintf(args, L"uac_prompt %08X_%08X_%08X_%08X",
+                            (ULONG)(ULONG_PTR)idProcess,
+                            pkt_addr_64.HighPart, pkt_addr_64.LowPart, pkt_len);
+
+                        ExePath = BuildPathForStartExe(idProcess, NULL, NULL, args, NULL);
+
+                        if (ExePath) {
+
+                            STARTUPINFOW si = { 0 };
+                            si.cb = sizeof(si);
+                            si.dwFlags = STARTF_FORCEOFFFEEDBACK;
+                            si.wShowWindow = SW_SHOWNORMAL;
+                            PROCESS_INFORMATION pi = { 0 };
+                            if (CreateProcessAsUserW(hNewToken, NULL, ExePath, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) {
+
+                                if (WaitForSingleObject(pi.hProcess, INFINITE) == 0) {
+
+                                    DWORD Code = 0;
+                                    if (GetExitCodeProcess(pi.hProcess, &Code)) {
+
+                                        if (Code == IDYES) {
+                                            if(SbieApi_QueryConfBool(NULL, L"PromptOnSecureDesktop", TRUE))
+                                                quick = TRUE;
+                                        } else if (Code == IDNO)
+                                            fake = TRUE;
+                                        else
+                                            ok = FALSE;
+                                    }
+                                }
+
+                                CloseHandle(pi.hProcess);
+                                CloseHandle(pi.hThread);
+                            }
+
+                            HeapFree(GetProcessHeap(), HEAP_GENERATE_EXCEPTIONS, ExePath);
+                            ExePath = NULL;
+                        }
+                    }
+                    CloseHandle(hNewToken);
+                }
+                CloseHandle(hToken);
+            }
+        }
+
+        if (!ok) {
+            RunUacSlave3(idProcess, pkt_addr, pkt_len, true, NULL);
+            return ERROR_SUCCESS;
         }
     }
 
@@ -549,6 +720,82 @@ ULONG ServiceServer::UacHandler2(
         }
     }
 
+    if (ok && quick && !SbieIniServer::TokenIsAdmin(hNewToken, true)) {
+
+        //
+        // get the full token if the user is in the admin group but the token is not elevated
+        //
+        
+        ULONG returnLength;
+        TOKEN_LINKED_TOKEN linkedToken = {0};
+        if (NT_SUCCESS(NtQueryInformationToken(hNewToken, (TOKEN_INFORMATION_CLASS)TokenLinkedToken,
+            &linkedToken, sizeof(TOKEN_LINKED_TOKEN), &returnLength))) {
+
+            CloseHandle(hNewToken);
+            hNewToken = linkedToken.LinkedToken;
+        }
+        else // the user is not in the admin group we need to go full UAC and runas
+            quick = FALSE;
+    }
+
+    if (ok && !fake) {
+
+        //
+        // the elevated proxy may run as a different account than the
+        // client (Administrator Protection), both with the runas path and
+        // with the quick path, where the linked token is then the shadow
+        // admin token.  make sure the proxy can still return the result,
+        // see ServiceServer__GrantElevatedProxyAccess
+        //
+
+        if (! ServiceServer__GrantElevatedProxyAccess(idProcess))
+            ReportError2218(idProcess, 0x47);
+    }
+
+    if (ok) {
+
+        //
+        // Prepare command line
+        //
+
+        STARTUPINFO si;
+        WCHAR cmdline[384];
+        LARGE_INTEGER pkt_addr_64;
+        pkt_addr_64.QuadPart = pkt_addr;
+
+        errlvl = 0x41;
+        if (quick || fake) {
+
+            if (SbieDll_RunFromHome(SBIESVC_EXE, NULL, &si, NULL)) { // get service path
+            
+                wsprintf(cmdline, L"%s%s %s_UacProxy:%08X_%08X_%08X_%08X_",
+                    fake ? L"/fake_admin " : L"",
+                    (WCHAR*)si.lpReserved,
+                    SANDBOXIE, (ULONG)(ULONG_PTR)idProcess,
+                    pkt_addr_64.HighPart, pkt_addr_64.LowPart, pkt_len);
+
+                HeapFree(GetProcessHeap(), HEAP_GENERATE_EXCEPTIONS, si.lpReserved);
+
+                ExePath = BuildPathForStartExe(idProcess, devmap, NULL, cmdline, NULL);
+            }
+        }
+        else {
+
+            wsprintf(cmdline, L"%s_UacProxy:%08X_%08X_%08X_%08X_@%s",
+                SANDBOXIE, (ULONG)(ULONG_PTR)idProcess,
+                pkt_addr_64.HighPart, pkt_addr_64.LowPart, pkt_len,
+                devmap);
+
+            if (SbieDll_RunFromHome(SBIESVC_EXE, cmdline, &si, NULL))
+                ExePath = (WCHAR*)si.lpReserved;
+        }
+
+        if (!ExePath) {
+            ok = FALSE;
+            SetLastError(ERROR_NOT_ENOUGH_MEMORY);
+        }
+    }
+
     if (ok) {
 
         //
@@ -563,10 +810,17 @@ ULONG ServiceServer::UacHandler2(
         si.cb = sizeof(STARTUPINFO);
         si.dwFlags = STARTF_FORCEOFFFEEDBACK;
 
+        LPVOID lpEnvironment = NULL;
+        if (quick || fake)
+            CreateEnvironmentBlock(&lpEnvironment, hNewToken, FALSE);
+
         errlvl = 0x45;
         ok = CreateProcessAsUser(
                 hNewToken, NULL, ExePath, NULL, NULL,
-                FALSE, 0, NULL, NULL, &si, &pi);
+                FALSE, lpEnvironment ? CREATE_UNICODE_ENVIRONMENT : 0, lpEnvironment, NULL, &si, &pi);
+
+        if(lpEnvironment)
+            DestroyEnvironmentBlock(lpEnvironment);
 
         if (ok) {
 
@@ -679,7 +933,7 @@ void ServiceServer::RunUacSlave2(ULONG_PTR *ThreadArgs)
 
     HANDLE idProcess = (HANDLE)ThreadArgs[0];
 
-    WCHAR BoxName[48];
+    WCHAR BoxName[BOXNAME_COUNT];
     if (0 != SbieApi_QueryProcess(idProcess, BoxName, NULL, NULL, NULL))
         return;
 
@@ -706,7 +960,7 @@ void ServiceServer::RunUacSlave2(ULONG_PTR *ThreadArgs)
             WCHAR *quote = wcsrchr(AppName, L'\"');
             if (quote)
                 *quote = L'\0';
-        } else if (memcmp(AppName, L"*MSI*", 5 * sizeof(WCHAR)) == 0)
+        } else if (memcmp(AppName, L"*MSI*", 5 * sizeof(WCHAR)) == 0) // bug bug "*MSI*" is in app name but here we get the command line see *OutAppName = cmd; in RunUacSlave4
             AppName = L"Windows Installer";
     } else
         AppName = L"?";
@@ -1135,18 +1389,19 @@ void ServiceServer::RunUacSlave3(
 
     if (ok) {
 
-        WCHAR BoxName[48];
+        WCHAR BoxName[BOXNAME_COUNT];
         SbieApi_QueryProcess((HANDLE)(ULONG_PTR)GetCurrentProcessId(),
                              BoxName, NULL, NULL, NULL);
         if (BoxName[0]){
 
             errlvl = 0x89;
-            hProcess = NULL;
-            SbieApi_OpenProcess(&hProcess, idProcess);
+            hProcess = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE |
+                                   PROCESS_VM_OPERATION | PROCESS_DUP_HANDLE,
+                                   FALSE, (ULONG)(ULONG_PTR)idProcess);
             if (! hProcess)
                 SetLastError(ERROR_ACCESS_DENIED);
 
-        } else {
+        } else { // we are unsandboxed
 
             errlvl = 0x82;
             hProcess = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE |
@@ -1187,10 +1442,19 @@ void ServiceServer::RunUacSlave3(
 
     if (ok) {
         errlvl = 0x83;
-        pkt = (SECURE_UAC_PACKET *)HeapAlloc(GetProcessHeap(), 0, pkt_len);
-        if (! pkt) {
+
+        if (pkt_len < sizeof(SECURE_UAC_PACKET)
+                        || pkt_len > PIPE_MAX_DATA_LEN) {
             ok = FALSE;
-            SetLastError(ERROR_NOT_ENOUGH_MEMORY);
+            SetLastError(ERROR_INVALID_DATA);
+
+        } else {
+
+            pkt = (SECURE_UAC_PACKET *)HeapAlloc(GetProcessHeap(), 0, pkt_len);
+            if (! pkt) {
+                ok = FALSE;
+                SetLastError(ERROR_NOT_ENOUGH_MEMORY);
+            }
         }
     }
 
@@ -1256,12 +1520,22 @@ void ServiceServer::RunUacSlave3(
 
     if (! ok)
         ReportError2218(idProcess, errlvl);
+
+    if (hProcess)
+        CloseHandle(hProcess);
 }
 
 
 //---------------------------------------------------------------------------
 // RunUacSlave4
 //---------------------------------------------------------------------------
+
+
+static bool ServiceServer__UacPktRangeOk(ULONG pkt_len, ULONG ofs, ULONG chars)
+{
+    return ((ULONG64)ofs + (ULONG64)chars * sizeof(WCHAR))
+                                            <= (ULONG64)pkt_len;
+}
 
 
 bool ServiceServer::RunUacSlave4(
@@ -1289,6 +1563,11 @@ bool ServiceServer::RunUacSlave4(
         return false;
 
     ptr = (UCHAR *)pkt;
+
+    if (! ServiceServer__UacPktRangeOk(pkt->len, pkt->app_ofs, app_len)
+     || ! ServiceServer__UacPktRangeOk(pkt->len, pkt->cmd_ofs, cmd_len)
+     || ! ServiceServer__UacPktRangeOk(pkt->len, pkt->dir_ofs, dir_len))
+        return false;
 
     app = (WCHAR *)HeapAlloc(
                         GetProcessHeap(), 0, (app_len + 1) * sizeof(WCHAR));

@@ -128,8 +128,8 @@ _FX NTSTATUS Ipc_CheckPortRequest_SpoolerPort(
 
             ULONG  len = msg->u1.s1.DataLength;
             UCHAR* ptr = (UCHAR*)((UCHAR*)msg + sizeof(PORT_MESSAGE));
-            int i = 0;
-            int rc = -2;
+            //int i = 0;
+            //int rc = -2;
 
             ProbeForRead(ptr, len, sizeof(WCHAR));
 
@@ -312,7 +312,7 @@ _FX BOOLEAN Ipc_Filter_Spooler_Msg(PROCESS* proc, UCHAR uMsg)
         if (mon_type) {
             WCHAR msg_str[24];
             RtlStringCbPrintfW(msg_str, sizeof(msg_str), L"Msg: %02X", (ULONG)uMsg);
-            Log_Debug_Msg(mon_type, L"\\RPC Control\\spoolss", msg_str);
+            Log_Debug_Msg(mon_type, msg_str, L"\\RPC Control\\spoolss");
         }
     }
 

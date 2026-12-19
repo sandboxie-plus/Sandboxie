@@ -28,6 +28,7 @@ typedef long NTSTATUS;
 #include "SbieDefs.h"
 
 #include "..\..\Sandboxie\common\win32_ntddk.h"
+#include "..\..\Sandboxie\common\defines.h"
 
 #include "..\..\Sandboxie\core\drv\api_defs.h"
 
@@ -48,10 +49,10 @@ QString ErrorString(qint32 err)
 	QString Error;
 	HMODULE handle = NULL; //err < 0 ? GetModuleHandle(L"NTDLL.DLL") : NULL;
 	DWORD flags = 0; //err < 0 ? FORMAT_MESSAGE_FROM_HMODULE : 0;
-	LPTSTR s;
+	LPWSTR s;
 	if (::FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | flags, handle, err, 0, (LPTSTR)&s, 0, NULL) > 0)
 	{
-		LPTSTR p = wcschr(s, L'\r');
+		LPWSTR p = wcschr(s, L'\r');
 		if (p != NULL) *p = L'\0';
 		Error = QString::fromWCharArray(s);
 		::LocalFree(s);
@@ -59,32 +60,50 @@ QString ErrorString(qint32 err)
 	return Error;
 }
 
-CTraceEntry::CTraceEntry(quint32 ProcessId, quint32 ThreadId, quint32 Type, const QString& Message)
+CTraceEntry::CTraceEntry(quint64 Timestamp, quint32 ProcessId, quint32 ThreadId, quint32 Type, const QStringList& LogData, const QVector<quint64>& Stack)
 {
 	m_ProcessId = ProcessId;
 	m_ThreadId = ThreadId;
-	m_Message = Message;
+	m_Name = LogData.length() > 0 ? LogData.at(0) : QString("(empty)");
+	m_Message = LogData.length() > 1 ? LogData.at(1) : QString();
+	m_SubType = LogData.length() > 2 ? LogData.at(2) : QString();
 	m_Type.Flags = Type;
+	m_Stack = Stack;
 
-	m_TimeStamp = QDateTime::currentDateTime(); // ms resolution
+	if (m_Type.Type == MONITOR_SYSCALL && !m_SubType.isEmpty()) {
+		m_Message += ", name=" + m_SubType;
+		m_SubType.clear();
+	}
+	/*if (m_Type.Type == MONITOR_HOOK)
+	{
+		int colon_pos = m_Message.lastIndexOf(':');
+		if (colon_pos != -1) {
+			m_Name = m_Message.mid(colon_pos + 1).trimmed();
+			m_Message = m_Message.left(colon_pos);
+		}
+	}*/
+
+	m_TimeStamp = Timestamp ? Timestamp : QDateTime::currentDateTime().toMSecsSinceEpoch();
 
 	m_BoxPtr = 0;
 
-	static atomic<quint64> uid = 0;
+	static std::atomic<quint64> uid = 0;
 	m_uid = uid.fetch_add(1);
 	
-	m_Counter = 0;
+#ifdef USE_MERGE_TRACE
+	m_Counter = 1;
+#endif
 
 	m_Message = m_Message.replace("\r", "").replace("\n", " ");
 
 	// if this is a set error, then get the actual error string
-	if (m_Type.Type == MONITOR_OTHER && Message.indexOf("SetError:") == 0)
+	if (m_Type.Type == MONITOR_OTHER && m_Message.indexOf("SetError:") == 0)
 	{
-		auto tmp = Message.split(":");
+		auto tmp = m_Message.split(":");
 		if (tmp.length() >= 2)
 		{
 			QString temp = tmp[1].trimmed();
-			int endPos = temp.indexOf(QRegExp("[ \r\n]"));
+			int endPos = temp.indexOf(QRegularExpression("[ \r\n]"));
 			if (endPos != -1)
 				temp.truncate(endPos);
 
@@ -96,48 +115,90 @@ CTraceEntry::CTraceEntry(quint32 ProcessId, quint32 ThreadId, quint32 Type, cons
 	}
 }
 
+QList<quint32> CTraceEntry::AllTypes()
+{
+	return QList<quint32>() << MONITOR_APICALL << MONITOR_SYSCALL 
+		<< MONITOR_KEY << MONITOR_FILE << MONITOR_PIPE 
+		<< MONITOR_IPC << MONITOR_RPC << MONITOR_COMCLASS << MONITOR_RTCLASS
+		<< MONITOR_WINCLASS << MONITOR_DRIVE  << MONITOR_IGNORE << MONITOR_IMAGE 
+		<< MONITOR_NETFW << MONITOR_DNS << MONITOR_SCM << MONITOR_HOOK << MONITOR_OTHER;
+}
+
+QString CTraceEntry::GetTypeStr(quint32 Type)
+{
+	switch (Type)
+	{
+	case MONITOR_APICALL:		return "ApiCall"; break;
+	case MONITOR_SYSCALL:		return "SysCall"; break;
+	case MONITOR_PIPE:			return "Pipe"; break;
+	case MONITOR_IPC:			return "Ipc"; break;
+	case MONITOR_RPC:			return "Rpc"; break;
+	case MONITOR_WINCLASS:		return "WinClass"; break;
+	case MONITOR_DRIVE:			return "Drive"; break;
+	case MONITOR_COMCLASS:		return "ComClass"; break;
+	case MONITOR_RTCLASS:		return "RtClass"; break;
+	case MONITOR_IGNORE:		return "Ignore"; break;
+	case MONITOR_IMAGE:			return "Image"; break;
+	case MONITOR_FILE:			return "File"; break;
+	case MONITOR_KEY:			return "Key"; break;
+	case MONITOR_NETFW:			return "Socket"; break;
+	case MONITOR_DNS:			return "Dns"; break;
+	case MONITOR_SCM:			return "SCM"; break; // Service Control Manager
+	case MONITOR_HOOK:			return "Hook"; break;
+	case MONITOR_OTHER:			return "Debug"; break;
+	default:					return QString();
+	}
+}
+
 QString CTraceEntry::GetTypeStr() const
 {
-	QString Type;
-	switch (m_Type.Type)
-	{
-	case MONITOR_APICALL:		Type = "ApiCall"; break;
-	case MONITOR_SYSCALL:		Type = "SysCall"; break;
-	case MONITOR_PIPE:			Type = "Pipe"; break;
-	case MONITOR_IPC:			Type = "Ipc"; break;
-	case MONITOR_WINCLASS:		Type = "WinClass"; break;
-	case MONITOR_DRIVE:			Type = "Drive"; break;
-	case MONITOR_COMCLASS:		Type = "ComClass"; break;
-	case MONITOR_IGNORE:		Type = "Ignore"; break;
-	case MONITOR_IMAGE:			Type = "Image"; break;
-	case MONITOR_FILE:			Type = "File"; break;
-	case MONITOR_KEY:			Type = "Key"; break;
-	case MONITOR_OTHER:			Type = "Debug"; break;
-	default:					Type = "Unknown: " + QString::number(m_Type.Type);
-	}
+	QString Type = GetTypeStr(m_Type.Type);
+	if(Type.isEmpty())
+		Type = "Unknown: " + QString::number(m_Type.Type);
 
-	//if (!m_Type.User)
-	//	Type.append(" (drv)");
+	if(!m_SubType.isEmpty())
+		Type.append(" / " + m_SubType);
+
+	if (m_Type.User)
+		Type.append(" (U)"); // user mode (sbiedll.dll)
+	//else if (m_Type.Agent)
+	//	Type.append(" (S)"); // system mode (sbiesvc.exe)
+	else
+		Type.append(" (K)"); // kernel mode (sbiedrv.sys)
 
 	return Type;
+}
+
+bool CTraceEntry::IsOpen() const 
+{
+	return (m_Type.Flags & MONITOR_DISPOSITION_MASK) == MONITOR_OPEN;
+}
+
+bool CTraceEntry::IsClosed() const
+{
+	return (m_Type.Flags & MONITOR_DISPOSITION_MASK) == MONITOR_DENY;
+}
+
+bool CTraceEntry::IsTrace() const
+{
+	return m_Type.Trace;
 }
 
 QString CTraceEntry::GetStautsStr() const
 {
 	QString Status;
-	if ((m_Type.Flags & MONITOR_DISPOSITION_MASK) == MONITOR_OPEN)
+	if (IsOpen())
 		Status.append("Open ");
-	if ((m_Type.Flags & MONITOR_DISPOSITION_MASK) == MONITOR_DENY)
+	if (IsClosed())
 		Status.append("Closed ");
 
-	if (m_Type.Trace)
+	if (IsTrace())
 		Status.append("Trace ");
 
+#ifdef USE_MERGE_TRACE
 	if (m_Counter > 1)
 		Status.append(QString("(%1) ").arg(m_Counter));
-
-	if (m_Type.User)
-		Status = Status.toLower();
+#endif
 
 	return Status;
 }

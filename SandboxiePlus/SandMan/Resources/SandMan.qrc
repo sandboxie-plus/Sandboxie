@@ -1,12 +1,9 @@
 <RCC>
     <qresource prefix="/">
         <file>SandMan.png</file>
-        <file alias="BoxEmpty">sandbox-empty.png</file>
-        <file alias="BoxInUse">sandbox-full.png</file>
         <file alias="dllIcon32">dll32.png</file>
         <file alias="exeIcon32">exe32.png</file>
         <file>close.png</file>
-        <file>SandMan2.png</file>
         <file>Actions/Internet.png</file>
         <file>Actions/Keep.png</file>
         <file>Actions/ReloadIni.png</file>
@@ -43,29 +40,236 @@
         <file>Actions/Box.png</file>
         <file>Actions/Template.png</file>
         <file>Actions/Stop.png</file>
-        <file>SandMan2N.png</file>
-        <file>SandManN.png</file>
         <file>Actions/finder.png</file>
         <file>Actions/Tree.png</file>
         <file>Actions/Support.png</file>
         <file>HelpingHand.png</file>
         <file>Actions/RegEdit.png</file>
         <file>Actions/Software.png</file>
+        <file>Actions/Ampel.png</file>
+        <file>Actions/Compatibility.png</file>
+        <file>Actions/Lock.png</file>
+        <file>Actions/Shell.png</file>
+        <file>Actions/Duplicate.png</file>
+        <file>Actions/Up.png</file>
+        <file>Actions/Down.png</file>
+        <file>Actions/All.png</file>
+        <file>Actions/Save.png</file>
+        <file>Actions/Uninstall.png</file>
+        <file>IconBusy.png</file>
+        <file>IconBusyC.png</file>
+        <file>IconDFP.png</file>
+        <file>IconDFPC.png</file>
+        <file>IconEmpty.png</file>
+        <file>IconEmptyC.png</file>
+        <file>IconFull.png</file>
+        <file>IconFullC.png</file>
+        <file>IconOff.png</file>
+        <file>IconOffC.png</file>
+        <file>IconOffCx.png</file>
+        <file>Actions/Monitor.png</file>
+        <file>SideLogo.png</file>
+        <file>Actions/Refresh.png</file>
+        <file>Actions/UnPackBox.png</file>
+        <file>Actions/PackBox.png</file>
+        <file>Actions/GUI.png</file>
+        <file>Actions/Wizard.png</file>
+        <file>Actions/Magic.png</file>
+        <file>Actions/Update.png</file>
+        <file>Actions/Install.png</file>
+        <file>Actions/Cert.png</file>
+        <file>Actions/File.png</file>
+        <file>Actions/Security.png</file>
+        <file>Actions/NoAccess.png</file>
+        <file>Actions/Entry.png</file>
+        <file>Actions/Pass.png</file>
+        <file>Actions/Fail.png</file>
+        <file>Actions/List.png</file>
+        <file>Actions/Network.png</file>
+        <file>Actions/Policy.png</file>
+        <file>Actions/Rules.png</file>
+        <file>Actions/ImmidiateRecovery.png</file>
+        <file>Actions/QuickRecovery.png</file>
+        <file>Actions/Accessibility.png</file>
+        <file>Actions/Miscellaneous.png</file>
+        <file>Actions/Fence.png</file>
+        <file>Actions/Trigger.png</file>
+        <file>Actions/Anon.png</file>
+        <file>Actions/Users.png</file>
+        <file>Actions/Bug.png</file>
+        <file>Actions/Config.png</file>
+        <file>Actions/Sandbox.png</file>
+        <file>Actions/Token.png</file>
+        <file>Actions/Privilege.png</file>
+        <file>Actions/Printer.png</file>
+        <file>Actions/Move.png</file>
+        <file>Actions/Disk.png</file>
+        <file>Actions/Structure.png</file>
+        <file>Actions/Design.png</file>
+        <file>Actions/Objects.png</file>
+        <file>Actions/Program.png</file>
+        <file>NtObjects/ADAPTER.png</file>
+        <file>NtObjects/CALLBACK.png</file>
+        <file>NtObjects/COMPOSITION.png</file>
+        <file>NtObjects/CONTROLLER.png</file>
+        <file>NtObjects/DEBUGOBJECT.png</file>
+        <file>NtObjects/DESKTOP.png</file>
+        <file>NtObjects/DEVICE.png</file>
+        <file>NtObjects/DIRECTORY.png</file>
+        <file>NtObjects/DRIVER.png</file>
+        <file>NtObjects/DXOBJECT.png</file>
+        <file>NtObjects/ETWCONSUMER.png</file>
+        <file>NtObjects/ETWREGISTRATION.png</file>
+        <file>NtObjects/EVENT.png</file>
+        <file>NtObjects/EVENTPAIR.png</file>
+        <file>NtObjects/FILE.png</file>
+        <file>NtObjects/FLTCOMMPORT.png</file>
+        <file>NtObjects/FLTCONNPORT.png</file>
+        <file>NtObjects/FOLDER.png</file>
+        <file>NtObjects/HALDMA.png</file>
+        <file>NtObjects/IOCOMPLETION.png</file>
+        <file>NtObjects/IRTIMER.png</file>
+        <file>NtObjects/JOB.png</file>
+        <file>NtObjects/KEY.png</file>
+        <file>NtObjects/KEYEDEVENT.png</file>
+        <file>NtObjects/MailSlot.png</file>
+        <file>NtObjects/MEMORYPARTITION.png</file>
+        <file>NtObjects/MUTANT.png</file>
+        <file>NtObjects/PCWOBJECT.png</file>
+        <file>NtObjects/Pipe.png</file>
+        <file>NtObjects/PORT.png</file>
+        <file>NtObjects/POWERREQUEST.png</file>
+        <file>NtObjects/PROCESS.png</file>
+        <file>NtObjects/PROFILE.png</file>
+        <file>NtObjects/SECTION.png</file>
+        <file>NtObjects/SEMAPHORE.png</file>
+        <file>NtObjects/SESSION.png</file>
+        <file>NtObjects/SYMLINK.png</file>
+        <file>NtObjects/THREAD.png</file>
+        <file>NtObjects/TIMER.png</file>
+        <file>NtObjects/TMEN.png</file>
+        <file>NtObjects/TMRM.png</file>
+        <file>NtObjects/TMTM.png</file>
+        <file>NtObjects/TMTX.png</file>
+        <file>NtObjects/TOKEN.png</file>
+        <file>NtObjects/TPWORKERFACTORY.png</file>
+        <file>NtObjects/TYPE.png</file>
+        <file>NtObjects/UNKNOWN.png</file>
+        <file>NtObjects/WAITABLEPORT.png</file>
+        <file>NtObjects/WINSTATION.png</file>
+        <file>NtObjects/WMIGUID.png</file>
+        <file>NtObjects/VALUE.png</file>
+        <file>Actions/Proxy.png</file>
+        <file>Actions/DNS.png</file>
+        <file>Actions/Alarm.png</file>
+        <file>Actions/EFence.png</file>
+        <file>Actions/Breakout.png</file>
+        <file>Actions/Control.png</file>
+        <file>Actions/Shield.png</file>
+        <file>Actions/Shield2.png</file>
+        <file>Actions/Shield3.png</file>
+        <file>Actions/Shield4.png</file>
+        <file>Actions/Shield5.png</file>
+        <file>Actions/Shield6.png</file>
+        <file>Actions/Shield7.png</file>
+        <file>Actions/Shield8.png</file>
+        <file>Actions/Shield9.png</file>
+        <file>Actions/Shield10.png</file>
+        <file>Actions/Shield11.png</file>
+        <file>Actions/Shield12.png</file>
+        <file>Actions/Shield13.png</file>
+        <file>Actions/Shield14.png</file>
+        <file>Actions/Shield15.png</file>
+        <file>Actions/Window.png</file>
+        <file>Actions/Port.png</file>
+        <file>Actions/Pipes.png</file>
+        <file>Actions/Folder.png</file>
+        <file>Actions/BFance.png</file>
+        <file>Actions/Shield16.png</file>
+        <file>Actions/Editor.png</file>
+        <file>Actions/USB.png</file>
+        <file>Actions/SystemShield.png</file>
+        <file>Actions/AdminShield.png</file>
+        <file>Actions/Files.png</file>
+        <file>Actions/Editor4.png</file>
+        <file>Actions/Editor3.png</file>
+        <file>Actions/Editor2.png</file>
+        <file>Actions/Folders.png</file>
+        <file>IconSun.png</file>
+        <file>Actions/Restricted.png</file>
+        <file>Actions/AppContainer.png</file>
+        <file>Actions/Windows.png</file>
+        <file>Actions/Interface.png</file>
+        <file>Actions/Notification.png</file>
+        <file>Actions/Network2.png</file>
+        <file>Actions/NetworkMgr.png</file>
+        <file>Actions/EthSocket.png</file>
+        <file>Actions/EthSocket2.png</file>
+        <file>Actions/NetCard.png</file>
+        <file>Actions/EthCable.png</file>
+        <file>Actions/EthPlug.png</file>
+        <file>Actions/Network3.png</file>
+        <file>Actions/LockOpen.png</file>
+        <file>Actions/LockClosed.png</file>
+        <file>Actions/RamDisk.png</file>
+        <file>Actions/BoxConfig.png</file>
+        <file>Actions/FirstAid.png</file>
+        <file>Actions/Forum.png</file>
+        <file>Actions/Help.png</file>
+        <file>Actions/Stack.png</file>
+        <file>Actions/Warning.png</file>
+        <file>Actions/PauseForce.png</file>
+        <file>Actions/DisableMessagePopup.png</file>
+        <file>Actions/DisableRecovery.png</file>
+        <file>Actions/Plugin.png</file>
+        <file>Actions/Plugins.png</file>
+        <file>Actions/AntiVir.png</file>
+        <file>Actions/SourceCode.png</file>
+        <file>Actions/Qube.png</file>
+        <file>Actions/Font.png</file>
+        <file>Actions/ResetFont.png</file>
+        <file>Actions/Dll.png</file>
+        <file>SideLogoDM.png</file>
+        <file>Actions/TaskBar.png</file>
+        <file>Actions/Desktop.png</file>
+        <file>Actions/Pause.png</file>
+        <file>Actions/Job.png</file>
+        <file>Actions/Job2.png</file>
+        <file>Actions/Job4.png</file>
+        <file>Actions/Job3.png</file>
+        <file>Actions/Clipboard.png</file>
+        <file>Actions/CaseSensitive.png</file>
+        <file>Actions/Highlight.png</file>
+        <file>Actions/RegExp.png</file>
+        <file>Actions/FakeShield.png</file>
+        <file>Actions/Expand.png</file>
+        <file>Actions/Quit.png</file>
+        <file>Actions/Fake2Shield.png</file>
+        <file>Actions/Fake3Shield.png</file>
+        <file>Actions/GBO.png</file>
+        <file>Actions/ChatBot.png</file>
     </qresource>
     <qresource prefix="/Boxes">
-        <file alias="Empty3">Boxes/sandbox-b-empty.png</file>
-        <file alias="Full3">Boxes/sandbox-b-full.png</file>
-        <file alias="Empty4">Boxes/sandbox-c-empty.png</file>
-        <file alias="Full4">Boxes/sandbox-c-full.png</file>
-        <file alias="Empty2">Boxes/sandbox-g-empty.png</file>
-        <file alias="Full2">Boxes/sandbox-g-full.png</file>
-        <file alias="Empty5">Boxes/sandbox-m-empty.png</file>
-        <file alias="Full5">Boxes/sandbox-m-full.png</file>
-        <file alias="Empty1">Boxes/sandbox-r-empty.png</file>
-        <file alias="Full1">Boxes/sandbox-r-full.png</file>
-        <file alias="Empty0">Boxes/sandbox-y-empty.png</file>
-        <file alias="Full0">Boxes/sandbox-y-full.png</file>
-        <file alias="Empty6">Boxes/sandbox-o-empty.png</file>
-        <file alias="Full6">Boxes/sandbox-o-full.png</file>
+        <file alias="Busy">Boxes/BusyOverlay.png</file>
+        <file alias="Frame">Boxes/sandbox-frame.png</file>
+        <file alias="Items">Boxes/sandbox-items.png</file>
+        <file alias="Sand">Boxes/sandbox-sand.png</file>
+        <file alias="Group">Boxes/sandbox-group.png</file>
+        <file alias="Group2">Boxes/sandbox-group+.png</file>
+        <file alias="Out">Boxes/sandbox-out.png</file>
+        <file alias="AutoDel">Boxes/DelOverlay.png</file>
+        <file alias="FrameDM">Boxes/sandbox-frameDM.png</file>
+    </qresource>
+    <qresource prefix="/Assets">
+        <file>Advanced.png</file>
+        <file>AdvancedD.png</file>
+        <file>Simple.png</file>
+        <file>SimpleD.png</file>
+        <file>background.png</file>
+        <file>sandboxie-logo.png</file>
+        <file>sandboxie-back.png</file>
+        <file>Classic.png</file>
+        <file>ClassicD.png</file>
+        <file>LayoutAndGroups.png</file>
     </qresource>
 </RCC>

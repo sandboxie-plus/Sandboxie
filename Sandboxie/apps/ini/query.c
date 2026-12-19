@@ -26,6 +26,7 @@ typedef long NTSTATUS;
 #include "global.h"
 #include "core/dll/sbiedll.h"
 #include "common/win32_ntddk.h"
+#include "common/defines.h"
 
 
 //---------------------------------------------------------------------------
@@ -46,9 +47,9 @@ void DoListSections(void)
 
     while (1) {
 
-        WCHAR section_name[34];
+        WCHAR section_name[BOXNAME_COUNT];
         index = SbieApi_EnumBoxesEx(
-                    index | CONF_GET_NO_TEMPLS, section_name, TRUE);
+                    index, section_name, TRUE);
         if (index == -1)
             break;
 
@@ -96,7 +97,7 @@ void DoListSettings(void)
 
 void DoQuerySetting(void)
 {
-    WCHAR value[512];
+    WCHAR value[CONF_LINE_LEN + 1];
 
     ULONG index = CONF_GET_NO_TEMPLS;
     BOOL expand = CmdIs(L"queryex");
@@ -108,7 +109,7 @@ void DoQuerySetting(void)
     while (1) {
 
         ULONG status = SbieApi_QueryConf(
-            CmdVerb(1), CmdVerb(2), index, value, sizeof(WCHAR) * 510);
+            CmdVerb(1), CmdVerb(2), index, value, sizeof(value));
 
         if (status != 0)
             break;

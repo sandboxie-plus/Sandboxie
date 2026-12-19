@@ -1,6 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020 David Xanatos, xanasoft.com
+ * Copyright 2020-2022 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -329,8 +329,10 @@ _FX void File_ReplaceFileW_3(
         (*FileFlags) &= FGN_IS_BOXED_PATH;
         if (*FileFlags) {
 
-			if (File_Snapshot != NULL)
-				File_FindSnapshotPath(&CopyPath);
+            if (File_Snapshot != NULL) {
+                WCHAR* TmplName = File_FindSnapshotPath(CopyPath);
+                if (TmplName) CopyPath = TmplName;
+            }
 
             len = (wcslen(CopyPath) + 1) * sizeof(WCHAR);
             path = Dll_AllocTemp(len);
@@ -447,40 +449,150 @@ _FX NTSTATUS File_CreateBoxedPath(const WCHAR *PathToCreate)
 
 
 //---------------------------------------------------------------------------
+// File_ResolveAfUnixPath
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_ResolveAfUnixPath(const WCHAR *Path, BOOLEAN Bind, WCHAR **ResolvedPath)
+{
+    WCHAR full[MAX_PATH], *leaf;
+    DWORD len = GetFullPathNameW(Path, ARRAYSIZE(full), full, &leaf);
+    if (!len || len >= ARRAYSIZE(full))
+        return len ? STATUS_NAME_TOO_LONG : STATUS_OBJECT_NAME_INVALID;
+    if (!leaf || leaf == full || wcschr(leaf, L':'))
+        return STATUS_OBJECT_NAME_INVALID;
+
+    // Do not interpret Win32 device names as UNC shares.
+    if (_wcsnicmp(full, L"\\\\?\\", 4) == 0 || _wcsnicmp(full, L"\\\\.\\", 4) == 0)
+        return STATUS_OBJECT_NAME_INVALID;
+
+    THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+    if (!TlsData)
+        return STATUS_NO_MEMORY;
+
+    WCHAR *nt = File_TranslateDosToNtPath(full);
+    if (!nt)
+        return STATUS_OBJECT_PATH_INVALID;
+
+    NTSTATUS status;
+    WCHAR *path = NULL;
+    Dll_PushTlsNameBuffer(TlsData);
+
+    __try {
+        UNICODE_STRING name;
+        WCHAR *TruePath, *CopyPath;
+        ULONG flags;
+        RtlInitUnicodeString(&name, nt);
+        status = File_GetName(NULL, &name, &TruePath, &CopyPath, &flags);
+        if (!NT_SUCCESS(status))
+            __leave;
+
+        // Recheck the full rule: cached open flags also represent read-only paths.
+        ULONG match_flags = 0;
+        ULONG policy = File_MatchPath(TruePath, &match_flags);
+        if (PATH_IS_CLOSED(policy) || PATH_IS_READ(policy) ||
+                (Dll_HomeNtPathLen && wcslen(TruePath) >= Dll_HomeNtPathLen &&
+                 (TruePath[Dll_HomeNtPathLen] == L'\\' || !TruePath[Dll_HomeNtPathLen]) &&
+                 !Dll_NlsStrCmp(TruePath, Dll_HomeNtPath, Dll_HomeNtPathLen))) {
+            status = STATUS_ACCESS_DENIED;
+            __leave;
+        }
+
+        // A write-open can migrate the host socket as a regular file.
+        // Only materialize the parent directories. Winsock owns the leaf.
+        BOOLEAN boxed = !PATH_IS_OPEN(policy);
+        if (boxed && Bind) {
+            *leaf = L'\0';
+            DWORD attrs = GetFileAttributesW(full);
+            if (attrs == INVALID_FILE_ATTRIBUTES) {
+                status = GetLastError() == ERROR_ACCESS_DENIED ?
+                    STATUS_ACCESS_DENIED : STATUS_OBJECT_PATH_NOT_FOUND;
+                __leave;
+            }
+            if (!(attrs & FILE_ATTRIBUTE_DIRECTORY)) {
+                status = STATUS_NOT_A_DIRECTORY;
+                __leave;
+            }
+            // File_CreatePath requests DELETE, which an existing parent need not share.
+            OBJECT_ATTRIBUTES parent;
+            ULONG type;
+            WCHAR *sep = wcsrchr(CopyPath, L'\\');
+            if (!sep || sep == CopyPath) {
+                status = STATUS_OBJECT_PATH_INVALID;
+                __leave;
+            }
+            RtlInitUnicodeString(&name, CopyPath);
+            name.Length = (USHORT)((sep - CopyPath) * sizeof(WCHAR));
+            InitializeObjectAttributes(&parent, &name, OBJ_CASE_INSENSITIVE, NULL, NULL);
+            status = File_GetFileType(&parent, FALSE, &type, NULL);
+            if (status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND)
+                status = File_CreatePath(TruePath, CopyPath);
+            else if (NT_SUCCESS(status) && (!(type & TYPE_DIRECTORY) || (type & TYPE_DELETED)))
+                status = STATUS_OBJECT_PATH_NOT_FOUND;
+            if (!NT_SUCCESS(status))
+                __leave;
+        }
+
+        const WCHAR *selected = boxed ? CopyPath : TruePath;
+        SIZE_T count = wcslen(selected) + 1;
+        path = Dll_AllocTempEx((ULONG)((count + Dll_BoxFileDosPathLen) * sizeof(WCHAR)), TRUE);
+        if (!path) {
+            status = STATUS_NO_MEMORY;
+            __leave;
+        }
+        wmemcpy(path, selected, count);
+        if (!SbieDll_TranslateNtToDosPath(path))
+            status = STATUS_OBJECT_PATH_INVALID;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        status = GetExceptionCode();
+    }
+
+    Dll_PopTlsNameBuffer(TlsData);
+    Dll_Free(nt);
+    if (NT_SUCCESS(status))
+        *ResolvedPath = path;
+    else if (path)
+        Dll_Free(path);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
 // File_GetVolumeInformationW
 //---------------------------------------------------------------------------
 
 
-_FX BOOL File_GetVolumeInformationW(
-    const WCHAR *lpRootPathName,
-    WCHAR *lpVolumeNameBuffer, ULONG nVolumeNameSize,
-    ULONG *lpVolumeSerialNumber, ULONG *lpMaximumComponentLength,
-    ULONG *lpFileSystemFlags,
-    WCHAR *lpFileSystemNameBuffer, ULONG nFileSystemNameSize)
-{
-    //
-    // the flash plugin process of Google Chrome issues a special form
-    // of GetVolumeInformationW with all-NULL parameters.  this fails
-    // with an access denied error.  to work around this, we install
-    // this hook, and automatically return TRUE in this special case.
-    //
-
-    if (lpVolumeNameBuffer == NULL && nVolumeNameSize == 0 &&
-        lpVolumeSerialNumber == NULL && lpMaximumComponentLength == NULL &&
-        lpFileSystemFlags == NULL &&
-        lpFileSystemNameBuffer == NULL && nFileSystemNameSize == 0) {
-
-        SetLastError(ERROR_SUCCESS);
-        return TRUE;
-
-    } else {
-
-        return __sys_GetVolumeInformationW(
-            lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize,
-            lpVolumeSerialNumber, lpMaximumComponentLength,
-            lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize);
-    }
-}
+//_FX BOOL File_GetVolumeInformationW(
+//    const WCHAR *lpRootPathName,
+//    WCHAR *lpVolumeNameBuffer, ULONG nVolumeNameSize,
+//    ULONG *lpVolumeSerialNumber, ULONG *lpMaximumComponentLength,
+//    ULONG *lpFileSystemFlags,
+//    WCHAR *lpFileSystemNameBuffer, ULONG nFileSystemNameSize)
+//{
+//    //
+//    // the flash plugin process of Google Chrome issues a special form
+//    // of GetVolumeInformationW with all-NULL parameters.  this fails
+//    // with an access denied error.  to work around this, we install
+//    // this hook, and automatically return TRUE in this special case.
+//    //
+//
+//    // $Workaround$ - 3rd party fix
+//    if (Dll_ChromeSandbox &&
+//        lpVolumeNameBuffer == NULL && nVolumeNameSize == 0 &&
+//        lpVolumeSerialNumber == NULL && lpMaximumComponentLength == NULL &&
+//        lpFileSystemFlags == NULL &&
+//        lpFileSystemNameBuffer == NULL && nFileSystemNameSize == 0) {
+//
+//        SetLastError(ERROR_SUCCESS);
+//        return TRUE;
+//
+//    }
+//
+//    return __sys_GetVolumeInformationW(
+//        lpRootPathName, lpVolumeNameBuffer, nVolumeNameSize,
+//        lpVolumeSerialNumber, lpMaximumComponentLength,
+//        lpFileSystemFlags, lpFileSystemNameBuffer, nFileSystemNameSize);
+//}
 
 
 //---------------------------------------------------------------------------
@@ -515,18 +627,44 @@ BOOL File_WriteProcessMemory(
     SIZE_T nSize,
     SIZE_T * lpNumberOfBytesWritten)
 {
-    //
-    // this function is only hooked when Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX
-    //
-
-    if (lpBaseAddress && lpBaseAddress == GetProcAddress(Dll_Ntdll, "NtSetInformationThread"))
-    //if (RpcRt_TestCallingModule((ULONG_PTR)lpBaseAddress, (ULONG_PTR)Dll_Ntdll))
-    {
-        if (lpNumberOfBytesWritten)
+    if (!Dll_CompartmentMode) {
+    
+        // $Workaround$ - 3rd party fix
+        if ((Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX || Dll_ImageType == DLL_IMAGE_MOZILLA_THUNDERBIRD) &&
+            lpBaseAddress && (
+                lpBaseAddress == GetProcAddress(Dll_Ntdll, "NtSetInformationThread")
+			 || lpBaseAddress == GetProcAddress(Dll_Ntdll, "NtMapViewOfSection")
+            ))
+        //if (RpcRt_TestCallingModule((ULONG_PTR)lpBaseAddress, (ULONG_PTR)Dll_Ntdll))
         {
-            *lpNumberOfBytesWritten = nSize;
+            if (lpNumberOfBytesWritten)
+            {
+                *lpNumberOfBytesWritten = nSize;
+            }
+            return TRUE; // ignore
         }
-        return TRUE; // ignore
+    }
+
+    if (Dll_HookTrace) {
+
+        WCHAR* pModule = NULL;
+        char* pExport = NULL;
+        LPVOID pAddress = NULL;
+        if (Trace_FindExportByAddress(lpBaseAddress, &pModule, &pExport, &pAddress))
+        {
+            if (_wcsicmp(Dll_ImageName, pModule) != 0) // ignore self
+            {
+                WCHAR dbg[1024];
+                WCHAR* dbg_ptr = dbg;
+                size_t dbg_size = ARRAYSIZE(dbg);
+                int len = Sbie_snwprintf(dbg_ptr, dbg_size, L"Application Hooking: %s!%S+0x%Ix [", pModule, pExport, ((UINT_PTR)lpBaseAddress - (UINT_PTR)pAddress));
+                dbg_ptr += len;
+                dbg_size -= len;
+                BufferToHexW(lpBuffer, nSize, dbg_ptr, dbg_size - 1);
+                wcscat(dbg_ptr, L"]");
+                SbieApi_MonitorPutMsg(MONITOR_HOOK, dbg);
+            }
+        }
     }
 
     return __sys_WriteProcessMemory(hProcess, lpBaseAddress, lpBuffer, nSize, lpNumberOfBytesWritten);

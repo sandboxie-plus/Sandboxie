@@ -26,18 +26,28 @@ struct map_node_t {
 };
 
 
+#ifdef WITHOUT_POOL
+VOID* map_alloc(void* pool, size_t size)
+{
+    return malloc(size);
+}
+
+VOID map_free(void* pool, void* ptr)
+{
+    free(ptr);
+}
+#else
 VOID* map_alloc(void* pool, size_t size)
 {
     if (!pool) return NULL;
 #ifdef KERNEL_MODE
 	size_t* base = Mem_Alloc(pool, sizeof(size_t) + size);
 #else
-    size_t* base = (size_t*)Pool_Alloc((POOL*)pool, sizeof(size_t) + size);
+    size_t* base = (size_t*)Pool_Alloc((struct POOL*)pool, sizeof(size_t) + size);
 #endif
     *base++ = size;
     return base;
 }
-
 
 VOID map_free(void* pool, void* ptr)
 {
@@ -49,6 +59,7 @@ VOID map_free(void* pool, void* ptr)
 	Pool_Free(base, size);
 #endif
 }
+#endif
 
 
 static unsigned int map_hash(const void* key, size_t size) 
@@ -85,7 +96,7 @@ void map_init(map_base_t* m, void* pool)
     m->func_free = &map_free;
     m->func_hash_key = &map_hash;
     m->func_key_size = NULL; // use key by value not by reference
-    m->func_match_key = NULL; // use memcmp by defualt
+    m->func_match_key = NULL; // use memcmp by default
 }
 
 
@@ -97,11 +108,14 @@ static int map_bucket_idx(map_base_t* m, unsigned int hash)
 }
 
 
-static void map_add_node(map_base_t* m, map_node_t* node) 
+static void map_add_node(map_base_t* m, map_node_t* node, BOOLEAN append) 
 {
     int n = map_bucket_idx(m, node->hash);
-    node->next = m->buckets[n];
-    m->buckets[n] = node;
+	map_node_t** ptr = &m->buckets[n];
+	if(append)
+		while(*ptr) ptr = &(*ptr)->next;
+	node->next = *ptr;
+	*ptr = node;
 }
 
 
@@ -132,7 +146,7 @@ BOOLEAN map_resize(map_base_t* m, int nbuckets)
     map_node_t* node = nodes;
     while (node) {
         map_node_t* next = node->next;
-        map_add_node(m, node);
+        map_add_node(m, node, FALSE);
         node = next;
     }
     
@@ -162,8 +176,11 @@ static map_node_t* map_new_node(map_base_t* m, const void* _key, void* vdata, si
     memcpy(node->key, key, ksize);
     node->next = NULL;
     if (vsize) {
-        node->value = vsize ? node->key + voffset : NULL;
-        memcpy(node->value, vdata, vsize);
+        node->value = node->key + voffset;
+        if (vdata) 
+            memcpy(node->value, vdata, vsize);
+        else
+            memset(node->value, 0, vsize);
     }
     else
         node->value = vdata;
@@ -171,12 +188,13 @@ static map_node_t* map_new_node(map_base_t* m, const void* _key, void* vdata, si
 }
 
 
-BOOLEAN map_insert(map_base_t* m, const void* key, void* vdata, size_t vsize)
+void* map_add(map_base_t* m, const void* key, void* vdata, size_t vsize, BOOLEAN append)
 {
     // create a new node and fill inn all the blanks
     map_node_t* node = map_new_node(m, key, vdata, vsize);
     if(!node)  goto fail;
 
+	{
     // check and if we need to grow our bucker array
     //const int reduce_buckets = 0; // average 1.5 nodes/bucket and 49% of buckets used
     const int reduce_buckets = 1; // average 1.9 nodes/bucket and 75% of buckets used
@@ -187,19 +205,35 @@ BOOLEAN map_insert(map_base_t* m, const void* key, void* vdata, size_t vsize)
         int nbuckets = (m->nbuckets > 0) ? (m->nbuckets << 1) : 1; // *2
         if (!map_resize(m, nbuckets)) goto fail;
     }
+	}
 
     // add new entry to the right bucket
-    map_add_node(m, node);
+    map_add_node(m, node, append);
     m->nnodes++;
 
-    return TRUE;
+    return node->value;
 fail:
     if (node) m->func_free(m->mem_pool, node);
-    return FALSE;
+    return NULL;
 }
 
 
-static map_node_t** map_getref(map_base_t* m, const void* _key) 
+static map_node_t** map_getmatch(map_base_t* m, map_node_t** next, unsigned int hash, const void* key, int ksize) 
+{
+	while (*next) {
+        if ((*next)->hash == hash && (m->func_match_key
+            ? m->func_match_key((*next)->key, key)
+            : (memcmp((*next)->key, key, ksize) == 0)
+            )) {
+            return next;
+        }
+        next = &(*next)->next;
+    }
+    return NULL;
+}
+
+
+static map_node_t** map_getref(map_base_t* m, const void* _key, int* bucket_index) 
 {
     if (!m->buckets) return NULL;
 
@@ -215,43 +249,48 @@ static map_node_t** map_getref(map_base_t* m, const void* _key)
     }
     unsigned int hash = m->func_hash_key(key, ksize);
 
-    map_node_t** next = &m->buckets[map_bucket_idx(m, hash)];
-    while (*next) {
-        if ((*next)->hash == hash && (m->func_match_key
-            ? m->func_match_key((*next)->key, key)
-            : (memcmp((*next)->key, key, ksize) == 0)
-            )) {
-            return next;
-        }
-        next = &(*next)->next;
-    }
-    return NULL;
+    *bucket_index = map_bucket_idx(m, hash);
+    map_node_t** next = &m->buckets[*bucket_index];
+    return map_getmatch(m, next, hash, key, ksize);
 }
 
 
 void* map_get(map_base_t* m, const void* key) 
 {
-    map_node_t** next = map_getref(m, key);
-    return next ? (*next)->value : NULL;
+    int bucket_index;
+    map_node_t** node = map_getref(m, key, &bucket_index);
+    return node ? (*node)->value : NULL;
 }
 
-
-void* map_remove(map_base_t* m, const void* key) 
+void map_remove_node(map_base_t* m, map_node_t** next)
 {
-    void* value = NULL;
-    map_node_t** next = map_getref(m, key);
+    map_node_t* node = *next;
+    *next = (*next)->next;
+    m->func_free(m->mem_pool, node);
+    m->nnodes--;
+}
+
+BOOLEAN map_take(map_base_t* m, const void* key, void* vdata, size_t vsize)
+{
+    int bucket_index;
+    map_node_t** next = map_getref(m, key, &bucket_index);
     if (next) {
-        map_node_t* node = *next;
-        *next = (*next)->next;
-        value = node->value;
-        m->func_free(m->mem_pool, node);
-        m->nnodes--;
+        if (vdata) {
+            if (vsize) // by value
+                memcpy(vdata, (*next)->value, vsize);
+            else // by extern pointer
+                *((UINT_PTR*)vdata) = (UINT_PTR)(*next)->value;
+        }
+        map_remove_node(m, next);
+        return TRUE;
     }
-    return value;
+    if(vdata && !vsize)
+        *((UINT_PTR*)vdata) = 0;
+    return FALSE;
 }
 
 
-void map_deinit(map_base_t* m) 
+void map_clear(map_base_t* m) 
 {
     for (unsigned int i = m->nbuckets; i--; ) {
         map_node_t* node = m->buckets[i];
@@ -261,15 +300,32 @@ void map_deinit(map_base_t* m)
             node = next;
         }
     }
-    if (m->buckets) m->func_free(m->mem_pool, m->buckets);
+    if (m->buckets) {
+        m->func_free(m->mem_pool, m->buckets);
+        m->buckets = NULL;
+    }
+    m->nnodes = m->nbuckets = 0;
 }
 
 
-map_iter_t map_iter() 
+map_iter_t map_iter()
 {
     map_iter_t iter;
     memset(&iter, 0, sizeof(map_iter_t));
-    iter.bucketidx = -1;
+    iter.bucketIdx = -1;
+    return iter;
+}
+
+
+map_iter_t map_key_iter(map_base_t *m, const void* key)
+{
+    map_iter_t iter;
+    memset(&iter, 0, sizeof(map_iter_t));
+    iter.bucketIdx = -1;
+	if(key) {
+		iter.ksize = m->func_key_size ? m->func_key_size(key) : sizeof(void*);
+		iter.key = key;
+	}
     return iter;
 }
 
@@ -277,43 +333,92 @@ map_iter_t map_iter()
 BOOLEAN map_next(map_base_t* m, map_iter_t* iter) 
 {
     if (iter->node) {
-        iter->node = iter->node->next;
-        if (iter->node == NULL) goto nextBucket;
-    }
-    else {
-    nextBucket:
-        do {
-            if (++iter->bucketidx >= m->nbuckets) {
+		map_node_t** next = &iter->node->next;
+		if(iter->ksize) {
+			// note: here key must always be pointer to key value
+			next = map_getmatch(m, next, iter->node->hash, iter->key, iter->ksize); 
+            if (!next) {
+                iter->node = NULL;
                 return FALSE;
             }
-            iter->node = m->buckets[iter->bucketidx];
+		}
+        iter->node = *next;
+        if (iter->node == NULL) goto nextBucket;
+    }
+    else { // first tun
+		if(iter->ksize) {
+			map_node_t** node = map_getref(m, iter->key, &iter->bucketIdx);
+			if(!node) {
+                iter->node = NULL;
+                return FALSE;
+            }
+			iter->node = *node;
+		} else
+    nextBucket:
+        do {
+            if (++iter->bucketIdx >= m->nbuckets)  {
+                iter->node = NULL;
+                return FALSE;
+            }
+            iter->node = m->buckets[iter->bucketIdx];
         } while (iter->node == NULL);
     }
-    iter->key = iter->node->key;
+	iter->key = iter->node->key;
     iter->value = iter->node->value;
     return TRUE;
 }
 
 
-/*
-void map_dump(map_base_t *m)
+BOOLEAN map_erase(map_base_t* m, map_iter_t* iter)
+{
+	if (!iter->node) return FALSE;
+    map_node_t **pnode = &m->buckets[iter->bucketIdx];
+    while (*pnode != iter->node) {
+		if (!iter->node) return FALSE; // end of bucket
+        pnode = &(*pnode)->next;
+    }
+	BOOLEAN ret = map_next(m, iter);
+	map_remove_node(m, pnode);
+	return ret;
+}
+
+
+/*void map_dump(map_base_t *m)
 {
 	int used = 0;
 	int empty = 0;
-	int bucketidx  = 0;
+	int bucketIdx  = -1;
 	//printf("start\r\n");
-	while(++bucketidx < m->nbuckets) {
-		map_node_t* bucket = m->buckets[bucketidx];
+	while(++bucketIdx < (int)m->nbuckets) {
+		map_node_t* bucket = m->buckets[bucketIdx];
 		if (bucket) {
 			used++;
-			//printf("bucket %d\r\n", bucketidx);
+			//printf("bucket %d\r\n", bucketIdx);
 			//for(map_node_t* node = bucket; node != NULL; node = node->next) {
 			//	printf("node %d: %d\r\n", node->hash, (int)node->value);
 			//}
 		} else {
 			empty++;
-			//printf("EMPTY bucket %d\r\n", bucketidx);
+			//printf("EMPTY bucket %d\r\n", bucketIdx);
 		}
 	}
+#ifdef KERNEL_MODE
+    DbgPrint("usage %d/%d (%d%%)\r\n", used, used+empty, 100*used/(used+empty));
+#else
 	printf("\r\n\r\nBucket usage %d/%d (%d%%), average nodes per used bucket %.2f\r\n", used, used+empty, 100*used/(used+empty), (double)m->nnodes/used);
+#endif
 }*/
+
+BOOLEAN str_map_match(const void* key1, const void* key2) {
+	const wchar_t** str1 = (const wchar_t**)key1;
+	const wchar_t** str2 = (const wchar_t**)key2;
+	return _wcsicmp(*str1, *str2) == 0;
+}
+
+unsigned int str_map_hash(const void* key, size_t size) {
+	const wchar_t** str = (const wchar_t**)key;
+	unsigned int hash = 5381;
+	for (unsigned short* ptr = (unsigned short*)*str; *ptr != 0; ptr++)
+		hash = ((hash << 5) + hash) ^ *ptr;
+	return hash;
+}

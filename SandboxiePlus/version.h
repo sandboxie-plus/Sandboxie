@@ -1,8 +1,8 @@
 #pragma once
 
-#define VERSION_MJR		0
-#define VERSION_MIN 	8
-#define VERSION_REV 	6
+#define VERSION_MJR		1
+#define VERSION_MIN 	19
+#define VERSION_REV 	2
 #define VERSION_UPD 	0
 
 #ifndef STR
@@ -10,10 +10,15 @@
 #define STR(X) STR2(X)
 #endif
 
-#define VERSION_BIN VERSION_MJR,VERSION_MIN,VERSION_REV,VERSION_UPD
-#define VERSION_STR STR(VERSION_MJR.VERSION_MIN.VERSION_REV.VERSION_UPD)
+#if VERSION_UPD > 0
+  #define VERSION_BIN VERSION_MJR,VERSION_MIN,VERSION_REV,VERSION_UPD
+  #define VERSION_STR STR(VERSION_MJR.VERSION_MIN.VERSION_REV.VERSION_UPD)
+#else
+  #define VERSION_BIN VERSION_MJR,VERSION_MIN,VERSION_REV
+  #define VERSION_STR STR(VERSION_MJR.VERSION_MIN.VERSION_REV)
+#endif
 
 #define MY_PRODUCT_NAME_STRING  "Sandboxie-Plus"
 #define MY_COMPANY_NAME_STRING  "sandboxie-plus.com"
-#define MY_COPYRIGHT_STRING     "Copyright (C) 2020-2021 by David Xanatos (xanasoft.com)"
+#define MY_COPYRIGHT_STRING     "Copyright (C) 2020-2026 by David Xanatos (xanasoft.com)"
 

@@ -1,6 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020-2021 David Xanatos, xanasoft.com
+ * Copyright 2020-2023 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -39,7 +39,7 @@
 
 
 static BOOLEAN Ipc_Init_Type(
-    const WCHAR *TypeName, P_Syscall_Handler2 handler);
+    const WCHAR *TypeName, P_Syscall_Handler2 handler, ULONG createEx);
 
 static BOOLEAN Ipc_InitPaths(PROCESS *proc);
 
@@ -51,15 +51,15 @@ static BOOLEAN Ipc_IsComServer(PROCESS *proc);
 
 static NTSTATUS Ipc_CheckGenericObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess);
+    ULONG Operation, ACCESS_MASK GrantedAccess);
 
 static NTSTATUS Ipc_CheckPortObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess);
+    ULONG Operation, ACCESS_MASK GrantedAccess);
 
 static NTSTATUS Ipc_CheckJobObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess);
+    ULONG Operation, ACCESS_MASK GrantedAccess);
 
 static NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode);
 
@@ -98,11 +98,47 @@ NTSTATUS Thread_GetKernelHandleForUserHandle(
 static const WCHAR *Ipc_Event_TypeName      = L"Event";
 static const WCHAR *Ipc_EventPair_TypeName  = L"EventPair";
 static const WCHAR *Ipc_KeyedEvent_TypeName = L"KeyedEvent";
+static const WCHAR *Ipc_Timer_TypeName      = L"Timer";
 static const WCHAR *Ipc_Mutant_TypeName     = L"Mutant";
 static const WCHAR *Ipc_Semaphore_TypeName  = L"Semaphore";
 static const WCHAR *Ipc_Section_TypeName    = L"Section";
 static const WCHAR *Ipc_JobObject_TypeName  = L"JobObject";
+static const WCHAR *Ipc_SymLink_TypeName    = L"SymbolicLinkObject";
+static const WCHAR *Ipc_Directory_TypeName  = L"DirectoryObject";
 
+static PERESOURCE Ipc_DirLock = NULL;
+
+static LIST Ipc_ObjDirs;
+
+//---------------------------------------------------------------------------
+// Structures and Types
+//---------------------------------------------------------------------------
+
+typedef struct _DIR_OBJ_HANDLE {
+
+    LIST_ELEM list_elem;
+    HANDLE handle;
+
+} DIR_OBJ_HANDLE;
+
+//
+// ObDuplicateObject is a semi-documented ntoskrnl export that duplicates a
+// handle between two processes given their EPROCESS pointers and an explicit
+// PreviousMode (no process *handles*), so Driver Verifier's process-handle
+// checks don't apply - Ipc_Api_DuplicateObject prefers it when available.  It
+// is NOT exported by the Windows 7 kernel, so it must be resolved dynamically
+// (a static import would make SbieDrv fail to load on Win7 with error 127 /
+// STATUS_PROCEDURE_NOT_FOUND); when it is absent we fall back to the
+// ZwDuplicateObject capture-form.  Resolved in Ipc_Init.
+//
+
+typedef NTSTATUS (*P_ObDuplicateObject)(
+     PEPROCESS SourceProcess, HANDLE SourceHandle,
+     PEPROCESS TargetProcess, PHANDLE TargetHandle,
+     ACCESS_MASK DesiredAccess, ULONG HandleAttributes,
+     ULONG Options, KPROCESSOR_MODE PreviousMode);
+
+static P_ObDuplicateObject __sys_ObDuplicateObject = NULL;
 
 //---------------------------------------------------------------------------
 // Ipc_Init
@@ -117,24 +153,31 @@ _FX BOOLEAN Ipc_Init(void)
     };
     const UCHAR **NamePtr;
 
+    List_Init(&Ipc_ObjDirs);
+    if (! Mem_GetLockResource(&Ipc_DirLock, TRUE))
+        return FALSE;
+
     //
     // set object open handlers for generic objects
     //
 
-#define Ipc_Init_Type_Generic(TypeName)                     \
-    if (! Ipc_Init_Type(TypeName, Ipc_CheckGenericObject))  \
+#define Ipc_Init_Type_Generic(TypeName, ex)                     \
+    if (! Ipc_Init_Type(TypeName, Ipc_CheckGenericObject, ex))  \
         return FALSE;
 
-    Ipc_Init_Type_Generic(Ipc_Event_TypeName);
-    Ipc_Init_Type_Generic(Ipc_EventPair_TypeName);
-    Ipc_Init_Type_Generic(Ipc_KeyedEvent_TypeName);
-    Ipc_Init_Type_Generic(Ipc_Mutant_TypeName);
-    Ipc_Init_Type_Generic(Ipc_Semaphore_TypeName);
-    Ipc_Init_Type_Generic(Ipc_Section_TypeName);
+    Ipc_Init_Type_Generic(Ipc_Event_TypeName, 0);
+    Ipc_Init_Type_Generic(Ipc_EventPair_TypeName, 0);
+    Ipc_Init_Type_Generic(Ipc_KeyedEvent_TypeName, 0);
+    Ipc_Init_Type_Generic(Ipc_Timer_TypeName, 0); // NtCreateTimer2 introduced windows 8.1 does not take a names so does not need filering
+    Ipc_Init_Type_Generic(Ipc_Mutant_TypeName, 0);
+    Ipc_Init_Type_Generic(Ipc_Semaphore_TypeName, 0);
+    Ipc_Init_Type_Generic(Ipc_Section_TypeName, 17763); // NtCreateSectionEx introduced in windows 10 1809
+    Ipc_Init_Type_Generic(Ipc_SymLink_TypeName, 0);
+    Ipc_Init_Type_Generic(Ipc_Directory_TypeName, 9200); // NtCreateDirectoryObjectEx introduced windows 8
 
 #undef Ipc_Init_Type_Generic
 
-    if (! Ipc_Init_Type(Ipc_JobObject_TypeName, Ipc_CheckJobObject))
+    if (! Ipc_Init_Type(Ipc_JobObject_TypeName, Ipc_CheckJobObject, 0))
         return FALSE;
 
     //
@@ -150,6 +193,29 @@ _FX BOOLEAN Ipc_Init(void)
                 return FALSE;
         }
     }
+
+    if (Driver_OsVersion >= DRIVER_WINDOWS_8) {
+
+        if (! Syscall_Set2("AlpcConnectPortEx", Ipc_CheckPortObject))
+            return FALSE;
+    }
+
+    //
+    // register object filter callbacks on Vista SP1 and later
+    //
+
+    if (Driver_OsVersion > DRIVER_WINDOWS_VISTA) {
+
+        if (Conf_Get_Boolean(NULL, L"EnableObjectFiltering", 0, TRUE)) {
+
+            if (!Obj_Load_Filter())
+                return FALSE;
+        }
+    }
+
+    //
+    // set up port request filter handlers
+    //
 
     if (! Syscall_Set1("ImpersonateClientOfPort", Ipc_ImpersonatePort))
         return FALSE;
@@ -202,9 +268,11 @@ _FX BOOLEAN Ipc_Init(void)
     Api_SetFunction(API_QUERY_SYMBOLIC_LINK,    Ipc_Api_QuerySymbolicLink);
     //Api_SetFunction(API_ALLOW_SPOOLER_PRINT_TO_FILE, Ipc_Api_AllowSpoolerPrintToFile);
 
+#ifdef XP_SUPPORT
 #ifndef _WIN64
     Api_SetFunction(API_SET_LSA_AUTH_PKG,       Ipc_Api_SetLsaAuthPkg);
 #endif ! _WIN64
+#endif
 
     Api_SetFunction(API_GET_DYNAMIC_PORT_FROM_PID, Ipc_Api_GetDynamicPortFromPid);
     Api_SetFunction(API_OPEN_DYNAMIC_PORT, Ipc_Api_OpenDynamicPort);
@@ -216,6 +284,20 @@ _FX BOOLEAN Ipc_Init(void)
     if (!Mem_GetLockResource(&Ipc_Dynamic_Ports.pPortLock, TRUE))
         return FALSE;
     List_Init(&Ipc_Dynamic_Ports.Ports);
+
+    //
+    // resolve ObDuplicateObject for the Driver-Verifier-friendly handle
+    // duplication path.  It is absent on Windows 7 (and would block the driver
+    // from loading if statically imported), so resolve it dynamically here;
+    // Ipc_Api_DuplicateObject falls back to ZwDuplicateObject when it is NULL.
+    //
+
+    {
+        UNICODE_STRING name;
+        RtlInitUnicodeString(&name, L"ObDuplicateObject");
+        __sys_ObDuplicateObject =
+            (P_ObDuplicateObject)MmGetSystemRoutineAddress(&name);
+    }
 
     //
     // finish
@@ -230,7 +312,7 @@ _FX BOOLEAN Ipc_Init(void)
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN Ipc_Init_Type(const WCHAR *TypeName, P_Syscall_Handler2 handler)
+_FX BOOLEAN Ipc_Init_Type(const WCHAR *TypeName, P_Syscall_Handler2 handler, ULONG createEx)
 {
     WCHAR nameW[64];
     UCHAR nameA[64];
@@ -253,6 +335,14 @@ _FX BOOLEAN Ipc_Init_Type(const WCHAR *TypeName, P_Syscall_Handler2 handler)
 
     if (! Syscall_Set2(nameA, handler))
         return FALSE;
+
+    if (createEx && Driver_OsBuild >= createEx) {
+
+        strcat(nameA, "Ex");
+
+        if (! Syscall_Set2(nameA, handler))
+            return FALSE;
+    }
 
     return TRUE;
 }
@@ -281,7 +371,7 @@ _FX BOOLEAN Ipc_CreateBoxPath(PROCESS *proc)
     RtlSetDaclSecurityDescriptor(&sd, TRUE, NULL, FALSE);
     InitializeObjectAttributes(
         &objattrs, &objname,
-        OBJ_CASE_INSENSITIVE | OBJ_PERMANENT | OBJ_KERNEL_HANDLE,
+        OBJ_CASE_INSENSITIVE | OBJ_KERNEL_HANDLE, // | OBJ_PERMANENT,
         NULL, &sd);
 
     //
@@ -322,8 +412,21 @@ _FX BOOLEAN Ipc_CreateBoxPath(PROCESS *proc)
             // using the full path.  otherwise, we're done
             //
 
-            if (NT_SUCCESS(status))
-                ZwClose(handle);
+            if (NT_SUCCESS(status)) {
+
+                //ZwClose(handle);
+
+                KIRQL irql;
+                KeRaiseIrql(APC_LEVEL, &irql);
+                ExAcquireResourceExclusiveLite(Ipc_DirLock, TRUE);
+
+                DIR_OBJ_HANDLE *obj_handle = Mem_Alloc(Driver_Pool, sizeof(DIR_OBJ_HANDLE));
+                obj_handle->handle = handle;
+                List_Insert_After(&Ipc_ObjDirs, NULL, obj_handle);
+
+                ExReleaseResourceLite(Ipc_DirLock);
+                KeLowerIrql(irql);
+            }
 
             if (status == STATUS_OBJECT_NAME_COLLISION)
                 status = STATUS_SUCCESS;
@@ -354,24 +457,35 @@ _FX BOOLEAN Ipc_CreateBoxPath(PROCESS *proc)
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
+_FX BOOLEAN Ipc_InitPaths(PROCESS* proc)
 {
-    static const WCHAR *_OpenPath = L"OpenIpcPath";
-    static const WCHAR *_ClosedPath = L"ClosedIpcPath";
-    static const WCHAR *openpaths[] = {
+#ifdef USE_MATCH_PATH_EX
+    static const WCHAR* _NormalPath = L"NormalIpcPath";
+#endif
+    static const WCHAR* _OpenPath = L"OpenIpcPath";
+    static const WCHAR* _ClosedPath = L"ClosedIpcPath";
+    static const WCHAR* _ReadPath = L"ReadIpcPath";
+
+#ifndef USE_TEMPLATE_PATHS
+    static const WCHAR* openpaths[] = {
         L"\\Windows\\ApiPort",
         L"\\Sessions\\*\\Windows\\ApiPort",
         L"\\Sessions\\*\\Windows\\SharedSection",
+        L"\\Windows\\SharedSection", // bSession0
         L"\\Sessions\\*\\BaseNamedObjects\\CrSharedMem_*",      // now required by Chromium browsers
         L"\\ThemeApiPort",
-        L"\\KnownDlls\\*",              // see Ipc_Generic_MyOpenProc_2
+        L"\\KnownDlls\\*",
 #ifdef _WIN64
-        L"\\KnownDlls32\\*",            // see Ipc_Generic_MyOpenProc_2
+        L"\\KnownDlls32\\*",
 #endif _WIN64
+#ifdef _M_ARM64
+        L"\\KnownDllsChpe32\\*",
+#endif _M_ARM64
         L"\\NLS\\*",
         L"*\\BaseNamedObjects*\\ShimCacheMutex",
         L"*\\BaseNamedObjects*\\ShimSharedMemory",
         L"*\\BaseNamedObjects*\\SHIMLIB_LOG_MUTEX",
+        L"*\\BaseNamedObjects*\\msgina: ReturnToWelcome",
         L"\\Security\\LSA_AUTHENTICATION_INITIALIZED",
         L"\\LsaAuthenticationPort",
         L"\\NlsCacheMutant",
@@ -483,7 +597,7 @@ _FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
         L"\\...\\*",        // objects in an unnamed directory
         NULL
     };
-    static const WCHAR *openpaths_vista[] = {
+    static const WCHAR* openpaths_vista[] = {
         //
         // misc services (vista)
         //
@@ -508,7 +622,7 @@ _FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
 #endif _WIN64
         NULL
     };
-    static const WCHAR *openpaths_windows7[] = {
+    static const WCHAR* openpaths_windows7[] = {
         L"\\ConsoleEvent-0x*",
         L"*\\BaseNamedObjects*\\ConsoleEvent-0x*",
         L"\\RPC Control\\console-0x*-lpc-handle",
@@ -523,7 +637,7 @@ _FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
         L"*\\BaseNamedObjects*\\FntCache-*",
         NULL
     };
-    static const WCHAR *openpaths_windows8[] = {
+    static const WCHAR* openpaths_windows8[] = {
         L"\\Windows\\Theme*",
         L"\\Sessions\\*\\Windows\\Theme*",
         L"\\Sessions\\*\\Windows\\DwmApiPort",
@@ -538,43 +652,87 @@ _FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
 #endif _WIN64
         NULL
     };
-    static const WCHAR *openpaths_windows10[] = {
+    static const WCHAR* openpaths_windows10[] = {
         L"*\\BaseNamedObjects*\\CoreMessagingRegistrar",
-        L"\\RPC Control\\webcache_*",
-        L"*\\BaseNamedObjects\\windows_webcache_counters_*",
         L"*\\BaseNamedObjects\\[CoreUI]-*",
+        // open paths 11
+        L"*\\BaseNamedObjects\\SM*:WilStaging_*", // 22449.1000 accesses this before sbiedll load
+#ifdef _M_ARM64
+        L"\\{BEC19D6F-D7B2-41A8-860C-8787BB964F2D}", // 22621.819 used by emulated processes
+#endif _M_ARM64
         NULL
     };
+#ifdef USE_MATCH_PATH_EX
+    //static const WCHAR *normalpaths[] = {
+    //    NULL
+    //};
+#endif
+    static const WCHAR *readpaths[] = {
+        L"\\??\\pipe\\*",
+        L"$:explorer.exe",
+        NULL
+    };
+#endif
 
     ULONG i;
     BOOLEAN ok;
 
     //
+    // normal paths
+    //
+
+#ifdef USE_MATCH_PATH_EX
+    ok = Process_GetPaths(proc, &proc->normal_ipc_paths, proc->box->name, _NormalPath, FALSE);
+
+#ifdef USE_TEMPLATE_PATHS
+    if (ok)
+        ok = Process_GetTemplatePaths(proc, &proc->normal_ipc_paths, _NormalPath);
+#else
+    //if (ok && proc->use_privacy_mode) {
+    //    for (i = 0; normalpaths[i] && ok; ++i) {
+    //        ok = Process_AddPath(proc, &proc->normal_ipc_paths, NULL,
+    //                          TRUE, normalpaths[i], FALSE);
+    //    }
+    //}
+#endif
+
+    if (!ok) {
+        Log_MsgP1(MSG_INIT_PATHS, _NormalPath, proc->pid);
+        return FALSE;
+    }
+#endif
+
+    //
     // open paths
     //
 
-    ok = Process_GetPaths(proc, &proc->open_ipc_paths, _OpenPath, FALSE);
+    ok = Process_GetPaths(proc, &proc->open_ipc_paths, proc->box->name, _OpenPath, FALSE);
+	
+#ifdef USE_TEMPLATE_PATHS
+    if (ok)
+        ok = Process_GetTemplatePaths(proc, &proc->open_ipc_paths, _OpenPath);
+#else
 
     //
     // if configuration option OpenProtectedStorage applies,
     // then allow access to ProtectedStorage objects
     //
 
-    if (ok && Conf_Get_Boolean(
-                proc->box->name, Driver_OpenProtectedStorage, 0, FALSE)) {
-
-        static const WCHAR *_PstEvent =
-            L"*\\BaseNamedObjects*\\PS_SERVICE_STARTED";
-        static const WCHAR *_PstPort =
-            L"\\RPC Control\\protected_storage";
-
-        ok = Process_AddPath(
-            proc, &proc->open_ipc_paths, NULL, TRUE, _PstEvent, FALSE);
-        if (ok) {
-            ok = Process_AddPath(
-                proc, &proc->open_ipc_paths, NULL, TRUE, _PstPort, FALSE);
-        }
-    }
+    //if (ok && Conf_Get_Boolean(
+    //            proc->box->name, Driver_OpenProtectedStorage, 0, FALSE)) {
+    //
+    //    static const WCHAR *_PstEvent =
+    //        L"*\\BaseNamedObjects*\\PS_SERVICE_STARTED";
+    //    static const WCHAR *_PstPort =
+    //        L"\\RPC Control\\protected_storage";
+    //
+    //    ok = Process_AddPath(
+    //        proc, &proc->open_ipc_paths, NULL, TRUE, _PstEvent, FALSE);
+    //    if (ok) {
+    //        ok = Process_AddPath(
+    //            proc, &proc->open_ipc_paths, NULL, TRUE, _PstPort, FALSE);
+    //    }
+    //}
 
     //
     // add default/built-in open paths
@@ -619,13 +777,7 @@ _FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
                 TRUE, openpaths_windows10[i], FALSE);
         }
     }
-
-    if (ok) {
-        static const WCHAR *_ReturnToWelcome =
-            L"*\\BaseNamedObjects*\\msgina: ReturnToWelcome";
-        ok = Process_AddPath(proc, &proc->open_ipc_paths, NULL,
-                             FALSE, _ReturnToWelcome, FALSE);
-    }
+#endif
 
     if (! ok) {
         Log_MsgP1(MSG_INIT_PATHS, _OpenPath, proc->pid);
@@ -636,14 +788,55 @@ _FX BOOLEAN Ipc_InitPaths(PROCESS *proc)
     // closed paths
     //
 
-    ok = Process_GetPaths(proc, &proc->closed_ipc_paths, _ClosedPath, FALSE);
+    ok = Process_GetPaths(proc, &proc->closed_ipc_paths, proc->box->name, _ClosedPath, FALSE);
+
+#ifdef USE_TEMPLATE_PATHS
+    if (ok)
+        ok = Process_GetTemplatePaths(proc, &proc->closed_ipc_paths, _ClosedPath);
+#endif
+
     if (! ok) {
         Log_MsgP1(MSG_INIT_PATHS, _ClosedPath, proc->pid);
         return FALSE;
     }
 
+    //
+    // read-only paths
+    //
+
+    ok = Process_GetPaths(proc, &proc->read_ipc_paths, proc->box->name, _ReadPath, FALSE);
+
+#ifdef USE_TEMPLATE_PATHS
+    if (ok) 
+        ok = Process_GetTemplatePaths(proc, &proc->read_ipc_paths, _ReadPath);
+#else
+    if (ok) {
+
+        for (i = 0; readpaths[i] && ok; ++i) {
+            ok = Process_AddPath(proc, &proc->read_ipc_paths, NULL,
+                                TRUE, readpaths[i], FALSE);
+        }
+    }
+#endif
+
+    if (! ok) {
+        Log_MsgP1(MSG_INIT_PATHS, _ReadPath, proc->pid);
+        return FALSE;
+    }
+
+
+    proc->ipc_namespace_isoaltion = Conf_Get_Boolean(proc->box->name, L"NtNamespaceIsolation", 0, TRUE);
+
+
+    //
+    // other options
+    //
+
     proc->ipc_warn_startrun = Conf_Get_Boolean(
         proc->box->name, L"NotifyStartRunAccessDenied", 0, TRUE);
+
+    proc->ipc_warn_open_proc = Conf_Get_Boolean(
+        proc->box->name, L"NotifyProcessAccessDenied", 0, FALSE);
 
     //
     // block password
@@ -710,6 +903,7 @@ _FX BOOLEAN Ipc_IsComServer(PROCESS *proc)
     if (proc->image_from_box)
         return FALSE;
 
+    // $Workaround$ - 3rd party fix
     if (_wcsicmp(proc->image_name, L"iexplore.exe") != 0 &&
         _wcsicmp(proc->image_name, L"wmplayer.exe") != 0 &&
         _wcsicmp(proc->image_name, L"winamp.exe")   != 0 &&
@@ -803,10 +997,13 @@ _FX BOOLEAN Ipc_IsRunRestricted(PROCESS *proc)
 
 _FX NTSTATUS Ipc_CheckGenericObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess)
+    ULONG Operation, ACCESS_MASK GrantedAccess)
 {
     NTSTATUS status;
     BOOLEAN IsBoxedPath;
+    POBJECT_TYPE ObjectType;
+
+    ObjectType = pObGetObjectType(Object);
 
     // If the client port object is unnamed, check the server port object. This happens with dynamic ports like the spooler and WPAD.
     // (and possibly others)
@@ -851,7 +1048,11 @@ _FX NTSTATUS Ipc_CheckGenericObject(
     if (! IsBoxedPath) {
 
         const WCHAR *pattern;
+#ifdef USE_MATCH_PATH_EX
+        ULONG mp_flags;
+#else
         BOOLEAN is_open, is_closed;
+#endif
 
         //
         // deny access in two cases:
@@ -859,26 +1060,83 @@ _FX NTSTATUS Ipc_CheckGenericObject(
         // - if unsandboxed path does not match an open path
         //
 
+#ifdef USE_MATCH_PATH_EX
+        mp_flags = Process_MatchPathEx(proc, 
+            Name->Buffer, Name->Length / sizeof(WCHAR), L'i',
+            &proc->normal_ipc_paths, &proc->open_ipc_paths, &proc->closed_ipc_paths,
+            NULL, NULL, &pattern);
+#else
         pattern = Process_MatchPath(
             proc->pool,
             Name->Buffer, Name->Length / sizeof(WCHAR),
             &proc->open_ipc_paths, &proc->closed_ipc_paths,
             &is_open, &is_closed);
+#endif
 
         //
         // KnownDll objects:  prevent DELETE access
         //
 
+#ifdef USE_MATCH_PATH_EX
+        if (((mp_flags & TRUE_PATH_MASK) == TRUE_PATH_OPEN_FLAG) && pattern[0] == L'\\' && pattern[1] == L'K'
+                    && (wcsncmp(pattern, L"\\KnownDlls", 10) == 0)) { // L"\\KnownDlls\\*", L"\\KnownDlls32\\*",
+#else
         if (is_open && pattern[0] == L'\\' && pattern[1] == L'K'
                     && (wcsncmp(pattern, L"\\KnownDlls", 10) == 0)) { // L"\\KnownDlls\\*", L"\\KnownDlls32\\*",
+#endif
 
             if (GrantedAccess & (DELETE | SECTION_EXTEND_SIZE))
                 status = STATUS_ACCESS_DENIED;
         }
 
-
+#ifdef USE_MATCH_PATH_EX
+        else if (((mp_flags & TRUE_PATH_MASK) != TRUE_PATH_OPEN_FLAG) && ((mp_flags & COPY_PATH_MASK) == COPY_PATH_OPEN_FLAG))
+#else
         else if (!is_open && !is_closed)
+#endif
         {
+            
+            #define IS_OBJECT_TYPE(l,t) (ObjectType && ObjectType->Name.Length == l * sizeof(WCHAR) \
+                                    && ObjectType->Name.Buffer && _wcsnicmp(ObjectType->Name.Buffer, t, l) == 0)
+
+            if (IS_OBJECT_TYPE(12, L"SymbolicLink")) {
+
+                //
+                // we enforce only CreateSymbolicLinkObject to use copy paths, 
+                // OpenSymbolicLinkObject can use true paths if the access is read only
+                //
+
+                ACCESS_MASK RestrictedAccess = DELETE | WRITE_OWNER | WRITE_DAC;
+                RestrictedAccess |= SYMBOLIC_LINK_SET;
+                if(Operation == OBJ_OP_OPEN && (GrantedAccess & RestrictedAccess) == 0)
+#ifdef USE_MATCH_PATH_EX
+                    mp_flags = TRUE_PATH_OPEN_FLAG;
+#else
+                    is_open = TRUE;
+#endif
+            }
+
+            else if (IS_OBJECT_TYPE(9, L"Directory")) {
+
+                //
+                // we only enforce CreateDirectoryObject/CreateDirectoryObjectEx
+                //
+                // it seems that named object creation always does an additional access check
+                // regardless of what access is granted on the root handle
+                //
+
+                ACCESS_MASK RestrictedAccess = DELETE | WRITE_OWNER | WRITE_DAC;
+                //RestrictedAccess |= DIRECTORY_CREATE_OBJECT | DIRECTORY_CREATE_SUBDIRECTORY;
+                if (!proc->ipc_namespace_isoaltion || (Operation == OBJ_OP_OPEN && (GrantedAccess & RestrictedAccess) == 0))
+#ifdef USE_MATCH_PATH_EX
+                    mp_flags = TRUE_PATH_OPEN_FLAG;
+#else
+                    is_open = TRUE;
+#endif
+            }
+            
+            else //if (IS_OBJECT_TYPE(9, L"ALPC Port"))
+               
             if (Ipc_Dynamic_Ports.pPortLock)
             {
                 KeEnterCriticalRegion();
@@ -891,7 +1149,11 @@ _FX NTSTATUS Ipc_CheckGenericObject(
                     {
                         // dynamic version of RPC ports, see also ipc_spl.c
                         // and RpcBindingFromStringBindingW in core/dll/rpcrt.c
+#ifdef USE_MATCH_PATH_EX
+                        mp_flags = TRUE_PATH_OPEN_FLAG;
+#else
                         is_open = TRUE;
+#endif
                         break;
                     }
 
@@ -901,9 +1163,15 @@ _FX NTSTATUS Ipc_CheckGenericObject(
                 ExReleaseResourceLite(Ipc_Dynamic_Ports.pPortLock);
                 KeLeaveCriticalRegion();
             }
+
+            #undef IS_OBJECT_TYPE
         }
 
+#ifdef USE_MATCH_PATH_EX
+        if ((mp_flags & TRUE_PATH_MASK) == 0 || ((mp_flags & TRUE_PATH_MASK) != TRUE_PATH_OPEN_FLAG))
+#else
         if (is_closed || (! is_open))
+#endif
             status = STATUS_ACCESS_DENIED;
     }
 
@@ -923,7 +1191,11 @@ _FX NTSTATUS Ipc_CheckGenericObject(
         else
             letter = 0;
 
+        // $Workaround$ - 3rd party fix
         if (letter) {
+            //
+            // sysinternals dbgview
+            //
             WCHAR *backslash = wcsrchr(Name->Buffer, L'\\');
             if (backslash) {
                 ++backslash;
@@ -948,7 +1220,13 @@ _FX NTSTATUS Ipc_CheckGenericObject(
             }
 
             RtlStringCbPrintfW(access_str, sizeof(access_str), L"(I%c) %08X", letter, GrantedAccess);
-            Log_Debug_Msg(mon_type, access_str, Name->Buffer);
+            //Log_Debug_Msg(mon_type, access_str, Name->Buffer);
+
+            if (Session_MonitorCount) {
+
+		        const WCHAR* strings[4] = { Name->Buffer, access_str, ObjectType ? ObjectType->Name.Buffer : NULL, NULL };
+		        Session_MonitorPutEx(mon_type, strings, NULL, PsGetCurrentProcessId(), PsGetCurrentThreadId());
+	        }
         }
     }
 
@@ -978,14 +1256,14 @@ _FX NTSTATUS Ipc_CheckGenericObject(
 
 _FX NTSTATUS Ipc_CheckPortObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
-    ACCESS_MASK GrantedAccess)
+    ULONG Operation, ACCESS_MASK GrantedAccess)
 {
     void *PortObject = Ipc_GetServerPort(Object);
 
     if (! PortObject)
         return STATUS_SUCCESS;
 
-    return Ipc_CheckGenericObject(proc, PortObject, Name, GrantedAccess);
+    return Ipc_CheckGenericObject(proc, PortObject, Name, Operation, GrantedAccess);
 }
 
 
@@ -996,7 +1274,7 @@ _FX NTSTATUS Ipc_CheckPortObject(
 
 _FX NTSTATUS Ipc_CheckJobObject(
     PROCESS* proc, void* Object, UNICODE_STRING* Name,
-    ACCESS_MASK GrantedAccess)
+    ULONG Operation, ACCESS_MASK GrantedAccess)
 {
     //
     // we don't mind if a program in the sandbox creates or opens a job
@@ -1014,14 +1292,13 @@ _FX NTSTATUS Ipc_CheckJobObject(
     if (! Name->Length)
         return STATUS_ACCESS_DENIED;
 
-    return Ipc_CheckGenericObject(proc, Object, Name, GrantedAccess);
+    return Ipc_CheckGenericObject(proc, Object, Name, Operation, GrantedAccess);
 }
 
 
 //---------------------------------------------------------------------------
 // Ipc_Api_DuplicateObject
 //---------------------------------------------------------------------------
-
 
 _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
 {
@@ -1032,7 +1309,7 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
     HANDLE SourceHandle;
     HANDLE TargetProcessHandle;
     HANDLE *TargetHandle;
-    HANDLE TestHandle;
+    HANDLE DuplicatedHandle;
     ULONG DesiredAccess;
     ULONG HandleAttributes;
     ULONG Options;
@@ -1116,10 +1393,15 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
                 OtherProcessObject, 0, NULL, PROCESS_DUP_HANDLE,
                 *PsProcessType, UserMode, &OtherProcessHandle);
 
-    ObDereferenceObject(OtherProcessObject);
-
-    if (! NT_SUCCESS(status))
+    if (! NT_SUCCESS(status)) {
+        ObDereferenceObject(OtherProcessObject);
         return status;
+    }
+
+    //
+    // keep the OtherProcessObject reference alive until the cleanup below:
+    // the ObDuplicateObject path operates on this live EPROCESS pointer
+    //
 
     if (Options & DUPLICATE_INTO_OTHER) {
 
@@ -1141,70 +1423,155 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
     __try {
 
     //
-    // if the source handle is in the current process, make sure it is
-    // an unnamed object, before trying to duplicate it.  this makes sure
-    // NtDuplicateObject is used for inter-process exchange of private
-    // handles, and not to hijack access to objects outside the sandbox
+    // exactly one endpoint of the duplication must be the sandboxed caller
+    // itself; refuse to broker a handle purely between two other processes
     //
 
-    if (IS_ARG_CURRENT_PROCESS(SourceProcessHandle)) {
+    if (! IS_ARG_CURRENT_PROCESS(SourceProcessHandle) &&
+        ! IS_ARG_CURRENT_PROCESS(TargetProcessHandle)) {
 
-        status = Ipc_CheckObjectName(SourceHandle, UserMode);
+        status = STATUS_INVALID_HANDLE;
 
-    //
-    // if the source handle is in another process, we have to duplicate
-    // it before we can examine it, so duplicate first without the
-    // DUPLICATE_CLOSE_SOURCE option
-    //
+    } else {
 
-    } else if (IS_ARG_CURRENT_PROCESS(TargetProcessHandle)) {
-
+    if (__sys_ObDuplicateObject) {
         //
-        // we duplicate the handle into kernel space such that that user 
-        // wont be able to grab it while we are evaluaiting it
+        // Preferred path (resolved dynamically; absent on Windows 7).
+        // ObDuplicateObject takes EPROCESS pointers and an explicit
+        // PreviousMode instead of process handles, so there are no process
+        // *handles* to kernel-ize and Driver Verifier's handle check on
+        // process-handle arguments does not apply at all.  It needs the live
+        // OtherProcessObject EPROCESS (kept referenced until the cleanup).
         //
 
-        HANDLE SourceProcessKernelHandle;
-        status = Thread_GetKernelHandleForUserHandle(&SourceProcessKernelHandle, SourceProcessHandle);
+        PEPROCESS SourceProcessObject = IS_ARG_CURRENT_PROCESS(SourceProcessHandle)
+                                      ? PsGetCurrentProcess() : OtherProcessObject;
+        PEPROCESS TargetProcessObject = IS_ARG_CURRENT_PROCESS(TargetProcessHandle)
+                                      ? PsGetCurrentProcess() : OtherProcessObject;
+        HANDLE CapturedHandle = NULL;
+
+        //
+        // capture the source object (SAME_ACCESS, no close) into a private
+        // kernel handle, then validate and re-duplicate THAT, so the source
+        // handle value cannot be swapped between the check and the duplicate
+        //
+
+        status = __sys_ObDuplicateObject(
+            SourceProcessObject, SourceHandle,
+            PsGetCurrentProcess(), &CapturedHandle,
+            0, OBJ_KERNEL_HANDLE, DUPLICATE_SAME_ACCESS, KernelMode);
+
+        if (NT_SUCCESS(status))
+            status = Ipc_CheckObjectName(CapturedHandle, KernelMode);
+
         if (NT_SUCCESS(status)) {
 
-            HANDLE TargetProcessKernelHandle = ZwCurrentProcess(); // TargetProcessHandle == NtCurrentProcess();
-            
-            //
-            // driver verifier wants us to provide a kernel handle as process handles
-            // but the source handle must be a user handle and the ZwDuplicateObject
-            // function creates an otehr user handle hence NtClose
-            //
+            status = __sys_ObDuplicateObject(
+                PsGetCurrentProcess(), CapturedHandle,
+                TargetProcessObject, &DuplicatedHandle,
+                DesiredAccess, HandleAttributes,
+                Options & ~DUPLICATE_CLOSE_SOURCE, KernelMode);
 
+            if (NT_SUCCESS(status))
+                *TargetHandle = DuplicatedHandle;
+        }
+
+        if (NT_SUCCESS(status) && (Options & DUPLICATE_CLOSE_SOURCE))
+            __sys_ObDuplicateObject(
+                SourceProcessObject, SourceHandle,
+                NULL, NULL, 0, 0, DUPLICATE_CLOSE_SOURCE, KernelMode);
+
+        if (CapturedHandle)
+            ZwClose(CapturedHandle);
+
+    } else {
+        //
+        // Capture the source object into a private kernel handle - carrying
+        // its full access (DUPLICATE_SAME_ACCESS) and without closing the
+        // source - then validate and re-duplicate THAT captured handle.
+        // Because everything after the capture operates on a handle we hold to
+        // one specific object, the caller cannot swap the source handle value
+        // between the unnamed-object check and the real duplication; this
+        // closes the check/use TOCTOU.
+        //
+        // The two PROCESS handles are passed to Zw as kernel handles (driver
+        // verifier requires that for process-handle arguments); the source
+        // OBJECT handle stays the caller's user handle, interpreted in
+        // SourceProcessHandle, so this is correct whether the source lives in
+        // the box (DUPLICATE_INTO_OTHER) or in the other process, and
+        // DUPLICATE_SAME_ACCESS / DUPLICATE_CLOSE_SOURCE act on the real
+        // source handle.
+        //
+
+        HANDLE SourceProcessKernelHandle = ZwCurrentProcess();
+        HANDLE CapturedHandle = NULL;
+
+        if (! IS_ARG_CURRENT_PROCESS(SourceProcessHandle))
+            status = Thread_GetKernelHandleForUserHandle(
+                            &SourceProcessKernelHandle, SourceProcessHandle);
+
+        if (NT_SUCCESS(status))
             status = ZwDuplicateObject(
                 SourceProcessKernelHandle, SourceHandle,
-                TargetProcessKernelHandle, &TestHandle,
-                DesiredAccess, HandleAttributes,
-                Options & ~DUPLICATE_CLOSE_SOURCE);
+                ZwCurrentProcess(), &CapturedHandle,
+                0, OBJ_KERNEL_HANDLE, DUPLICATE_SAME_ACCESS);
+
+        //
+        // only unnamed objects may be duplicated across the sandbox boundary
+        //
+
+        if (NT_SUCCESS(status))
+            status = Ipc_CheckObjectName(CapturedHandle, KernelMode);
+
+        //
+        // duplicate the captured object into the target process with the
+        // caller's requested access and attributes
+        //
+
+        if (NT_SUCCESS(status)) {
+
+            HANDLE TargetProcessKernelHandle = ZwCurrentProcess();
+
+            if (! IS_ARG_CURRENT_PROCESS(TargetProcessHandle))
+                status = Thread_GetKernelHandleForUserHandle(
+                                &TargetProcessKernelHandle, TargetProcessHandle);
 
             if (NT_SUCCESS(status)) {
 
-                status = Ipc_CheckObjectName(TestHandle, UserMode);
+                status = ZwDuplicateObject(
+                    ZwCurrentProcess(), CapturedHandle,
+                    TargetProcessKernelHandle, &DuplicatedHandle,
+                    DesiredAccess, HandleAttributes,
+                    Options & ~DUPLICATE_CLOSE_SOURCE);
 
-                NtClose(TestHandle);
+                if (NT_SUCCESS(status))
+                    *TargetHandle = DuplicatedHandle;
+
+                if (! IS_ARG_CURRENT_PROCESS(TargetProcessKernelHandle))
+                    ZwClose(TargetProcessKernelHandle);
             }
+        }
 
+        //
+        // honour DUPLICATE_CLOSE_SOURCE on the caller's real source handle
+        //
+
+        if (NT_SUCCESS(status) && (Options & DUPLICATE_CLOSE_SOURCE))
+            ZwDuplicateObject(
+                SourceProcessKernelHandle, SourceHandle,
+                NULL, NULL, 0, 0, DUPLICATE_CLOSE_SOURCE);
+
+        //
+        // cleanup
+        //
+
+        if (CapturedHandle)
+            ZwClose(CapturedHandle);
+        if (SourceProcessKernelHandle &&
+                ! IS_ARG_CURRENT_PROCESS(SourceProcessKernelHandle))
             ZwClose(SourceProcessKernelHandle);
         }
 
-    } else
-        status = STATUS_INVALID_HANDLE;
-
-    //
-    // if all checks were passed duplicate the handle
-    //
-
-    if (NT_SUCCESS(status)) {
-
-        status = NtDuplicateObject(
-            SourceProcessHandle, SourceHandle,
-            TargetProcessHandle, TargetHandle,
-            DesiredAccess, HandleAttributes, Options);
     }
 
     //
@@ -1216,6 +1583,7 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
     }
 
     NtClose(OtherProcessHandle);
+    ObDereferenceObject(OtherProcessObject);
 
     return status;
 }
@@ -1262,7 +1630,9 @@ _FX NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode)
             TypeBuffer = ObjectType->Name.Buffer;
         }
 
-    } else {
+    }
+#ifdef XP_SUPPORT
+    else {
 
         //
         // on earlier versions of Windows, the object header precedes the
@@ -1295,6 +1665,7 @@ _FX NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode)
 
         //DbgPrint("Object %08X Has NameInfo %08X TypeBuffer %*.*S\n", object, NameInfo, TypeLength/sizeof(WCHAR), TypeLength/sizeof(WCHAR), TypeBuffer);
     }
+#endif
 
     //
     // if we have the type name here, it means the object is unnamed,
@@ -1357,6 +1728,7 @@ _FX NTSTATUS Ipc_Api_CreateDirOrLink(PROCESS *proc, ULONG64 *parms)
         return STATUS_NOT_IMPLEMENTED;
 
     status = STATUS_SUCCESS;
+    handle = NULL;
 
     //
     // copy first user parameter: objname
@@ -1428,7 +1800,7 @@ _FX NTSTATUS Ipc_Api_CreateDirOrLink(PROCESS *proc, ULONG64 *parms)
 
     InitializeObjectAttributes(
         &objattrs, &objname,
-        OBJ_CASE_INSENSITIVE | OBJ_PERMANENT | OBJ_KERNEL_HANDLE,
+        OBJ_CASE_INSENSITIVE | OBJ_KERNEL_HANDLE, // | OBJ_PERMANENT, 
         NULL, Driver_PublicSd);
 
     RtlInitUnicodeString(&objname, objname_buf);
@@ -1444,32 +1816,11 @@ _FX NTSTATUS Ipc_Api_CreateDirOrLink(PROCESS *proc, ULONG64 *parms)
 
             status = ZwCreateSymbolicLinkObject(
                 &handle, SYMBOLIC_LINK_ALL_ACCESS, &objattrs, &target);
-
-            if (NT_SUCCESS(status))
-                ZwClose(handle);
         }
 
         Mem_Free(target_buf, target_len + sizeof(WCHAR));
 
     } else {
-
-        if (Driver_LowLabelSd) {
-
-            //
-            // prior to version 3.68, we did not create object directories
-            // with a low integrity label.  so to make sure migration is
-            // smooth from earlier versions, we use the OBJ_OPENIF flag to
-            // force the directory to always open successfully, so that we
-            // can call ZwSetSecurityObject
-            //
-            // in later releases, when it is unlikely to still encounter
-            // object directories created without the integrity label, it
-            // would be ok to remove the OBJ_OPENIF flag, and only apply
-            // the label when actually creating the object directory
-            //
-
-            objattrs.Attributes |= OBJ_OPENIF;
-        }
 
         status = ZwCreateDirectoryObject(
             &handle, DIRECTORY_ALL_ACCESS, &objattrs);
@@ -1481,9 +1832,23 @@ _FX NTSTATUS Ipc_Api_CreateDirOrLink(PROCESS *proc, ULONG64 *parms)
                 ZwSetSecurityObject(
                     handle, LABEL_SECURITY_INFORMATION, Driver_LowLabelSd);
             }
-
-            ZwClose(handle);
         }
+    }
+
+    if (handle != NULL) {
+
+        //ZwClose(handle);
+
+        KIRQL irql;
+        KeRaiseIrql(APC_LEVEL, &irql);
+        ExAcquireResourceExclusiveLite(Ipc_DirLock, TRUE);
+
+        DIR_OBJ_HANDLE *obj_handle = Mem_Alloc(Driver_Pool, sizeof(DIR_OBJ_HANDLE));
+        obj_handle->handle = handle;
+        List_Insert_After(&Ipc_ObjDirs, NULL, obj_handle);
+
+        ExReleaseResourceLite(Ipc_DirLock);
+        KeLowerIrql(irql);
     }
 
     Mem_Free(objname_buf, objname_len + sizeof(WCHAR));
@@ -1658,4 +2023,16 @@ _FX void Ipc_Unload(void)
 {
     if (Ipc_Dynamic_Ports.pPortLock)
         Mem_FreeLockResource(&Ipc_Dynamic_Ports.pPortLock);
+
+    if (Ipc_DirLock == NULL)
+        return; // Early driver initialization failed
+
+    DIR_OBJ_HANDLE* obj_handle = List_Head(&Ipc_ObjDirs);
+    while (obj_handle) {
+
+        ZwClose(obj_handle->handle);
+        obj_handle = List_Next(obj_handle);
+    }
+
+    Mem_FreeLockResource(&Ipc_DirLock);
 }

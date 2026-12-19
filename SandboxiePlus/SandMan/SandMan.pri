@@ -6,58 +6,196 @@
 HEADERS += ./stdafx.h \
     ./SandMan.h \
     ./SbiePlusAPI.h \
+    ./SbieProcess.h \
+    ./BoxJob.h \
+    ./BoxMonitor.h \
     ./Models/SbieModel.h \
     ./Models/TraceModel.h \
+    ./Models/MonitorModel.h \
+    ./Models/NtObjectModel.h \
+    ./Views/NtObjectView.h \
     ./Views/SbieView.h \
+    ./Views/FileView.h \
     ./Views/TraceView.h \
-    ./Dialogs/MultiErrorDialog.h \
+    ./Views/LogAutoScroll.h \
+    ./Views/StackView.h \
     ./Helpers/FindTool.h \
+    ./Helpers/FullScreen.h \
     ./Helpers/WinAdmin.h \
-    ./Windows/NewBoxWindow.h \
+    ./Helpers/WinHelper.h \
+    ./Helpers/StorageInfo.h \
+    ./Helpers/ReadDirectoryChanges.h \
+    ./Helpers/ReadDirectoryChangesPrivate.h \
+    ./Helpers/TabOrder.h \
+    ./Helpers/IniHighlighter.h \
+    ./Helpers/MiniDumpFilter.h \
     ./Windows/RecoveryWindow.h \
     ./Windows/PopUpWindow.h \
     ./Windows/SnapshotsWindow.h \
     ./Windows/SettingsWindow.h \
+    ./Windows/BorderFontDialog.h \
     ./Windows/OptionsWindow.h \
-    ./Windows/SelectBoxWindow.h
+    ./Windows/PendingChanges.h \
+    ./Windows/EditorSettingsWindow.h \
+    ./Windows/SelectBoxWindow.h \
+    ./Windows/ShellBoxSelector.h \
+    ./Windows/SupportDialog.h \
+    ./Windows/TestProxyDialog.h \
+    ./OnlineUpdater.h \
+    ./Wizards/NewBoxWizard.h \
+    ./Wizards/TemplateWizard.h \
+    ./Wizards/SetupWizard.h \
+    ./Wizards/BoxAssistant.h \
+    ./Windows/BoxImageWindow.h \
+    ./Windows/CompressDialog.h \
+    ./Windows/ExtractDialog.h \
+    ./Windows/RenameSandboxDialog.h \
+    ./Mcp/McpServer.h \
+    ./Mcp/McpSession.h \
+    ./Mcp/McpClientSetup.h \
+    ./Mcp/McpConnectDialog.h \
+    ./Mcp/McpSessionWindow.h \
+    ./Mcp/McpSubmitDialog.h \
+    ./Mcp/McpAudit.h \
+    ./Mcp/McpStream.h \
+    ./Mcp/McpOperate.h \
+    ./Mcp/McpReport.h \
+    ./Mcp/McpKnowledge.h \
+    ./Mcp/McpConsent.h \
+    ./Mcp/McpDocs.h \
+    ./Mcp/McpProtocol.h \
+    ./Mcp/McpRedact.h \
+    ./Mcp/McpTools.h \
+    ./Boxes/BoxReport.h \
+    ./Boxes/BoxShadows.h \
+    ./Engine/BoxEngine.h \
+    ./Engine/ScriptManager.h \
+    ./Engine/BoxObject.h \
+    ./Engine/IniObject.h \
+    ./Engine/SbieObject.h \
+    ./Engine/SysObject.h \
+    ./Engine/V4ScriptDebuggerApi.h \
+    ./Engine/JSEngineExt.h \
+    ./Engine/WizardObject.h \
+    ./CustomStyles.h \
+    ./AddonManager.h \
+    ./BoxTransfer.h
 
 SOURCES += ./main.cpp \
+    ../../SandboxieTools/Common/verify.c \
     ./stdafx.cpp \
     ./SandMan.cpp \
     ./SbiePlusAPI.cpp \
+    ./SbieProcess.cpp \
+    ./BoxJob.cpp \
+    ./BoxMonitor.cpp \
     ./Models/TraceModel.cpp \
+    ./Models/MonitorModel.cpp \
     ./Models/SbieModel.cpp \
+    ./Models/NtObjectModel.cpp \
+    ./Views/NtObjectView.cpp \
     ./Views/SbieView.cpp \
+    ./Views/FileView.cpp \
     ./Views/TraceView.cpp \
-    ./Dialogs/MultiErrorDialog.cpp \
+    ./Views/StackView.cpp \
     ./Helpers/FindTool.cpp \
+    ./Helpers/FullScreen.cpp \
     ./Helpers/WinAdmin.cpp \
+    ./Helpers/WinHelper.cpp \
+    ./Helpers/StorageInfo.cpp \
+    ./Helpers/ReadDirectoryChanges.cpp \
+    ./Helpers/ReadDirectoryChangesPrivate.cpp \
+    ./Helpers/IniHighlighter.cpp \
     ./Helpers/WindowFromPointEx.cpp \
-    ./Windows/NewBoxWindow.cpp \
+    ./Helpers/TabOrder.cpp \
+    ./Helpers/MiniDumpFilter.cpp \
+    ./Windows/BorderFontDialog.cpp \
     ./Windows/OptionsWindow.cpp \
+    ./Windows/EditorSettingsWindow.cpp \
     ./Windows/PopUpWindow.cpp \
     ./Windows/RecoveryWindow.cpp \
     ./Windows/SettingsWindow.cpp \
     ./Windows/SnapshotsWindow.cpp \
-    ./Windows/SelectBoxWindow.cpp
+    ./Windows/SelectBoxWindow.cpp \
+    ./Windows/ShellBoxSelector.cpp \
+    ./Windows/SupportDialog.cpp \
+    ./Windows/TestProxyDialog.cpp \
+    ./OnlineUpdater.cpp \
+    ./Wizards/NewBoxWizard.cpp \
+    ./Wizards/TemplateWizard.cpp \
+    ./Wizards/SetupWizard.cpp \
+    ./Wizards/BoxAssistant.cpp \
+    ./Windows/BoxImageWindow.cpp \
+    ./Windows/CompressDialog.cpp \
+    ./Windows/ExtractDialog.cpp \
+    ./Windows/RenameSandboxDialog.cpp \
+    ./Mcp/McpClientSetup.cpp \
+    ./Mcp/McpConnectDialog.cpp \
+    ./Mcp/McpSessionWindow.cpp \
+    ./Mcp/McpSubmitDialog.cpp \
+    ./Mcp/McpAudit.cpp \
+    ./Mcp/McpStream.cpp \
+    ./Mcp/McpConsent.cpp \
+    ./Mcp/McpOperate.cpp \
+    ./Mcp/McpReport.cpp \
+    ./Mcp/McpKnowledge.cpp \
+    ./Mcp/McpDocs.cpp \
+    ./Mcp/McpProtocol.cpp \
+    ./Mcp/McpRedact.cpp \
+    ./Mcp/McpSession.cpp \
+    ./Mcp/McpServer.cpp \
+    ./Mcp/McpTools.cpp \
+    ./Boxes/BoxReport.cpp \
+    ./Boxes/BoxShadows.cpp \
+    ./Engine/BoxEngine.cpp \
+    ./Engine/ScriptManager.cpp \
+    ./Engine/BoxObject.cpp \
+    ./Engine/IniObject.cpp \
+    ./Engine/SbieObject.cpp \
+    ./Engine/JSEngineExt.cpp \
+    ./Engine/SysObject.cpp \
+    ./AddonManager.cpp \
+    ./BoxTransfer.cpp
 
-FORMS += ./Forms/NewBoxWindow.ui \
+FORMS += ./Forms/EditorSettingsWindow.ui \
+    ./Forms/SelectBoxWindow.ui \
+    ./Forms/ShellBoxSelector.ui \
     ./Forms/OptionsWindow.ui \
     ./Forms/PopUpWindow.ui \
     ./Forms/RecoveryWindow.ui \
     ./Forms/SettingsWindow.ui \
     ./Forms/SnapshotsWindow.ui \
-    ./Forms/SelectBoxWindow.ui
+    ./Forms/BoxImageWindow.ui \
+    ./Forms/CompressDialog.ui \
+    ./Forms/ExtractDialog.ui \
+    ./Forms/RenameSandboxDialog.ui \
+    ./Forms/TestProxyDialog.ui
 
-TRANSLATIONS += sandman_de.ts \
+TRANSLATIONS += sandman_ar.ts \
+    sandman_cs.ts \
+    sandman_de.ts \
+    sandman_en.ts \
     sandman_es.ts \
+    sandman_fa.ts \
+    sandman_fr.ts \
+    sandman_hi.ts \
+    sandman_hu.ts \
     sandman_it.ts \
+    sandman_ja.ts \
+    sandman_ko.ts \
+    sandman_nb_NO.ts \
     sandman_nl.ts \
-    sandman_pt.ts \
-    sandman_ru.ts \
     sandman_pl.ts \
+    sandman_pt_BR.ts \
+    sandman_pt_PT.ts \
+    sandman_ru.ts \
+    sandman_sv_SE.ts \
     sandman_tr.ts \
-    sandman_zh-CN.ts \
-    sandman_zh-TW.ts
+    sandman_uk.ts \
+    sandman_vi.ts \
+    sandman_id.ts \
+    sandman_zh_CN.ts \
+    sandman_zh_TW.ts
+
 
 RESOURCES += Resources/SandMan.qrc

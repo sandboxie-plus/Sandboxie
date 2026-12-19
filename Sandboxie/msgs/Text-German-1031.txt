@@ -1,7 +1,7 @@
 #----------------------------------------------------------------------------
 # SbieDrv
 #
-# Initialization errors issued to to the System evt Log
+# Initialization errors issued to the System Event Log
 #----------------------------------------------------------------------------
 
 1101;evt;inf;01
@@ -13,7 +13,7 @@ SBIE1102 Sandboxie-Treiber (SbieDrv) wird entladen
 .
 
 1103;evt;err;01
-SBIE1103 Sandboxie-Treiber (SbieDrv) version %2 konnte nicht gestartet werden
+SBIE1103 Sandboxie-Treiber (SbieDrv) Version %2 konnte nicht gestartet werden
 .
 
 1104;evt;err;01
@@ -28,16 +28,8 @@ SBIE1105 Unbekannte Betriebssystem-Version: %2
 SBIE1106 Fehler %2, Detail %3
 .
 
-# 1107;evt;err;01
-# SBIE1107 Kein Zugriff auf das Konto "LocalSystem" %2
-# .
-
 1108;evt;err;01
 SBIE1108 Prozedur %2 konnte nicht analysiert werden
-.
-
-1109;evt;err;01
-SBIE1109 Ungültige Lizenz-Informationen: %2
 .
 
 1110;evt;err;01
@@ -98,6 +90,14 @@ SBIE1152 Trampolin-Zuweisung fehlgeschlagen %2
 SBIE1153 Sandboxie-Initialisierung fehlgeschlagen. Beenden Sie alle Programme und installieren Sie Sandboxie neu ODER starten Sie den Rechner neu.
 .
 
+1205;evt;pop;err;01
+SBIE1205 Ungültige dynamische Daten (DynData) in der Registry gefunden, Fehler: %2
+.
+
+1206;evt;pop;err;01
+SBIE1206 Ihre Windowsversion (%2) wird noch nicht durch Sandboxie unterstützt, Fehler: %3
+.
+
 #----------------------------------------------------------------------------
 # SbieDrv
 #
@@ -108,16 +108,16 @@ SBIE1153 Sandboxie-Initialisierung fehlgeschlagen. Beenden Sie alle Programme un
 SBIE1201 Nicht genügend Speicher vorhanden
 .
 
-1202;pop;err;01
-SBIE1202 Kann die Lizenz-Informationen nicht aktualisieren:  %2
-.
-
 1203;pop;err;01
 SBIE1203 Kann Pfad-Liste nicht erstellen (Fehler bei %2)
 .
 
 1204;pop;err;01
 SBIE1204 Sandbox-Erstellung fehlgeschlagen für %3 %2
+.
+
+1207;pop;err;01
+SBIE1207 Ihre Windowsversion (%2) wird noch nicht durch Sandboxie unterstützt, was bedeutet, dass Applikationen ohne Sicherheitsisolation laufen werden!
 .
 
 1211;pop;err;01
@@ -129,39 +129,15 @@ SBIE1212 Verzeichnis kann nicht erstellt werden '%3' %2
 .
 
 1213;pop;err;01
-SBIE1212 Object-Verzeichnis kann nicht erstellt werden '%3' %2
+SBIE1213 Object-Verzeichnis kann nicht erstellt werden '%3' %2
 .
 
-1214;pop;err;01
-SBIE1214 Injizieren (Laden) der SbieDll in %2 nicht möglich
+1222;pop;err;02
+SBIE1222 Fehler mit Sicherheitstoken:  %2
 .
 
-1215;pop;err;01
-SBIE1215 Auflösen des Pfades zum Programm %2 nicht möglich
-.
-
-1216;pop;err;01
-SBIE1216 Abfrage der Sicherheits-ID (SID) %2 nicht möglich
-.
-
-# 1217;pop;err;01
-# SBIE1217 Kann den übergeordneten Prozess (Parent) nicht finden
-# .
-
-# 1221;pop;err;01
-# SBIE1221 Job kann nicht erstellt werden:  %2
-# .
-
-1222;pop;err;01
-SBIE1222 Kann den Security-Token nicht einschränken: %2
-.
-
-1223;pop;err;01
-SBIE1223 Kann den Security-Token nicht ersetzen: %2
-.
-
-1224;pop;err;01
-SBIE1224 Kann den Security-Token nicht abfragen: %2
+1231;pop;err;01
+SBIE1231 Initialisierung für Prozess %3 %2 fehlgeschlagen
 .
 
 1241;pop;err;01
@@ -182,16 +158,8 @@ SBIE1242 Monitor Pufferüberlauf
 SBIE1301 Der Prozess '%2' wurde außerhalb der Sandbox gestartet
 .
 
-# 1302;pop;inf;01
-# SBIE1302 Sandbox '%2' wurde nicht definiert oder aktiviert
-# .
-
-1303;pop;inf;01
-SBIE1303 Es kann nur eine Sandbox aktiv sein
-.
-
-1304;pop;inf;01
-SBIE1304 Simulierte Tastatur- oder Mauseingabe blockiert bei Prozess '%2'
+1305;pop;inf;02
+SBIE1305 Blockiert, dass sandgeboxtes Abbild geladen wurde - %2
 .
 
 1306;pop;inf;01
@@ -210,14 +178,6 @@ SBIE1308 Programm kann nicht gestartet werden aufgrund von Beschränkungen - %2
 SBIE1309 Veränderung des Benutzerkonto-Kennworts wurde verweigert
 .
 
-1310;pop;inf;01
-SBIE1310 Erweiterte Funktionen sind deaktiviert bis die Lizenz erneut aktiviert wird
-.
-
-1311;pop;inf;01
-SBIE1311 Versuchte Änderung des Desktophintergrunds durch Prozess '%2' verhindert
-.
-
 1312;pop;inf;01
 SBIE1312 Ausführung eines 16-bit DOS Programms in der Sandbox blockiert
 .
@@ -230,8 +190,32 @@ SBIE1313 Direkten Datenträgerzugriff von Prozess '%2' blockiert
 SBIE1314 Änderung der Netzwerk/Firewall-Einstellungen durch Prozess '%2' verhindert
 .
 
-1315;pop;inf;01
-SBIE1315 Möglicherweise ein Konflikt mit dieser Software: %2
+1316;pop;inf;01
+SBIE1316 Anfrage zur Erzeugung eines Geräteevents in der Sandbox verhindert
+.
+
+1317;pop;inf;02
+SBIE1317 '%2' daran gehindert auf die Sandbox Dateisystemquelle '%3' zuzugreifen
+.
+
+1318;pop;inf;02
+SBIE1318 '%2' daran gehindert auf den sandgeboxten Prozess '%3' zuzugreifen
+.
+
+1319;pop;inf;01
+SBIE1319 Druckerwarteschlangendruck zu Datei, %2 %3 verhindert
+.
+
+1320;pop;wrn;01
+SBIE1320 Um zu erlauben, dass die Druckerwarteschlange für diesen Prozess außerhalb der Sandbox schreiben darf, doppelklicken Sie bitte auf diese Nachricht
+.
+
+1321;pop;inf;01
+SBIE1321 Programm '%2' wurde in die Sandbox %3 gezwungen
+.
+
+1399;pop;inf;01
+%0
 .
 
 #----------------------------------------------------------------------------
@@ -264,10 +248,6 @@ SBIE1405 Fehler in der Konfigurationsdatei in Zeile %2: Syntaxfehler
 SBIE1406 Falsche oder ungültige Erweiterung für %3: %2
 .
 
-# 1407;evt;pop;err;01
-# SBIE1407 Ungültiger Wert für Einstellung %2, nutze Standardwert
-# .
-
 1408;pop;err;01
 SBIE1408 Unbekannter Benutzer für SID: %2
 .
@@ -288,6 +268,22 @@ SBIE1411 Sandbox %2 verweist auf eine unbekannte Vorlage (Template) %3
 SBIE1412 Im Text: %2
 .
 
+1413;evt;pop;wrn;01
+SBIE1413 Die Datei zum Einbinden einer Box %3 kann nicht geöffnet werden, Fehler %2
+.
+
+1414;evt;pop;wrn;01
+SBIE1414 Die folgende Meldung weist auf einen Fehler %2 beim Einbinden einer Box %3 hin
+.
+
+1415;evt;pop;wrn;01
+SBIE1415 Nicht übereinstimmender Name einer portablen Box (ini-Dateiname muss mit der ini-Sektion der Box übereinstimmen), beim Einbinden %3
+.
+
+1416;evt;pop;wrn;01
+SBIE1416 Name einer portablen Box wird bereits von einer anderen Box verwendet, beim Einbinden %3
+.
+
 #----------------------------------------------------------------------------
 # SbieDrv
 #
@@ -295,7 +291,7 @@ SBIE1412 Im Text: %2
 #----------------------------------------------------------------------------
 
 2101;pop;inf;01
-SBIE2101 %2
+SBIE2101 Objektname nicht gefunden: %3, Fehler %2
 .
 
 2102;pop;inf;01
@@ -310,30 +306,43 @@ SBIE2103 Laden des Systemtreibers '%2' verweigert
 SBIE2104 Versuch des Beendens dieser Windows-Sitzung verweigert - %2
 .
 
-# 2105;pop;inf;01
-# SBIE2105 Dienst erfolgreich in der Sandbox gestartet: %2
-# .
-
-# 2106;pop;inf;01
-# SBIE2106 Bitte aktivieren Sie die "Ausführen als Administrator UAC" in Sandboxie Control, File menu
-# .
-
-# 2107;pop;inf;01
-# SBIE2107 Vorbereitung des WinSxS Assemblers '%2'
-# .
-
 2108;pop;inf;01
 SBIE2108 Täusche erfolgreiche Ausführung vor für Programm '%2'
 .
 
-# 2109;pop;inf;01
-# SBIE2109 OK klicken, wenn das Programm oder die Installation beendet wurde.
-# .
+2111;pop;inf;01
+SBIE2111 Prozess ist nicht zugänglich: %3, Aufruf %2
+.
 
-# 2110;pop;inf;01
-# SBIE2110 Aufbereitung der WinSxS Abhängigkeiten für '%2'
-# .
+2112;pop;inf;01
+SBIE2112 Objekt ist nicht zugänglich: %3, Aufruf %2
+.
 
+2113;pop;inf;01
+SBIE2113 Die Datei ist zu groß, um sie in die Sandbox zu kopieren, erzeuge leere Datei - %2
+.
+
+2114;pop;inf;01
+SBIE2114 Die Datei ist zu groß, um sie in die Sandbox zu kopieren, verweigere Zugriff - %2
+.
+
+2115;pop;inf;01
+SBIE2115 Die Datei ist zu groß, um sie in die Sandbox zu kopieren, öffne Datei nur schreibgeschützt - %2
+.
+
+2180;pop;inf;01
+SBIE2180 LowLevel.dll Fehler %2
+.
+
+2181;pop;inf;01
+SBIE2181 Die LowLevel.dll Umleitung konnte SbieDll.dll nicht in den Zielprozess laden.
+.
+
+2189;pop;inf;01
+SBIE2189 %2 ist wahrscheinlich eine auf Chromium basierende Anwendung, aber der Image-Typ ist nicht Chrome. Das Ausführen der Anwendung wird wahrscheinlich scheitern.
+.
+
+# %2 = Mozilla Firefox
 2191;pop;inf;01
 SBIE2191 %2 sollte nicht aktualisiert werden, wenn es mit Sandboxie ausgeführt wird.
 .
@@ -347,7 +356,19 @@ SBIE2193 Die Sandbox nach dem erfolgreichen Aktualisierungsprozess unbedingt lö
 .
 
 2194;pop;inf;01
-SBIE2194 MSI-Installer benötigt die Aktivierung der %2 option in der ini-Datei, was jedoch die Sicherheit schwächen kann.
+SBIE2194 Der MSI-Installer erfordert, um korrekt arbeiten zu können, dass die Option %2 in der ini-Datei gesetzt wird. Diese Option schwächt jedoch die Isolation.
+.
+
+2195;pop;inf;01
+SBIE2195 Um Explorer.exe sandgeboxt auszuführen, darf der Zugriff auf die COM-Infrastruktur nicht geöffnet sein.
+.
+
+2196;pop;inf;01
+SBIE2196 Um den MSI Installer sandgeboxt auszuführen, darf der Zugriff auf die COM-Infrastruktur nicht geöffnet sein.
+.
+
+2198;pop;inf;01
+%0
 .
 
 2199;pop;inf;01
@@ -363,10 +384,6 @@ SBIE2194 MSI-Installer benötigt die Aktivierung der %2 option in der ini-Datei,
 2201;pop;wrn;01
 SBIE2201 %2
 .
-
-# 2202;pop;wrn;01
-# SBIE2202 Liste der installierten Hardware-Geräte nicht gefunden
-# .
 
 2203;pop;wrn;01
 SBIE2203 Fehler bei der Kommunikation mit dem Sandboxie-Dienst: %2
@@ -416,14 +433,6 @@ SBIE2213 Windows Credentials können nicht in der Sandbox gespeichert werden
 SBIE2214 Startanforderung für Service '%2' wurde wegen der eingeschränkten Rechte verweigert
 .
 
-# 2215;pop;wrn;01
-# SBIE2215 Aufbereitung der WinSxS Abhängigkeiten fehlgeschlagen: %2
-# .
-
-# 2216;pop;wrn;01
-# SBIE2216 Fehler beim Aufbereiten des WinSxS Assembly: %2
-# .
-
 2217;pop;wrn;02
 SBIE2217 Als Administrator ausführen wurde wegen der eingeschränkten Rechte verweigert.
 .
@@ -452,6 +461,88 @@ SBIE2222 Zum Hinzufügen des Programms zu Beschränkungen - Start/Ausführen Zug
 SBIE2223 Um das Größenlimit für zu kopierende Dateien zu erhöhen bitte diese Meldungszeile doppelklicken
 .
 
+2224;pop;wrn;01
+SBIE2224 Sandgeboxtes Programm ist abgestürzt: %2
+.
+
+2225;pop;wrn;01
+SBIE2225 Es wurde versucht auf eine EFS-Datei zuzugreifen: %2
+.
+
+2226;pop;wrn;01
+SBIE2226 Prozess konnte wegen fehlenden erhöhten Rechten nicht starten; zur Behebung fügen Sie "ApplyElevateCreateProcessFix=y" zu der ini-Sektion für diese Box hinzu %2
+.
+
+2227;pop;wrn;01
+SBIE2227 '%2' befindet sich auf einem Datenträger, welcher nicht das 8.3 Namensschema unterstützt. Dies kann zu Problemen mit älteren Anwendungen und Installationsprogrammen führen.
+.
+
+#----------------------------------------------------------------------------
+
+2230;pop;wrn;01
+SBIE2230 Fehler beim Einhängen der Quelle für %2
+.
+
+2231;pop;wrn;01
+SBIE2231 Anschlussziel Unstimmigkeit %2
+.
+
+2232;pop;wrn;01
+SBIE2232 Der ImDisk-Treiber ist nicht geladen
+.
+
+2233;pop;wrn;01
+SBIE2233 Kann den ImDisk-Treiber nicht kontrollieren: %2
+.
+
+2234;pop;wrn;01
+SBIE2234 Kein freier Laufwerksbuchstabe für temporäres einhängen gefunden
+.
+
+2235;pop;wrn;01
+SBIE2235 Fehler beim Entdefinieren des temporären Laufwerksbuchstabens: "%2"
+.
+
+2236;pop;wrn;01
+SBIE2236 %2 konnte nicht aufgerufen werden (Ist es möglicherweise nicht installiert?)
+.
+
+2237;pop;wrn;01
+SBIE2237 Fehler beim Aushängen der Quelle %2
+.
+
+2238;pop;wrn;01
+SBIE2238 Ramdiskgröße ist nicht konfiguriert, oder zu klein, setzen Sie RamDiskSizeKb=1048576 (1GB in Kilobytes) in der [GlobalSettings] ini-Sektion.
+.
+
+2239;pop;wrn;01
+SBIE2239 Der Quellordner der Sandbox %2 muss leer sein, um ein Laufwerk darin einhängen zu können.
+.
+
+2240;pop;wrn;01
+SBIE2240 Timeout beim Versuch des Einhängens von ImDisk Laufwerk %2
+.
+
+2241;pop;wrn;01
+SBIE2241 Boxabbilddatei %2 konnte nicht geöffnet werden
+.
+
+2242;pop;wrn;01
+SBIE2242 Fehler beim Einhängen des Boxabbildes, Die ausgewählte Chiffre wird nicht unterstützt
+.
+
+2243;pop;wrn;01
+SBIE2243 Fehler beim Einhängen des Boxabbildes, Falsches Passwort
+.
+
+2244;pop;wrn;01
+SBIE2244 Fehler beim Einhängen des Boxabbildes, Passwort notwendig
+.
+
+2246;pop;wrn;01
+SBIE2246 Fehler beim Einhängen des Boxabbildes, ImBox-Fehler %2
+.
+
 #----------------------------------------------------------------------------
 # SbieDrv
 #
@@ -460,6 +551,10 @@ SBIE2223 Um das Größenlimit für zu kopierende Dateien zu erhöhen bitte diese
 
 2301;pop;err;01
 SBIE2301 %2
+.
+
+2302;pop;err;01
+SBIE2302 Prozessabbild Konfigurationskonflikt: %2
 .
 
 2303;pop;err;01
@@ -510,10 +605,6 @@ SBIE2313 Konnte %2 nicht ausführen
 SBIE2314 Prozess abbrechen %2
 .
 
-2315;pop;err;01
-SBIE2315 Konnte das ausführbare Abbild nicht bereinigen
-.
-
 2316;pop;err;01
 SBIE2316 Speicher ist fehlerhaft
 .
@@ -525,14 +616,6 @@ SBIE2317 Kann die Pfadliste '%2' nicht initialisieren
 2318;pop;err;01
 SBIE2318 DLL Initialisierung fehlgeschlagen für '%2'
 .
-
-# 2319;pop;err;01
-# SBIE2319 WinSxS Activation Context für den Prozess %2 in der Sandbox fehlgeschlagen
-# .
-
-# 2320;pop;err;01
-# SBIE2320 Konnte den Windows Explorer als Desktop-Prozess nicht deaktivieren: %2
-# .
 
 2321;pop;err;01
 SBIE2321 Kann die Laufwerkszuordnung nicht vornehmen: %2
@@ -546,12 +629,28 @@ SBIE2322 Kann die Sandboxie.ini nicht neu schreiben: %2
 SBIE2323 Kryptographie Fehler: %2
 .
 
+2325;pop;err;01
+SBIE2325 Debug:  %2
+.
+
 2326;pop;err;01
 SBIE2326 Kann die Registrierung nicht bereitstellen: %2
 .
 
 2327;pop;err;01
 SBIE2327 Fehler beim COM Server: %2
+.
+
+2328;pop;err;01
+SBIE2328 Fehler beim Auflösen des Chrome-Sandbox-Hooks %2
+.
+
+2329;pop;err;01
+SBIE2329 Fehler beim Auffinden der FFS-Sequenz %2
+.
+
+2330;pop;err;01
+SBIE2330 Unspezifizierter Fehler beim Hooking in %2
 .
 
 2331;pop;err;01
@@ -562,12 +661,24 @@ SBIE2331 Start des Dienstes fehlgeschlagen: %2
 SBIE2332 Kann auf die Datei SbiePst.dat nicht zugreifen
 .
 
-# 2333;pop;err;01
-# SBIE2333 Inkompatible Software DLL gefunden: %2
-# .
+2335;pop;err;01
+SBIE2335 Initialisierung für Prozess %2 fehlgeschlagen
+.
 
-2334;pop;err;01
-SBIE2334 Kann diese DLL-Datei nicht laden: %2
+2360;pop;err;01
+SBIE2360 Fehler beim Injizieren des SOCKS5-Proxy:  %2
+.
+
+2336;pop;err;01
+SBIE2336 Fehler im GUI-Server:  %2
+.
+
+2337;pop;err;01
+SBIE2337 Konnte Programm nicht starten:  %2
+.
+
+2338;pop;err;01
+SBIE2338 Nicht unterstützte Architektur in Prozess %2 vorgefunden
 .
 
 #----------------------------------------------------------------------------
@@ -590,61 +701,9 @@ SBIE9154 Treiber (SbieDrv) und Dienst (SbieSvc) haben unterschiedliche Versionsn
 SBIE9156 Treiberinitialisierung nicht beendet
 .
 
-9201;evt;err;01
-SBIE9201 Fehler beim Token
+9234;evt;err;01
+SBIE9234 Dienststartfehler %2
 .
-
-9202;evt;err;01
-SBIE9202 Fehler beim Token
-.
-
-9203;evt;err;01
-SBIE9203 Fehler beim Token
-.
-
-9204;evt;err;01
-SBIE9204 Fehler bei der Sicherheitsbeschreibung
-.
-
-9205;evt;err;01
-SBIE9205 Fehler bei der Sicherheitsbeschreibung
-.
-
-9206;evt;err;01
-SBIE9206 Fehler bei der Sicherheitsbeschreibung
-.
-
-9207;evt;err;01
-SBIE9207 Fehler bei der Sicherheitsbeschreibung
-.
-
-9208;evt;err;01
-SBIE9208 Kann SeRestorePrivilege nicht aktivieren
-.
-
-9251;evt;err;01
-SBIE9251 LPC Port Event Erstellung gescheitert
-.
-
-9252;evt;err;01
-SBIE9252 LPC Port Erstellung gescheitert
-.
-
-9253;evt;err;01
-SBIE9253 LPC Port Thread Erstellung gescheitert
-.
-
-# 9302;evt;err;01
-# SBIE9302 Erstellung des Bereichs gescheitert (device setup classes)
-# .
-
-# 9304;evt;err;01
-# SBIE9304 Erstellung des Bereichs gescheitert (device id list)
-# .
-
-# 9305;evt;err;01
-# SBIE9305 Alle noch in der Sandbox laufenden Programme beenden
-# .
 
 #----------------------------------------------------------------------------
 # Common Texts
@@ -702,6 +761,10 @@ Befehl aus dem Verlauf löschen
 Wählen Sie die Sandbox aus, in der das Programm oder Dokument geöffnet werden soll.
 .
 
+3107;txt;01
+Geben Sie den Namen des Programms oder den Pfad ein, um die folgende Datei in der aktuellen Sandbox zu öffnen:
+.
+
 3111;txt;01
 Sandboxie Startmenü - %2  %0
 .
@@ -710,12 +773,34 @@ Sandboxie Startmenü - %2  %0
 Desktop
 .
 
+3113;txt;01
+(Ordner öffnen)
+.
+
+# should match the localized folder name for Programs in the Start Menu folder
 3114;txt;01
 Programme
 .
 
-3113;txt;01
-(Ordner öffnen)
+3115;txt;01
+Ja
+.
+
+3116;txt;01
+Nein
+.
+
+3117;txt;01
+Abbrechen
+.
+
+3198;txt;01
+Möchten Sie ein neues Programm in der Sandbox %2 starten?
+Sie haben diese Meldung erhalten, weil Sie AlertBeforeStart=y gesetzt haben.
+.
+
+3199;txt;01
+Diese Startanforderung scheint nicht von der SANDBOXIE-Komponente aufgerufen zu werden. Sind Sie sicher, dass Sie sie ausführen wollen? Wenn dies Ihre Aktion ist, können Sie es ignorieren und Ja wählen.
 .
 
 3202;txt;01
@@ -740,24 +825,12 @@ Das Programm konnte nicht gestartet werden:
 Systemfehler:
 .
 
-# 3207;txt;01
-# Ausführbare Datei des Internet Explorer nicht gefunden
-# .
-
-# 3208;txt;01
-# Ausführbare Datei des Standard-Webbrowsers nicht gefunden
-# .
-
 3209;txt;01
 Ausführbare Datei des Standard-Email-Programms nicht gefunden
 .
 
 3210;txt;01
 Sandboxie Control konnte nicht gestartet werden
-.
-
-3211;txt;01
-Falsche Sandboxie-Version. Bitte installieren Sie Sandboxie neu.
 .
 
 3212;txt;01
@@ -804,47 +877,7 @@ Vor dem Löschen der Inhalte bitte alle laufenden Prozesse in dieser Sandbox bee
 .
 
 3222;txt;01
-Löschen-Befehl fehlgeschlagen:  %0
-.
-
-3231;txt;01
-Sie haben Sandboxie vor mehr als 30 Tagen installiert.
-.
-
-3232;txt;01
-Persönlicher Gebrauch von Sandboxie ist kostenlos zulässig, solange Sie wollen.
-.
-
-3233;txt;01
-Die unlizenzierte Version pausiert hier für wenige Sekunden.
-.
-
-3234;txt;01
-Die unlizenzierte Version erlaubt nur eine Sandbox gleichzeitig.
-.
-
-3235;txt;01
-Diese Einschränkung wird mit dem Erwerb einer Lizenz aufgehoben.
-.
-
-3236;txt;01
-Die lizenzierte Version erlaubt den erzwungenen Start von Programmen in einer Sandbox.
-.
-
-3237;txt;01
-Für weitere Informationen oder den Erwerb einer Lizenz klicken Sie auf den folgenden Link:
-.
-
-3238;txt;01
-Bitte warten Sie %2 Sekunden
-.
-
-3239;txt;01
-Dieses Fenster schließen und fortsetzen
-.
-
-3240;txt;01
-Dieses Fenster schließen und beenden
+Löschen-Befehl fehlgeschlagen: %2
 .
 
 3241;txt;01
@@ -858,8 +891,31 @@ Fenster zur Benutzerkontensteuerung aktivieren
 .
 
 3243;txt;01
-Hinweis: Das Programm wird weiter mit Sandboxie ausgeführt,
-auch nachdem Sie Administratorrechte dafür erlaubt haben.
+Hinweis: Das Programm wird weiterhin unter der Aufsicht von Sandboxie ausgeführt, auch wenn
+Administratorrechte gewährt werden. Die Gewährung echter Administratorrechte kann jedoch
+das Risiko erhöhen, dass das Programm eine ungepatchte Windows-Schwachstelle oder einen
+anfälligen Treiber ausnutzt, um aus der Sandbox zu entkommen.
+.
+
+3244;txt;01
+Programm %2 fordert Administratorrechte an, in der Sandbox:
+.
+
+3245;txt;01
+Sie können diese Anfrage zulassen (JA). In diesem Fall kann, je nach
+Systemeinstellungen, eine UAC Abfrage erscheinen. Sie können
+Administratorrechte verweigern, aber das Programm glauben lassen,
+dass es sie hat (NEIN). Oder Sie können den Start abbrechen
+(ABBRECHEN).
+.
+
+3246;txt;01
+Hinweis: Das Programm wird weiterhin unter der Aufsicht von Sandboxie ausgeführt, auch wenn
+Administratorrechte gewährt werden. Die Gewährung echter Administratorrechte kann jedoch
+das Risiko erhöhen, dass das Programm eine ungepatchte Windows-Schwachstelle oder einen
+anfälligen Treiber ausnutzt, um aus der Sandbox zu entkommen. Daher ist es im Allgemeinen
+sicherer, nur Fake-Administratorrechte zu gewähren, obwohl dies bei manchen Installern zu
+Fehlern führen kann.
 .
 
 3251;txt;01
@@ -925,10 +981,6 @@ Programmabbruch.
 Diese Meldung nicht mehr anzeigen
 .
 
-# 3307;txt;01
-# Programmnamen eingeben
-# .
-
 # translate text but keep hash signs (#)
 3308;txt;01
 Programme#*.EXE#Alle Dateien#*.*##
@@ -954,19 +1006,21 @@ Unbekannter Benutzer, die Konfiguration wird nicht gespeichert
 Es trat ein Fehler auf bei den Einstellungen für die Sandbox '%2'
 .
 
-# 3321;txt;01
-# - Anmeldesitzung in der Sandbox
-# .
+3315;txt;01
+Lösche Sandboxinhalte
+.
 
-# 3322;txt;01
-# Ihre Anmeldesitzung wurde unter der Kontrolle von Sandboxie gestartet.
-# Durch das Löschen der Sandbox-Inhalte gehen alle Änderungen der Sitzung verloren.
-# 
-# Benutzerkonto: %2
-# Sandbox: %3
-# 
-# Möchten Sie wirklich die Inhalte der Sandbox löschen und sich von Windows abmelden?
-# .
+3316;txt;01
+Möchten Sie diesen Vorgang abbrechen?
+.
+
+3317;txt;01
+Bereite das Löschen vor: %2
+.
+
+3318;txt;01
+Lösche: %2
+.
 
 3351;txt;01
 &Entfernen
@@ -1052,6 +1106,10 @@ Ressourcenzugriff-&Monitor
 &Wiederherstellungsprotokoll
 .
 
+3426;txt;01
+&Immer oben
+.
+
 3431;txt;01
 Sand&box
 .
@@ -1088,10 +1146,6 @@ Windows Explorer&integration
 Software-Kompatibilität
 .
 
-3503;txt;01
-Experimenteller Schutz (64-bit)
-.
-
 3444;txt;01
 &Meldungen zurücksetzen
 .
@@ -1120,6 +1174,22 @@ Alle Tipp&s anzeigen
 &Alle Tipps verbergen
 .
 
+3504;txt;01
+&Unterstütze Sandboxie
+.
+
+3505;txt;01
+Zu Sandboxie beitragen
+.
+
+3506;txt;01
+Unterstützerzertifikat holen
+.
+
+3507;txt;01
+Unterstützerzertifikat verwenden
+.
+
 3451;txt;01
 &Hilfe
 .
@@ -1136,12 +1206,20 @@ Anlei&tung: Erste Schritte
 Nach &Updates suchen
 .
 
-3455;txt;01
-Sandboxie &registrieren
-.
-
 3456;txt;01
 &Über Sandboxie
+.
+
+3457;txt;01
+&Sandboxie Forum (Web)
+.
+
+3459;txt;01
+Erlaube direkten Zugriff auf den qWave Treiber (Google Hangouts)
+.
+
+3460;txt;01
+Funktions-Hooking Anpassungen
 .
 
 3461;txt;01
@@ -1166,6 +1244,18 @@ Emai&lprogramm starten
 
 3466;txt;01
 Windows &Explorer starten
+.
+
+3467;txt;01
+Upgrade zu Sandboxie-Plus
+.
+
+3468;txt;01
+Sandboxie-Plus Migrationsanleitung
+.
+
+3469;txt;01
+Was ist neu in Sandboxie-Plus
 .
 
 3471;txt;01
@@ -1208,6 +1298,10 @@ Programmein&stellungen
 &Ressourcenzugriff
 .
 
+3484;txt;01
+Ressourcenzugriff
+.
+
 3485;txt;01
 Fenster öffnen
 .
@@ -1219,10 +1313,6 @@ Fenster schließen
 3487;txt;01
 &Fehler anzeigen
 .
-
-# 3488;txt;01
-# San&dbox löschen und abmelden
-# .
 
 3491;txt;01
 Wiederherstellen im gleichen &Ordner
@@ -1371,7 +1461,7 @@ Diese Programme oder Dokumente werden unter der Kontrolle von Sandboxie gestarte
 
 Es wird jedoch empfohlen, Veränderungen des Inhalts der Sandbox über eine Instanz
 des Windows Explorer vorzunehmen, welche mit Sandboxie ausgeführt wird.
-Also über ‘Sandbox’ -> 'In der Sandbox starten' -> 'Windows Explorer starten'.
+Also über 'Sandbox' -> 'In der Sandbox starten' -> 'Windows Explorer starten'.
 .
 
 3535;txt;01
@@ -1408,58 +1498,13 @@ mit "Konfiguration sperren" den Passwortschutz deaktivieren.
 Öffentlich
 .
 
-3542;txt;01
-Der Experimentelle Schutz erweitert den gebotenen Schutz
-durch 64-bit Sandboxie und hebt ihn auf das gleiche Niveau,
-den auch 32-bit Sandboxie bietet.
-
-WICHTIG: Der Experimentelle Schutz verwendet nicht
-dokumentierte Funktionen des Windows Kernel. Künftige
-Updates von Windows könnten mit dem Experimentellen
-Schutz interferieren und Systeminstabilitäten verursachen.
-
-VERWENDUNG AUF EIGENES RISIKO.
-
-Zum Aktivieren des Experimentellen Schutzes müssen
-Sie den Computer jetzt neu starten.
-.
-
-3543;txt;01
-Um den Experimentellen Schutz zu deaktivieren
-müssen Sie den Computer jetzt neu starten.
-
-Bitte beachten Sie, dass die Drop Rights Einstellung
-für alle Sandboxen aktiviert wird.
-.
-
 #----------------------------------------------------------------------------
-# Sandboxie Control Dialogs: About/Welcome
+# Sandboxie Control Dialogs: About
 #----------------------------------------------------------------------------
 
 3601;txt;01
 Über Sandboxie
 .
-
-# 3604;txt;01
-# Willkommen bei Sandboxie
-# .
-
-# 3605;txt;01
-# Sandboxie führt Ihre Anwendungen in einem isolierten Bereich, Sandbox genannt, aus.
-# 
-# Anwendungen in der Sandbox können Ihren Computer nicht verändern oder schädigen.
-# 
-# Sie können die Sandbox auch zum Installieren und Testen neuer Anwendungen verwenden.
-# .
-
-# 3606;txt;01
-# Falls Sie Sandboxie das erste Mal benutzen,
-# sollten Sie die Einsteigeranleitung durchlesen.
-# .
-
-# 3607;txt;01
-# &Einleitung zu Sandboxie öffnen
-# .
 
 #----------------------------------------------------------------------------
 # Sandboxie Control Dialogs: Update
@@ -2003,10 +2048,6 @@ Die neuen Einstellungen werden nicht auf laufende
 Programm angewendet, sondern erst beim erneuten Aufruf.
 .
 
-3771;txt;01
-(Dieses Feature ist nur in der registrierten Version von Sandboxie verfügbar)
-.
-
 3772;txt;02
 Sind Sie sicher, dass Sie %2 als erzwungenes Programm starten möchten?
 .
@@ -2014,10 +2055,6 @@ Sind Sie sicher, dass Sie %2 als erzwungenes Programm starten möchten?
 3773;txt;02
 Sind Sie sicher, dass Sie %2 als erzwungenen Ordner wählen möchten?
 .
-
-# 3774;txt;02
-# Sind Sie sicher, dass Sie %2 als erzwungenen Benutzer wählen möchten?
-# .
 
 3775;txt;02
 Sie haben Änderungen gemacht, die möglicherweise nicht einfach rückgängig gemacht werden können.
@@ -2109,6 +2146,10 @@ Zum Ändern der Rahmenfarbe hier klicken
 
 3819;txt;01
 Den Rahmen nur anzeigen, wenn der Mauszeiger in der Titelleiste ist
+.
+
+3820;txt;01
+Alpha
 .
 
 #----------------------------------------------------------------------------
@@ -2229,7 +2270,7 @@ Neuen Gruppennamen eingeben
 .
 
 #----------------------------------------------------------------------------
-# Sandboxie Control:  Sandbox Settings:  Forced Folders/Programs
+# Sandboxie Control:  Sandbox Settings:  Forced Folders/Programs/Users
 #----------------------------------------------------------------------------
 
 3861;txt;02
@@ -2263,22 +2304,6 @@ Erzwungene Programme
 3873;txt;01
 Falls eines der unten aufgelisteten Programme außerhalb der Sandbox aufgerufen wird, so wird dieses automatisch in einer Sandbox gestartet.
 .
-
-# 3962;txt;01
-# Erzwungene Benutzer
-# .
-
-# 3963;txt;01
-# Wenn bei folgenden Benutzerkonten eine Anmeldung erfolgt, wird die gesamte Anmeldesitzung unter der Kontrolle von Sandboxie ausgeführt.
-# .
-
-# 3964;txt;01
-# Um eine Sandbox zu löschen, die einem Erzwungenen Benutzerkonto zugeordnet ist, melden Sie sich bei diesem Konto an und löschen mit der Sandboxie Control die Sandbox.
-# .
-
-# 3965;txt;01
-# Erzwungene Benutzer haben Priorität vor Erzwungene Programme und Erzwungene Ordner.
-# .
 
 #----------------------------------------------------------------------------
 # Sandboxie Control:  Sandbox Settings:  Linger/Leader Programs
@@ -2419,48 +2444,8 @@ Die Beschränkungen für den Start/Ausführen Zugang können Sie unter Beschrän
 .
 
 #----------------------------------------------------------------------------
-# Sandboxie Control:  Sandbox Settings:  Low Level Access
+# Sandboxie Control:  Sandbox Settings:  Low Level Access / Hardware Access
 #----------------------------------------------------------------------------
-
-3932;txt;01
-Low-Level-Zugriff
-.
-
-3933;txt;01
-Die folgenden Einstellungen arbeiten gegen die Sicherheitseinstellungen von Sandboxie. Die Aktivierung wird daher nicht empfohlen.
-.
-
-3934;txt;01
-Programme in dieser Sandbox dürfen Kernel-Treiber in das aktive Betriebssystem laden.
-.
-
-3935;txt;01
-Programme in dieser Sandbox dürfen Win32-Hooks in andere Programme laden.
-.
-
-3936;txt;01
-Programme in dieser Sandbox dürfen simulierte Tastatureingaben ausführen.
-.
-
-3937;txt;01
-Programme in dieser Sandbox dürfen den Desktophintergrund und andere Systemeinstellungen ändern.
-.
-
-3938;txt;01
-Programme in dieser Sandbox dürfen die Eigenschaften der Hardwaregeräte ändern.
-.
-
-3952;txt;01
-Hardwarezugriff
-.
-
-3953;txt;01
-Programme in dieser Sandbox dürfen das Benutzerkontokennwort ändern
-.
-
-3954;txt;01
-Programmen die Änderung der Netzwerk- und Firewall-Einstellungen erlauben
-.
 
 #----------------------------------------------------------------------------
 # Sandboxie Control:  Sandbox Settings:  Drop Rights
@@ -2482,20 +2467,36 @@ Wenn Sie jedoch als Administrator oder Hauptbenutzer angemeldet sind, dann kann 
 Die Rechte der Administratoren- und Hauptbenutzer-Gruppe einschränken
 .
 
-3946;txt;01
-Es wird empfohlen, diese Einstellung aktiviert zu lassen. Sie dient zum Ausgleich einiger Schutzfunktionen von Sandboxie, die in den 64-bit Versionen nicht verfügbar sind.
-.
-
-3947;txt;01
-Um den Experimentellen Schutz bei 64-bit Windows zu aktivieren, wählen Sie bitte Experimenteller Schutz vom Menü Konfiguration.
-.
-
 3949;txt;01
 Die Einstellung 'Rechte einschränken' ist für die Sandbox '%2' aktiv und verhindert die Verwendung von Administratorrechten.
 
 OK klicken zum Deaktivieren der eingeschränkten Rechte für die Sandbox '%2', um hier Administratorrechte zu erlauben.
 
 Sie können die Einstellung 'Rechte einschränken' jederzeit über die Sandboxeinstellungen unter 'Beschränkungen' ändern.
+.
+
+#----------------------------------------------------------------------------
+# Sandboxie Control:  Sandbox Settings:  Print Spooler
+#----------------------------------------------------------------------------
+
+#----------------------------------------------------------------------------
+# Sandboxie Control:  Sandbox Settings:  Network Files
+#----------------------------------------------------------------------------
+
+3955;txt;01
+Netzwerkdateien
+.
+
+3956;txt;01
+Netzwerkdateien und Ordner sind normalerweise für sandgeboxte Applikationen sichtbar.
+.
+
+3957;txt;01
+Falls Sie den sandgeboxten Applikationen den Zugriff auf Dateien und Ordner in Ihrem Netzwerk verbieten möchten, aktivieren Sie diese Einstellung. Individuelle Dateien und Ordner können für sandgeboxte Applikationen freigegeben werden, durch hinzufügen unter Ressourcenzugriff -> Dateizugriff.
+.
+
+3958;txt;01
+Blockiere Netzwerkdateien und Ordner, außer speziell freigegebene.
 .
 
 #----------------------------------------------------------------------------
@@ -2692,6 +2693,14 @@ COM Zugriff (OpenClsid)
 Programme, die in der Sandbox laufen, können nicht mit COM Objekten von Programmen kommunizieren, die außerhalb der Sandbox laufen, außer die COM Klassen-ID stimmt mit einer der folgenden Klassen-IDs überein.
 .
 
+4104;txt;01
+Ressourcenzugriff::Netzwerkzugriff
+.
+
+4105;txt;01
+Netzwerkzugriff (Firewall)
+.
+
 #----------------------------------------------------------------------------
 # Applications - General
 #----------------------------------------------------------------------------
@@ -2836,7 +2845,43 @@ Standardliste der gesperrten TCP/IP Ports
 .
 
 4294;txt;01
-Programme dürfen die Sprunglisten der Windows 7 Taskleiste aktualisieren
+Programme dürfen die Sprunglisten der Windows Taskleiste aktualisieren
+.
+
+4295;txt;01
+Standardausnahmen für Dateimigrationsvorlagen
+.
+
+4296;txt;01
+Standard RPC Port Bindungen
+.
+
+4297;txt;01
+Öffne Bluetooth RPC Port
+.
+
+4298;txt;01
+Öffne SmartCard RPC Port
+.
+
+4299;txt;01
+Öffne Simple Service Discovery Protocol (SSDP, UPnP) RPC Port
+.
+
+4300;txt;01
+Öffne zusätzliche RPC Port Bindungen
+.
+
+4306;txt;01
+Öffne RPC Port Bindungen für UAC
+.
+
+4307;txt;01
+Blockiere bekannte Telemetrieprozesse
+.
+
+4308;txt;01
+Filtere Zugriff auf \Devices\
 .
 
 #----------------------------------------------------------------------------
@@ -3070,6 +3115,14 @@ Direkten Zugriff auf %2 Einstellungen erlauben
 Erlaube direkten Zugriff auf %2 Sitzungsverwaltung
 .
 
+4341;txt;01
+Erlaube direkten Zugriff zu %2 Notizen
+.
+
+4342;txt;01
+Aktiviere %2 Fix für Windows
+.
+
 4356;txt;02
 Direkten Zugriff auf %2 Bookmarks erlauben
 .
@@ -3090,6 +3143,30 @@ Email-Programm
 Die folgenden Regeln erlauben Email-Programmen, ihre Daten außerhalb der Sandbox abzulegen.
 .
 
+4393;txt;01
+Mediaplayer
+.
+
+4394;txt;01
+Die folgenden Ausnahmen erlauben Mediaplayern in dieser Sandbox den Zugriff auf Dateien außerhalb der Sandbox.
+.
+
+4395;txt;01
+Erlaube %2 direkten Zugriff auf den Bilderordner für vereinfachte Bildschirmaufnahmen.
+.
+
+4396;txt;01
+Torrent Clients
+.
+
+4397;txt;01
+Die folgenden Ausnahmen erlauben Torrent Clients in dieser Sandbox den Zugriff auf Dateien außerhalb der Sandbox.
+.
+
+4398;txt;01
+Erlaube %2 direkten Zugriff auf den Musikordner für vereinfachte Musikkatalogverwaltung.
+.
+
 #----------------------------------------------------------------------------
 # Sandboxie Control:  Sandbox Settings:  User Accounts
 #----------------------------------------------------------------------------
@@ -3105,10 +3182,6 @@ Benutzerkonten und Benutzergruppen zur Liste unten hinzufügen. Nur diese haben 
 5103;txt;01
 Hinweis: Einstellungen für Erzwungene Programme und Erzwungene Ordner gelten nicht für Benutzerkonten, die keinen Zugriff auf die Sandbox haben.
 .
-
-# 5105;txt;01
-# Ben&utzer hinzufügen
-# .
 
 5107;txt;01
 Ihr Benutzerkonto kann nun diese Sandbox nicht mehr verwenden
@@ -3176,6 +3249,90 @@ Die Sandboxen in Gruppen anordnen und die Reihenfolge ihrer Auflistung anpassen.
 
 5154;txt;01
 &Verschieben nach
+.
+
+#----------------------------------------------------------------------------
+# Plus Tips
+#----------------------------------------------------------------------------
+
+6001;txt;01
+Das klassische Sandboxie UI (SbieCtrl.exe) hat stark eingeschränkte Ressourcenzugriffsüberwachung- und Ereignisverfolgungsmöglichkeiten.
+
+Für eine optimale Fehlersuche ist es höchst ratsam
+die neue UI Sandboxie-Plus (SandMan.exe) zu installieren,
+welche exzellente Verfolgungs- und Überwachungsmöglichkeiten bietet.
+
+Möchten Sie Sandboxie-Plus nun herunterladen?
+.
+
+6002;txt;01
+Besuchen Sie <a ID="whats_new">sandboxie-plus.com</a> um mehr über die neuen Funktionen von Sandboxie-Plus zu erfahren, oder klicken Sie <a ID="upgrade">hier</a> um den neusten Sandboxie-Plus-Installer herunterzuladen.
+.
+
+6003;txt;01
+Die veraltete UI von Sandboxie Classic implementiert keine Unterstützung für die Funktionalität der Netzwerkfirewall.
+
+Sie können jedoch in der ini die Funktion konfigurieren, die durch die Kernkomponenten unterstützt werden, mit Regeln die wie folgt strukturiert sind:
+NetworkAccess=iexplorer.exe,Allow; Port=80,443; Address=192.168.0.1-192.168.100.255; Protocol=TCP
+
+Falls Sie bevorzugen diese Optionen in einer UI zu kontrollieren, upgraden Sie bitte zu Sandboxie-Plus, welches volle UI-Unterstützung für alle neuen Funktionen hat.
+.
+
+6004;pop;err;01
+Die Konfiguration %3 von Box %2 erfordert ein Unterstützerzertifikat. Prozesse in dieser Box werden nach 5 Minuten beendet. Für weitergehende Nutzung, erwägen Sie bitte die Unterstützung des Projektes.
+.
+
+6005;txt;01
+Hinweis: Ohne administrative Privilegien werden Installer in der Sandbox nicht starten können. Sandboxie-Plus bietet eine Option um viele dieser Installer erfolgreich auszuführen, ohne diese Privilegien. Sie können diese Option auch in der klassischen Variante manuell aktivieren, durch hinzufügen von "FakeAdminRights=y" in der ini-Sektion für diese Box.
+.
+
+6006;txt;01
+Die veraltete UI von Sandboxie Classic implementiert Unterstützung nur für ein paar Restriktionsoptionen.
+
+Zusätzliche Optionen wie "ClosePrintSpooler=y", "OpenClipboard=n", "BlockNetParam=n" und viele mehr können durch hinzufügen in der ini-Sektion für diese Box gesetzt werden.
+Das moderne UI (SandMan.exe) bietet mehr Anpassungsoptionen für den Start/Ausführung und Internetzugriffsbeschränkungen.
+
+Falls Sie bevorzugen diese Optionen in einer UI zu kontrollieren, upgraden Sie bitte zu Sandboxie-Plus, welches volle UI-Unterstützung für alle neuen Funktionen hat.
+.
+
+6007;txt;01
+Sandboxie-Plus bietet verbesserten Privatsphärenschutz durch den Wechsel vom alten Verhalten eines Sperrlisten-Modus, z.B. dem Erlauben des Lesezugriffs auf das gesamte Laufwerk, ausschließlich blockierter Zugriffe durch Closed Path oder Write Path, zu einem Erlaubnislisten-Modus bei dem sandgeboxte Programme nur erlaubt wird auf generische Systemorte lesend zu zu greifen und Lesezugriff auf die meisten Nutzerdaten erst explizit gewährt werden muss.
+
+Die veraltete UI von Sandboxie Classic implementiert keine Unterstützung für diesen Betriebsmodus. Obwohl er durch die ini konfiguriert werden kann, ist es ratsam die moderne Sandboxie-Plus UI (SandMan.exe) zu verwenden, falls Sie die verbesserten Privatsphärenboxen nutzen möchten.
+.
+
+6008;pop;err;01
+Die Konfiguration %3 der Box %2 erfordert ein Unterstützerzertifikat und kann nicht ohne genutzt werden.
+.
+
+6009;pop;err;01
+Die Konfiguration %3 der Box %2 erfordert ein erweitertes Unterstützerzertifikat.
+.
+
+6010;txt;01
+Sie haben Sandboxie seit mehr als %2 Tagen installiert.
+
+Nun, denken Sie David und die Beitragenden machen einen guten Job?
+
+Warum zeigen Sie es nicht, in dem Sie das Projekt unterstützen und ein Unterstützerzertifikat holen?
+
+Sandboxie wird nun ohne gültiges Unterstützerzertifikat für ein paar Sekunden pausieren, um Ihnen Zeit zu geben die Möglichkeit zu erwägen, das Projekt zu unterstützen.
+.
+
+6011;txt;01
+Warten
+.
+
+6012;txt;01
+Weiter
+.
+
+6013;txt;01
+Beenden
+.
+
+6014;txt;01
+Zertifikat holen
 .
 
 #----------------------------------------------------------------------------
@@ -3258,189 +3415,61 @@ Vielen Dank, dass Sie sich für diese Anleitung Zeit nahmen. Für weitere Anleit
 Die Standardeinstellungen von Sandboxie bieten vollständigen Schutz. Die Sandboxeinstellungen finden Sie im Menü Sandbox des Sandboxie Control Fensters.
 .
 
-7866;txt;01
-Bei 64-bit Windows Systemen sollte "Experimenteller Schutz" aktiviert werden. Siehe Menü Konfiguration der Sandboxie Control.
-.
-
 #----------------------------------------------------------------------------
 # License Manager
 #----------------------------------------------------------------------------
 
-7901;txt;01
-Sandboxie Lizenzmanager
+7988;txt;01
+Ihr Unterstützerzertifikat ist gültig, Vielen Dank :-)
 .
 
-7902;txt;01
-Systemcode %2
+7989;txt;01
+Das Unterstützerzertifikat ist abgelaufen :'(
 .
 
-7903;txt;01
-Zukünftig die Lizenz ohne Nachfrage aktivieren.
+7990;txt;01
+Bitte kopieren Sie das vollständige Unterstützerzertifikat in die Zwischenablage und drücken Sie OK.
 .
 
-#----------------------------------------------------------------------------
-
-7921;txt;01
-Sandboxie ist registriert und die Lizenz ist aktiviert.
+7991;txt;01
+Konnte das Zertifikat nicht in einer Datei speichern.
 .
 
-7922;txt;01
-Sandboxie ist registriert, aber die Lizenz sollte jetzt erneut aktiviert werden.
+7992;txt;01
+Das Zertifikat ist nicht gültig.
 .
 
-7923;txt;01
-Nicht registrierte Version.  Noch heute registrieren!
+7993;txt;01
+Das Zertifikat ist gültig und wurde erfolgreich übernommen.
 .
 
-7924;txt;01
-Die Lizenz für Sandboxie muss in %2 Tagen erneut aktiviert werden.
+7994;txt;01
+Sie versuchen einen Funktions-Upgrade-Schlüssel zu verwenden, ohne über ein bestehendes Unterstützerzertifikat zu verfügen.
+Diese Art von Schlüssel erfordert, dass Sie über ein bereits bestehendes gültiges Unterstützerzertifikat verfügen.
+Bitte geben Sie zuerst Ihr aktuelles Zertifikat ein und wenden Sie dann den Upgrade-Schlüssel an.
 .
 
-7925;txt;01
-Die Lizenz für Sandboxie wurde soeben aktiviert.
+7995;txt;01
+Sie versuchen einen Erneuerungsschlüssel zu verwenden, ohne über ein bestehendes Unterstützerzertifikat zu verfügen.
+Diese Art von Schlüssel erfordert, dass Sie über ein bereits bestehendes gültiges Unterstützerzertifikat verfügen.
+Bitte geben Sie zuerst Ihr aktuelles Zertifikat ein und wenden Sie dann den Erneuerungsschlüssel an.
 .
 
-7926;txt;01
-Das Ablaufdatum für Ihren Produktschlüssel ist %2.
+7996;txt;01
+Abrufen des Zertifikats vom Server fehlgeschlagen.
+%1
 .
 
-7927;txt;01
-Ihr Produktschlüssel hat kein Ablaufdatum.
+7997;txt;01
+Verbindung zum Server fehlgeschlagen. Bitte überprüfen Sie Ihre Internetverbindung.
 .
 
-#----------------------------------------------------------------------------
-
-7931;txt;01
-Die Registrierung Ihrer Kopie von Sandboxie ist mit einem veralteten Registrierungsschlüssel erfolgt.
+7998;txt;01
+Leere Antwort vom Server.
 .
 
-7932;txt;01
-Bitte erlauben Sie dem Lizenzmanager sich mit dem Lizenzserver zu verbinden, um Ihren alten Registrierungsschlüssel in einen neuen Produktschlüssel umzuwandeln. Dieser Vorgang ist für Sie vollkommen kostenlos.
-.
-
-7933;txt;01
-Ihr Registrierungsschlüssel wird vom Lizenzserver nicht anerkannt.
-.
-
-7934;txt;01
-Wenn dies ein legaler Registrierungsschlüssel ist, den Sie gekauft, geschenkt bekommen oder bei einer Promoaktion erhalten haben, dann senden Sie bitte eine E-Mail an:
-.
-
-7935;txt;01
-Ihr neuer Produktschlüssel ist:
-.
-
-7936;txt;01
-Bitte sichern Sie diesen Produktschlüssel für eine spätere Verwendung an einem geeigneten Ort. Mit der Schaltfläche unten können Sie Ihren Produktschlüssel kopieren, um ihn in ein Dokument zu speichern und auszudrucken.
-.
-
-7937;txt;01
-Registrierungsschlüssel in Produktschlüssel &umwandeln
-.
-
-#----------------------------------------------------------------------------
-
-7941;txt;01
-Die Sandboxie-Registrierung wird durch einen Drittanbieter durchgeführt. Klicken Sie auf den folgenden Link, um den Registrierungsprozess zu starten.
-.
-
-7942;txt;01
-Zur Aktivierung Ihrer Sandboxie Lizenz bitte den Produktschlüssel von Ihrem Zahlungsbeleg eingeben und dann bestätigen, um die Lizenz zu aktivieren.
-.
-
-7943;txt;01
-Möchten Sie jetzt einen neuen Produktschlüssel eingeben?
-.
-
-7944;txt;01
-&Lizenz aktivieren
-.
-
-7945;txt;01
-Ihre Kopie von Sandboxie ist nun registriert.
-.
-
-7946;txt;01
-Vielen Dank für Ihre Unterstützung!
-.
-
-#----------------------------------------------------------------------------
-
-7951;txt;01
-Möchten Sie jetzt die Lizenz aktivieren?
-.
-
-7952;txt;01
-Bitte besuchen Sie die Sandboxie Webseite über den Link unten, um einen Produktschlüssel zu bestellen.
-.
-
-7961;txt;01
-Lizenz&informationen löschen
-.
-
-7962;txt;01
-Möchten Sie die Lizenzinformationen wirklich aus Sandboxie löschen?
-
-Sie können Ihre Lizenz jederzeit durch die Eingabe eines Produktschlüssels aktivieren.
-.
-
-#----------------------------------------------------------------------------
-
-7971;txt;01
-Dies ist kein gültiger Produktschlüssel.
-.
-
-7972;txt;01
-Dies ist kein gültiger Systemcode.
-.
-
-7973;txt;01
-Dies ist kein gültiger Aktivierungsschlüssel. [%2]
-.
-
-7974;txt;01
-Ungültige Antwort vom Lizenzserver.
-.
-
-7975;txt;01
-Produktaktivierung gescheitert:
-.
-
-7976;txt;01
-Möchten Sie es noch einmal versuchen?
-.
-
-7977;txt;01
-Wenn Sie Sandboxie bei einem Computer ohne Internetzugang aktivieren möchten,
-dann lesen Sie bitte im 'Sandboxie Licensing FAQ' die Informationen zur 'Offline Activation'.
-.
-
-7978;txt;01
-Aktuelles Datum (%2) stimmt mit dem Datum des Lizenzservers (%3) nicht überein.
-.
-
-7982;txt;01
-Der Lizenzserver hat für das Scheitern der Aktivierung keine Gründe angegeben.
-.
-
-7983;txt;01
-Der Produktschlüssel wurde vom Lizenzserver nicht erkannt.
-.
-
-7984;txt;01
-Der Produktschlüssel kann nur bis zu seinem Ablaufdatum %2 verwendet werden.
-.
-
-7985;txt;01
-Der Produktschlüssel wurde auf zu vielen Computern aktiviert.
-.
-
-7986;txt;01
-Der Produktschlüssel wurde annulliert, weil er im Internet veröffentlicht wurde.
-.
-
-7987;txt;01
-Der Produktschlüssel wurde annulliert, weil der Kaufpreis rückerstattet wurde.
+7999;txt;01
+Unbekannter Serverfehler.
 .
 
 #----------------------------------------------------------------------------
@@ -3614,6 +3643,10 @@ JA wählen, um die Sandboxie.ini Datei mit den Einstellungen zu behalten.
 NEIN wählen, um die Sandboxie.ini Datei mit den Einstellungen zu löschen.
 .
 
+8055;ins;01
+Es ist ein Online-Update der Templates.ini und/oder der Übersetzungen für diese Version von Sandboxie verfügbar, möchten Sie es installieren?
+.
+
 #----------------------------------------------------------------------------
 # KmdUtil
 #----------------------------------------------------------------------------
@@ -3650,3 +3683,4 @@ Dies ist der dritte und letzte Versuch.
 Folgende Programme müssen vor dem Fortsetzen der Installation geschlossen werden.
 Mit OK die Programme schließen und fortsetzen. Mit Abbrechen die Installation beenden.
 .
+

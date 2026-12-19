@@ -1,5 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
+ * Copyright 2021-2023 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -20,12 +21,15 @@
 //---------------------------------------------------------------------------
 
 
+#define NOGDI
 #include "dll.h"
 #include "obj.h"
+#include "handle.h"
 #include "core/svc/FileWire.h"
 #include "core/drv/api_defs.h"
 #include <stdio.h>
-
+#include "debug.h"
+#include "common/str_util.h"
 
 //---------------------------------------------------------------------------
 // Defines
@@ -58,7 +62,7 @@
 //---------------------------------------------------------------------------
 
 
-static NTSTATUS Key_GetName(
+SBIEDLL_EXPORT NTSTATUS Key_GetName(
     HANDLE RootDirectory, UNICODE_STRING *ObjectName,
     WCHAR **OutTruePath, WCHAR **OutCopyPath, BOOLEAN *OutIsBoxedPath);
 
@@ -78,16 +82,30 @@ static NTSTATUS Key_NtOpenKey(
     ACCESS_MASK DesiredAccess,
     OBJECT_ATTRIBUTES *ObjectAttributes);
 
+static NTSTATUS Key_NtOpenKeyTransacted(
+    HANDLE *KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    HANDLE TransactionHandle);
+
 static NTSTATUS Key_NtOpenKeyImpl(
     HANDLE *KeyHandle,
     ACCESS_MASK DesiredAccess,
-    OBJECT_ATTRIBUTES *ObjectAttributes);
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    HANDLE TransactionHandle);
 
 static NTSTATUS Key_NtOpenKeyEx(
     HANDLE *KeyHandle,
     ACCESS_MASK DesiredAccess,
     OBJECT_ATTRIBUTES *ObjectAttributes,
     ULONG OpenOptions);
+
+static NTSTATUS Key_NtOpenKeyTransactedEx(
+    HANDLE *KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    ULONG OpenOptions,
+    HANDLE TransactionHandle);
 
 static NTSTATUS Key_NtCreateKey(
     HANDLE *KeyHandle,
@@ -98,6 +116,16 @@ static NTSTATUS Key_NtCreateKey(
     ULONG CreateOptions,
     ULONG *Disposition);
 
+static NTSTATUS Key_NtCreateKeyTransacted(
+    PHANDLE KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    ULONG TitleIndex,
+    PUNICODE_STRING Class,
+    ULONG CreateOptions,
+    HANDLE TransactionHandle,
+    PULONG Disposition);
+
 static NTSTATUS Key_NtCreateKeyImpl(
     HANDLE *KeyHandle,
     ACCESS_MASK DesiredAccess,
@@ -105,7 +133,8 @@ static NTSTATUS Key_NtCreateKeyImpl(
     ULONG TitleIndex,
     UNICODE_STRING *Class,
     ULONG CreateOptions,
-    ULONG *Disposition);
+    ULONG *Disposition,
+    HANDLE TransactionHandle);
 
 static NTSTATUS Key_CreatePath(
     OBJECT_ATTRIBUTES *objattrs, PSECURITY_DESCRIPTOR *sd);
@@ -245,34 +274,61 @@ static NTSTATUS Key_NtNotifyChangeMultipleKeys(
 static NTSTATUS Key_NtRenameKey(
     HANDLE KeyHandle, UNICODE_STRING *ReplacementName);
 
+
 static NTSTATUS Key_NtSaveKey(
     HANDLE KeyHandle, HANDLE FileHandle);
+
+static NTSTATUS Key_NtSaveKeyEx(
+    HANDLE KeyHandle, HANDLE FileHandle, ULONG Flags);
 
 static NTSTATUS Key_NtLoadKey(
     OBJECT_ATTRIBUTES *TargetObjectAttributes,
     OBJECT_ATTRIBUTES *SourceObjectAttributes);
+
+static NTSTATUS Key_NtLoadKey2(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes, ULONG Flags);
+
+static NTSTATUS Key_NtLoadKey3(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes, ULONG Flags,
+    PVOID LoadArguments, ULONG LoadArgumentCount, ACCESS_MASK DesiredAccess, HANDLE KeyHandle, ULONG Unknown);
+
+static NTSTATUS Key_NtLoadKeyEx(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes, ULONG Flags,
+    HANDLE TrustClassKey, PVOID Reserved, PVOID ObjectContext, PVOID CallbackReserved, PIO_STATUS_BLOCK IoStatusBlock);
+
 
 NTSTATUS File_NtCloseImpl(HANDLE FileHandle);
 
 //---------------------------------------------------------------------------
 
 
-P_NtOpenKey                         __sys_NtOpenKey                 = NULL;
+       P_NtOpenKey                  __sys_NtOpenKey                 = NULL;
+static P_NtOpenKeyTransacted        __sys_NtOpenKeyTransacted       = NULL;
 static P_NtOpenKeyEx                __sys_NtOpenKeyEx               = NULL;
+static P_NtOpenKeyTransactedEx      __sys_NtOpenKeyTransactedEx     = NULL;
 static P_NtCreateKey                __sys_NtCreateKey               = NULL;
+static P_NtCreateKeyTransacted      __sys_NtCreateKeyTransacted     = NULL;
 static P_NtDeleteKey                __sys_NtDeleteKey               = NULL;
 static P_NtDeleteValueKey           __sys_NtDeleteValueKey          = NULL;
 static P_NtSetValueKey              __sys_NtSetValueKey             = NULL;
 static P_NtQueryKey                 __sys_NtQueryKey                = NULL;
 static P_NtEnumerateKey             __sys_NtEnumerateKey            = NULL;
 static P_NtQueryValueKey            __sys_NtQueryValueKey           = NULL;
-static P_NtEnumerateValueKey        __sys_NtEnumerateValueKey       = NULL;
+       P_NtEnumerateValueKey        __sys_NtEnumerateValueKey       = NULL;
 static P_NtQueryMultipleValueKey    __sys_NtQueryMultipleValueKey   = NULL;
 static P_NtNotifyChangeKey          __sys_NtNotifyChangeKey         = NULL;
 static P_NtNotifyChangeMultipleKeys __sys_NtNotifyChangeMultipleKeys= NULL;
 static P_NtRenameKey                __sys_NtRenameKey               = NULL;
+
 static P_NtSaveKey                  __sys_NtSaveKey                 = NULL;
+static P_NtSaveKeyEx                __sys_NtSaveKeyEx               = NULL;
 static P_NtLoadKey                  __sys_NtLoadKey                 = NULL;
+static P_NtLoadKey2                 __sys_NtLoadKey2                = NULL;
+static P_NtLoadKey3                 __sys_NtLoadKey3                = NULL;
+static P_NtLoadKeyEx                __sys_NtLoadKeyEx               = NULL;
 
 
 //---------------------------------------------------------------------------
@@ -300,6 +356,11 @@ static const ULONG Key_ClickToRunLen_v16 = 63;
 
 
 static const WCHAR *Key_Wow6432Node = L"\\Wow6432Node\\";
+
+
+static BOOLEAN Key_UseObjectNames = FALSE;
+
+BOOLEAN Key_Delete_v2 = FALSE;
 
 //---------------------------------------------------------------------------
 // Debug Prints
@@ -333,6 +394,7 @@ static const WCHAR *Key_Wow6432Node = L"\\Wow6432Node\\";
 //---------------------------------------------------------------------------
 
 
+#include "key_del.c"
 #include "key_merge.c"
 #include "key_util.c"
 
@@ -344,12 +406,13 @@ static const WCHAR *Key_Wow6432Node = L"\\Wow6432Node\\";
 
 _FX BOOLEAN Key_Init(void)
 {
-    void *NtRenameKey;
-    void *NtOpenKeyEx;
+    HMODULE module = Dll_Ntdll;
 
     InitializeCriticalSection(&Key_Handles_CritSec);
 
     SbieDll_MatchPath(L'k', (const WCHAR *)-1);
+
+    Key_UseObjectNames = SbieApi_QueryConfBool(NULL, L"UseObjectNameForKeys", FALSE);
 
     List_Init(&Key_Handles);
     List_Init(&Key_MergeCacheList);
@@ -383,22 +446,52 @@ _FX BOOLEAN Key_Init(void)
     SBIEDLL_HOOK(Key_,NtQueryMultipleValueKey);
     SBIEDLL_HOOK(Key_,NtNotifyChangeKey);
     SBIEDLL_HOOK(Key_,NtNotifyChangeMultipleKeys);
-    SBIEDLL_HOOK(Key_,NtSaveKey);
-    SBIEDLL_HOOK(Key_,NtLoadKey);
 
-    Dll_OsBuild = 2000;                 // Windows 2000
-
-    NtRenameKey = GetProcAddress(Dll_Ntdll, "NtRenameKey");
-    if (NtRenameKey) {
+    void* NtRenameKey = GetProcAddress(Dll_Ntdll, "NtRenameKey");
+    if (NtRenameKey) { // Windows XP
         SBIEDLL_HOOK(Key_,NtRenameKey);
     }
 
-    NtOpenKeyEx = GetProcAddress(Dll_Ntdll, "NtOpenKeyEx");
-    if (NtOpenKeyEx) {
+    void* NtOpenKeyEx = GetProcAddress(Dll_Ntdll, "NtOpenKeyEx");
+    if (NtOpenKeyEx) { // windows server 2008 R2
         SBIEDLL_HOOK(Key_, NtOpenKeyEx);
     }
 
-    Dll_OsBuild = GET_PEB_IMAGE_BUILD;
+    void* NtOpenKeyTransacted = GetProcAddress(Dll_Ntdll, "NtOpenKeyTransacted");
+    if (NtOpenKeyTransacted) { // Windows vista
+        SBIEDLL_HOOK(Key_, NtOpenKeyTransacted);
+    }
+
+    void* NtOpenKeyTransactedEx = GetProcAddress(Dll_Ntdll, "NtOpenKeyTransactedEx");
+    if (NtOpenKeyTransactedEx) { // windows server 2008 R2
+        SBIEDLL_HOOK(Key_, NtOpenKeyTransactedEx);
+    }
+
+    void* NtCreateKeyTransacted = GetProcAddress(Dll_Ntdll, "NtCreateKeyTransacted");
+    if (NtCreateKeyTransacted) { // Windows vista
+        SBIEDLL_HOOK(Key_, NtCreateKeyTransacted);
+    }
+    
+    SBIEDLL_HOOK(Key_, NtSaveKey);
+    
+    void* NtSaveKeyEx = GetProcAddress(Dll_Ntdll, "NtSaveKeyEx");
+    if (NtSaveKeyEx) { // Windows XP
+        SBIEDLL_HOOK(Key_,NtSaveKeyEx);
+    }
+
+    SBIEDLL_HOOK(Key_, NtLoadKey);
+    SBIEDLL_HOOK(Key_, NtLoadKey2);
+
+    void* NtLoadKey3 = GetProcAddress(Dll_Ntdll, "NtLoadKey3");
+    if (NtLoadKey3) { // Windows 10 2004
+        SBIEDLL_HOOK(Key_,NtLoadKey3);
+    }
+
+    void* NtLoadKeyEx = GetProcAddress(Dll_Ntdll, "NtLoadKeyEx");
+    if (NtLoadKeyEx) { // Windows Server 2003 
+        SBIEDLL_HOOK(Key_,NtLoadKeyEx);
+    }
+    
     return TRUE;
 }
 
@@ -426,6 +519,7 @@ _FX NTSTATUS Key_GetName(
     ULONG length;
     WCHAR *name;
     ULONG objname_len;
+    BOOLEAN is_boxed_path;
 
     *OutTruePath = NULL;
     *OutCopyPath = NULL;
@@ -448,23 +542,55 @@ _FX NTSTATUS Key_GetName(
         name = Dll_GetTlsNameBuffer(
                         TlsData, TRUE_NAME_BUFFER, length + objname_len);
 
-        status = Obj_GetObjectName(RootDirectory, name, &length);
-
-        if (status == STATUS_BUFFER_OVERFLOW || status == STATUS_BUFFER_TOO_SMALL || status == STATUS_INFO_LENGTH_MISMATCH) {
-
-            name = Dll_GetTlsNameBuffer(
-                        TlsData, TRUE_NAME_BUFFER, length + objname_len);
+        if (Key_UseObjectNames)
+        {
+            //
+            // Note: some keys like L"\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Perflib\\007"
+            // do not return valid results when querying using NtQueryKey and returns a STATUS_INVALID_HANDLE
+            // using Obj_GetObjectName seems to break SBIE on Windows 10 1803, strangely on W7 it is fine
+            // hence this alternative access mode is made optional
+            //
 
             status = Obj_GetObjectName(RootDirectory, name, &length);
+
+            if (status == STATUS_BUFFER_OVERFLOW || status == STATUS_BUFFER_TOO_SMALL || status == STATUS_INFO_LENGTH_MISMATCH) {
+
+                name = Dll_GetTlsNameBuffer(
+                    TlsData, TRUE_NAME_BUFFER, length + objname_len);
+
+                status = Obj_GetObjectName(RootDirectory, name, &length);
+            }
+
+            if (!NT_SUCCESS(status))
+                return status;
+
+            *OutTruePath = ((OBJECT_NAME_INFORMATION*)name)->Name.Buffer;
+
+            name = (*OutTruePath)
+                + ((OBJECT_NAME_INFORMATION*)name)->Name.Length / sizeof(WCHAR);
         }
+        else
+        {
+            status = __sys_NtQueryKey(
+                RootDirectory, KeyNameInformation, name, length, &length);
 
-        if (! NT_SUCCESS(status))
-            return status;
+            if (status == STATUS_BUFFER_OVERFLOW || status == STATUS_BUFFER_TOO_SMALL || status == STATUS_INFO_LENGTH_MISMATCH) {
 
-        *OutTruePath = ((OBJECT_NAME_INFORMATION *)name)->Name.Buffer;
+                name = Dll_GetTlsNameBuffer(
+                            TlsData, TRUE_NAME_BUFFER, length + objname_len);
 
-        name = (*OutTruePath)
-             + ((OBJECT_NAME_INFORMATION *)name)->Name.Length / sizeof(WCHAR);
+                status = __sys_NtQueryKey(
+                    RootDirectory, KeyNameInformation, name, length, &length);
+            }
+
+            if (! NT_SUCCESS(status))
+                return status;
+
+            *OutTruePath = ((KEY_NAME_INFORMATION *)name)->Name;
+
+            name = (*OutTruePath)
+                 + ((KEY_NAME_INFORMATION *)name)->NameLength / sizeof(WCHAR);
+        }
 
         if (objname_len) {
 
@@ -548,6 +674,8 @@ _FX NTSTATUS Key_GetName(
     // and restore the "\REGISTRY" prefix that would have been lost.
     //
 
+    is_boxed_path = FALSE;
+
 check_sandbox_prefix:
 
     if (length >= Dll_BoxKeyPathLen &&
@@ -559,6 +687,7 @@ check_sandbox_prefix:
         length -= Dll_BoxKeyPathLen - Key_RegistryLen;
         if (OutIsBoxedPath)
             *OutIsBoxedPath = TRUE;
+        is_boxed_path = TRUE;
 
         goto check_sandbox_prefix;
     }
@@ -610,6 +739,33 @@ check_sandbox_prefix:
 
         if (_wcsnicmp(*OutTruePath, _bfe, wcslen(_bfe)) == 0)
             return STATUS_OBJECT_NAME_NOT_FOUND;
+    }
+
+    //
+    // if this is a unboxed path, and we opened it by object,
+    // check path relocation and update true path accordingly.
+    //
+
+    if (!is_boxed_path && RootDirectory) {
+      
+        name = Handle_GetRelocationPath(RootDirectory, objname_len);
+        if (name) {
+
+            *OutTruePath = name;
+
+            name = (*OutTruePath) + wcslen(*OutTruePath);
+
+            if (objname_len) {
+
+                *name = L'\\';
+                ++name;
+                memcpy(name, ObjectName->Buffer, objname_len);
+
+                name += objname_len / sizeof(WCHAR);
+            }
+
+            *name = L'\0';
+        }
     }
 
     //
@@ -715,11 +871,13 @@ check_sandbox_prefix:
 _FX NTSTATUS Key_FixNameWow64(
     ACCESS_MASK DesiredAccess, WCHAR **OutTruePath, WCHAR **OutCopyPath)
 {
+#ifndef _WIN64
     NTSTATUS status;
     OBJECT_ATTRIBUTES objattrs;
     UNICODE_STRING objname;
     HANDLE handle;
     WCHAR *TruePath, *BackslashPtr, *NewPtr;
+#endif 
 
     //
     // WOW64 Registry Redirector.  in case that either of these is true:
@@ -731,12 +889,20 @@ _FX NTSTATUS Key_FixNameWow64(
     // and then reconstruct the output TruePath and CopyPath
     //
 
+#ifndef _WIN64
     if (! Dll_IsWow64) {        // caller is 64-bit process
-
+#endif
         if (! (DesiredAccess & KEY_WOW64_32KEY))
             return STATUS_SUCCESS;
 
+        // ToDo: ???
+        // NoSysCallHooks BEGIN
+        //if(Dll_CompartmentMode || SbieApi_QueryConfBool(NULL, L"NoSysCallHooks", FALSE))
+        //    return STATUS_SUCCESS;
+        // NoSysCallHooks END
+
         return Key_FixNameWow64_2(OutTruePath, OutCopyPath);
+#ifndef _WIN64
     }
 
     if (DesiredAccess & KEY_WOW64_64KEY)
@@ -832,6 +998,7 @@ _FX NTSTATUS Key_FixNameWow64(
     }
 
     return status;
+#endif
 }
 
 
@@ -909,11 +1076,11 @@ _FX NTSTATUS Key_FixNameWow64_2(WCHAR **OutTruePath, WCHAR **OutCopyPath)
 _FX BOOLEAN Key_FixNameWow64_3(WCHAR **OutPath)
 {
     WCHAR *ptr1, *ptr2;
-    ptr1 = wcsstr(*OutPath, Key_Wow6432Node);
+    ptr1 = wcsistr(*OutPath, Key_Wow6432Node);
     if (! ptr1)
         return FALSE;
     ptr2 = ptr1 + 12;
-    if (wcsncmp(ptr2, Key_Wow6432Node, 12) != 0)
+    if (_wcsnicmp(ptr2, Key_Wow6432Node, 12) != 0)
         return FALSE;
     ptr1 = ptr2 + 12;
     wmemmove(ptr2, ptr1, wcslen(ptr1) + 1);
@@ -941,7 +1108,7 @@ _FX ACCESS_MASK Key_GetWow64Flag(
         if (Dll_OsBuild >= 7600)
             DesiredAccess |= KEY_WOW64_64KEY;
 
-        else if (wcsstr(TruePath, Key_Wow6432Node))
+        else if (wcsistr(TruePath, Key_Wow6432Node))
             DesiredAccess |= KEY_WOW64_32KEY;
 
         else
@@ -962,7 +1129,26 @@ _FX NTSTATUS Key_NtOpenKey(
     ACCESS_MASK DesiredAccess,
     OBJECT_ATTRIBUTES *ObjectAttributes)
 {
-    NTSTATUS status =  Key_NtOpenKeyImpl(KeyHandle, DesiredAccess, ObjectAttributes);
+    NTSTATUS status =  Key_NtOpenKeyImpl(KeyHandle, DesiredAccess, ObjectAttributes, NULL);
+
+    status = StopTailCallOptimization(status);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtOpenKeyTransacted
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtOpenKeyTransacted(
+    HANDLE *KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    HANDLE TransactionHandle)
+{
+    NTSTATUS status =  Key_NtOpenKeyImpl(KeyHandle, DesiredAccess, ObjectAttributes, TransactionHandle);
 
     status = StopTailCallOptimization(status);
 
@@ -977,7 +1163,8 @@ _FX NTSTATUS Key_NtOpenKey(
 _FX NTSTATUS Key_NtOpenKeyImpl(
     HANDLE *KeyHandle,
     ACCESS_MASK DesiredAccess,
-    OBJECT_ATTRIBUTES *ObjectAttributes)
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    HANDLE TransactionHandle)
 {
     //
     // use Key_NtCreateKey here so if anybody else intercepts
@@ -985,7 +1172,7 @@ _FX NTSTATUS Key_NtOpenKeyImpl(
     //
 
     NTSTATUS status = Key_NtCreateKeyImpl(
-        KeyHandle, DesiredAccess, ObjectAttributes, 0, NULL, tzuk, NULL);
+        KeyHandle, DesiredAccess, ObjectAttributes, 0, NULL, tzuk, NULL, TransactionHandle);
     return status;
 }
 
@@ -1010,7 +1197,36 @@ _FX NTSTATUS Key_NtOpenKeyEx(
     }*/
 
     status = Key_NtCreateKeyImpl(
-        KeyHandle, DesiredAccess, ObjectAttributes, 0, NULL, tzuk, NULL);
+        KeyHandle, DesiredAccess, ObjectAttributes, 0, NULL, tzuk, NULL, NULL);
+
+    status = StopTailCallOptimization(status);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtOpenKeyTransactedEx
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtOpenKeyTransactedEx(
+    HANDLE *KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    ULONG OpenOptions,
+    HANDLE TransactionHandle)
+{
+    NTSTATUS status;
+
+    OpenOptions &= ~REG_OPTION_BACKUP_RESTORE;
+    /*if (OpenOptions) {
+        // probably REG_OPTION_OPEN_LINK
+        SbieApi_Log(2205, L"NtOpenKeyEx (%08X)", OpenOptions);
+    }*/
+
+    status = Key_NtCreateKeyImpl(
+        KeyHandle, DesiredAccess, ObjectAttributes, 0, NULL, tzuk, NULL, TransactionHandle);
 
     status = StopTailCallOptimization(status);
 
@@ -1038,7 +1254,38 @@ _FX NTSTATUS Key_NtCreateKey(
                                             TitleIndex,
                                             Class,
                                             CreateOptions,
-                                            Disposition);
+                                            Disposition,
+                                            NULL);
+
+    status = StopTailCallOptimization(status);
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtCreateKeyTransacted
+//---------------------------------------------------------------------------
+
+
+NTSTATUS Key_NtCreateKeyTransacted(
+    PHANDLE KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    ULONG TitleIndex,
+    PUNICODE_STRING Class,
+    ULONG CreateOptions,
+    HANDLE TransactionHandle,
+    PULONG Disposition)
+{
+    NTSTATUS status =  Key_NtCreateKeyImpl( KeyHandle,
+                                            DesiredAccess,
+                                            ObjectAttributes,
+                                            TitleIndex,
+                                            Class,
+                                            CreateOptions,
+                                            Disposition,
+                                            TransactionHandle);
 
     status = StopTailCallOptimization(status);
 
@@ -1051,7 +1298,10 @@ _FX NTSTATUS Key_NtCreateKey(
 //---------------------------------------------------------------------------
 
 
-_FX NTSTATUS Key_NtCreateKeyImpl(
+#ifdef WITH_DEBUG_
+static P_NtCreateKey               __sys_NtCreateKey_ = NULL;
+
+_FX NTSTATUS Key_MyCreateKey(
     HANDLE *KeyHandle,
     ACCESS_MASK DesiredAccess,
     OBJECT_ATTRIBUTES *ObjectAttributes,
@@ -1059,6 +1309,39 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
     UNICODE_STRING *Class,
     ULONG CreateOptions,
     ULONG *Disposition)
+{
+    ULONG Disposition_ = 0;
+
+    if (!Disposition)
+        Disposition = &Disposition_;
+
+    NTSTATUS status = __sys_NtCreateKey_(
+        KeyHandle, DesiredAccess, ObjectAttributes, TitleIndex,
+        Class, CreateOptions, Disposition);
+
+    if (*Disposition == REG_CREATED_NEW_KEY) {
+       while (! IsDebuggerPresent()) { OutputDebugString(L"BREAK\n"); Sleep(500); }
+          __debugbreak();
+    }
+
+    //if (NT_SUCCESS(status)) DbgPrint("%p: %p\r\n", _ReturnAddress(), *KeyHandle);
+
+    status = StopTailCallOptimization(status);
+
+    return status;
+}
+#endif
+
+
+_FX NTSTATUS Key_NtCreateKeyImpl(
+    HANDLE *KeyHandle,
+    ACCESS_MASK DesiredAccess,
+    OBJECT_ATTRIBUTES *ObjectAttributes,
+    ULONG TitleIndex,
+    UNICODE_STRING *Class,
+    ULONG CreateOptions,
+    ULONG *Disposition,
+    HANDLE TransactionHandle)
 {
     ULONG LastError;
     THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
@@ -1074,7 +1357,22 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
     ULONG mp_flags;
     BOOLEAN CopyPathCreated;
     BOOLEAN TruePathExists;
+    ACCESS_MASK ResultWow64Flags;
     PSECURITY_DESCRIPTOR *OverrideSecurityDescriptor;
+    ULONG TruePathFlags;
+    WCHAR* OriginalPath;
+    BOOLEAN TrueOpened;
+
+#ifdef WITH_DEBUG_
+    if (__sys_NtCreateKey_ == NULL)
+    {
+        __sys_NtCreateKey_ = __sys_NtCreateKey;
+        __sys_NtCreateKey = Key_MyCreateKey;
+    }
+#endif
+
+#define __sys_NtCreateKeyX(kh, da, oa, ti, c, co, d) (TransactionHandle ? __sys_NtCreateKeyTransacted(kh, da, oa, ti, c, co, TransactionHandle, d) : __sys_NtCreateKey(kh, da, oa, ti, c, co, d))
+#define __sys_NtOpenKeyX(kh, da, oa) (TransactionHandle ? __sys_NtOpenKeyTransacted(kh, da, oa, TransactionHandle) : __sys_NtOpenKey(kh, da, oa))
 
     //
     // if this is a recursive invocation of NtCreateKey,
@@ -1085,12 +1383,12 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 
         if (CreateOptions == tzuk) {
 
-            return __sys_NtOpenKey(
+            return __sys_NtOpenKeyX(
                 KeyHandle, DesiredAccess, ObjectAttributes);
 
         } else {
 
-            return __sys_NtCreateKey(
+            return __sys_NtCreateKeyX(
                 KeyHandle, DesiredAccess, ObjectAttributes,
                 TitleIndex, Class, CreateOptions, Disposition);
         }
@@ -1102,6 +1400,15 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 
     CopyPathCreated = FALSE;
     TruePathExists = FALSE;
+    ResultWow64Flags = DesiredAccess & (KEY_WOW64_32KEY | KEY_WOW64_64KEY);
+    OriginalPath = NULL;
+    TrueOpened = FALSE;
+
+    if (Dll_IsWin64 && ObjectAttributes && ObjectAttributes->RootDirectory && !ResultWow64Flags) {
+        ResultWow64Flags = Handle_GetKeyWow64Flags(ObjectAttributes->RootDirectory);
+        if (ResultWow64Flags)
+            DesiredAccess |= ResultWow64Flags;
+    }
 
     TlsData->key_NtCreateKey_lock = TRUE;
 
@@ -1152,34 +1459,52 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 #define KEY_READ_WOW64  (KEY_READ |     \
             (DesiredAccess & (KEY_WOW64_32KEY | KEY_WOW64_64KEY)))
 
+        //
+        // Application specific hives are loaded under \REGISTRY\A\ and can not be enumerated, or opened by name.
+        // MSDN: All operations on hives loaded by RegLoadAppKey have to be performed relative to the handle returned.
+        // So it is not possible to use TruePath but we can use the original handle relative ObjectAttributes here instead.
+        //
+
+        BOOLEAN IsAKey = _wcsnicmp(TruePath, L"\\REGISTRY\\A\\", 12) == 0;
+
         RtlInitUnicodeString(&objname, TruePath);
         objattrs.SecurityDescriptor = ObjectAttributes->SecurityDescriptor;
 
         if (CreateOptions == tzuk) {
 
-            status = __sys_NtOpenKey(KeyHandle, DesiredAccess, &objattrs);
+            if(IsAKey)
+                status = __sys_NtOpenKeyX(KeyHandle, DesiredAccess, ObjectAttributes);
+            else
+                status = __sys_NtOpenKeyX(KeyHandle, DesiredAccess, &objattrs);
 
             if (status == STATUS_ACCESS_DENIED &&
                     DesiredAccess == MAXIMUM_ALLOWED) {
 
-                status = __sys_NtOpenKey(
+                status = __sys_NtOpenKeyX(
                                     KeyHandle, KEY_READ_WOW64, &objattrs);
             }
 
         } else {
 
-            status = __sys_NtCreateKey(
-                KeyHandle, DesiredAccess, &objattrs,
-                TitleIndex, Class, CreateOptions, Disposition);
+            if(IsAKey)
+                status = __sys_NtCreateKeyX(
+                    KeyHandle, DesiredAccess, ObjectAttributes,
+                    TitleIndex, Class, CreateOptions, Disposition);
+            else
+                status = __sys_NtCreateKeyX(
+                    KeyHandle, DesiredAccess, &objattrs,
+                    TitleIndex, Class, CreateOptions, Disposition);
 
             if (status == STATUS_ACCESS_DENIED &&
                     DesiredAccess == MAXIMUM_ALLOWED) {
 
-                status = __sys_NtCreateKey(
+                status = __sys_NtCreateKeyX(
                     KeyHandle, KEY_READ_WOW64, &objattrs,
                     TitleIndex, Class, CreateOptions, Disposition);
             }
         }
+
+        if (NT_SUCCESS(status)) TrueOpened = TRUE;
 
         __leave;
 
@@ -1203,14 +1528,18 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
             if (!NT_SUCCESS(status))
                 __leave;
 
+#ifndef _WIN64
             if (Dll_IsWow64)
                 OriginalDesiredAccess = DesiredAccess;
+#endif
 
             DesiredAccess &= ~(KEY_WOW64_32KEY | KEY_WOW64_64KEY);
         }
     }
 
     Wow64KeyReadAccess = Key_GetWow64Flag(TruePath, KEY_READ);
+
+    RtlInitUnicodeString(&objname, CopyPath);
 
     //
     // first we try to create or open CopyPath with whatever DesiredAccess
@@ -1219,8 +1548,7 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
     // we also check that the parent of the key is not marked deleted.
     //
 
-    RtlInitUnicodeString(&objname, CopyPath);
-
+    if (!Key_Delete_v2)
     if (Key_CheckDeletedParent(CopyPath)) {
 
         //
@@ -1241,14 +1569,14 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 
     if (CreateOptions == tzuk) {
 
-        status = __sys_NtOpenKey(
+        status = __sys_NtOpenKeyX(
             KeyHandle, DesiredAccess | KEY_READ, &objattrs);
 
     } else {
 
         CreateOptions &= ~REG_OPTION_BACKUP_RESTORE;
 
-        status = __sys_NtCreateKey(
+        status = __sys_NtCreateKeyX(
             KeyHandle, DesiredAccess | KEY_READ, &objattrs,
             TitleIndex, Class, CreateOptions, Disposition);
 
@@ -1273,12 +1601,12 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 
             if (CreateOptions == tzuk) {
 
-                status2 = __sys_NtOpenKey(
+                status2 = __sys_NtOpenKeyX(
                     KeyHandle, DesiredAccess | KEY_READ, &objattrs);
 
             } else {
 
-                status2 = __sys_NtCreateKey(
+                status2 = __sys_NtCreateKeyX(
                     KeyHandle, DesiredAccess | KEY_READ, &objattrs,
                     TitleIndex, Class, CreateOptions, Disposition);
 
@@ -1306,9 +1634,13 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 
     if (NT_SUCCESS(status)) {
 
-        BOOLEAN KeyDeleted = Key_CheckDeletedKey(*KeyHandle);
+        BOOLEAN KeyDeleted = FALSE;
 
-        if (KeyDeleted) {
+        if (Key_Delete_v2)
+            KeyDeleted = CopyPathCreated; // Key_IsDeleted_v2(TruePath) ? TRUE : FALSE;
+        else if (Key_CheckDeletedKey(*KeyHandle)) {
+
+            KeyDeleted = TRUE;
 
             if (CreateOptions == tzuk) {
 
@@ -1346,7 +1678,7 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
                 HANDLE handle;
 
                 RtlInitUnicodeString(&objname, TruePath);
-                status = __sys_NtOpenKey(
+                status = __sys_NtOpenKeyX(
                                     &handle, Wow64KeyReadAccess, &objattrs);
 
                 if (NT_SUCCESS(status)) {
@@ -1372,6 +1704,28 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
 
         __leave;
     }
+
+    //
+    // Check true path relocation
+    //
+
+    TruePathFlags = 0;
+
+    if (Key_Delete_v2) {
+
+        WCHAR* OldTruePath = Key_ResolveTruePath(TruePath, &TruePathFlags);
+        if (OldTruePath) {
+            OriginalPath = TruePath;
+            TruePath = OldTruePath;
+        }
+
+        // if key marked as deleted don't even try opening true path
+        if (KEY_PATH_DELETED(TruePathFlags) && CreateOptions == tzuk) { 
+            status = STATUS_OBJECT_NAME_NOT_FOUND;
+            __leave;
+        }
+    }
+
 
     //
     // if we're successful, or we got any of the three status codes
@@ -1415,10 +1769,12 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
         // otherwise not write-only, so do normal NtOpenKey
         //
 
-        status = __sys_NtOpenKey(KeyHandle, Wow64KeyReadAccess, &objattrs);
+        status = __sys_NtOpenKeyX(KeyHandle, Wow64KeyReadAccess, &objattrs);
     }
 
     if (NT_SUCCESS(status)) {
+
+        TrueOpened = TRUE;
 
         //
         // if the TruePath key exists, and caller is asking for
@@ -1431,9 +1787,13 @@ _FX NTSTATUS Key_NtCreateKeyImpl(
         // the reason is that if NtSetValueKey has to re-open this key
         // for write access, it would not be able to pass the WOW64 flag
         //
+        // this special case makes IMHO no sense, wow registry redirection
+        // acts only on specific paths, and our sandboxed paths do not fall 
+        // into that category, hence they do not need KEY_WOW64_xxKEY flags!
+        //
 
-        if (OriginalDesiredAccess & (KEY_WOW64_32KEY | KEY_WOW64_64KEY))
-            goto SkipReadOnlyCheck;
+        //if (OriginalDesiredAccess & (KEY_WOW64_32KEY | KEY_WOW64_64KEY))
+        //    goto SkipReadOnlyCheck;
 
         if (((DesiredAccess & ~MAXIMUM_ALLOWED) & KEY_DENIED_ACCESS) == 0) {
 
@@ -1481,7 +1841,7 @@ SkipReadOnlyCheck:
 
     RtlInitUnicodeString(&objname, TruePath);
 
-    status = __sys_NtOpenKey(KeyHandle, Wow64KeyReadAccess, &objattrs);
+    status = SbieApi_OpenKey(KeyHandle, TruePath);
 
     *BackslashPtr = L'\\';
 
@@ -1523,7 +1883,7 @@ SkipReadOnlyCheck:
         // as described above in more detail
         //
 
-        status = __sys_NtOpenKey(KeyHandle, DesiredAccess, &objattrs);
+        status = __sys_NtOpenKeyX(KeyHandle, DesiredAccess, &objattrs);
 
         if (NT_SUCCESS(status) && Disposition) {
 
@@ -1558,7 +1918,7 @@ SkipReadOnlyCheck:
 
         status = Key_NtCreateKeyImpl(
                     KeyHandle, DesiredAccess, ObjectAttributes,
-                    TitleIndex, Class, CreateOptions, Disposition);
+                    TitleIndex, Class, CreateOptions, Disposition, TransactionHandle);
 
         if (status == STATUS_ACCESS_DENIED && CreateOptions != tzuk) {
 
@@ -1567,8 +1927,10 @@ SkipReadOnlyCheck:
             // so try one more time using NtOpenKey
             //
 
-            status = __sys_NtOpenKey(
+            status = __sys_NtOpenKeyX(
                 KeyHandle, DesiredAccess, ObjectAttributes);
+
+            if (NT_SUCCESS(status)) TrueOpened = TRUE; // is that right?
 
             if (NT_SUCCESS(status) && Disposition)
                 *Disposition = REG_OPENED_EXISTING_KEY;
@@ -1581,7 +1943,28 @@ SkipReadOnlyCheck:
     //
 
     if (CopyPathCreated)
-        Key_DiscardMergeByPath(TruePath, TRUE);
+        Key_UpdateMergeByPath(TruePath, FALSE, TRUE);
+
+    //
+    // Relocation, if we opened a relocated location we need to 
+    // store the original true path for the Key_GetName function
+    //
+
+    if (TrueOpened && OriginalPath) {
+
+        Handle_SetRelocationPath(*KeyHandle, OriginalPath);
+    }
+
+    if (NT_SUCCESS(status) && KeyHandle && *KeyHandle && ResultWow64Flags) {
+        Handle_SetKeyWow64Flags(*KeyHandle, ResultWow64Flags);
+    }
+
+#undef __sys_NtCreateKeyX
+#undef __sys_NtOpenKeyX
+
+    //
+    // finish
+    //
 
     Dll_PopTlsNameBuffer(TlsData);
 
@@ -1609,6 +1992,34 @@ _FX NTSTATUS Key_CreatePath(
     USHORT savelength;
     USHORT savemaximumlength;
     ULONG disp;
+
+    if (Key_Delete_v2) {
+
+        THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+
+        BOOLEAN ParentDeleted = FALSE;
+        WCHAR *TruePath;
+        WCHAR *CopyPath;
+
+        Dll_PushTlsNameBuffer(TlsData);
+
+        __try {
+
+        status = Key_GetName(NULL, objattrs->ObjectName, &TruePath, &CopyPath, NULL);
+
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            status = GetExceptionCode();
+        }
+
+        if (NT_SUCCESS(status)) {
+            ParentDeleted = KEY_PARENT_DELETED(Key_IsDeleted_v2(TruePath));
+        }
+
+        Dll_PopTlsNameBuffer(TlsData);
+
+        if(ParentDeleted)
+            return STATUS_OBJECT_NAME_NOT_FOUND;
+    }
 
     //
     // first we traverse backward along the path, removing the last
@@ -1658,6 +2069,7 @@ _FX NTSTATUS Key_CreatePath(
 
         if (NT_SUCCESS(status)) {
 
+            if (!Key_Delete_v2)
             if (disp == REG_OPENED_EXISTING_KEY) {
                 if (Key_CheckDeletedKey(handle)) {
 
@@ -1999,7 +2411,7 @@ _FX NTSTATUS Key_NtDeleteKeyTreeImpl(HANDLE KeyHandle, BOOLEAN DeleteTree)
     // open the key.  this will create a copy key, if necessary
     //
 
-    status = Key_NtOpenKeyImpl(&handle, GENERIC_WRITE | KEY_READ, &objattrs);
+    status = Key_NtOpenKeyImpl(&handle, GENERIC_WRITE | KEY_READ | DELETE, &objattrs, NULL);
     if (! NT_SUCCESS(status))
         __leave;
 
@@ -2138,17 +2550,49 @@ _FX NTSTATUS Key_MarkDeletedAndClose(HANDLE KeyHandle)
     // mark key deleted by setting its last write time information
     //
 
-    kwti.LastWriteTime.HighPart = DELETE_MARK_HIGH;
-    kwti.LastWriteTime.LowPart  = DELETE_MARK_LOW;
-    status = NtSetInformationKey(
-        KeyHandle, KeyWriteTimeInformation,
-        &kwti, sizeof(KEY_WRITE_TIME_INFORMATION));
+    if (Key_Delete_v2) {
 
-    //
-    // refresh all merges
-    //
+        UNICODE_STRING objname;
+        WCHAR *TruePath;
+        WCHAR *CopyPath;
 
-    Key_DiscardMergeByHandle(TlsData, KeyHandle, TRUE);
+        Dll_PushTlsNameBuffer(TlsData);
+
+        RtlInitUnicodeString(&objname, L"");
+
+        __try {
+
+        status = Key_GetName(KeyHandle, &objname, &TruePath, &CopyPath, NULL);
+
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            status = GetExceptionCode();
+        }
+
+        if (NT_SUCCESS(status)) {
+            Key_MarkDeletedEx_v2(TruePath, NULL);
+
+            Key_UpdateMergeByPath(TruePath, TRUE, FALSE);
+        }
+
+        __sys_NtDeleteKey(KeyHandle);
+
+        Dll_PopTlsNameBuffer(TlsData);
+
+    }
+    else {
+
+        kwti.LastWriteTime.HighPart = DELETE_MARK_HIGH;
+        kwti.LastWriteTime.LowPart = DELETE_MARK_LOW;
+        status = NtSetInformationKey(
+            KeyHandle, KeyWriteTimeInformation,
+            &kwti, sizeof(KEY_WRITE_TIME_INFORMATION));
+
+        //
+        // refresh all merges
+        //
+
+        Key_UpdateMergeByHandle(TlsData, KeyHandle, TRUE);
+    }
 
     //
     // close key handle
@@ -2263,11 +2707,21 @@ _FX NTSTATUS Key_NtDeleteValueKey(
         status = GetExceptionCode();
     }
 
-    Dll_PopTlsNameBuffer(TlsData);
-
     if (NT_SUCCESS(status)) {
 
         if (PATH_IS_OPEN(mp_flags)) {
+
+            status = __sys_NtDeleteValueKey(KeyHandle, ValueName);
+
+        } else if (Key_Delete_v2) { 
+
+            RtlInitUnicodeString(&objname, CopyPath);
+
+            OBJECT_ATTRIBUTES objattrs;
+            InitializeObjectAttributes(&objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+            Key_CreatePath(&objattrs, NULL);
+
+            Key_MarkDeletedEx_v2(TruePath, ValueName->Buffer);
 
             status = __sys_NtDeleteValueKey(KeyHandle, ValueName);
 
@@ -2296,6 +2750,8 @@ _FX NTSTATUS Key_NtDeleteValueKey(
             }
         }
     }
+
+    Dll_PopTlsNameBuffer(TlsData);
 
     SetLastError(LastError);
     return status;
@@ -2387,7 +2843,7 @@ _FX NTSTATUS Key_NtSetValueKey(
     // refresh all merges
     //
 
-    Key_DiscardMergeByHandle(TlsData, KeyHandle, FALSE);
+    Key_UpdateMergeByHandle(TlsData, KeyHandle, FALSE);
 
     SetLastError(LastError);
 
@@ -2452,30 +2908,6 @@ _FX NTSTATUS Key_NtQueryKeyImpl(
     __try {
 
     //
-    // for KeyBasicInformation, KeyNodeInformation, KeyFlagsInformation,
-    // we let the system handle the call, then check for the delete mark.
-    // They both begin with a LARGE_INTEGER LastWriteTime.
-    //
-
-    if (KeyInformationClass == KeyBasicInformation ||
-        KeyInformationClass == KeyNodeInformation  ||
-        KeyInformationClass == KeyFlagsInformation)
-    {
-        status = __sys_NtQueryKey(
-            KeyHandle, KeyInformationClass, KeyInformation,
-            Length, ResultLength);
-
-        if (KeyInformationClass != KeyFlagsInformation &&
-            (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) &&
-            IS_DELETE_MARK((LARGE_INTEGER *)KeyInformation))
-        {
-            status = STATUS_KEY_DELETED;
-        }
-
-        __leave;
-    }
-
-    //
     // get the full paths for the true and copy keys
     //
 
@@ -2484,6 +2916,38 @@ _FX NTSTATUS Key_NtQueryKeyImpl(
     status = Key_GetName(KeyHandle, &objname, &TruePath, &CopyPath, NULL);
     if (! NT_SUCCESS(status))
         __leave;
+
+    //
+    // for KeyBasicInformation, KeyNodeInformation, KeyFlagsInformation,
+    // we let the system handle the call, then check for the delete mark.
+    // They both begin with a LARGE_INTEGER LastWriteTime.
+    //
+
+    if (KeyInformationClass == KeyBasicInformation ||
+        KeyInformationClass == KeyNodeInformation  ||
+        KeyInformationClass == KeyFlagsInformation ||
+        
+        KeyInformationClass == KeyTrustInformation ||
+        KeyInformationClass == KeyLayerInformation)
+    {
+        status = __sys_NtQueryKey(
+            KeyHandle, KeyInformationClass, KeyInformation,
+            Length, ResultLength);
+
+        if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW)
+        {
+            if (Key_Delete_v2) {
+                if (Key_IsDeleted_v2(TruePath))
+                    status = STATUS_KEY_DELETED;
+            }
+            else if(KeyInformationClass != KeyFlagsInformation) {
+                if (IS_DELETE_MARK((LARGE_INTEGER*)KeyInformation))
+                    status = STATUS_KEY_DELETED;
+            }
+        }
+
+        __leave;
+    }
 
     //
     // for KeyNameInformation, we want to place TruePath in the
@@ -2544,6 +3008,7 @@ _FX NTSTATUS Key_NtQueryKeyImpl(
         KeyInformationClass != KeyCachedInformation)
     {
         status = STATUS_INVALID_PARAMETER;
+        SbieApi_Log(2205, L"NtQueryKeyImpl KeyInfo: %d", KeyInformationClass);
         __leave;
     }
 
@@ -2557,10 +3022,16 @@ _FX NTSTATUS Key_NtQueryKeyImpl(
                 KeyHandle, KeyInformationClass, KeyInformation,
                 Length, ResultLength);
 
-            if ((NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) &&
-                IS_DELETE_MARK((LARGE_INTEGER *)KeyInformation))
+            if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW)
             {
-                status = STATUS_KEY_DELETED;
+                if (Key_Delete_v2) {
+                    if (Key_IsDeleted_v2(TruePath))
+                        status = STATUS_KEY_DELETED;
+                }
+                else {
+                    if (IS_DELETE_MARK((LARGE_INTEGER*)KeyInformation))
+                        status = STATUS_KEY_DELETED;
+                }
             }
         }
 
@@ -2715,6 +3186,7 @@ _FX NTSTATUS Key_NtEnumerateKey(
         KeyInformationClass != KeyNodeInformation &&
         KeyInformationClass != KeyFullInformation)
     {
+        SbieApi_Log(2205, L"NtEnumerateKey KeyInfo: %d", KeyInformationClass);
         status = STATUS_INVALID_PARAMETER;
         __leave;
     }
@@ -2745,10 +3217,16 @@ _FX NTSTATUS Key_NtEnumerateKey(
                 KeyHandle, Index, KeyInformationClass, KeyInformation,
                 Length, ResultLength);
 
-            if ((NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) &&
-                IS_DELETE_MARK((LARGE_INTEGER *)KeyInformation))
+            if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) 
             {
-                status = STATUS_KEY_DELETED;
+                if (Key_Delete_v2) {
+                    if (Key_IsDeleted_v2(TruePath))
+                        status = STATUS_KEY_DELETED;
+                }
+                else {
+                    if (IS_DELETE_MARK((LARGE_INTEGER*)KeyInformation))
+                        status = STATUS_KEY_DELETED;
+                }
             }
         }
 
@@ -2904,7 +3382,7 @@ _FX NTSTATUS Key_NtEnumerateKey(
 
             status = Key_NtOpenKeyImpl(&SubkeyHandle,
                                Key_GetWow64Flag(SubkeyPath, KEY_READ),
-                               &objattrs);
+                               &objattrs, NULL);
         }
     }
 
@@ -3102,6 +3580,7 @@ _FX NTSTATUS Key_NtQueryValueKey(
                 __leave;
         }
 
+        // $Workaround$ - 3rd party fix
         if (Dll_ImageType == DLL_IMAGE_ACROBAT_READER ||
             Dll_ImageType == DLL_IMAGE_PLUGIN_CONTAINER ||
             Dll_ImageType == DLL_IMAGE_GOOGLE_CHROME ||
@@ -3144,11 +3623,16 @@ _FX NTSTATUS Key_NtQueryValueKey(
                 KeyValueInformationClass, KeyValueInformation,
                 Length, ResultLength);
 
-            if ((NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) &&
-                Key_CheckDeletedValue(
-                    KeyValueInformationClass, KeyValueInformation))
+            if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW)
             {
-                status = STATUS_OBJECT_NAME_NOT_FOUND;
+                if (Key_Delete_v2) {
+                    if(Key_IsDeletedEx_v2(TruePath, ValueNameBuf, TRUE))
+                        status = STATUS_OBJECT_NAME_NOT_FOUND;
+                }
+                else {
+                    if (Key_CheckDeletedValue(KeyValueInformationClass, KeyValueInformation))
+                        status = STATUS_OBJECT_NAME_NOT_FOUND;
+                }
             }
         }
 
@@ -3325,7 +3809,7 @@ _FX NTSTATUS Key_NtQueryValueKeyFakeForInternetExplorer(
 // Key_NtQueryValueKeyFakeForAcrobatReader
 //---------------------------------------------------------------------------
 
-
+// $Workaround$ - 3rd party fix
 _FX NTSTATUS Key_NtQueryValueKeyFakeForAcrobatReader(
     const WCHAR *TruePath,
     const WCHAR *ValueNameBuf,
@@ -3500,11 +3984,26 @@ _FX NTSTATUS Key_NtEnumerateValueKey(
                 KeyValueInformationClass, KeyValueInformation,
                 Length, ResultLength);
 
-            if ((NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) &&
-                Key_CheckDeletedValue(
-                    KeyValueInformationClass, KeyValueInformation))
+            if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW)
             {
-                status = STATUS_OBJECT_NAME_NOT_FOUND;
+                if (Key_Delete_v2) {
+
+                    WCHAR* ValueName;
+
+                    if (KeyValueInformationClass == KeyValueBasicInformation)
+                        ValueName = ((KEY_VALUE_BASIC_INFORMATION *)KeyValueInformation)->Name;
+                    else if (KeyValueInformationClass == KeyValueFullInformation)
+                        ValueName = ((KEY_VALUE_FULL_INFORMATION *)KeyValueInformation)->Name;
+                    else
+                        ValueName = 0;
+
+                    if(ValueName && Key_IsDeletedEx_v2(TruePath, ValueName, TRUE))
+                        status = STATUS_OBJECT_NAME_NOT_FOUND;
+                }
+                else {
+                    if (Key_CheckDeletedValue(KeyValueInformationClass, KeyValueInformation))
+                        status = STATUS_OBJECT_NAME_NOT_FOUND;
+                }
             }
         }
 
@@ -4024,8 +4523,160 @@ _FX HANDLE Key_GetTrueHandle(HANDLE KeyHandle, BOOLEAN *pIsOpenPath)
 _FX NTSTATUS Key_NtRenameKey(
     HANDLE KeyHandle, UNICODE_STRING *ReplacementName)
 {
-    SbieApi_Log(2205, L"NtRenameKey");
-    return __sys_NtRenameKey(KeyHandle, ReplacementName);
+    THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+
+    if (!Key_Delete_v2) {
+        SbieApi_Log(2205, L"NtRenameKey");
+        return __sys_NtRenameKey(KeyHandle, ReplacementName);
+    }
+
+    NTSTATUS status;
+    OBJECT_ATTRIBUTES objattrs;
+    UNICODE_STRING objname;
+    HANDLE handle;
+    WCHAR* TruePath;
+    WCHAR* CopyPath;
+    WCHAR* NewTruePath;
+
+    Dll_PushTlsNameBuffer(TlsData);
+
+    //
+    // get the full new name of the key to be renamed
+    //
+
+    __try {
+
+        status = Key_GetName(KeyHandle, NULL, &TruePath, &CopyPath, NULL);
+
+        WCHAR* TruePathSlash = wcsrchr(TruePath, L'\\');
+        if (!TruePathSlash){
+            status = STATUS_INVALID_PARAMETER;
+            __leave;
+        }
+    
+        ULONG len = (ULONG)(TruePathSlash - TruePath + 1);
+
+        NewTruePath = Dll_GetTlsNameBuffer(TlsData, MISC_NAME_BUFFER, 
+            len * sizeof(WCHAR) + ReplacementName->Length + sizeof(WCHAR));
+
+        wmemcpy(NewTruePath, TruePath, len);
+        wmemcpy(NewTruePath + len, ReplacementName->Buffer, ReplacementName->Length / sizeof(WCHAR));
+        NewTruePath[len + ReplacementName->Length / sizeof(WCHAR)] = L'\0';
+
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        status = GetExceptionCode();
+    }
+
+    if (!NT_SUCCESS(status))
+        goto finish;
+
+    //
+    // check if the target key already exists in the true path
+    //
+
+    WCHAR* NewTruePath2 = NewTruePath;
+    WCHAR* OldTruePath = Key_GetRelocation(NewTruePath);
+    if (OldTruePath)
+        NewTruePath2 = OldTruePath;
+
+    RtlInitUnicodeString(&objname, NewTruePath2);
+    InitializeObjectAttributes(
+        &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+    status = __sys_NtOpenKey(&handle, KEY_READ, &objattrs);
+
+    if (NT_SUCCESS(status)) {
+
+        if(Key_IsDeleted_v2(NewTruePath))
+            status = STATUS_OBJECT_NAME_NOT_FOUND;
+
+        File_NtCloseImpl(handle);
+    }
+
+    if (status != STATUS_OBJECT_NAME_NOT_FOUND)
+        goto finish;
+
+    //
+    // rename the key ensuring we will have a boxed copy
+    // try renaming if it fails with access denided try again with a new handle
+    //
+
+    status = __sys_NtRenameKey(KeyHandle, ReplacementName);
+
+    if (status == STATUS_ACCESS_DENIED) {
+
+        //
+        // if we get STATUS_ACCESS_DENIED, the caller may be using a
+        // TruePath handle that was opened with MAXIMUM_ALLOWED, but
+        // reduced to read-only access in our NtCreateKey
+        //
+
+        OBJECT_ATTRIBUTES objattrs;
+        UNICODE_STRING objname;
+        HANDLE handle;
+
+        RtlInitUnicodeString(&objname, L"");
+        InitializeObjectAttributes(
+            &objattrs, &objname, OBJ_CASE_INSENSITIVE, KeyHandle, NULL);
+
+        status = NtOpenKey(&handle, KEY_WRITE, &objattrs);
+
+        if (NT_SUCCESS(status)) {
+
+            status = __sys_NtRenameKey(handle, ReplacementName);
+
+            NtClose(handle);
+        }
+    }
+
+    //
+    // check if the true path exists and if so mark path deleted
+    //
+
+    BOOLEAN TrueExists = FALSE;
+
+    WCHAR* TruePath2 = TruePath;
+
+    OldTruePath = Key_GetRelocation(TruePath);
+    if (OldTruePath)
+        TruePath2 = OldTruePath;
+
+    RtlInitUnicodeString(&objname, TruePath2);
+    InitializeObjectAttributes(
+        &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+    status = SbieApi_OpenKey(&handle, TruePath2);
+
+    if (NT_SUCCESS(status)) {
+
+        //
+        // if the true key exists mark it deleted
+        //
+
+        TrueExists = TRUE;
+
+        File_NtCloseImpl(handle);
+    }
+
+    //
+    // set the redirection information
+    //
+
+    if (TrueExists) {
+
+        Key_SetRelocation(TruePath, NewTruePath);
+    }
+
+    Key_UpdateMergeByPath(TruePath, TRUE, FALSE);
+    Key_UpdateMergeByPath(NewTruePath, FALSE, TRUE);
+
+    status = STATUS_SUCCESS;
+
+finish:
+
+    Dll_PopTlsNameBuffer(TlsData);
+
+    return status;
 }
 
 
@@ -4037,57 +4688,49 @@ _FX NTSTATUS Key_NtRenameKey(
 _FX NTSTATUS Key_NtSaveKey(
     HANDLE KeyHandle, HANDLE FileHandle)
 {
-    //SbieApi_Log(2205, L"NtSaveKey");
-    return STATUS_SUCCESS;
+    // todo: copy all reg keys from host to box for the used KeyHandle such that all will be saved
+    SbieApi_Log(2205, L"NtSaveKey");
+    return __sys_NtSaveKey(KeyHandle, FileHandle);
 }
 
 
 //---------------------------------------------------------------------------
-// Key_NtLoadKey
+// Key_NtSaveKeyEx
 //---------------------------------------------------------------------------
 
 
-_FX NTSTATUS Key_NtLoadKey(
-    OBJECT_ATTRIBUTES *TargetObjectAttributes,
-    OBJECT_ATTRIBUTES *SourceObjectAttributes)
+_FX NTSTATUS Key_NtSaveKeyEx(
+    HANDLE KeyHandle, HANDLE FileHandle, ULONG Flags)
 {
-    ULONG LastError;
-    THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
+    // todo: copy all reg keys from host to box for the used KeyHandle such that all will be saved
+    SbieApi_Log(2205, L"NtSaveKeyEx");
+    return __sys_NtSaveKeyEx(KeyHandle, FileHandle, Flags);
+}
 
+
+//---------------------------------------------------------------------------
+// Key_NtLoadKeyImpl
+//---------------------------------------------------------------------------
+
+_FX WCHAR* Key_NtLoadKey_GetPath(OBJECT_ATTRIBUTES* SourceObjectAttributes)
+{
     NTSTATUS status;
-    WCHAR *TruePath;
-    WCHAR *CopyPath;
     WCHAR *WorkPath;
     HANDLE FileHandle;
-    FILE_LOAD_KEY_REQ *req;
-
-    status = __sys_NtLoadKey(TargetObjectAttributes, SourceObjectAttributes);
-    if (status != STATUS_PRIVILEGE_NOT_HELD)
-        return status;
-
-    //
-    // get the full paths for the registry key and hive file
-    //
-
-    req = Dll_Alloc(sizeof(FILE_LOAD_KEY_REQ));
-    req->h.length = sizeof(FILE_LOAD_KEY_REQ);
-    req->h.msgid = MSGID_FILE_LOAD_KEY;
 
     WorkPath = Dll_Alloc(sizeof(WCHAR) * 8192);
     FileHandle = NULL;
 
-    Dll_PushTlsNameBuffer(TlsData);
-
     __try {
-
-        //
-        // query full DOS file path
-        //
 
         IO_STATUS_BLOCK IoStatusBlock;
 
+        //
+        // open the file for write to migrate it into the box
+        //
+
         status = NtCreateFile(
-            &FileHandle, FILE_READ_ATTRIBUTES | SYNCHRONIZE,
+            &FileHandle, FILE_GENERIC_WRITE | SYNCHRONIZE,
             SourceObjectAttributes,
             &IoStatusBlock, NULL, 0, FILE_SHARE_VALID_FLAGS,
             FILE_OPEN,
@@ -4097,17 +4740,60 @@ _FX NTSTATUS Key_NtLoadKey(
         if (! NT_SUCCESS(status))
             __leave;
 
-        status = SbieDll_GetHandlePath(FileHandle, WorkPath, NULL);
+        BOOLEAN IsBoxedPath;
+        status = SbieDll_GetHandlePath(FileHandle, WorkPath, &IsBoxedPath);
 
-        if (! NT_SUCCESS(status))
-            __leave;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        status = GetExceptionCode();
+    }
+
+    if (FileHandle)
+        NtClose(FileHandle);
+
+    if (!NT_SUCCESS(status)) {
+        Dll_Free(WorkPath);
+        WorkPath = NULL;
+    }
+
+    return WorkPath;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtLoadKeyImpl
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtLoadKeyImpl(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    WCHAR *WorkPath)
+{
+    ULONG LastError;
+    THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
+
+    NTSTATUS status;
+    WCHAR *TruePath;
+    WCHAR *CopyPath;
+    FILE_LOAD_KEY_REQ *req;
+
+    //
+    // get the full paths for the registry key and hive file
+    //
+
+    req = Dll_Alloc(sizeof(FILE_LOAD_KEY_REQ));
+    req->h.length = sizeof(FILE_LOAD_KEY_REQ);
+    req->h.msgid = MSGID_FILE_LOAD_KEY;
+
+    Dll_PushTlsNameBuffer(TlsData);
+
+    __try {
 
         if (! SbieDll_TranslateNtToDosPath(WorkPath)) {
             status = STATUS_ACCESS_DENIED;
             __leave;
         }
 
-        if (wcslen(WorkPath) > 127) {
+        if (wcslen(WorkPath) > 127) { // todo // fix-me: make req->FilePath much longer
             status = STATUS_ACCESS_DENIED;
             __leave;
         }
@@ -4152,12 +4838,155 @@ _FX NTSTATUS Key_NtLoadKey(
             status = STATUS_ACCESS_DENIED;
     }
 
-    if (FileHandle)
-        NtClose(FileHandle);
-    Dll_Free(WorkPath);
     Dll_Free(req);
 
     SetLastError(LastError);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtLoadKey
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtLoadKey(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes)
+{
+    NTSTATUS status;
+    WCHAR* WorkPath;
+    UNICODE_STRING objname;
+    OBJECT_ATTRIBUTES objattrs;
+
+    //
+    // get the true file path
+    //
+
+    WorkPath = Key_NtLoadKey_GetPath(SourceObjectAttributes);
+    if (WorkPath) {
+        RtlInitUnicodeString(&objname, WorkPath);
+        InitializeObjectAttributes(
+            &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+        SourceObjectAttributes = &objattrs;
+    }
+
+    status = __sys_NtLoadKey(TargetObjectAttributes, SourceObjectAttributes);
+    if (status == STATUS_PRIVILEGE_NOT_HELD && !Dll_CompartmentMode)
+        status = Key_NtLoadKeyImpl(TargetObjectAttributes, WorkPath);
+
+    if(WorkPath) Dll_Free(WorkPath);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtLoadKey2
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtLoadKey2(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes, ULONG Flags)
+{
+    NTSTATUS status;
+    WCHAR* WorkPath;
+    UNICODE_STRING objname;
+    OBJECT_ATTRIBUTES objattrs;
+
+    //
+    // get the true file path
+    //
+
+    WorkPath = Key_NtLoadKey_GetPath(SourceObjectAttributes);
+    if (WorkPath) {
+        RtlInitUnicodeString(&objname, WorkPath);
+        InitializeObjectAttributes(
+            &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+        SourceObjectAttributes = &objattrs;
+    }
+
+    status = __sys_NtLoadKey2(TargetObjectAttributes, SourceObjectAttributes, Flags);
+    if (status == STATUS_PRIVILEGE_NOT_HELD && !Dll_CompartmentMode)
+        status = Key_NtLoadKeyImpl(TargetObjectAttributes, WorkPath);
+
+    if(WorkPath) Dll_Free(WorkPath);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtLoadKey3
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtLoadKey3(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes, ULONG Flags,
+    PVOID LoadArguments, ULONG LoadArgumentCount, ACCESS_MASK DesiredAccess, HANDLE KeyHandle, ULONG Unknown)
+{
+    NTSTATUS status;
+    WCHAR* WorkPath;
+    UNICODE_STRING objname;
+    OBJECT_ATTRIBUTES objattrs;
+
+    //
+    // get the true file path
+    //
+
+    WorkPath = Key_NtLoadKey_GetPath(SourceObjectAttributes);
+    if (WorkPath) {
+        RtlInitUnicodeString(&objname, WorkPath);
+        InitializeObjectAttributes(
+            &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+        SourceObjectAttributes = &objattrs;
+    }
+
+    status = __sys_NtLoadKey3(TargetObjectAttributes, SourceObjectAttributes, Flags,
+        LoadArguments, LoadArgumentCount, DesiredAccess, KeyHandle, Unknown);
+    if (status == STATUS_PRIVILEGE_NOT_HELD && !Dll_CompartmentMode)
+        SbieApi_Log(2205, L"NtLoadKey3");
+        //status = Key_NtLoadKeyImpl(TargetObjectAttributes, WorkPath);
+
+    if(WorkPath) Dll_Free(WorkPath);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_NtLoadKeyEx
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_NtLoadKeyEx(
+    OBJECT_ATTRIBUTES *TargetObjectAttributes,
+    OBJECT_ATTRIBUTES *SourceObjectAttributes, ULONG Flags,
+    HANDLE TrustClassKey, PVOID Reserved, PVOID ObjectContext, PVOID CallbackReserved, PIO_STATUS_BLOCK IoStatusBlock)
+{
+    NTSTATUS status;
+    WCHAR* WorkPath;
+    UNICODE_STRING objname;
+    OBJECT_ATTRIBUTES objattrs;
+
+    //
+    // get the true file path
+    //
+
+    WorkPath = Key_NtLoadKey_GetPath(SourceObjectAttributes);
+    if (WorkPath) {
+        RtlInitUnicodeString(&objname, WorkPath);
+        InitializeObjectAttributes(
+            &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+        SourceObjectAttributes = &objattrs;
+    }
+
+    status = __sys_NtLoadKeyEx(TargetObjectAttributes, SourceObjectAttributes, Flags,
+        TrustClassKey, Reserved, ObjectContext, CallbackReserved, IoStatusBlock);
+    if (status == STATUS_PRIVILEGE_NOT_HELD && !Dll_CompartmentMode)
+        SbieApi_Log(2205, L"NtLoadKey3");
+        //status = Key_NtLoadKeyImpl(TargetObjectAttributes, WorkPath);
+
+    if(WorkPath) Dll_Free(WorkPath);
     return status;
 }
 
@@ -4242,4 +5071,40 @@ _FX ULONG Key_NtQueryObjectName(UNICODE_STRING *ObjectName, ULONG MaxLen)
     }
 
     return 0;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_CreateBaseKeys
+//---------------------------------------------------------------------------
+
+
+_FX void Key_CreateBaseKeys()
+{
+    WCHAR buff[2048];
+    OBJECT_ATTRIBUTES objattrs;
+    UNICODE_STRING objname;
+    WCHAR* base_keys[] = {
+        L"\\machine\\system", L"\\machine\\software",
+        L"\\user\\current\\software", L"\\user\\current_Classes",
+        L"\\machine\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        L"\\user\\current\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        NULL};
+
+    //
+    // in privacy mode we need to pre create some keys or else the box initialization will fail
+    //
+ 
+    InitializeObjectAttributes(
+            &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, Secure_NormalSD);
+
+    for (WCHAR** base_key = base_keys; *base_key; base_key++) {
+
+        wcscpy(buff, Dll_BoxKeyPath);
+        wcscat(buff, *base_key);
+
+        RtlInitUnicodeString(&objname, buff);
+
+        Key_CreatePath(&objattrs, Secure_EveryoneSD);
+    }
 }

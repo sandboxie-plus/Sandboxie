@@ -1,6 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC
- * Copyright 2020-2021 David Xanatos, xanasoft.com
+ * Copyright 2020-2024 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 #define NOGDI
 #include "dll.h"
 #include "common/pool.h"
-#include "common\pattern.h"
+#include "common/pattern.h"
 #include "core/svc/SbieIniWire.h"
 
 //---------------------------------------------------------------------------
@@ -68,14 +68,14 @@ _FX BOOLEAN Config_MatchImage(
         wcsncpy(tmp, pat_str, pat_len);
         tmp[pat_len] = L'\0';
 
-        pat = Pattern_Create(Dll_PoolTemp, tmp, TRUE);
+        pat = Pattern_Create(Dll_PoolTemp, tmp, TRUE, 0);
 
         Dll_Free(tmp);
 
     }
     else {
 
-        pat = Pattern_Create(Dll_PoolTemp, pat_str, TRUE);
+        pat = Pattern_Create(Dll_PoolTemp, pat_str, TRUE, 0);
     }
 
     if (!pat)
@@ -88,7 +88,7 @@ _FX BOOLEAN Config_MatchImage(
     if (*pat_str == L'<') {
 
         ok = Config_MatchImageGroup(
-            Pattern_Source(pat), 0, test_str, depth + 1);
+            Pattern_Source(pat), 0, test_str, depth + 1, NULL);
 
         Pattern_Free(pat);
 
@@ -119,6 +119,52 @@ _FX BOOLEAN Config_MatchImage(
 }
 
 
+_FX BOOLEAN Config_MatchImageEx(
+    const WCHAR* pat_str, ULONG pat_len, const WCHAR* test_str,
+    ULONG depth, ULONG image_type)
+{
+    const WCHAR* name;
+    ULONG name_len;
+    ULONG required_type = DLL_IMAGE_UNSPECIFIED;
+
+    if (!pat_str || !test_str)
+        return FALSE;
+
+    if (!pat_len)
+        pat_len = (ULONG)wcslen(pat_str);
+
+    if (pat_len > 10 && _wcsnicmp(pat_str, L"<Special:", 9) == 0 &&
+            pat_str[pat_len - 1] == L'>') {
+
+        name = pat_str + 9;
+        name_len = pat_len - 10;
+
+        if (name_len == 6 && _wcsnicmp(name, L"chrome", name_len) == 0)
+            required_type = DLL_IMAGE_GOOGLE_CHROME;
+        else if (name_len == 7 && _wcsnicmp(name, L"firefox", name_len) == 0)
+            required_type = DLL_IMAGE_MOZILLA_FIREFOX;
+        else if (name_len == 11 && _wcsnicmp(name, L"thunderbird", name_len) == 0)
+            required_type = DLL_IMAGE_MOZILLA_THUNDERBIRD;
+        else if (name_len == 7 && _wcsnicmp(name, L"browser", name_len) == 0)
+            required_type = DLL_IMAGE_OTHER_WEB_BROWSER;
+        else if (name_len == 4 && _wcsnicmp(name, L"mail", name_len) == 0)
+            required_type = DLL_IMAGE_OTHER_MAIL_CLIENT;
+        else if (name_len == 6 && _wcsnicmp(name, L"plugin", name_len) == 0)
+            required_type = DLL_IMAGE_PLUGIN_CONTAINER;
+        else
+            return FALSE;
+
+        return image_type == required_type;
+    }
+
+    if (*pat_str == L'<')
+        return Config_MatchImageGroup(
+            pat_str, pat_len, test_str, depth + 1, &image_type);
+
+    return Config_MatchImage(pat_str, pat_len, test_str, depth);
+}
+
+
 //---------------------------------------------------------------------------
 // Config_MatchImageGroup
 //---------------------------------------------------------------------------
@@ -126,11 +172,14 @@ _FX BOOLEAN Config_MatchImage(
 
 _FX BOOLEAN Config_MatchImageGroup(
     const WCHAR* group, ULONG group_len, const WCHAR* test_str,
-    ULONG depth)
+    ULONG depth, const ULONG* image_type)
 {
     ULONG index;
     BOOLEAN match = FALSE;
     WCHAR conf_buf[2048];
+
+    if (image_type && depth >= 6)
+        return FALSE;
 
     if (!group_len)
         group_len = wcslen(group);
@@ -174,13 +223,17 @@ _FX BOOLEAN Config_MatchImageGroup(
                 value_len = wcslen(value);
 
             if (value_len) {
-                if (*value != L'<') {
+                if (image_type) {
+                    match = Config_MatchImageEx(
+                        value, value_len, test_str, depth, *image_type);
+                }
+                else if (*value != L'<') {
                     match = Config_MatchImage(
                         value, value_len, test_str, depth + 1);
                 }
                 else if (depth < 6) {
                     match = Config_MatchImageGroup(
-                        value, value_len, test_str, depth + 1);
+                        value, value_len, test_str, depth + 1, NULL);
                 }
                 if (match)
                     break;
@@ -203,15 +256,26 @@ _FX BOOLEAN Config_MatchImageGroup(
 
 _FX WCHAR* Config_MatchImageAndGetValue(WCHAR* value, const WCHAR* ImageName, ULONG* pLevel)
 {
+    WCHAR* tmp;
+    ULONG len;
+
     //
     // if the setting indicates an image name followed by a comma,
     // then match the image name against the executing process.
     //
 
-    WCHAR* tmp = wcschr(value, L',');
+    tmp = wcschr(value, L',');
     if (tmp) {
 
         BOOLEAN inv, match;
+
+        //
+        // ignore all process specific presets when no image name was provided
+        // keep searching for a global default
+        //
+
+        if (!ImageName)
+            return NULL;
 
         //
         // exclamation marks negates the matching
@@ -223,7 +287,7 @@ _FX WCHAR* Config_MatchImageAndGetValue(WCHAR* value, const WCHAR* ImageName, UL
         } else
             inv = FALSE;
 
-        ULONG len = (ULONG)(tmp - value);
+        len = (ULONG)(tmp - value);
         if (len) {
             match = Config_MatchImage(value, len, ImageName, 1);
             if (inv)
@@ -274,20 +338,20 @@ BOOLEAN Config_String2Bool(const WCHAR* value, BOOLEAN defval)
 
 _FX BOOLEAN Config_GetSettingsForImageName_bool(const WCHAR* setting, BOOLEAN defval)
 {
-    return SbieDll_GetSettingsForImageName_bool(NULL, Dll_ImageName, setting, defval);
+    return SbieDll_GetSettingsForName_bool(NULL, Dll_ImageName, setting, defval);
 }
 
 
 //---------------------------------------------------------------------------
-// SbieDll_GetSettingsForImageName_bool
+// SbieDll_GetSettingsForName_bool
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN SbieDll_GetSettingsForImageName_bool(
-    const WCHAR* boxname, const WCHAR* image_name, const WCHAR* setting, BOOLEAN defval)
+_FX BOOLEAN SbieDll_GetSettingsForName_bool(
+    const WCHAR* boxname, const WCHAR* name, const WCHAR* setting, BOOLEAN defval)
 {
     WCHAR value[16];
-    SbieDll_GetSettingsForImageName(boxname, image_name, setting, value, sizeof(value), NULL);
+    SbieDll_GetSettingsForName(boxname, name, setting, value, sizeof(value), NULL);
     return Config_String2Bool(value, defval);
 }
 
@@ -297,7 +361,7 @@ _FX BOOLEAN SbieDll_GetSettingsForImageName_bool(
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN Config_InitPatternList(const WCHAR* setting, LIST* list)
+_FX BOOLEAN Config_InitPatternList(const WCHAR* boxname, const WCHAR* setting, LIST* list, BOOLEAN dos)
 {
     WCHAR conf_buf[2048];
 
@@ -307,15 +371,19 @@ _FX BOOLEAN Config_InitPatternList(const WCHAR* setting, LIST* list)
     while (1) {
 
         NTSTATUS status = SbieApi_QueryConf(
-            NULL, setting, index, conf_buf, sizeof(conf_buf) - 16 * sizeof(WCHAR));
+            boxname, setting, index, conf_buf, sizeof(conf_buf) - 16 * sizeof(WCHAR));
         if (!NT_SUCCESS(status))
             break;
         ++index;
-
-        WCHAR* value = Config_MatchImageAndGetValue(conf_buf, Dll_ImageName, NULL);
+        
+        ULONG level;
+        WCHAR* value = Config_MatchImageAndGetValue(conf_buf, Dll_ImageName, &level);
         if (value)
         {
-            pat = Pattern_Create(Dll_Pool, value, TRUE);
+            if (dos && *value != L'*')
+                SbieDll_TranslateNtToDosPath(value);
+
+            pat = Pattern_Create(Dll_Pool, value, TRUE, level);
 
             List_Insert_After(list, NULL, pat);
         }
@@ -326,12 +394,29 @@ _FX BOOLEAN Config_InitPatternList(const WCHAR* setting, LIST* list)
 
 
 //---------------------------------------------------------------------------
-// SbieDll_GetSettingsForImageName
+// Config_FreePatternList
+//---------------------------------------------------------------------------
+
+_FX VOID Config_FreePatternList(LIST *list)
+{
+    PATTERN* pat;
+    while (1) {
+        pat = List_Head(list);
+        if (! pat)
+            break;
+        List_Remove(list, pat);
+        Pattern_Free(pat);
+    }
+}
+
+
+//---------------------------------------------------------------------------
+// SbieDll_GetSettingsForName
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN SbieDll_GetSettingsForImageName(
-    const WCHAR* boxname, const WCHAR* image_name, const WCHAR* setting, WCHAR* value, ULONG value_size, const WCHAR* deftext)
+_FX BOOLEAN SbieDll_GetSettingsForName(
+    const WCHAR* boxname, const WCHAR* name, const WCHAR* setting, WCHAR* value, ULONG value_size, const WCHAR* deftext)
 {
     WCHAR conf_buf[2048];
     ULONG found_level = -1;
@@ -346,7 +431,7 @@ _FX BOOLEAN SbieDll_GetSettingsForImageName(
         ++index;
 
         ULONG level = -1;
-        WCHAR* found_value = Config_MatchImageAndGetValue(conf_buf, image_name, &level);
+        WCHAR* found_value = Config_MatchImageAndGetValue(conf_buf, name, &level);
         if (!found_value || level > found_level)
             continue;
         //if (found_value) {
@@ -372,7 +457,7 @@ _FX BOOLEAN SbieDll_GetSettingsForImageName(
 //---------------------------------------------------------------------------
 
 
-BOOLEAN SbieDll_GetBorderColor(const WCHAR* box_name, COLORREF* color, BOOL* title, int* width)
+BOOLEAN SbieDll_GetBorderColor(const WCHAR* box_name, COLORREF* color, BOOL* title, int* width, int* alpha)
 {
 #ifndef RGB
 #define RGB(r,g,b)          ((COLORREF)(((BYTE)(r)|((WORD)((BYTE)(g))<<8))|(((DWORD)(BYTE)(b))<<16)))
@@ -381,10 +466,11 @@ BOOLEAN SbieDll_GetBorderColor(const WCHAR* box_name, COLORREF* color, BOOL* tit
     *color = RGB(255, 255, 0);
     if (title) *title = FALSE;
     if (width) *width = 6;
+    if (alpha) *alpha = 192; // Default to 75% opacity (192/255)
 
     NTSTATUS status;
     WCHAR str[32];
-    status = SbieApi_QueryConfAsIs(box_name, L"BorderColor", 0, str, sizeof(str) - sizeof(WCHAR)); // BorderColor=#00ffff,ttl,6
+    status = SbieApi_QueryConfAsIs(box_name, L"BorderColor", 0, str, sizeof(str) - sizeof(WCHAR)); // BorderColor=#00ffff,ttl,6,192
 
     if (!NT_SUCCESS(status) || wcslen(str) < 7 || str[0] != L'#')
         return FALSE;
@@ -418,6 +504,23 @@ BOOLEAN SbieDll_GetBorderColor(const WCHAR* box_name, COLORREF* color, BOOL* tit
     if (tmp != NULL) *tmp = L'\0';
 
     if (width) *width = _wtoi(ptr);
+
+    // Parse alpha value (4th parameter) - default to 192 (75% opacity) for backward compatibility
+    if (tmp == NULL) return TRUE;
+    ptr = tmp + 1;
+    tmp = wcschr(ptr, L',');
+    if (tmp != NULL) *tmp = L'\0';
+
+    if (alpha) {
+        WCHAR* endptr;
+        int temp_alpha = wcstol(ptr, &endptr, 10);
+        // Check if the entire string was parsed (endptr should point to null terminator)
+        if (*endptr == L'\0' && endptr != ptr && temp_alpha >= 0 && temp_alpha <= 255) {
+            *alpha = temp_alpha;
+        } else {
+            *alpha = 192; // Default to 75% opacity if invalid format or out of range
+        }
+    }
 
     return TRUE;
 }
@@ -511,28 +614,52 @@ BOOLEAN SbieDll_MatchImage(const WCHAR* pat_str, const WCHAR* test_str, const WC
 //---------------------------------------------------------------------------
 
 
-SBIEDLL_EXPORT BOOLEAN SbieDll_GetStringForStringList(const WCHAR* string, const WCHAR* boxname, const WCHAR* setting, WCHAR* value, ULONG value_size)
+BOOLEAN SbieDll_GetStringForStringList(const WCHAR* string, const WCHAR* boxname, const WCHAR* setting, WCHAR* value, ULONG value_size)
 {
+    return SbieDll_GetStringsForStringList(string, boxname, setting, 0, value, value_size);
+}
+
+
+//---------------------------------------------------------------------------
+// SbieDll_GetStringsForStringList
+//---------------------------------------------------------------------------
+
+
+SBIEDLL_EXPORT  BOOLEAN SbieDll_GetStringsForStringList(const WCHAR* string, const WCHAR* boxname, const WCHAR* setting, int pos, WCHAR* value, ULONG value_size)
+{
+    BOOLEAN found = FALSE;
     WCHAR buf[CONF_LINE_LEN];
     ULONG index = 0;
     while (1) {
-        NTSTATUS status = SbieApi_QueryConfAsIs(boxname, setting, index, buf, 64 * sizeof(WCHAR));
+        NTSTATUS status = SbieApi_QueryConfAsIs(boxname, setting, index, buf, sizeof(buf) - 4);
         ++index;
         if (NT_SUCCESS(status)) {
             WCHAR* ptr = wcschr(buf, L',');
-            if (ptr) *ptr = L'\0';
-            if (_wcsicmp(buf, string) == 0) {
-                if (ptr++)
-                    wcscpy_s(value, value_size / sizeof(WCHAR), ptr);
-                else
-                    *value = L'\0';
-                return TRUE;
+            if (ptr) {
+                // check specific value
+                *ptr++ = L'\0';
+                if (_wcsicmp(buf, string) == 0) {
+                    if (pos == 0) {
+                        wcscpy_s(value, value_size / sizeof(WCHAR), ptr);
+                        found = TRUE;
+                        break;
+                    }
+                    pos--;
+                }
+            }
+            else if (!found) {
+                // default value
+                if (pos == 0) {
+                    wcscpy_s(value, value_size / sizeof(WCHAR), buf);
+                    found = TRUE;
+                }
+                pos--;
             }
         }
         else if (status != STATUS_BUFFER_TOO_SMALL)
             break;
     }
-    return FALSE;
+    return found;
 }
 
 
@@ -561,162 +688,72 @@ BOOLEAN SbieDll_CheckStringInList(const WCHAR* string, const WCHAR* boxname, con
 
 
 //---------------------------------------------------------------------------
-// SbieDll_GetBoolForStringFromList
+// SbieDll_CheckStringInListA
 //---------------------------------------------------------------------------
 
 
-/*SBIEDLL_EXPORT BOOLEAN SbieDll_GetBoolForStringFromList(const WCHAR* string, const WCHAR* boxname, const WCHAR* setting, BOOLEAN def_found, BOOLEAN not_found)
+BOOLEAN SbieDll_CheckStringInListA(const char* string, const WCHAR* boxname, const WCHAR* setting)
 {
-    WCHAR buf[32];
-    if (SbieDll_GetStringForStringList(string, boxname, setting, buf, sizeof(buf)))
-        return Config_String2Bool(buf, def_found);
-    return not_found;
-}*/
-
-
-//---------------------------------------------------------------------------
-// Config_SkipWhiteSpace
-//---------------------------------------------------------------------------
-
-
-VOID Config_SkipWhiteSpace(WCHAR** pstr) {
-    while ((*pstr)[0] == L' ' 
-        || (*pstr)[0] == L'\r' 
-        || (*pstr)[0] == L'\n' 
-        || (*pstr)[0] == L'\t')
-        (*pstr)++;
-}
-
-
-//---------------------------------------------------------------------------
-// Config_TrimWhiteSpace
-//---------------------------------------------------------------------------
-
-
-VOID Config_TrimWhiteSpace(WCHAR** pstr, ULONG* len) {
-    while (*len > 0 
-        && ((*pstr)[*len-1] == L' ' 
-        || (*pstr)[*len-1] == L'\r'
-        //|| (*pstr)[*len-1] == L'\n'
-        || (*pstr)[*len-1] == L'\t')) 
-        (*len)--;
-}
-
-
-//---------------------------------------------------------------------------
-// SbieDll_GetTagValue
-//---------------------------------------------------------------------------
-
-
-WCHAR* SbieDll_GetTagValue(WCHAR* str, WCHAR** value, ULONG* len, WCHAR sep)
-{
-    *value = NULL;
-    *len = 0;
-
-    Config_SkipWhiteSpace(&str);
-
-    WCHAR* tmp;
-    BOOLEAN alt;
-    // check if tag contains a string in quotations
-    if ((alt = (*str == L'\"')) || (*str == L'\''))
-    {
-        WCHAR* end = wcschr(str + 1, alt ? L'\"' : L'\'');
-        if (!end)
-            return NULL; // error invalid string
-        *value = str + 1;
-        *len = (ULONG)(end - *value);
-        end++;
-        tmp = wcschr(end, sep);
-        if (!tmp) tmp = wcschr(end, L'\0');
-    }
-    // else just look for separator
-    else
-    {
-        tmp = wcschr(str, sep);
-        if (!tmp) tmp = wcschr(str, L'\0');
-        *value = str;
-        *len = (ULONG)(tmp - *value);
-
-        Config_TrimWhiteSpace(value, len);
-    }
-
-    if (tmp && *tmp) tmp++; // skip separator
-    return tmp;
-}
-
-
-//---------------------------------------------------------------------------
-// SbieDll_EnumTagValues
-//---------------------------------------------------------------------------
-
-
-VOID SbieDll_EnumTagValues(WCHAR* string, SbieDll_TagEnumProc enumProc, void* param, WCHAR eq, WCHAR sep)
-{
-    WCHAR* str_ptr = string;
-    WCHAR* tmp;
-    WCHAR* name;
-    ULONG len;
-    WCHAR* found_value;
-    ULONG found_len;
-    while(*str_ptr)
-    {
-        Config_SkipWhiteSpace(&str_ptr);
-
-        tmp = wcschr(str_ptr, eq);
-        if (!tmp)
-            break;
-        name = str_ptr;
-        len = (ULONG)(tmp - str_ptr);
-        Config_TrimWhiteSpace(&name, &len);
-
-        str_ptr = SbieDll_GetTagValue(tmp + 1, &found_value, &found_len, sep);
-     
-        if (!str_ptr || !enumProc(name, len, found_value, found_len, param))
+    WCHAR buf[66];
+    ULONG index = 0;
+    while (1) {
+        NTSTATUS status = SbieApi_QueryConfAsIs(boxname, setting, index, buf, 64 * sizeof(WCHAR));
+        ++index;
+        if (NT_SUCCESS(status)) {
+            WCHAR* ptr = buf;
+            for (const char* tmp = string; *ptr && *tmp && *ptr == *tmp; ptr++, tmp++);
+            if (*ptr == L'\0') {
+                return TRUE;
+            }
+        }
+        else if (status != STATUS_BUFFER_TOO_SMALL)
             break;
     }
+    return FALSE;
 }
 
 
 //---------------------------------------------------------------------------
-// SbieDll_FindTagValue
+// SbieDll_CheckStringInList
 //---------------------------------------------------------------------------
 
-typedef struct
-{
-    const WCHAR* tag_name;
-    ULONG tag_len;
-    WCHAR* value;
-    ULONG value_size;
-    BOOLEAN found;
-} TagFindProcParam;
 
-static BOOLEAN Config_TagFindProc(WCHAR* name, ULONG name_len, WCHAR* value, ULONG value_len, void* param)
+BOOLEAN SbieDll_CheckPatternInList(const WCHAR* string, ULONG length, const WCHAR* boxname, const WCHAR* setting)
 {
-    TagFindProcParam* tagFindProcParam = (TagFindProcParam*)param;
-    if (tagFindProcParam->tag_len == name_len && _wcsnicmp(tagFindProcParam->tag_name, name, name_len) == 0)
-    {
-        wcsncpy_s(tagFindProcParam->value, tagFindProcParam->value_size / sizeof(WCHAR), value, value_len);
-        tagFindProcParam->found = TRUE;
-        return FALSE; // break
+    LIST Patterns;
+    BOOLEAN ret = FALSE;
+
+    List_Init(&Patterns);
+
+    Config_InitPatternList(boxname, setting, &Patterns, TRUE);
+
+    if (length == 0)
+        length = wcslen(string);
+
+    ULONG path_len = (length + 1) * sizeof(WCHAR);
+    WCHAR* path_lwr = Dll_AllocTemp(path_len);
+    if (!path_lwr) {
+        SbieApi_Log(2305, NULL);
+        goto finish;
     }
-    return TRUE; // continue
-}
+    memcpy(path_lwr, string, path_len);
+    path_lwr[length] = L'\0';
+    _wcslwr(path_lwr);
 
-BOOLEAN SbieDll_FindTagValue(WCHAR* string, const WCHAR* tag_name, WCHAR* value, ULONG value_size, WCHAR eq, WCHAR sep)
-{
-    if (!string)
-        return FALSE;
-
-    TagFindProcParam tagFindProcParam = 
+    PATTERN* pat = List_Head(&Patterns);
+    while (pat) 
     {
-        tag_name,
-        wcslen(tag_name),
-        value,
-        value_size,
-        FALSE
-    };
+        if (Pattern_Match(pat, path_lwr, length))
+        {
+            ret = TRUE;
+            goto finish;
+        }
+        pat = List_Next(pat);
+    }
 
-    SbieDll_EnumTagValues(string, &Config_TagFindProc, &tagFindProcParam, eq, sep);
+finish:
+    Dll_Free(path_lwr);
 
-    return tagFindProcParam.found;
+    Config_FreePatternList(&Patterns);
+    return ret;
 }

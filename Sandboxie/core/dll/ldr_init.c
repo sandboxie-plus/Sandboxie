@@ -1,6 +1,6 @@
 /*
- * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020 David Xanatos, xanasoft.com
+ * Copyright 2004-2020 Sandboxie Holdings, LLC
+ * Copyright 2020-2023 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -22,6 +22,7 @@
 
 
 #include "dll.h"
+#include "core/low/lowdata.h"
 #include <stdio.h>
 
 
@@ -30,13 +31,22 @@
 //---------------------------------------------------------------------------
 
 
-#ifdef _WIN64
+#ifdef _M_ARM64
+
+
+#define LDR_INJECT_SETTING_NAME             L"InjectDllARM64"
+#define LDR_HOST_INJECT_SETTING_NAME        L"HostInjectDllARM64"
+//#define LDR_INJECT_NUM_SAVE_BYTES   16
+#define LDR_INJECT_NUM_SAVE_BYTES   20
+
+
+#elif _WIN64
 
 
 #define LDR_INJECT_SETTING_NAME             L"InjectDll64"
 #define LDR_HOST_INJECT_SETTING_NAME        L"HostInjectDll64"
 #define LDR_INJECT_NUM_SAVE_BYTES   12
-
+//#define LDR_INJECT_NUM_SAVE_BYTES   19
 
 
 #else ! _WIN64
@@ -132,6 +142,8 @@ static void Ldr_FixImagePath_3(
 
 static void Ldr_FixImagePath_DllPath(void);
 
+static WCHAR *Ldr_GetLaunchImagePath(void);
+
 void Ldr_Inject_Init(BOOLEAN bHostInject);
 
 
@@ -154,7 +166,6 @@ static const WCHAR *Ldr_InjectDll       = LDR_INJECT_SETTING_NAME;
 static const WCHAR *Ldr_HostInjectDll   = LDR_HOST_INJECT_SETTING_NAME;
 
 static ULONG_PTR Ldr_ImageBase = 0;
-static ULONG_PTR Ldr_ImportDescriptor = 0;
 
 BOOLEAN Ldr_BoxedImage = FALSE;
 
@@ -182,8 +193,12 @@ _FX void Ldr_LoadInjectDlls(BOOLEAN bHostInject)
     WCHAR *dllname = Dll_AllocTemp(MAX_PATH * 2 * sizeof(WCHAR));
     ULONG index = 0;
 
-	WCHAR *path = Dll_AllocTemp(1024 * sizeof(WCHAR));
-	SbieApi_GetHomePath(NULL, 0, path, 1020);
+    //
+    // We also end up here form host injection mode so Dll_HomeDosPath is not available
+    //
+
+    WCHAR *path = Dll_AllocTemp(1024 * sizeof(WCHAR));
+    SbieApi_GetHomePath(NULL, 0, path, 1020);
 
     if (!__sys_LdrLoadDll)
         __sys_LdrLoadDll = (P_LdrLoadDll)GetProcAddress(Dll_Ntdll, "LdrLoadDll");
@@ -200,8 +215,16 @@ _FX void Ldr_LoadInjectDlls(BOOLEAN bHostInject)
             break;
         }
 
+        //
+        // For security reasons we do not allow relative paths, or other files then .dll
+        //
+
+        wchar_t* ext = wcsrchr(dllname, L'.');
+        if (!ext || _wcsicmp(ext, L".dll") != 0 || wcsstr(dllname, L"..") != NULL)
+            continue;
+
 		//
-		// For expidient use we allow to enter the dll name without a path 
+		// For expedient use we allow to enter the dll name without a path
 		// starting with \ in that case the DLL is looked for in %SbieHome%
 		//
 
@@ -217,7 +240,7 @@ _FX void Ldr_LoadInjectDlls(BOOLEAN bHostInject)
         //
 
         else if (bHostInject)
-            continue; 
+            continue;
 
 
         //
@@ -249,7 +272,7 @@ _FX void Ldr_LoadInjectDlls(BOOLEAN bHostInject)
     }
 
     Dll_Free(dllname);
-	Dll_Free(path);
+    Dll_Free(path);
 }
 
 
@@ -447,7 +470,39 @@ _FX void Ldr_FixImagePath(void)
 
         if (TruePathForBoxedPath) {
 
-            Ldr_FixImagePath_3(TruePathForBoxedPath, FullName, BaseName);
+            WCHAR *LaunchPath;
+
+            //
+            // TruePathForBoxedPath is the user visible path derived from the
+            // redirected image location.  It carries the spelling that the
+            // file system reports, which may differ in letter case from the
+            // spelling used on the command line.
+            //
+            // Applications doing a case sensitive comparison of
+            // GetModuleFileName() against argv[0] then conclude that a file
+            // is missing.  Chromium FilePath::AppendRelativePath()
+            // (base/files/file_path.cc) is such a case: it compares every
+            // component strictly except the drive letter.
+            //
+            // Windows paths are case insensitive, so when argv[0] denotes the
+            // very same file, prefer its spelling to keep the module path
+            // consistent with what the caller passed in.
+            //
+
+            LaunchPath = Ldr_GetLaunchImagePath();
+
+            if (LaunchPath &&
+                    _wcsicmp(LaunchPath, TruePathForBoxedPath) == 0) {
+
+                Ldr_FixImagePath_3(LaunchPath, FullName, BaseName);
+
+            } else {
+
+                Ldr_FixImagePath_3(TruePathForBoxedPath, FullName, BaseName);
+            }
+
+            if (LaunchPath)
+                Dll_Free(LaunchPath);
 
             Dll_Free(TruePathForBoxedPath);
 
@@ -479,6 +534,90 @@ _FX void Ldr_FixImagePath(void)
 
 
 //---------------------------------------------------------------------------
+// Ldr_GetLaunchImagePath
+//---------------------------------------------------------------------------
+
+
+//
+// Returns argv[0] of the current process as recorded in the command line,
+// with surrounding quotes removed, or NULL when it cannot be used.
+// Only absolute paths with a drive letter are returned, everything else is
+// ignored so that the caller can fall back to its default behaviour.
+// The caller must release the result with Dll_Free().
+//
+
+_FX WCHAR *Ldr_GetLaunchImagePath(void)
+{
+    RTL_USER_PROCESS_PARAMETERS *ProcessParms =
+                                    Proc_GetRtlUserProcessParameters();
+    const WCHAR *CmdLine;
+    const WCHAR *Limit;
+    const WCHAR *Start;
+    const WCHAR *End;
+    WCHAR *Result;
+    ULONG Len;
+
+    if (! ProcessParms)
+        return NULL;
+
+    CmdLine = ProcessParms->CommandLine.Buffer;
+    if (! CmdLine || ! ProcessParms->CommandLine.Length)
+        return NULL;
+
+    //
+    // the command line is a UNICODE_STRING, which is not guaranteed to be
+    // NUL terminated (e.g. parameters built by hand for NtCreateUserProcess),
+    // so bound every scan by its Length rather than relying on a terminator
+    //
+
+    Limit = CmdLine + ProcessParms->CommandLine.Length / sizeof(WCHAR);
+
+    //
+    // skip leading white space, then take either everything up to the
+    // closing quote, or everything up to the first white space
+    //
+
+    Start = CmdLine;
+    while (Start < Limit && (*Start == L' ' || *Start == L'\t'))
+        ++Start;
+
+    if (Start < Limit && *Start == L'"') {
+
+        ++Start;
+        End = Start;
+        while (End < Limit && *End && *End != L'"')
+            ++End;
+
+    } else {
+
+        End = Start;
+        while (End < Limit && *End && *End != L' ' && *End != L'\t')
+            ++End;
+    }
+
+    Len = (ULONG)(End - Start);
+    if (Len < 3)
+        return NULL;
+
+    //
+    // only drive absolute paths are useful for the comparison in the caller
+    //
+
+    if (Start[1] != L':' || (Start[2] != L'\\' && Start[2] != L'/'))
+        return NULL;
+
+    Result = (WCHAR *)Dll_AllocTemp((Len + 1) * sizeof(WCHAR));
+    if (! Result)
+        return NULL;
+
+    wmemcpy(Result, Start, Len);
+    Result[Len] = L'\0';
+
+    return Result;
+}
+
+
+//---------------------------------------------------------------------------
 // Ldr_FixImagePath_2
 //---------------------------------------------------------------------------
 
@@ -486,17 +625,30 @@ _FX void Ldr_FixImagePath(void)
 _FX WCHAR *Ldr_FixImagePath_2(void)
 {
     UNICODE_STRING *NameUni;
-    SIZE_T BufferLength;
+    //SIZE_T BufferLength;
+    ULONG BufferLength;
     NTSTATUS status;
 
-    extern P_NtQueryVirtualMemory __sys_NtQueryVirtualMemory;
-    if (! __sys_NtQueryVirtualMemory)
+    //
+    // Windows is caching loaded modules, when after being run a binary is moved
+    // and run again, NtQueryVirtualMemory will return the original location
+    // and not the valid up to date current location.
+    // Hence we use NtQueryInformationProcess instead it also returns the reparsed path
+    //
+
+    //extern P_NtQueryVirtualMemory __sys_NtQueryVirtualMemory;
+    //if (! __sys_NtQueryVirtualMemory)
+    extern P_NtQueryInformationProcess __sys_NtQueryInformationProcess;
+    if (! __sys_NtQueryInformationProcess)
         return NULL;
 
     BufferLength = 256;
     NameUni = Dll_AllocTemp((ULONG)BufferLength + sizeof(WCHAR) * 2);
-    status = __sys_NtQueryVirtualMemory(
-        NtCurrentProcess(), (void *)Ldr_ImageBase, MemoryMappedFilenameInformation,
+    //status = __sys_NtQueryVirtualMemory(
+    //    NtCurrentProcess(), (void *)Ldr_ImageBase, MemoryMappedFilenameInformation,
+    //    NameUni, BufferLength, &BufferLength);
+    status = __sys_NtQueryInformationProcess(
+        NtCurrentProcess(), ProcessImageFileName,
         NameUni, BufferLength, &BufferLength);
 
     if (status == STATUS_INFO_LENGTH_MISMATCH ||
@@ -504,8 +656,11 @@ _FX WCHAR *Ldr_FixImagePath_2(void)
 
         Dll_Free(NameUni);
         NameUni = Dll_AllocTemp((ULONG)BufferLength + sizeof(WCHAR) * 2);
-        status = __sys_NtQueryVirtualMemory(
-            NtCurrentProcess(), (void *)Ldr_ImageBase, MemoryMappedFilenameInformation,
+        //status = __sys_NtQueryVirtualMemory(
+        //    NtCurrentProcess(), (void *)Ldr_ImageBase, MemoryMappedFilenameInformation,
+        //    NameUni, BufferLength, &BufferLength);
+        status = __sys_NtQueryInformationProcess(
+            NtCurrentProcess(), ProcessImageFileName,
             NameUni, BufferLength, &BufferLength);
     }
 
@@ -728,13 +883,37 @@ _FX void Ldr_Inject_Init(BOOLEAN bHostInject)
     if (VirtualProtect(entrypoint, LDR_INJECT_NUM_SAVE_BYTES,
                        PAGE_EXECUTE_READWRITE, &Ldr_Inject_OldProtect)) {
 
-#ifdef _WIN64
+#ifdef _M_ARM64
+
+        ULONG* aCode = (ULONG*)entrypoint;
+        *aCode++ = 0x10000000;	// adr x0, 0 - copy pc to x0
+	    *aCode++ = 0x58000048;	// ldr x8, 8
+        *aCode++ = 0xD61F0100;	// br x8
+        *(ULONG_PTR*)aCode = (ULONG_PTR)Ldr_Inject_Entry64;
+
+        NtFlushInstructionCache(GetCurrentProcess(), entrypoint, LDR_INJECT_NUM_SAVE_BYTES);
+
+#elif _WIN64
 
         entrypoint[0] = 0x48;           // mov rax, Ldr_Inject_Entry64
         entrypoint[1] = 0xB8;
         *(ULONG_PTR *)(entrypoint + 2) = (ULONG_PTR)Ldr_Inject_Entry64;
-        entrypoint[10] = 0xFF;          // call rax
-        entrypoint[11] = 0xD0;
+
+//        entrypoint[10] = 0xFF;          // call rax
+//        entrypoint[11] = 0xD0;
+
+        // using 19 bytes breaks Antidote11
+
+        //entrypoint[10] = 0x48;          // lea rcx, [rip - 0x11]
+        //entrypoint[11] = 0x8d;
+        //entrypoint[12] = 0x0d;
+        //*(ULONG*)(entrypoint + 13) = -0x11;
+        //
+        //entrypoint[17] = 0xFF;          // jmp rax
+        //entrypoint[18] = 0xE0;
+
+        entrypoint[10] = 0xFF;          // jmp rax
+        entrypoint[11] = 0xE0;
 
 #else ! _WIN64
 
@@ -753,7 +932,8 @@ _FX void Ldr_Inject_Init(BOOLEAN bHostInject)
 //---------------------------------------------------------------------------
 
 
-_FX void Ldr_Inject_Entry(ULONG_PTR *pRetAddr)
+//_FX void Ldr_Inject_Entry(ULONG_PTR *pRetAddr)
+_FX void* Ldr_Inject_Entry(ULONG_PTR *pPtr)
 {
     UCHAR *entrypoint;
     ULONG dummy_prot;
@@ -762,8 +942,21 @@ _FX void Ldr_Inject_Entry(ULONG_PTR *pRetAddr)
     // restore correct code sequence at the entrypoint
     //
 
-    entrypoint = ((UCHAR *)*pRetAddr) - LDR_INJECT_NUM_SAVE_BYTES;
-    *pRetAddr = (ULONG_PTR)entrypoint;
+//#ifdef _M_ARM64
+//    entrypoint = ((UCHAR *)*pRetAddr) - (LDR_INJECT_NUM_SAVE_BYTES - sizeof(ULONG_PTR)); // after blr comes the 64bit address
+//#else
+//    entrypoint = ((UCHAR *)*pRetAddr) - LDR_INJECT_NUM_SAVE_BYTES;
+//#endif
+//    *pRetAddr = (ULONG_PTR)entrypoint;
+#ifdef _M_ARM64
+    entrypoint = (UCHAR*)pPtr;
+#elif _WIN64
+    // entrypoint = (UCHAR*)pPtr;
+    entrypoint = (UCHAR*)g_entrypoint;
+#else // x86
+    entrypoint = ((UCHAR *)*pPtr) - LDR_INJECT_NUM_SAVE_BYTES;
+    *pPtr = (ULONG_PTR)entrypoint;
+#endif
 
     // If entrypoint hook is different, need to adjust offset. Copying the original byets won't have the correct offset.
     // MS UEV also hooks exe entry.
@@ -786,6 +979,10 @@ _FX void Ldr_Inject_Entry(ULONG_PTR *pRetAddr)
     VirtualProtect(entrypoint, LDR_INJECT_NUM_SAVE_BYTES,
                    Ldr_Inject_OldProtect, &dummy_prot);
 
+#ifdef _M_ARM64
+    NtFlushInstructionCache(GetCurrentProcess(), entrypoint, LDR_INJECT_NUM_SAVE_BYTES);
+#endif
+
     if (!g_bHostInject)
     {
 
@@ -803,11 +1000,29 @@ _FX void Ldr_Inject_Entry(ULONG_PTR *pRetAddr)
         //
 
         Ldr_LoadInjectDlls(g_bHostInject);
-        
+
         Dll_InitExeEntry();
     }
     else
     {
         Ldr_LoadInjectDlls(g_bHostInject);
     }
+    
+	
+    //
+    // free the syscall/inject data area which is no longer needed
+    //
+
+#ifdef _M_ARM64EC
+    extern ULONG* SbieApi_SyscallPtr;
+    SbieApi_SyscallPtr = NULL;
+#endif
+    extern SBIELOW_DATA* SbieApi_data;
+    VirtualFree((void*)SbieApi_data->syscall_data, 0, MEM_RELEASE);
+
+    //
+    // return original entry point address to jump to
+    //
+
+    return entrypoint;
 }

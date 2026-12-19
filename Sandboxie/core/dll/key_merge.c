@@ -1,5 +1,6 @@
 /*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
+ * Copyright 2021-2023 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -19,6 +20,7 @@
 // Key Merge
 //---------------------------------------------------------------------------
 
+#include "common/pattern.h"
 
 //---------------------------------------------------------------------------
 // Structures and Types
@@ -35,6 +37,7 @@ typedef struct _KEY_MERGE {
 
     BOOLEAN subkeys_merged;
     LARGE_INTEGER last_write_time;
+    ULONGLONG last_paths_version;
     LIST subkeys;
 
     ULONG last_index;
@@ -97,6 +100,8 @@ static NTSTATUS Key_MergeCacheSubkeys(KEY_MERGE *merge, HANDLE TrueHandle);
 
 static NTSTATUS Key_MergeCacheValues(KEY_MERGE *merge, HANDLE TrueHandle);
 
+static NTSTATUS Key_MergeCacheDummys(KEY_MERGE *merge, const WCHAR *TruePath);
+
 static NTSTATUS Key_MergeSubkeys(
     KEY_MERGE *merge, KEY_MERGE *TrueMerge, HANDLE CopyHandle);
 
@@ -112,8 +117,8 @@ static NTSTATUS Key_GetMergedValue(
     ULONG Length,
     ULONG *ResultLength);
 
-static void Key_DiscardMergeByHandle(
-    THREAD_DATA *TlsData, HANDLE KeyHandle, BOOLEAN Recurse);
+static void Key_UpdateMergeByHandle(
+    THREAD_DATA *TlsData, HANDLE KeyHandle, BOOLEAN Removed);
 
 NTSTATUS File_NtCloseImpl(HANDLE FileHandle);
 
@@ -193,13 +198,15 @@ _FX NTSTATUS Key_Merge(
             // the same key path, so we are going to use it.
             //
 
-            break;
+            if(Key_PathsVersion == merge->last_paths_version)
+                break;
         }
 
         //
         // if we got here, we need to discard the stale entry
         //
 
+        Handle_UnRegisterHandler(merge->handle, Key_NtClose, NULL);
         List_Remove(&Key_Handles, merge);
         Key_MergeFree(merge, TRUE);
 
@@ -221,10 +228,13 @@ _FX NTSTATUS Key_Merge(
         merge->ticks = ticks_now;
         // merge->cant_merge = FALSE;       // memzero takes care of this
 
+        merge->last_paths_version = Key_PathsVersion;
+
         merge->name_len = TruePath_len;
         memcpy(merge->name, TruePath, TruePath_len + sizeof(WCHAR));
 
         List_Insert_Before(&Key_Handles, NULL, merge);
+        Handle_RegisterHandler(merge->handle, Key_NtClose, NULL, FALSE);
     }
 
     //
@@ -232,6 +242,7 @@ _FX NTSTATUS Key_Merge(
     // or CopyPath exist, but not both, so return special status
     //
 
+    if(!Key_Delete_v2 || !Key_HasDeleted_v2(TruePath))
     if (merge->cant_merge) {
 
         LeaveCriticalSection(&Key_Handles_CritSec);
@@ -314,6 +325,7 @@ _FX NTSTATUS Key_OpenForMerge(
     ULONG len;
     HANDLE TrueHandle;
     ULONG mp_flags;
+    const WCHAR* OriginalPath = NULL;
 
     *out_TrueMerge  = NULL;
     *out_CopyHandle = NULL;
@@ -359,7 +371,11 @@ _FX NTSTATUS Key_OpenForMerge(
             *out_CopyHandle, KeyBasicInformation,
             &info, sizeof(KEY_BASIC_INFORMATION), &len);
 
-        if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) {
+        if(status == STATUS_BUFFER_OVERFLOW)
+            status = STATUS_SUCCESS;
+
+        if (!Key_Delete_v2)
+        if (NT_SUCCESS(status)) {
             if (IS_DELETE_MARK(&info.LastWriteTime))
                 status = STATUS_KEY_DELETED;
             else
@@ -377,12 +393,27 @@ _FX NTSTATUS Key_OpenForMerge(
         // if we couldn't find a copy key, indicate there is nothing to merge
         //
 
-        status = STATUS_BAD_INITIAL_PC;
+        if (Key_Delete_v2 && Key_HasDeleted_v2(TruePath))
+            status = STATUS_SUCCESS;
+        else
+            status = STATUS_BAD_INITIAL_PC;
     }
 
     if (! NT_SUCCESS(status)) {
         *out_CopyHandle = NULL;
         return status;
+    }
+
+    //
+    // get the redirection location for this key if there is one
+    //
+
+    if (Key_Delete_v2) {
+        WCHAR* OldTruePath = Key_GetRelocation(TruePath);
+        if (OldTruePath) {
+            OriginalPath = TruePath;
+            TruePath = OldTruePath;
+        }
     }
 
     //
@@ -413,7 +444,7 @@ _FX NTSTATUS Key_OpenForMerge(
         if (NT_SUCCESS(status) || status == STATUS_BUFFER_OVERFLOW) {
 
             status = Key_MergeCache(
-                TrueHandle, &info.LastWriteTime, TruePath, out_TrueMerge);
+                TrueHandle, &info.LastWriteTime, OriginalPath ? OriginalPath : TruePath, out_TrueMerge);
         }
 
         File_NtCloseImpl(TrueHandle);
@@ -427,6 +458,17 @@ _FX NTSTATUS Key_OpenForMerge(
         //
 
         status = STATUS_SUCCESS;
+
+        BOOLEAN use_rule_specificity = (Dll_ProcessFlags & SBIE_FLAG_RULE_SPECIFICITY) != 0;
+
+        //
+        // if rule specificity is enabled we may not have access to this true path
+        // but still have access to some sub paths, in this case instead of listing the
+        // true directory we parse the rule list and construct a cached dummy directory
+        //
+
+        if (use_rule_specificity)
+            Key_MergeCache(NULL, &info.LastWriteTime, OriginalPath ? OriginalPath : TruePath, out_TrueMerge);
     }
 
     if (! NT_SUCCESS(status)) {
@@ -574,7 +616,7 @@ _FX NTSTATUS Key_MergeCache(
     //
     // this function returns (possibly first creating) a cached KEY_MERGE
     // which represents only the true key for a particular key path.
-    // this makes a noticable performance difference, because most true
+    // this makes a noticeable performance difference, because most true
     // keys don't change during the lifetime of a sandboxed process,
     // but they still need to be repeatedly merged with copy keys
     //
@@ -621,7 +663,7 @@ _FX NTSTATUS Key_MergeCache(
 
     if (merge) {
 
-        if (LastWriteTime->QuadPart == merge->last_write_time.QuadPart) {
+        if (LastWriteTime->QuadPart == merge->last_write_time.QuadPart && Key_PathsVersion == merge->last_paths_version) {
             *out_TrueMerge = merge;
             return STATUS_SUCCESS;
         }
@@ -644,14 +686,20 @@ _FX NTSTATUS Key_MergeCache(
     }
 
     merge->last_write_time.QuadPart = LastWriteTime->QuadPart;
+    merge->last_paths_version = Key_PathsVersion;
 
     //
     // build the subkeys and values in the true merge
     //
 
-    status = Key_MergeCacheSubkeys(merge, TrueHandle);
-    if (NT_SUCCESS(status))
-        status = Key_MergeCacheValues(merge, TrueHandle);
+    if (TrueHandle != NULL) {
+        status = Key_MergeCacheSubkeys(merge, TrueHandle);
+        if (NT_SUCCESS(status))
+            status = Key_MergeCacheValues(merge, TrueHandle);
+    }
+    else { // special case for rule specificity
+        status = Key_MergeCacheDummys(merge, TruePath);
+    }
     if (NT_SUCCESS(status))
         *out_TrueMerge = merge;
     else {
@@ -660,6 +708,120 @@ _FX NTSTATUS Key_MergeCache(
     }
 
     return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Key_MergeCacheDummys
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Key_MergeCacheDummys(KEY_MERGE *merge, const WCHAR *TruePath)
+{
+    ULONG len;
+    KEY_MERGE_SUBKEY *subkey, *subkey2;
+    NTSTATUS status;
+
+    //
+    // create a dummy key
+    //
+
+    LIST* lists[4];
+    SbieDll_GetReadablePaths(L'k', lists);
+
+    ULONG TruePathLen = wcslen(TruePath);
+    if (TruePathLen > 1 && TruePath[TruePathLen - 1] == L'\\')
+        TruePathLen--; // never take last \ into account
+
+    ULONG* PrevEntry = NULL;
+    for (int i=0; lists[i] != NULL; i++) {
+
+        PATTERN* pat = List_Head(lists[i]);
+        while (pat) {
+
+            const WCHAR* patstr = Pattern_Source(pat);
+
+            if (_wcsnicmp(TruePath, patstr, TruePathLen) == 0 && patstr[TruePathLen] == L'\\') {
+
+                const WCHAR* ptr = &patstr[TruePathLen + 1];
+                WCHAR* end = wcschr(ptr, L'\\');
+                if(end == NULL) end = wcschr(ptr, L'*');
+                if(end == NULL) end = wcschr(ptr, L'\0');
+                ULONG name_len = (ULONG)(end - ptr);
+
+                //
+                // check if the true path exists
+                //
+
+                WCHAR* FakePath = Dll_AllocTemp(TruePathLen * sizeof(WCHAR) + 1 + name_len * sizeof(WCHAR) + 10);
+
+                wmemcpy(FakePath, TruePath, TruePathLen);
+                FakePath[TruePathLen++] = L'\\';
+                FakePath[TruePathLen] = L'\0';
+                end = &FakePath[TruePathLen];
+                wmemcpy(end, ptr, name_len);
+                end[name_len] = L'\0';
+
+                HANDLE KeyHandle;
+                status = SbieApi_OpenKey(&KeyHandle, FakePath);
+
+                Dll_Free(FakePath);
+
+                //
+                // create the subkey
+                //
+
+                if (NT_SUCCESS(status)) {
+
+                    File_NtCloseImpl(KeyHandle);
+
+                    name_len *= sizeof(WCHAR);
+
+                    len = sizeof(KEY_MERGE_SUBKEY) + name_len + sizeof(WCHAR);
+                    subkey = Dll_Alloc(len);
+
+                    subkey->name_len = name_len;
+                    memcpy(subkey->name, ptr, subkey->name_len);
+                    subkey->name[subkey->name_len / sizeof(WCHAR)] = L'\0';
+
+                    subkey->LastWriteTime.QuadPart = 0; // todo: fix-me
+
+                    subkey->TitleOrClass = FALSE;
+
+                    //
+                    // find where to insert it.  if the new key is already larger than
+                    // our last key in the sorted list, instead directly at the end
+                    //
+
+                    subkey2 = List_Tail(&merge->subkeys);
+                    if (subkey2 && _wcsicmp(subkey2->name, subkey->name) < 0)
+                        subkey2 = NULL;
+                    else {
+                        subkey2 = List_Head(&merge->subkeys);
+                        while (subkey2) {
+                            int cmp = _wcsicmp(subkey2->name, subkey->name);
+                            if (cmp == 0) goto next;
+                            if (cmp > 0)
+                                break;
+                            subkey2 = List_Next(subkey2);
+                        }
+                    }
+
+                    if (subkey2)
+                        List_Insert_Before(&merge->subkeys, subkey2, subkey);
+                    else
+                        List_Insert_After(&merge->subkeys, NULL, subkey);
+                }
+            }
+
+        next:
+            pat = List_Next(pat);
+        }
+    }
+
+    SbieDll_ReleaseFilePathLock();
+
+    return STATUS_SUCCESS;
 }
 
 
@@ -728,6 +890,12 @@ _FX NTSTATUS Key_MergeCacheSubkeys(KEY_MERGE *merge, HANDLE TrueHandle)
                                 info->ClassOffset != -1 ||
                                 info->ClassLength);
 
+        if (Key_Delete_v2 && Key_IsDeletedEx_v2(merge->name, subkey->name, FALSE)) {
+            Dll_Free(subkey);
+            ++index;
+            continue;
+        }
+
         //
         // find where to insert it.  if the new key is already larger than
         // our last key in the sorted list, instead directly at the end
@@ -753,6 +921,7 @@ _FX NTSTATUS Key_MergeCacheSubkeys(KEY_MERGE *merge, HANDLE TrueHandle)
         ++index;
     }
 
+    Dll_Free(info);
     return STATUS_SUCCESS;
 }
 
@@ -826,6 +995,12 @@ _FX NTSTATUS Key_MergeCacheValues(KEY_MERGE *merge, HANDLE TrueHandle)
         memcpy(value->data_ptr,
                (UCHAR *)info + info->DataOffset, info->DataLength);
 
+        if (Key_Delete_v2 && Key_IsDeletedEx_v2(merge->name, value->name, TRUE)) {
+            Dll_Free(value);
+            ++index;
+            continue;
+        }
+
         //
         // find where to insert it
         //
@@ -844,6 +1019,7 @@ _FX NTSTATUS Key_MergeCacheValues(KEY_MERGE *merge, HANDLE TrueHandle)
         ++index;
     }
 
+    Dll_Free(info);
     return STATUS_SUCCESS;
 }
 
@@ -862,7 +1038,7 @@ _FX NTSTATUS Key_MergeSubkeys(
     KEY_NODE_INFORMATION *info;
     ULONG index;
     KEY_MERGE_SUBKEY *subkey, *subkey2;
-    BOOLEAN subkey_deleted;
+    BOOLEAN subkey_deleted = FALSE;
 
     //
     // get the latest of the two LastWriteTime fields
@@ -880,13 +1056,13 @@ _FX NTSTATUS Key_MergeSubkeys(
     }
 
     merge->last_write_time.QuadPart = info->LastWriteTime.QuadPart;
+    merge->last_paths_version = Key_PathsVersion;
 
     if (! TrueMerge)
         goto TrueHandleFinish;
 
-    if (TrueMerge->last_write_time.QuadPart >
-                                            merge->last_write_time.QuadPart)
-        merge->last_write_time.QuadPart = info->LastWriteTime.QuadPart;
+    if (TrueMerge->last_write_time.QuadPart > merge->last_write_time.QuadPart)
+        merge->last_write_time.QuadPart = TrueMerge->last_write_time.QuadPart;
 
     //
     // the true merge contains the list of all subkeys in the true key,
@@ -912,9 +1088,9 @@ TrueHandleFinish:
     ;
 
     //
-    // next, get the subkeys from CopyHandle.  subkeys that are
-    // marked deleted are removed from the merge.  other subkeys
-    // are insterted in sorted alphabetical order
+    // next, get the subkeys from CopyHandle. Subkeys that are
+    // marked as deleted are removed from the merge. Other subkeys
+    // are inserted in sorted alphabetical order
     //
 
     index = 0;
@@ -960,6 +1136,7 @@ TrueHandleFinish:
                                 info->ClassOffset != -1 ||
                                 info->ClassLength);
 
+        if (!Key_Delete_v2)
         if (IS_DELETE_MARK(&info->LastWriteTime))
             subkey_deleted = TRUE;
         else
@@ -986,7 +1163,8 @@ TrueHandleFinish:
                     if (subkey->TitleOrClass)
                         subkey2->TitleOrClass = subkey->TitleOrClass;
                 }
-                subkey_deleted = TRUE;
+                Dll_Free(subkey);
+                subkey = NULL;
                 break;
             }
 
@@ -1031,7 +1209,7 @@ _FX NTSTATUS Key_MergeValues(
     KEY_VALUE_FULL_INFORMATION *info;
     ULONG index;
     KEY_MERGE_VALUE *value, *value2;
-    BOOLEAN value_deleted;
+    BOOLEAN value_deleted = FALSE;
 
     info_len = 128;         // at least sizeof(KEY_VALUE_FULL_INFORMATION)
     info = Dll_Alloc(info_len);
@@ -1073,7 +1251,7 @@ TrueHandleFinish:
     //
     // next, get the values from CopyHandle.  values that are
     // marked deleted are removed from the merge.  other values
-    // are insterted in sorted alphabetical order
+    // are inserted in sorted alphabetical order
     //
 
     index = 0;
@@ -1123,6 +1301,7 @@ TrueHandleFinish:
         memcpy(value->data_ptr,
                (UCHAR *)info + info->DataOffset, value->data_len);
 
+        if (!Key_Delete_v2)
         if (info->Type == tzuk)
             value_deleted = TRUE;
         else
@@ -1345,11 +1524,110 @@ _FX NTSTATUS Key_GetMergedValue(
 
 
 //---------------------------------------------------------------------------
-// Key_DiscardMergeByPath
+// Key_RemoveSubkeyFromParentMerge
 //---------------------------------------------------------------------------
 
 
-_FX void Key_DiscardMergeByPath(const WCHAR *TruePath, BOOLEAN Recurse)
+_FX void Key_RemoveSubkeyFromParentMerge(LIST* list, 
+    const WCHAR *ParentPath, const WCHAR *SubkeyName)
+{
+    ULONG ParentPath_len;
+    KEY_MERGE *merge;
+    KEY_MERGE_SUBKEY *subkey;
+
+    ParentPath_len = wcslen(ParentPath) * sizeof(WCHAR);
+
+    merge = List_Head(list);
+    while (merge) {
+
+        KEY_MERGE *next = List_Next(merge);
+
+        if (merge->name_len == ParentPath_len && _wcsnicmp(
+                merge->name, ParentPath, ParentPath_len / sizeof(WCHAR)) == 0) {
+
+            subkey = List_Head(&merge->subkeys);
+            while (subkey) {
+                if (_wcsicmp(subkey->name, SubkeyName) == 0) {
+                    List_Remove(&merge->subkeys, subkey);
+                    Dll_Free(subkey);
+                    break;
+                }
+                subkey = List_Next(subkey);
+            }
+        }
+
+        merge = next;
+    }
+}
+
+
+//---------------------------------------------------------------------------
+// Key_AddSubkeyToParentMerge
+//---------------------------------------------------------------------------
+
+
+_FX void Key_AddSubkeyToParentMerge(LIST* list, 
+    const WCHAR *ParentPath, const WCHAR *SubkeyName)
+{
+    ULONG ParentPath_len;
+    ULONG name_len;
+    KEY_MERGE *merge;
+    KEY_MERGE_SUBKEY *subkey, *subkey2;
+    ULONG len;
+
+    ParentPath_len = wcslen(ParentPath) * sizeof(WCHAR);
+    name_len = wcslen(SubkeyName) * sizeof(WCHAR);
+
+    merge = List_Head(list);
+    while (merge) {
+
+        KEY_MERGE *next = List_Next(merge);
+
+        if (merge->name_len == ParentPath_len && _wcsnicmp(
+                merge->name, ParentPath, ParentPath_len / sizeof(WCHAR)) == 0) {
+
+            len = sizeof(KEY_MERGE_SUBKEY) + name_len + sizeof(WCHAR);
+            subkey = Dll_Alloc(len);
+
+            subkey->name_len = name_len;
+            memcpy(subkey->name, SubkeyName, name_len);
+            subkey->name[name_len / sizeof(WCHAR)] = L'\0';
+
+            subkey->LastWriteTime.QuadPart = 0;
+            subkey->TitleOrClass = FALSE;
+
+            subkey2 = List_Head(&merge->subkeys);
+            while (subkey2) {
+                int cmp = _wcsicmp(subkey2->name, subkey->name);
+                if (cmp == 0) {
+                    Dll_Free(subkey);
+                    subkey = NULL;
+                    break;
+                }
+                if (cmp > 0)
+                    break;
+                subkey2 = List_Next(subkey2);
+            }
+
+            if (subkey) {
+                if (subkey2)
+                    List_Insert_Before(&merge->subkeys, subkey2, subkey);
+                else
+                    List_Insert_After(&merge->subkeys, NULL, subkey);
+            }
+        }
+
+        merge = next;
+    }
+}
+
+
+//---------------------------------------------------------------------------
+// Key_UpdateMergeByPath
+//---------------------------------------------------------------------------
+
+
+_FX void Key_UpdateMergeByPath(const WCHAR *TruePath, BOOLEAN Removed, BOOLEAN Added)
 {
     ULONG TruePath_len;
     KEY_MERGE *merge;
@@ -1359,6 +1637,21 @@ _FX void Key_DiscardMergeByPath(const WCHAR *TruePath, BOOLEAN Recurse)
     if (! TryEnterCriticalSection(&Key_Handles_CritSec))
         return;
 
+    if (Key_Delete_v2) {
+        WCHAR* backslash = wcsrchr(TruePath, L'\\');
+        if (backslash) {
+            *backslash = L'\0';
+            WCHAR* name = backslash + 1;
+            if (Removed) {
+                Key_RemoveSubkeyFromParentMerge(&Key_Handles, TruePath, name);
+                Key_RemoveSubkeyFromParentMerge(&Key_MergeCacheList, TruePath, name);
+            }
+            if (Added)
+                Key_AddSubkeyToParentMerge(&Key_Handles, TruePath, name);
+            *backslash = L'\\';
+        }
+    }
+
     merge = List_Head(&Key_Handles);
     while (merge) {
 
@@ -1367,16 +1660,17 @@ _FX void Key_DiscardMergeByPath(const WCHAR *TruePath, BOOLEAN Recurse)
         if (merge->name_len == TruePath_len && _wcsnicmp(
                 merge->name, TruePath, TruePath_len / sizeof(WCHAR)) == 0) {
 
-            if (Recurse) {
+            if (!Key_Delete_v2 && (Removed || Added)) {
                 WCHAR *backslash = wcsrchr(merge->name, L'\\');
                 if (backslash) {
                     *backslash = L'\0';
-                    Key_DiscardMergeByPath(merge->name, FALSE);
+                    Key_UpdateMergeByPath(merge->name, FALSE, FALSE);
                     *backslash = L'\\';
                     next = List_Next(merge);
                 }
             }
 
+            Handle_UnRegisterHandler(merge->handle, Key_NtClose, NULL);
             List_Remove(&Key_Handles, merge);
             Key_MergeFree(merge, TRUE);
         }
@@ -1389,12 +1683,12 @@ _FX void Key_DiscardMergeByPath(const WCHAR *TruePath, BOOLEAN Recurse)
 
 
 //---------------------------------------------------------------------------
-// Key_DiscardMergeByHandle
+// Key_UpdateMergeByHandle
 //---------------------------------------------------------------------------
 
 
-_FX void Key_DiscardMergeByHandle(
-    THREAD_DATA *TlsData, HANDLE KeyHandle, BOOLEAN Recurse)
+_FX void Key_UpdateMergeByHandle(
+    THREAD_DATA *TlsData, HANDLE KeyHandle, BOOLEAN Removed)
 {
     NTSTATUS status;
     UNICODE_STRING objname;
@@ -1409,7 +1703,7 @@ _FX void Key_DiscardMergeByHandle(
 
     status = Key_GetName(KeyHandle, &objname, &TruePath, &CopyPath, NULL);
     if (NT_SUCCESS(status))
-        Key_DiscardMergeByPath(TruePath, Recurse);
+        Key_UpdateMergeByPath(TruePath, Removed, FALSE);
 
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         status = GetExceptionCode();
@@ -1424,7 +1718,7 @@ _FX void Key_DiscardMergeByHandle(
 //---------------------------------------------------------------------------
 
 
-_FX void Key_NtClose(HANDLE KeyHandle)
+_FX void Key_NtClose(HANDLE KeyHandle, void* CloseParams)
 {
     KEY_MERGE *merge;
 
@@ -1444,7 +1738,7 @@ _FX void Key_NtClose(HANDLE KeyHandle)
             merge->ticks = 0;
             break;
         }
-        merge = List_Next(merge);;
+        merge = List_Next(merge);
     }
 
     LeaveCriticalSection(&Key_Handles_CritSec);

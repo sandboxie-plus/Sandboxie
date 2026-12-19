@@ -1,6 +1,6 @@
-/*
+ï»¿/*
  * Copyright 2004-2020 Sandboxie Holdings, LLC 
- * Copyright 2020-2021 David Xanatos, xanasoft.com
+ * Copyright 2020-2026 David Xanatos, xanasoft.com
  *
  * This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -21,22 +21,37 @@
 #ifndef _MY_VERSION_H
 #define _MY_VERSION_H
 
-#define MY_VERSION_BINARY       5,50,6
-#define MY_VERSION_STRING       "5.50.6"
-#define MY_VERSION_COMPAT		"5.50.0" // this refers to the driver ABI compatibility
+#define STR2(X) #X
+#define STR(X) STR2(X)
 
-// These #defines are used by either Resource Compiler, or by NSIC installer
+#define VERSION_MJR		5
+#define VERSION_MIN 	74
+#define VERSION_REV 	2
+#define VERSION_UPD 	0
+
+#if VERSION_UPD > 0
+  #define MY_VERSION_BINARY VERSION_MJR,VERSION_MIN,VERSION_REV,VERSION_UPD
+  #define MY_VERSION_STRING STR(VERSION_MJR.VERSION_MIN.VERSION_REV.VERSION_UPD)
+#else
+  #define MY_VERSION_BINARY VERSION_MJR,VERSION_MIN,VERSION_REV
+  #define MY_VERSION_STRING STR(VERSION_MJR.VERSION_MIN.VERSION_REV)
+#endif
+#define MY_ABI_VERSION  0x57230
+
+// These #defines are used by either Resource Compiler or NSIS installer
 #define SBIE_INSTALLER_PATH		"..\\Bin\\"
 #define SBIE_INSTALLER_PATH_32  "..\\Bin\\Win32\\SandboxieInstall32.exe"
 #define SBIE_INSTALLER_PATH_64  "..\\Bin\\x64\\SandboxieInstall64.exe"
 
 #define MY_PRODUCT_NAME_STRING  "Sandboxie"
-#define MY_COMPANY_NAME_STRING  "sandboxie-plus.com"
-#define MY_COPYRIGHT_STRING     "Copyright © 2020-2021 by David Xanatos (xanasoft.com)"
-#define MY_COPYRIGHT_STRING_OLD "Copyright © 2004-2020 by Sandboxie Holdings, LLC"
+#define MY_COMPANY_NAME_STRING  "Sandboxie-Plus.com"
+#define MY_COPYRIGHT_STRING     "Copyright Â© 2020-2026 by David Xanatos (xanasoft.com)"
+#define MY_COPYRIGHT_STRING_OLD "Copyright Â© 2004-2020 by Sandboxie Holdings, LLC"
 
 #define SANDBOXIE               L"Sandboxie"
 #define SBIE                    L"SBIE"
+
+#define SBIE_RID                100 // must be between 80 and 111 inclusive
 
 #define SANDBOXIE_USER			L"Sandboxie"
 
@@ -57,7 +72,6 @@
 
 #define START_EXE               L"Start.exe"
 
-// see also environment variable in session.bat
 #define SBIEDLL                 L"SbieDll"
 
 #define SBIEMSG_DLL             L"SbieMsg.dll"
@@ -71,8 +85,6 @@
 #define MY_AUTOPLAY_CLSID_STR   "7E950284-E123-49F4-B32B-A806C090D747"
 #define MY_AUTOPLAY_CLSID       0x7E950284, 0xE123, 0x49F4, \
                                 { 0xB3, 0x2B, 0xA8,0x06, 0xC0, 0x90, 0xD7, 0x47 }
-
-#define SBIECTRL_LOGO_IMAGE     "../res/MastheadLogo.jpg"
 
 #define TITLE_SUFFIX_W          L" [#]"
 #define TITLE_SUFFIX_A           " [#]"

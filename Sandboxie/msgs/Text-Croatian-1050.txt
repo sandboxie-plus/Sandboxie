@@ -1,7 +1,7 @@
 #----------------------------------------------------------------------------
 # SbieDrv
 #
-# Initialization errors issued to to the System event Log
+# Initialization errors issued to the System event Log
 #----------------------------------------------------------------------------
 
 1101;evt;inf;01
@@ -2903,7 +2903,7 @@ Zadana lista blokiranih TCP/IP portova
 .
 
 4294;txt;01
-Dopustite programima da osvježe skočnu listu na Windows 7 taskbaru
+Dopustite programima da osvježe skočnu listu na Windows taskbaru
 .
 
 #----------------------------------------------------------------------------
@@ -3686,6 +3686,10 @@ U protivnom kliknite Poništi za prekid instalacije.
 Odaberite DA za spremanje konfiguracijskih postavki u Sandboxie.ini datoteku.
 
 Odaberite NE za brisanje Sandboxie.ini datoteke i gubitak vaših konfiguracijskih postavki.
+.
+
+8055;ins;01
+Dostupno je mrežno ažuriranje Templates.ini i/ili prijevoda za ovu verziju sandboxiea, želite li ga instalirati?
 .
 
 #----------------------------------------------------------------------------

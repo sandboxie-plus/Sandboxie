@@ -25,6 +25,8 @@
 #include <sddl.h>
 #include <stdio.h>
 #include <psapi.h>
+#include <winioctl.h>
+#include <ioapiset.h>
 
 #include "misc.h"
 #include "DriverAssist.h"
@@ -32,7 +34,10 @@
 #include "common/my_version.h"
 #include "core/dll/sbiedll.h"
 #include "core/drv/api_defs.h"
-
+#include "sbieiniserver.h"
+#include "MountManager.h"
+#include "GuiWire.h"
+#include "GuiServer.h"
 
 //---------------------------------------------------------------------------
 // Variables
@@ -47,6 +52,8 @@ typedef struct _MSG_DATA
 
 DriverAssist *DriverAssist::m_instance = NULL;
 
+std::map<std::wstring, std::wstring> DriverAssist::m_SidCache;
+CRITICAL_SECTION DriverAssist::m_SidCache_CritSec;
 
 //---------------------------------------------------------------------------
 // Constructor
@@ -63,6 +70,12 @@ DriverAssist::DriverAssist()
 
     InitializeCriticalSection(&m_LogMessage_CritSec);
     InitializeCriticalSection(&m_critSecHostInjectedSvcs);
+}
+
+DriverAssist::~DriverAssist()
+{
+	DeleteCriticalSection(&m_LogMessage_CritSec);
+	DeleteCriticalSection(&m_critSecHostInjectedSvcs);
 }
 
 
@@ -110,8 +123,10 @@ bool DriverAssist::InitializePortAndThreads()
     PSECURITY_DESCRIPTOR sd;
     ULONG i, n;
 
+    InitSIDs();
+
     //
-    // create a security descriptor with a limited dacl
+    // create a security descriptor with a limited DACL
     // owner:system, group:system, dacl(allow;generic_all;system)
     //
 
@@ -228,6 +243,8 @@ void DriverAssist::ShutdownPortAndThreads()
 
     if (PortHandle)
         NtClose(PortHandle);
+
+    CleanUpSIDs();
 }
 
 
@@ -278,6 +295,11 @@ void DriverAssist::MsgWorkerThread(void *MyMsg)
         CancelProcess(data_ptr);
 
     }
+    else if (msgid == SVC_MOUNTED_HIVE) {
+
+        HiveMounted(data_ptr);
+
+    }
     else if (msgid == SVC_UNMOUNT_HIVE) {
 
         UnmountHive(data_ptr);
@@ -285,10 +307,23 @@ void DriverAssist::MsgWorkerThread(void *MyMsg)
     }
     else if (msgid == SVC_LOG_MESSAGE) {
 
-        LogMessage();
+        LogMessage(data_ptr);
 
     }
-    else if (msgid == SVC_RESTART_HOST_INJECTED_SVCS) {
+    else if (msgid == SVC_CONFIG_UPDATED) {
+
+        //
+        // In case the ini was edited externally, i.e. by notepad.exe 
+        // we update the ini cache each time the driver reloads the ini file.
+        // 
+        // In newer builds the driver tells us which process issued the reload
+        // if we did it we don't need to purge the cached ini data
+        //
+
+        if(data_len < sizeof(ULONG) || *(ULONG*)data_ptr != GetCurrentProcessId())
+            SbieIniServer::NotifyConfigReloaded();
+
+        SbieDll_InjectLow_InitSyscalls(TRUE);
 
         RestartHostInjectedSvcs();
     }
@@ -342,6 +377,79 @@ void DriverAssist::Thread()
 
 
 //---------------------------------------------------------------------------
+// InitializeSidCache
+//---------------------------------------------------------------------------
+
+
+void DriverAssist::InitializeSidCache()
+{
+    InitializeCriticalSection(&m_SidCache_CritSec);
+}
+
+
+//---------------------------------------------------------------------------
+// DestroySidCache
+//---------------------------------------------------------------------------
+
+
+void DriverAssist::DestroySidCache()
+{
+    DeleteCriticalSection(&m_SidCache_CritSec);
+}
+
+
+//---------------------------------------------------------------------------
+// LookupSidCached
+//---------------------------------------------------------------------------
+
+
+bool DriverAssist::LookupSidCached(const PSID pSid, WCHAR* UserName, ULONG* UserNameLen)
+{
+    bool ok = false;
+    WCHAR domain[256];
+    ULONG domain_len = sizeof(domain) / sizeof(WCHAR) - 4;
+    SID_NAME_USE use;
+
+    LPWSTR pStr;
+    if (!ConvertSidToStringSid(pSid, &pStr))
+        return false;
+
+
+    EnterCriticalSection(&m_SidCache_CritSec);
+
+    auto I = m_SidCache.find(pStr);
+    if (I != m_SidCache.end())
+    {
+        wcscpy_s(UserName, *UserNameLen, I->second.c_str());
+        *UserNameLen = I->second.length();
+        ok = true;
+    }
+    
+    LeaveCriticalSection(&m_SidCache_CritSec);
+
+
+    if (!ok) {
+
+        ok = LookupAccountSid(NULL, pSid, UserName, UserNameLen, domain, &domain_len, &use);
+
+        if (ok) {
+
+            EnterCriticalSection(&m_SidCache_CritSec);
+
+            m_SidCache[pStr] = UserName;
+
+            LeaveCriticalSection(&m_SidCache_CritSec);
+        }
+    }
+
+
+    LocalFree(pStr);
+
+    return ok;
+}
+
+
+//---------------------------------------------------------------------------
 // LookupSid
 //---------------------------------------------------------------------------
 
@@ -359,14 +467,15 @@ void DriverAssist::LookupSid(void *_msg)
 
     WCHAR username[256];
     ULONG username_len = sizeof(username) / sizeof(WCHAR) - 4;
-    WCHAR domain[256];
-    ULONG domain_len = sizeof(domain) / sizeof(WCHAR) - 4;
-    SID_NAME_USE use;
+    //WCHAR domain[256];
+    //ULONG domain_len = sizeof(domain) / sizeof(WCHAR) - 4;
+    //SID_NAME_USE use;
 
     username[0] = L'\0';
 
-    b = LookupAccountSid(
-        NULL, pSid, username, &username_len, domain, &domain_len, &use);
+    //b = LookupAccountSid(
+    //    NULL, pSid, username, &username_len, domain, &domain_len, &use);
+    b = LookupSidCached(pSid, username, &username_len);
 
     if ((! b) && GetLastError() == ERROR_NONE_MAPPED) {
 
@@ -458,7 +567,7 @@ void DriverAssist::CancelProcess(void *_msg)
 
     if (msg->reason == 0)
         SbieApi_LogEx(msg->session_id, 2314, msg->process_name);
-	else if (msg->reason != -1) // in this case we have SBIE1308 and dont want any other messages
+	else if (msg->reason != -1) // in this case we have SBIE1308 and don't want any other messages
 		SbieApi_LogEx(msg->session_id, 2314, L"%S [%d / %d]", msg->process_name, msg->process_id, msg->reason);
 }
 
@@ -467,9 +576,153 @@ extern void RestartHostInjectedSvcs();
 
 void DriverAssist::RestartHostInjectedSvcs()
 {
-    EnterCriticalSection(&m_critSecHostInjectedSvcs);
-    ::RestartHostInjectedSvcs();
-    LeaveCriticalSection(&m_critSecHostInjectedSvcs);
+    //
+    // SbieCtrl issues a refresh on every setting change,
+    // resulting in this function getting triggered way to often, 
+    // hence we implement a small workaround.
+    // The first thread to hit this monitors how many 
+    // calls go in and waits until the last one,
+    // then it starts the Job.
+    //
+
+    static volatile ULONG JobCounter = 0;
+    if (InterlockedIncrement(&JobCounter) == 1) {
+        do {
+            Sleep(250);
+        } while (JobCounter > 1);
+        EnterCriticalSection(&m_critSecHostInjectedSvcs);
+        ::RestartHostInjectedSvcs();
+        LeaveCriticalSection(&m_critSecHostInjectedSvcs);
+    }
+    InterlockedDecrement(&JobCounter);
+}
+
+
+//---------------------------------------------------------------------------
+// VolHas8dot3Support
+//---------------------------------------------------------------------------
+
+// VolumeFlags bit values (see FILE_FS_PERSISTENT_VOLUME_INFORMATION.VolumeFlags)
+#define PERSISTENT_VOLUME_STATE_SHORT_NAME_CREATION_DISABLED 0x00000001		// No 8.3 name creation on this volume
+
+//
+// Structure for FSCTL_SET_PERSISTENT_VOLUME_STATE and FSCTL_GET_PERSISTENT_VOLUME_STATE
+// The initial version will be 1.0
+//
+typedef struct _FILE_FS_PERSISTENT_VOLUME_INFORMATION {
+
+    ULONG VolumeFlags;
+    ULONG FlagMask;
+    ULONG Version;
+    ULONG Reserved;
+
+} FILE_FS_PERSISTENT_VOLUME_INFORMATION, *PFILE_FS_PERSISTENT_VOLUME_INFORMATION;
+
+// FltFsControlFile or ZwFsControlFile call # to query persistent volume info (if used in DDK)
+// CAN ALSO USE WITH: DeviceIOControl (which is what we will do)
+#define FSCTL_QUERY_PERSISTENT_VOLUME_STATE CTL_CODE(FILE_DEVICE_FILE_SYSTEM, 143, METHOD_BUFFERED, FILE_ANY_ACCESS)  // FILE_FS_PERSISTENT_VOLUME_INFORMATION
+
+BOOL VolHas8dot3Support(WCHAR* path)
+{
+    BOOL is8Dot3 = TRUE;
+
+    HANDLE hFile;
+    OBJECT_ATTRIBUTES objattrs;
+    UNICODE_STRING uni;
+    //NTSTATUS status;
+    //IO_STATUS_BLOCK MyIoStatusBlock;
+
+    RtlInitUnicodeString(&uni, path);
+    InitializeObjectAttributes(&objattrs, &uni, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+    //status = NtOpenFile(&hFile, GENERIC_READ, &objattrs, &MyIoStatusBlock, FILE_SHARE_READ | FILE_SHARE_WRITE, 0);
+    //if (NT_SUCCESS(status)) {
+    WCHAR device[] = L"\\\\.\\X:";
+    device[4] = path[0];
+    hFile = CreateFile(device, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, 0, (HANDLE)NULL);
+    if (hFile != INVALID_HANDLE_VALUE) {
+
+        FILE_FS_PERSISTENT_VOLUME_INFORMATION inbuf = { 0 };
+	    FILE_FS_PERSISTENT_VOLUME_INFORMATION outbuf = { 0 };
+	    inbuf.FlagMask = PERSISTENT_VOLUME_STATE_SHORT_NAME_CREATION_DISABLED;
+	    inbuf.Version = 1;
+        
+        //status = NtFsControlFile(hFile, NULL, NULL, NULL, &MyIoStatusBlock, FSCTL_QUERY_PERSISTENT_VOLUME_STATE, &inbuf, sizeof(inbuf), &outbuf, sizeof(outbuf));
+        //if(NT_SUCCESS(status)) {
+        DWORD BytesReturned;
+        if(DeviceIoControl(hFile, FSCTL_QUERY_PERSISTENT_VOLUME_STATE, &inbuf, sizeof(inbuf), &outbuf, sizeof(outbuf), &BytesReturned, 0)){
+
+		    is8Dot3 = (outbuf.VolumeFlags & PERSISTENT_VOLUME_STATE_SHORT_NAME_CREATION_DISABLED) ? FALSE : TRUE;
+	    }
+
+        NtClose(hFile);
+    }
+
+    return is8Dot3;
+}
+
+
+//---------------------------------------------------------------------------
+// HiveMounted
+//---------------------------------------------------------------------------
+
+
+void DriverAssist::HiveMounted(void *_msg)
+{
+    SVC_REGHIVE_MSG *msg = (SVC_REGHIVE_MSG *)_msg;
+
+	ULONG errlvl = 0;
+    WCHAR* file_root_path = NULL;
+    WCHAR* reg_root_path = NULL;
+
+    ULONG file_len = 0;
+    ULONG reg_len = 0;
+    if (!NT_SUCCESS(SbieApi_QueryProcessPath((HANDLE)msg->process_id, NULL, NULL, NULL, &file_len, &reg_len, NULL))) {
+        errlvl = 0x12;
+        goto finish;
+    }
+    file_root_path = (WCHAR*)HeapAlloc(GetProcessHeap(), 0, file_len + 16);
+    reg_root_path = (WCHAR*)HeapAlloc(GetProcessHeap(), 0, reg_len + 16);
+    if (!file_root_path || !reg_root_path) {
+        errlvl = 0x13;
+        goto finish;
+    }
+    if (!NT_SUCCESS(SbieApi_QueryProcessPath((HANDLE)msg->process_id, file_root_path, reg_root_path, NULL, &file_len, &reg_len, NULL))) {
+        errlvl = 0x14;
+        goto finish;
+    }
+
+    //
+    // lock box root if present
+    //
+
+    MountManager::GetInstance()->LockBoxRoot(reg_root_path, msg->session_id);
+
+    //
+    // check if the box is located on a volume without 8.3 naming
+    // as this may cause issues with old installers
+    //
+
+    if (SbieApi_QueryConfBool(msg->boxname, L"EnableVerboseChecks", FALSE)) {
+
+        if (SbieDll_TranslateNtToDosPath(reg_root_path)) { // wcslen(reg_root_path) > 22 &&
+
+            if (!VolHas8dot3Support(reg_root_path)) {
+
+                SbieApi_LogEx(msg->session_id, 2227, L"%S (%S)", msg->boxname, reg_root_path);
+            }
+        }
+    }
+
+    //
+    // finish
+    //
+
+finish:
+    if (file_root_path) 
+        HeapFree(GetProcessHeap(), 0, file_root_path);
+    if (reg_root_path) 
+        HeapFree(GetProcessHeap(), 0, reg_root_path);
 }
 
 
@@ -480,7 +733,7 @@ void DriverAssist::RestartHostInjectedSvcs()
 
 void DriverAssist::UnmountHive(void *_msg)
 {
-    SVC_UNMOUNT_MSG *msg = (SVC_UNMOUNT_MSG *)_msg;
+    SVC_REGHIVE_MSG *msg = (SVC_REGHIVE_MSG *)_msg;
     ULONG rc, retries;
 
     //
@@ -550,7 +803,7 @@ void DriverAssist::UnmountHive(void *_msg)
 
     while (ShouldUnmount) {
 
-        WCHAR root_path[256];
+        WCHAR root_path[MAX_REG_ROOT_LEN];
         UNICODE_STRING root_uni;
         OBJECT_ATTRIBUTES root_objattrs;
         HANDLE root_key;
@@ -577,6 +830,15 @@ void DriverAssist::UnmountHive(void *_msg)
                 break;
             if (rc == 0)
                 NtClose(root_key);
+        }
+
+        if (rc == 0) {
+
+            //
+            // unmount box container if present
+            //
+
+            MountManager::GetInstance()->ReleaseBoxRoot(root_path, false, msg->session_id);
         }
 
         if (rc != 0)

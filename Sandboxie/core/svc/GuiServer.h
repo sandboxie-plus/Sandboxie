@@ -27,12 +27,18 @@
 #include "common/list.h"
 
 
+
+#define MAX_RPL_BUF_SIZE    32768
+
+
 class GuiServer
 {
 
 public:
 
     static GuiServer *GetInstance();
+
+    ULONG StartAsync(ULONG session_id, HANDLE hEvent);
 
     bool InitProcess(HANDLE hProcess, ULONG process_id, ULONG session_id,
                      BOOLEAN add_to_job);
@@ -48,6 +54,8 @@ public:
 protected:
 
     GuiServer();
+
+	~GuiServer();
 
     static void ReportError2336(
                         ULONG session_id, ULONG errlvl, ULONG status);
@@ -143,6 +151,8 @@ protected:
     ULONG SendPostMessageSlave(SlaveArgs *args);
 
     ULONG SendCopyDataSlave(SlaveArgs *args);
+
+    ULONG ShellNotifyIconSlave(SlaveArgs *args);
 
     ULONG ClipCursorSlave(SlaveArgs *args);
 

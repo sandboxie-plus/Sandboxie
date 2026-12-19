@@ -2893,7 +2893,7 @@ Senarai standar pangkalan TCP/IP terhalang
 .
 
 4294;txt;01
-Izinkan program-program untuk memutakhirkan senarai lompat dalam batang tugas Windows 7
+Izinkan program-program untuk memutakhirkan senarai lompat dalam batang tugas Windows
 .
 
 #----------------------------------------------------------------------------
@@ -3673,6 +3673,10 @@ Apakah Anda ingin menyimpan konfigurasi berkas Sandboxie.ini?
 Pilih YA untuk menyimpan penataan konfigurasi dalam berkas Sandboxie.ini.
 
 Pilih TIDAK untuk menghapus berkas Sandboxie.ini dan memunahkan penataan konfigurasi Anda.
+.
+
+8055;ins;01
+Ada pembaruan online dari Templates.ini dan/atau terjemahan untuk versi sandboxie ini, apakah Anda ingin menginstalnya?
 .
 
 #----------------------------------------------------------------------------

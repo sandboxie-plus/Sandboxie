@@ -43,7 +43,7 @@ static BOOLEAN Box_InitPaths(POOL *pool, BOX *box);
 
 static BOOLEAN Box_ExpandString(
     BOX *box, const WCHAR *model, const WCHAR *suffix,
-    WCHAR **path, ULONG *path_len);
+    WCHAR **path, ULONG *path_len, BOOLEAN *suppress_log);
 
 
 //---------------------------------------------------------------------------
@@ -55,7 +55,7 @@ _FX BOOLEAN Box_IsValidName(const WCHAR *name)
 {
     int i;
 
-    for (i = 0; i < BOXNAME_MAXLEN; ++i) {
+    for (i = 0; i < (BOXNAME_COUNT - 2); ++i) {
         if (! name[i])
             break;
         if (name[i] >= L'0' && name[i] <= L'9')
@@ -113,6 +113,8 @@ _FX void Box_Free(BOX *box)
             Mem_Free(box->expand_args, sizeof(CONF_EXPAND_ARGS));
         if (box->file_path)
             Mem_Free(box->file_path, box->file_path_len);
+        if (box->file_raw_path)
+            Mem_Free(box->file_raw_path, box->file_raw_path_len);
         if (box->key_path)
             Mem_Free(box->key_path, box->key_path_len);
         if (box->ipc_path)
@@ -282,6 +284,7 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
     const WCHAR *value;
     WCHAR suffix[80];
     BOOLEAN ok;
+    BOOLEAN suppress_file_root_log = FALSE;
     WCHAR *ptr1;
     WCHAR KeyPath[256];
 
@@ -308,12 +311,14 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
         value = _FileRootPath_Default;
 
     ok = Box_ExpandString(
-        box, value, suffix, &box->file_path, &box->file_path_len);
+        box, value, suffix, &box->file_path, &box->file_path_len,
+        &suppress_file_root_log);
     if (! ok) {
 
-        Log_Status_Ex_Session(
-            MSG_BOX_CREATE, 0x21, STATUS_UNSUCCESSFUL,
-            box->name, box->session_id);
+        if (! suppress_file_root_log)
+            Log_Status_Ex_Session(
+                MSG_BOX_CREATE, 0x21, STATUS_UNSUCCESSFUL,
+                box->name, box->session_id);
         return FALSE;
     }
 
@@ -321,8 +326,8 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
     // get the key paths
     //
 
-    ok = Box_ExpandString(box, L"%SystemTemp%", L"", &box->system_temp_path, &box->system_temp_path_len);
-    ok = Box_ExpandString(box, L"%DefaultSpoolDirectory%", L"", &box->spooler_directory, &box->spooler_directory_len);
+    ok = Box_ExpandString(box, L"%SystemTemp%", L"", &box->system_temp_path, &box->system_temp_path_len, NULL);
+    ok = Box_ExpandString(box, L"%DefaultSpoolDirectory%", L"", &box->spooler_directory, &box->spooler_directory_len, NULL);
 
     if (!ok) {
 
@@ -335,7 +340,7 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
     // sometimes we get here without a user temp var being set.  Check first to avoid an error popup.
     RtlStringCbPrintfW(KeyPath, sizeof(KeyPath), L"\\REGISTRY\\USER\\%.184s\\Environment", box->sid);
     if (DoesRegValueExist(RTL_REGISTRY_ABSOLUTE, KeyPath, L"temp"))
-        Box_ExpandString(box, L"%temp%", L"", &box->user_temp_path, &box->user_temp_path_len);
+        Box_ExpandString(box, L"%temp%", L"", &box->user_temp_path, &box->user_temp_path_len, NULL);
 
     suffix[0] = L'\0';
 
@@ -344,7 +349,7 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
         value = _KeyRootPath_Default;
 
     ok = Box_ExpandString(
-        box, value, suffix, &box->key_path, &box->key_path_len);
+        box, value, suffix, &box->key_path, &box->key_path_len, NULL);
     if (! ok) {
 
         Log_Status_Ex_Session(
@@ -364,7 +369,7 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
         value = _IpcRootPath_Default;
 
     ok = Box_ExpandString(
-        box, value, suffix, &box->ipc_path, &box->ipc_path_len);
+        box, value, suffix, &box->ipc_path, &box->ipc_path_len, NULL);
     if (! ok) {
 
         Log_Status_Ex_Session(
@@ -409,13 +414,16 @@ _FX BOOLEAN Box_InitPaths(POOL *pool, BOX *box)
 
 _FX BOOLEAN Box_ExpandString(
     BOX *box, const WCHAR *model, const WCHAR *suffix,
-    WCHAR **path, ULONG *path_len)
+    WCHAR **path, ULONG *path_len, BOOLEAN *suppress_log)
 {
     WCHAR *value1, *value2, *ptr;
     ULONG suffix_len, len;
     BOOLEAN ok = FALSE;
 
-    value1 = Conf_Expand(box->expand_args, model, NULL);
+    if (suppress_log)
+        *suppress_log = FALSE;
+
+    value1 = Conf_ExpandEx(box->expand_args, model, NULL, suppress_log);
     if (! value1)
         return FALSE;
 
@@ -446,7 +454,7 @@ _FX BOOLEAN Box_ExpandString(
         while (ptr[0]) {
             if (ptr[0] == L'\\' && ptr[1] == L'\\') {
 
-                ULONG move_len = len - (ULONG)(ptr - value2) + 1;
+                ULONG move_len = len - (ULONG)(ptr - value2);
                 wmemmove(ptr, ptr + 1, move_len);
                 --len;
 
@@ -526,6 +534,7 @@ _FX BOX *Box_Clone(POOL *pool, const BOX *model)
 
     CLONE_MEMBER(sid);
     CLONE_MEMBER(file_path);
+    CLONE_MEMBER(file_raw_path);
     CLONE_MEMBER(key_path);
     CLONE_MEMBER(ipc_path);
     CLONE_MEMBER(pipe_path);
@@ -536,6 +545,7 @@ _FX BOX *Box_Clone(POOL *pool, const BOX *model)
 #undef CLONE_MEMBER
 
     box->session_id = model->session_id;
+    box->fake_admin = model->fake_admin;
 
     if (! Box_InitConfExpandArgs(pool, box)) {
         Box_Free(box);

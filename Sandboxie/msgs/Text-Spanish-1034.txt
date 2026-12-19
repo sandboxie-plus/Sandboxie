@@ -1,7 +1,7 @@
 #----------------------------------------------------------------------------
 # SbieDrv
 #
-# Initialization errors issued to to the System event Log
+# Initialization errors issued to the System event Log
 #----------------------------------------------------------------------------
 
 1101;evt;inf;01
@@ -2995,7 +2995,7 @@ Lista predeterminada de puertos TCP/IP bloqueados
 .
 
 4294;txt;01
-Permitir a los programas actualizar las Jump Lists en la barra de tareas de Windows 7
+Permitir a los programas actualizar las Jump Lists en la barra de tareas de Windows
 .
 
 #----------------------------------------------------------------------------
@@ -3785,6 +3785,10 @@ instalación.
 Seleccione Sí para conservar los valores de configuración en el archivo Sandboxie.ini.
 
 Seleccione No para borrar el archivo Sandboxie.ini y perder sus valores de configuración.
+.
+
+8055;ins;01
+Hay disponible una actualización en línea de Templates.ini y/o las traducciones para esta versión de sandboxie, ¿quieres instalarla?
 .
 
 #----------------------------------------------------------------------------

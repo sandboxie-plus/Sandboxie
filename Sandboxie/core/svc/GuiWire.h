@@ -63,6 +63,7 @@ enum {
     GUI_WND_HOOK_NOTIFY,
     GUI_WND_HOOK_REGISTER,
     GUI_KILL_JOB,
+    GUI_SHELL_NOTIFY_ICON,
     GUI_MAX_REQUEST_CODE
 };
 
@@ -545,6 +546,7 @@ struct tagGUI_CLIP_CURSOR_REQ
     ULONG msgid;
     BOOLEAN have_rect;
     RECT rect;
+    LONG64 dpi_awareness_ctx;
 };
 
 typedef struct tagGUI_CLIP_CURSOR_REQ GUI_CLIP_CURSOR_REQ;
@@ -609,6 +611,7 @@ typedef struct tagGUI_SPLWOW64_REQ GUI_SPLWOW64_REQ;
 // Change Display Settings
 //---------------------------------------------------------------------------
 
+#ifndef NOGDI
 
 struct tagGUI_CHANGE_DISPLAY_SETTINGS_REQ
 {
@@ -635,6 +638,8 @@ typedef struct tagGUI_CHANGE_DISPLAY_SETTINGS_RPL
                                             GUI_CHANGE_DISPLAY_SETTINGS_RPL;
 
 
+#endif
+
 //---------------------------------------------------------------------------
 // Set Cursor Pos
 //---------------------------------------------------------------------------
@@ -646,6 +651,7 @@ struct tagGUI_SET_CURSOR_POS_REQ
     ULONG error;
     LONG x;
     LONG y;
+    LONG64 dpi_awareness_ctx;
 };
 
 struct tagGUI_SET_CURSOR_POS_RPL
@@ -760,10 +766,48 @@ typedef struct tagGUI_WND_HOOK_REGISTER_RPL GUI_WND_HOOK_REGISTER_RPL;
 struct tagGUI_KILL_JOB_REQ
 {
     ULONG msgid;
-    WCHAR boxname[34];
+    WCHAR boxname[BOXNAME_COUNT];
 };
 
 typedef struct tagGUI_KILL_JOB_REQ GUI_KILL_JOB_REQ;
+
+//---------------------------------------------------------------------------
+// Shell Notify Icon (tray icon proxy)
+//---------------------------------------------------------------------------
+
+// Platform-neutral representation of NOTIFYICONDATAW fields
+struct tagGUI_SHELL_NOTIFY_ICON_REQ
+{
+    ULONG msgid;
+    ULONG dwMessage;        // NIM_ADD, NIM_MODIFY, NIM_DELETE, etc.
+    ULONG cbSize;           // original cbSize from caller
+    ULONG hWnd;             // HWND as 32-bit (user handles fit in 32 bits)
+    ULONG uID;
+    ULONG uFlags;
+    ULONG uCallbackMessage;
+    ULONG hIcon;            // HICON as 32-bit (user handles fit in 32 bits)
+    WCHAR szTip[128];
+    DWORD dwState;
+    DWORD dwStateMask;
+    WCHAR szInfo[256];
+    UINT  uVersion;
+    WCHAR szInfoTitle[64];
+    DWORD dwInfoFlags;
+    GUID  guidItem;
+    ULONG hBalloonIcon;     // HICON as 32-bit
+    ULONG pad;
+};
+
+struct tagGUI_SHELL_NOTIFY_ICON_RPL
+{
+    ULONG status;
+    ULONG error;
+    ULONG result;           // BOOL return value from Shell_NotifyIconW
+    ULONG pad;
+};
+
+typedef struct tagGUI_SHELL_NOTIFY_ICON_REQ GUI_SHELL_NOTIFY_ICON_REQ;
+typedef struct tagGUI_SHELL_NOTIFY_ICON_RPL GUI_SHELL_NOTIFY_ICON_RPL;
 
 //---------------------------------------------------------------------------
 

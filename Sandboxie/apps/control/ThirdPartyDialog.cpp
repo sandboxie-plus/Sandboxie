@@ -35,6 +35,7 @@
 #define PATTERN XPATTERN
 #define _MY_POOL_H          // prevent inclusion of pool.h by pattern.h
 typedef void *POOL;
+#include "common/list.h"
 #include "common/pattern.h"
 
 
@@ -926,7 +927,7 @@ BOOL CThirdPartyDialog::CheckTemplate(const CString &tmpl_name)
                 continue;
             }
 
-            PATTERN *pat = Pattern_Create(NULL, value, TRUE);
+            PATTERN *pat = Pattern_Create(NULL, value, TRUE, 0);
             BOOLEAN match = FALSE;
 
             POSITION pos = list->GetHeadPosition();

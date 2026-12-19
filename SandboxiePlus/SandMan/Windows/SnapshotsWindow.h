@@ -12,6 +12,7 @@ class CSnapshotsWindow : public QDialog
 public:
 	CSnapshotsWindow(const CSandBoxPtr& pBox, QWidget *parent = Q_NULLPTR);
 	~CSnapshotsWindow();
+	void Refresh();
 
 	virtual void accept() {}
 	virtual void reject() { this->close(); }
@@ -27,6 +28,8 @@ private slots:
 
 	void OnTakeSnapshot();
 	void OnSelectSnapshot();
+	void OnSelectEmpty();
+	void OnChangeDefault();
 	void OnRemoveSnapshot();
 
 	void OnSaveInfo();
@@ -34,13 +37,17 @@ private slots:
 protected:
 	void closeEvent(QCloseEvent *e);
 
+	void SelectSnapshot(const QString& ID);
 	void HandleResult(SB_PROGRESS Status);
+
+	QVariant GetCurrentItem();
 
 	CSandBoxPtr m_pBox;
 	QString						m_CurSnapshot;
+	QString						m_DefaultSnapshot;
 	QMap<QVariant, QVariantMap> m_SnapshotMap;
 
-	QVariant	m_SellectedID;
+	QVariant	m_SelectedID;
 	int			m_SaveInfoPending;
 
 private:

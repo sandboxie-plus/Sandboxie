@@ -21,6 +21,8 @@
 
 
 #include "obj.h"
+#include "thread.h"
+#include "conf.h"
 
 
 //---------------------------------------------------------------------------
@@ -35,8 +37,15 @@
 // Functions
 //---------------------------------------------------------------------------
 
+static OBJECT_TYPE* Obj_GetObjectType(const WCHAR* TypeName);
+
+static BOOLEAN Obj_AddObjectType(const WCHAR *TypeName);
+
+//---------------------------------------------------------------------------
 
 #ifdef ALLOC_PRAGMA
+#pragma alloc_text (INIT, Obj_GetObjectType)
+#pragma alloc_text (INIT, Obj_AddObjectType)
 #pragma alloc_text (INIT, Obj_Init)
 #endif // ALLOC_PRAGMA
 
@@ -45,6 +54,7 @@
 // Variables
 //---------------------------------------------------------------------------
 
+POBJECT_TYPE *Obj_ObjectTypes = NULL;
 
 static const WCHAR Obj_Unnamed_Name = L'\0';
 
@@ -55,15 +65,71 @@ const OBJECT_NAME_INFORMATION Obj_Unnamed = {
 P_ObGetObjectType pObGetObjectType = NULL;
 P_ObQueryNameInfo pObQueryNameInfo = NULL;
 
+//---------------------------------------------------------------------------
+// Include code for minifilter
+//---------------------------------------------------------------------------
+
+
+#include "obj_flt.c"
 
 //---------------------------------------------------------------------------
 // Include code for 32-bit Windows XP
 //---------------------------------------------------------------------------
 
 
+#ifdef XP_SUPPORT
 #ifndef _WIN64
 #include "obj_xp.c"
 #endif _WIN64
+#endif
+
+//
+//  kernel object types (w8 64bit):
+// 
+// AlpcPortObjectType	
+// CmKeyObjectType	                    Exported
+// DbgkDebugObjectType	
+// EtwpRealTimeConnectionObjectType	
+// EtwpRegistrationObjectType	
+// ExCallbackObjectType	
+// ExCompositionSurfaceObjectType	    Exported
+// ExDesktopObjectType	                Exported
+// ExEventObjectType	                Exported
+// ExEventPairObjectType	
+// ExMutantObjectType	
+// ExProfileObjectType	
+// ExSemaphoreObjectType	            Exported
+// ExTimerObjectType	
+// ExWindowStationObjectType	        Exported
+// ExpIRTimerObjectType	
+// ExpKeyedEventObjectType	
+// ExpWorkerFactoryObjectType	
+// IoAdapterObjectType	                Exported
+// IoCompletionObjectType	
+// IoControllerObjectType	
+// IoDeviceHandlerObjectType	        Exported
+// IoDeviceObjectType	                Exported
+// IoDriverObjectType	                Exported
+// IoFileObjectType	                    Exported
+// IopWaitCompletionPacketObjectType	
+// LpcPortObjectType	                Exported
+// LpcWaitablePortObjectType	
+// MmSectionObjectType	                Exported
+// MmSessionObjectType	
+// ObpDirectoryObjectType	
+// ObpSymbolicLinkObjectType	
+// ObpTypeObjectType	
+// PopPowerRequestObjectType	
+// PsProcessType                        Exported
+// PsThreadType                         Exported
+// PsJobType                            Exported
+// SeTokenObjectType	                Exported
+// TmEnlistmentObjectType	            Exported
+// TmResourceManagerObjectType	        Exported
+// TmTransactionManagerObjectType	    Exported
+// TmTransactionObjectType	            Exported
+// WmipGuidObjectType	
+//
 
 
 //---------------------------------------------------------------------------
@@ -101,7 +167,70 @@ _FX BOOLEAN Obj_Init(void)
         pObGetObjectType = (P_ObGetObjectType)ptr;
     }
 
+    //
+    // initialize set of recognized objects types
+    //
+
+    Obj_ObjectTypes = Mem_AllocEx(
+                            Driver_Pool, sizeof(POBJECT_TYPE) * 10, TRUE);
+    if (! Obj_ObjectTypes)
+        return FALSE;
+    memzero(Obj_ObjectTypes, sizeof(POBJECT_TYPE) * 10);
+
+    if (! Obj_AddObjectType(L"Job")) // PsJobType
+        return FALSE;
+    if (! Obj_AddObjectType(L"Event")) // ExEventObjectType
+        return FALSE;
+    if (! Obj_AddObjectType(L"Mutant")) // ExMutantObjectType - not exported
+        return FALSE;
+    if (! Obj_AddObjectType(L"Semaphore")) // ExSemaphoreObjectType
+        return FALSE;
+    if (! Obj_AddObjectType(L"Section")) // MmSectionObjectType
+        return FALSE;
+#ifdef XP_SUPPORT
+    if (Driver_OsVersion < DRIVER_WINDOWS_VISTA) {
+        if (! Obj_AddObjectType(L"Port")) // LpcPortObjectType
+            return FALSE;
+    } else 
+#endif
+    {
+        if (! Obj_AddObjectType(L"ALPC Port"))  // AlpcPortObjectType - not exported
+            return FALSE;
+    }
+    if (! Obj_AddObjectType(L"SymbolicLink")) // ObpSymbolicLinkObjectType - not exported
+        return FALSE;
+
+    //DbgPrint("JobObject; Known: %p; Found: %p\r\n", *PsJobType, Obj_ObjectTypes[0]);
+
+    //
+    // prepare object filter callback registration on Vista SP1 and later
+    //
+
+    if (Driver_OsVersion > DRIVER_WINDOWS_VISTA) {
+
+        if (!Obj_Init_Filter())
+            return FALSE;
+    }
+
     return TRUE;
+}
+
+
+//---------------------------------------------------------------------------
+// Obj_Unload
+//---------------------------------------------------------------------------
+
+
+_FX void Obj_Unload(void)
+{
+    //
+    // deregister as a object filter on Vista SP1 and later
+    //
+
+    if (Driver_OsVersion > DRIVER_WINDOWS_VISTA) {
+
+        Obj_Unload_Filter();
+    }
 }
 
 
@@ -466,114 +595,89 @@ _FX POBJECT_TYPE Obj_GetTypeObjectType(void)
     static POBJECT_TYPE _TypeObjectType = NULL;
 
     //
-    // on Windows 7 we need to find ObpTypeObjectType.  it is not
-    // exported, but a new Windows 7 exported function, ObGetObjectType,
-    // references an object type table with the following instruction:
-    //          mov eax,dword ptr [nt!ObTypeIndexTable+eax*4]
-    // ObpTypeObjectType is the third pointer in the table
+    // ObGetObjectType returns the type of the given object; *PsProcessType
+    // is itself an object type object, so its type is ObpTypeObjectType,
+    // i.e. ObTypeIndexTable[2].  Not available before Windows 7, where
+    // ObOpenObjectByName does not need it anyway.
+    //
 
     if ((Driver_OsVersion >= DRIVER_WINDOWS_7) && (! _TypeObjectType)) {
 
-        const ULONG status = STATUS_UNSUCCESSFUL;
-        static const WCHAR *TypeName = L"ObjectType";
-
-        POBJECT_TYPE pType;
-        UNICODE_STRING *Name;
-
-        //
-        // analyze ObGetObjectType to find ObTypeIndexTable
-        //
-
-        POBJECT_TYPE *pObTypeIndexTable = NULL;
-
-        UCHAR *ptr = (UCHAR *)pObGetObjectType;
-        if (ptr) {
-
-            ULONG i;
-
-#ifdef _WIN64
-            if (Driver_OsVersion < DRIVER_WINDOWS_10) {
-                for (i = 0; i < 16; ++i) {
-                    if (ptr[i + 0] == 0x48 &&       // lea rcx,nt!ObTypeIndexTable
-                        ptr[i + 1] == 0x8D &&
-                        ptr[i + 2] == 0x0D)
-                    {
-                        LONG offset = *(LONG *)(ptr + i + 3);
-                        pObTypeIndexTable =
-                            (POBJECT_TYPE *)(ptr + i + 7 + offset);
-                    }
-                }
-            }
-            else {
-                for (i = 0x1c; i < 0x2c; ++i) {
-                    if (ptr[i + 0] == 0x48 &&       // lea rcx,nt!ObTypeIndexTable
-                        ptr[i + 1] == 0x8D &&
-                        ptr[i + 2] == 0x0D)
-                    {
-                        LONG offset = *(LONG *)(ptr + i + 3);
-                        pObTypeIndexTable =
-                            (POBJECT_TYPE *)(ptr + i + 7 + offset);
-                    }
-                }
-                DbgPrint("pObTypeIndexTable = %p\n", pObTypeIndexTable);
-            }
-#else ! _WIN64
-            UCHAR k = 0;
-            if (Driver_OsVersion >= DRIVER_WINDOWS_10) {
-                k = 0x1c;
-            }
-
-            for (i = k; i < (ULONG)16 + k; ++i) {
-                if (ptr[i + 0] == 0x8B &&       // mov eax,[...+eax*4]
-                    ptr[i + 1] == 0x04 &&
-                    ptr[i + 2] == 0x85)
-                {
-                    ULONG_PTR *ptr2 = (ULONG_PTR *)(ptr + i + 3);
-                    pObTypeIndexTable = (POBJECT_TYPE *)*ptr2;
-                }
-            }
-
-#endif _WIN64
-
-        }
-
-        if (! pObTypeIndexTable) {
-            Log_Status_Ex(MSG_OBJ_HOOK_ANY_PROC, 0x91, status, TypeName);
-            return FALSE;
-        }
-
-        //
-        // make sure ObTypeIndexTable[2] points to the "Type" object type
-        //
-
-        pType = pObTypeIndexTable[2];
-
-#ifdef _WIN64
-
-        if ((! pType) || ((ULONG_PTR)pType >= 0xFFFFFFFF00000000)) {
-            Log_Status_Ex(MSG_OBJ_HOOK_ANY_PROC, 0x92, status, TypeName);
-            return FALSE;
-        }
-
-#else ! _WIN64
-
-        if ((! pType) || ((ULONG_PTR)pType >= 0xFFFF0000)) {
-            Log_Status_Ex(MSG_OBJ_HOOK_ANY_PROC, 0x92, status, TypeName);
-            return FALSE;
-        }
-
-#endif _WIN64
-
-        Name = &((OBJECT_TYPE_VISTA_SP1 *)pType)->Name;
-        if (Name->Length != 8 ||
-                Name->Buffer[0] != L'T' || Name->Buffer[1] != L'y' ||
-                Name->Buffer[2] != L'p' || Name->Buffer[3] != L'e') {
-            Log_Status_Ex(MSG_OBJ_HOOK_ANY_PROC, 0x93, status, TypeName);
-            return FALSE;
-        }
-
-        _TypeObjectType = pType;
+        _TypeObjectType = pObGetObjectType(*PsProcessType);
     }
 
     return _TypeObjectType;
+}
+
+
+//---------------------------------------------------------------------------
+// Obj_GetObjectType
+//---------------------------------------------------------------------------
+
+
+_FX OBJECT_TYPE* Obj_GetObjectType(const WCHAR *TypeName)
+{
+    NTSTATUS status;
+    WCHAR ObjectName[64];
+    UNICODE_STRING uni;
+    OBJECT_ATTRIBUTES objattrs;
+    HANDLE handle;
+    OBJECT_TYPE *object;
+
+    wcscpy(ObjectName, L"\\ObjectTypes\\");
+    wcscat(ObjectName, TypeName);
+    RtlInitUnicodeString(&uni, ObjectName);
+    InitializeObjectAttributes(&objattrs,
+        &uni, OBJ_CASE_INSENSITIVE | OBJ_KERNEL_HANDLE, NULL, NULL);
+
+    //
+    // Windows 7 requires that we pass ObjectType in the second parameter
+    // below, while earlier versions of Windows do not require this.
+    // Obj_GetTypeObjectType() returns ObjectType on Windows 7, and
+    // NULL on earlier versions of Windows
+    //
+
+    status = ObOpenObjectByName(
+                    &objattrs, Obj_GetTypeObjectType(), KernelMode,
+                    NULL, 0, NULL, &handle);
+    if (! NT_SUCCESS(status)) {
+        Log_Status_Ex(MSG_OBJ_HOOK_ANY_PROC, 0x44, status, TypeName);
+        return NULL;
+    }
+
+    status = ObReferenceObjectByHandle(
+                    handle, 0, NULL, KernelMode, &object, NULL);
+
+    ZwClose(handle);
+
+    if (! NT_SUCCESS(status)) {
+        Log_Status_Ex(MSG_OBJ_HOOK_ANY_PROC, 0x55, status, TypeName);
+        return NULL;
+    }
+
+    ObDereferenceObject(object);
+
+    return object;
+}
+
+
+//---------------------------------------------------------------------------
+// Obj_AddObjectType
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Obj_AddObjectType(const WCHAR *TypeName)
+{
+    OBJECT_TYPE* object;
+    ULONG i;
+
+    object = Obj_GetObjectType(TypeName);
+    if (object == NULL)
+        return FALSE;
+
+    for (i = 0; Obj_ObjectTypes[i]; ++i)
+        ;
+    Obj_ObjectTypes[i] = object;
+
+    return TRUE;
 }

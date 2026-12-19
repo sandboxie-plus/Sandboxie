@@ -27,6 +27,9 @@
 #include "core/dll/sbiedll.h"
 #include "common/defines.h"
 #include "core/drv/api_defs.h"
+#include <vector>
+#include <string>
+#include "common/str_util.h"
 
 //---------------------------------------------------------------------------
 // Constructor
@@ -67,7 +70,7 @@ MSG_HEADER *EpMapperServer::EpmapperGetPortNameHandler(MSG_HEADER *msg)
         return SHORT_REPLY(E_INVALIDARG);
 
     HANDLE idProcess = (HANDLE)(ULONG_PTR)PipeServer::GetCallerProcessId();
-    WCHAR boxname[48];
+    WCHAR boxname[BOXNAME_COUNT];
     if (!NT_SUCCESS(SbieApi_QueryProcess(idProcess, boxname, NULL, NULL, NULL)))
         return SHORT_REPLY(E_FAIL);
 
@@ -83,6 +86,8 @@ MSG_HEADER *EpMapperServer::EpmapperGetPortNameHandler(MSG_HEADER *msg)
     RPC_IF_ID ifidRequest;
     WCHAR pwszServiceName [81];
     *pwszServiceName = 0;
+
+    WCHAR buf[MAX_PATH];
 
     if (_wcsicmp(req->wszPortId, SPOOLER_PORT_ID) == 0) {
         if (SbieApi_QueryConfBool(boxname, L"ClosePrintSpooler", FALSE)) 
@@ -116,7 +121,6 @@ MSG_HEADER *EpMapperServer::EpmapperGetPortNameHandler(MSG_HEADER *msg)
         return SHORT_REPLY(E_INVALIDARG);*/
     else
     {
-        WCHAR buf[MAX_PATH];
         if (SbieDll_GetStringForStringList(req->wszPortId, boxname, L"RpcPortBindingIfId", buf, sizeof(buf)))
         {
             unsigned short uuid[37];
@@ -197,13 +201,14 @@ MSG_HEADER *EpMapperServer::EpmapperGetPortNameHandler(MSG_HEADER *msg)
 
                 RPC_WSTR pwszPortName = NULL;
                 RpcBindingToStringBindingW(hBinding, &pwszPortName);   // Get string port name. Format is "ncalrpc:[LRPC-f760d5b40689a98168]"
+                RpcBindingFree(&hBinding);                             // each binding returned by RpcMgmtEpEltInqNextW must be freed by the caller
                 if (pwszPortName == NULL)
                     continue;
                 wcsncpy(wstrPortName, (wchar_t*)pwszPortName + 9, DYNAMIC_PORT_NAME_CHARS); // format is "ncalrpc:[LRPC-f760d5b40689a98168]" We only want actual port name
                 wstrPortName[23] = 0;                                                       // Take off the ']'
                 RpcStringFreeW(&pwszPortName);
 
-                if (wcsncmp(wstrPortName, L"LRPC-", 5) == 0)
+                if (wcsncmp(wstrPortName, L"LRPC-", 5) == 0 /*|| wcsncmp(wstrPortName, L"OLE", 3) == 0*/)
                 {
                     _snwprintf(rpl->wszPortName, DYNAMIC_PORT_NAME_CHARS, L"\\RPC Control\\%s", wstrPortName);
                     rpl->h.status = STATUS_SUCCESS;
@@ -223,14 +228,48 @@ MSG_HEADER *EpMapperServer::EpmapperGetPortNameHandler(MSG_HEADER *msg)
         // So, since here we only open non critical ports, we will use PID 0 to open them globally
         // instead of only for the one process. Todo: make it per sandbox instead
         //
+        // Note: Filter is only support for globally open ports, i.e. when process_id == 0
+        // Todo: Add per process ALPC message filter
+        //
+
+        std::vector<UCHAR> FilterIDs;
+
+        //
+        // Note: Open[Name]Endpoint Settings allow to disable the message id filter for any given endpoint,
+        // available options: OpenWPADEndpoint, OpenLsaEndpoint*, OpenSamEndpoint*
+        //  * implemented in driver
+        //
+
+        if(!SbieApi_QueryConfBool(boxname, (std::wstring(L"Open") + req->wszPortId + L"Endpoint").c_str(), FALSE)) 
+        {
+            //
+            // For security reasons the setting RpcPortFilter=[Name],[message_id],[function_name] 
+            // allows to filter individual message_id's by the driver,
+            // function_name is only provided for reference and not currently used.
+            //
+
+            for (int i = 0; SbieDll_GetStringsForStringList(req->wszPortId, boxname, L"RpcPortFilter", i, buf, sizeof(buf)); i++)
+            {
+                WCHAR* test_value = NULL;
+                ULONG test_len = 0;
+                if (SbieDll_GetTagValue(buf, NULL, (const WCHAR**)&test_value, &test_len, L',')) {
+                    test_value[test_len] = L'\0';
+                    FilterIDs.push_back((UCHAR)_wtoi(test_value));
+                }
+            }
+        }
 
         // Param 1 is dynamic port name (e.g. "LRPC-f760d5b40689a98168"), WCHAR[DYNAMIC_PORT_NAME_CHARS]
         // Param 2 is the process PID for which to open the port, can be 0 when port is special
         // Param 3 is the port type/identifier
-        rpl->h.status = SbieApi_Call(API_OPEN_DYNAMIC_PORT, 3,
+        // Param 4 Filter ID count, array count
+        // Param 5 Filter ID buffer, UCHAR Array
+        rpl->h.status = SbieApi_Call(API_OPEN_DYNAMIC_PORT, 5,
             (ULONG_PTR)rpl->wszPortName,
             (ULONG_PTR)0, 
-            (ULONG_PTR)req->wszPortId);
+            (ULONG_PTR)req->wszPortId,
+            (ULONG_PTR)FilterIDs.size(), // count
+            (ULONG_PTR)FilterIDs.data());
     }
 
     return (MSG_HEADER *)rpl;

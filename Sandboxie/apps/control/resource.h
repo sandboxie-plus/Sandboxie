@@ -16,6 +16,8 @@
 #define ID_SANDBOX_RUN_EXPLORER         13
 #define ID_SANDBOX_MENU_SIZE            15
 #define ID_BORDER_WIDTH                 1001
+#define ID_BORDER_ALPHA                 1002
+#define ID_BORDER_ALPHA_LABEL           1003
 #define ID_SANDBOX_REVEAL               9990
 #define ID_SANDBOX_SET_LAYOUT           9997
 #define ID_SANDBOX_SET_FOLDER           9998
@@ -52,6 +54,12 @@
 #define ID_HELP_TUTORIAL                40042
 #define ID_HELP_FORUM                   40043
 #define ID_HELP_UPDATE                  40044
+#define ID_HELP_UPGRADE                 40046
+#define ID_HELP_MIGRATION               40047
+#define ID_HELP_WHATSNEW				40049
+#define ID_HELP_CONTRIBUTION            40048
+#define ID_HELP_GET_CERT				40054
+#define ID_HELP_SET_CERT				40055
 #define ID_HELP_ABOUT                   40045
 #define ID_PROCESS_TERMINATE            40051
 #define ID_PROCESS_SETTINGS             40052
@@ -194,6 +202,7 @@
 #define ID_ABOUT_LOGO                   41751
 #define ID_ABOUT_VERSION                41752
 #define ID_ABOUT_COPYRIGHT              41753
+#define ID_ABOUT_INFO					41754
 #define ID_ABOUT_FRAME                  41756
 #define ID_ABOUT_TUTORIAL               41757
 #define ID_FILE_LIST                    41801

@@ -20,25 +20,13 @@
 // GUI Services
 //---------------------------------------------------------------------------
 
+#define NOGDI
 #include "dll.h"
 
 #include "gui_p.h"
 #include "core/svc/GuiWire.h"
 #include <stdio.h>
-
-
-//---------------------------------------------------------------------------
-// Structures and Types
-//---------------------------------------------------------------------------
-
-
-typedef struct _GUI_NO_RENAME_WIN_CLASS {
-
-    struct _GUI_NO_RENAME_WIN_CLASS *next;
-    ULONG name_len;
-    WCHAR name[1];
-
-} GUI_NO_RENAME_WIN_CLASS;
+#include "common\pattern.h"
 
 
 //---------------------------------------------------------------------------
@@ -83,6 +71,8 @@ static ULONG Gui_GetClassName2(
 
 static BOOLEAN Gui_IsWellKnownClass(const WCHAR *iptr);
 
+static BOOLEAN Gui_NoRenameClass(const WCHAR* iptr);
+
 static ULONG_PTR Gui_CREATESTRUCT_Handler(ULONG_PTR *args);
 
 
@@ -107,7 +97,7 @@ static ULONG Gui_BoxPrefix_Len = 0;
 
 static CRITICAL_SECTION Gui_IsOpenClass_CritSec;
 
-static GUI_NO_RENAME_WIN_CLASS *Gui_NoRenameWinClasses = NULL;
+static LIST Gui_NoRenameWinClasses;
 
 static P_CREATESTRUCT_Handler __sys_CREATESTRUCT_Handler = NULL;
 
@@ -115,8 +105,8 @@ static ULONG_PTR Gui_HighestAddress = 0;
 
 BOOLEAN Gui_RenameClasses = TRUE;
 BOOLEAN Gui_OpenAllWinClasses = FALSE;
-
-BOOLEAN Gui_EMET_DLL_Loaded = FALSE;
+BOOLEAN Gui_UseProtectScreen = FALSE;
+BOOLEAN Gui_UseBlockCapture = FALSE;
 
 
 //---------------------------------------------------------------------------
@@ -124,12 +114,14 @@ BOOLEAN Gui_EMET_DLL_Loaded = FALSE;
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN Gui_InitClass(void)
+_FX BOOLEAN Gui_InitClass(HMODULE module)
 {
     static const WCHAR *Sandbox = L"Sandbox";
     ULONG len;
 
     InitializeCriticalSection(&Gui_IsOpenClass_CritSec);
+
+    List_Init(&Gui_NoRenameWinClasses);
 
     //
     // initialize BoxPrefix variables
@@ -148,15 +140,6 @@ _FX BOOLEAN Gui_InitClass(void)
         Gui_BoxPrefixA, len, NULL, NULL);
     Gui_BoxPrefixA[len - 1] = '\0';
 
-	// NoSbieDesk BEGIN
-	if (SbieApi_QueryConfBool(NULL, L"NoSandboxieDesktop", FALSE)) {
-
-		Gui_OpenAllWinClasses = TRUE;
-		Gui_RenameClasses = FALSE;
-	}
-	else
-	// NoSbieDesk END
-
     //
     // if OpenWinClass specifies *, we will not do any window class
     // renaming.  note that we can't use Gui_IsOpenClass yet, because
@@ -168,25 +151,6 @@ _FX BOOLEAN Gui_InitClass(void)
 
         Gui_OpenAllWinClasses = TRUE;
         Gui_RenameClasses = FALSE;
-
-    } else {
-
-        len = 0;
-
-        while (1) {
-
-            WCHAR buf[10];
-            LONG rc = SbieApi_QueryConfAsIs(
-                NULL, L"OpenWinClass", len, buf, 8 * sizeof(WCHAR));
-            ++len;
-            if (rc == 0) {
-                if ((buf[0] == L'*' || buf[0] == L'#') && buf[1] == L'\0') {
-                    Gui_RenameClasses = FALSE;
-                    break;
-                }
-            } else if (rc != STATUS_BUFFER_TOO_SMALL)
-                break;
-        }
     }
 
     //
@@ -196,47 +160,25 @@ _FX BOOLEAN Gui_InitClass(void)
 
     if (Gui_RenameClasses) {
 
-        GUI_NO_RENAME_WIN_CLASS *entry;
-        WCHAR *name = Dll_AllocTemp(128 * sizeof(WCHAR));
-        ULONG name_len;
-        ULONG index = 0;
-        while (1) {
+        Config_InitPatternList(NULL, L"NoRenameWinClass", &Gui_NoRenameWinClasses, FALSE);
 
-            NTSTATUS status = SbieApi_QueryConf(
-                NULL, L"NoRenameWinClass", index, name, 120 * sizeof(WCHAR));
-            if (! NT_SUCCESS(status))
+        PATTERN* pat = List_Head(&Gui_NoRenameWinClasses);
+        while (pat)
+        {
+            const WCHAR* patsrc = Pattern_Source(pat);
+            if (patsrc[0] == L'*' && patsrc[1] == L'\0') {
+                Gui_RenameClasses = FALSE;
                 break;
-            ++index;
-
-            name[120] = L'\0';
-            name_len = wcslen(name);
-
-            entry = Dll_Alloc(sizeof(GUI_NO_RENAME_WIN_CLASS)
-                              + (name_len + 1) * sizeof(WCHAR));
-            wmemcpy(entry->name, name, name_len + 1);
-            entry->name_len = name_len;
-
-            entry->next = Gui_NoRenameWinClasses;
-            Gui_NoRenameWinClasses = entry;
+            }
+            pat = List_Next(pat);
         }
-
-        Dll_Free(name);
     }
 
-    //
-    // maxthon 4 locks up during startup if OpenWinClass=#
-    // (i.e. Gui_RenameClasses==FALSE), but we can work around this
-    // by forcing Gui_RenameClasses=TRUE in maxthon child processes
-    //
+    //WCHAR text[128];
+    //Sbie_snwprintf(text, ARRAYSIZE(text), L"Gui_OpenAllWinClasses: %d; Gui_RenameClasses: %d", Gui_OpenAllWinClasses, Gui_RenameClasses);
+    //SbieApi_MonitorPutMsg(MONITOR_DEBUG, text);
 
-    if ((! Gui_OpenAllWinClasses) && (! Gui_RenameClasses)
-                    && Dll_ImageType == DLL_IMAGE_GOOGLE_CHROME
-                    && _wcsicmp(Dll_ImageName, L"maxthon.exe") == 0) {
-
-        const WCHAR *cmd = GetCommandLine();
-        if (wcsstr(cmd, L"-Run"))
-            Gui_RenameClasses = TRUE;
-    }
+    Gui_UseProtectScreen = SbieApi_QueryConfBool(NULL, L"CoverBoxedWindows", FALSE);
 
     //
     // hook functions
@@ -294,14 +236,11 @@ _FX void Gui_Hook_CREATESTRUCT_Handler(void)
     if (! Gui_RenameClasses)
         return;
 
-    if (Gui_EMET_DLL_Loaded)
-        return;
-
     GetSystemInfo(&sysinfo);
     Gui_HighestAddress = (ULONG_PTR)sysinfo.lpMaximumApplicationAddress;
 
 #ifdef _WIN64
-    peb = __readgsqword(0x60);
+    peb = NtCurrentPeb();
     KernelCallbackTable = *(ULONG_PTR *)(peb + 0x58);
 #else ! _WIN64
     peb = __readfsdword(0x30);    // PEB
@@ -356,7 +295,7 @@ _FX WCHAR *Gui_CreateClassNameW(const WCHAR *istr)
     if (wcsncmp(iptr, Gui_BoxPrefixW, Gui_BoxPrefix_Len) == 0)
         return (WCHAR *)istr;
 
-    if (Gui_IsWellKnownClass(iptr) || Gui_IsOpenClass(iptr))
+    if (Gui_NoRenameClass(iptr) || Gui_IsOpenClass(iptr))
         return (WCHAR *)istr;
 
     len = (Gui_BoxPrefix_Len + wcslen(iptr) + 1) * sizeof(WCHAR);
@@ -410,7 +349,7 @@ _FX UCHAR *Gui_CreateClassNameA(const UCHAR *istr)
         RtlInitString(&ansi, iptr);
         status = RtlAnsiStringToUnicodeString(&uni, &ansi, TRUE);
 
-        UseOldName = Gui_IsWellKnownClass(uni.Buffer);
+        UseOldName = Gui_NoRenameClass(uni.Buffer);
         if (! UseOldName)
             UseOldName = Gui_IsOpenClass(uni.Buffer);
 
@@ -740,7 +679,7 @@ _FX int Gui_GetClassNameW(
     err = GetLastError();
     clsnm = Dll_Alloc(sizeof(WCHAR) * 1024);
     n = __sys_GetClassNameW(hWnd, clsnm, 1023);
-    if (! n) {
+    if (Gui_UseProxyService && ! n) {
         SetLastError(err);
         n = Gui_GetClassName2(hWnd, clsnm, 1023, TRUE);
     }
@@ -756,8 +695,10 @@ _FX int Gui_GetClassNameW(
             n -= (ULONG)(clsnm_ptr - clsnm);
             if (n > nMaxCount - 1)
                 n = nMaxCount - 1;
-            wmemcpy(lpClassName, clsnm_ptr, n);
-            lpClassName[n] = L'\0';
+            if (lpClassName) {
+                wmemcpy(lpClassName, clsnm_ptr, n);
+                lpClassName[n] = L'\0';
+            }
         } else
             n = 0;
     } else
@@ -768,8 +709,10 @@ _FX int Gui_GetClassNameW(
             n = nMaxCount - 1;
         else
             n = n0;
-        wmemcpy(lpClassName, clsnm, n);
-        lpClassName[n] = L'\0';
+        if (lpClassName) {
+            wmemcpy(lpClassName, clsnm, n);
+            lpClassName[n] = L'\0';
+        }
     }
 
     Dll_Free(clsnm);
@@ -794,7 +737,7 @@ _FX int Gui_GetClassNameA(
     err = GetLastError();
     clsnm = Dll_Alloc(sizeof(UCHAR) * 1024);
     n = __sys_GetClassNameA(hWnd, clsnm, 1023);
-    if (! n) {
+    if (Gui_UseProxyService && ! n) {
         SetLastError(err);
         n = Gui_GetClassName2(hWnd, clsnm, 1023, FALSE);
     }
@@ -810,8 +753,10 @@ _FX int Gui_GetClassNameA(
             n -= (ULONG)(clsnm_ptr - clsnm);
             if (n > nMaxCount - 1)
                 n = nMaxCount - 1;
-            memcpy(lpClassName, clsnm_ptr, n);
-            lpClassName[n] = '\0';
+            if (lpClassName) {
+                memcpy(lpClassName, clsnm_ptr, n);
+                lpClassName[n] = '\0';
+            }
         } else
             n = 0;
     } else
@@ -822,8 +767,10 @@ _FX int Gui_GetClassNameA(
             n = nMaxCount - 1;
         else
             n = n0;
-        memcpy(lpClassName, clsnm, n);
-        lpClassName[n] = L'\0';
+        if (lpClassName) {
+            memcpy(lpClassName, clsnm, n);
+            lpClassName[n] = L'\0';
+        }
     }
 
     Dll_Free(clsnm);
@@ -984,22 +931,6 @@ _FX BOOLEAN Gui_IsWellKnownClass(const WCHAR *iptr)
     }
 
     //
-    // also treat NoRenameWinClass as well known classes
-    //
-
-    if (Gui_NoRenameWinClasses) {
-
-        GUI_NO_RENAME_WIN_CLASS *entry = Gui_NoRenameWinClasses;
-        while (entry) {
-            if (_wcsicmp(entry->name, iptr) == 0)
-                return TRUE;
-            entry = entry->next;
-        }
-        if (_wcsicmp(Dll_ImageName, L"BatManAc.exe") == 0)
-            return TRUE;
-    }
-
-    //
     // FIXME Adobe window classes having to do with the WM_CREATE problem
     //
 
@@ -1014,10 +945,68 @@ _FX BOOLEAN Gui_IsWellKnownClass(const WCHAR *iptr)
         return TRUE;
 
     //
+	// all Windows.UI.* and Microsoft.UI.* classes
+    // 
+
+    if (_wcsnicmp(iptr, L"Windows.UI.", 11) == 0)
+        return TRUE;
+
+    if (_wcsnicmp(iptr, L"Microsoft.UI.", 13) == 0)
+        return TRUE;
+
+
+    //
     // finish
     //
 
     return FALSE;
+}
+
+
+//---------------------------------------------------------------------------
+// Gui_NoRenameClass
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Gui_NoRenameClass(const WCHAR* iptr)
+{
+    //
+    // treat all well known classes as NoRenameWinClass
+    //
+
+    if (Gui_IsWellKnownClass(iptr))
+        return TRUE;
+
+    //
+    // Check NoRenameWinClass
+    //
+
+    BOOL bNoRename = FALSE;
+
+    ULONG path_len = (wcslen(iptr) + 1) * sizeof(WCHAR);
+    WCHAR* path_lwr = Dll_AllocTemp(path_len);
+    if (!path_lwr) {
+        SbieApi_Log(2305, NULL);
+        return FALSE;
+    }
+    memcpy(path_lwr, iptr, path_len);
+    _wcslwr(path_lwr);
+    path_len = wcslen(path_lwr);
+
+    PATTERN* pat = List_Head(&Gui_NoRenameWinClasses);
+    while (pat)
+    {
+        if (Pattern_Match(pat, path_lwr, path_len))
+        {
+            bNoRename = TRUE;
+            break;
+        }
+        pat = List_Next(pat);
+    }
+
+    Dll_Free(path_lwr);
+
+    return bNoRename;
 }
 
 
@@ -1037,7 +1026,7 @@ _FX BOOLEAN Gui_IsOpenClass(const WCHAR *ClassName)
 
         if (! Gui_MatchPath_Initialized) {
 
-            mp_flags = SbieDll_MatchPath(L'w', (const WCHAR *)-1);
+            SbieDll_MatchPath(L'w', (const WCHAR *)-1);
 
             Gui_MatchPath_Initialized = TRUE;
         }
@@ -1081,6 +1070,16 @@ _FX BOOLEAN Gui_IsWindowAccessible(HWND hWnd)
     ULONG_PTR idProcess;
 
     //
+    // allow if target special pseudo handle
+    //
+
+    if (hWnd == HWND_MESSAGE || hWnd == HWND_DESKTOP 
+     || hWnd == HWND_BOTTOM || hWnd == HWND_NOTOPMOST || hWnd == HWND_TOPMOST) {
+
+        return TRUE;
+    }
+
+    //
     // allow if target window is part of a process in the same sandbox
     //
 
@@ -1096,7 +1095,7 @@ _FX BOOLEAN Gui_IsWindowAccessible(HWND hWnd)
 
         WCHAR clsnm[256];
         ULONG have_clsnm = __sys_GetClassNameW(hWnd, clsnm, 255);
-        if (! have_clsnm)
+        if (! have_clsnm && Gui_UseProxyService)
             have_clsnm = Gui_GetClassName2(hWnd, clsnm, 255, TRUE);
         if (have_clsnm) {
 
@@ -1137,13 +1136,7 @@ _FX BOOLEAN Gui_IsWindowAccessible(HWND hWnd)
         if ((! allow) && idProcess) {
 
             NTSTATUS status;
-            HANDLE hProcess = OpenProcess(
-                PROCESS_QUERY_INFORMATION, FALSE, (ULONG)idProcess);
-            if (! hProcess) {
-                status = SbieApi_OpenProcess(&hProcess, (HANDLE)idProcess);
-                if (! NT_SUCCESS(status))
-                    hProcess = NULL;
-            }
+            HANDLE hProcess = SbieDll_OpenProcess(PROCESS_QUERY_INFORMATION, (HANDLE)idProcess);
             if (hProcess) {
 
                 ULONG len;

@@ -43,6 +43,8 @@
 #define PORT_DYNAMIC_SECURITY               0x80000000
 #define PORT_DELETED                        0x10000000
 
+#define ALPC_MSGFLG_SYNC_REQUEST            0x00020000
+
 
 struct LPC_PORT_OBJECT_2K {
     ULONG Length;
@@ -112,7 +114,8 @@ typedef struct _POWER_API_MESSAGE
 
 
 NTSTATUS Ipc_CheckPortRequest(
-    PROCESS *proc, HANDLE PortHandle, PORT_MESSAGE *msg);
+    PROCESS *proc, HANDLE PortHandle, PORT_MESSAGE *msg,
+    void **SamOtherBindPort);
 
 NTSTATUS Ipc_CheckPortRequest_WinApi(
     PROCESS *proc, OBJECT_NAME_INFORMATION *Name, PORT_MESSAGE *msg);
@@ -124,12 +127,19 @@ NTSTATUS Ipc_CheckPortRequest_LsaEP(
     PROCESS* proc, OBJECT_NAME_INFORMATION* Name, PORT_MESSAGE* msg);
 
 NTSTATUS Ipc_CheckPortRequest_Sam(
-    PROCESS* proc, OBJECT_NAME_INFORMATION* Name, PORT_MESSAGE* msg);
+    PROCESS* proc, OBJECT_NAME_INFORMATION* Name, PORT_MESSAGE* msg,
+    void* PortObject, void** OtherBindPort);
+
+void Ipc_Sam_RecordBindReply(
+    PROCESS* proc, void* PortObject, PORT_MESSAGE* ReplyMsg);
 
 NTSTATUS Ipc_CheckPortRequest_PowerManagement(
     PROCESS *proc, OBJECT_NAME_INFORMATION *Name, PORT_MESSAGE *msg);
 
 NTSTATUS Ipc_CheckPortRequest_SpoolerPort(
+    PROCESS *proc, OBJECT_NAME_INFORMATION *Name, PORT_MESSAGE *msg);
+
+NTSTATUS Ipc_CheckPortRequest_Dynamic(
     PROCESS *proc, OBJECT_NAME_INFORMATION *Name, PORT_MESSAGE *msg);
 
 
@@ -168,13 +178,16 @@ _FX void *Ipc_GetServerPort(void *Object)
     //    (in ConnectionPort) disappearing while we're working with it.
     //
 
+#ifdef XP_SUPPORT
     if (Driver_OsVersion == DRIVER_WINDOWS_XP ||
         Driver_OsVersion == DRIVER_WINDOWS_2003) {
 
         port_object =
             ((struct LPC_PORT_OBJECT_XP_2003 *)Object)->ConnectionPort;
 
-    } else if (Driver_OsVersion >= DRIVER_WINDOWS_VISTA) {
+    } else 
+#endif
+    if (Driver_OsVersion >= DRIVER_WINDOWS_VISTA) {
 
         port_object =
             *(((struct ALPC_PORT_OBJECT_VISTA *)Object)->ConnectionPortPtr);
@@ -190,7 +203,8 @@ _FX void *Ipc_GetServerPort(void *Object)
 
 
 _FX NTSTATUS Ipc_CheckPortRequest(
-    PROCESS *proc, HANDLE PortHandle, PORT_MESSAGE *msg)
+    PROCESS *proc, HANDLE PortHandle, PORT_MESSAGE *msg,
+    void **SamOtherBindPort)
 {
     NTSTATUS status;
     void *client_port_object;
@@ -240,11 +254,14 @@ _FX NTSTATUS Ipc_CheckPortRequest(
     if (status == STATUS_BAD_INITIAL_PC)
         status = Ipc_CheckPortRequest_LsaEP(proc, Name, msg);
     if (status == STATUS_BAD_INITIAL_PC)
-        status = Ipc_CheckPortRequest_Sam(proc, Name, msg);
+        status = Ipc_CheckPortRequest_Sam(
+                    proc, Name, msg, client_port_object, SamOtherBindPort);
     if (status == STATUS_BAD_INITIAL_PC)
         status = Ipc_CheckPortRequest_PowerManagement(proc, Name, msg);
     if (status == STATUS_BAD_INITIAL_PC)
         status = Ipc_CheckPortRequest_SpoolerPort(proc, Name, msg);
+    if (status == STATUS_BAD_INITIAL_PC)
+        status = Ipc_CheckPortRequest_Dynamic(proc, Name, msg);
     if (status == STATUS_BAD_INITIAL_PC)
         status = STATUS_SUCCESS;
 
@@ -257,7 +274,7 @@ _FX NTSTATUS Ipc_CheckPortRequest(
     {
         WCHAR msg_str[256];
         RtlStringCbPrintfW(msg_str, sizeof(msg_str), L"CheckPortRequest, Status <%08X> on Port <%*.*s>\n", status, Name->Name.Length / sizeof(WCHAR), Name->Name.Length / sizeof(WCHAR), Name->Name.Buffer);
-        Log_Debug_Msg(MONITOR_IPC, msg_str, NULL);
+        Log_Debug_Msg(MONITOR_IPC, msg_str, Driver_Empty);
     }*/
 
     //
@@ -501,7 +518,10 @@ _FX NTSTATUS Ipc_CheckPortRequest_WinApi(
             }
 
             // MS11-063
-            if ( ((Driver_OsVersion == DRIVER_WINDOWS_XP || Driver_OsVersion == DRIVER_WINDOWS_VISTA) && msg2->api_code == WINAPI_SRVDEVICEEVENT) ||
+            if ( 
+#ifdef XP_SUPPORT
+                ((Driver_OsVersion == DRIVER_WINDOWS_XP || Driver_OsVersion == DRIVER_WINDOWS_VISTA) && msg2->api_code == WINAPI_SRVDEVICEEVENT) ||
+#endif
                  (Driver_OsVersion == DRIVER_WINDOWS_7 && msg2->api_code == WINAPI_SRVDEVICEEVENT_WIN7) ) {
 
                 Log_MsgP0(MSG_1316, proc->pid);
@@ -547,7 +567,7 @@ _FX NTSTATUS Ipc_RequestPort(
     HANDLE PortHandle = (HANDLE *)user_args[0];
     PORT_MESSAGE *Message = (PORT_MESSAGE *)user_args[1];
 
-    NTSTATUS status = Ipc_CheckPortRequest(proc, PortHandle, Message);
+    NTSTATUS status = Ipc_CheckPortRequest(proc, PortHandle, Message, NULL);
 
     if (NT_SUCCESS(status)) {
 
@@ -567,14 +587,40 @@ _FX NTSTATUS Ipc_AlpcSendWaitReceivePort(
     PROCESS *proc, SYSCALL_ENTRY *syscall_entry, ULONG_PTR *user_args)
 {
     HANDLE PortHandle = (HANDLE *)user_args[0];
+    ULONG Flags = (ULONG)user_args[1];
     PORT_MESSAGE *Message = (PORT_MESSAGE *)user_args[2];
+    PORT_MESSAGE *ReceiveMessage = (PORT_MESSAGE *)user_args[4];
+    void *SamOtherBindPort = NULL;
 
-    NTSTATUS status = Ipc_CheckPortRequest(proc, PortHandle, Message);
+    NTSTATUS status = Ipc_CheckPortRequest(
+                        proc, PortHandle, Message, &SamOtherBindPort);
 
     if (NT_SUCCESS(status)) {
 
         status = Syscall_Invoke(syscall_entry, user_args);
+
+        //
+        // a bind of another interface than SAMR on \RPC Control\samss lpc,
+        // record the binding ids from the reply, see ipc_sam.c.  only a
+        // synchronous request guarantees the received message is the reply
+        //
+
+        if (SamOtherBindPort && status == STATUS_SUCCESS && ReceiveMessage
+                && (Flags & ALPC_MSGFLG_SYNC_REQUEST))
+            Ipc_Sam_RecordBindReply(proc, SamOtherBindPort, ReceiveMessage);
+
+        else if (SamOtherBindPort && Session_MonitorCount
+                && (proc->ipc_trace & TRACE_ALLOW)) {
+
+            WCHAR msg_str[64];
+            RtlStringCbPrintfW(msg_str, sizeof(msg_str),
+                L"Bind not recorded: status %X, flags %X", status, Flags);
+            Log_Debug_Msg(MONITOR_IPC | MONITOR_OPEN, msg_str, L"\\RPC Control\\samss lpc");
+        }
     }
+
+    if (SamOtherBindPort)
+        ObDereferenceObject(SamOtherBindPort);
 
     return status;
 }
@@ -591,13 +637,13 @@ _FX NTSTATUS Ipc_AlpcSendWaitReceivePort(
 _FX NTSTATUS Ipc_Api_OpenDynamicPort(PROCESS* proc, ULONG64* parms)
 {
     NTSTATUS status = STATUS_SUCCESS;
-    //KIRQL irql;
+    KIRQL irql;
     API_OPEN_DYNAMIC_PORT_ARGS* pArgs = (API_OPEN_DYNAMIC_PORT_ARGS*)parms;
     WCHAR portName[DYNAMIC_PORT_NAME_CHARS];
     WCHAR portId[DYNAMIC_PORT_ID_CHARS];
 
     if (proc) // is caller sandboxed?
-        return STATUS_ACCESS_DENIED;
+        return STATUS_NOT_IMPLEMENTED;
 
     if (PsGetCurrentProcessId() != Api_ServiceProcessId)
         return STATUS_ACCESS_DENIED;
@@ -644,7 +690,9 @@ _FX NTSTATUS Ipc_Api_OpenDynamicPort(PROCESS* proc, ULONG64* parms)
 
         if (port == NULL) 
         {
-            port = Mem_AllocEx(Driver_Pool, sizeof(IPC_DYNAMIC_PORT), TRUE);
+            ULONG port_len = sizeof(IPC_DYNAMIC_PORT)
+                           + sizeof(UCHAR) * pArgs->filter_num.val;
+            port = Mem_AllocEx(Driver_Pool, port_len, TRUE);
             if (!port)
                 Log_Msg0(MSG_1104);
             else
@@ -652,10 +700,31 @@ _FX NTSTATUS Ipc_Api_OpenDynamicPort(PROCESS* proc, ULONG64* parms)
                 wmemcpy(port->wstrPortId, portId, DYNAMIC_PORT_ID_CHARS);
                 wmemcpy(port->wstrPortName, portName, DYNAMIC_PORT_NAME_CHARS);
 
-                if (_wcsicmp(port->wstrPortId, L"spooler") == 0)
+                if (_wcsicmp(port->wstrPortId, SPOOLER_PORT_ID) == 0)
                     Ipc_Dynamic_Ports.pSpoolerPort = port;
 
-                List_Insert_After(&Ipc_Dynamic_Ports.Ports, NULL, port);
+                port->FilterCount = pArgs->filter_num.val;
+                if (port->FilterCount > 0)
+                {
+                    try {
+                        ProbeForRead(pArgs->filter_ids.val, sizeof(UCHAR) * port->FilterCount, sizeof(UCHAR));
+                        memcpy(port->FilterIDs, pArgs->filter_ids.val, sizeof(UCHAR) * port->FilterCount);
+                    }
+                    __except (EXCEPTION_EXECUTE_HANDLER) {
+                        status = GetExceptionCode();
+                    }
+                }
+
+                if (NT_SUCCESS(status))
+                    List_Insert_After(&Ipc_Dynamic_Ports.Ports, NULL, port);
+                else {
+
+                    if (Ipc_Dynamic_Ports.pSpoolerPort == port)
+                        Ipc_Dynamic_Ports.pSpoolerPort = NULL;
+
+                    Mem_Free(port, port_len);
+                    port = NULL;
+                }
             }
         }
 
@@ -669,24 +738,97 @@ _FX NTSTATUS Ipc_Api_OpenDynamicPort(PROCESS* proc, ULONG64* parms)
 
     if (pArgs->process_id.val != 0)
     {
-        //proc = Process_Find(pArgs->process_id.val, &irql);
-        proc = Process_Find(pArgs->process_id.val, NULL);
+        proc = Process_Find(pArgs->process_id.val, &irql);
         if (proc && (proc != PROCESS_TERMINATED))
         {
-            KIRQL irql2;
-
-            KeRaiseIrql(APC_LEVEL, &irql2);
             ExAcquireResourceExclusiveLite(proc->ipc_lock, TRUE);
 
             Process_AddPath(proc, &proc->open_ipc_paths, NULL, FALSE, portName, FALSE);
 
             ExReleaseResourceLite(proc->ipc_lock);
-            KeLowerIrql(irql2);
         }
         else
             status = STATUS_NOT_FOUND;
-        //ExReleaseResourceLite(Process_ListLock);
-        //KeLowerIrql(irql);
+        ExReleaseResourceLite(Process_ListLock);
+        KeLowerIrql(irql);
+    }
+
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Ipc_CheckPortRequest_Dynamic
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Ipc_CheckPortRequest_Dynamic(
+    PROCESS* proc, OBJECT_NAME_INFORMATION* Name, PORT_MESSAGE* msg)
+{
+    NTSTATUS status = STATUS_BAD_INITIAL_PC;
+
+    if (Ipc_Dynamic_Ports.pPortLock)
+    {
+        KeEnterCriticalRegion();
+        ExAcquireResourceSharedLite(Ipc_Dynamic_Ports.pPortLock, TRUE);
+
+        //
+        // find the port
+        //
+
+        IPC_DYNAMIC_PORT* port = List_Head(&Ipc_Dynamic_Ports.Ports);
+        while (port) 
+        {    
+            if (_wcsicmp(Name->Name.Buffer, port->wstrPortName) == 0)
+            {
+                //
+                // examine message
+                //
+
+                status = STATUS_SUCCESS;
+
+                if (port->FilterCount > 0)
+                {
+                    __try {
+
+                        ProbeForRead(msg, sizeof(PORT_MESSAGE), sizeof(ULONG_PTR));
+
+                        if (Driver_OsVersion >= DRIVER_WINDOWS_7) {
+
+                            ULONG  len = msg->u1.s1.DataLength;
+                            UCHAR* ptr = (UCHAR*)((UCHAR*)msg + sizeof(PORT_MESSAGE));
+
+                            ProbeForRead(ptr, len, sizeof(WCHAR));
+
+                            UCHAR uMsg = ptr[20];
+
+                            //
+                            // apply filter
+                            //
+
+                            for (ULONG i = 0; i < port->FilterCount; i++) {
+                                if (port->FilterIDs[i] == uMsg) {
+                                    status = STATUS_ACCESS_DENIED;
+                                    break;
+                                }
+                            }
+
+                            //DbgPrint("%S message ID: %d (%d)\n", port->wstrPortId, uMsg, NT_SUCCESS(status));
+                        }
+                    }
+                    __except (EXCEPTION_EXECUTE_HANDLER) {
+                        status = GetExceptionCode();
+                    }
+                }
+
+                break;
+            }
+
+            port = List_Next(port);
+        }
+
+        ExReleaseResourceLite(Ipc_Dynamic_Ports.pPortLock);
+        KeLeaveCriticalRegion();
     }
 
     return status;
@@ -887,6 +1029,8 @@ _FX NTSTATUS Ipc_Api_GetRpcPortName_2(PEPROCESS ProcessObject, WCHAR* pDstPortNa
 }
 
 
+#ifdef XP_SUPPORT
+
 //---------------------------------------------------------------------------
 //
 // 32-bit hooks for Windows XP
@@ -911,7 +1055,7 @@ _FX NTSTATUS Ipc_Api_GetRpcPortName_2(PEPROCESS ProcessObject, WCHAR* pDstPortNa
     NTSTATUS status;                                                        \
     PROCESS *proc = Process_GetCurrent();                                   \
     if (proc != PROCESS_TERMINATED)                                         \
-        status = Ipc_CheckPortRequest(proc, PortHandle, Message);           \
+        status = Ipc_CheckPortRequest(proc, PortHandle, Message, NULL);     \
     else                                                                    \
         status = STATUS_PROCESS_IS_TERMINATING;
 
@@ -948,3 +1092,4 @@ _FX NTSTATUS Ipc_NtRequestWaitReplyPort(
 
 
 #endif _WIN64
+#endif

@@ -28,6 +28,7 @@
 
 #include <objbase.h>
 #include <userenv.h>
+#include <sddl.h>
 #include "core/dll/sbiedll.h"
 #include "misc.h"
 
@@ -96,7 +97,7 @@ typedef struct _COM_SLAVE {
     LIST_ELEM list_elem;
 
     WCHAR SidString[96];
-    WCHAR BoxName[48];
+    WCHAR BoxName[BOXNAME_COUNT];
     ULONG SessionId;
     BOOLEAN IsWow64;
 
@@ -168,6 +169,12 @@ ComServer::ComServer(PipeServer *pipeServer)
     List_Init(&m_SlavesList);
 
     pipeServer->Register(MSGID_COM, this, Handler);
+}
+
+ComServer::~ComServer()
+{
+	// cleanup CS
+	DeleteCriticalSection(&m_SlavesLock);
 }
 
 
@@ -269,7 +276,7 @@ MSG_HEADER *ComServer::GetClassObjectHandler(
         exc = 0;
         pMap->ProcNum = 0;
         if (req->elevate) {
-            if (CheckDropRights(slave->BoxName))
+            if (CheckDropRights(slave->BoxName, NULL))
                 exc = ERROR_ELEVATION_REQUIRED;
             else
                 pMap->ProcNum = 1;
@@ -672,7 +679,7 @@ void *ComServer::LockSlave(HANDLE idProcess, ULONG msgid)
     ULONG session_id;
     union {
         struct {
-            WCHAR boxname[48];
+            WCHAR boxname[BOXNAME_COUNT];
             WCHAR sid[96];
         } s;
         WCHAR path[192];
@@ -687,6 +694,53 @@ void *ComServer::LockSlave(HANDLE idProcess, ULONG msgid)
                     idProcess, u.s.boxname, NULL, u.s.sid, &session_id);
     if (rc != 0)
         return NULL;
+
+    //
+    // SbieApi_QueryProcess returns the SID of the user who started the sandbox,
+    // but we need the actual SID of the process token for proper DPAPI routing.
+    // For example, elevation_service.exe runs as SYSTEM but the box was started
+    // by a normal user - we need to route its DPAPI calls to a SYSTEM slave.
+    //
+    // Token priority:
+    // 1. 'itok' - impersonation token (if thread is impersonating a user)
+    // 2. 'ptok' - original primary token (stored before token isolation)
+    // 3. Actual process token (for app compartment boxes without token isolation)
+    //
+
+    HANDLE TokenHandle = NULL;
+    ULONG idThread = PipeServer::GetCallerThreadId();
+
+    // Try impersonation token first (for cases like elevation_service impersonating user)
+    TokenHandle = (HANDLE)SbieApi_QueryProcessInfoEx(idProcess, 'itok', idThread);
+
+    // Fall back to primary token
+    if (!TokenHandle)
+        TokenHandle = (HANDLE)SbieApi_QueryProcessInfo(idProcess, 'ptok');
+
+    // Fall back to actual process token (app compartment boxes)
+    if (!TokenHandle) {
+        HANDLE ProcessHandle = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, (ULONG)(ULONG_PTR)idProcess);
+        if (ProcessHandle) {
+            NtOpenProcessToken(ProcessHandle, TOKEN_QUERY, &TokenHandle);
+            CloseHandle(ProcessHandle);
+        }
+    }
+
+    if (TokenHandle) {
+        ULONG returnLength;
+        BYTE tokenUserBuff[0x80] = { 0 };
+        if (NT_SUCCESS(NtQueryInformationToken(TokenHandle, TokenUser,
+                tokenUserBuff, sizeof(tokenUserBuff), &returnLength))) {
+            PSID pSid = ((PTOKEN_USER)tokenUserBuff)->User.Sid;
+            WCHAR *pSidStr = NULL;
+            if (ConvertSidToStringSidW(pSid, &pSidStr)) {
+                wcsncpy(u.s.sid, pSidStr, 95);
+                u.s.sid[95] = L'\0';
+                LocalFree(pSidStr);
+            }
+        }
+        CloseHandle(TokenHandle);
+    }
 
     //
     // identify 32-bit or 64-bit process
@@ -1342,7 +1396,7 @@ void ComServer::RunSlave(const WCHAR *cmdline)
     // locate IPC objects set up by the parent process SbieSvc
     //
 
-    if (wcslen(cmdline) > 100)
+    if (wcslen(cmdline) > 128)
         return;
 
     if (wcsstr(cmdline, SANDBOXIE L"_ComProxy_ComServer:")) {
@@ -1359,7 +1413,7 @@ void ComServer::RunSlave(const WCHAR *cmdline)
         return;
     }
 
-    WCHAR objname[192];
+    WCHAR objname[256];
     wcscpy(objname, _Global);
     wcscat(objname, cmdline);
     WCHAR *colon = wcsrchr(objname, L':');
@@ -1649,7 +1703,7 @@ void ComServer::DeleteSlaveObject(void *_obj, LIST *ObjectsList)
     while (obj2) {
         if (obj2->pUnknown == obj->pUnknown)
             ++objcount;
-        obj2 = (COM_OBJECT *)List_Next(obj2);;
+        obj2 = (COM_OBJECT *)List_Next(obj2);
     }
 
 #ifdef DEBUG_COMSERVER
@@ -1712,7 +1766,7 @@ void ComServer::GetClassObjectSlave(void *_map, LIST *ObjectsList,
 
         //
         // elevate using CoGetObject
-        // this is primarily inteded for the firewall object
+        // this is primarily intended for the firewall object
         //
 
         typedef struct tagBIND_OPTS3 {

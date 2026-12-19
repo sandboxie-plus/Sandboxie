@@ -6,13 +6,12 @@ HEADERS += ./MiscHelpers.h \
     ./mischelpers_global.h \
     ./stdafx.h \
     ./Common/Common.h \
+    ./Common/OtherFunctions.h \
     ./Common/DebugHelpers.h \
     ./Common/ExitDialog.h \
     ./Common/FlexError.h \
     ./Common/FlowLayout.h \
     ./Common/HistoryGraph.h \
-    ./Common/IconExtreactor.h \
-    ./Common/qRC4.h \
     ./Common/Xml.h \
     ./Common/CheckableMessageBox.h \
     ./Common/ComboInputDialog.h \
@@ -32,23 +31,43 @@ HEADERS += ./MiscHelpers.h \
     ./Common/TreeItemModel.h \
     ./Common/TreeViewEx.h \
     ./Common/TreeWidgetEx.h \
-    ./Common/NetworkAccessManager.h
+    ./Common/CheckList.h \
+    ./Common/NeonEffect.h \
+    ./Common/NetworkAccessManager.h \
+    ./Common/MT/ThreadLock.h \
+    ./Common/MultiErrorDialog.h \
+    ./Common/CheckableComboBox.h \
+    ./Common/CodeEdit.h \
+    ./Common/HttpServer/HttpServer.h \
+    ./Common/HttpServer/HttpSocket.h \
+    ./Common/HttpServer/HttpHelper.h \
+    ./Common/HttpServer/HttpTransport.h \
+    ./Archive/Archive.h \
+    ./Archive/ArchiveFS.h \
+    ./Archive/ArchiveExtractor.h \
+    ./Archive/ArchiveHelper.h \
+    ./Archive/ArchiveInterface.h \
+    ./Archive/ArchiveIO.h \
+    ./Archive/ArchiveOpener.h \
+    ./Archive/ArchiveThread.h \
+    ./Archive/ArchiveUpdater.h \
+    ./Archive/CachedArchive.h \
+    ./Archive/SplitFile.h
     
 SOURCES += ./MiscHelpers.cpp \
     ./stdafx.cpp \
     ./Common/CheckableMessageBox.cpp \
     ./Common/ComboInputDialog.cpp \
     ./Common/Common.cpp \
+    ./Common/OtherFunctions.cpp \
     ./Common/DebugHelpers.cpp \
     ./Common/Finder.cpp \
     ./Common/FlowLayout.cpp \
-    ./Common/IconExtreactor.cpp \
     ./Common/ItemChooser.cpp \
     ./Common/KeyValueInputDialog.cpp \
     ./Common/ListItemModel.cpp \
     ./Common/MultiLineInputDialog.cpp \
     ./Common/PanelView.cpp \
-    ./Common/qRC4.cpp \
     ./Common/NetworkAccessManager.cpp \
     ./Common/Settings.cpp \
     ./Common/SettingsWidgets.cpp \
@@ -56,4 +75,23 @@ SOURCES += ./MiscHelpers.cpp \
     ./Common/SplitTreeView.cpp \
     ./Common/TabPanel.cpp \
     ./Common/TreeItemModel.cpp \
-    ./Common/Xml.cpp
+    ./Common/Xml.cpp \
+    ./Common/MT/ThreadLock.cpp \
+    ./Common/MultiErrorDialog.cpp \
+    ./Common/CheckableComboBox.cpp \
+    ./Common/CodeEdit.cpp \
+    ./Common/HttpServer/HttpServer.cpp \
+    ./Common/HttpServer/HttpSocket.cpp \
+    ./Common/HttpServer/HttpHelper.cpp \
+    ./Common/HttpServer/HttpTransport.cpp \
+    ./Archive/Archive.cpp \
+    ./Archive/ArchiveFS.cpp \
+    ./Archive/ArchiveExtractor.cpp \
+    ./Archive/ArchiveHelper.cpp \
+    ./Archive/ArchiveInterface.cpp \
+    ./Archive/ArchiveOpener.cpp \
+    ./Archive/ArchiveThread.cpp \
+    ./Archive/ArchiveUpdater.cpp \
+    ./Archive/CachedArchive.cpp \
+    ./Archive/SplitFile.cpp
+    

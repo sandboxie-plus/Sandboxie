@@ -30,7 +30,8 @@
 #include "core/svc/ServiceWire.h"
 #include "core/drv/api_defs.h"
 #include "msgs/msgs.h"
-
+#include "common/my_version.h"
+#include "common/str_util.h"
 
 //---------------------------------------------------------------------------
 // Functions
@@ -64,6 +65,29 @@ static BOOL Proc_SetProcessMitigationPolicy(
     _In_reads_bytes_(dwLength) PVOID lpBuffer,
     _In_ SIZE_T dwLength);
 
+static BOOL WINAPI Proc_GetProcessMitigationPolicy(
+    _In_ HANDLE hProcess,
+    _In_ PROCESS_MITIGATION_POLICY MitigationPolicy,
+    _Out_writes_bytes_(dwLength) PVOID lpBuffer,
+    _In_ SIZE_T dwLength);
+
+static BOOL Proc_CreateAppContainerToken(
+    HANDLE TokenHandle,
+    PSECURITY_CAPABILITIES SecurityCapabilities,
+    PHANDLE OutToken);
+
+static BOOLEAN Proc_IsBroadGroupSid(void *Sid);
+
+static NTSTATUS Proc_NtCreateLowBoxToken(
+    PHANDLE TokenHandle,
+    HANDLE ExistingTokenHandle,
+    ACCESS_MASK DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PSID PackageSid,
+    ULONG CapabilityCount,
+    PSID_AND_ATTRIBUTES Capabilities,
+    ULONG HandleCount,
+    HANDLE *Handles);
 
 static BOOL Proc_AlternateCreateProcess(
     const WCHAR *lpApplicationName, WCHAR *lpCommandLine,
@@ -86,6 +110,15 @@ static _FX void Proc_FixBatchCommandLine(
 
 static void Proc_StoreImagePath(THREAD_DATA *TlsData, HANDLE FileHandle);
 
+static NTSTATUS Proc_LdrQueryImageFileExecutionOptionsEx(
+    PUNICODE_STRING SubKey,
+    PCWSTR ValueName,
+    ULONG Type,
+    PVOID Buffer,
+    ULONG BufferSize,
+    PULONG ReturnedLength,
+    BOOLEAN Wow64);
+
 static NTSTATUS Proc_RtlCreateProcessParametersEx(
     void *ProcessParameters,
     UNICODE_STRING *ImagePathName,
@@ -98,6 +131,19 @@ static NTSTATUS Proc_RtlCreateProcessParametersEx(
     UNICODE_STRING *ShellInfo,
     UNICODE_STRING *RuntimeData,
     void *UnknownParameter11);
+
+static NTSTATUS Proc_NtCreateUserProcess(
+    _Out_ PHANDLE ProcessHandle,
+    _Out_ PHANDLE ThreadHandle,
+    _In_ ACCESS_MASK ProcessDesiredAccess,
+    _In_ ACCESS_MASK ThreadDesiredAccess,
+    _In_opt_ POBJECT_ATTRIBUTES ProcessObjectAttributes,
+    _In_opt_ POBJECT_ATTRIBUTES ThreadObjectAttributes,
+    _In_ ULONG ProcessFlags, // PROCESS_CREATE_FLAGS_*
+    _In_ ULONG ThreadFlags, // THREAD_CREATE_FLAGS_*
+    _In_opt_ PVOID ProcessParameters, // PRTL_USER_PROCESS_PARAMETERS
+    _Inout_ PPS_CREATE_INFO CreateInfo,
+    _In_opt_ PPS_ATTRIBUTE_LIST AttributeList);
 
 static BOOL Proc_CreateProcessWithTokenW(
     HANDLE hToken,
@@ -118,11 +164,13 @@ static BOOLEAN Proc_CheckMailer(const WCHAR *ImagePath, BOOLEAN IsBoxedPath);
 
 static BOOLEAN Proc_IsSoftwareUpdateW(const WCHAR *path);
 
-static BOOLEAN Proc_IsProcessRunning(const WCHAR *ImageToFind);
+//static BOOLEAN Proc_IsProcessRunning(const WCHAR *ImageToFind);
 
+#ifndef _WIN64
 static BOOLEAN Proc_IsSplWow64(
     const WCHAR *lpApplicationName, const WCHAR *lpCommandLine,
     LPPROCESS_INFORMATION lpProcessInformation);
+#endif
 
 static HRESULT Proc_RunSetupCommandW(
     HWND hWnd,
@@ -183,6 +231,15 @@ typedef BOOL (*P_CreateProcessWithTokenW)(
     void *lpStartupInfo,
     LPPROCESS_INFORMATION lpProcessInformation);
 
+typedef NTSTATUS (*P_LdrQueryImageFileExecutionOptionsEx)(
+    PUNICODE_STRING SubKey,
+    PCWSTR ValueName,
+    ULONG Type,
+    PVOID Buffer,
+    ULONG BufferSize,
+    PULONG ReturnedLength,
+    BOOLEAN Wow64);
+
 typedef NTSTATUS (*P_RtlCreateProcessParametersEx)(
     void *ProcessParameters,
     UNICODE_STRING *ImagePathName,
@@ -195,6 +252,19 @@ typedef NTSTATUS (*P_RtlCreateProcessParametersEx)(
     UNICODE_STRING *ShellInfo,
     UNICODE_STRING *RuntimeData,
     void *UnknownParameter11);
+
+typedef NTSTATUS (*P_NtCreateUserProcess)(
+    _Out_ PHANDLE ProcessHandle,
+    _Out_ PHANDLE ThreadHandle,
+    _In_ ACCESS_MASK ProcessDesiredAccess,
+    _In_ ACCESS_MASK ThreadDesiredAccess,
+    _In_opt_ POBJECT_ATTRIBUTES ProcessObjectAttributes,
+    _In_opt_ POBJECT_ATTRIBUTES ThreadObjectAttributes,
+    _In_ ULONG ProcessFlags, // PROCESS_CREATE_FLAGS_*
+    _In_ ULONG ThreadFlags, // THREAD_CREATE_FLAGS_*
+    _In_opt_ PVOID ProcessParameters, // PRTL_USER_PROCESS_PARAMETERS
+    _Inout_ PPS_CREATE_INFO CreateInfo,
+    _In_opt_ PPS_ATTRIBUTE_LIST AttributeList);
 
 typedef void (*P_ExitProcess)(UINT ExitCode);
 
@@ -246,6 +316,18 @@ typedef BOOL (*P_SetProcessMitigationPolicy)(
     _In_reads_bytes_(dwLength) PVOID lpBuffer,
     _In_ SIZE_T dwLength);
 
+typedef BOOL (WINAPI *P_GetProcessMitigationPolicy)(
+    _In_ HANDLE hProcess,
+    _In_ PROCESS_MITIGATION_POLICY MitigationPolicy,
+    _Out_writes_bytes_(dwLength) PVOID lpBuffer,
+    _In_ SIZE_T dwLength);
+
+typedef BOOL(*P_CreateAppContainerToken)(
+    HANDLE TokenHandle,
+    PSECURITY_CAPABILITIES SecurityCapabilities,
+    PHANDLE OutToken);
+
+
 //---------------------------------------------------------------------------
 
 
@@ -253,8 +335,13 @@ static P_CreateProcessInternal      __sys_CreateProcessInternalW    = NULL;
 
 static P_CreateProcessWithTokenW    __sys_CreateProcessWithTokenW   = NULL;
 
+static P_LdrQueryImageFileExecutionOptionsEx
+                                    __sys_LdrQueryImageFileExecutionOptionsEx = NULL;
+
 static P_RtlCreateProcessParametersEx
-                                  __sys_RtlCreateProcessParametersEx = NULL;
+                                    __sys_RtlCreateProcessParametersEx = NULL;
+
+static P_NtCreateUserProcess        __sys_NtCreateUserProcess       = NULL;
 
 static P_ExitProcess                __sys_ExitProcess               = NULL;
 
@@ -263,7 +350,7 @@ static P_WinExec                    __sys_WinExec                   = NULL;
 static P_RunSetupCommandW           __sys_RunSetupCommandW          = NULL;
 
 static P_NtSetInformationProcess    __sys_NtSetInformationProcess   = NULL;
-static P_NtQueryInformationProcess  __sys_NtQueryInformationProcess = NULL;
+       P_NtQueryInformationProcess  __sys_NtQueryInformationProcess = NULL;
 
 static P_NtCreateProcessEx          __sys_NtCreateProcessEx         = NULL;
 
@@ -278,6 +365,12 @@ static P_UpdateProcThreadAttribute	__sys_UpdateProcThreadAttribute = NULL;
 
 static P_SetProcessMitigationPolicy	__sys_SetProcessMitigationPolicy = NULL;
 
+static P_GetProcessMitigationPolicy  __sys_GetProcessMitigationPolicy = NULL;
+
+static P_CreateAppContainerToken    __sys_CreateAppContainerToken   = NULL;
+
+static P_NtCreateLowBoxToken        __sys_NtCreateLowBoxToken       = NULL;
+
 //---------------------------------------------------------------------------
 // Variables
 //---------------------------------------------------------------------------
@@ -287,6 +380,9 @@ static HANDLE Proc_LastCreatedProcessHandle = NULL;
 
 static BOOL     g_boolWasWerFaultLastProcess = FALSE;
 
+//BOOL            Dll_ElectronWorkaround = FALSE;
+
+
 //---------------------------------------------------------------------------
 // Proc_Init
 //---------------------------------------------------------------------------
@@ -294,9 +390,42 @@ static BOOL     g_boolWasWerFaultLastProcess = FALSE;
 
 _FX BOOLEAN Proc_Init(void)
 {
+    HMODULE module = Dll_Ntdll;
+
     P_CreateProcessInternal CreateProcessInternalW;
     ANSI_STRING ansi;
     NTSTATUS status;
+
+    //Dll_ElectronWorkaround = Config_GetSettingsForImageName_bool(L"UseElectronWorkaround", FALSE);
+
+    //
+    // if launched by Start.exe as a boxed service, capture and clear the
+    // service-name environment variable so child processes cannot inherit it
+    //
+
+    if ((Dll_ProcessFlags & (SBIE_FLAG_PARENT_WAS_START_EXE |
+                             SBIE_FLAG_PROCESS_IS_START_EXE |
+                             SBIE_FLAG_IMAGE_FROM_SBIE_DIR)) == SBIE_FLAG_PARENT_WAS_START_EXE) {
+
+        static const WCHAR *ServiceName_EnvVar = ENV_VAR_PFX L"SERVICE_NAME";
+        ULONG name_len = GetEnvironmentVariableW(ServiceName_EnvVar, NULL, 0);
+        if (name_len) {
+            if (name_len > 1) {
+                WCHAR *svc_name = Dll_Alloc(name_len * sizeof(WCHAR));
+                if (GetEnvironmentVariableW(ServiceName_EnvVar, svc_name, name_len))
+                    Dll_BoxedServiceName = svc_name;
+                else
+                    Dll_Free(svc_name);
+            }
+            SetEnvironmentVariableW(ServiceName_EnvVar, NULL);
+
+            if (Dll_BoxedServiceName &&
+                Config_GetSettingsForImageName_bool(L"FakeServiceParent", TRUE)) {
+
+                Dll_ServicesProcessId = SysInfo_GetServicesProcessId();
+            }
+        }
+    }
 
     //
     // abort if we should not hook any process creation functions
@@ -314,6 +443,9 @@ _FX BOOLEAN Proc_Init(void)
 
     SBIEDLL_HOOK(Proc_,NtQueryInformationProcess);
 
+    if (Dll_OsBuild >= 14942) // Windows 10
+        SbieDll_DisableCHPE();
+
     //
     // RtlCreateProcessParameters
     //
@@ -323,9 +455,19 @@ _FX BOOLEAN Proc_Init(void)
         P_RtlCreateProcessParametersEx RtlCreateProcessParametersEx =
             (P_RtlCreateProcessParametersEx) GetProcAddress(
                 Dll_Ntdll, "RtlCreateProcessParametersEx");
-
         SBIEDLL_HOOK(Proc_,RtlCreateProcessParametersEx);
+
+        P_NtCreateUserProcess NtCreateUserProcess =
+            (P_NtCreateUserProcess) GetProcAddress(
+                Dll_Ntdll, "NtCreateUserProcess");
+        SBIEDLL_HOOK(Proc_,NtCreateUserProcess);
     }
+
+    //
+    // Kernel32 stuff
+    //
+
+    module = Dll_KernelBase;
 
     //
     // UpdateProcThreadAttribute
@@ -345,7 +487,7 @@ _FX BOOLEAN Proc_Init(void)
     // SetProcessMitigationPolicy
     //
 
-    // fox for SBIE2303 Could not hook ... (33, 1655) due to mitigation policies
+    // fix for SBIE2303 Could not hook ... (33, 1655) due to mitigation policies
     if (Dll_OsBuild >= 8400)    // win8
     {
         void* SetProcessMitigationPolicy = NULL;
@@ -354,6 +496,49 @@ _FX BOOLEAN Proc_Init(void)
             Dll_KernelBase, &ansi, 0, (void**)&SetProcessMitigationPolicy);
         if (NT_SUCCESS(status))
             SBIEDLL_HOOK(Proc_, SetProcessMitigationPolicy);
+
+        if (Config_GetSettingsForImageName_bool(L"FakeProcessMitigations", FALSE)) {
+            void* GetProcessMitigationPolicy = NULL;
+            RtlInitString(&ansi, "GetProcessMitigationPolicy");
+            status = LdrGetProcedureAddress(
+                Dll_KernelBase, &ansi, 0, (void**)&GetProcessMitigationPolicy);
+            if (NT_SUCCESS(status)) {
+                SBIEDLL_HOOK(Proc_, GetProcessMitigationPolicy);
+            }
+        }
+    }
+
+    //
+    // When not in Compartment mode, Windows AppContainer isolation is not supported
+    // hook the CreateAppContainerToken and return a regular token
+    // we hook CreateAppContainerToken rather than NtCreateLowBoxToken
+    // as we don't want CreateAppContainerToken to fail when
+    // \Sessions\*\AppContainerNamedObjects\* is not open
+    //
+
+    if (!Dll_CompartmentMode)
+    if (Dll_OsBuild >= 9600) // Windows 8.1 and later
+    {
+        void* CreateAppContainerToken = NULL;
+        RtlInitString(&ansi, "CreateAppContainerToken");
+        status = LdrGetProcedureAddress(
+            Dll_KernelBase, &ansi, 0, (void**)&CreateAppContainerToken);
+        if (NT_SUCCESS(status))
+            SBIEDLL_HOOK(Proc_, CreateAppContainerToken);
+
+        //
+        // hooking CreateAppContainerToken alone leaves a gap: sandbox
+        // libraries like the ones in Firefox and Chromium call
+        // NtCreateLowBoxToken directly and never go through it, so
+        // neutralize that entry point as well
+        //
+
+        void* NtCreateLowBoxToken = NULL;
+        RtlInitString(&ansi, "NtCreateLowBoxToken");
+        status = LdrGetProcedureAddress(
+            Dll_Ntdll, &ansi, 0, (void**)&NtCreateLowBoxToken);
+        if (NT_SUCCESS(status))
+            SBIEDLL_HOOK(Proc_, NtCreateLowBoxToken);
     }
 
     //
@@ -408,6 +593,24 @@ _FX BOOLEAN Proc_Init(void)
 
 
 //---------------------------------------------------------------------------
+// SbieDll_DisableCHPE
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN SbieDll_DisableCHPE(void)
+{
+    HMODULE module = Dll_Ntdll;
+
+    P_LdrQueryImageFileExecutionOptionsEx LdrQueryImageFileExecutionOptionsEx =
+        (P_LdrQueryImageFileExecutionOptionsEx) GetProcAddress(
+            Dll_Ntdll, "LdrQueryImageFileExecutionOptionsEx");
+    SBIEDLL_HOOK(Proc_, LdrQueryImageFileExecutionOptionsEx);
+
+    return TRUE;
+}
+
+
+//---------------------------------------------------------------------------
 // Proc_Init_AdvApi
 //---------------------------------------------------------------------------
 
@@ -439,7 +642,7 @@ _FX void SetTokenDefaultDaclToProcess(HANDLE hToken, HANDLE hProcess)
     DWORD dwTokenInfoLenReturn = 0;
     PTOKEN_DEFAULT_DACL pTokenInfo = NULL;
 
-    // Use hToken's default dacl on the process's security descriptor
+    // Use hToken's default DACL on the process's security descriptor
     if (__sys_GetTokenInformation && hToken && hProcess) {
 
         __sys_GetTokenInformation(hToken, TokenDefaultDacl, NULL, 0, &dwTokenInfoLen);
@@ -518,6 +721,42 @@ _FX BOOL Proc_UpdateProcThreadAttribute(
 		}
 	}
 
+    //
+    // Swallowing this attribute is how AppContainer isolation used to be
+    // suppressed outside compartment mode.  It was never free: a caller that
+    // asks for an AppContainer child usually also builds that child's token
+    // with every group marked deny-only, because the package sid is what
+    // grants such a token access.  Take the AppContainer away and the token
+    // cannot match a single ACE - it fails to open even \KnownDlls.
+    //
+    // The box now carries AppContainer ACEs (Driver_InitPublicSecurity and
+    // Secure_InitSecurityDescriptors), so FakeAppContainerToken=n can pass the
+    // attribute through and let the child be a real AppContainer in the box.
+    // That is measurably worse though, so it stays off by default: the hang is
+    // fixed either way, but with a real AppContainer Firefox leaves its codec
+    // table reporting HEVC as playable where the host says it is not, and
+    // AppContainer isolation is no longer suppressed.  Chrome and MSEdge never
+    // set this attribute inside a box at all, so the setting only affects
+    // Firefox.
+    //
+    // In compartment mode the setting is deliberately not consulted at all:
+    // that is the one mode where real AppContainer isolation is supported, so
+    // the attribute must always pass through.  It could not be honoured there
+    // anyway - the CreateAppContainerToken and NtCreateLowBoxToken hooks are
+    // not installed in compartment mode (see Proc_Init), so swallowing the
+    // attribute would leave the child holding a real LowBox token without the
+    // matching process attribute.
+    //
+
+    if (!Dll_CompartmentMode)
+    if (Config_GetSettingsForImageName_bool(L"FakeAppContainerToken", TRUE)) // see UserEnv_CreateAppContainerProfile
+    if (Attribute == 0x00020009 //PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES
+     || Attribute == 0x0002000f)    //PROC_THREAD_ATTRIBUTE_ALL_APPLICATION_PACKAGES_POLICY
+    {
+        //SECURITY_CAPABILITIES* sc = lpValue;
+        return TRUE;
+    }
+
 	return __sys_UpdateProcThreadAttribute(lpAttributeList, dwFlags, Attribute, lpValue, cbSize, lpPreviousValue, lpReturnSize);
 }
 
@@ -543,53 +782,338 @@ _FX BOOL Proc_SetProcessMitigationPolicy(
 
 
 //---------------------------------------------------------------------------
+// Proc_GetProcessMitigationPolicy
+//---------------------------------------------------------------------------
+
+
+_FX BOOL WINAPI Proc_GetProcessMitigationPolicy(
+    _In_ HANDLE hProcess,
+    _In_ PROCESS_MITIGATION_POLICY MitigationPolicy,
+    _Out_writes_bytes_(dwLength) PVOID lpBuffer,
+    _In_ SIZE_T dwLength)
+{
+    BOOL result = __sys_GetProcessMitigationPolicy(
+        hProcess, MitigationPolicy, lpBuffer, dwLength);
+
+    if (result && hProcess == NtCurrentProcess()
+            && lpBuffer && dwLength >= sizeof(ULONG)) {
+        ULONG *flags = (ULONG *)lpBuffer;
+
+        // Only the reported flags change; Windows mitigation enforcement is unchanged.
+        if (MitigationPolicy == ProcessDynamicCodePolicy)
+            *flags = (*flags & ~7u) | 1u;
+        else if (MitigationPolicy == ProcessExtensionPointDisablePolicy)
+            *flags |= 1u;
+    }
+
+    return result;
+}
+
+
+//---------------------------------------------------------------------------
+// Proc_IsBroadGroupSid
+//---------------------------------------------------------------------------
+
+
+//
+// The groups that make an ordinary token able to reach ordinary objects:
+// Everyone, Users, Authenticated Users and INTERACTIVE.  These are the same
+// ones the Chromium sandbox keeps enabled for its own USER_LIMITED level.
+//
+
+_FX BOOLEAN Proc_IsBroadGroupSid(void *Sid)
+{
+    static UCHAR WorldSid[12] = {
+        1, 1, 0,0,0,0,0,1,                  // S-1-1-
+        SECURITY_WORLD_RID, 0, 0, 0 };      //      0
+    static UCHAR InteractiveSid[12] = {
+        1, 1, 0,0,0,0,0,5,                  // S-1-5-
+        SECURITY_INTERACTIVE_RID, 0, 0, 0 };//      4
+    static UCHAR AuthUsersSid[12] = {
+        1, 1, 0,0,0,0,0,5,                  // S-1-5-
+        SECURITY_AUTHENTICATED_USER_RID, 0, 0, 0 };  // 11
+    static UCHAR UsersSid[16] = {
+        1, 2, 0,0,0,0,0,5,                  // S-1-5-
+        0x20, 0, 0, 0,                      //      32-
+        0x21, 2, 0, 0 };                    //         545
+
+    if (! Sid)
+        return FALSE;
+
+    return RtlEqualSid(Sid, WorldSid)
+        || RtlEqualSid(Sid, InteractiveSid)
+        || RtlEqualSid(Sid, AuthUsersSid)
+        || RtlEqualSid(Sid, UsersSid);
+}
+
+
+//---------------------------------------------------------------------------
+// Proc_CreateAppContainerToken
+//---------------------------------------------------------------------------
+
+
+_FX BOOL Proc_CreateAppContainerToken(
+    HANDLE TokenHandle,
+    PSECURITY_CAPABILITIES SecurityCapabilities,
+    PHANDLE OutToken)
+{
+    BOOL ret = FALSE;
+
+    //
+    // Starting with MSEdge 112.x the use of a restricted token as a stand in for a appcontainer token 
+    // does no longer work, hence when we detect MSEdge we used a copy of our regular token instead.
+    //
+    // That was this bug: the stand-in disabled *every* group, which left a
+    // token nothing but its own user SID speaks for - see below.  Now that it
+    // keeps the broad groups enabled the stand-in works for MSEdge as well
+    // (measured), so prefer the more restricted token for everything and
+    // default this off.
+    //
+    // Set UnRestrictAppContainerToken=y to hand out a plain duplicate of the
+    // regular token instead.
+    //
+
+    if (Config_GetSettingsForImageName_bool(L"UnRestrictAppContainerToken", FALSE)) {
+
+        OBJECT_ATTRIBUTES objattrs;
+        SECURITY_QUALITY_OF_SERVICE QoS;
+
+        InitializeObjectAttributes(&objattrs, NULL, 0, NULL, NULL);
+        QoS.Length = sizeof(SECURITY_QUALITY_OF_SERVICE);
+        QoS.ImpersonationLevel = SecurityIdentification;
+        QoS.ContextTrackingMode = SECURITY_STATIC_TRACKING;
+        QoS.EffectiveOnly = FALSE;
+        objattrs.SecurityQualityOfService = &QoS;
+
+        NTSTATUS status = NtDuplicateToken(TokenHandle, MAXIMUM_ALLOWED, &objattrs, FALSE, TokenPrimary, OutToken);
+        ret = NT_SUCCESS(status);
+    }
+    else {
+
+        //SID_IDENTIFIER_AUTHORITY NtAuthority = {SECURITY_NT_AUTHORITY};
+        //SID_AND_ATTRIBUTES Sids[3];
+        //typedef BOOL (WINAPI *P_AllocateAndInitializeSid)(_In_ PSID_IDENTIFIER_AUTHORITY pIdentifierAuthority,
+        //    _In_ BYTE nSubAuthorityCount, _In_ DWORD nSubAuthority0, _In_ DWORD nSubAuthority1, _In_ DWORD nSubAuthority2, _In_ DWORD nSubAuthority3, 
+        //    _In_ DWORD nSubAuthority4, _In_ DWORD nSubAuthority5, _In_ DWORD nSubAuthority6, _In_ DWORD nSubAuthority7, _Outptr_ PSID* pSid );
+        //
+        //HMODULE advapi_dll = LoadLibrary(L"advapi32.dll");
+        //P_AllocateAndInitializeSid __sys_AllocateAndInitializeSid = (P_AllocateAndInitializeSid)GetProcAddress(advapi_dll, "AllocateAndInitializeSid");
+        //__sys_AllocateAndInitializeSid(&NtAuthority, 2, SECURITY_BUILTIN_DOMAIN_RID, DOMAIN_ALIAS_RID_ADMINS, 0, 0, 0, 0, 0, 0, &dropSids[0].Sid)
+
+        HANDLE hTokenReal;
+        if (NT_SUCCESS(NtOpenProcessToken(NtCurrentProcess(), MAXIMUM_ALLOWED, &hTokenReal))) {
+
+            if (!__sys_CreateRestrictedToken) {
+                *OutToken = hTokenReal;
+                return TRUE;
+            }
+
+            ULONG returnLength = 0;
+            BYTE Buffer[0x400]; // we need less than 0x200 in pracis
+            if (NT_SUCCESS(NtQueryInformationToken(hTokenReal, TokenGroups, Buffer, sizeof(Buffer), &returnLength))) {
+                PTOKEN_GROUPS Groups = (PTOKEN_GROUPS)Buffer;
+                ULONG GroupCount = Groups->GroupCount;
+
+                //
+                // Disabling *every* group leaves a token that nothing but its
+                // own user SID speaks for, and next to nothing is ACL'd to a
+                // bare user SID - such a token cannot open even \KnownDlls, so
+                // a child launched with it dies with STATUS_ACCESS_DENIED
+                // before SbieDll is injected, and the parent waits forever for
+                // a worker that never answers.  The real AppContainer token we
+                // are standing in for would have been served by its package
+                // SID; we have none, so keep the broad groups enabled instead.
+                // This is what broke Firefox's media CDM process, and very
+                // likely what MSEdge 112+ ran into as well.
+                //
+                // Set KeepBroadGroupsInAppContainerToken=n for the old
+                // behaviour of disabling every group.
+                //
+
+                if (Config_GetSettingsForImageName_bool(
+                            L"KeepBroadGroupsInAppContainerToken", TRUE)) {
+
+                    ULONG i, n;
+                    for (i = 0, n = 0; i < GroupCount; ++i) {
+                        if (Proc_IsBroadGroupSid(Groups->Groups[i].Sid))
+                            continue;
+                        Groups->Groups[n++] = Groups->Groups[i];
+                    }
+                    GroupCount = n;
+                }
+
+                ret = __sys_CreateRestrictedToken(hTokenReal, DISABLE_MAX_PRIVILEGE, GroupCount, Groups->Groups, 0, NULL, 0, NULL, OutToken);
+            }
+            NtClose(hTokenReal);
+        }
+    }
+
+    return ret;
+}
+
+
+//---------------------------------------------------------------------------
+// Proc_NtCreateLowBoxToken
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Proc_NtCreateLowBoxToken(
+    PHANDLE TokenHandle,
+    HANDLE ExistingTokenHandle,
+    ACCESS_MASK DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PSID PackageSid,
+    ULONG CapabilityCount,
+    PSID_AND_ATTRIBUTES Capabilities,
+    ULONG HandleCount,
+    HANDLE *Handles)
+{
+    //
+    // Outside of compartment mode Windows AppContainer isolation is not
+    // supported, see the CreateAppContainerToken hook in Proc_Init.  That hook
+    // alone leaves a gap: sandbox libraries such as the ones in Firefox and
+    // Chromium call NtCreateLowBoxToken directly and never go through it.
+    // Hand out a duplicate of the token the caller passed in, which is the
+    // same end result the CreateAppContainerToken hook produces.
+    //
+    // Set NeutralizeLowBoxToken=n to let the original call through.
+    //
+
+    if (Config_GetSettingsForImageName_bool(L"NeutralizeLowBoxToken", TRUE)) {
+
+        OBJECT_ATTRIBUTES objattrs;
+        SECURITY_QUALITY_OF_SERVICE QoS;
+
+        InitializeObjectAttributes(&objattrs, NULL, 0, NULL, NULL);
+        QoS.Length = sizeof(SECURITY_QUALITY_OF_SERVICE);
+        QoS.ImpersonationLevel = SecurityIdentification;
+        QoS.ContextTrackingMode = SECURITY_STATIC_TRACKING;
+        QoS.EffectiveOnly = FALSE;
+        objattrs.SecurityQualityOfService = &QoS;
+
+        return NtDuplicateToken(
+            ExistingTokenHandle, DesiredAccess ? DesiredAccess : MAXIMUM_ALLOWED,
+            &objattrs, FALSE, TokenPrimary, TokenHandle);
+    }
+
+    return __sys_NtCreateLowBoxToken(
+        TokenHandle, ExistingTokenHandle, DesiredAccess, ObjectAttributes,
+        PackageSid, CapabilityCount, Capabilities, HandleCount, Handles);
+}
+
+
+//---------------------------------------------------------------------------
+// SbieDll_FindArgumentEnd
+//---------------------------------------------------------------------------
+
+
+_FX const WCHAR* SbieDll_FindArgumentEnd(const WCHAR* arguments)
+{
+    //
+    // when supplying: "aaaa \"bb cc\"ddd\"e\\"f\" gg hh \\"ii \"jjjj kkkk"
+    // to an application for (int i = 0; i < argc; i++) printf("%s\n", argv[i]); gives:
+    // "aaaa", "bb ccddde\"f", "gg", "hh", "\"ii", "jjjj kkkk"
+    // here we exactly replicate this parsing scheme
+    //
+
+    const WCHAR* ptr = arguments;
+    BOOLEAN inq = FALSE;
+    BOOLEAN esc = FALSE;
+    for (; *ptr != L'\0'; ptr++) {
+        if (esc) 
+            esc = FALSE;
+        else {
+            if (*ptr == L'\\') {
+                esc = TRUE;
+                continue;
+            }
+            if (*ptr == L'\"') {
+                inq = !inq;
+                continue;
+            }
+        }
+        if (!inq && (*ptr == L' ' || *ptr == L'\t'))
+            break;
+    }
+    return ptr;
+}
+
+
+//---------------------------------------------------------------------------
+// Proc_IsLikelyElectronProcess
+//---------------------------------------------------------------------------
+
+
+BOOLEAN Proc_IsLikelyElectronProcess(const WCHAR *cmd)
+{
+    int score = 0;
+
+    if (wcsstr(cmd, L"--type=") != NULL) score++;
+    if (wcsstr(cmd, L"--user-data-dir=") != NULL) score++;
+    if (wcsstr(cmd, L"--mojo-platform-channel-handle=") != NULL) score++;
+    if (wcsstr(cmd, L"--field-trial-handle=") != NULL) score++;
+    if (wcsstr(cmd, L"--utility-sub-type=") != NULL) score++;
+    if (wcsstr(cmd, L"--gpu-preferences=") != NULL) score++;
+    if (wcsstr(cmd, L"--enable-features=") != NULL) score++;
+    if (wcsstr(cmd, L"--disable-features=") != NULL) score++;
+    if (wcsstr(cmd, L"--app-user-model-id=") != NULL) score++;
+
+    /* require multiple Chromium/Electron indicators */
+    return score >= 2;
+}
+
+//---------------------------------------------------------------------------
 // Proc_CreateProcessInternalW
 //---------------------------------------------------------------------------
 
 
-void *Proc_GetImageFullPath(const WCHAR *lpApplicationName, const WCHAR *lpCommandLine)
-{
-    if ((lpApplicationName == NULL) && (lpCommandLine == NULL))
-        return NULL;
-
-    const WCHAR *start = NULL;
-    int len = 0;
-
-    if (lpApplicationName) {
-        start = lpApplicationName;
-        len = wcslen(start) + 1;    // add 1 for NULL
-    }
-    else {
-        start = lpCommandLine;
-        const WCHAR *end;
-
-        // if command line is not quoted, look for 1st space
-        if (*start != L'\"') {
-            end = start;
-            while (*end != 0 && *end != L' ')
-                end++;
-        }
-        // else, look for end quote
-        else {
-            start++;
-            end = start;
-            while (*end != 0 && *end != L'\"')
-                end++;
-        }
-        len = (int)(end - start) + 1;
-    }
-
-    WCHAR *mybuf = Dll_Alloc(len * sizeof(WCHAR));
-    if (!mybuf) {
-        return NULL;
-    }
-
-    memset(mybuf, 0xcd, len * 2);
-    wcsncpy(mybuf, start, len - 1);
-    mybuf[len - 1] = L'\0';
-
-    return mybuf;
-}
+//void *Proc_GetImageFullPath(const WCHAR *lpApplicationName, const WCHAR *lpCommandLine)
+//{
+//    if ((lpApplicationName == NULL) && (lpCommandLine == NULL))
+//        return NULL;
+//
+//    const WCHAR *start = NULL;
+//    int len = 0;
+//
+//    if (lpApplicationName) {
+//        start = lpApplicationName;
+//        len = wcslen(start) + 1;    // add 1 for NULL
+//    }
+//    else {
+//        start = lpCommandLine;
+//        const WCHAR *end;
+//
+//        // if command line is not quoted, look for 1st space
+//        if (*start != L'\"') {
+//            end = start;
+//            while (*end != 0 && *end != L' ')
+//                end++;
+//        }
+//        // else, look for end quote
+//        else {
+//            start++;
+//            end = start;
+//            while (*end != 0 && *end != L'\"')
+//                end++;
+//        }
+//        len = (int)(end - start) + 1;
+//    }
+//
+//    //
+//    // add + 4 space to be able to append a ".exe" in case its missing
+//    //
+//
+//    WCHAR *mybuf = Dll_Alloc((len + 4) * sizeof(WCHAR));
+//    if (!mybuf) {
+//        return NULL;
+//    }
+//
+//    memset(mybuf, 0xcd, (len + 4) * sizeof(WCHAR));
+//    wcsncpy(mybuf, start, len - 1);
+//    mybuf[len - 1] = L'\0';
+//
+//    return mybuf;
+//}
 
 
 //
@@ -636,29 +1160,70 @@ _FX BOOL Proc_CreateProcessInternalW(
         return ok;
     }
 
-    //
-    // Electron based applications which work like Chrome seem to fail with HW acceleration, even when 
-    // they get the same treatment as Chrome and Chromium derivatives.
-    // Hack: by adding a parameter to the gpu renderer process, we can fix the issue.
-    //
-
-    if (Dll_ImageType == DLL_IMAGE_UNSPECIFIED/* || Dll_ImageType == DLL_IMAGE_ELECTRON*/)
+    // OriginalToken BEGIN
+    if (!Dll_CompartmentMode && !SbieApi_QueryConfBool(NULL, L"OriginalToken", FALSE))
+    // OriginalToken END
     {
-        if(lpApplicationName && lpCommandLine)
+        // $Workaround$ - 3rd party fix
+        
+        if (Dll_ImageType == DLL_IMAGE_UNSPECIFIED/* || Dll_ImageType == DLL_IMAGE_ELECTRON*/)
         {
-            WCHAR* backslash = wcsrchr(lpApplicationName, L'\\');
-            if ((backslash && _wcsicmp(backslash + 1, Dll_ImageName) == 0)
-                && wcsstr(lpCommandLine, L" --type=gpu-process")
-                && !wcsstr(lpCommandLine, L" --use-gl=swiftshader-webgl")) {
+            if (lpApplicationName && lpCommandLine)
+            {
+                WCHAR* name = wcsrchr(lpApplicationName, L'\\');
 
-                lpAlteredCommandLine = Dll_Alloc((wcslen(lpCommandLine) + 32 + 1) * sizeof(WCHAR));
+                if (Proc_IsLikelyElectronProcess(lpCommandLine))
+                {
+                    const WCHAR* strings[] = { (name && *name) ? name + 1 : L"unnamed", lpApplicationName, NULL };
+                    SbieApi_LogMsgExt(-1, 2189, strings);
+                }
 
-                wcscpy(lpAlteredCommandLine, lpCommandLine);
-                wcscat(lpAlteredCommandLine, L" --use-gl=swiftshader-webgl");
 
-                lpCommandLine = lpAlteredCommandLine;
+                //
+                // Electron based applications which work like Chrome seem to fail with HW acceleration, even when 
+                // they get the same treatment as Chrome and Chromium derivatives.
+                // Hack: by adding a parameter to the gpu renderer process, we can fix the issue.
+                //
+
+                // $Workaround$ - 3rd party fix
+                //if (Dll_ElectronWorkaround)
+                //{
+                //    if ((name && _wcsicmp(name + 1, Dll_ImageName) == 0)
+                //        && wcsistr(lpCommandLine, L" --type=gpu-process")
+                //        && !wcsistr(lpCommandLine, L" --use-gl=swiftshader-webgl")) {
+
+                //        lpAlteredCommandLine = Dll_Alloc((wcslen(lpCommandLine) + 32 + 1) * sizeof(WCHAR));
+
+                //        wcscpy(lpAlteredCommandLine, lpCommandLine);
+                //        wcscat(lpAlteredCommandLine, L" --use-gl=swiftshader-webgl");
+
+                //        lpCommandLine = lpAlteredCommandLine;
+                //    }
+                //}
             }
         }
+
+        if (Config_GetSettingsForImageName_bool(L"DeprecatedTokenHacks", FALSE)) // with drop container token, etc this should be obsolete
+        {
+            //
+            // MSEdge Compatibility hack
+            // workers of type cdm can't open SbieSvc's ALPC port
+            //
+
+            if (Dll_ImageType == DLL_IMAGE_GOOGLE_CHROME && lpCommandLine
+                && wcsistr(lpCommandLine, L"--service-sandbox-type"))
+                hToken = NULL;
+        }
+
+        //
+        // Compatibility hack for Firefox 106.x, processes with the "-sandboxingKind" flag
+        // fail to load DLLs and their token has the users group disabled
+        //
+
+        if (Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX && lpCommandLine
+            // && wcsistr(lpCommandLine, L"-contentproc")
+            && wcsistr(lpCommandLine, L"-sandboxingKind"))
+            hToken = NULL;
     }
 
     //
@@ -666,7 +1231,8 @@ _FX BOOL Proc_CreateProcessInternalW(
     // architecture which conflicts with our restricted process model
     //
 
-    if (Dll_ImageType == DLL_IMAGE_FLASH_PLAYER_SANDBOX ||
+    if (Config_GetSettingsForImageName_bool(L"DropChildProcessToken", FALSE) ||
+        //Dll_ImageType == DLL_IMAGE_FLASH_PLAYER_SANDBOX ||
         Dll_ImageType == DLL_IMAGE_ACROBAT_READER ||
         Dll_ImageType == DLL_IMAGE_PLUGIN_CONTAINER)
         hToken = NULL;
@@ -709,58 +1275,85 @@ _FX BOOL Proc_CreateProcessInternalW(
 
     if (Dll_OsBuild >= 17677) { // 10 RS5 and later
 
+        /*
         //Logic for windows 10 RS5
         WCHAR* mybuf = Proc_GetImageFullPath(lpApplicationName, lpCommandLine);
         if (mybuf == NULL)
             return FALSE;
 
         FileHandle = CreateFileW(mybuf, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+        if (FileHandle == INVALID_HANDLE_VALUE) {
+            LONG len = wcslen(mybuf);
+            if (len < 4 || _wcsicmp(mybuf - 4, L".exe") != 0) {
+                wcscat(mybuf, L".exe");
+                FileHandle = CreateFileW(mybuf, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+            }
+        }
 
         Dll_Free(mybuf);
 
         if (FileHandle != INVALID_HANDLE_VALUE) {
             Proc_StoreImagePath(TlsData, FileHandle);
             NtClose(FileHandle);
-        }
+        }*/
+
+        //
+        // invoke the real CreateProcessInternal so it can record accurate
+        //
+
+        TlsData->proc_create_process_capture_image = TRUE;
+
+        ok = __sys_CreateProcessInternalW(
+            NULL, lpApplicationName, lpCommandLine,
+            NULL, NULL, FALSE, dwCreationFlags,
+            lpEnvironment, lpCurrentDirectory,
+            lpStartupInfo, lpProcessInformation, hNewToken);
+
+        //err = GetLastError(); // == ERROR_BAD_EXE_FORMAT
+
+        TlsData->proc_create_process_capture_image = FALSE;
+
+        if (TlsData->proc_command_line)
+            lpCommandLine = TlsData->proc_command_line;
 
         //
         // the system may have quoted the first part of the command line,
         // store this final command line
         //
-
-        if (TlsData->proc_command_line)
-            Dll_Free(TlsData->proc_command_line);
-
-        ULONG len = 0;
-        WCHAR* buf = NULL;
-
-        if (lpApplicationName) {
-            len = wcslen(lpApplicationName) + 2;        // +1 for space, +1 for NULL
-        }
-
-        if (lpCommandLine) {
-            len += wcslen(lpCommandLine) + 1;           // +1 for NULL
-        }
-
-        buf = Dll_Alloc(len * sizeof(WCHAR));
-        memset(buf, 0, len * sizeof(WCHAR));
-
-        if (lpApplicationName) {
-            wcscpy(buf, lpApplicationName);
-            wcscat(buf, L" ");
-        }
-
-        if (lpCommandLine) {
-            wcscat(buf, lpCommandLine);
-        }
-
-        TlsData->proc_command_line = buf;
+        //
+        //if (TlsData->proc_command_line)
+        //    Dll_Free(TlsData->proc_command_line);
+        //
+        //ULONG len = 0;
+        //WCHAR* buf = NULL;
+        //
+        //if (lpApplicationName) {
+        //    len = wcslen(lpApplicationName) + 2;        // +1 for space, +1 for NULL
+        //}
+        //
+        //if (lpCommandLine) {
+        //    len += wcslen(lpCommandLine) + 1;           // +1 for NULL
+        //}
+        //
+        //buf = Dll_Alloc(len * sizeof(WCHAR));
+        //memset(buf, 0, len * sizeof(WCHAR));
+        //
+        //if (lpApplicationName) {
+        //    wcscpy(buf, lpApplicationName);
+        //    wcscat(buf, L" ");
+        //}
+        //
+        //if (lpCommandLine) {
+        //    wcscat(buf, lpCommandLine);
+        //}
+        //
+        //TlsData->proc_command_line = buf;
 
     }
     else { // xp, 7, 8 and 10 before RS5
 
         //
-        // invoke the real CreateProcessInternal so it can record acurate
+        // invoke the real CreateProcessInternal so it can record accurate
         // paths in NtCreateSection/Proc_SectionCallback, and then fail.
         //
 
@@ -880,22 +1473,204 @@ _FX BOOL Proc_CreateProcessInternalW(
     }
 
     if (TlsData->proc_image_path) {
+#ifndef  _WIN64
+        VOID File_Wow64FixProcImage(WCHAR* proc_image_path);
+        File_Wow64FixProcImage(TlsData->proc_image_path);
+#endif ! _WIN64
+
         lpApplicationName = TlsData->proc_image_path;
     }
 
+    // const wchar_t* imageName = L"DcomLaunch.exe";
+    // if ((lpApplicationName && wcsstr(lpApplicationName,imageName) != NULL) || (lpCommandLine && wcsstr(lpCommandLine,imageName) != NULL)) {
+    //if(wcsstr(lpCommandLine, L"renderer")) {
+    //    while (!IsDebuggerPresent())
+    //        Sleep(500);
+    //    __debugbreak();
+    //}
 
     //
     // create the new process
     //
 
-    // OriginalToken BEGIN
-    if (SbieApi_QueryConfBool(NULL, L"OriginalToken", FALSE))
+#ifndef DRV_BREAKOUT
+
+    //
+    // check if this is a break out candidate
+    //
+
+    if(lpApplicationName) {
+        const WCHAR* lpProgram = wcsrchr(lpApplicationName, L'\\');
+        if (lpProgram) {
+            if (SbieDll_CheckStringInList(lpProgram + 1, NULL, L"BreakoutProcess")
+                || SbieDll_CheckPatternInList(lpApplicationName, (ULONG)(lpProgram - lpApplicationName),  NULL, L"BreakoutFolder")) {
+                
+                const WCHAR* lpArguments = NULL;
+                if (lpCommandLine)
+                    lpArguments = SbieDll_FindArgumentEnd(lpCommandLine);
+
+                WCHAR *mybuf = Dll_Alloc((wcslen(lpApplicationName) + 2 + (lpArguments ? wcslen(lpArguments) + 8192 : 0) + 1) * sizeof(WCHAR));
+                if (mybuf) {
+
+                    //
+                    // The breakout request is validated by the service, hence we need a clean and complete 
+                    // application path and not a just a command line where the binary may be missing the .exe
+                    // and or be only relative to the working directory, or worse the path variable.
+                    //
+
+                    wcscpy(mybuf, L"\"");
+                    wcscat(mybuf, lpApplicationName);
+                    wcscat(mybuf, L"\"");
+                    if (lpArguments) { // must always start with a space
+                        //wcscat(mybuf, lpArguments);
+                        
+                        WCHAR* mybuff2 = mybuf + wcslen(mybuf);
+
+                        // 
+                        // add arguments one by one and if needed adapt them
+                        //
+
+                        WCHAR* temp = Dll_Alloc(sizeof(WCHAR) * 8192);
+
+                        for (const WCHAR* ptr = lpArguments; *ptr != L'\0';) {
+                            WCHAR* end = (WCHAR*)SbieDll_FindArgumentEnd(ptr);
+                            ULONG len = (ULONG)(end - ptr);
+                            if (len > 0) {
+                                WCHAR savechar = *end;
+                                *end = L'\0';
+
+                                const WCHAR* tmp = ptr;
+                                if (ptr[0] == L'\"') tmp++;
+                                if (((tmp[0] >= L'A' && tmp[0] <= L'Z') || (tmp[0] >= L'a' && tmp[0] <= L'z')) && tmp[1] == L':') {
+
+                                    wcscpy(temp, tmp);
+                                    if (ptr[0] == L'\"') temp[len - 2] = L'\0';
+          
+                                    HANDLE hFile = CreateFileW(temp, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+
+                                    if (hFile != INVALID_HANDLE_VALUE) {
+
+                                        BOOLEAN is_copy;
+                                        LONG status = SbieDll_GetHandlePath(hFile, temp, &is_copy);
+                                        if (status == 0 && is_copy) {
+
+                                            SbieDll_TranslateNtToDosPath(temp);
+                                            ptr = temp;
+                                            len = wcslen(ptr);
+                                        } 
+
+                                        CloseHandle(hFile);
+                                    }
+
+                                }
+
+                                wmemcpy(mybuff2, ptr, len);
+                                mybuff2 += len;
+
+                                *end = savechar;
+                            }
+                            *mybuff2++ = *end;
+                            if (*end != L'\0') end++;
+                            ptr = end;
+                        }
+
+                        Dll_Free(temp);
+
+                        *mybuff2 = L'\0';
+                    }
+
+                    if (! lpCurrentDirectory) { // lpCurrentDirectory must not be NULL
+                        lpCurrentDirectory = Dll_Alloc(sizeof(WCHAR) * 8192);
+                        if (lpCurrentDirectory) {
+                            ((WCHAR*)lpCurrentDirectory)[0] = L'\0';
+                            RtlGetCurrentDirectory_U(sizeof(WCHAR) * 8190, lpCurrentDirectory);
+                        }
+                    }
+
+                    ULONG crflags2 = dwCreationFlags & (CREATE_NO_WINDOW //| CREATE_SUSPENDED 
+                        |   HIGH_PRIORITY_CLASS | ABOVE_NORMAL_PRIORITY_CLASS
+                        |   BELOW_NORMAL_PRIORITY_CLASS | IDLE_PRIORITY_CLASS
+                        |   CREATE_UNICODE_ENVIRONMENT);
+
+                    ok = SbieDll_RunSandboxed(L"*UNBOXED*", mybuf, lpCurrentDirectory, crflags2, lpStartupInfo, lpProcessInformation);
+
+                    err = GetLastError();
+
+                    Dll_Free(mybuf);
+
+                    //
+                    // when the service returns ERROR_NOT_SUPPORTED this means we should take the normal process creation route
+                    //
+
+                    if(err != ERROR_NOT_SUPPORTED)
+                        goto finish;
+                }
+            }
+        }
+    }
+
+    //
+    // Explorer does not use ShellExecuteExW, so for explorer we set BreakoutDocumentProcess=explorer.exe,y 
+    // in the Templates.ini and check whenever explorer wants to start a process
+    //
+
+    if (lpCommandLine && Config_GetSettingsForImageName_bool(L"BreakoutDocumentProcess", FALSE))
     {
+        const WCHAR* temp = lpCommandLine;
+        if (*temp == L'"') temp = wcschr(temp + 1, L'"');
+        else temp = wcschr(temp, L' ');
+        if (temp) 
+        {
+            while (*++temp == L' ');
+
+            const WCHAR* arg1 = temp;
+            const WCHAR* arg1_end = NULL;
+            if (*arg1 == L'"') temp = wcschr(arg1 + 1, L'"');
+            if (!arg1_end) arg1_end = wcschr(arg1, L'\0');
+
+            if (arg1 != arg1_end && SH32_BreakoutDocument(arg1, (ULONG)(arg1_end - arg1)))
+                return TRUE;
+        }
+    }
+
+#endif
+
+    //
+    // don't let the caller specify a app container token
+    //
+
+    if (Config_GetSettingsForImageName_bool(L"DropAppContainerToken", Dll_CompartmentMode ? FALSE : TRUE)) {
+        if (Secure_IsAppContainerToken(hToken)) {
+            hToken = NULL;
+            SbieApi_MonitorPutMsg(MONITOR_OTHER | MONITOR_TRACE, L"Dropped AppContainer Token");
+        }
+    }
+
+    //
+    // in compartment mode we don't mess around just create the process
+    //
+
+    // OriginalToken BEGIN
+    if (Dll_CompartmentMode || SbieApi_QueryConfBool(NULL, L"OriginalToken", FALSE))
+    {
+        extern BOOLEAN Scm_MsiServer_Systemless;
+        if (Dll_ImageType == DLL_IMAGE_MSI_INSTALLER && Scm_MsiServer_Systemless 
+            && !SbieApi_QueryConfBool(NULL, L"RunServicesAsSystem", FALSE) && !SbieApi_QueryConfBool(NULL, L"MsiInstallerExemptions", FALSE)) {
+            // this is a simple workaround for the MSI installer to work properly
+            hToken = NULL;
+		    lpProcessAttributes = NULL;
+        }
+
+        TlsData->proc_create_process_fake_admin = (Secure_FakeAdmin == FALSE && SbieApi_QueryConfBool(NULL, L"FakeAdminRights", (Dll_ProcessFlags & SBIE_FLAG_FAKE_ADMIN) != 0));
+        //TlsData->proc_create_process_fake_admin = (Dll_ProcessFlags & SBIE_FLAG_FAKE_ADMIN) != 0;
+
         ok = __sys_CreateProcessInternalW(
             hToken, lpApplicationName, lpCommandLine,
             lpProcessAttributes, lpThreadAttributes, bInheritHandles,
             dwCreationFlags, lpEnvironment, lpCurrentDirectory,
             lpStartupInfo, lpProcessInformation, hNewToken);
+
+        TlsData->proc_create_process_fake_admin = FALSE;
 
         err = GetLastError();
 
@@ -908,7 +1683,11 @@ _FX BOOL Proc_CreateProcessInternalW(
         resume_thread = TRUE;
     dwCreationFlags |= CREATE_SUSPENDED;
 
-    dwCreationFlags &= ~CREATE_BREAKAWAY_FROM_JOB;
+    // no longer required see comment in GuiServer::GetJobObjectForAssign
+    //extern BOOLEAN SysInfo_UseSbieJob;
+    //if (SysInfo_UseSbieJob) {
+    //    dwCreationFlags &= ~CREATE_BREAKAWAY_FROM_JOB;
+    //}
 
 
     //
@@ -962,6 +1741,8 @@ _FX BOOL Proc_CreateProcessInternalW(
         }
     }
 
+    TlsData->proc_create_process_fake_admin = (Secure_FakeAdmin == FALSE && SbieApi_QueryConfBool(NULL, L"FakeAdminRights", (Dll_ProcessFlags & SBIE_FLAG_FAKE_ADMIN) != 0));
+    //TlsData->proc_create_process_fake_admin = (Dll_ProcessFlags & SBIE_FLAG_FAKE_ADMIN) != 0;
 
     ok = __sys_CreateProcessInternalW(
         NULL, lpApplicationName, lpCommandLine,
@@ -971,6 +1752,7 @@ _FX BOOL Proc_CreateProcessInternalW(
 
     err = GetLastError();
 
+    TlsData->proc_create_process_fake_admin = FALSE;
 
     //
     // restore the original owner pointers in the security descriptors
@@ -1077,7 +1859,7 @@ _FX BOOL Proc_CreateProcessInternalW(
             if (resume_thread)
             {
                 // WerFault has some design flaws.  If we want crash DMPs we have to make adjustments
-                if (lpApplicationName && (wcsstr(lpApplicationName, L"WerFault.exe")))
+                if (lpApplicationName && (wcsistr(lpApplicationName, L"WerFault.exe")))
                 {
                     // Windows will start WerFault 3 times.  So to prevent duplicate DMPs, filter them out here.
                     if (g_boolWasWerFaultLastProcess == TRUE)
@@ -1129,6 +1911,12 @@ finish:
 
         if (Config_GetSettingsForImageName_bool(L"ApplyElevateCreateProcessFix", FALSE))
         {
+            if (Dll_OsBuild >= 17677) { // 10 RS5 and later
+
+                if (TlsData->proc_image_is_copy && TlsData->proc_command_line)
+                    lpCommandLine = TlsData->proc_command_line;
+            }
+
             BOOL cancelled = FALSE;
             if (SH32_DoRunAs(lpCommandLine ? lpCommandLine : lpApplicationName, lpCurrentDirectory,
                 lpProcessInformation, &cancelled)) {
@@ -1138,6 +1926,8 @@ finish:
             if (cancelled)
                 err = ERROR_CANCELLED;
         }
+        //else
+        //    SbieApi_Log(2226, L"%S [%S]", Dll_ImageName, Dll_BoxName);
     }
 
     /*if ((! ok) && (err == ERROR_ELEVATION_REQUIRED)) {
@@ -1146,6 +1936,12 @@ finish:
         run through SbieSvc
         hook NtQueryInformationProcess if env var SBIE_OVERRIDE_PARENT_PID exists
     }*/
+
+    {
+        WCHAR msg[1024];
+        Sbie_snwprintf(msg, 1024, L"CreateProcess: %s (%s); err=%d", lpApplicationName ? lpApplicationName : L"[noName]", lpCommandLine ? lpCommandLine : L"[noCmd]", ok ? 0 : err);
+        SbieApi_MonitorPutMsg(MONITOR_OTHER | MONITOR_TRACE, msg);
+    }
 
     //
     // free work areas and return
@@ -1170,12 +1966,6 @@ finish:
         TlsData->proc_command_line = NULL;
     }
 
-    {
-        WCHAR msg[1024];
-        Sbie_snwprintf(msg, 1024, L"CreateProcess: %s (%s); err=%d", lpApplicationName ? lpApplicationName : L"[noName]", lpCommandLine ? lpCommandLine : L"[noCmd]", ok ? 0 : err);
-        SbieApi_MonitorPut2(MONITOR_OTHER | MONITOR_TRACE, msg, FALSE);
-    }
-
     SetLastError(err);
     return ok;
 }
@@ -1191,21 +1981,24 @@ _FX BOOL Proc_AlternateCreateProcess(
     void *lpCurrentDirectory, LPPROCESS_INFORMATION lpProcessInformation,
     BOOL *ReturnValue)
 {
-    if (SbieApi_QueryConfBool(NULL, L"BlockSoftwareUpdaters", TRUE))
-    if (Proc_IsSoftwareUpdateW(lpApplicationName ? lpApplicationName : lpCommandLine)) {
+    if (SbieApi_QueryConfBool(NULL, L"BlockSoftwareUpdaters", TRUE)) {
+        if (Proc_IsSoftwareUpdateW(lpApplicationName ? lpApplicationName : lpCommandLine)) {
 
-        SetLastError(ERROR_ACCESS_DENIED);
-        *ReturnValue = FALSE;
+            SetLastError(ERROR_ACCESS_DENIED);
+            *ReturnValue = FALSE;
 
-        SbieApi_MonitorPut(MONITOR_OTHER, L"Blocked start of an updater");
-        return TRUE;        // exit CreateProcessInternal
+            SbieApi_MonitorPutMsg(MONITOR_OTHER, L"Blocked start of an updater");
+            return TRUE;        // exit CreateProcessInternal
+        }
     }
 
+#ifndef _WIN64
     if (Proc_IsSplWow64(lpApplicationName, lpCommandLine,
                         lpProcessInformation)) {
 
         return FALSE;       // continue with CreateProcessInternal
     }
+#endif
 
     if (Proc_IsForcedElevation(lpCommandLine,
                                lpCurrentDirectory,
@@ -1216,17 +2009,17 @@ _FX BOOL Proc_AlternateCreateProcess(
     }
 
     if (Dll_ImageType == DLL_IMAGE_SANDBOXIE_DCOMLAUNCH && lpApplicationName
-            && wcsstr(lpApplicationName, L"klwtblfs.exe")) {
+            && wcsistr(lpApplicationName, L"klwtblfs.exe")) {
         // don't start Kaspersky Anti Virus klwtblfs.exe component
         // because Kaspersky protects the process and we can't put
         // it into a job or inject SbieLow and so on
-        SbieApi_MonitorPut(MONITOR_OTHER, L"Blocked start of klwtblfs.exe");
+        SbieApi_MonitorPutMsg(MONITOR_OTHER, L"Blocked start of klwtblfs.exe");
         return TRUE;        // exit CreateProcessInternal
     }
     if (Dll_ImageType == DLL_IMAGE_SANDBOXIE_DCOMLAUNCH && lpCommandLine
-        && wcsstr(lpCommandLine, L"smartscreen.exe")) {
+        && wcsistr(lpCommandLine, L"smartscreen.exe")) {
 
-        SbieApi_MonitorPut(MONITOR_OTHER, L"Blocked start of smartscreen.exe");
+        SbieApi_MonitorPutMsg(MONITOR_OTHER, L"Blocked start of smartscreen.exe");
         return TRUE;        // exit CreateProcessInternal
     }
     return FALSE;           // continue with CreateProcessInternal
@@ -1343,7 +2136,7 @@ _FX BOOL Proc_ImpersonateSelf(BOOLEAN Enable)
 
     creation_flags &= ~CREATE_NEW_CONSOLE;
 
-    ok = SbieDll_RunSandboxed(L"*THREAD*", cmd, dir, creation_flags,
+    ok = SbieDll_RunSandboxed(L"", cmd, dir, creation_flags,
                               StartupInfo, ProcessInformation);
 
     err = GetLastError();
@@ -1637,6 +2430,38 @@ _FX NTSTATUS Proc_SectionCallback(HANDLE FileHandle)
 
 
 //---------------------------------------------------------------------------
+// Proc_LdrQueryImageFileExecutionOptionsEx
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Proc_LdrQueryImageFileExecutionOptionsEx(
+    PUNICODE_STRING SubKey,
+    PCWSTR ValueName,
+    ULONG Type,
+    PVOID Buffer,
+    ULONG BufferSize,
+    PULONG ReturnedLength,
+    BOOLEAN Wow64)
+{
+    //
+    // Sandboxie on ARM64 requires x86 applications NOT to use the CHPE binaries.
+    //
+    // This hook causes CreateProcessInternalW to set PsAttributeChpe = 0 which
+    // makes the kernel load the regular non hybrid version of ntdll into the new process.
+    //
+    // See comment in HookImageOptionsEx core/low/init.c for more details.
+    //
+
+	if (_wcsicmp(ValueName, L"LoadCHPEBinaries") == 0) {
+		*(ULONG*)Buffer = 0;
+		return STATUS_SUCCESS;
+	}
+
+	return __sys_LdrQueryImageFileExecutionOptionsEx(SubKey, ValueName, Type, Buffer, BufferSize, ReturnedLength, Wow64);
+}
+
+
+//---------------------------------------------------------------------------
 // Proc_RtlCreateProcessParametersEx
 //---------------------------------------------------------------------------
 
@@ -1720,6 +2545,101 @@ _FX NTSTATUS Proc_RtlCreateProcessParametersEx(
 
 
 //---------------------------------------------------------------------------
+// Proc_NtCreateUserProcess
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Proc_NtCreateUserProcess(
+    _Out_ PHANDLE ProcessHandle,
+    _Out_ PHANDLE ThreadHandle,
+    _In_ ACCESS_MASK ProcessDesiredAccess,
+    _In_ ACCESS_MASK ThreadDesiredAccess,
+    _In_opt_ POBJECT_ATTRIBUTES ProcessObjectAttributes,
+    _In_opt_ POBJECT_ATTRIBUTES ThreadObjectAttributes,
+    _In_ ULONG ProcessFlags, // PROCESS_CREATE_FLAGS_*
+    _In_ ULONG ThreadFlags, // THREAD_CREATE_FLAGS_*
+    _In_opt_ PRTL_USER_PROCESS_PARAMETERS ProcessParameters,
+    _Inout_ PPS_CREATE_INFO CreateInfo,
+    _In_ PPS_ATTRIBUTE_LIST AttributeList)
+{
+    NTSTATUS status;
+    UNICODE_STRING objname;
+
+    SIZE_T ImageNameIndex = -1;
+     
+    SIZE_T count = (AttributeList->TotalLength - sizeof(SIZE_T)) / sizeof(PS_ATTRIBUTE);
+    for (SIZE_T i = 0; i < count; i++) {
+        if (AttributeList->Attributes[i].Attribute == 0x00020005) { // PsAttributeValue(PsAttributeImageName, FALSE, TRUE, FALSE);
+            ImageNameIndex = i;
+            break;
+        }
+    }
+       
+    ULONG LastError;
+    THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
+
+    if (TlsData->proc_create_process_capture_image) {
+
+        TlsData->proc_create_process_capture_image = FALSE;
+
+        if (ImageNameIndex != -1) {
+
+            objname.Buffer = (WCHAR*)AttributeList->Attributes[ImageNameIndex].Value;
+            objname.Length = (USHORT)AttributeList->Attributes[ImageNameIndex].Size;
+            objname.MaximumLength = objname.Length + sizeof(wchar_t);
+
+            HANDLE FileHandle;
+            OBJECT_ATTRIBUTES objattrs;
+            IO_STATUS_BLOCK IoStatusBlock;
+
+            InitializeObjectAttributes(
+                &objattrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+
+            status = NtCreateFile(
+                &FileHandle, FILE_GENERIC_READ, &objattrs,
+                &IoStatusBlock, NULL, 0, FILE_SHARE_READ,
+                FILE_OPEN, FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0);
+
+            if (NT_SUCCESS(status)) {
+
+                Proc_StoreImagePath(TlsData, FileHandle);
+
+                if (TlsData->proc_image_path && ProcessParameters && ProcessParameters->CommandLine.Buffer) {
+
+                    //Proc_FixBatchCommandLine(TlsData, ProcessParameters->CommandLine.Buffer, TlsData->proc_image_path);
+
+                    WCHAR *cmd = Dll_Alloc(ProcessParameters->CommandLine.Length + sizeof(WCHAR));
+                    wcscpy(cmd, ProcessParameters->CommandLine.Buffer);
+
+                    if (TlsData->proc_command_line)
+                        Dll_Free(TlsData->proc_command_line);
+                    TlsData->proc_command_line = cmd;
+                }
+
+                NtClose(FileHandle);
+            }
+        }
+
+        SetLastError(LastError);
+        return STATUS_BAD_INITIAL_PC;
+    }
+
+    status = __sys_NtCreateUserProcess(ProcessHandle,
+        ThreadHandle,
+        ProcessDesiredAccess,
+        ThreadDesiredAccess,
+        ProcessObjectAttributes,
+        ThreadObjectAttributes,
+        ProcessFlags,
+        ThreadFlags,
+        ProcessParameters,
+        CreateInfo,
+        AttributeList);
+
+    return status;
+}
+
+//---------------------------------------------------------------------------
 // Proc_CreateProcessWithTokenW
 //---------------------------------------------------------------------------
 
@@ -1767,7 +2687,7 @@ _FX UINT Proc_WinExec(LPCSTR lpCmdLine, UINT uCmdShow)
 
     memzero(&pi, sizeof(PROCESS_INFORMATION));
 
-    ok = CreateProcessA(
+   ok = CreateProcessA(
         NULL, (char *)lpCmdLine, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi);
 
     if (ok) {
@@ -1813,7 +2733,7 @@ _FX BOOLEAN SbieDll_RunFromHome(
 
     len = MAX_PATH * 2 + wcslen(pgmName);
     if (pgmArgs)
-        len += wcslen(pgmArgs);
+        len += 1 + wcslen(pgmArgs);
     path = Dll_AllocTemp(len * sizeof(WCHAR));
 
     ptr = wcsrchr(pgmName, L'.');
@@ -1823,8 +2743,8 @@ _FX BOOLEAN SbieDll_RunFromHome(
     } else
         i = 0;
 
-    if (Dll_BoxName) {
-        SbieApi_GetHomePath(NULL, 0, &path[i], MAX_PATH);
+    if (Dll_HomeDosPath) {
+        wcscpy(&path[i], Dll_HomeDosPath);
         wcscat(path, L"\\");
     } else {
         GetModuleFileName(NULL, &path[i], MAX_PATH);
@@ -1936,9 +2856,10 @@ _FX BOOLEAN Proc_CheckMailer(const WCHAR *ImagePath, BOOLEAN IsBoxedPath)
     // check if image name matches a well-known email program
     //
 
-    if (imgType == DLL_IMAGE_OFFICE_OUTLOOK     ||
-        imgType == DLL_IMAGE_WINDOWS_LIVE_MAIL  ||
-        imgType == DLL_IMAGE_OTHER_MAIL_CLIENT  ||
+    if (imgType == DLL_IMAGE_OFFICE_OUTLOOK      ||
+        imgType == DLL_IMAGE_WINDOWS_LIVE_MAIL   ||
+        imgType == DLL_IMAGE_OTHER_MAIL_CLIENT   ||
+        imgType == DLL_IMAGE_MOZILLA_THUNDERBIRD ||
         0)
     {
         should_check_openfilepath = TRUE;
@@ -2052,8 +2973,8 @@ _FX BOOLEAN Proc_CheckMailer(const WCHAR *ImagePath, BOOLEAN IsBoxedPath)
 
 _FX BOOLEAN Proc_IsSoftwareUpdateW(const WCHAR *path)
 {
-    WCHAR *MatchExe, *MatchDir, *SoftName;
-    WCHAR *backslash;
+    //WCHAR *MatchExe, **MatchDirs, *SoftName;
+    //WCHAR *backslash;
     ULONG mp_flags;
     BOOLEAN IsUpdate;
 
@@ -2077,54 +2998,63 @@ _FX BOOLEAN Proc_IsSoftwareUpdateW(const WCHAR *path)
     // which was not installed into the sandbox
     //
 
-    if (Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX) {
-
-        MatchExe = L"updater.exe";
-        MatchDir = L"\\mozilla firefox\\updates\\";
-        SoftName = L"Mozilla Firefox";
-
-    } else if (Dll_ImageType == DLL_IMAGE_GOOGLE_UPDATE) {
-
-        if (! Proc_IsProcessRunning(L"chrome.exe"))
-            return FALSE;
-
-        MatchExe = L"chrome_installer.exe";
-        MatchDir = L"\\google\\update\\";
-        SoftName = L"Google Chrome";
-
-    } else if (Dll_ImageType == DLL_IMAGE_SANDBOXIE_DCOMLAUNCH) {
-
-        if (! Proc_IsProcessRunning(L"msedge.exe"))
-            return FALSE;
-
-        MatchExe = L"microsoftedgeupdatebroker.exe";
-        MatchDir = L"\\microsoft\\edgeupdate";
-        SoftName = L"Microsoft Edge";
-
-    } else
-        return FALSE;
+    //if (Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX) {
+    //
+    //    MatchExe = L"updater.exe";
+    //    static WCHAR* Dirs[] = { L"\\mozilla firefox\\updates\\" , L"\\mozilla\\updates\\", L"\\mozilla firefox\\", L""};
+    //    MatchDirs = Dirs;
+    //    SoftName = L"Mozilla Firefox";
+    //
+    //} else if (Dll_ImageType == DLL_IMAGE_GOOGLE_UPDATE) {
+    //
+    //    if (! Proc_IsProcessRunning(L"chrome.exe"))
+    //        return FALSE;
+    //
+    //    MatchExe = L"chrome_installer.exe";
+    //    static WCHAR* Dirs[] = { L"\\google\\update\\", L""};
+    //    MatchDirs = Dirs;
+    //    SoftName = L"Google Chrome";
+    //
+    //} else if (Dll_ImageType == DLL_IMAGE_SANDBOXIE_DCOMLAUNCH) {
+    //
+    //    if (! Proc_IsProcessRunning(L"msedge.exe"))
+    //        return FALSE;
+    //
+    //    MatchExe = L"microsoftedgeupdatebroker.exe";
+    //    static WCHAR* Dirs[] = { L"\\microsoft\\edgeupdate", L""};
+    //    MatchDirs = Dirs;
+    //    SoftName = L"Microsoft Edge";
+    //
+    //} else
+    //    return FALSE;
 
     //
     // check if launching an update process
     //
 
-    IsUpdate = FALSE;
+    //IsUpdate = FALSE;
+    //
+    //backslash = wcsrchr(path, L'\\');
+    //if (backslash && _wcsnicmp(backslash + 1, MatchExe, wcslen(MatchExe)) == 0) {
+    //
+    //    ULONG len = wcslen(path) + 1;
+    //    WCHAR *path2 = Dll_AllocTemp(len * sizeof(WCHAR));
+    //    wmemcpy(path2, path, len);
+    //    _wcslwr(path2);
+    //
+    //    for (WCHAR** MatchDir = MatchDirs; (*MatchDir)[0] != L'\0'; MatchDir++) {
+    //
+    //        if (wcsistr(path2, *MatchDir)) {
+    //
+    //            IsUpdate = TRUE;
+    //            break;
+    //        }
+    //    }
+    //
+    //    Dll_Free(path2);
+    //}
 
-    backslash = wcsrchr(path, L'\\');
-    if (backslash && _wcsnicmp(backslash + 1, MatchExe, wcslen(MatchExe)) == 0) {
-
-        ULONG len = wcslen(path) + 1;
-        WCHAR *path2 = Dll_AllocTemp(len * sizeof(WCHAR));
-        wmemcpy(path2, path, len);
-        _wcslwr(path2);
-
-        if (wcsstr(path2, MatchDir)) {
-
-            IsUpdate = TRUE;
-        }
-
-        Dll_Free(path2);
-    }
+    IsUpdate = SbieDll_CheckPatternInList(path, wcslen(path), NULL, L"SoftwareUpdater");
 
     //
     // issue message and return
@@ -2132,9 +3062,10 @@ _FX BOOLEAN Proc_IsSoftwareUpdateW(const WCHAR *path)
 
     if (IsUpdate) {
 
-        SbieApi_Log(2191, SoftName);
+        //SbieApi_Log(2191, SoftName);
+        SbieApi_Log(2191, Dll_ImageName);
         SbieApi_Log(2192, NULL);
-        SbieApi_Log(2193, NULL);
+        //SbieApi_Log(2193, NULL);
     }
 
     return IsUpdate;
@@ -2146,36 +3077,40 @@ _FX BOOLEAN Proc_IsSoftwareUpdateW(const WCHAR *path)
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN Proc_IsProcessRunning(const WCHAR *ImageToFind)
-{
-    ULONG *pids, i;
-    BOOLEAN found = FALSE;
-
-    pids = Dll_AllocTemp(sizeof(ULONG) * 512);
-    SbieApi_EnumProcess(NULL, pids);
-
-    for (i = 1; i <= pids[0]; ++i) {
-
-        WCHAR image[128];
-        HANDLE pids_i = (HANDLE) (ULONG_PTR) pids[i];
-        SbieApi_QueryProcess(pids_i, NULL, image, NULL, NULL);
-        if (_wcsicmp(image, ImageToFind) == 0) {
-
-            found = TRUE;
-            break;
-        }
-    }
-
-    Dll_Free(pids);
-    return found;
-}
+//_FX BOOLEAN Proc_IsProcessRunning(const WCHAR *ImageToFind)
+//{
+//    ULONG *pids, i;
+//    BOOLEAN found = FALSE;
+//
+//    ULONG pid_count = 0;
+//    SbieApi_EnumProcessEx(NULL, FALSE, -1, NULL, &pid_count); // query count
+//    pid_count += 128;
+//
+//    pids = Dll_AllocTemp(sizeof(ULONG) * pid_count);
+//    SbieApi_EnumProcessEx(NULL, FALSE, -1, pids, &pid_count); // query pids
+//
+//    for (i = 0; i < pid_count; ++i) {
+//
+//        WCHAR image[128];
+//        HANDLE pids_i = (HANDLE) (ULONG_PTR) pids[i];
+//        SbieApi_QueryProcess(pids_i, NULL, image, NULL, NULL);
+//        if (_wcsicmp(image, ImageToFind) == 0) {
+//
+//            found = TRUE;
+//            break;
+//        }
+//    }
+//
+//    Dll_Free(pids);
+//    return found;
+//}
 
 
 //---------------------------------------------------------------------------
 // Proc_IsSplWow64
 //---------------------------------------------------------------------------
 
-
+#ifndef _WIN64
 _FX BOOLEAN Proc_IsSplWow64(
     const WCHAR *lpApplicationName, const WCHAR *lpCommandLine,
     LPPROCESS_INFORMATION lpProcessInformation)
@@ -2203,7 +3138,7 @@ _FX BOOLEAN Proc_IsSplWow64(
 
     return TRUE;
 }
-
+#endif
 
 //---------------------------------------------------------------------------
 // Proc_Init_AdvPack
@@ -2329,8 +3264,10 @@ _FX ULONG Proc_WaitForParentExit(void *DoExitProcess)
     ULONG len;
     PROCESS_BASIC_INFORMATION info;
     HANDLE hParentProcess;
+    P_NtQueryInformationProcess pNtQueryInformationProcess =
+        __sys_NtQueryInformationProcess ? __sys_NtQueryInformationProcess : NtQueryInformationProcess;
 
-    status = NtQueryInformationProcess(
+    status = pNtQueryInformationProcess(
         NtCurrentProcess(), ProcessBasicInformation,
         &info, sizeof(PROCESS_BASIC_INFORMATION), &len);
 
@@ -2361,9 +3298,9 @@ _FX RTL_USER_PROCESS_PARAMETERS *Proc_GetRtlUserProcessParameters(void)
     RTL_USER_PROCESS_PARAMETERS *ProcessParms =
         (RTL_USER_PROCESS_PARAMETERS *)
 #ifdef _WIN64
-            (*(ULONG_PTR *)(__readgsqword(0x60) + 0x20));
+            (*(ULONG_PTR *)(NtCurrentPeb() + 0x20));
 #else
-            (*(ULONG_PTR *)(__readfsdword(0x30) + 0x10));
+            (*(ULONG_PTR *)(NtCurrentPeb() + 0x10));
 #endif _WIN64
     return ProcessParms;
 }
@@ -2416,7 +3353,15 @@ _FX NTSTATUS Proc_NtQueryInformationProcess(
     status = __sys_NtQueryInformationProcess(
         ProcessHandle, ProcessInformationClass, ProcessInformation, ProcessInformationLength, ReturnLength);
 
-    if ((ProcessInformationClass == ProcessImageFileName) && (NT_SUCCESS(status))) {    // caller requesting image file name?
+    if (Dll_ServicesProcessId && (ProcessInformationClass == ProcessBasicInformation) &&
+        NT_SUCCESS(status) && ProcessInformation &&
+        ProcessInformationLength >= sizeof(PROCESS_BASIC_INFORMATION)) {
+
+        PROCESS_BASIC_INFORMATION *pbi = (PROCESS_BASIC_INFORMATION *)ProcessInformation;
+        if (pbi->UniqueProcessId == (ULONG_PTR)Dll_ProcessId)
+            pbi->InheritedFromUniqueProcessId = Dll_ServicesProcessId;
+    }
+    else if ((ProcessInformationClass == ProcessImageFileName) && (NT_SUCCESS(status))) {    // caller requesting image file name?
         if (NT_SUCCESS(SbieApi_QueryProcess(ProcessHandle, NULL, NULL, NULL, NULL)))    // is process sandboxed?
         {
             WCHAR *TruePath, *CopyPath;
@@ -2424,6 +3369,50 @@ _FX NTSTATUS Proc_NtQueryInformationProcess(
                 RtlInitUnicodeString((UNICODE_STRING*)ProcessInformation, TruePath);    // return non-sandboxed path so caller can't tell he's sandboxed.
         }
     }
+    else if ((ProcessInformationClass == ProcessImageFileNameWin32) && (NT_SUCCESS(status))) {
+        if (ProcessInformation) {
+            UNICODE_STRING *ImageName = (UNICODE_STRING*)ProcessInformation;
+            ULONG nameLen = ImageName->Length / sizeof(WCHAR);
+
+            if (Dll_BoxFileDosPath && Dll_BoxFileDosPathLen
+                && ImageName->Buffer
+                && nameLen >= Dll_BoxFileDosPathLen
+                && _wcsnicmp(ImageName->Buffer, Dll_BoxFileDosPath, Dll_BoxFileDosPathLen) == 0)
+            {
+                WCHAR *BoxedPath = Dll_AllocTemp((nameLen + 1) * sizeof(WCHAR));
+                if (BoxedPath) {
+                    WCHAR *TruePath;
+
+                    wmemcpy(BoxedPath, ImageName->Buffer, nameLen);
+                    BoxedPath[nameLen] = L'\0';
+
+                    TruePath = File_GetTruePathForBoxedPath(BoxedPath, TRUE);
+                    if (TruePath) {
+                        ULONG trueLen = wcslen(TruePath);
+                        THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+                        WCHAR *ImagePath = Dll_GetTlsNameBuffer(
+                            TlsData, TRUE_NAME_BUFFER, (trueLen + 1) * sizeof(WCHAR));
+                        wmemcpy(ImagePath, TruePath, trueLen + 1);
+                        RtlInitUnicodeString(ImageName, ImagePath);
+                        Dll_Free(TruePath);
+                    }
+
+                    Dll_Free(BoxedPath);
+                }
+            }
+        }
+    }
+
+	/*if (ProcessInformationClass == ProcessImageFileName && ProcessInformation != NULL) {
+
+		ULONG tmplen;
+		PUNICODE_STRING fileName = (PUNICODE_STRING)ProcessInformation;
+
+		tmplen = File_NtQueryObjectName(fileName, fileName->MaximumLength);
+
+		if (tmplen)
+			outlen = sizeof(UNICODE_STRING) + tmplen;
+	}*/
 
     return status;
 }
@@ -2520,7 +3509,7 @@ _FX void Proc_RestartProcessOutOfPcaJob(void)
     StartupInfo.dwFlags = STARTF_FORCEOFFFEEDBACK;
     memzero(&ProcessInformation, sizeof(PROCESS_INFORMATION));
 
-    ok = SbieDll_RunSandboxed(L"*THREAD*", CommandLine, Directory, 0,
+    ok = SbieDll_RunSandboxed(L"", CommandLine, Directory, 0,
                               &StartupInfo, &ProcessInformation);
 
     if (ok) {

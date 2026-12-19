@@ -49,6 +49,7 @@ const WCHAR *ComPlusCOMRegTable_Name = L"Global\\ComPlusCOMRegTable";
 
 const char *_localhost = "localhost";
 
+static ULONG_PTR __sys_CreateFileMappingW                       = 0;
 
 static ULONG_PTR __sys_bind                                     = 0;
 static ULONG_PTR __sys_listen                                   = 0;
@@ -287,6 +288,9 @@ _FX LONG my_RegQueryValueExW(
 
 _FX BOOL Start_WinSock(void)
 {
+    if (SbieDll_IsDllSkipHook(L"ws2_32.dll"))
+        return TRUE;
+
     WORD wVersionRequested;
     WSADATA wsaData;
     BOOL hook_success = TRUE;
@@ -388,6 +392,7 @@ _FX int __stdcall WinMain(
 
     WCHAR ServiceName[16];
     BOOL ok;
+    BOOL hook_success = TRUE;
 
     if (! (SbieApi_QueryProcessInfo(0, 0) & SBIE_FLAG_VALID_PROCESS))
         return EXIT_FAILURE;
@@ -398,8 +403,6 @@ _FX int __stdcall WinMain(
         // see also core/dll/ipc_start.c
         return STATUS_LICENSE_QUOTA_EXCEEDED;
     }
-
-    SetupExceptionHandler();
 
     if (1) {
         ULONG idThread;
@@ -419,6 +422,8 @@ _FX int __stdcall WinMain(
         // pretend we are the SCM
         if (!Hook_Service_Control_Manager())
             return EXIT_FAILURE;
+
+        HOOK_WIN32(CreateFileMappingW);
 
         // hook privilege-related functions
         if (!Hook_Privilege())
@@ -455,7 +460,7 @@ _FX int __stdcall WinMain(
         InitComplete(myData);
     }
 
-    if (1) {
+    if (!SbieApi_QueryConfBool(NULL, L"RunRpcssAsSystem", FALSE)) {
         ULONG idThread;
         HANDLE hThread = CreateThread(
             NULL, 0, (LPTHREAD_START_ROUTINE)Dde_Thread, 0, CREATE_SUSPENDED, &idThread);

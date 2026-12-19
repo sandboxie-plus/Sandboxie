@@ -393,6 +393,13 @@ _FX BOOLEAN Crypt_Init(HMODULE module)
     void *CertGetCertificateChain;
 
     //
+    // in app mode we have our original token so no need to hook this
+    //
+
+    if (Ipc_OpenCOM && Dll_CompartmentMode) 
+        return TRUE;
+
+    //
     // hook cryptography services
     //
 
@@ -401,8 +408,9 @@ _FX BOOLEAN Crypt_Init(HMODULE module)
     CertGetCertificateChain =
                         GetProcAddress(module, "CertGetCertificateChain");
 
+    // $Workaround$ - 3rd party fix
     if ((! CryptProtectData) && (Dll_OsBuild >= 8400)
-            && (Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX)
+            //&& (Dll_ImageType == DLL_IMAGE_MOZILLA_FIREFOX)
             && GetModuleHandle(L"UMEngx86.dll")) {
         // on Windows 8 with Norton 360, and with the Norton toolbar
         // activated in Firefox, the GetProcAddress calls above fail,
@@ -457,6 +465,7 @@ int Crypt_GetKeyStorageInterface(void * a, void *data, void *c)
 
         ClassPtr = (KeyInterfaceClass*)(*(ULONG_PTR *)data);
         if (__sys_CryptClassErrorHandler != ClassPtr->ErrorHandler) {
+            HMODULE module = NULL; // fix-me: 
             CryptClassErrorHandler = (P_CryptClassErrorHandler)ClassPtr->ErrorHandler;
             SBIEDLL_HOOK(Crypt_, CryptClassErrorHandler);
         }

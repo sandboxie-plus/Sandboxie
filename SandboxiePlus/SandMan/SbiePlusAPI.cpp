@@ -799,7 +799,7 @@ bool CSandBoxPlus::CheckUnsecureConfig() const
 	if (GetBool("DisableFileFilter", false, true, true)) return true;
 	if (GetBool("DisableKeyFilter", false, true, true)) return true;
 	if (GetBool("DisableObjectFilter", false, true, true)) return true;
-	if (GetBool("StripSystemPrivileges", false, true, true)) return true;
+	if (!GetBool("StripSystemPrivileges", true, true, true)) return true;
 	return false;
 }
 

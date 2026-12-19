@@ -8,6 +8,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 - added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800) (thanks vrablikr-max)
+- added a compatibility rule to prevent migration of VMware virtual disk files when creating linked clones [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804) (thanks 0x391F)
 
 
 

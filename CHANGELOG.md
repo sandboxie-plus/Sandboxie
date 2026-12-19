@@ -23,6 +23,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added confirmation before changing sandbox data locations, warning that existing content is not moved automatically [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
 - added a compatibility template for MacType [#5755](https://github.com/sandboxie-plus/Sandboxie/pull/5755)
 
+### Added
+- added `JunctionPath=source,target` to redirect accesses from a virtual source path to a real target path (DOS and NT path forms, including drive roots), with `JunctionBlockRawAccess=[y|n]` as a best-effort user-mode compatibility option to deny direct access to the target; note that this option is not a security boundary and can be bypassed, real blocking would require driver support
+
 ### Changed
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 - improved imbox handling with new hardened code from Major Privacy

@@ -253,6 +253,7 @@ typedef struct _THREAD_DATA {
     //
 
     ULONG_PTR       rpc_caller;
+    BOOLEAN*        rpc_mapper_requested;
 
     LIST_ELEM       tls_link;
 

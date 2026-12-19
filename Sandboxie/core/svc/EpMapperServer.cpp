@@ -29,6 +29,8 @@
 #include "core/drv/api_defs.h"
 #include <vector>
 #include <string>
+#include <memory>
+#include <rpcdcep.h>
 #include "common/str_util.h"
 
 //---------------------------------------------------------------------------
@@ -53,8 +55,293 @@ MSG_HEADER *EpMapperServer::Handler(void *_this, MSG_HEADER *msg)
 
     if (msg->msgid == MSGID_EPMAPPER_GET_PORT_NAME)
         return pThis->EpmapperGetPortNameHandler(msg);
+    if (msg->msgid == MSGID_EPMAPPER_RESOLVE_ON_DEMAND)
+        return pThis->ResolveOnDemandHandler(msg);
 
     return NULL;
+}
+
+
+namespace
+{
+    // NDR transfer syntax identifier from MS-RPCE section 2.2.4.12.
+    struct __declspec(uuid("8a885d04-1ceb-11c9-9fe8-08002b104860")) NdrTransferSyntaxUuid;
+    const RPC_SYNTAX_IDENTIFIER NdrTransferSyntax = {
+        __uuidof(NdrTransferSyntaxUuid), {2, 0}
+    };
+
+    const DWORD ResolveOnDemandTimeoutMs = 5000;
+    const LONG MaxResolveOnDemandWorkers = 2;
+    volatile LONG ActiveResolveOnDemandWorkers = 0;
+
+    struct HostEndpointLookup
+    {
+        volatile LONG references;
+        HANDLE callerToken;
+        RPC_IF_ID interfaceId;
+        NTSTATUS status;
+        WCHAR port[DYNAMIC_PORT_NAME_CHARS];
+    };
+
+    void ReleaseHostEndpointLookup(HostEndpointLookup *lookup)
+    {
+        if (InterlockedDecrement(&lookup->references) == 0) {
+            CloseHandle(lookup->callerToken);
+            HeapFree(GetProcessHeap(), 0, lookup);
+            InterlockedDecrement(&ActiveResolveOnDemandWorkers);
+        }
+    }
+
+    // Match the driver's digit-only conversion in Pattern_wcstol.
+    ULONG ReadHexLength(const WCHAR *&text)
+    {
+        ULONG length = 0;
+        while (*text >= L'0' && *text <= L'9') {
+            length = length * 10 + (*text - L'0');
+            ++text;
+        }
+        return length;
+    }
+
+    bool ContainsHexWildcard(const WCHAR *name)
+    {
+        constexpr WCHAR prefix[] = L"__hex";
+        constexpr ULONG maxDigits = 255;
+
+        for (const WCHAR *token = wcsistr(name, prefix); token; token = wcsistr(token + 1, prefix)) {
+            const WCHAR *suffix = token + (ARRAYSIZE(prefix) - 1);
+            if (wcsncmp(suffix, L"__", 2) == 0)
+                return true;
+
+            const ULONG minimum = ReadHexLength(suffix);
+            if (!minimum || minimum > maxDigits || !*suffix)
+                continue;
+            if (wcsncmp(suffix, L"__", 2) == 0)
+                return true;
+
+            // Pattern_Match3 skips one separator before the upper bound.
+            ++suffix;
+            const ULONG maximum = ReadHexLength(suffix);
+            if (minimum <= maximum && maximum <= maxDigits && wcsncmp(suffix, L"__", 2) == 0)
+                return true;
+        }
+        return false;
+    }
+
+    constexpr WCHAR RpcControlPrefix[] = L"\\RPC Control\\";
+
+    bool BuildRpcPortPath(const WCHAR *name, WCHAR *port)
+    {
+        constexpr size_t prefixLength = ARRAYSIZE(RpcControlPrefix) - 1;
+        const size_t nameLength = wcslen(name);
+        if (!nameLength || nameLength >= DYNAMIC_PORT_NAME_CHARS - prefixLength)
+            return false;
+
+        // The client supplies this name through the narrow RPC_PROTSEQ_ENDPOINT.
+        for (const WCHAR *p = name; *p; ++p)
+            if (*p > 0x7f)
+                return false;
+
+        // Process_AddPath parses image qualifiers, expands variables and compiles patterns.
+        if (wcspbrk(name, L"\\/:,%*?") || ContainsHexWildcard(name))
+            return false;
+
+        wmemcpy(port, RpcControlPrefix, prefixLength);
+        wmemcpy(port + prefixLength, name, nameLength + 1);
+        return true;
+    }
+
+    bool ParseLocalRpcBinding(RPC_WSTR binding, WCHAR *port)
+    {
+        RPC_WSTR endpoint = NULL;
+        RPC_WSTR protocol = NULL;
+        const RPC_STATUS status = RpcStringBindingParseW(binding, NULL, &protocol, NULL, &endpoint, NULL);
+        const bool resolved = status == RPC_S_OK && protocol && endpoint &&
+            wcscmp((const WCHAR *)protocol, L"ncalrpc") == 0 &&
+            BuildRpcPortPath((const WCHAR *)endpoint, port);
+
+        if (endpoint)
+            RpcStringFreeW(&endpoint);
+        if (protocol)
+            RpcStringFreeW(&protocol);
+        return resolved;
+    }
+
+    NTSTATUS ResolveHostEndpoint(const RPC_IF_ID &interfaceId, WCHAR *port)
+    {
+        RPC_CLIENT_INTERFACE spec = {};
+        spec.Length = sizeof(spec);
+        spec.InterfaceId.SyntaxGUID = interfaceId.Uuid;
+        spec.InterfaceId.SyntaxVersion.MajorVersion = interfaceId.VersMajor;
+        spec.InterfaceId.SyntaxVersion.MinorVersion = interfaceId.VersMinor;
+        spec.TransferSyntax = NdrTransferSyntax;
+
+        RPC_BINDING_HANDLE binding = NULL;
+        RPC_STATUS status = RpcBindingFromStringBindingW((RPC_WSTR)L"ncalrpc:", &binding);
+        if (status != RPC_S_OK)
+            return STATUS_UNSUCCESSFUL;
+
+        status = RpcEpResolveBinding(binding, &spec);
+        RPC_WSTR stringBinding = NULL;
+        if (status == RPC_S_OK)
+            status = RpcBindingToStringBindingW(binding, &stringBinding);
+        RpcBindingFree(&binding);
+
+        if (status == EPT_S_NOT_REGISTERED)
+            return STATUS_NOT_FOUND;
+        if (status == ERROR_ACCESS_DENIED)
+            return STATUS_ACCESS_DENIED;
+        if (status != RPC_S_OK)
+            return STATUS_UNSUCCESSFUL;
+
+        const bool resolved = ParseLocalRpcBinding(stringBinding, port);
+        RpcStringFreeW(&stringBinding);
+        return resolved ? STATUS_SUCCESS : STATUS_NOT_FOUND;
+    }
+
+    DWORD WINAPI ResolveHostEndpointWorker(void *parameter)
+    {
+        HostEndpointLookup *lookup = (HostEndpointLookup *)parameter;
+        lookup->status = STATUS_ACCESS_DENIED;
+        if (SetThreadToken(NULL, lookup->callerToken)) {
+            lookup->status = ResolveHostEndpoint(lookup->interfaceId, lookup->port);
+            RevertToSelf();
+        }
+        ReleaseHostEndpointLookup(lookup);
+        return 0;
+    }
+}
+
+
+//---------------------------------------------------------------------------
+// ResolveOnDemandHandler
+//---------------------------------------------------------------------------
+
+
+MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
+{
+    const EPMAPPER_RESOLVE_ON_DEMAND_REQ *req = (const EPMAPPER_RESOLVE_ON_DEMAND_REQ *)msg;
+    if (msg->length != sizeof(*req) || !req->wszPortId[0] ||
+        !wmemchr(req->wszPortId, L'\0', DYNAMIC_PORT_ID_CHARS))
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+
+    const ULONG processId = PipeServer::GetCallerProcessId();
+    // Pin the caller process object before querying its box and image.
+    std::unique_ptr<void, decltype(&CloseHandle)> process(
+        OpenProcess(SYNCHRONIZE, FALSE, processId), CloseHandle);
+    if (!process || WaitForSingleObject(process.get(), 0) != WAIT_TIMEOUT)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR box[BOXNAME_COUNT];
+    WCHAR image[96];
+    if (!NT_SUCCESS(SbieApi_QueryProcess((HANDLE)(ULONG_PTR)processId, box, image, NULL, NULL)))
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR rule[CONF_LINE_LEN];
+    if (!SbieDll_GetStringForStringList(req->wszPortId, box, L"RpcPortBindingOnDemand", rule, sizeof(rule)))
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR *uuid = wcschr(rule, L',');
+    if (!uuid)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    *uuid++ = L'\0';
+    if (!*rule || _wcsicmp(rule, image) != 0)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    WCHAR *version = wcschr(uuid, L',');
+    if (!version)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    *version++ = L'\0';
+    if (wcslen(uuid) != 38 || uuid[0] != L'{' || uuid[37] != L'}')
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    uuid[37] = L'\0';
+
+    RPC_IF_ID interfaceId = {};
+    if (UuidFromStringW((RPC_WSTR)(uuid + 1), &interfaceId.Uuid) != RPC_S_OK)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+
+    WCHAR *end = NULL;
+    const ULONG major = wcstoul(version, &end, 10);
+    if (end == version || *end != L'.' || major > USHRT_MAX)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    version = end + 1;
+    const ULONG minor = wcstoul(version, &end, 10);
+    if (end == version || *end || minor > USHRT_MAX)
+        return SHORT_REPLY(STATUS_INVALID_PARAMETER);
+    interfaceId.VersMajor = (USHORT)major;
+    interfaceId.VersMinor = (USHORT)minor;
+
+    if (interfaceId.Uuid != req->interfaceId.Uuid ||
+        interfaceId.VersMajor != req->interfaceId.VersMajor ||
+        interfaceId.VersMinor != req->interfaceId.VersMinor)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    // The driver's per-process port permission does not attach RPC message filters.
+    if (SbieDll_GetStringForStringList(req->wszPortId, box, L"RpcPortFilter", rule, sizeof(rule)))
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    MSG_HEADER *reply = NULL;
+    if (PipeServer::ImpersonateCaller(&reply) != 0)
+        return reply;
+    HANDLE token = NULL;
+    OpenThreadToken(GetCurrentThread(), TOKEN_QUERY | TOKEN_IMPERSONATE, TRUE, &token);
+    RevertToSelf();
+    if (!token)
+        return SHORT_REPLY(STATUS_ACCESS_DENIED);
+
+    // Local endpoint resolution can remain pending in the RPC runtime.
+    // Limit both the wait on the pipe server and the number of outstanding RPCs.
+    if (InterlockedIncrement(&ActiveResolveOnDemandWorkers) > MaxResolveOnDemandWorkers) {
+        InterlockedDecrement(&ActiveResolveOnDemandWorkers);
+        CloseHandle(token);
+        return SHORT_REPLY(STATUS_DEVICE_BUSY);
+    }
+
+    std::unique_ptr<HostEndpointLookup, decltype(&ReleaseHostEndpointLookup)> lookup(
+        (HostEndpointLookup *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(HostEndpointLookup)),
+        ReleaseHostEndpointLookup);
+    if (!lookup) {
+        InterlockedDecrement(&ActiveResolveOnDemandWorkers);
+        CloseHandle(token);
+        return SHORT_REPLY(STATUS_INSUFFICIENT_RESOURCES);
+    }
+
+    // The handler and worker each own one reference. The worker may outlive the wait.
+    lookup->references = 2;
+    lookup->callerToken = token;
+    lookup->interfaceId = interfaceId;
+
+    HANDLE worker = CreateThread(NULL, 0, ResolveHostEndpointWorker, lookup.get(), 0, NULL);
+    if (!worker) {
+        ReleaseHostEndpointLookup(lookup.get()); // No worker to release its reference.
+        return SHORT_REPLY(STATUS_INSUFFICIENT_RESOURCES);
+    }
+
+    const DWORD wait = WaitForSingleObject(worker, ResolveOnDemandTimeoutMs);
+    CloseHandle(worker);
+    if (wait == WAIT_TIMEOUT)
+        return SHORT_REPLY(STATUS_IO_TIMEOUT);
+    if (wait != WAIT_OBJECT_0)
+        return SHORT_REPLY(STATUS_UNSUCCESSFUL);
+    if (lookup->status != STATUS_SUCCESS)
+        return SHORT_REPLY(lookup->status);
+    if (WaitForSingleObject(process.get(), 0) != WAIT_TIMEOUT)
+        return SHORT_REPLY(STATUS_NOT_FOUND);
+
+    EPMAPPER_GET_PORT_NAME_RPL *result =
+        (EPMAPPER_GET_PORT_NAME_RPL *)LONG_REPLY(sizeof(EPMAPPER_GET_PORT_NAME_RPL));
+    if (!result)
+        return SHORT_REPLY(STATUS_INSUFFICIENT_RESOURCES);
+
+    // A null port ID limits the grant to this PID and skips the driver's global port list.
+    result->h.status = SbieApi_Call(API_OPEN_DYNAMIC_PORT, 5,
+        (ULONG_PTR)lookup->port, (ULONG_PTR)processId,
+        (ULONG_PTR)0, (ULONG_PTR)0, (ULONG_PTR)0);
+    if (result->h.status == STATUS_SUCCESS)
+        wmemcpy(result->wszPortName, lookup->port, DYNAMIC_PORT_NAME_CHARS);
+    else
+        ZeroMemory(result->wszPortName, sizeof(result->wszPortName));
+    return &result->h;
 }
 
 

@@ -443,6 +443,7 @@ BOOLEAN ipc_namespace_isoaltion;
 extern const WCHAR *File_BQQB;
 
 LIST Ipc_DynamicPortNames;
+CRITICAL_SECTION Ipc_DynamicPortLock;
 
 BOOLEAN RpcRt_IsDynamicPortOpen(const WCHAR* wszPortName);
 
@@ -577,6 +578,7 @@ _FX BOOLEAN Ipc_Init(void)
     }
 
     List_Init(&Ipc_DynamicPortNames);
+    InitializeCriticalSection(&Ipc_DynamicPortLock);
 
     return TRUE;
 }

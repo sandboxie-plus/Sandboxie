@@ -201,6 +201,13 @@ P_RpcBindingFromStringBindingW __sys_RpcBindingFromStringBindingW = NULL;
 
 P_RpcBindingFromStringBindingA __sys_RpcBindingFromStringBindingA = NULL;
 
+static RPC_STATUS RPC_ENTRY RpcRt_RpcBindingBind(
+    PRPC_ASYNC_STATE async, RPC_BINDING_HANDLE binding, RPC_IF_HANDLE spec);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcBindingBind)(PRPC_ASYNC_STATE, RPC_BINDING_HANDLE, RPC_IF_HANDLE);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcIfInqId)(RPC_IF_HANDLE, RPC_IF_ID*);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcBindingInqObject)(RPC_BINDING_HANDLE, UUID*);
+static RPC_STATUS (RPC_ENTRY* __sys_RpcEpResolveBinding)(RPC_BINDING_HANDLE, RPC_IF_HANDLE);
+
 P_RpcBindingCreateW __sys_RpcBindingCreateW = NULL;
 P_RpcBindingCreateA __sys_RpcBindingCreateA = NULL;
 
@@ -235,6 +242,7 @@ VOID*             __sys_NdrAsyncClientCall = NULL;
 static  P_RpcAsyncCompleteCall  __sys_RpcAsyncCompleteCall = NULL;
 
 extern LIST Ipc_DynamicPortNames;
+extern CRITICAL_SECTION Ipc_DynamicPortLock;
 
 typedef struct _IPC_DYNAMIC_PORT {
     LIST_ELEM list_elem;
@@ -287,6 +295,17 @@ _FX BOOLEAN RpcRt_Init(HMODULE module)
     P_RpcBindingCreateA RpcBindingCreateA = (P_RpcBindingCreateA)
         Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingCreateA", "RpcBindingCreateA");
     SBIEDLL_HOOK(RpcRt_, RpcBindingCreateA);
+
+    WCHAR rule[CONF_LINE_LEN];
+    if (NT_SUCCESS(SbieApi_QueryConfAsIs(NULL, L"RpcPortBindingOnDemand", 0, rule, sizeof(rule)))) {
+        void* RpcBindingBind = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingBind", "RpcBindingBind");
+        __sys_RpcIfInqId = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcIfInqId", "RpcIfInqId");
+        __sys_RpcBindingInqObject = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingInqObject", "RpcBindingInqObject");
+        __sys_RpcEpResolveBinding = Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcEpResolveBinding", "RpcEpResolveBinding");
+        if (RpcBindingBind && __sys_RpcIfInqId && __sys_RpcBindingInqObject && __sys_RpcEpResolveBinding) {
+            SBIEDLL_HOOK(RpcRt_, RpcBindingBind);
+        }
+    }
 
     P_RpcBindingCopy RpcBindingCopy = (P_RpcBindingCopy)
         Ldr_GetProcAddrNew(DllName_rpcrt4, L"RpcBindingCopy", "RpcBindingCopy");
@@ -514,6 +533,7 @@ _FX NTSTATUS RpcRt_FindModulePreset(
 
 WCHAR* StoreLpcPortName(const WCHAR* wszPortId, const WCHAR* wszPortName)
 {
+    EnterCriticalSection(&Ipc_DynamicPortLock);
     IPC_DYNAMIC_PORT* port = List_Head(&Ipc_DynamicPortNames);
     while (port)
     {
@@ -537,6 +557,7 @@ WCHAR* StoreLpcPortName(const WCHAR* wszPortId, const WCHAR* wszPortName)
             List_Insert_After(&Ipc_DynamicPortNames, NULL, port);
         }
     }
+    LeaveCriticalSection(&Ipc_DynamicPortLock);
     return port ? port->wstrPortName : NULL;
 }
 
@@ -583,6 +604,45 @@ WCHAR* GetDynamicLpcPortName(const WCHAR* wszPortId)
 }
 
 
+static const WCHAR RpcRt_RpcControlPrefix[] = L"\\RPC Control\\";
+
+static RPC_STATUS RpcRt_ResolveOnDemand(const WCHAR* portId, const RPC_IF_ID* id, WCHAR* port)
+{
+    EPMAPPER_RESOLVE_ON_DEMAND_REQ req = {0};
+    if (wcslen(portId) >= ARRAYSIZE(req.wszPortId))
+        return RPC_S_INVALID_ARG;
+    req.h.length = sizeof(req);
+    req.h.msgid = MSGID_EPMAPPER_RESOLVE_ON_DEMAND;
+    req.interfaceId = *id;
+    wcscpy_s(req.wszPortId, ARRAYSIZE(req.wszPortId), portId);
+
+    EPMAPPER_GET_PORT_NAME_RPL* reply = (EPMAPPER_GET_PORT_NAME_RPL*)SbieDll_CallServer(&req.h);
+    if (!reply)
+        return RPC_S_SERVER_UNAVAILABLE;
+
+    const size_t prefixLength = ARRAYSIZE(RpcRt_RpcControlPrefix) - 1;
+    RPC_STATUS status = RPC_S_SERVER_UNAVAILABLE;
+    if (reply->h.status == STATUS_NOT_FOUND)
+        status = EPT_S_NOT_REGISTERED;
+    else if (reply->h.status == STATUS_ACCESS_DENIED)
+        status = RPC_S_ACCESS_DENIED;
+    else if (reply->h.status == STATUS_SUCCESS && reply->h.length == sizeof(*reply) &&
+        wcsncmp(reply->wszPortName, RpcRt_RpcControlPrefix, prefixLength) == 0 &&
+        reply->wszPortName[prefixLength] &&
+        wmemchr(reply->wszPortName, L'\0', ARRAYSIZE(reply->wszPortName))) {
+        if (StoreLpcPortName(req.wszPortId, reply->wszPortName)) {
+            wcscpy_s(port, DYNAMIC_PORT_NAME_CHARS, reply->wszPortName);
+            status = RPC_S_OK;
+        } else {
+            status = RPC_S_OUT_OF_MEMORY;
+        }
+    }
+
+    Dll_Free(reply);
+    return status;
+}
+
+
 //---------------------------------------------------------------------------
 // RpcRt_IsDynamicPortOpen
 //---------------------------------------------------------------------------
@@ -590,6 +650,7 @@ WCHAR* GetDynamicLpcPortName(const WCHAR* wszPortId)
 
 _FX BOOLEAN RpcRt_IsDynamicPortOpen(const WCHAR* wszPortName)
 {
+    EnterCriticalSection(&Ipc_DynamicPortLock);
     IPC_DYNAMIC_PORT* port = List_Head(&Ipc_DynamicPortNames);
     while (port) 
     {    
@@ -597,12 +658,14 @@ _FX BOOLEAN RpcRt_IsDynamicPortOpen(const WCHAR* wszPortName)
         {
             // see also RpcBindingFromStringBindingW in core/dll/rpcrt.c
             // and core/drv/ipc_spl.c
+            LeaveCriticalSection(&Ipc_DynamicPortLock);
             return TRUE;
         }
 
         port = List_Next(port);
     }
 
+    LeaveCriticalSection(&Ipc_DynamicPortLock);
     return FALSE;
 }
 
@@ -813,7 +876,7 @@ _FX RPC_STATUS RpcRt_RpcBindingCreateA(
 }
 
 //---------------------------------------------------------------------------
-// RpcRt_RpcBindingCreateW
+// RPC binding identifiers
 //---------------------------------------------------------------------------
 
 
@@ -826,6 +889,122 @@ DEFINE_GUID(
     MSDTC_UUID,
     0x906B0CE0, 0xC70B, 0x1067, 0xB3, 0x17, 0x00, 0xDD, 0x01, 0x06, 0x62, 0xDA);
     
+
+// The rule identifies an allowed interface. The service rechecks the image,
+// sandbox, interface and version independently before opening the endpoint.
+static BOOLEAN RpcRt_FindOnDemandRule(const RPC_IF_ID* id, WCHAR* portId)
+{
+    RPC_WSTR uuid = NULL;
+    if (__sys_UuidToStringW(&id->Uuid, &uuid) != RPC_S_OK)
+        return FALSE;
+
+    WCHAR match[MAX_PATH + 64];
+    int length = Sbie_snwprintf(match, ARRAYSIZE(match), L"%s,{%s},%u.%u",
+        Dll_ImageName, (const WCHAR*)uuid, id->VersMajor, id->VersMinor);
+    __sys_RpcStringFreeW(&uuid);
+    if (length < 0 || (size_t)length >= ARRAYSIZE(match))
+        return FALSE;
+
+    WCHAR line[CONF_LINE_LEN];
+    for (ULONG i = 0; NT_SUCCESS(SbieApi_QueryConfAsIs(NULL,
+        L"RpcPortBindingOnDemand", i, line, sizeof(line))); ++i) {
+        WCHAR* comma = wcschr(line, L',');
+        if (!comma || comma == line || comma - line >= DYNAMIC_PORT_ID_CHARS)
+            continue;
+        if (_wcsicmp(comma + 1, match) == 0) {
+            *comma = L'\0';
+            wcscpy(portId, line);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// MS-RPCE endpoint mapper interface, version 3.0.
+static const UUID RpcRt_MapperId =
+    {0xe1af8308, 0x5d1f, 0x11c9, {0x91, 0xa4, 0x08, 0x00, 0x2b, 0x14, 0xa0, 0xfa}};
+
+
+//---------------------------------------------------------------------------
+// RpcRt_RpcBindingBind
+//---------------------------------------------------------------------------
+
+_FX RPC_STATUS RPC_ENTRY RpcRt_RpcBindingBind(
+    PRPC_ASYNC_STATE async, RPC_BINDING_HANDLE binding, RPC_IF_HANDLE spec)
+{
+    RPC_IF_ID id;
+    if (async || !spec || !Dll_ImageName || __sys_RpcIfInqId(spec, &id) != RPC_S_OK)
+        return __sys_RpcBindingBind(async, binding, spec);
+
+    THREAD_DATA* tls = Dll_GetTlsData(NULL);
+    if (!tls)
+        return __sys_RpcBindingBind(async, binding, spec);
+    if (tls->rpc_mapper_requested) {
+        if (id.VersMajor == 3 && !id.VersMinor &&
+            memcmp(&id.Uuid, &RpcRt_MapperId, sizeof(UUID)) == 0) {
+            // RpcEpResolveBinding can bind the mapper on this thread. Record
+            // the request here because the outer error alone is ambiguous.
+            *tls->rpc_mapper_requested = TRUE;
+            return EPT_S_NOT_REGISTERED;
+        }
+        return __sys_RpcBindingBind(async, binding, spec);
+    }
+
+    UUID object;
+    WCHAR portId[DYNAMIC_PORT_ID_CHARS];
+    const RPC_CLIENT_INTERFACE* client = (const RPC_CLIENT_INTERFACE*)spec;
+    if (client->Length != sizeof(*client) || client->RpcProtseqEndpointCount ||
+        !RpcRt_FindOnDemandRule(&id, portId) ||
+        __sys_RpcBindingInqObject(binding, &object) != RPC_S_OK ||
+        memcmp(&object, &EMPTY_UUID, sizeof(UUID)) != 0)
+        return __sys_RpcBindingBind(async, binding, spec);
+
+    // An explicit endpoint resolves locally. Watch only the synchronous
+    // resolution, never the application bind or the call to SbieSvc.
+    BOOLEAN asked = FALSE;
+    RPC_STATUS status = RPC_S_CALL_FAILED;
+    tls->rpc_mapper_requested = &asked;
+    __try {
+        status = __sys_RpcEpResolveBinding(binding, spec);
+    } __finally {
+        tls->rpc_mapper_requested = NULL;
+    }
+    if (status == RPC_S_OK)
+        return __sys_RpcBindingBind(async, binding, spec);
+    if (!asked || status == RPC_S_ACCESS_DENIED || status == RPC_S_CALL_CANCELLED)
+        return status;
+
+    WCHAR port[DYNAMIC_PORT_NAME_CHARS];
+    status = RpcRt_ResolveOnDemand(portId, &id, port);
+    if (status != RPC_S_OK)
+        return status;
+
+    // RPC_PROTSEQ_ENDPOINT uses narrow strings. The service accepts ASCII
+    // names only, so no best-fit conversion can change the destination.
+    const WCHAR* name = port + (ARRAYSIZE(RpcRt_RpcControlPrefix) - 1);
+    unsigned char endpoint[DYNAMIC_PORT_NAME_CHARS];
+    for (size_t i = 0; ; ++i) {
+        if (name[i] > 0x7f)
+            return RPC_S_INVALID_ENDPOINT_FORMAT;
+        endpoint[i] = (unsigned char)name[i];
+        if (!endpoint[i])
+            break;
+    }
+
+    RPC_PROTSEQ_ENDPOINT local = { (RPC_CSTR)"ncalrpc", endpoint };
+    RPC_CLIENT_INTERFACE copy = *client;
+    copy.RpcProtseqEndpointCount = 1;
+    copy.RpcProtseqEndpoint = &local;
+    status = __sys_RpcEpResolveBinding(binding, &copy);
+    if (status != RPC_S_OK)
+        return status;
+    return __sys_RpcBindingBind(async, binding, spec);
+}
+
+
+//---------------------------------------------------------------------------
+// RpcRt_RpcBindingCreateW
+//---------------------------------------------------------------------------
 
 _FX RPC_STATUS RpcRt_RpcBindingCreateW(
     __in RPC_BINDING_HANDLE_TEMPLATE_V1_W* Template,

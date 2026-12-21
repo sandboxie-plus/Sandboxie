@@ -75,7 +75,7 @@ bool CSupportDialog::CheckSupport(bool bOnRun)
 		CSupportDialog dialog(Message, true);
 		int ret = theGUI ? theGUI->SafeExec(&dialog) : dialog.exec();
 		if(ret == QDialog::Rejected)
-			PostQuitMessage(0);
+			CSandMan::RequestQuit();
 		return true;
 	}
 
@@ -141,7 +141,7 @@ bool CSupportDialog::CheckSupport(bool bOnRun)
 #endif
 
 	if (!ShowDialog(NoGo))
-		PostQuitMessage(0);
+		CSandMan::RequestQuit();
 
 	return true;
 }

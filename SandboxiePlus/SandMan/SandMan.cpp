@@ -454,7 +454,7 @@ static void CApplyConfiguredMonitorPlacement(QWidget* pWidget)
 }
 
 
-CSandMan::CSandMan(QWidget *parent)
+CSandMan::CSandMan(CStartupMessageBuffer& StartupMessages, QWidget *parent)
 	: QMainWindow(parent)
 {
 #if defined(Q_OS_WIN)
@@ -662,8 +662,10 @@ CSandMan::CSandMan(QWidget *parent)
 	if (CSbieUtils::IsRunning(CSbieUtils::eAll) || theConf->GetBool("Options/StartIfStopped", true))
 	{
 		SB_RESULT(void*) Status = ConnectSbie();
-		HandleMaintenance(Status);
+		HandleMaintenance(Status, &StartupMessages);
 	}
+	else
+		StartupMessages.Finish(false);
 
 	connect(CSymbolProvider::Instance(), SIGNAL(StatusChanged(const QString&)), this, SLOT(OnSymbolStatus(const QString&)));
 
@@ -1788,6 +1790,20 @@ void CSandMan::OnRestartAsAdmin()
 	close();
 }
 
+void CSandMan::RequestQuit()
+{
+	// A nested event loop can consume WM_QUIT before main enters app.exec().
+	if (theGUI)
+		theGUI->m_bQuitRequested = true;
+	PostQuitMessage(0);
+}
+
+bool CSandMan::IsQuitRequested() const
+{
+	MSG msg;
+	return m_bQuitRequested || PeekMessageW(&msg, NULL, WM_QUIT, WM_QUIT, PM_NOREMOVE);
+}
+
 void CSandMan::OnExit()
 {
 	m_bExit = true;
@@ -1854,6 +1870,7 @@ void CSandMan::closeEvent(QCloseEvent *e)
 		theAPI->TerminateAll(!theConf->GetBool("Options/ExceptWhenAutoTerminate", false));
 	}
 
+	m_bQuitRequested = true;
 	QApplication::quit();
 }
 
@@ -2101,8 +2118,55 @@ int CSandMan::SafeExec(QDialog* pDialog)
 	return ret;
 }
 
+void CStartupMessageBuffer::Attach(CSandMan* pWnd)
+{
+	m_pWnd = pWnd;
+	if (m_State != ePending)
+		QTimer::singleShot(0, this, &CStartupMessageBuffer::Replay);
+	else if (m_Messages.removeAll("ShowWnd"))
+		OnMessage("ShowWnd");
+}
+
+void CStartupMessageBuffer::OnMessage(const QString& Message)
+{
+	if (m_pWnd && m_State == ePending && Message == "ShowWnd")
+		QMetaObject::invokeMethod(m_pWnd, "OnMessage", Qt::QueuedConnection, Q_ARG(QString, Message));
+	else
+		m_Messages.append(Message);
+}
+
+void CStartupMessageBuffer::Finish(bool bConnected)
+{
+	m_State = bConnected && theAPI->IsConnected() ? eReady : eFailed;
+
+	// SafeShow() can run the helper callback before Attach().
+	if (m_pWnd) {
+		if (m_State == eFailed)
+			m_Messages.clear();
+		QTimer::singleShot(0, this, &CStartupMessageBuffer::Replay);
+	}
+}
+
+void CStartupMessageBuffer::Replay()
+{
+	// Keep later commands out of nested event loops in SafeExec().
+	while (!m_Messages.isEmpty()) {
+		if (m_pWnd->IsQuitRequested())
+			return;
+		QString Message = m_Messages.takeFirst();
+		if (Message == "ShowWnd" || (m_State == eReady && theAPI->IsConnected()))
+			m_pWnd->OnMessage(Message);
+	}
+
+	disconnect(qApp, SIGNAL(messageReceived(const QString&)), this, SLOT(OnMessage(const QString&)));
+	connect(qApp, SIGNAL(messageReceived(const QString&)), m_pWnd, SLOT(OnMessage(const QString&)), Qt::QueuedConnection);
+}
+
 void CSandMan::OnMessage(const QString& MsgData)
 {
+	if (m_bQuitRequested)
+		return;
+
 	QStringList Messages = MsgData.split("\n");
 	QString Message = Messages[0];
 	if (Message == "ShowWnd")
@@ -2171,6 +2235,8 @@ void CSandMan::OnMessage(const QString& MsgData)
 		}
 
 		CSupportDialog::CheckSupport(true);
+		if (m_bQuitRequested)
+			return;
 
 		if (BoxName.isEmpty() && theConf->GetBool("Options/RunInDefaultBox", false) && (QGuiApplication::queryKeyboardModifiers() & Qt::ControlModifier) == 0)
 			BoxName = theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox");
@@ -3199,6 +3265,8 @@ void CSandMan::OnStatusChanged()
 
 		if (isVisible())
 			CheckSupport();
+		if (m_bQuitRequested)
+			return;
 
 		int WizardLevel = abs(theConf->GetInt("Options/WizardLevel", 0));
 		if (WizardLevel < (!g_CertInfo.active ? SETUP_LVL_3 : (theConf->GetInt("Options/CheckForUpdates", 2) != 1 ? SETUP_LVL_2 : SETUP_LVL_1))) {
@@ -4673,7 +4741,7 @@ SB_STATUS CSandMan::ConnectSbieImpl()
 
 	if (!g_PendingMessage.isEmpty()) {
 		OnMessage(g_PendingMessage);
-		PostQuitMessage(0);
+		RequestQuit();
 	}
 
 	if (Status.GetStatus() == 0xC0000038L /*STATUS_DEVICE_ALREADY_ATTACHED*/) {
@@ -4763,19 +4831,20 @@ void CSandMan::OnMaintenance()
 	HandleMaintenance(Status);
 }
 
-void CSandMan::HandleMaintenance(SB_RESULT(void*) Status)
+void CSandMan::HandleMaintenance(SB_RESULT(void*) Status, CStartupMessageBuffer* pStartup)
 {
 	if (Status.GetStatus() == OP_ASYNC) {
 
 		HANDLE hProcess = Status.GetValue();
 		QWinEventNotifier* processFinishedNotifier = new QWinEventNotifier(hProcess);
 		processFinishedNotifier->setEnabled(true);
-		connect(processFinishedNotifier, &QWinEventNotifier::activated, this, [processFinishedNotifier, this, hProcess]() {
+		connect(processFinishedNotifier, &QWinEventNotifier::activated, this, [processFinishedNotifier, this, hProcess, pStartup]() {
 			processFinishedNotifier->setEnabled(false);
 			processFinishedNotifier->deleteLater();
 
-			DWORD dwStatus = 0;
-			GetExitCodeProcess(hProcess, & dwStatus);
+			DWORD dwStatus;
+			if (!GetExitCodeProcess(hProcess, &dwStatus))
+				dwStatus = GetLastError();
 
 			if (dwStatus != 0)
 			{
@@ -4786,17 +4855,20 @@ void CSandMan::HandleMaintenance(SB_RESULT(void*) Status)
 
 				OnLogMessage(tr("Maintenance operation failed (%1)").arg((quint32)dwStatus));
 				CheckResults(QList<SB_STATUS>() << SB_ERR(dwStatus), this);
+				if (pStartup)
+					pStartup->Finish(false);
 			}
 			else
 			{
 				OnLogMessage(tr("Maintenance operation completed"));
-				if (m_bConnectPending) {
-
-					QTimer::singleShot(1000, [this]() {
+				if (pStartup || m_bConnectPending) {
+					QTimer::singleShot(1000, this, [this, pStartup]() {
 						SB_STATUS Status = this->ConnectSbieImpl();
 						CheckResults(QList<SB_STATUS>() << Status, this);
 						if (Status.IsError())
 							theAPI->LoadEventLog();
+						if (pStartup)
+							pStartup->Finish(!Status.IsError());
 					});
 				}
 			}
@@ -4816,6 +4888,8 @@ void CSandMan::HandleMaintenance(SB_RESULT(void*) Status)
 	}
 
 	CheckResults(QList<SB_STATUS>() << Status, this);
+	if (pStartup)
+		pStartup->Finish(!Status.IsError());
 }
 
 void CSandMan::OnViewMode(QAction* pAction)
@@ -5911,7 +5985,7 @@ DWORD WINAPI MailThreadFunc(LPVOID lpParam)
 				if (CountSeats() > g_CertAmount) {
 					QTimer::singleShot(0, theGUI, []() {
 						if(!CSupportDialog::ShowDialog())
-							PostQuitMessage(0);
+							CSandMan::RequestQuit();
 					});
 				}
 			}

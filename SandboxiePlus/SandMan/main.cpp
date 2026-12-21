@@ -256,26 +256,15 @@ int main(int argc, char *argv[])
 	// Use string-based SIGNAL/SLOT because SandMan links QtSingleApp.dll
 	// without QT_QTSINGLEAPPLICATION_IMPORT (so staticMetaObject cannot be
 	// referenced directly).
-	QStringList StartupMessages;
-	CSandMan* pWnd = NULL;
-	{
-		CStartupMessageBuffer StartupMsgBuffer;
-		QMetaObject::Connection StartupMsgConn = QObject::connect(
-			&app, SIGNAL(messageReceived(const QString&)),
-			&StartupMsgBuffer, SLOT(OnMessage(const QString&)));
+	CStartupMessageBuffer StartupMsgBuffer;
+	QObject::connect(&app, SIGNAL(messageReceived(const QString&)), &StartupMsgBuffer, SLOT(OnMessage(const QString&)));
 
-		pWnd = new CSandMan();
-
-		QObject::disconnect(StartupMsgConn);
-		StartupMessages = std::move(StartupMsgBuffer.Messages);
+	CSandMan* pWnd = new CSandMan(StartupMsgBuffer);
+	int ret = 0;
+	if (!pWnd->IsQuitRequested()) {
+		StartupMsgBuffer.Attach(pWnd);
+		ret = app.exec();
 	}
-
-	QObject::connect(&app, SIGNAL(messageReceived(const QString&)), pWnd, SLOT(OnMessage(const QString&)), Qt::QueuedConnection);
-	for (const QString& Message : StartupMessages)
-		QMetaObject::invokeMethod(pWnd, "OnMessage", Qt::QueuedConnection, Q_ARG(QString, Message));
-	StartupMessages.clear();
-
-	int ret =  app.exec();
 
 	delete pWnd;
 

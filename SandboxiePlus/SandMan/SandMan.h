@@ -640,6 +640,18 @@ protected:
 	CLogAutoScroll* m_pAutoScroll;
 };
 
+class CStartupMessageBuffer : public QObject
+{
+	Q_OBJECT
+
+public:
+	explicit CStartupMessageBuffer(QObject* parent = Q_NULLPTR) : QObject(parent) {}
+	QStringList Messages;
+
+public slots:
+	void OnMessage(const QString& Message) { Messages.append(Message); }
+};
+
 #include <QStyledItemDelegate>
 class CTreeItemDelegate : public QStyledItemDelegate
 {

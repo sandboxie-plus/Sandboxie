@@ -253,16 +253,23 @@ int main(int argc, char *argv[])
 	// Buffer single-instance messages arriving during CSandMan construction
 	// (e.g. while a startup modal dialog spins a nested event loop) so they
 	// are not acknowledged by QtLocalPeer and silently dropped before connect.
+	// Use string-based SIGNAL/SLOT because SandMan links QtSingleApp.dll
+	// without QT_QTSINGLEAPPLICATION_IMPORT (so staticMetaObject cannot be
+	// referenced directly).
 	QStringList StartupMessages;
-	QMetaObject::Connection StartupMsgConn = QObject::connect(
-		&app, &QtSingleApplication::messageReceived,
-		[&StartupMessages](const QString& Message) {
-			StartupMessages.append(Message);
-		});
+	CSandMan* pWnd = NULL;
+	{
+		CStartupMessageBuffer StartupMsgBuffer;
+		QMetaObject::Connection StartupMsgConn = QObject::connect(
+			&app, SIGNAL(messageReceived(const QString&)),
+			&StartupMsgBuffer, SLOT(OnMessage(const QString&)));
 
-	CSandMan* pWnd = new CSandMan();
+		pWnd = new CSandMan();
 
-	QObject::disconnect(StartupMsgConn);
+		QObject::disconnect(StartupMsgConn);
+		StartupMessages = std::move(StartupMsgBuffer.Messages);
+	}
+
 	QObject::connect(&app, SIGNAL(messageReceived(const QString&)), pWnd, SLOT(OnMessage(const QString&)), Qt::QueuedConnection);
 	for (const QString& Message : StartupMessages)
 		QMetaObject::invokeMethod(pWnd, "OnMessage", Qt::QueuedConnection, Q_ARG(QString, Message));

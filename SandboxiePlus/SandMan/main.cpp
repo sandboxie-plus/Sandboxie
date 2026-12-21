@@ -250,9 +250,23 @@ int main(int argc, char *argv[])
 
 	//QThreadPool::globalInstance()->setMaxThreadCount(theConf->GetInt("Options/MaxThreadPool", 10));
 
+	// Buffer single-instance messages arriving during CSandMan construction
+	// (e.g. while a startup modal dialog spins a nested event loop) so they
+	// are not acknowledged by QtLocalPeer and silently dropped before connect.
+	QStringList StartupMessages;
+	QMetaObject::Connection StartupMsgConn = QObject::connect(
+		&app, &QtSingleApplication::messageReceived,
+		[&StartupMessages](const QString& Message) {
+			StartupMessages.append(Message);
+		});
+
 	CSandMan* pWnd = new CSandMan();
 
+	QObject::disconnect(StartupMsgConn);
 	QObject::connect(&app, SIGNAL(messageReceived(const QString&)), pWnd, SLOT(OnMessage(const QString&)), Qt::QueuedConnection);
+	for (const QString& Message : StartupMessages)
+		QMetaObject::invokeMethod(pWnd, "OnMessage", Qt::QueuedConnection, Q_ARG(QString, Message));
+	StartupMessages.clear();
 
 	int ret =  app.exec();
 

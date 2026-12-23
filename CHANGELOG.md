@@ -12,6 +12,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 - fixed incorrect SandMan security warnings for `StripSystemPrivileges` [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805) (thanks ilesssh)
+- fixed line numbers disappearing when returning to the global INI section editor
 
 
 

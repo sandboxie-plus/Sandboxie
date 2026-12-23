@@ -1356,6 +1356,13 @@ private:
 		painter.setFont(font());
 
 		QTextBlock block = cursorForPosition(QPoint(0, 0)).block();
+		// After a document reload, hit testing can start below the viewport.
+		while (block.isValid()) {
+			const QTextBlock previous = block.previous();
+			if (!previous.isValid() || cursorRect(QTextCursor(previous)).bottom() < 0)
+				break;
+			block = previous;
+		}
 		while (block.isValid()) {
 			const QRect lineRect = cursorRect(QTextCursor(block));
 			if (lineRect.top() > event->rect().bottom())

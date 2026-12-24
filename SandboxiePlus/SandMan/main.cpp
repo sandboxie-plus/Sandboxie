@@ -250,11 +250,21 @@ int main(int argc, char *argv[])
 
 	//QThreadPool::globalInstance()->setMaxThreadCount(theConf->GetInt("Options/MaxThreadPool", 10));
 
-	CSandMan* pWnd = new CSandMan();
+	// Buffer single-instance messages arriving during CSandMan construction
+	// (e.g. while a startup modal dialog spins a nested event loop) so they
+	// are not acknowledged by QtLocalPeer and silently dropped before connect.
+	// Use string-based SIGNAL/SLOT because SandMan links QtSingleApp.dll
+	// without QT_QTSINGLEAPPLICATION_IMPORT (so staticMetaObject cannot be
+	// referenced directly).
+	CStartupMessageBuffer StartupMsgBuffer;
+	QObject::connect(&app, SIGNAL(messageReceived(const QString&)), &StartupMsgBuffer, SLOT(OnMessage(const QString&)));
 
-	QObject::connect(&app, SIGNAL(messageReceived(const QString&)), pWnd, SLOT(OnMessage(const QString&)), Qt::QueuedConnection);
-
-	int ret =  app.exec();
+	CSandMan* pWnd = new CSandMan(StartupMsgBuffer);
+	int ret = 0;
+	if (!pWnd->IsQuitRequested()) {
+		StartupMsgBuffer.Attach(pWnd);
+		ret = app.exec();
+	}
 
 	delete pWnd;
 

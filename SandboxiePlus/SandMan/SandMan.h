@@ -14,6 +14,7 @@
 //#include "../QSbieAPI/SbieAPI.h"
 #include "SbiePlusAPI.h"
 
+class CStartupMessageBuffer;
 class CPopUpWindow;
 class CSbieView;
 class CFileView;
@@ -43,8 +44,11 @@ class CSandMan : public QMainWindow
 	Q_OBJECT
 
 public:
-	CSandMan(QWidget *parent = Q_NULLPTR);
+	CSandMan(CStartupMessageBuffer& StartupMessages, QWidget *parent = Q_NULLPTR);
 	virtual ~CSandMan();
+
+	static void			RequestQuit();
+	bool				IsQuitRequested() const;
 
 	CSbieTemplatesEx*	GetCompat() { return m_SbieTemplates; }
 
@@ -406,7 +410,7 @@ private:
 	void				CreateTrayMenu();
 	void				CreateBoxMenu(QMenu* pMenu, int iOffset = 0, int iSysTrayFilter = 0);
 
-	void				HandleMaintenance(SB_RESULT(void*) Status);
+	void				HandleMaintenance(SB_RESULT(void*) Status, CStartupMessageBuffer* pStartup = NULL);
 
 	void				LoadState(bool bFull = true);
 	void				StoreState();
@@ -581,6 +585,7 @@ private:
 	bool				m_bOnTop;
 
 	bool				m_bExit;
+	bool				m_bQuitRequested = false;
 
 	CProgressDialog*	m_pProgressDialog;
 	bool				m_pProgressModal;
@@ -638,6 +643,25 @@ protected:
 
 	CPanelWidgetEx* m_pRecoveryLog;
 	CLogAutoScroll* m_pAutoScroll;
+};
+
+class CStartupMessageBuffer : public QObject
+{
+	Q_OBJECT
+
+public:
+	explicit CStartupMessageBuffer(QObject* parent = Q_NULLPTR) : QObject(parent) {}
+	void Attach(CSandMan* pWnd);
+	void Finish(bool bConnected);
+
+public slots:
+	void OnMessage(const QString& Message);
+
+private:
+	void Replay();
+	CSandMan* m_pWnd = NULL;
+	QStringList m_Messages;
+	enum { ePending, eReady, eFailed } m_State = ePending;
 };
 
 #include <QStyledItemDelegate>

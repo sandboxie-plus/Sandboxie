@@ -24,12 +24,14 @@ add_library(QSbieAPI SHARED
     QSbieAPI.rc
 )
 
-target_compile_definitions(QSbieAPI PRIVATE QSBIEAPI_LIB)
+# QBoxBase is folded into this backend DLL (OBJECT lib absorbed PRIVATE below),
+# so QSbieAPI must export its classes: define QBOXBASE_LIB here too.
+target_compile_definitions(QSbieAPI PRIVATE QSBIEAPI_LIB QBOXBASE_LIB)
 target_include_directories(QSbieAPI PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_precompile_headers(QSbieAPI PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/stdafx.h>")
 target_link_libraries(QSbieAPI
-    PUBLIC QBoxAPI Qt6::Core Qt6::Concurrent
-    PRIVATE ntdll advapi32 ole32 user32 shell32 gdi32)
+    PUBLIC Qt6::Core Qt6::Concurrent
+    PRIVATE QBoxBase ntdll advapi32 ole32 user32 shell32 gdi32)
 
 # The seamless Sandboxie-desktop backend (PrintDesktop/PrintWindow GUI proxy)
 # is private; key it off the same sentinel SandMan uses (DesktopViewer.cpp) so

@@ -17,7 +17,7 @@
  */
 #pragma once
 
-#include "qboxapi_global.h"
+#include "qboxbase_global.h"
 
 // The box's name in a path setting (FileRootPath=...). What Sandboxie writes
 // is %SANDBOX%; Wineboxie writes %WINEBOX% and reads both, so that older
@@ -58,7 +58,7 @@
 // other backends may use it or leave it unstarted.
 //
 
-class QBOXAPI_EXPORT CBoxAPI : public QThread
+class QBOXBASE_EXPORT CBoxAPI : public QThread
 {
 	Q_OBJECT
 public:

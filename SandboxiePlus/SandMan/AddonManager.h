@@ -1,6 +1,6 @@
 #pragma once
 #include <QObject>
-#include "../QBoxAPI/SbieStatus.h"
+#include "../QBoxBase/SbieStatus.h"
 
 
 class CAddon : public QObject

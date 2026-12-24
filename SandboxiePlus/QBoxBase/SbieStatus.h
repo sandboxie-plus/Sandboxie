@@ -5,7 +5,7 @@
 #define OP_CONFIRM (3)
 #define OP_CANCELED (4)
 
-#include "qboxapi_global.h"
+#include "qboxbase_global.h"
 
 // What the headers of this library use, so that they can be included without
 // a precompiled header behind them.
@@ -22,7 +22,7 @@
 #include <QMutexLocker>
 #include <QReadWriteLock>
 
-QString QBOXAPI_EXPORT CSbieAPI__FormatNtStatus(long nsCode);
+QString QBOXBASE_EXPORT CSbieAPI__FormatNtStatus(long nsCode);
 
 enum ESbieMsgCodes
 {
@@ -195,10 +195,10 @@ private:
 #define SB_RETURN(x,y) CSbieResult<x>(y)
 
 
-#include "qboxapi_global.h"
+#include "qboxbase_global.h"
 
 
-class QBOXAPI_EXPORT CSbieProgress : public QObject
+class QBOXBASE_EXPORT CSbieProgress : public QObject
 {
 	Q_OBJECT
 public:

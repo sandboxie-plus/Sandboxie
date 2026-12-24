@@ -37,7 +37,7 @@ static void CSandBox__MergeSnapshotAsync(const CSbieProgressPtr& pProgress, cons
 
 //
 // Sandboxie's side of a box: what CSandBox hands to its API object. The rest
-// of the class, the same for every backend, is in QBoxAPI.
+// of the class, the same for every backend, is in QBoxBase.
 //
 
 void CSbieAPI::BoxInitConfig(CSandBox* pBox)

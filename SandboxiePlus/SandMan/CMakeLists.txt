@@ -235,7 +235,7 @@ set_target_properties(SandMan PROPERTIES AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_S
 target_include_directories(SandMan PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_precompile_headers(SandMan PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/stdafx.h>")
 target_link_libraries(SandMan PRIVATE
-    CoreHelpers GuiHelpers QBoxAPI QtSingleApp UGlobalHotkey
+    CoreHelpers GuiHelpers QtSingleApp UGlobalHotkey
     Qt6::Core Qt6::Gui Qt6::Network Qt6::Widgets Qt6::Concurrent Qt6::Qml
     Qt6::CorePrivate Qt6::WidgetsPrivate Qt6::QmlPrivate)
 if(WIN32)

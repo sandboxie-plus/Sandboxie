@@ -29,7 +29,7 @@ typedef long NTSTATUS;
 //#include <fltUser.h>
 //#pragma comment(lib, "FltLib.lib")
 //#define TRACE_PORTNAME L"\\SbieTraceMonitorPort"
-#include "../QBoxAPI/SbieDefs.h"
+#include "../QBoxBase/SbieDefs.h"
 
 #include "..\..\Sandboxie\common\win32_ntddk.h"
 #include "..\..\Sandboxie\common\defines.h"

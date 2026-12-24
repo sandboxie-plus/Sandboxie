@@ -1,11 +1,11 @@
 #pragma once
 #include <QObject>
 
-#include "../qboxapi_global.h"
+#include "../qboxbase_global.h"
 
 #include "../SbieStatus.h"
 
-class QBOXAPI_EXPORT CSbieIni: public QObject
+class QBOXBASE_EXPORT CSbieIni: public QObject
 {
 	Q_OBJECT
 public:

@@ -8,7 +8,7 @@
 #include <atomic>
 #include <functional>
 #include "../QSbieAPI/Sandboxie/BoxBorder.h"
-#include "../QBoxAPI/SbieStatus.h"
+#include "../QBoxBase/SbieStatus.h"
 
 class QCheckBox;
 class QComboBox;

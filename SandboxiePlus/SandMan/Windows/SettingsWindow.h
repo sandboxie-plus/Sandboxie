@@ -265,7 +265,7 @@ extern QByteArray g_Certificate;
 #ifdef _WIN32
 #include "../../Sandboxie/core/drv/verify.h"
 #else
-#include "../../QBoxAPI/BoxCert.h" // the same, for the other backends
+#include "../../QBoxBase/BoxCert.h" // the same, for the other backends
 #endif
 
 extern SCertInfo g_CertInfo;

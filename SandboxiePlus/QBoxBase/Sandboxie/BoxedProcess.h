@@ -18,7 +18,7 @@
 #pragma once
 #include <qobject.h>
 
-#include "../qboxapi_global.h"
+#include "../qboxbase_global.h"
 
 #include "../SbieStatus.h"
 
@@ -27,14 +27,14 @@
 // it has ended. The backend makes it and it cleans up after itself: a process
 // object can outlive its box, so there is nobody it could ask to do that.
 //
-class QBOXAPI_EXPORT CBoxedProcessHandle
+class QBOXBASE_EXPORT CBoxedProcessHandle
 {
 public:
 	virtual ~CBoxedProcessHandle() {}
 	virtual quint32			GetExitCode() const = 0;
 };
 
-class QBOXAPI_EXPORT CBoxedProcess : public QObject
+class QBOXBASE_EXPORT CBoxedProcess : public QObject
 {
 	Q_OBJECT
 public:

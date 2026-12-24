@@ -23,7 +23,7 @@
 #include "qsbieapi_global.h"
 
 // The box, the process, the ini section and the interface this class implements
-#include "../QBoxAPI/BoxAPI.h"
+#include "../QBoxBase/BoxAPI.h"
 
 //
 // CSbieAPI - Sandboxie's driver and service behind CBoxAPI.

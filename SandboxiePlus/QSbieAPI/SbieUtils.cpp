@@ -9,7 +9,7 @@ typedef long NTSTATUS;
 
 #include <windows.h>
 #include <Shlobj.h>
-#include "../QBoxAPI/SbieDefs.h"
+#include "../QBoxBase/SbieDefs.h"
 
 #include "..\..\Sandboxie\common\win32_ntddk.h"
 #include "..\..\Sandboxie\common\defines.h"

@@ -8,7 +8,7 @@
 #include "SbiePlusAPI.h"
 #include "../Helpers/IniHighlighter.h"
 #include "McpRedact.h"
-#include "../../QBoxAPI/SbieTrace.h"
+#include "../../QBoxBase/SbieTrace.h"
 #include <QJsonDocument>
 #include <QRegularExpression>
 

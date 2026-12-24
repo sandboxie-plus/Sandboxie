@@ -19,13 +19,13 @@
 
 #include <QThread>
 
-#include "qboxapi_global.h"
+#include "qboxbase_global.h"
 
 #include "SbieStatus.h"
 
 //#define USE_MERGE_TRACE
 
-class QBOXAPI_EXPORT CTraceEntry : public QSharedData
+class QBOXBASE_EXPORT CTraceEntry : public QSharedData
 {
 public:
 	CTraceEntry(quint64 Timestamp, quint32 ProcessId, quint32 ThreadId, quint32 Type, const QStringList& LogData, const QVector<quint64>& Stack = QVector<quint64>());

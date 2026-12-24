@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../QBoxAPI/Sandboxie/SandBox.h"
+#include "../../QBoxBase/Sandboxie/SandBox.h"
 
 class QWidget;
 

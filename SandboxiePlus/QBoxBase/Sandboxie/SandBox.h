@@ -19,12 +19,12 @@
 #include <qobject.h>
 #include <memory>
 
-#include "../qboxapi_global.h"
+#include "../qboxbase_global.h"
 
 #include "BoxedProcess.h"
 #include "SbieIni.h"
 
-struct QBOXAPI_EXPORT SBoxSnapshot
+struct QBOXBASE_EXPORT SBoxSnapshot
 {
 	QString ID;
 	QString Parent;
@@ -35,7 +35,7 @@ struct QBOXAPI_EXPORT SBoxSnapshot
 };
 
 // A shortcut found in a box: a start menu or desktop entry.
-struct QBOXAPI_EXPORT SBoxLink
+struct QBOXBASE_EXPORT SBoxLink
 {
 	SBoxLink() : Url(false), IconIndex(0) {}
 	QString SubPath;	// where it was found, relative to the menu; identifies it
@@ -55,7 +55,7 @@ struct QBOXAPI_EXPORT SBoxLink
 	}
 };
 
-class QBOXAPI_EXPORT CSandBox : public CSbieIni
+class QBOXBASE_EXPORT CSandBox : public CSbieIni
 {
 	Q_OBJECT
 public:

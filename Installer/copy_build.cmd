@@ -102,8 +102,6 @@ copy %srcPath%\GuiHelpers.dll %instPath%\
 copy %srcPath%\GuiHelpers.pdb %instPath%\
 copy %srcPath%\qextwidgets.dll %instPath%\
 copy %srcPath%\qextwidgets.pdb %instPath%\
-copy %srcPath%\QBoxAPI.dll %instPath%\
-copy %srcPath%\QBoxAPI.pdb %instPath%\
 copy %srcPath%\QSbieAPI.dll %instPath%\
 copy %srcPath%\QSbieAPI.pdb %instPath%\
 copy %srcPath%\QtSingleApp.dll %instPath%\

@@ -70,7 +70,7 @@ if errorlevel 1 goto :error
 cmake --build "%build_dir%"
 if errorlevel 1 goto :error
 
-for %%F in (CoreHelpers.dll GuiHelpers.dll qextwidgets.dll QBoxAPI.dll QSbieAPI.dll QtSingleApp.dll UGlobalHotkey.dll SandMan.exe SbieMcp.exe) do (
+for %%F in (CoreHelpers.dll GuiHelpers.dll qextwidgets.dll QSbieAPI.dll QtSingleApp.dll UGlobalHotkey.dll SandMan.exe SbieMcp.exe) do (
   if not exist "%~dp0Bin\%build_arch%\Release\%%F" (
     echo Missing: %%F
     goto :error

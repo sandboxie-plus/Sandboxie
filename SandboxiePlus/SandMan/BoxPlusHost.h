@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../QBoxAPI/SbieStatus.h"
+#include "../QBoxBase/SbieStatus.h"
 
 //
 // What the Plus layer needs from the program it is part of. The program's

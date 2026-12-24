@@ -1,6 +1,6 @@
 add_subdirectory(qextwidgets)
 add_subdirectory(MiscHelpers)
-add_subdirectory(QBoxAPI)
+add_subdirectory(QBoxBase)
 if(WIN32)
     add_subdirectory(QSbieAPI)
 endif()

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../Brand.h"
 
 #include "SetupWizard.h"
 #include "../MiscHelpers/Common/Common.h"
@@ -8,26 +9,42 @@
 #include <QButtonGroup>
 #include "../QSbieAPI/SbieUtils.h"
 #include "../OnlineUpdater.h"
+#ifdef PRODUCT_WINEBOXIE
+#include "../Windows/WineRunnersPage.h"
+#endif
 
 CSetupWizard::CSetupWizard(int iOldLevel, QWidget *parent)
     : QWizard(parent)
 {
+    BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
     if (iOldLevel < SETUP_LVL_1)
         setPage(Page_Intro, new CIntroPage);
+#ifdef PRODUCT_WINEBOXIE
+    if (iOldLevel < SETUP_LVL_1 && theAPI->GetTarget() == CBoxAPI::eTargetWine)
+        setPage(Page_Wine, new CWinePage);
+#endif
+#ifdef _WIN32 // on Linux a certificate is entered in the global settings, when one is wanted
     if (iOldLevel < SETUP_LVL_3)
         setPage(Page_Certificate, new CCertificatePage(iOldLevel));
+#endif
     if (iOldLevel < SETUP_LVL_1) {
         setPage(Page_UI, new CUIPage);
         setPage(Page_Shell, new CShellPage);
         //setPage(Page_WFP, new CWFPPage);
     }
+#ifdef _WIN32 // the updater is Windows' so far: nothing is asked about it where it does nothing
     if (iOldLevel < SETUP_LVL_2)
         setPage(Page_Update, new CSBUpdate);
+#endif
     setPage(Page_Finish, new CFinishPage);
 
     setWizardStyle(ModernStyle);
+#ifndef _WIN32
+    // wide enough for the pages' text to need no more height than the picture at the side has
+    setMinimumWidth(fontMetrics().averageCharWidth() * 85);
+#endif
     //setOption(HaveHelpButton, true);
-    setPixmap(QWizard::LogoPixmap, QPixmap(":/SandMan.png").scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     connect(this, &QWizard::helpRequested, this, &CSetupWizard::showHelp);
 
@@ -93,7 +110,7 @@ bool CSetupWizard::ShowWizard(int iOldLevel)
         //}
     }
 
-    if (iOldLevel < SETUP_LVL_2) {
+    if (iOldLevel < SETUP_LVL_2 && wizard.page(Page_Update)) {
 
         if (wizard.field("updateAll").toBool())
         {
@@ -155,6 +172,10 @@ void CSetupWizard::ShellUninstall()
 	CSbieUtils::RemoveContextMenu4();
 
     // todo: delete desktop browser shortcut and start menu integration
+#ifndef _WIN32
+    // what was put into the system's menu and onto the desktop for the boxes' programs
+    theGUI->ClearStartMenu();
+#endif
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -165,12 +186,37 @@ CIntroPage::CIntroPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Introduction"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
 
     QVBoxLayout *layout = new QVBoxLayout;
+#ifdef PRODUCT_WINEBOXIE
+    // What Wineboxie is, and why its boxes; no question of how it is used
+    m_pLabel = NULL;
+    m_pPersonal = NULL;
+    m_pBusiness = NULL;
+    QLabel* pIntro = new QLabel(tr("Welcome to <b>Wineboxie</b>, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, "
+        "which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace."));
+    pIntro->setWordWrap(true);
+    layout->addWidget(pIntro);
+
+    QLabel* pRisk = new QLabel(tr("<b>Note:</b> Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. "
+        "A plain prefix - an <b>open box</b> - only keeps programs apart from each other."));
+    pRisk->setWordWrap(true);
+    layout->addWidget(pRisk);
+
+    QLabel* pTypes = new QLabel(tr("For programs you trust less, Wineboxie offers <b>box types with isolation</b>: no changes to your files, an empty home folder, "
+        "no network or only what firewall rules allow."));
+    pTypes->setWordWrap(true);
+    layout->addWidget(pTypes);
+
+    QLabel* pAgain = new QLabel(tr("You can start this wizard again from Winebox \u2192 Maintenance."));
+    pAgain->setWordWrap(true);
+    layout->addWidget(pAgain);
+    layout->addStretch(1);
+#else
     QLabel* pTopLabel = new QLabel(tr("Welcome to the Setup Wizard. This wizard will help you to configure your copy of <b>Sandboxie-Plus</b>. "
         "You can start this wizard at any time from the Sandbox->Maintenance menu if you do not wish to complete it now."));
     pTopLabel->setWordWrap(true);
@@ -214,6 +260,7 @@ CIntroPage::CIntroPage(QWidget *parent)
         }
         pNote->setEnabled(false);
     }
+#endif
 
     setLayout(layout);
 
@@ -226,17 +273,74 @@ CIntroPage::CIntroPage(QWidget *parent)
 
 int CIntroPage::nextId() const
 {
-    if(g_Certificate.isEmpty())
+    if (wizard() && wizard()->page(CSetupWizard::Page_Wine))
+        return CSetupWizard::Page_Wine;
+    if(g_Certificate.isEmpty() && wizard() && wizard()->page(CSetupWizard::Page_Certificate))
         return CSetupWizard::Page_Certificate;
     return CSetupWizard::Page_UI;
 }
 
 bool CIntroPage::isComplete() const 
 {
-    if (m_pLabel->isEnabled() && !m_pPersonal->isChecked() && !m_pBusiness->isChecked())
+    if (m_pLabel && m_pLabel->isEnabled() && !m_pPersonal->isChecked() && !m_pBusiness->isChecked())
         return false;
     return QWizardPage::isComplete();
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////
+// CWinePage
+//
+
+#ifdef PRODUCT_WINEBOXIE
+CWinePage::CWinePage(QWidget *parent)
+    : QWizardPage(parent)
+{
+    setTitle(tr("Choose the <b>Wine</b> to run Windows programs with"));
+    setSubTitle(tr("Wineboxie runs Windows programs with Wine. These are the Wines found on this computer."));
+
+    QVBoxLayout *layout = new QVBoxLayout;
+
+    m_pRunners = new CWineRunnersPage(true);
+    layout->addWidget(m_pRunners, 1);
+
+    m_pLabel = new QLabel();
+    m_pLabel->setWordWrap(true);
+    layout->addWidget(m_pLabel);
+
+    setLayout(layout);
+
+    auto Update = [this]() {
+        if (m_pRunners->IsBusy())
+            m_pLabel->setText(tr("Please wait until the Wine is installed."));
+        else if (!m_pRunners->HasUsableWine())
+            m_pLabel->setText(tr("There is no Wine to run programs with yet. Press <b>Install a Wine...</b>: Wine-Plus is recommended, and needs no administrator's password when installed for you only."));
+        else
+            m_pLabel->setText(tr("The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page."));
+        emit completeChanged();
+    };
+    connect(m_pRunners, &CWineRunnersPage::Changed, this, Update);
+    Update();
+}
+
+int CWinePage::nextId() const
+{
+    if(g_Certificate.isEmpty() && wizard() && wizard()->page(CSetupWizard::Page_Certificate))
+        return CSetupWizard::Page_Certificate;
+    return CSetupWizard::Page_UI;
+}
+
+bool CWinePage::isComplete() const
+{
+    return !m_pRunners->IsBusy();
+}
+
+bool CWinePage::validatePage()
+{
+    if (m_pRunners->HasUsableWine())
+        return true;
+    return QMessageBox::question(this, "Wineboxie", tr("No Wine is installed. Without one no Windows program can be run.\n\nContinue anyway? A Wine can be installed later in the global settings on the Wine page.")) == QMessageBox::Yes;
+}
+#endif
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // CCertificatePage
@@ -382,7 +486,7 @@ bool CCertificatePage::validatePage()
     if (!Serial.isEmpty()) {
         QVariantMap Params;
 	    if(!Certificate.isEmpty())
-		    Params["key"] = GetArguments(Certificate, L'\n', L':').value("UPDATEKEY");
+		    Params["key"] = GetArguments(Certificate, u'\n', u':').value("UPDATEKEY");
         SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert(Serial, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)), Params);
 	    if (Status.GetStatus() == OP_ASYNC) {
 		    theGUI->AddAsyncOp(Status.GetValue());
@@ -444,7 +548,9 @@ CUIPage::CUIPage(QWidget* parent)
     QLabel* pDummy = new QLabel();
     pDummy->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
     layout->addWidget(pDummy, 0, 1, 6, 4);
+#ifdef _WIN32 // a backdrop as large as the picture is there; the wider page here would show it beside the picture
     pDummy->setStyleSheet("QLabel { background-color : " + QApplication::palette().color(QPalette::Base).name() + "; }");
+#endif
 
     m_pPreview = new QLabel();
     m_pPreview->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
@@ -497,17 +603,17 @@ void CUIPage::UpdatePreview()
 
     QPixmap preview;
     if(m_pAdvanced->isChecked() && !bDark)
-        preview = QPixmap::fromImage(QImage(":/Assets/Advanced.png"));
+        preview = QPixmap::fromImage(QImage(BrandAsset("Advanced")));
     else if(m_pAdvanced->isChecked() && bDark)
-        preview =  QPixmap::fromImage(QImage(":/Assets/AdvancedD.png"));
+        preview =  QPixmap::fromImage(QImage(BrandAsset("AdvancedD")));
     else if(m_pSimple->isChecked() && !bDark)
-        preview = QPixmap::fromImage(QImage(":/Assets/Simple.png"));
+        preview = QPixmap::fromImage(QImage(BrandAsset("Simple")));
     else if(m_pSimple->isChecked() && bDark)
-        preview = QPixmap::fromImage(QImage(":/Assets/SimpleD.png"));
+        preview = QPixmap::fromImage(QImage(BrandAsset("SimpleD")));
     else if(m_pClassic->isChecked() && !bDark)
-        preview = QPixmap::fromImage(QImage(":/Assets/Classic.png"));
+        preview = QPixmap::fromImage(QImage(BrandAsset("Classic")));
     else if(m_pClassic->isChecked() && bDark)
-        preview = QPixmap::fromImage(QImage(":/Assets/ClassicD.png"));
+        preview = QPixmap::fromImage(QImage(BrandAsset("ClassicD")));
 
     //QRect rect(0, 0, m_pPreview->width(), m_pPreview->height());
     //m_pPreview->setPixmap(preview.scaled(preview.width()*5/10, preview.height()*5/10, Qt::KeepAspectRatio, Qt::SmoothTransformation).copy(rect));
@@ -556,6 +662,15 @@ CShellPage::CShellPage(QWidget *parent)
 	layout->addWidget(m_pEditOnlyAdmin);
 	registerField("editAdminOnly", m_pEditOnlyAdmin);
 
+#ifdef PRODUCT_WINEBOXIE
+    m_pAutoStart->setText(tr("Start Wineboxie when you log in"));
+    m_pContecxtMenu->setText(tr("Add 'Run Sandboxed' to the file manager's context menu"));
+    // a box has no web browser of its own to start, and the settings file no administrator to guard it
+    m_pBrowserIcon->setChecked(false);
+    m_pBrowserIcon->setVisible(false);
+    m_pEditOnlyAdmin->setVisible(false);
+#endif
+
     setLayout(layout);
 }
 
@@ -572,6 +687,8 @@ void CShellPage::OnEditOnlyAdmin()
 int CShellPage::nextId() const
 {
     //return CSetupWizard::Page_WFP;
+    if (wizard() && !wizard()->page(CSetupWizard::Page_Update))
+        return CSetupWizard::Page_Finish;
     return CSetupWizard::Page_Update;
     //return CSetupWizard::Page_Finish;
 }
@@ -761,7 +878,7 @@ CFinishPage::CFinishPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Complete your configuration"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);

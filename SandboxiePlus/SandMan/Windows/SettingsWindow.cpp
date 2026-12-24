@@ -24,13 +24,14 @@
 #include "Helpers/IniHighlighter.h"
 #include "../MiscHelpers/Common/CheckableMessageBox.h"
 #include <QFileIconProvider>
-#include <QRegularExpression>
 #include <QScreen>
 #include <QSet>
 
 
+#ifdef _WIN32
 #include <windows.h>
 #include <shellapi.h>
+#endif
 
 static int CGetWindowsMonitorNumber(const QString& screenName)
 {
@@ -55,6 +56,7 @@ static int CGetWindowsMonitorNumber(const QString& screenName)
 
 static int CGetDisplayNumberForScreen(QScreen* screen)
 {
+#ifdef _WIN32
 	if (!screen)
 		return -1;
 
@@ -77,6 +79,11 @@ static int CGetDisplayNumberForScreen(QScreen* screen)
 		return displayNumber;
 
 	return -1;
+#else
+	// screens have no numbers of their own here: the place in Qt's list, from 1
+	int Index = QGuiApplication::screens().indexOf(screen);
+	return Index == -1 ? -1 : Index + 1;
+#endif
 }
 
 static constexpr int c_MonitorLabelBaseRole = Qt::UserRole + 100;
@@ -239,6 +246,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsGUI->setCurrentIndex(0);
 	ui.tabsGUI->setTabIcon(0, CSandMan::GetIcon("Interface"));
 	ui.tabsGUI->setTabIcon(1, CSandMan::GetIcon("Monitor"));
+	ui.tabsGUI->setTabIcon(2, CSandMan::GetIcon("Window"));
 
 	ui.tabsAddons->setCurrentIndex(0);
 	ui.tabsAddons->setTabIcon(0, CSandMan::GetIcon("Plugin"));
@@ -247,6 +255,13 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsSupport->setCurrentIndex(0);
 	ui.tabsSupport->setTabIcon(0, CSandMan::GetIcon("Cert"));
 	ui.tabsSupport->setTabIcon(1, CSandMan::GetIcon("ReloadIni"));
+#ifdef SBIE_HAS_DIAG_EVENTS
+	ui.tabsSupport->setTabIcon(2, CSandMan::GetIcon("FirstAid"));
+#else
+	// no diagnostic event collection in this build, so no page to configure it
+	delete ui.tabDiagnostics;
+	ui.tabDiagnostics = NULL;
+#endif
 
 	ui.tabsAdvanced->setCurrentIndex(0);
 	ui.tabsAdvanced->setTabIcon(0, CSandMan::GetIcon("Options"));
@@ -262,9 +277,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsTemplates->setTabIcon(1, CSandMan::GetIcon("Template"));
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
 	AddIconToLabel(ui.lblGeneral, CSandMan::GetIcon("Options").pixmap(size,size));
 	AddIconToLabel(ui.lblRecovery, CSandMan::GetIcon("Recover").pixmap(size,size));
 	AddIconToLabel(ui.lblNotify, CSandMan::GetIcon("Notification").pixmap(size,size));
@@ -295,6 +307,8 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	AddIconToLabel(ui.lblUpdates, CSandMan::GetIcon("Update").pixmap(size,size));
 
+	AddIconToLabel(ui.lblHelp, CSandMan::GetIcon("FirstAid").pixmap(size,size));
+
 	int iViewMode = theConf->GetInt("Options/ViewMode", 1);
 
 	/*if (iViewMode == 0)
@@ -304,6 +318,9 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 		else 
 			ui.tabs->removeTab(7); // ini edit
 	}*/
+
+	// what this kind of box does not have goes out of sight
+	ApplyPlatform();
 
 	ui.tabs->setCurrentIndex(0);
 
@@ -477,15 +494,15 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	m_HoldChange = false;
 	m_SkipSaveOnToggle = false;
 
+#ifdef _WIN32
 	DWORD logical_drives = GetLogicalDrives();
 	for (CHAR search = 'D'; search <= 'Z'; search++) {
 		if ((logical_drives & (1 << (search - 'A'))) == 0)
 			ui.cmbRamLetter->addItem(QString("%1:\\").arg(QChar(search)));
 	}
+#endif
 
-	ui.fileRoot->addItem("\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%");
-	ui.fileRoot->addItem("\\??\\%SystemDrive%\\Sandbox\\%SANDBOX%");
-    ui.fileRoot->addItem("\\??\\%SystemDrive%\\Users\\%USER%\\Sandbox\\%SANDBOX%");
+	ui.fileRoot->addItems(theAPI->GetStdBoxLocations());
 
 	ui.regRoot->addItem("\\REGISTRY\\USER\\Sandbox_%USER%_%SANDBOX%");
 
@@ -534,9 +551,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	connect(ui.chkUseW11Style, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkRandomGuidName, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.chkMcpEnabled, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.chkMcpPairing, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.cmbMcpConsent, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	QOperatingSystemVersion current = QOperatingSystemVersion::current();
 	ui.chkUseW11Style->setEnabled(current.majorVersion() == 10 && current.microVersion() >= 22000); // Windows 10 22000+ (Windows 11)
 	//
@@ -688,7 +702,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	// Advanced Config
 	connect(ui.cmbDefault, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
-	connect(ui.chkAutoRoot, SIGNAL(stateChanged(int)), this, SLOT(OnRootChanged())); // not sbie ini
+	connect(ui.chkAutoRoot, SIGNAL(stateChanged(int)), this, SLOT(OnRootChanged()));
 	connect(ui.fileRoot, SIGNAL(currentTextChanged(const QString&)), this, SLOT(OnGeneralChanged()));
 	connect(ui.chkLockBox, SIGNAL(stateChanged(int)), this, SLOT(OnGeneralChanged()));
 	connect(ui.regRoot, SIGNAL(currentTextChanged(const QString&)), this, SLOT(OnGeneralChanged()));
@@ -707,7 +721,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.cmbBoxAliasDisplayMode, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
 	m_GeneralChanged = false;
 
-	connect(ui.chkWatchConfig, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged())); // not sbie ini
+	connect(ui.chkWatchConfig, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 
 	connect(ui.btnAddBox, SIGNAL(clicked(bool)), this, SLOT(OnImportBox()));
 	connect(ui.btnMkBox, SIGNAL(clicked(bool)), this, SLOT(OnMakeBox()));
@@ -762,7 +776,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.chkNoCompat->setChecked(!theConf->GetBool("Options/AutoRunSoftCompat", true));
 	m_UpdateTemplatesText = ui.lblUpdateTemplates->text();
 	UpdateCompatStatus();
-	connect(theAPI, &CSbieAPI::StatusChanged, this, &CSettingsWindow::UpdateCompatStatus);
+	connect(theAPI, &CBoxAPI::StatusChanged, this, &CSettingsWindow::UpdateCompatStatus);
 	connect(theGUI, &CSandMan::CompatCheckChanged, this, [this]() {
 		UpdateCompatStatus();
 		if (!theGUI->IsCompatCheckRunning())
@@ -819,6 +833,16 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	connect(ui.chkUpdateIssues, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
 	connect(ui.chkUpdateAddons, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
+
+	//
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	connect(ui.chkNoDiagData, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.chkDiagMonitor, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.radDiagNotify, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.chkQuickDiag, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.radAutoReport, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+#endif
 
 	//
 
@@ -1070,7 +1094,9 @@ void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
 {
 	QWidget* pWidget = this->findChild<QWidget*>("tab" + Name);
 	if ((pWidget == ui.tabCompat || pWidget == ui.tabAppCompat) && !m_CompatLoaded && theAPI->IsConnected())
+#ifdef _WIN32
 		LoadCompat(theGUI->GetCompat()->GetTemplates().isEmpty());
+#endif
 
 	if (ui.tabs) {
 		
@@ -1339,6 +1365,9 @@ void CSettingsWindow::OnDelCommand()
 
 Qt::CheckState CSettingsWindow::IsContextMenu()
 {
+#ifndef _WIN32
+	return CSbieUtils::GetContextMenuStartCmd().isEmpty() ? Qt::Unchecked : Qt::Checked;
+#endif
 	//QSettings Package("HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\PackagedCom\\Package", QSettings::NativeFormat);
 	QSettings Package("HKEY_CURRENT_USER\\Software\\Classes\\PackagedCom\\Package", QSettings::NativeFormat);
 	foreach(const QString & Key, Package.childGroups()) {
@@ -1356,6 +1385,10 @@ Qt::CheckState CSettingsWindow::IsContextMenu()
 
 void CSettingsWindow::AddContextMenu(bool bAlwaysClassic)
 {
+#ifndef _WIN32
+	CSbieUtils::AddContextMenu(QApplication::applicationFilePath(), CSettingsWindow::tr("Run &Sandboxed"));
+	return;
+#endif
 	QSettings CurrentVersion("HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", QSettings::NativeFormat);
 	if (CurrentVersion.value("CurrentBuild").toInt() >= 22000 && !bAlwaysClassic) // Windows 11
 	{
@@ -1377,6 +1410,10 @@ void CSettingsWindow::AddContextMenu(bool bAlwaysClassic)
 
 void CSettingsWindow::RemoveContextMenu()
 {
+#ifndef _WIN32
+	CSbieUtils::RemoveContextMenu();
+	return;
+#endif
 	QSettings CurrentVersion("HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", QSettings::NativeFormat);
 	if (CurrentVersion.value("CurrentBuild").toInt() >= 22000) // Windows 11
 	{
@@ -1394,7 +1431,7 @@ bool CSettingsWindow::AddBrowserIcon()
 	QString Path = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation).replace("/", "\\");
 	Path += "\\" + CSettingsWindow::tr("Sandboxed Web Browser") + ".lnk";
 	QString StartExe = theAPI->GetSbiePath() + "\\SandMan.exe";
-	QString BoxName = theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox");
+	QString BoxName = CSandMan::GetDefaultBox();
 	return CSbieUtils::CreateShortcut(StartExe, Path, "", BoxName, "default_browser");
 }
 
@@ -1449,7 +1486,17 @@ void CSettingsWindow::LoadSettings()
 	ui.chkHide->setChecked(theConf->GetBool("Options/CoverWindows", false));
 
 
+#ifdef _WIN32
 	ui.txtEditor->setText(theConf->GetString("Options/Editor", "notepad.exe"));
+#else
+	{
+		// empty: what the desktop opens a text file with. Windows' own editor, written here
+		// as the default by earlier versions, is none on this system.
+		QString Editor = theConf->GetString("Options/Editor", "");
+		ui.txtEditor->setText(Editor.compare("notepad.exe", Qt::CaseInsensitive) == 0 ? QString() : Editor);
+		ui.txtEditor->setPlaceholderText(tr("The desktop's text editor"));
+	}
+#endif
 
 	ui.chkSilentMode->setChecked(theConf->GetBool("Options/CheckSilentMode", true));
 	ui.chkCopyProgress->setChecked(theConf->GetBool("Options/ShowMigrationProgress", true));
@@ -1596,12 +1643,12 @@ void CSettingsWindow::LoadSettings()
 		ui.cmbDefault->clear();
 		foreach(const CSandBoxPtr & pBox, theAPI->GetAllBoxes())
 			ui.cmbDefault->addItem(pBox.objectCast<CSandBoxPlus>()->GetDisplayName(CSandBoxPlus::eDisplayCompact), pBox->GetName());
-		int pos = ui.cmbDefault->findData(theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox"));
+		int pos = ui.cmbDefault->findData(CSandMan::GetDefaultBox());
 		if(pos == -1)
 			pos = ui.cmbDefault->findData("DefaultBox");
 		ui.cmbDefault->setCurrentIndex(pos);
 
-		QString FileRootPath_Default = "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%";
+		QString FileRootPath_Default = theAPI->GetStdBoxLocations().first();
 		QString KeyRootPath_Default  = "\\REGISTRY\\USER\\Sandbox_%USER%_%SANDBOX%";
 		QString IpcRootPath_Default  = "\\Sandbox\\%USER%\\%SANDBOX%\\Session_%SESSION%";
 
@@ -1804,18 +1851,21 @@ void CSettingsWindow::LoadSettings()
 
 	//ui.chkUpdateTemplates->setEnabled(g_CertInfo.active && !g_CertInfo.expired);
 	ui.chkUpdateIssues->setEnabled(g_CertInfo.active && !g_CertInfo.expired);
+	m_PendingChanges.CaptureItemBaselines(m_pTree);
+	m_PendingChanges.CaptureCheckboxBaselines();
+	m_PendingChanges.CaptureRadioButtonBaselines();
+	m_PendingChanges.CaptureValueBaselines();
+
+
 
 	// The AI agent tab. Three settings, and each one removes a different
 	// thing: the feature, the authentication, or the questions.
-	m_HoldChange = true;
 	ui.chkMcpEnabled->setChecked(theConf->GetBool("Options/McpEnabled", true));
 	ui.chkMcpPairing->setChecked(theConf->GetBool("Options/McpRequirePairing", true));
-	if (ui.cmbMcpConsent->count() == 0) {
-		for (int i = CMcpConsent::eReadOnly; i <= CMcpConsent::eAskNever; i++) {
-			ui.cmbMcpConsent->addItem(CMcpConsent::ModeName((CMcpConsent::EMode)i), i);
-			ui.cmbMcpConsent->setItemData(ui.cmbMcpConsent->count() - 1,
-				CMcpConsent::ModeDescription((CMcpConsent::EMode)i), Qt::ToolTipRole);
-		}
+	for (int i = CMcpConsent::eReadOnly; i <= CMcpConsent::eAskNever; i++) {
+		ui.cmbMcpConsent->addItem(CMcpConsent::ModeName((CMcpConsent::EMode)i), i);
+		ui.cmbMcpConsent->setItemData(ui.cmbMcpConsent->count() - 1,
+			CMcpConsent::ModeDescription((CMcpConsent::EMode)i), Qt::ToolTipRole);
 	}
 	ui.cmbMcpConsent->setCurrentIndex(ui.cmbMcpConsent->findData(
 		theConf->GetInt("Options/McpConsentMode", CMcpConsent::eAskAlways)));
@@ -1839,13 +1889,18 @@ void CSettingsWindow::LoadSettings()
 			Notes.append(tr("AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on."));
 		ui.lblMcpNote->setText(Notes.join(" "));
 	}
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	ui.chkNoDiagData->setChecked(!theConf->GetBool("Options/IgnoreDiagnosticEvents", false));
+	ui.chkDiagMonitor->setChecked(theConf->GetBool("Options/UseDiagnosticMonitor", true));
+	ui.radDiagNotify->setChecked(!theConf->GetBool("Options/AutoSubmitIssueReports", false));
+	ui.chkQuickDiag->setChecked(theConf->GetBool("Options/QuickSendIssueReports", false));
+	ui.radAutoReport->setChecked(theConf->GetBool("Options/AutoSubmitIssueReports", false));
+	
+	m_HoldChange = true;
+	OnDiagChanged();
 	m_HoldChange = false;
-
-	m_PendingChanges.CaptureItemBaselines(m_pTree);
-	m_PendingChanges.CaptureCheckboxBaselines();
-	m_PendingChanges.CaptureRadioButtonBaselines();
-	m_PendingChanges.CaptureValueBaselines();
-
+#endif
 }
 
 void CSettingsWindow::OnRamDiskChange()
@@ -1896,6 +1951,7 @@ void CSettingsWindow::OnVolumeChanged()
 
 void CSettingsWindow::UpdateDrives()
 {
+#ifdef _WIN32 // Windows only: USB and volume forcing (the tab is hidden here)
 	if (!theAPI->IsConnected())
 		return;
 
@@ -1952,6 +2008,7 @@ void CSettingsWindow::UpdateDrives()
 		pItem->setCheckState(0, Qt::Unchecked);
 		pItem->setText(1, tr("Volume not attached"));
 	}
+#endif
 }
 
 //void ScanForSeats();
@@ -2053,7 +2110,11 @@ void CSettingsWindow::SaveSettings()
 {
 	QString Lang = ui.uiLang->currentData().toString();
 	theConf->SetValue("Options/UiLanguage", Lang);
+#ifdef _WIN32
 	quint32 LangId = LocaleNameToLCID(Lang.toStdWString().c_str(), 0);
+#else
+	quint32 LangId = 0;	// a Windows language number, which nothing here has
+#endif
 
 	theConf->SetValue("UIConfig/UIFont", ui.lblUiFont->text());
 	theConf->SetValue("Options/DPIScaling", ui.cmbDPI->currentData());
@@ -2097,7 +2158,8 @@ void CSettingsWindow::SaveSettings()
 		else if (ui.chkSvcStart->checkState() == Qt::Unchecked)
 			theAPI->GetUserSettings()->SetBool("SbieCtrl_EnableAutoStart", false);
 
-		theAPI->SbieIniSet("$", "Language", QString::number(LangId), CSbieIni::eIniUpdate, false);
+		if (theAPI->GetTarget() == CBoxAPI::eTargetWindows) // the language of the driver's and the service's messages
+			theAPI->SbieIniSet("$", "Language", QString::number(LangId), CSbieIni::eIniUpdate, false);
 		//theAPI->GetGlobalSettings()->SetNum("SbieSvc_Language", LangId);
 	}
 
@@ -2353,12 +2415,14 @@ void CSettingsWindow::SaveSettings()
 			WriteAdvancedCheck(ui.chkSandboxMoTW, "ForceMarkOfTheWeb", "y", "");
 			WriteAdvancedCheck(ui.chkForceBoxDocs, "ForceBoxDocs", "y", "");
 
-			QString MoTWSandbox = ui.cmbMoTWSandbox->currentData().toString();
-			SB_STATUS Status = theAPI->ValidateName(MoTWSandbox);
-			if (Status.IsError())
-				QMessageBox::warning(this, "Sandboxie-Plus", theGUI->FormatError(Status));
-			else
-				WriteText("MarkOfTheWebBox", MoTWSandbox);
+			if (theAPI->GetTarget() == CBoxAPI::eTargetWindows) { // forcing downloaded files into a box is Sandboxie's
+				QString MoTWSandbox = ui.cmbMoTWSandbox->currentData().toString();
+				SB_STATUS Status = theAPI->ValidateName(MoTWSandbox);
+				if (Status.IsError())
+					QMessageBox::warning(this, "Sandboxie-Plus", theGUI->FormatError(Status));
+				else
+					WriteText("MarkOfTheWebBox", MoTWSandbox);
+			}
 
 			if (m_VolumeChanged)
 			{
@@ -2459,6 +2523,13 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/McpEnabled", ui.chkMcpEnabled->isChecked());
 	theConf->SetValue("Options/McpRequirePairing", ui.chkMcpPairing->isChecked());
 	theConf->SetValue("Options/McpConsentMode", ui.cmbMcpConsent->currentData().toInt());
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	theConf->SetValue("Options/IgnoreDiagnosticEvents", !ui.chkNoDiagData->isChecked());
+	theConf->SetValue("Options/UseDiagnosticMonitor", ui.chkDiagMonitor->isChecked());
+	theConf->SetValue("Options/QuickSendIssueReports", ui.chkQuickDiag->isChecked());
+	theConf->SetValue("Options/AutoSubmitIssueReports", ui.radAutoReport->isChecked());
+#endif
 
 	emit OptionsChanged(m_bRebuildUI);
 }
@@ -2597,11 +2668,19 @@ void CSettingsWindow::OnRemoveAddon()
 
 void CSettingsWindow::OnBrowse()
 {
+#ifdef _WIN32
 	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
 	if (Value.isEmpty())
 		return;
 
 	ui.fileRoot->setCurrentText(Value + "\\%SANDBOX%");
+#else
+	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory"));
+	if (Value.isEmpty())
+		return;
+
+	ui.fileRoot->setCurrentText(Value + "/" BOX_NAME_VAR);
+#endif
 }
 
 void CSettingsWindow::OnRootChanged()
@@ -2681,6 +2760,7 @@ void CSettingsWindow::UpdateCompatStatus()
 
 void CSettingsWindow::LoadCompat(bool bCheck, bool bResetChanges)
 {
+#ifdef _WIN32 // Windows only: the scan of this system's software (the tab is hidden here)
 	m_CompatLoaded = true;
 
 	QSignalBlocker Blocker(ui.treeCompat);
@@ -2765,6 +2845,7 @@ void CSettingsWindow::LoadCompat(bool bCheck, bool bResetChanges)
 	if (bCheck && !theGUI->IsCompatCheckRunning())
 		theGUI->CheckCompat(nullptr, nullptr);
 	UpdateCompatStatus();
+#endif
 }
 
 void CSettingsWindow::OnImportBox()
@@ -3251,7 +3332,8 @@ QString MakeRunEntry(QTreeWidgetItem* pItem)
 
 QString MakeRunEntry(const QVariantMap& Entry)
 {
-	if (!Entry["WorkingDir"].toString().isEmpty() || !Entry["Icon"].toString().isEmpty()) {
+	if (!Entry["WorkingDir"].toString().isEmpty() || !Entry["Icon"].toString().isEmpty()
+	 || !Entry["Program"].toMap().isEmpty() || !Entry["AppDefaults"].toMap().isEmpty()) {	// Wineboxie: a program's own settings
 		QString workingDir = Entry["WorkingDir"].toString().replace("\"", ""); // Remove double quotes from WorkingDir
 		QVariantMap cleanedEntry = Entry; // Make a copy of Entry
 		cleanedEntry["WorkingDir"] = workingDir; // Update WorkingDir
@@ -3333,6 +3415,19 @@ void CSettingsWindow::OnUpdate(const QString& Channel)
 	}
 }
 
+#ifdef SBIE_HAS_DIAG_EVENTS
+void CSettingsWindow::OnDiagChanged() 
+{ 
+	ui.chkDiagMonitor->setEnabled(ui.chkNoDiagData->isChecked());
+	ui.radDiagNotify->setEnabled(ui.chkNoDiagData->isChecked());
+	ui.lblDiagReport->setEnabled(ui.chkNoDiagData->isChecked());
+	ui.chkQuickDiag->setEnabled(ui.chkNoDiagData->isChecked() && ui.radDiagNotify->isChecked());
+	ui.radAutoReport->setEnabled(ui.chkNoDiagData->isChecked());
+
+	OnOptChanged(); 
+}
+#endif
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Support
 //
@@ -3412,8 +3507,14 @@ void CSettingsWindow::KeyChanged()
 
 void CSettingsWindow::LoadCertificate(QString CertPath)
 {
+#ifdef _WIN32
 	if (theAPI && theAPI->IsConnected())
 		CertPath = theAPI->GetSbiePath() + "\\Certificate.dat";
+#elif defined(PRODUCT_WINEBOXIE)
+	// beside the configuration, where the backend reads it
+	if (theAPI && theAPI->IsConnected())
+		CertPath = theAPI->GetConfigDir() + "/Certificate.dat";
+#endif
 		
 	QFile CertFile(CertPath);
 	if (CertFile.open(QFile::ReadOnly)) {
@@ -3547,6 +3648,7 @@ void CSettingsWindow::UpdateCert()
 
 void CSettingsWindow::OnGetCert()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	QByteArray Certificate;
 	if (!ui.txtCertificate->property("hidden").toBool())
 		Certificate = ui.txtCertificate->toPlainText().toUtf8();
@@ -3592,6 +3694,7 @@ void CSettingsWindow::OnGetCert()
 		theGUI->AddAsyncOp(Status.GetValue());
 		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
 	}
+#endif
 }
 
 void CSettingsWindow::OnStartEval()
@@ -3750,9 +3853,11 @@ QString CSettingsWindow::GetCertLevel()
 
 bool CSettingsWindow::ApplyCertificate(const QByteArray &Certificate, QWidget* widget)
 {
-	if (!Certificate.isEmpty()) 
+	// The same on Linux: SetDatFile writes <config>/Certificate.dat and
+	// ReloadCert checks it with BoxDaemon/Cert.cpp (QWineAPI/WineCert.cpp)
+	if (!Certificate.isEmpty())
 	{
-		auto Args = GetArguments(Certificate, L'\n', L':');
+		auto Args = GetArguments(Certificate, '\n', ':');
 
 		bool bLooksOk = true;
 		if (Args.value("NAME").isEmpty()) // mandatory
@@ -3830,6 +3935,7 @@ bool CSettingsWindow::CertRefreshRequired()
 
 bool CSettingsWindow::TryRefreshCert(QWidget* parent, QObject* receiver, const char* member)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	if (theConf->GetInt("Options/AskCertRefresh", -1) != 1)
 	{
 		bool State = false;
@@ -3851,10 +3957,14 @@ bool CSettingsWindow::TryRefreshCert(QWidget* parent, QObject* receiver, const c
 	}
 
 	return true;
+#else
+	return {};
+#endif
 }
 
 void WindowsMoveFile(const QString& From, const QString& To)
 {
+#ifdef _WIN32 // Windows only; nothing calls it elsewhere
 	std::wstring from = From.toStdWString();
 	from.append(L"\0", 1);
 	std::wstring to = To.toStdWString();
@@ -3870,6 +3980,7 @@ void WindowsMoveFile(const QString& From, const QString& To)
 
     //The Copying Function
     SHFileOperationW(&SHFileOp);
+#endif
 }
 
 // Helper to load/save consent from config

@@ -17,20 +17,20 @@ CArchiveExtractor::~CArchiveExtractor()
 		delete pFile;
 }
 
-STDMETHODIMP CArchiveExtractor::SetTotal(UInt64 size)
+Z7_COM7F_IMF(CArchiveExtractor::SetTotal(UInt64 size))
 {
 	m_pArchive->m_Progress.SetTotal(size);
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveExtractor::SetCompleted(const UInt64 *completeValue)
+Z7_COM7F_IMF(CArchiveExtractor::SetCompleted(const UInt64 *completeValue))
 {
 	ASSERT(completeValue);
 	m_pArchive->m_Progress.SetCompleted(*completeValue);
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveExtractor::PrepareOperation (Int32 askExtractMode)
+Z7_COM7F_IMF(CArchiveExtractor::PrepareOperation(Int32 askExtractMode))
 {
 	switch (askExtractMode)
 	{
@@ -48,7 +48,7 @@ STDMETHODIMP CArchiveExtractor::PrepareOperation (Int32 askExtractMode)
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveExtractor::GetStream (UInt32 index, ISequentialOutStream **outStream, Int32 askExtractMode)
+Z7_COM7F_IMF(CArchiveExtractor::GetStream(UInt32 index, ISequentialOutStream **outStream, Int32 askExtractMode))
 {
 	*outStream = NULL;
 	Q_ASSERT(index < m_pArchive->m_Files.count());
@@ -65,7 +65,7 @@ STDMETHODIMP CArchiveExtractor::GetStream (UInt32 index, ISequentialOutStream **
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveExtractor::SetOperationResult (Int32 operationResult)
+Z7_COM7F_IMF(CArchiveExtractor::SetOperationResult(Int32 operationResult))
 {
 	switch(operationResult)
 	{
@@ -92,7 +92,7 @@ STDMETHODIMP CArchiveExtractor::SetOperationResult (Int32 operationResult)
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveExtractor::CryptoGetTextPassword(BSTR *password)
+Z7_COM7F_IMF(CArchiveExtractor::CryptoGetTextPassword(BSTR *password))
 {
 	QString Password = m_pArchive->GetPassword(true);
 	if(Password.isEmpty())
@@ -100,4 +100,4 @@ STDMETHODIMP CArchiveExtractor::CryptoGetTextPassword(BSTR *password)
 	return StringToBstr(Password.toStdWString().c_str(), password);
 }
 
-#endif
+#endif

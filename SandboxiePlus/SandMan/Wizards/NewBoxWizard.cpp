@@ -1,6 +1,10 @@
 #include "stdafx.h"
+#include "../Brand.h"
 
 #include "NewBoxWizard.h"
+#ifdef PRODUCT_WINEBOXIE
+#include "WineBoxPages.h"
+#endif
 #include "../MiscHelpers/Common/Common.h"
 #include "../Windows/SettingsWindow.h"
 #include "../SandMan.h"
@@ -18,7 +22,15 @@
 CNewBoxWizard::CNewBoxWizard(bool bAlowTemp, QWidget *parent)
     : QWizard(parent)
 {
+    BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
     setPage(Page_Type, new CBoxTypePage(bAlowTemp));
+#ifdef PRODUCT_WINEBOXIE
+    // a Wine box: which Wine and what kind of prefix, then what to install into it
+    if (theAPI->GetTarget() == CBoxAPI::eTargetWine) {
+        setPage(Page_Wine, new CWineChoicePage);
+        setPage(Page_Components, new CWineComponentsPage);
+    }
+#endif
     setPage(Page_Files, new CFilesPage);
     setPage(Page_Isolation, new CIsolationPage);
     setPage(Page_Advanced, new CAdvancedPage);
@@ -28,7 +40,7 @@ CNewBoxWizard::CNewBoxWizard(bool bAlowTemp, QWidget *parent)
 
     setWizardStyle(ModernStyle);
     //setOption(HaveHelpButton, true);
-    setPixmap(QWizard::LogoPixmap, QPixmap(":/SandMan.png").scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     connect(this, &QWizard::helpRequested, this, &CNewBoxWizard::showHelp);
 
@@ -199,6 +211,11 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
         qDebug().noquote().nospace() << templateName << " (Mode = " << sharedTemplateMode << ") operation took " << timer.elapsed() << " ms";
         //
         if (!disableWizardSettings || sharedTemplateMode == 0) {
+#ifdef PRODUCT_WINEBOXIE
+		    // every type but the open box is an isolated one
+		    if (BoxType != CSandBoxPlus::eOpen)
+		    	pBox->SetText("Isolated", "y");
+#endif
 		    switch (BoxType)
 		    {
 		    	case CSandBoxPlus::eHardenedPlus:
@@ -217,7 +234,9 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
 		    	case CSandBoxPlus::eAppBox:
 		    		pBox->SetBool("NoSecurityIsolation", true);
 		    		//pBox->AppendText("Template", "NoUACProxy"); // proxy is always needed for exes in the box
+#ifdef _WIN32
 		    		pBox->AppendText("Template", "RpcPortBindingsExt");
+#endif
 		    		break;
 		    }
 
@@ -227,7 +246,13 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
             }
 
 		    QRgb rgb = theGUI->GetBoxColor(BoxType);
-		    pBox->SetText("BorderColor", QString("#%1%2%3").arg(qBlue(rgb), 2, 16, QChar('0')).arg(qGreen(rgb), 2, 16, QChar('0')).arg(qRed(rgb), 2, 16, QChar('0')) + ",ttl");
+		    pBox->SetText("BorderColor", QString("#%1%2%3").arg(qBlue(rgb), 2, 16, QChar('0')).arg(qGreen(rgb), 2, 16, QChar('0')).arg(qRed(rgb), 2, 16, QChar('0'))
+#ifndef _WIN32
+		    	// an open box is a plain Wine prefix: its windows get no frame unless one is asked for
+		    	+ (BoxType == CSandBoxPlus::eOpen ? ",off" : ",ttl"));
+#else
+		    	+ ",ttl");
+#endif
 
 
             QString Location = field("boxLocation").toString();
@@ -236,13 +261,16 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
                 theAPI->UpdateBoxPaths(pBox.data());
             }
 
-            if (field("boxVersion").toInt() == 1) {
+            // What follows is Sandboxie's; a box of another kind is given what that kind has.
+            const bool bSbie = theAPI->GetTarget() == CBoxAPI::eTargetWindows;
+
+            if (bSbie && field("boxVersion").toInt() == 1) {
                 pBox->SetBool("UseFileDeleteV2", true);
 		    	pBox->SetBool("UseRegDeleteV2", true);
             }
-            if(!field("separateUser").toBool())
+            if(bSbie && !field("separateUser").toBool())
                 pBox->SetBool("SeparateUserFolders", false);
-            if(field("useVolumeSN").toBool())
+            if(bSbie && field("useVolumeSN").toBool())
                 pBox->SetBool("UseVolumeSerialNumbers", true);
 
             if (field("autoRemove").toBool()) {
@@ -251,9 +279,31 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
             }
             else if(field("autoDelete").toBool())
                 pBox->SetBool("AutoDelete", true);
-            if(field("autoRecover").toBool())
+            if(bSbie && field("autoRecover").toBool())
                 pBox->SetBool("AutoRecover", true);
 
+            if (!bSbie) {
+                // Wine: which one the box runs with, what kind of prefix it becomes, and for an
+                // isolated box whether it has the network. An open box is not kept from anything.
+                QString Runner = field("wineRunner").toString();
+                if (!Runner.isEmpty())
+                    pBox->SetText("Runner", Runner);
+                QString Arch = field("wineArch").toString();
+                if (!Arch.isEmpty())
+                    pBox->SetText("WineArch", Arch);
+                if (field("blockNetwork").toInt() != 0 && BoxType != CSandBoxPlus::eOpen)
+                    pBox->SetBool("BlockNetwork", true);
+                // the Windows version and the runtime components are templates of the box
+                QString Windows = field("wineWindows").toString();
+                if (!Windows.isEmpty())
+                    pBox->AppendText("Template", Windows);
+                foreach(const QString& Component, field("wineComponents").toStringList())
+                    pBox->AppendText("Template", Component);
+                // files the user gave for them
+                foreach(const QString& File, property("wineSetupFiles").toStringList())
+                    pBox->AppendText("SetupFile", File);
+            }
+            else {
             if (field("blockNetwork").toInt() == 1) { // device based
                 //pBox->AppendText("AllowNetworkAccess", "<BlockNetAccess>,n");
                 pBox->AppendText("ClosedFilePath", "!<InternetAccess>,InternetAccessDevices");
@@ -290,11 +340,14 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
 
             if (field("coverBoxedWindows").toBool())
                 pBox->SetBool("CoverBoxedWindows", true);
+            }
 
+#ifdef _WIN32
             if (!Password.isEmpty())
                 pBox->ImBoxCreate(ImageSize / 1024, Password);
+#endif
 
-            if (field("boxVersion").toInt() == 1) {
+            if (bSbie && field("boxVersion").toInt() == 1) {
                 if (theConf->GetBool("Options/WarnDeleteV2", true)) {
                     bool State = false;
                     CCheckableMessageBox::question(this, "Sandboxie-Plus",
@@ -315,9 +368,13 @@ SB_STATUS CNewBoxWizard::TryToCreateBox()
 
 QString CNewBoxWizard::GetDefaultLocation()
 {
-    QString DefaultPath = theAPI->GetGlobalSettings()->GetText("FileRootPath", "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%", false, false);
+    QString DefaultPath = theAPI->GetGlobalSettings()->GetText("FileRootPath", theAPI->GetStdBoxLocations().first(), false, false);
     // HACK HACK: globally %SANDBOX% evaluates to GlobalSettings
     DefaultPath.replace("\\GlobalSettings", "\\" + field("boxName").toString().replace(" ", "_"));
+#ifndef _WIN32
+    DefaultPath.replace(QRegularExpression(BOX_NAME_VAR_RE, QRegularExpression::CaseInsensitiveOption), field("boxName").toString().replace(" ", "_"));
+    DefaultPath.replace("%HOME%", QDir::homePath(), Qt::CaseInsensitive);
+#endif
     return theAPI->Nt2DosPath(DefaultPath);
 }
 
@@ -330,7 +387,7 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create new Sandbox"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -350,12 +407,24 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
         "hence there will be a different level of isolation depending on the selected Box Type. "
         "Sandboxie can also protect your personal data from being accessed by processes running under its supervision."));
 #endif
+#ifdef PRODUCT_WINEBOXIE
+    // a box here is a Wine prefix first; isolating it is what the types other than the open box add
+    if (theAPI->GetTarget() != CBoxAPI::eTargetWindows)
+        pTopLabel->setText(tr("A box is a Wine prefix: a Windows installation of its own for the programs you put into it. "
+            "The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say."));
+#endif
     pTopLabel->setWordWrap(true);
     layout->addWidget(pTopLabel, row++ , 0, 1, 3);
 
     layout->addItem(new QSpacerItem(0, 3), row++, 0);
 
-    layout->addWidget(new QLabel(tr("Enter box name:")), row++, 0);
+#ifdef _WIN32
+    const int LabelRow = 1;
+#else
+    const int LabelRow = 0; // Wineboxie: a label stands before its field, not above it - the page is lower by two lines
+#endif
+    layout->addWidget(new QLabel(tr("Enter box name:")), row, 0);
+    row += LabelRow;
     m_pBoxName = new QLineEdit();
     m_pBoxName->setClearButtonEnabled(true);
     m_pBoxName->setMaxLength(38); // BOXNAME_COUNT
@@ -368,13 +437,22 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
         "Uncheck to restore the previous name; alias edits are kept."));
     layout->addWidget(m_pUseGuidName, row++, 1, 1, 2);
 
-    layout->addWidget(new QLabel(tr("Alias:")), row++, 0);
+    layout->addWidget(new QLabel(tr("Alias:")), row, 0);
+    row += LabelRow;
     m_pAlias = new QLineEdit();
     m_pAlias->setClearButtonEnabled(true);
     m_pAlias->setMaxLength(38); // BOXNAME_COUNT
     layout->addWidget(m_pAlias, row++, 1, 1, 2);
 
+#ifdef _WIN32
     const bool UseGuidName = theConf->GetBool("Options/UseRandomBoxName", false);
+#else
+    // Wineboxie: not offered. A box's name is its folder's and what a command line
+    // names it by; what a program in an isolated box sees of it is for the isolation
+    // to decide. A box that has such a name keeps it.
+    const bool UseGuidName = false;
+    m_pUseGuidName->setVisible(false);
+#endif
     m_pUseGuidName->setChecked(UseGuidName);
     if (UseGuidName) {
         m_pAlias->setText(m_ManualName);
@@ -402,7 +480,14 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
 #ifndef USE_COMBO
     m_TypeGroup = new QButtonGroup();
 
-    auto AddBoxType = [&](const QString& label, int Type, const QString& tip = QString(), bool bCheck = false) {
+    QLabel* pLastIcon = NULL;
+    auto AddBoxType = [&](const QString& label, int Type, const QString& WinTip = QString(), bool bCheck = false) {
+        QString tip = WinTip;
+#ifndef _WIN32
+        // what the type means for a Wine prefix, in the place of what it means on Windows
+        if (!bCheck && Type != CSandBoxPlus::eOpen)
+            tip = theGUI->GetBoxDescription(Type).replace("<br />", "\n").remove(QRegularExpression("<[^>]*>"));
+#endif
         QAbstractButton* pC = bCheck ? (QAbstractButton*)new QCheckBox() : (QAbstractButton*)new QRadioButton();
         if (theGUI->m_DarkTheme) {
             QPalette palette = QApplication::palette();
@@ -431,12 +516,22 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
             pIcon->setContentsMargins(0, 2, 4, 0);
             pIcon->setToolTip(tip);
             layout->addWidget(pIcon, row, 0);
+            pLastIcon = pIcon;
         }
         row++;
         //return qMakePair(pW, pIcon);
         return pC;
     };
 
+#ifdef PRODUCT_WINEBOXIE
+    // Wineboxie: the one type that is no isolation at all, and the only one
+    // to be had without a certificate. The others are Sandboxie's, and name
+    // the level of isolation bubblewrap gives the box.
+    QAbstractButton* pOpenBox = AddBoxType(tr("Open Box (a Wine prefix, no isolation)"), (int)CSandBoxPlus::eOpen,
+        tr("A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. \n"
+            "This is what other prefix managers make. It needs no certificate."));
+    pOpenBox->setChecked(true);
+#endif
     AddBoxType(tr("<a href=\"sbie://docs/security-mode\">Security Hardened</a> Sandbox with <a href=\"sbie://docs/privacy-mode\">Data Protection</a>"), (int)CSandBoxPlus::eHardenedPlus, 
         tr("This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes. \n"
             "It strictly limits access to user data, allowing processes within this box to only access C:\\Windows and C:\\Program Files directories. \n"
@@ -473,6 +568,10 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
     connect(pBlackBox, SIGNAL(toggled(bool)), this, SIGNAL(typeChanged()));
     registerField("blackBox", pBlackBox);
     connect(pBlackBox, SIGNAL(toggled(bool)), this, SLOT(OnBoxTypChanged()));
+#ifndef _WIN32
+    pBlackBox->parentWidget()->hide(); // no encrypted boxes here
+    if (pLastIcon) pLastIcon->hide();
+#endif
 
 
     //QCheckBox* pMore = new QCheckBox(tr("Show More Types"));
@@ -557,7 +656,11 @@ void CBoxTypePage::OnBoxTypChanged()
 	m_pInfoLabel->setText(theGUI->GetBoxDescription(BoxType));
 #endif
 
+#ifdef _WIN32
     if(BoxType != CSandBoxPlus::eDefault || BlackBox)
+#else
+    if(BoxType != CSandBoxPlus::eOpen) // every isolated type
+#endif
 		theGUI->CheckCertificate(this, BlackBox ? 1 : 0);
 
     emit completeChanged();
@@ -613,6 +716,8 @@ void CBoxTypePage::OnAdvanced()
 
 int CBoxTypePage::nextId() const
 {
+    if (wizard() && wizard()->page(CNewBoxWizard::Page_Wine))
+        return CNewBoxWizard::Page_Wine; // a Wine box: its Wine and its components come first, for every box
     if (!m_pAdvanced->isChecked()) {
         if(m_bInstant)
             return -1;
@@ -649,7 +754,7 @@ bool CBoxTypePage::validatePage()
         return false;
     }
 
-    if (m_bInstant && !m_pAdvanced->isChecked())
+    if (m_bInstant && !m_pAdvanced->isChecked() && !wizard()->page(CNewBoxWizard::Page_Wine))
         return !((CNewBoxWizard*)wizard())->TryToCreateBox().IsError();
 
     return true;
@@ -733,31 +838,37 @@ CFilesPage::CFilesPage(QWidget *parent)
     layout->addWidget(pAutoRecover, row++, 1, 1, 3);
     registerField("autoRecover", pAutoRecover);
 
+    if (theAPI->GetTarget() != CBoxAPI::eTargetWindows) {
+        // how Sandboxie keeps a box's files, and its immediate recovery: not what a prefix has
+        foreach(QWidget* pWidget, QList<QWidget*>({ pVersionLbl, pVersion, pUserFolders, pUseVolumeSN, pAutoRecover }))
+            pWidget->setVisible(false);
+        setSubTitle(tr("Where the box's Wine prefix is kept, and whether what its programs write is deleted when they end."));
+    }
+
 
     setLayout(layout);
 
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
     AddIconToLabel(pFileLabel, CSandMan::GetIcon("Folder").pixmap(size,size));
 }
 
 int CFilesPage::nextId() const
 {
+    if (theAPI->GetTarget() != CBoxAPI::eTargetWindows) {
+        // an open box is kept from nothing: there is no isolation to configure
+        if (wizard()->field("boxType").toInt() == CSandBoxPlus::eOpen)
+            return CNewBoxWizard::Page_Summary;
+    }
     return CNewBoxWizard::Page_Isolation;
 }
 
 void CFilesPage::initializePage()
 {
     m_pBoxLocation->clear();
-    QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%");
+    QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", theAPI->GetStdBoxLocations().first());
     m_pBoxLocation->addItem(Location/*.replace("%SANDBOX%", field("boxName").toString())*/);
-    QStringList StdLocations = QStringList() 
-        << "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%" 
-        << "\\??\\%SystemDrive%\\Sandbox\\%SANDBOX%" 
-        << "\\??\\%SystemDrive%\\Users\\%USER%\\Sandbox\\%SANDBOX%";
+    QStringList StdLocations = theAPI->GetStdBoxLocations();
     foreach(auto StdLocation, StdLocations) {
         if (StdLocation != Location)
             m_pBoxLocation->addItem(StdLocation);
@@ -770,6 +881,23 @@ bool CFilesPage::validatePage()
     if (Location == m_pBoxLocation->itemText(0))
         wizard()->setField("boxLocation", "");
     else {
+#ifndef _WIN32
+        // any folder the user can write to will do
+        QString Plain = Location;
+        Plain.replace("%HOME%", QDir::homePath(), Qt::CaseInsensitive).replace(QRegularExpression(BOX_NAME_VAR_RE, QRegularExpression::CaseInsensitiveOption), field("boxName").toString());
+        if (!Plain.startsWith('/') && !Plain.startsWith("~/")) {
+            QMessageBox::critical(this, "Sandboxie-Plus", tr("The selected box location is not a valid path."));
+            return false;
+        }
+        QDir PlainDir(Plain);
+        if (PlainDir.exists() && !PlainDir.entryList(QDir::NoDotAndDotDot | QDir::AllEntries).isEmpty()) {
+            if(QMessageBox::warning(this, "Sandboxie-Plus", tr("The selected box location exists and is not empty, it is recommended to pick a new or empty folder. "
+                "Are you sure you want to use an existing folder?"), QDialogButtonBox::Yes, QDialogButtonBox::No) != QDialogButtonBox::Yes)
+                return false;
+        }
+        wizard()->setField("boxLocation", Location);
+        return true;
+#endif
         int offset = Location.left(4) == "\\??\\" ? 4 : 0;
         if (Location.length() < offset + 4) {
             QMessageBox::critical(this, "Sandboxie-Plus", tr("A sandbox cannot be located at the root of a partition, please select a folder."));
@@ -819,12 +947,17 @@ CIsolationPage::CIsolationPage(QWidget *parent)
     pNetLabel->setFont(fnt);
     layout->addWidget(pNetLabel, row++, 0);
 
+    const bool bSbie = theAPI->GetTarget() == CBoxAPI::eTargetWindows;
     QComboBox* pNetAccess = new QComboBox();
     pNetAccess->addItem(tr("Allow network/internet access"));
+    if (!bSbie)
+        pNetAccess->addItem(tr("Block network/internet access"));
+    else {
 	pNetAccess->addItem(tr("Block network/internet by denying access to Network devices"));
 	if (theGUI->IsWFPEnabled()) 
         pNetAccess->addItem(tr("Block network/internet using Windows Filtering Platform"));
-    pNetAccess->setCurrentIndex(theConf->GetInt("BoxDefaults/BlockNetwork", 0));
+    }
+    pNetAccess->setCurrentIndex(qMin(theConf->GetInt("BoxDefaults/BlockNetwork", 0), pNetAccess->count() - 1));
     layout->addWidget(pNetAccess, row++, 1, 1, 3);
     connect(pNetAccess, SIGNAL(currentIndexChanged(int)), this, SLOT(OnBlockNetworkChanged(int)));
     registerField("blockNetwork", pNetAccess);
@@ -873,19 +1006,30 @@ CIsolationPage::CIsolationPage(QWidget *parent)
     layout->addWidget(m_pBoxToken, row++, 1, 1, 3);
     registerField("boxToken", m_pBoxToken);
 
+    if (!bSbie) {
+        // Windows' shares, administrators and tokens: none of it is a prefix's
+        foreach(QWidget* pWidget, QList<QWidget*>({ m_pShareAccess, m_pPromptAccess, pAdminLabel, m_pDropAdmin, pFakeAdmin, m_pMSIServer, pBoxLabel, m_pBoxToken })) {
+            pWidget->setVisible(false);
+        }
+        QLabel* pNote = new QLabel(tr("Rules for single addresses, ports and host names are in the box's options, under Network Options, once it is created."));
+        pNote->setWordWrap(true);
+        layout->addWidget(pNote, row++, 1, 1, 3);
+    }
+
     setLayout(layout);
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
     AddIconToLabel(pNetLabel, CSandMan::GetIcon("Network").pixmap(size,size));
-    AddIconToLabel(pAdminLabel, CSandMan::GetIcon("Shield9").pixmap(size,size));
-    AddIconToLabel(pBoxLabel, CSandMan::GetIcon("Sandbox").pixmap(size,size));
+    if (bSbie) { // the headings are out of sight elsewhere, and so are their icons
+        AddIconToLabel(pAdminLabel, CSandMan::GetIcon("Shield9").pixmap(size,size));
+        AddIconToLabel(pBoxLabel, CSandMan::GetIcon("Sandbox").pixmap(size,size));
+    }
 }
 
 int CIsolationPage::nextId() const
 {
+    if (theAPI->GetTarget() != CBoxAPI::eTargetWindows)
+        return CNewBoxWizard::Page_Summary; // the advanced page holds Sandboxie's options only
     return CNewBoxWizard::Page_Advanced;
 }
 
@@ -1052,9 +1196,6 @@ CAdvancedPage::CAdvancedPage(QWidget *parent)
 
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
     AddIconToLabel(pBoxLabel, CSandMan::GetIcon("Advanced").pixmap(size,size));
 }
 
@@ -1089,7 +1230,7 @@ CSummaryPage::CSummaryPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create the new Sandbox"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -1147,6 +1288,39 @@ void CSummaryPage::initializePage()
         m_pSummary->append(tr("\nThis box's content will be DISCARDED when it's closed, and the box will be removed."));
     else if (field("autoDelete").toBool())
         m_pSummary->append(tr("\nThis box will DISCARD its content when it's closed, it's suitable only for temporary data."));
+#ifdef PRODUCT_WINEBOXIE
+    {
+        QString Runner = field("wineRunner").toString();
+        CWineAPI::SWineRunner Wine;
+        if (Runner.isEmpty())
+            Wine = theAPI->GetBoxRunner("GlobalSettings");
+        else foreach(const CWineAPI::SWineRunner& Cur, theAPI->FindRunners()) {
+            if (Cur.Name == Runner) Wine = Cur;
+        }
+        QString Arch = field("wineArch").toString();
+        if (Wine.Wine.isEmpty())
+            m_pSummary->append(tr("\nNo Wine was found to run its programs with: install one in the global settings on the Wine page."));
+        else
+            m_pSummary->append(tr("\nIts programs run with the Wine %1%2.").arg(QFileInfo(Wine.Path).fileName().isEmpty() ? Wine.Name : (Wine.Origin == "system" ? tr("of this system") : QFileInfo(Wine.Path).fileName()))
+                .arg(Arch.isEmpty() ? QString() : tr(", in a %1 prefix").arg(Arch == "win32" ? tr("32-bit") : tr("64-bit"))));
+        QString Windows = field("wineWindows").toString();
+        if (!Windows.isEmpty())
+            m_pSummary->append(tr("\nIts programs are told they run on %1.").arg(theAPI->SbieIniGet2("Template_" + Windows, "Tmpl.Title", 0, false, true, true).section(':', -1).trimmed()));
+        QStringList Titles;
+        foreach(const QString& Component, field("wineComponents").toStringList())
+            Titles.append(theAPI->SbieIniGet2("Template_" + Component, "Tmpl.Title", 0, false, true, true));
+        if (!Titles.isEmpty())
+            m_pSummary->append(tr("\nBefore its first program starts, these are installed into it: %1.").arg(Titles.join("; ")));
+        if (field("blockNetwork").toInt() && wizard()->field("boxType").toInt() != CSandBoxPlus::eOpen)
+            m_pSummary->append(tr("\nPrograms in this box will not be able to access the internet or the local network."));
+        // what comes after Finish
+        m_pSummary->append(tr("\nNext: to install a program, right-click the box and choose Run > Run Program, then pick its setup file. "
+            "Installed programs are then in Run > Run from Start Menu."));
+        m_pSetInstant->setVisible(false); // the Wine and the components are asked for every box
+        m_pSetDefault->setVisible(((CNewBoxWizard*)wizard())->m_bAdvanced);
+        return;
+    }
+#endif
     if (field("blockNetwork").toInt())
         m_pSummary->append(tr("\nProcesses in this box will not be able to access the internet or the local network, this ensures all accessed data to stay confidential."));
     if (field("msiServer").toBool())
@@ -1164,15 +1338,19 @@ bool CSummaryPage::validatePage()
 {
     if (m_pSetDefault->isChecked())
     {
+        // of what the pages offered for this kind of box only: a default for an
+        // option that is not shown could be neither seen nor changed back
+#ifdef _WIN32
         theConf->SetValue("BoxDefaults/BoxScheme", field("boxVersion").toInt() + 1);
         theConf->SetValue("BoxDefaults/SeparateUser", field("separateUser").toBool());
         theConf->SetValue("BoxDefaults/UseVolumeSN", field("useVolumeSN").toBool());
-
+#endif
 
         theConf->SetValue("BoxDefaults/AutoDelete", field("autoDelete").toBool());
         theConf->SetValue("BoxDefaults/AutoRecover", field("autoRecover").toBool());
 
         theConf->SetValue("BoxDefaults/BlockNetwork", field("blockNetwork").toInt());
+#ifdef _WIN32
         theConf->SetValue("BoxDefaults/ShareAccess", field("shareAccess").toBool());
         theConf->SetValue("BoxDefaults/PromptAccess", field("promptAccess").toBool());
 
@@ -1185,6 +1363,7 @@ bool CSummaryPage::validatePage()
         theConf->SetValue("BoxDefaults/CoverBoxedWindows", field("coverBoxedWindows").toBool());
         theConf->SetValue("BoxDefaults/SharedTemplate", field("sharedTemplate").toInt());
         theConf->SetValue("BoxDefaults/SharedTemplateIndex", field("sharedTemplateIndex").toInt());
+#endif
     }
 
     theConf->SetValue("Options/InstantBoxWizard", m_pSetInstant->isChecked());

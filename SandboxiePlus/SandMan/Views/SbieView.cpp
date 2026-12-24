@@ -1,7 +1,10 @@
 #include "stdafx.h"
+#include "../../version.h"
+#include <QDesktopServices>
+#include <QUrl>
 #include "SbieView.h"
-#include "..\SandMan.h"
-#include "../QSbieAPI/SbieAPI.h"
+#include "../SandMan.h"
+#include "BoxBackend.h"
 #include "../QSbieAPI/SbieUtils.h"
 #include "../../MiscHelpers/Common/SortFilterProxyModel.h"
 #include "../../MiscHelpers/Common/Settings.h"
@@ -10,25 +13,34 @@
 #include "../Windows/SnapshotsWindow.h"
 #include "../../MiscHelpers/Common/CheckableMessageBox.h"
 #include "../Windows/RecoveryWindow.h"
+#ifdef PRODUCT_WINEBOXIE
+#include "../Windows/BoxLogWindow.h"
+#endif
 #include "../Views/FileView.h"
+#ifdef _WIN32
 #include "../Views/NtObjectView.h"
+#endif
 #include "../Wizards/NewBoxWizard.h"
 #include "../Helpers/WinHelper.h"
 #include "../Windows/BoxImageWindow.h"
 #include "../MiscHelpers/Archive/Archive.h"
 #include "../Windows/SettingsWindow.h"
+#ifdef PRODUCT_WINEBOXIE
+#include "../Windows/WineDebuggerDialog.h"
+#endif
 #include "../Windows/CompressDialog.h"
 #include "../Windows/ExtractDialog.h"
 #include "../Windows/RenameSandboxDialog.h"
 #include "../BoxTransfer.h"
 
 #include <QScrollBar>
-
 #include <QMouseEvent>
 
+#ifdef _WIN32
 #include "qt_windows.h"
 #include "qwindowdefs_win.h"
 #include <shellapi.h>
+#endif
 
 CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 {
@@ -53,6 +65,7 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 
 	// SbieTree
 	m_pSbieTree = new QTreeViewEx();
+	m_pSbieTree->SetEmptyDoubleClick(true); // switches back to the default desktop, see OnDoubleClicked
 	m_pSbieTree->setColumnFixed(0, true);
 	m_pSbieTree->setAlternatingRowColors(theConf->GetBool("Options/AltRowColors", false));
 	m_pSbieTree->setExpandsOnDoubleClick(false);
@@ -177,6 +190,10 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 	m_pCtxPinToRun = m_pCtxMenu->addAction(tr("Pin to Run Menu"), this, SLOT(OnMenuContextAction()));
 	m_pCtxPinToRun->setCheckable(true);
 	m_pCtxMkLink = m_pCtxMenu->addAction(CSandMan::GetIcon("MkLink"), tr("Create Shortcut"), this, SLOT(OnMenuContextAction()));
+#ifndef _WIN32
+	m_pCtxMenu->addSeparator();
+	m_pCtxDebug = m_pCtxMenu->addAction(CSandMan::GetIcon("Bug"), tr("Run under Debugger"), this, SLOT(OnMenuContextAction()));
+#endif
 
 	m_pRemove = new QAction(this);
 	m_pRemove->setShortcut(QKeySequence::Delete);
@@ -206,7 +223,7 @@ CSbieView::CSbieView(QWidget* parent) : CPanelView(parent)
 			InvalidateStartMenuRefresh();
 			m_pMenuRunStart = nullptr;
 		});
-		connect(theAPI, &CSbieAPI::StatusChanged, this, [this]() {
+		connect(theAPI, &CBoxAPI::StatusChanged, this, [this]() {
 			if (!theAPI || !theAPI->IsConnected()) {
 				m_pMenuBox->close();
 				m_pMenuTray->close();
@@ -275,13 +292,19 @@ void CSbieView::CreateMenu()
 		m_pMenuRunMenu = m_pMenuRun->addAction(CSandMan::GetIcon("StartMenu"), tr("Run from Start Menu"), this, SLOT(OnSandBoxAction()));
 		if (theConf->GetBool("Options/ScanStartMenu", true)) {
 			m_pMenuRunStart = new QMenu(m_pMenuRun);
-			m_pMenuRunStart->addAction(CSandMan::GetIcon("StartMenu"), tr("(Host) Start Menu"), this, SLOT(OnSandBoxAction()));
-			m_pMenuRunStart->addSeparator();
+			QAction* pHostMenu = m_pMenuRunStart->addAction(CSandMan::GetIcon("StartMenu"), tr("(Host) Start Menu"), this, SLOT(OnSandBoxAction()));
+			QAction* pHostSep = m_pMenuRunStart->addSeparator();
+#ifndef _WIN32
+			// a box has its own start menu and nothing of the host's; the two
+			// stay in place, unseen, as the first entries the rest follows
+			pHostMenu->setVisible(false);
+			pHostSep->setVisible(false);
+#endif
 		}
 		else
 			m_pMenuRunStart = NULL;
 		//m_pMenuRunTools->addSeparator();
-		m_pMenuAutoRun = m_pMenuRun->addAction(CSandMan::GetIcon("ReloadIni"), tr("Execute Autorun Entries"), this, SLOT(OnSandBoxAction()));
+		m_pMenuAutoRun = m_pMenuRun->addAction(CSandMan::GetIcon("ReloadIni"), theAPI->GetTarget() == CBoxAPI::eTargetWindows ? tr("Execute Autorun Entries") : tr("Run Windows' Startup Programs"), this, SLOT(OnSandBoxAction()));
 		m_pMenuRunTools = m_pMenuRun->addMenu(CSandMan::GetIcon("Maintenance"), tr("Standard Applications"));
 			m_pMenuRunBrowser = m_pMenuRunTools->addAction(CSandMan::GetIcon("Internet"), tr("Default Web Browser"), this, SLOT(OnSandBoxAction()));
 			m_pMenuRunMailer = m_pMenuRunTools->addAction(CSandMan::GetIcon("Email"), tr("Default eMail Client"), this, SLOT(OnSandBoxAction()));
@@ -293,13 +316,40 @@ void CSbieView::CreateMenu()
 			m_pMenuRunTools->addSeparator();
 			m_pMenuRunCmd = m_pMenuRunTools->addAction(CSandMan::GetIcon("Cmd"), tr("Command Prompt"), this, SLOT(OnSandBoxAction()));
 			m_pMenuRunCmdAdmin = m_pMenuRunTools->addAction(CSandMan::GetIcon("Cmd"), tr("Command Prompt (as Admin)"), this, SLOT(OnSandBoxAction()));
-#ifndef _WIN64
+#if defined(_WIN32) && !defined(_WIN64)
 			if(CSbieAPI::IsWow64())
 #endif
 				m_pMenuRunCmd32 = m_pMenuRunTools->addAction(CSandMan::GetIcon("Cmd"), tr("Command Prompt (32-bit)"), this, SLOT(OnSandBoxAction()));
+#ifdef PRODUCT_WINEBOXIE
+			// Wine's own tools; a browser and a mail program of this system are no tools of the box's
+			m_pMenuRunTools->setTitle(tr("Wine Tools"));
+			m_pMenuRunBrowser->setVisible(false);
+			m_pMenuRunMailer->setVisible(false);
+			m_pMenuRunCmdAdmin->setVisible(false);	// Wine has no rights to raise
+			QAction* pFirst = m_pMenuRunExplorer;
+			m_pMenuRunWineCfg = new QAction(CSandMan::GetIcon("Settings"), tr("Wine Configuration (winecfg)"), m_pMenuRunTools);
+			m_pMenuRunTaskMgr = new QAction(CSandMan::GetIcon("Job"), tr("Task Manager"), m_pMenuRunTools);
+			m_pMenuRunControl = new QAction(CSandMan::GetIcon("Config"), tr("Control Panel"), m_pMenuRunTools);
+			m_pMenuRunReboot = new QAction(CSandMan::GetIcon("Refresh"), tr("Restart Windows (wineboot -r)"), m_pMenuRunTools);
+			m_pMenuRunReboot->setToolTip(tr("What a program's installer asks for when it wants Windows restarted: Wine runs what is to run at a restart, without ending the box's programs."));
+			foreach(QAction* pAction, QList<QAction*>() << m_pMenuRunWineCfg << m_pMenuRunTaskMgr << m_pMenuRunControl) {
+				m_pMenuRunTools->insertAction(pFirst, pAction);
+				connect(pAction, SIGNAL(triggered()), this, SLOT(OnSandBoxAction()));
+			}
+			m_pMenuRunTools->addSeparator();
+			m_pMenuRunTools->addAction(m_pMenuRunReboot);
+			connect(m_pMenuRunReboot, SIGNAL(triggered()), this, SLOT(OnSandBoxAction()));
+#endif
 		m_pMenuRun->addSeparator();
 		m_iMenuRun = m_pMenuRun->actions().count();
 	m_pMenuEmptyBox = m_pMenuBox->addAction(CSandMan::GetIcon("EmptyAll"), tr("Terminate All Programs"), this, SLOT(OnSandBoxAction()));
+	m_pMenuBox->addSeparator();
+	m_pMenuSwitchDesk = m_pMenuBox->addAction(CSandMan::GetIcon("Monitor"), tr("Switch to Isolated Desktop"), this, SLOT(OnSandBoxAction()));
+#ifdef SANDBOXIE_DESKTOP
+	m_pMenuViewDesk = m_pMenuBox->addAction(CSandMan::GetIcon("Desktop"), tr("Open Desktop Viewer"), this, SLOT(OnSandBoxAction()));
+	m_pMenuSeamlessDesk = m_pMenuBox->addAction(tr("Mirror Desktop Windows"), this, SLOT(OnSandBoxAction()));
+	m_pMenuSeamlessDesk->setCheckable(true);
+#endif
 	m_pMenuBox->addSeparator();
 	m_pMenuMount = m_pMenuBox->addAction(CSandMan::GetIcon("LockOpen"), tr("Mount Box Image"), this, SLOT(OnSandBoxAction()));
 	m_pMenuUnmount = m_pMenuBox->addAction(CSandMan::GetIcon("LockClosed"), tr("Unmount Box Image"), this, SLOT(OnSandBoxAction()));
@@ -312,7 +362,17 @@ void CSbieView::CreateMenu()
 		m_pMenuMkLink = m_pMenuContent->addAction(CSandMan::GetIcon("MkLink"), tr("Create Shortcut"), this, SLOT(OnSandBoxAction()));
 		m_pMenuContent->addSeparator();
 		m_pMenuExplore = m_pMenuContent->addAction(CSandMan::GetIcon("Explore"), tr("Explore Content"), this, SLOT(OnSandBoxAction()));
+#ifdef PRODUCT_WINEBOXIE
+		m_pMenuShowLog = m_pMenuContent->addAction(CSandMan::GetIcon("SetLogging"), tr("Show Log"), this, SLOT(OnSandBoxAction()));
+#endif
 		m_pMenuRegEdit = m_pMenuContent->addAction(CSandMan::GetIcon("RegEdit"), tr("Open Registry"), this, SLOT(OnSandBoxAction()));
+#ifndef _WIN32
+		// On Windows this shows the box's own registry hive, what its programs
+		// changed, in the system's editor. A Wine box has no such layer: its
+		// registry is the prefix's, whole, and Run > Registry Editor opens it
+		// in the box. Hidden, not removed (the tray menu adds it too).
+		m_pMenuRegEdit->setVisible(false);
+#endif
 	m_pMenuSnapshots = m_pMenuBox->addAction(CSandMan::GetIcon("Snapshots"), tr("Snapshots Manager"), this, SLOT(OnSandBoxAction()));
 	m_pMenuBox->addSeparator();
 	m_pMenuOptions = m_pMenuBox->addAction(CSandMan::GetIcon("Options"), tr("Sandbox Options"), this, SLOT(OnSandBoxAction()));
@@ -342,9 +402,17 @@ void CSbieView::CreateMenu()
 		m_pMenuPresetsRecovery->setCheckable(true);
 		m_pMenuPresetsForce = m_pMenuPresets->addAction(tr("Disable Force Rules"), this, SLOT(OnSandBoxAction()));
 		m_pMenuPresetsForce->setCheckable(true);
+		if (theAPI->GetTarget() == CBoxAPI::eTargetWine) {
+			// Windows' administrator rights, its shares and forced programs are not a Wine box's
+			foreach(QAction* pAction, QList<QAction*>({ m_pMenuPresetsShowUAC, m_pMenuPresetsNoAdmin, m_pMenuPresetsFakeAdmin, m_pMenuPresetsShares, m_pMenuPresetsForce }))
+				pAction->setVisible(false);
+		}
 	
 	m_pMenuTools = m_pMenuBox->addMenu(CSandMan::GetIcon("Maintenance"), tr("Sandbox Tools"));
 		m_pMenuBrowseNT = m_pMenuTools->addAction(CSandMan::GetIcon("Objects"), tr("Browse NT Namespace"), this, SLOT(OnSandBoxAction()));
+#ifndef _WIN32
+		m_pMenuBrowseNT->setVisible(false); // the objects of Windows: there are none to browse here
+#endif
 		m_pMenuTools->addSeparator();
 		m_pMenuDuplicate = m_pMenuTools->addAction(CSandMan::GetIcon("Duplicate"), tr("Duplicate Box Config"), this, SLOT(OnSandBoxAction()));
 		m_pMenuDuplicateEx = m_pMenuTools->addAction(CSandMan::GetIcon("Duplicate"), tr("Duplicate Box with Content"), this, SLOT(OnSandBoxAction()));
@@ -444,12 +512,22 @@ void CSbieView::CreateOldMenu()
 
 		m_pMenuRunBrowser = m_pMenuRun->addAction(CSandMan::GetIcon("Internet"), tr("Run Web Browser"), this, SLOT(OnSandBoxAction()));
 		m_pMenuRunMailer = m_pMenuRun->addAction(CSandMan::GetIcon("Email"), tr("Run eMail Reader"), this, SLOT(OnSandBoxAction()));
+#ifndef _WIN32
+		m_pMenuRunBrowser->setVisible(false);	// no tools of the box's
+		m_pMenuRunMailer->setVisible(false);
+#endif
 		m_pMenuRunAny = m_pMenuRun->addAction(CSandMan::GetIcon("Run"), tr("Run Any Program"), this, SLOT(OnSandBoxAction()));
 		m_pMenuRunMenu = m_pMenuRun->addAction(CSandMan::GetIcon("StartMenu"), tr("Run From Start Menu"), this, SLOT(OnSandBoxAction()));
 		if (theConf->GetBool("Options/ScanStartMenu", true)) {
 			m_pMenuRunStart = new QMenu(m_pMenuRun);
-			m_pMenuRunStart->addAction(CSandMan::GetIcon("StartMenu"), tr("(Host) Start Menu"), this, SLOT(OnSandBoxAction()));
-			m_pMenuRunStart->addSeparator();
+			QAction* pHostMenu = m_pMenuRunStart->addAction(CSandMan::GetIcon("StartMenu"), tr("(Host) Start Menu"), this, SLOT(OnSandBoxAction()));
+			QAction* pHostSep = m_pMenuRunStart->addSeparator();
+#ifndef _WIN32
+			// a box has its own start menu and nothing of the host's; the two
+			// stay in place, unseen, as the first entries the rest follows
+			pHostMenu->setVisible(false);
+			pHostSep->setVisible(false);
+#endif
 		}
 		else
 			m_pMenuRunStart = NULL;
@@ -468,11 +546,20 @@ void CSbieView::CreateOldMenu()
 
 	m_pMenuBox->addSeparator();
 	m_pMenuEmptyBox = m_pMenuBox->addAction(CSandMan::GetIcon("EmptyAll"), tr("Terminate Programs"), this, SLOT(OnSandBoxAction()));
+	m_pMenuSwitchDesk = m_pMenuBox->addAction(CSandMan::GetIcon("Monitor"), tr("Switch to Isolated Desktop"), this, SLOT(OnSandBoxAction()));
+#ifdef SANDBOXIE_DESKTOP
+	m_pMenuViewDesk = m_pMenuBox->addAction(CSandMan::GetIcon("Desktop"), tr("Open Desktop Viewer"), this, SLOT(OnSandBoxAction()));
+	m_pMenuSeamlessDesk = m_pMenuBox->addAction(tr("Mirror Desktop Windows"), this, SLOT(OnSandBoxAction()));
+	m_pMenuSeamlessDesk->setCheckable(true);
+#endif
 	m_pMenuMount = m_pMenuBox->addAction(CSandMan::GetIcon("LockOpen"), tr("Mount Box Image"), this, SLOT(OnSandBoxAction()));
 	m_pMenuUnmount = m_pMenuBox->addAction(CSandMan::GetIcon("LockClosed"), tr("Unmount Box Image"), this, SLOT(OnSandBoxAction()));
 	m_pMenuRecover = m_pMenuBox->addAction(CSandMan::GetIcon("Recover"), tr("Quick Recover"), this, SLOT(OnSandBoxAction()));
 	m_pMenuCleanUp = m_pMenuBox->addAction(CSandMan::GetIcon("Erase"), tr("Delete Content"), this, SLOT(OnSandBoxAction()));
 	m_pMenuExplore = m_pMenuBox->addAction(CSandMan::GetIcon("Explore"), tr("Explore Content"), this, SLOT(OnSandBoxAction()));
+#ifdef PRODUCT_WINEBOXIE
+	m_pMenuShowLog = m_pMenuBox->addAction(CSandMan::GetIcon("SetLogging"), tr("Show Log"), this, SLOT(OnSandBoxAction()));
+#endif
 
 	m_pMenuBox->addSeparator();
 	m_pMenuOptions = m_pMenuBox->addAction(CSandMan::GetIcon("Options"), tr("Sandbox Settings"), this, SLOT(OnSandBoxAction()));
@@ -482,6 +569,9 @@ void CSbieView::CreateOldMenu()
 		m_pMenuSnapshots = m_pMenuTools->addAction(CSandMan::GetIcon("Snapshots"), tr("Snapshots Manager"), this, SLOT(OnSandBoxAction()));
 		m_pMenuTools->addSeparator();
 		m_pMenuBrowseNT = m_pMenuTools->addAction(CSandMan::GetIcon("Objects"), tr("Browse NT Namespace"), this, SLOT(OnSandBoxAction()));
+#ifndef _WIN32
+		m_pMenuBrowseNT->setVisible(false); // the objects of Windows: there are none to browse here
+#endif
 		m_pMenuTools->addSeparator();
 		m_pMenuDuplicate = m_pMenuTools->addAction(CSandMan::GetIcon("Duplicate"), tr("Duplicate Sandbox Config"), this, SLOT(OnSandBoxAction()));
 		m_pMenuDuplicateEx = m_pMenuTools->addAction(CSandMan::GetIcon("Duplicate"), tr("Duplicate Sandbox with Content"), this, SLOT(OnSandBoxAction()));
@@ -561,6 +651,12 @@ void CSbieView::CreateTrayMenu()
 	m_pMenuTray = new QMenu();
 	m_pMenuTray->addMenu(m_pMenuRun);
 	m_pMenuTray->addAction(m_pMenuEmptyBox);
+	m_pMenuTray->addSeparator();
+	m_pMenuTray->addAction(m_pMenuSwitchDesk);
+#ifdef SANDBOXIE_DESKTOP
+	m_pMenuTray->addAction(m_pMenuViewDesk);
+	m_pMenuTray->addAction(m_pMenuSeamlessDesk);
+#endif
 	m_pMenuTray->addSeparator();
 	m_pMenuTray->addAction(m_pMenuBrowse);
 	m_pMenuTray->addAction(m_pMenuExplore);
@@ -694,6 +790,11 @@ void CSbieView::Refresh()
 			if (ID.metaType().id() == QMetaType::QString) {
 				QString id = ID.toString();
 				if (id.left(1) != "!") {
+					// a shadow (a copy of a box's settings made for trying something) is gone
+					// again in a moment: it is shown while it is there, and not kept in the order
+					CSandBoxPtr pBox = theAPI->GetBoxByName(id);
+					if (pBox && pBox->GetBool("IsShadow", false))
+						continue;
 					bChanged = true;
 					m_Groups[""].append(id);
 				}
@@ -702,6 +803,22 @@ void CSbieView::Refresh()
 
 		if(bChanged)
 			SaveBoxGrouping();
+	}
+
+	// What the settings file still says of a shadow that is gone: the order kept here does
+	// not have it any more, and is written out once so that the file does not either.
+	static const QRegularExpression Shadow("_Shadow[0-9]*(,|\\)|$)");
+	if (!m_ShadowsTidied && theAPI->IsConnected()) {
+		m_ShadowsTidied = true;
+		if (theAPI->GetUserSettings()->GetText("BoxGrouping").contains(Shadow)) {
+			bool bAny = false;
+			foreach(const CSandBoxPtr& pBox, theAPI->GetAllBoxes())
+				bAny |= pBox->GetBool("IsShadow", false);
+			if (!bAny)
+				SaveBoxGrouping();
+			else
+				m_ShadowsTidied = false; // when it is gone
+		}
 	}
 }
 
@@ -793,6 +910,14 @@ bool CSbieView::UpdateMenu(bool bAdvanced, const CSandBoxPtr &pBox, int iSandBox
 
 	m_pMenuRename->setText(iSandBoxeCount > 1 ? tr("Rename Sandboxes") : tr("Rename Sandbox"));
 	m_pMenuRename->setEnabled(iSandBoxeCount > 1 || (iSandBoxeCount == 1 && pBoxEx->GetMountRoot().isEmpty()));
+	// Wineboxie: the box Default is Wine's own ~/.wine, its entry always there (CSandMan::EnsureDefaultPrefixBox)
+	bool bDefaultPrefix = false;
+#ifdef PRODUCT_WINEBOXIE
+	bDefaultPrefix = iSandBoxeCount == 1 && pBox && theAPI->GetTarget() == CBoxAPI::eTargetWine && CWineAPI::IsDefaultPrefixBox(pBox->GetName());
+	if (bDefaultPrefix)
+		m_pMenuRename->setEnabled(false);
+	m_pMenuRemove->setEnabled(!bDefaultPrefix);
+#endif
 
 	m_pMenuOptions->setEnabled(iSandBoxeCount == 1);
 
@@ -805,6 +930,9 @@ bool CSbieView::UpdateMenu(bool bAdvanced, const CSandBoxPtr &pBox, int iSandBox
 			m_pMenuPresetsINet->setChecked(pBox && pBox.objectCast<CSandBoxPlus>()->IsINetBlocked());
 			m_pMenuPresetsShares->setChecked(pBox && pBox.objectCast<CSandBoxPlus>()->HasSharesAccess());
 			m_pMenuPresetsRecovery->setChecked(pBox && pBox->GetBool("AutoRecover", false));
+#ifdef PRODUCT_WINEBOXIE
+			m_pMenuPresetsRecovery->setEnabled(!(pBox && theAPI->GetTarget() == CBoxAPI::eTargetWine && !pBox->GetBool("Isolated", false)));
+#endif
 			m_pMenuPresetsForce->setChecked(pBox && pBox->GetBool("DisableForceRules", false));
 		}
 	}
@@ -820,15 +948,30 @@ bool CSbieView::UpdateMenu(bool bAdvanced, const CSandBoxPtr &pBox, int iSandBox
 	m_pMenuDuplicateEx->setEnabled(iSandBoxeCount == 1);
 
 	m_pMenuUnmount->setVisible(pBoxEx && pBoxEx->UseImageFile() && !pBoxEx->GetMountRoot().isEmpty());
-	m_pMenuRecover->setEnabled(iSandBoxeCount == 1);
-	m_pMenuCleanUp->setEnabled(iSandBoxeCount > 0);
+	// Wineboxie: an open box has no content of its own to recover or delete - its programs write where they write
+	bool bOpenBox = false;
+#ifdef PRODUCT_WINEBOXIE
+	bOpenBox = iSandBoxeCount == 1 && pBox && theAPI->GetTarget() == CBoxAPI::eTargetWine && !pBox->GetBool("Isolated", false);
+#endif
+	m_pMenuRecover->setEnabled(iSandBoxeCount == 1 && !bOpenBox);
+	m_pMenuCleanUp->setEnabled(iSandBoxeCount > 0 && !bOpenBox);
 	if (m_pMenuContent) m_pMenuContent->setEnabled(iSandBoxeCount > 0);
-	m_pMenuEmptyBox->setEnabled(iSandBoxeCount > 0);
+	m_pMenuEmptyBox->setEnabled(iSandBoxeCount > 0 && !bOpenBox);
+
+	m_pMenuSwitchDesk->setVisible(iSandBoxeCount == 1 /*&& !pBoxEx->GetDesktop().isEmpty()*/ && pBoxEx->GetBool("UseSandboxDesktop", false));
+	m_pMenuSwitchDesk->setEnabled(iSandBoxeCount == 1 && !pBoxEx->GetDesktop().isEmpty());
+#ifdef SANDBOXIE_DESKTOP
+	m_pMenuViewDesk->setVisible(iSandBoxeCount == 1 /*&& !pBoxEx->GetDesktop().isEmpty()*/ && pBoxEx->GetBool("UseSandboxDesktop", false));
+	m_pMenuViewDesk->setEnabled(iSandBoxeCount == 1 && !pBoxEx->GetDesktop().isEmpty());
+	m_pMenuSeamlessDesk->setVisible(iSandBoxeCount == 1 /*&& !pBoxEx->GetDesktop().isEmpty()*/ && pBoxEx->GetBool("UseSandboxDesktop", false));
+	//m_pMenuSeamlessDesk->setEnabled(iSandBoxeCount == 1 && !pBoxEx->GetDesktop().isEmpty());
+	m_pMenuSeamlessDesk->setChecked(iSandBoxeCount == 1 && pBoxEx->GetBool("SeamlessDesktop", false));
+#endif
 
 	m_pMenuBrowse->setEnabled(iSandBoxeCount == 1);
 	m_pMenuExplore->setEnabled(iSandBoxeCount == 1);
 	if(m_pMenuRegEdit)m_pMenuRegEdit->setEnabled(iSandBoxeCount == 1);
-	m_pMenuSnapshots->setEnabled(iSandBoxeCount == 1);
+	m_pMenuSnapshots->setEnabled(iSandBoxeCount == 1 && !bDefaultPrefix);
 
 	m_pCopyCell->setVisible(bAdvanced);
 	m_pCopyRow->setVisible(bAdvanced);
@@ -1016,7 +1159,7 @@ void CSbieView::UpdateMoveMenu()
 	//	m_pGroupTree->addTopLevelItem(pItem);
  //   }
 
-	bool bPlus = (theAPI->GetFeatureFlags() & CSbieAPI::eSbieFeatureCert) != 0;
+	bool bPlus = (theAPI->GetFeatureFlags() & CBoxAPI::eSbieFeatureCert) != 0;
 	QIcon Icon = QIcon(bPlus ? ":/Boxes/Group2" : ":/Boxes/Group"); // theGUI->GetBoxIcon(CSandBoxPlus::eDefault, false);
 
 	QMap<QString, QTreeWidgetItem*> Map;
@@ -1458,7 +1601,7 @@ QString CSbieView::AddNewBox(bool bAlowTemp)
 		// 1. The proxy model (QSortFilterProxyModel with dynamicSortFilter=true) reacts to
 		//    layoutChanged from the source model by resetting itself via beginResetModel/
 		//    endResetModel. The view's QAbstractItemView::reset() is called synchronously,
-		//    which in turn calls scheduleDelayedItemsLayout() – a 0 ms QBasicTimer that
+		//    which in turn calls scheduleDelayedItemsLayout() � a 0 ms QBasicTimer that
 		//    recomputes the layout and scrolls back to the top.
 		//    Qt docs explicitly state: "the ordering between zero timers and other sources
 		//    of events is unspecified", so a singleShot(0) for SelectBox races with this
@@ -1469,9 +1612,9 @@ QString CSbieView::AddNewBox(bool bAlowTemp)
 		//    undoing any scrollTo() that ran before it.
 		//
 		// Solution: use a > 10 ms real timer so that:
-		//   – the layout-reset (0 ms timer) has already fired and scrolled to top,
-		//   – the singleShot(10 ms) expansion inside Refresh() has already fired,
-		//   – SelectBox() runs last and wins.
+		//   � the layout-reset (0 ms timer) has already fired and scrolled to top,
+		//   � the singleShot(10 ms) expansion inside Refresh() has already fired,
+		//   � SelectBox() runs last and wins.
 		QTimer::singleShot(50, this, [this, BoxName]() {
 			SelectBox(BoxName);
 		});
@@ -1545,6 +1688,24 @@ void CSbieView::OnSandBoxAction(QAction* pAction)
 
 void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandBoxes)
 {
+#ifdef PRODUCT_WINEBOXIE
+	// The box Default is Wine's own ~/.wine: neither removed (its entry would come back) nor renamed.
+	if ((Action == m_pMenuRemove || Action == m_pMenuRename) && theAPI->GetTarget() == CBoxAPI::eTargetWine) {
+		QList<CSandBoxPtr> Others;
+		foreach(const CSandBoxPtr& pBox, SandBoxes) {
+			if (!CWineAPI::IsDefaultPrefixBox(pBox->GetName()))
+				Others.append(pBox);
+		}
+		if (Others.count() != SandBoxes.count()) {
+			if (Others.isEmpty()) {
+				QMessageBox::information(this, "Wineboxie", tr("The box Default is Wine's own default prefix, ~/.wine, and is always there: it cannot be removed or renamed."));
+				return;
+			}
+			OnSandBoxAction(Action, Others);
+			return;
+		}
+	}
+#endif
 	auto RenderSandboxNameList_ = [&,this](const QList<CSandBoxPtr>& SandBoxes, int max_displayed = 10) -> QString
 	{
 		QString name_list = "";
@@ -1601,10 +1762,25 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 				theConf->SetValue("Options/BoxedExplorerInfo", false);
 		}
 
+#ifdef _WIN32
 		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "explorer.exe /e,::{20D04FE0-3AEA-1069-A2D8-08002B30309D}"));
+#else
+		// Wine's explorer does not know the shell's name for "This PC" and ends at once when given it
+		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "explorer.exe"));
+#endif
 	}
 	else if (Action == m_pMenuRunRegEdit)
 		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "regedit.exe"));
+#ifdef PRODUCT_WINEBOXIE
+	else if (Action == m_pMenuRunWineCfg && Action)
+		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "winecfg.exe"));
+	else if (Action == m_pMenuRunTaskMgr && Action)
+		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "taskmgr.exe"));
+	else if (Action == m_pMenuRunControl && Action)
+		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "control.exe"));
+	else if (Action == m_pMenuRunReboot && Action)
+		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "wineboot.exe -r"));
+#endif
 	else if (Action == m_pMenuRunAppWiz)
 		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "\"C:\\WINDOWS\\System32\\control.exe\" \"C:\\Windows\\System32\\appwiz.cpl\""));
 	else if (Action == m_pMenuAutoRun)
@@ -1612,7 +1788,7 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 	else if (Action == m_pMenuRunCmd)
 		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "cmd.exe"));
 	else if (Action == m_pMenuRunCmdAdmin)
-		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "cmd.exe", CSbieAPI::eStartElevated));
+		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "cmd.exe", CBoxAPI::eStartElevated));
 #ifdef _WIN64
 	else if (Action == m_pMenuRunCmd32)
 		Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "C:\\WINDOWS\\SysWOW64\\cmd.exe"));
@@ -1646,9 +1822,11 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 		ShowBrowse(SandBoxes.first());
 	else if (Action == m_pMenuBrowseNT)
 	{
+#ifdef _WIN32
 		CNtObjectBrowserWindow* pBrowserWindow = new CNtObjectBrowserWindow(SandBoxes.first());
 		connect(theGUI, SIGNAL(Closed()), pBrowserWindow, SLOT(close()));
 		CSandMan::SafeShow(pBrowserWindow);
+#endif
 	}
 	else if (Action == m_pMenuRefresh)
 	{
@@ -1659,6 +1837,13 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 				pBox.objectCast<CSandBoxPlus>()->ScanStartMenu();
 		}	
 	}
+#ifdef PRODUCT_WINEBOXIE
+	else if (Action == m_pMenuShowLog && m_pMenuShowLog)
+	{
+		// the box's log, in a window of ours
+		CBoxLogWindow::ShowFor(SandBoxes.first()->GetName(), theGUI);
+	}
+#endif
 	else if (Action == m_pMenuExplore)
 	{
 		if (SandBoxes.first()->IsEmpty()) {
@@ -1677,7 +1862,11 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 				theConf->SetValue("Options/ExplorerInfo", false);
 		}
 
+#ifdef _WIN32
 		::ShellExecuteW(NULL, NULL, SandBoxes.first()->GetFileRoot().toStdWString().c_str(), NULL, NULL, SW_SHOWNORMAL);
+#else
+		QDesktopServices::openUrl(QUrl::fromLocalFile(SandBoxes.first()->GetFileRoot()));
+#endif
 	}
 	else if (Action == m_pMenuRegEdit)
 	{
@@ -1711,6 +1900,7 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 		if (SandBoxes.first()->GetActiveProcessCount() == 0)
 			params += L" \"" + theAPI->GetStartPath().toStdWString() + L" /box:" + SandBoxes.first()->GetName().toStdWString() + L" mount_hive\"";
 
+#ifdef _WIN32 // not offered elsewhere, see where the entry is made
 		SHELLEXECUTEINFOW shex;
 		memset(&shex, 0, sizeof(shex));
 		shex.cbSize = sizeof(shex);
@@ -1722,6 +1912,7 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 		shex.lpVerb = L"runas";
 
 		ShellExecuteExW(&shex);
+#endif
 	}
 	else if (Action == m_pMenuSnapshots)
 	{
@@ -1873,7 +2064,7 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 						tr("Unmount sandbox %1 before renaming it.").arg(Draft.SavedName));
 					return false;
 				}
-				return TestNameAndWarn(Draft.Name) && CheckStatus(CSbieAPI::ValidateName(NewName));
+				return TestNameAndWarn(Draft.Name) && CheckStatus(CBoxAPI::ValidateName(NewName));
 			}
 			return true;
 		};
@@ -1887,7 +2078,7 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 					return false;
 				Draft.SavedName = Draft.Box->GetName();
 				RenameItem(OldName, Draft.SavedName);
-				if (theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox").compare(OldName, Qt::CaseInsensitive) == 0)
+				if (CSandMan::GetDefaultBox().compare(OldName, Qt::CaseInsensitive) == 0)
 					theAPI->GetGlobalSettings()->SetText("DefaultBox", Draft.SavedName);
 				Refresh();
 				RestoreBoxSelectionLater(QStringList() << Draft.SavedName);
@@ -2005,7 +2196,9 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 		foreach(const CSandBoxPtr& pBox, SandBoxes) {
 			auto pBoxEx = pBox.objectCast<CSandBoxPlus>();
 			pBoxEx->TerminateAll();
+#ifdef _WIN32
 			Results.append(pBox->ImBoxUnmount());
+#endif
 		}
 	}
 	else if (Action == m_pMenuRecover)
@@ -2016,15 +2209,29 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 	{
 		QString message = tr("Do you really want to remove the following sandbox(es)?<br /><br />%1<br /><br />Warning: The box content will also be deleted!")
 			.arg(RenderSandboxNameList_(SandBoxes));
+		bool bDeletePrefix = false;
+#ifdef _WIN32
 		if (QMessageBox("Sandboxie-Plus", message, QMessageBox::Warning, QMessageBox::Yes, QMessageBox::No | QMessageBox::Default | QMessageBox::Escape, QMessageBox::NoButton, this).exec() != QMessageBox::Yes)
 			return;
+#elif defined(PRODUCT_WINEBOXIE)
+		// The box's content goes; its Wine prefix - the programs installed in
+		// it, and their data - only when asked for: it may well be one that
+		// was there before this program and is used without it.
+		message = tr("Do you really want to remove the following box(es)?<br /><br />%1<br /><br />The files their programs wrote to your home folder will be deleted as well.")
+			.arg(RenderSandboxNameList_(SandBoxes));
+		if (CCheckableMessageBox::question(this, "Wineboxie", message
+			, tr("Also delete the Wine prefix with all programs installed in it"), &bDeletePrefix, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::No, QMessageBox::Warning) != QDialogButtonBox::Yes)
+			return;
+#endif
 
 		bool bChanged = false;
 		foreach(const CSandBoxPtr& pBox, SandBoxes)
 		{
 			auto pBoxPlus = pBox.objectCast<CSandBoxPlus>();
+#ifdef _WIN32
 			if (pBoxPlus->UseImageFile() && !pBoxPlus->GetMountRoot().isEmpty())
 				pBoxPlus->ImBoxUnmount();
+#endif
 
 			SB_STATUS Status = SB_OK;
 
@@ -2037,6 +2244,17 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 						break;
 				}
 			}
+
+#ifdef PRODUCT_WINEBOXIE
+			if (!Status.IsError() && bDeletePrefix && QFileInfo::exists(pBox->GetFileRoot()))
+				Status = theAPI->BoxCleanBoxFolders(pBox.data(), QStringList(pBox->GetFileRoot()));
+#endif
+
+#ifdef PRODUCT_WINEBOXIE
+			// the prefix is kept: as it was before it was a box, without our files in it
+			if (!Status.IsError() && !bDeletePrefix)
+				theAPI->RemoveBoxTraces(pBox->GetName());
+#endif
 
 			QString Name = pBox->GetName();
 			if (!Status.IsError())
@@ -2068,7 +2286,11 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 
 		if (SandBoxes.count() == 1)
 		{
-			if (SandBoxes.first()->IsEmpty()) {
+			if (SandBoxes.first()->IsEmpty()
+#ifndef _WIN32
+				&& !SandBoxes.first()->HasSnapshots() // its prefix can still go back to a snapshot
+#endif
+				) {
 				QMessageBox("Sandboxie-Plus", tr("This Sandbox is already empty."), QMessageBox::Information, QMessageBox::Ok, QMessageBox::NoButton, QMessageBox::NoButton, this).exec();
 				return;
 			}
@@ -2083,7 +2305,18 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 			{
 				QString message = tr("Do you want to delete the content of the following sandbox?<br /><br />%1")
 					.arg(RenderSandboxNameList_(SandBoxes));
+#ifdef PRODUCT_WINEBOXIE
+				message += tr("<br /><br />This deletes the files its programs wrote to your home folder. The Wine prefix with the installed programs is kept.");
+#endif
 				
+#ifdef PRODUCT_WINEBOXIE
+				if (SandBoxes.first()->HasSnapshots()) {
+					// here the box stands for "and the prefix back to its snapshot"
+					if (CCheckableMessageBox::question(this, "Wineboxie", message
+						, tr("Also take the Wine prefix back to the snapshot it is on: what was installed or changed in it since is lost"), &DeleteSnapshots, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes) != QDialogButtonBox::Yes)
+						return;
+				} else
+#endif
 				if (SandBoxes.first()->HasSnapshots()) {
 					if (CCheckableMessageBox::question(this, "Sandboxie-Plus", message
 						, tr("Also delete all Snapshots"), &DeleteSnapshots, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes) != QDialogButtonBox::Yes)
@@ -2107,6 +2340,9 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 				}
 			}
 
+#ifndef _WIN32
+			HashSnapshots = false; // several at once: the home folder's layers only
+#endif
 			if (HashSnapshots) {
 				if (CCheckableMessageBox::question(this, "Sandboxie-Plus", message
 					, tr("Also delete all Snapshots"), &DeleteSnapshots, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes) != QDialogButtonBox::Yes)
@@ -2138,21 +2374,65 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 				theConf->SetValue("Options/WarnTerminate", 1);
 		}
 
+#ifdef PRODUCT_WINEBOXIE
+		// Wine sets a prefix up with the box's first program; ended in the middle, the prefix is
+		// left unfinished. Asked always, also where ending is not asked about: this costs something.
+		if (!CSandMan::ConfirmEndDuringSetup(SandBoxes, this))
+			return;
+#endif
+
 		foreach(const CSandBoxPtr& pBox, SandBoxes)
 			Results.append(pBox->TerminateAll());
 	}
+	else if (Action == m_pMenuSwitchDesk)
+	{
+		Results.append(SandBoxes.first()->SwitchToDesktop());
+	}
+#ifdef SANDBOXIE_DESKTOP
+	else if (Action == m_pMenuViewDesk)
+	{
+		if (theConf->GetBool("Options/WarnDesktop", true)) {
+            bool State = false;
+            CCheckableMessageBox::question(this, "Sandboxie-Plus",
+                tr("Capturing an inactive desktop is highly experimental. Certain features may not function properly, and some windows might fail to render. If you encounter issues, you can always switch to that desktop.")
+                , tr("Don't show this message again."), &State, QDialogButtonBox::Ok, QDialogButtonBox::Ok, QMessageBox::Information);
+
+            if (State)
+                theConf->SetValue("Options/WarnDesktop", false);
+        }
+
+		extern void OpenDesktopViewer(const CSandBoxPtr& pBox);
+		OpenDesktopViewer(SandBoxes.first());
+	}
+	else if (Action == m_pMenuSeamlessDesk)
+	{
+		// toggle the SeamlessDesktop flag live and start/stop proxying immediately
+		CSandBoxPtr pBox = SandBoxes.first();
+		bool enable = m_pMenuSeamlessDesk->isChecked();
+		pBox->SetBool("SeamlessDesktop", enable);
+		extern void SetSeamlessDesktop(const QString& BoxName, bool enabled);
+		SetSeamlessDesktop(pBox->GetName(), enable);
+	}
+#endif
 	else if (Action == m_pMenuMkLink)
 	{
  		if (theConf->GetInt("Options/InfoMkLink", -1) == -1)
 		{
 			bool State = false;
-			CCheckableMessageBox::question(this, "Sandboxie-Plus", tr("The Sandboxie Start Menu will now be displayed. Select an application from the menu, and Sandboxie will create a new "
+			CCheckableMessageBox::question(this, "Sandboxie-Plus",
+#ifndef _WIN32
+				tr("Choose a program of the box next: one from its start menu, or any other in it. A shortcut to it is then made on your desktop or in your applications menu; started from there, the program runs in this box.")
+#else
+				tr("The Sandboxie Start Menu will now be displayed. Select an application from the menu, and Sandboxie will create a new "
 				"shortcut icon on your real desktop, which you can use to invoke the selected application under the supervision of Sandboxie.")
+#endif
+				
 				, tr("Don't show this message again."), &State, QDialogButtonBox::Ok, QDialogButtonBox::Ok, QMessageBox::Information);
 			if (State)
 				theConf->SetValue("Options/InfoMkLink", 1);
 		}
 
+#ifdef _WIN32
 		QString BoxName = SandBoxes.first()->GetName();
 		QString LinkPath, IconPath, WorkDir;
 		quint32 IconIndex;
@@ -2160,16 +2440,47 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 			return;
 		
 		CreateShortcutEx(LinkPath, BoxName, "", IconPath, IconIndex, WorkDir);
+#elif defined(PRODUCT_WINEBOXIE)
+		// The box's own start menu and desktop to pick from, or any program.
+		auto pBoxEx = SandBoxes.first().objectCast<CSandBoxPlus>();
+		pBoxEx->ScanStartMenu();
+		QList<CSandBoxPlus::SLink> Links;
+		QStringList Names;
+		foreach(const CSandBoxPlus::SLink& Link, pBoxEx->GetStartMenu()) {
+			if (Link.Url)
+				continue;
+			Links.append(Link);
+			Names.append(Link.Folder.isEmpty() ? Link.Name : Link.Folder + "/" + Link.Name);
+		}
+		QString Other = tr("Another program...");
+		Names.append(Other);
+		bool Ok = false;
+		QString Picked = QInputDialog::getItem(this, "Wineboxie", tr("Create a shortcut to which program of box %1?").arg(pBoxEx->GetName()), Names, 0, false, &Ok);
+		if (!Ok)
+			return;
+		if (Picked == Other) {
+			QString Dir = QFileInfo(pBoxEx->GetFileRoot() + "/drive_c").isDir() ? pBoxEx->GetFileRoot() + "/drive_c" : QDir::homePath();
+			QString Program = QFileDialog::getOpenFileName(this, tr("Select a program of box %1").arg(pBoxEx->GetName()), Dir, tr("Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)"));
+			if (Program.isEmpty())
+				return;
+			CreateShortcutEx("\"" + Program + "\"", pBoxEx->GetName(), "", Program, 0, QFileInfo(Program).absolutePath());
+		}
+		else {
+			const CSandBoxPlus::SLink& Link = Links.at(Names.indexOf(Picked));
+			QString Command = (Link.Target.contains(' ') ? "\"" + Link.Target + "\"" : Link.Target) + (Link.Arguments.isEmpty() ? QString() : " " + Link.Arguments);
+			CreateShortcutEx(Command, pBoxEx->GetName(), Link.Name, Link.Icon, Link.IconIndex, Link.WorkDir);
+		}
+#endif
 	}
 	else // custom run menu command
 	{
 		QString Command = Action->data().toString();
 		QString WorkingDir = Action->property("WorkingDir").toString();
 		if (Command.isEmpty())
-			Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "start_menu", CSbieAPI::eStartDefault, WorkingDir));
+			Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), "start_menu", CBoxAPI::eStartDefault, WorkingDir));
 		else {
 			auto pBoxEx = SandBoxes.first().objectCast<CSandBoxPlus>();
-			Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), pBoxEx->GetFullCommand(Command), CSbieAPI::eStartDefault, pBoxEx->GetFullCommand(WorkingDir)));
+			Results.append(theGUI->RunStart(SandBoxes.first()->GetName(), pBoxEx->GetFullCommand(Command), CBoxAPI::eStartDefault, pBoxEx->GetFullCommand(WorkingDir)));
 		}
 	}
 
@@ -2178,6 +2489,7 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 
 bool CSbieView::CreateShortcutEx(const QString& LinkPath, const QString& BoxName, QString LinkName, const QString &IconPath, int IconIndex, const QString &WorkDir)
 {
+#ifdef _WIN32
 	if (LinkName.isEmpty()) {
 		int pos = LinkPath.lastIndexOf(L'\\');
 		if (pos == -1)
@@ -2207,6 +2519,51 @@ bool CSbieView::CreateShortcutEx(const QString& LinkPath, const QString& BoxName
 
 	QString StartExe = theAPI->GetSbiePath() + "\\SandMan.exe";
 	return CSbieUtils::CreateShortcut(StartExe, Path, LinkName, BoxName, LinkPath, IconPath, IconIndex, WorkDir);
+#elif defined(PRODUCT_WINEBOXIE)
+	// LinkPath is the command to run: a program as Windows or this system
+	// writes it, with or without arguments.
+	if (LinkName.isEmpty()) {
+		QString Program = QProcess::splitCommand(LinkPath).value(0);
+		LinkName = Program.mid(qMax(Program.lastIndexOf('\\'), Program.lastIndexOf('/')) + 1);
+		int Dot = LinkName.lastIndexOf('.');
+		if (Dot > 0)
+			LinkName = LinkName.left(Dot);
+	}
+	if (LinkName.isEmpty())
+		return false;
+
+	// On the desktop, in the applications menu, or wherever the user says.
+	QMessageBox Where(QMessageBox::Question, "Wineboxie", tr("Where should the shortcut to \"%1\" in box %2 be created?").arg(LinkName).arg(BoxName), QMessageBox::NoButton, theGUI);
+	QPushButton* pDesktop = Where.addButton(tr("Desktop"), QMessageBox::AcceptRole);
+	QPushButton* pMenu = Where.addButton(tr("Applications menu"), QMessageBox::AcceptRole);
+	QPushButton* pOther = Where.addButton(tr("Choose..."), QMessageBox::ActionRole);
+	Where.addButton(QMessageBox::Cancel);
+	Where.setDefaultButton(pDesktop);
+	Where.exec();
+
+	// the shortcut is named after the program with the box behind it
+	QString FileName = QString(LinkName).replace('/', '_') + " [" + BoxName + "]";
+	QString Path;
+	if (Where.clickedButton() == pDesktop)
+		Path = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation) + "/" + FileName + ".desktop";
+	else if (Where.clickedButton() == pMenu) // a name without what a menu file may not have
+		Path = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation) + "/wineboxie-" + BoxName + "-" + QString(LinkName).replace(QRegularExpression("[^A-Za-z0-9_.-]"), "_") + ".desktop";
+	else if (Where.clickedButton() == pOther)
+		Path = QFileDialog::getSaveFileName(theGUI, tr("Create Shortcut to sandbox %1").arg(BoxName),
+			QStandardPaths::writableLocation(QStandardPaths::DesktopLocation) + "/" + FileName + ".desktop", tr("Desktop entries (*.desktop)"));
+	if (Path.isEmpty())
+		return false;
+
+	// what a shortcut runs: the starter, which needs no user interface (it hands over to this program where it is open)
+	QString Starter = QCoreApplication::applicationDirPath() + "/" MY_START_NAME;
+	if (!QFileInfo(Starter).isExecutable())
+		Starter = QCoreApplication::applicationFilePath();
+	if (!CSbieUtils::CreateShortcut(Starter, Path, LinkName + " [" + BoxName + "]", BoxName, LinkPath, IconPath, IconIndex, WorkDir)) {
+		QMessageBox::warning(theGUI, "Wineboxie", tr("The shortcut %1 could not be written.").arg(Path));
+		return false;
+	}
+	return true;
+#endif
 }
 
 void CSbieView::OnProcessAction()
@@ -2245,6 +2602,16 @@ void CSbieView::OnProcessAction(QAction* Action, const QList<CBoxedProcessPtr>& 
 			QString LinkName = pProcess->GetProcessName();
 			QString LinkPath = pProcess->GetFileName();
 			QString WorkingDir = pProcess->GetWorkingDir();
+#ifndef _WIN32
+			// the running program, as it was started
+			QString Command = pProcess->GetCommandLine();
+			if (Command.isEmpty())
+				Command = LinkPath.contains(' ') ? "\"" + LinkPath + "\"" : LinkPath;
+			else if (LinkPath.contains(' ') && Command.startsWith(LinkPath))
+				Command = "\"" + LinkPath + "\"" + Command.mid(LinkPath.length());
+			CreateShortcutEx(Command, BoxName, QFileInfo(QString(LinkName).replace('\\', '/')).completeBaseName(), LinkPath, 0, WorkingDir);
+			return;
+#endif
 
 			QString Path = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation).replace("/", "\\");
 			//Path = QFileDialog::getExistingDirectory(this, tr("Select Directory to create Shortcut in"), Path).replace("/", "\\");
@@ -2319,7 +2686,12 @@ void CSbieView::ShowOptions(const CSandBoxPtr& pBox)
 	}
 	else {
 		pBoxEx->m_pOptionsWnd->setWindowState((pBoxEx->m_pOptionsWnd->windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+#ifdef _WIN32
 		SetForegroundWindow((HWND)pBoxEx->m_pOptionsWnd->winId());
+#else
+		pBoxEx->m_pOptionsWnd->activateWindow();
+		pBoxEx->m_pOptionsWnd->raise();
+#endif
 	}
 }
 
@@ -2343,13 +2715,31 @@ void CSbieView::ShowBrowse(const CSandBoxPtr& pBox)
 	}
 	else {
 		pFileBrowserWindow->setWindowState((pFileBrowserWindow->windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+#ifdef _WIN32
 		SetForegroundWindow((HWND)pFileBrowserWindow->winId());
+#else
+		pFileBrowserWindow->activateWindow();
+		pFileBrowserWindow->raise();
+#endif
 	}
 }
 
 void CSbieView::OnDoubleClicked(const QModelIndex& index)
 {
+	if (!index.isValid()) {
+		if (!theGUI->GetBoxDesktop().isEmpty() && theConf->GetBool("Options/QuickDesktopSwitch", true))
+			theAPI->SwitchToDesktop("Default");
+		return;
+	}
+
 	QModelIndex ModelIndex = m_pSortProxy->mapToSource(index);
+
+	CBoxedProcessPtr pProcess = m_pSbieModel->GetProcess(ModelIndex);
+	if (pProcess) {
+		emit ProcessDblClicked(pProcess->GetProcessId());
+		return;
+	}
+
 	CSandBoxPtr pBox = m_pSbieModel->GetSandBox(ModelIndex);
 
 	if (index.column() == CSbieModel::ePath) {
@@ -2374,6 +2764,10 @@ void CSbieView::OnDoubleClicked(const CSandBoxPtr &pBox)
 		return;
 	}
 
+	if (!pBox->GetDesktop().isEmpty() && theConf->GetBool("Options/QuickDesktopSwitch", true) && theGUI->GetBoxDesktop().compare(pBox->GetName(), Qt::CaseInsensitive) != 0) {
+		pBox->SwitchToDesktop();
+		return;
+	}
 
 	if (!pBox->IsEnabled())
 	{
@@ -2532,6 +2926,22 @@ void CSbieView::OnMenuContextMenu(const QPoint& point)
 		m_pCtxMkLink->setProperty("IconIndex", pAction->property("IconIndex"));
 		m_pCtxMkLink->setProperty("WorkingDir", pBoxPlus->GetFullCommand(pAction->property("WorkingDir").toString()));
 
+#ifdef PRODUCT_WINEBOXIE
+		if (m_pCtxDebug) {
+			// Wine's debugger waits on a port of this computer; a box with a network of its own has
+			// its own ports, which gdb here does not reach
+			CWineAPI::SBoxPolicy Policy = theAPI->GetBoxPolicy(pBoxPlus->GetName());
+			bool bReachable = !Policy.BlockNetwork && !Policy.FilterNetwork;
+			m_pCtxDebug->setEnabled(bReachable);
+			m_pCtxDebug->setToolTip(bReachable ? tr("Starts the program stopped, with Wine's debugger waiting for gdb or an IDE.")
+				: tr("The box has a network of its own (blocked, or with firewall rules): the port Wine's debugger waits on cannot be reached from here."));
+			m_pCtxMenu->setToolTipsVisible(true);
+			m_pCtxDebug->setData(pBoxPlus->GetFullCommand(LinkTarget));
+			m_pCtxDebug->setProperty("Name", pAction->text());
+			m_pCtxDebug->setProperty("WorkingDir", pBoxPlus->GetFullCommand(pAction->property("WorkingDir").toString()));
+		}
+#endif
+
 		m_pCtxMenu->exec(QCursor::pos());
 	}
 }
@@ -2563,6 +2973,23 @@ void CSbieView::OnMenuContextAction()
 
 		CreateShortcutEx(LinkTarget, BoxName, LinkName, Icon, IconIndex, WorkingDir);
 	}
+#ifdef PRODUCT_WINEBOXIE
+	else if (pAction == m_pCtxDebug)
+	{
+		// winedbg starts the program and waits, before its first instruction, for gdb on a port chosen here
+		int Port = CWineDebuggerDialog::FreePort();
+		if (!Port) {
+			QMessageBox::warning(this, "Wineboxie", tr("No free port was found for the debugger."));
+			return;
+		}
+		QString Command = QString("winedbg --gdb --no-start --port %1 %2").arg(Port).arg(m_pCtxDebug->data().toString());
+		SB_RESULT(quint32) Result = theGUI->RunStart(pBoxPlus->GetName(), Command, CBoxAPI::eStartDefault, m_pCtxDebug->property("WorkingDir").toString());
+		if (Result.IsError())
+			theGUI->CheckResults(QList<SB_STATUS>() << Result, this);
+		else
+			CWineDebuggerDialog::Show(pBoxPlus->GetName(), m_pCtxDebug->property("Name").toString(), Port, false);
+	}
+#endif
 }
 
 static QIcon CSbieView__GetCachedWindowsIcon(const QString& iconFile, int iconIndex, QMap<QString, QIcon>& cache)
@@ -3110,7 +3537,12 @@ void CSbieView::ShowSnapshots(const CSandBoxPtr& pBox)
 	else {
 		pSnapshotsWindow->Refresh();
 		pSnapshotsWindow->setWindowState((pSnapshotsWindow->windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+#ifdef _WIN32
 		SetForegroundWindow((HWND)pSnapshotsWindow->winId());
+#else
+		pSnapshotsWindow->activateWindow();
+		pSnapshotsWindow->raise();
+#endif
 	}
 }
 
@@ -3466,7 +3898,7 @@ void CSbieView::ClearUserUIConfig(const QMap<QString, CSandBoxPtr> AllBoxes, boo
 
 void CSbieView::SaveBoxGrouping()
 {
-	if (!theAPI->IsConnected())
+	if (!theAPI->IsConnected() || !theGUI->GetBoxDesktop().isEmpty())
 		return;
 
 	NormalizeGroups();

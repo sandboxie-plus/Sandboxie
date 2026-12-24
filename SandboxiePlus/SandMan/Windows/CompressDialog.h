@@ -15,6 +15,7 @@ public:
 	QString GetFormat();
 	int GetLevel();
 	bool MakeSolid();
+	bool OmitWineFiles();	// Wineboxie: Wine's own files left out, made again on the first start
 
 	void SetMustEncrypt();
 	bool UseEncryption();
@@ -24,4 +25,5 @@ private slots:
 
 private:
 	Ui::CompressDialog ui;
+	class QCheckBox* m_pOmitWine = NULL;
 };

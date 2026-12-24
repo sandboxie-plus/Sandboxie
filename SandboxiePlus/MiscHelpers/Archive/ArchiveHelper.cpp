@@ -1,9 +1,5 @@
 #include "stdafx.h"
 
-#ifndef WIN32
-#define INITGUID
-#endif
-
 #include "ArchiveHelper.h"
 
 #ifdef USE_7Z
@@ -144,6 +140,11 @@ QString GetPropertyName(PROPID PropID)
 
 #if 1
 #include "./7z/CPP/Windows/PropVariant.cpp"
+#ifndef _WIN32
+// No OleAut32 here: the SDK's own SysAllocString, VariantClear and the like,
+// the same ones 7z.so uses, so a BSTR made on one side is freed on the other.
+#include "./7z/CPP/Common/MyWindows.cpp"
+#endif
 #else
 #ifndef WIN32
 #include "../../7-Zip/p7zip_9.20.1/CPP/Windows/PropVariant.cpp"
@@ -159,4 +160,4 @@ QString GetPropertyName(PROPID PropID)
 #include "ArchiveOpener.cpp"
 #include "ArchiveUpdater.cpp"
 
-#endif
+#endif

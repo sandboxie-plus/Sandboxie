@@ -155,6 +155,7 @@ QString COptionsWindow::AccessTypeToName(EAccessEntry Type)
 	case eOpenCOM:			return "OpenClsid";
 	case eClosedCOM:		return "ClosedClsid";
 	case eClosedCOM_RT:		return "ClosedRT";
+	case eOpenCOM_RT:		return "OpenRT";
 	}
 	return "Unknown";
 }
@@ -278,6 +279,7 @@ QPair<COptionsWindow::EAccessType, COptionsWindow::EAccessMode> COptionsWindow::
 	case eOpenCOM:			Type = eCOM;	Mode = eOpen;	break;
 	case eClosedCOM:		Type = eCOM;	Mode = eClosed;	break;
 	case eClosedCOM_RT:		Type = eCOM;	Mode = eClosedRT; break;
+	case eOpenCOM_RT:		Type = eCOM;	Mode = eOpenRT; break;
 	}
 
 	return qMakePair(Type, Mode);
@@ -327,8 +329,9 @@ QString COptionsWindow::GetAccessModeStr(EAccessMode Mode)
 	case eNoRename:		return tr("No Rename");
 	case eClosed:		return tr("Closed");
 	case eClosedRT:		return tr("Closed RT");
+	case eOpenRT:		return tr("Open RT");
 	case eReadOnly:		return tr("Read Only");
-	case eBoxOnly:		return tr("Box Only (Write Only)");
+	case eBoxOnly:		return theAPI->GetTarget() == CBoxAPI::eTargetWindows ? tr("Box Only (Write Only)") : tr("Box Only");
 	case eIgnoreUIPI:	return tr("Ignore UIPI");
 	}
 	return tr("Unknown");
@@ -344,6 +347,7 @@ QString COptionsWindow::GetAccessModeTip(EAccessMode Mode)
 	case eNoRename:		return tr("Don't rename window classes.");
 	case eClosed:		return tr("Deny access to host location and prevent creation of sandboxed copies.");
 	case eClosedRT:		return tr("Block access to WinRT class.");
+	case eOpenRT:		return tr("Allow access to a WinRT class through an unsandboxed host process.");
 	case eReadOnly:		return tr("Allow read-only access only.");
 	case eBoxOnly:		return tr("Hide host files, folders or registry keys from sandboxed processes.");
 	case eIgnoreUIPI:	return tr("Ignore UIPI restrictions for processes.");
@@ -366,7 +370,9 @@ QString COptionsWindow::GetAccessTypeStr(EAccessType Type)
 
 void COptionsWindow::OnBrowseFile()
 {
-	QString Value = QFileDialog::getOpenFileName(this, tr("Select File"), "", tr("All Files (*.*)")).replace("/", "\\");
+	QString Value = QFileDialog::getOpenFileName(this, tr("Select File"), "", tr("All Files (*.*)"));
+	if (IsSbieTarget())
+		Value.replace("/", "\\");
 	if (Value.isEmpty())
 		return;
 
@@ -377,12 +383,14 @@ void COptionsWindow::OnBrowseFile()
 
 void COptionsWindow::OnBrowseFolder()
 {
-	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
+	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory"));
+	if (IsSbieTarget())
+		Value.replace("/", "\\");
 	if (Value.isEmpty())
 		return;
 
 	// Add a trailing backslash if it does not exist
-	if (!Value.endsWith("\\"))
+	if (IsSbieTarget() && !Value.endsWith("\\"))
 		Value.append("\\");
 
 	AddAccessEntry(eFile, eOpen, "", Value);
@@ -393,6 +401,8 @@ void COptionsWindow::OnBrowseFolder()
 QString COptionsWindow::ExpandPath(EAccessType Type, const QString& Path)
 {
 	QString sPath = Path;
+	if (!IsSbieTarget())
+		return sPath; // a path of this system, as it is written
 	if (CSandBox* pBox = qobject_cast<CSandBox*>(m_pBox.data()))
 		sPath = theAPI->Nt2DosPath(pBox->Expand(sPath));
 	if ((Type == eFile || Type == eKey) && !sPath.isEmpty()) { 
@@ -491,6 +501,7 @@ QString COptionsWindow::MakeAccessStr(EAccessType Type, EAccessMode Mode)
 		case eOpen:			return "OpenClsid";
 		case eClosed:		return "ClosedClsid";
 		case eClosedRT:		return "ClosedRT";
+		case eOpenRT:		return "OpenRT";
 		}
 		break;
 	}
@@ -557,6 +568,7 @@ void COptionsWindow::CloseAccessEdit(QTreeWidgetItem* pItem, bool bSave)
 				}
 				break;
 			case eClosedRT:
+			case eOpenRT:
 				if (isGUID) {
 					QMessageBox::critical(this, "SandboxiePlus", tr("RT interfaces must be specified by their name."));
 					return;
@@ -607,11 +619,12 @@ QList<COptionsWindow::EAccessMode> COptionsWindow::GetAccessModes(EAccessType Ty
 {
 	switch (Type)
 	{
-	case eFile:			return QList<EAccessMode>() << eNormal << eOpen << eOpen4All << eClosed << eReadOnly << eBoxOnly;
+	case eFile:			return IsSbieTarget() ? QList<EAccessMode>() << eNormal << eOpen << eOpen4All << eClosed << eReadOnly << eBoxOnly
+							: QList<EAccessMode>() << eOpen << eReadOnly << eBoxOnly << eClosed;
 	case eKey:			return QList<EAccessMode>() << eNormal << eOpen << eOpen4All << eClosed << eReadOnly << eBoxOnly;
 	case eIPC:			return QList<EAccessMode>() << eNormal << eOpen << eClosed << eReadOnly;
 	case eWnd:			return QList<EAccessMode>() << eOpen << eNoRename << eIgnoreUIPI;
-	case eCOM:			return QList<EAccessMode>() << eOpen << eClosed << eClosedRT;
+	case eCOM:			return QList<EAccessMode>() << eOpen << eClosed << eClosedRT << eOpenRT;
 	}
 	return QList<EAccessMode>();
 }
@@ -715,7 +728,7 @@ void COptionsWindow::SaveAccessList()
 		<< "NormalKeyPath" << "OpenKeyPath" << "OpenConfPath" << "ClosedKeyPath" << "ReadKeyPath" << "WriteKeyPath"
 		<< "NormalIpcPath"<< "OpenIpcPath" << "ClosedIpcPath" << "ReadIpcPath" 
 		<< "OpenWinClass" << "NoRenameWinClass"
-		<< "OpenClsid" << "ClosedClsid" << "ClosedRT";
+		<< "OpenClsid" << "ClosedClsid" << "ClosedRT" << "OpenRT";
 
 	QMap<QString, QList<QString>> AccessMap;
 

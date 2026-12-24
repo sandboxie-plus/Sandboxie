@@ -61,7 +61,12 @@ CBoxImageWindow::CBoxImageWindow(EAction Action, QWidget *parent)
 	else 
 		ui.txtPassword->setFocus();
 
+#ifdef _WIN32
 	if (m_Action == eNew || m_Action == eImport)
+#else
+	// no box images here: an import asks for the archive's password only
+	if (m_Action == eNew)
+#endif
 		ui.txtImageSize->setText(QString::number(2 * 1024 * 1024)); // suggest 2GB
 	else {
 		ui.lblImageSize->setVisible(false);
@@ -162,7 +167,11 @@ void CBoxImageWindow::CheckPassword()
 		}
 	}
 	
+#ifdef _WIN32
 	if (m_Action == eNew || m_Action == eImport) {
+#else
+	if (m_Action == eNew) {
+#endif
 		if (GetImageSize() < 128 * 1024 * 1024) { // ask for 256 mb but silently accept >= 128 mb
 			QMessageBox::critical(this, "Sandboxie-Plus", tr("The Box Disk Image must be at least 256 MB in size, 2GB are recommended."));
 			SetImageSize(256 * 1024 * 1024);

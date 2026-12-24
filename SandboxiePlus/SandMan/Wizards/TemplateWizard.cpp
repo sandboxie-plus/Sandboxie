@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../Brand.h"
 
 #include "TemplateWizard.h"
 #include "../MiscHelpers/Common/Common.h"
@@ -14,6 +15,7 @@
 CTemplateWizard::CTemplateWizard(ETemplateType Type, QWidget *parent)
     : QWizard(parent)
 {
+    BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
     setPage(Page_TemplateType, new CTemplateTypePage);
 
     setPage(Page_BrowserType, new CBrowserTypePage);
@@ -30,7 +32,7 @@ CTemplateWizard::CTemplateWizard(ETemplateType Type, QWidget *parent)
 
     setWizardStyle(ModernStyle);
     //setOption(HaveHelpButton, true);
-    setPixmap(QWizard::LogoPixmap, QPixmap(":/SandMan.png").scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     connect(this, &QWizard::helpRequested, this, &CTemplateWizard::showHelp);
 
@@ -256,7 +258,7 @@ CTemplateTypePage::CTemplateTypePage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create new Template"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -937,7 +939,7 @@ CFinishTemplatePage::CFinishTemplatePage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create Web Browser Template"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);

@@ -12,7 +12,7 @@
 #include "McpSessionWindow.h"
 #include <QTimer>
 #include "../SandMan.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../../MiscHelpers/Common/HttpServer/HttpSocket.h"
 #include <QJsonDocument>
 #include <QJsonArray>
@@ -273,13 +273,31 @@ bool CMcpServer::CheckPeer(CHttpSocket* pRequest, QString* pReason)
 		return false;
 	}
 
+#ifndef _WIN32
+	// Here a box is not something the kernel can be asked about. A program of
+	// Wine in a box is known by the list of the boxes' processes (below); any
+	// other program in an isolated box is told by where it lives: not in the
+	// file system this program is in. One whose place cannot be read - it
+	// ended, or it is not ours to look at - is refused as well.
+	const QString OurSpace = QFile::symLinkTarget("/proc/self/ns/mnt");
+	const QString PeerSpace = QFile::symLinkTarget(QString("/proc/%1/ns/mnt").arg(Pid));
+	if (OurSpace.isEmpty() || PeerSpace.isEmpty()) {
+		*pReason = tr("box membership of process %1 could not be established").arg(Pid);
+		return false;
+	}
+	if (QFileInfo(OurSpace).fileName() != QFileInfo(PeerSpace).fileName()) {
+		*pReason = tr("process %1 runs isolated from this system, as the programs of a box do").arg(Pid);
+		return false;
+	}
+#endif
+
 	QString BoxName;
 	switch (theAPI->QueryProcessBox(Pid, &BoxName))
 	{
-		case CSbieAPI::eNotBoxed:
+		case CBoxAPI::eNotBoxed:
 			return true;
 
-		case CSbieAPI::eBoxed:
+		case CBoxAPI::eBoxed:
 			*pReason = tr("process %1 is sandboxed, in box '%2'").arg(Pid).arg(BoxName);
 			return false;
 

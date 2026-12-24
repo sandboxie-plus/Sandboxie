@@ -29,4 +29,4 @@ protected:
 	QList<CArchiveIO*>		m_Files;
 };
 
-#endif
+#endif

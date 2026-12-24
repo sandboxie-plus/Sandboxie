@@ -142,8 +142,22 @@ int CArchive::Open()
 			File.Properties.insert(GetPropertyName(j), Property);
 			//TRACE(L" >> File %S: %S=%S", QS2CS(File.Properties["Path"].toString()), QS2CS(GetPropertyName(j)), QS2CS(Property.toString()));
 		}
+		// The loop above takes the count of properties for their numbers, which
+		// misses those with a higher one where a format has few: the two a caller
+		// needs to put a file back as it was are asked for by name.
+		if (!File.Properties.contains("Attrib")) {
+			NWindows::NCOM::CPropVariant attrib;
+			if (m_Archive->In->GetProperty(i, kpidAttrib, &attrib) == S_OK && attrib.vt == VT_UI4)
+				File.Properties.insert("Attrib", (qint32)attrib.ulVal);
+		}
+		if (!File.Properties.contains("MTime")) {
+			NWindows::NCOM::CPropVariant mtime;
+			if (m_Archive->In->GetProperty(i, kpidMTime, &mtime) == S_OK && mtime.vt == VT_FILETIME)
+				File.Properties.insert("MTime", *reinterpret_cast<qint64*>(&mtime.filetime));
+		}
 		m_Files.append(File);
 	}
+	m_PathIndexValid = false;
 
 	return ERR_7Z_OK; // success
 }
@@ -211,6 +225,8 @@ bool CArchive::Extract(QMap<int, QIODevice*> *FileList, bool bDelete)
 bool CArchive::Close()
 {
 	m_Files.clear();
+	m_PathIndex.clear();
+	m_PathIndexValid = true;
 	if(m_Archive)
 	{
 		delete m_Archive;
@@ -346,21 +362,40 @@ int CArchive::AddFile(QString Path)
 
 	SFile File(m_Files.isEmpty() ? 0 : m_Files.last().ArcIndex+1);
 	//File.NewData = true;
+	File.Properties.insert("Path", Path);
 	m_Files.append(File);
-	FileProperty(File.ArcIndex,"Path",Path);
+	if(m_PathIndexValid)
+		m_PathIndex.insert(PathKey(Path), File.ArcIndex);
 	return File.ArcIndex;
+}
+
+QString CArchive::PathKey(QString Path)
+{
+	Path.replace("\\","/");
+	if(Path.left(1) == "/")
+		Path.remove(0,1);
+	return Path;
+}
+
+void CArchive::IndexPaths()
+{
+	m_PathIndex.clear();
+	foreach(const SFile& File, m_Files)
+	{
+		QString Key = PathKey(File.Properties.value("Path").toString());
+		if(!m_PathIndex.contains(Key)) // the first one wins, as the scan did
+			m_PathIndex.insert(Key, File.ArcIndex);
+	}
+	m_PathIndexValid = true;
 }
 
 int CArchive::FindByPath(QString Path)
 {
+	if(!m_PathIndexValid)
+		IndexPaths();
 	if(Path.left(1) == "/")
 		Path.remove(0,1);
-	foreach(const SFile& File, m_Files)
-	{
-		if(Path.compare(File.Properties["Path"].toString().replace("\\","/")) == 0)
-			return File.ArcIndex;
-	}
-	return -1;
+	return m_PathIndex.value(Path, -1);
 }
 
 int CArchive::FindByIndex(int Index)
@@ -372,6 +407,9 @@ int CArchive::FindByIndex(int Index)
 
 int CArchive::GetIndex(int ArcIndex)
 {
+	// Files are added with ArcIndex = position; that holds until one is removed
+	if(ArcIndex >= 0 && ArcIndex < m_Files.count() && m_Files[ArcIndex].ArcIndex == ArcIndex)
+		return ArcIndex;
 	for(int Index = 0; Index < m_Files.count(); Index++)
 	{
 		const SFile& File = m_Files[Index];
@@ -385,14 +423,19 @@ void CArchive::RemoveFile(int ArcIndex)
 {
 	int Index = GetIndex(ArcIndex);
 	if(Index != -1)
+	{
 		m_Files.remove(Index);
+		m_PathIndexValid = false;
+	}
 }
 
 QString CArchive::PrepareExtraction(QString FileName, QString Path)
 {
 	// Cleanup
 	FileName.replace("\\","/");
+#ifdef _WIN32
 	FileName.remove(QRegularExpression("[:*?<>|\"]"));
+#endif
 	while(FileName.left(1) == "/")
 		FileName.remove(0,1);
 
@@ -452,6 +495,8 @@ void CArchive::FileProperty(int ArcIndex, QString Name, QVariant Value)
 	if(Index != -1)
 	{
 		m_Files[Index].Properties.insert(Name, Value);
+		if(Name == "Path")
+			m_PathIndexValid = false;
 		//m_Files[Index].NewInfo = true;
 	}
 }

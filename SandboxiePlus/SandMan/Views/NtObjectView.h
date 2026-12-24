@@ -2,7 +2,7 @@
 
 
 #include "../../MiscHelpers/Common/PanelView.h"
-#include "../../MiscHelpers/Common/TreeviewEx.h"
+#include "../../MiscHelpers/Common/TreeViewEx.h"
 #include "../Models/NtObjectModel.h"
 
 class CNtObjectView : public CPanelWidgetTmpl<QTreeViewEx>

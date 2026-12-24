@@ -33,7 +33,7 @@ public:
 	CMcpServer(QObject* parent = NULL);
 	~CMcpServer();
 
-	// Endpoint is a pipe name ("SbieMcp") or an address:port. Returns false and
+	// Endpoint is a pipe name ("SbieMcp", on Linux the name of the bridge) or an address:port. Returns false and
 	// logs if it could not listen.
 	bool			Start(const QString& Endpoint);
 	void			Stop();

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include <QStyledItemDelegate>
 #include "OptionsWindow.h"
 #include "SandMan.h"
 #include "SettingsWindow.h"
@@ -31,7 +32,17 @@ void COptionsWindow::CreateNetwork()
 
 	connect(ui.btnAddDns, SIGNAL(clicked(bool)), this, SLOT(OnAddDnsFilter()));
 	connect(ui.btnDelDns, SIGNAL(clicked(bool)), this, SLOT(OnDelDnsFilter()));
-	ui.treeDns->setItemDelegateForColumn(0, new ProgramsDelegate(this, ui.treeDns, -1, this));
+	if (IsSbieTarget())
+		ui.treeDns->setItemDelegateForColumn(0, new ProgramsDelegate(this, ui.treeDns, -1, this));
+	else {
+		// no program to choose: a line is for the box as a whole
+		class CNoEditor : public QStyledItemDelegate {
+		public:
+			CNoEditor(QObject* parent) : QStyledItemDelegate(parent) {}
+			QWidget* createEditor(QWidget*, const QStyleOptionViewItem&, const QModelIndex&) const override { return NULL; }
+		};
+		ui.treeDns->setItemDelegateForColumn(0, new CNoEditor(this));
+	}
 	connect(ui.treeDns, SIGNAL(itemChanged(QTreeWidgetItem *, int)), this, SLOT(OnDnsFilterChanged(QTreeWidgetItem *, int)));
 
 	connect(ui.btnAddProxy, SIGNAL(clicked(bool)), this, SLOT(OnAddNetProxy()));
@@ -204,8 +215,15 @@ void COptionsWindow::LoadINetAccess()
 
 	ui.cmbBlockINet->clear();
 	ui.cmbBlockINet->addItem(tr("Allow access"), 0);
+	if (!IsSbieTarget()) {
+		// the box as a whole: it is started without a network of its own to reach out with
+		ui.lblNoWfp->setVisible(true); // here it says what the rules are (OptionsPlatform.cpp)
+		ui.cmbBlockINet->addItem(tr("Block for all programs of the box"), 3);
+	}
+	else {
 	if (theGUI->IsWFPEnabled()) ui.cmbBlockINet->addItem(tr("Block using Windows Filtering Platform"), 1);
 	ui.cmbBlockINet->addItem(tr("Block by denying access to Network devices"), 2);
+	}
 
 	m_INetBlockChanged = false;
 }
@@ -213,6 +231,23 @@ void COptionsWindow::LoadINetAccess()
 void COptionsWindow::SaveINetAccess()
 {
 	int Mode = ui.cmbBlockINet->currentData().toInt();
+	if (!IsSbieTarget()) {
+		// BlockNetwork=y; a hardened box blocks unless told otherwise. What
+		// was written in Sandboxie's ways goes, or it would block on.
+		bool Hardened = m_pBox->GetBool("UseSecurityMode", false);
+		if (Mode == 3) {
+			m_pBox->SetText("BlockNetwork", "y");
+			m_pBox->DelValue("AllowNetwork");
+		}
+		else {
+			m_pBox->DelValue("BlockNetwork");
+			if (Hardened) m_pBox->SetText("AllowNetwork", "y"); else m_pBox->DelValue("AllowNetwork");
+			m_pBox->DelValue("AllowNetworkAccess", "!<InternetAccess>,n");
+			m_pBox->DelValue("ClosedFilePath", "!<InternetAccess>,InternetAccessDevices");
+		}
+		m_INetBlockChanged = false;
+		return;
+	}
 	if (Mode == 1) {
 		if (!FindEntryInSettingList("AllowNetworkAccess", "!<InternetAccess>,n"))
 			m_pBox->AppendText("AllowNetworkAccess", "!<InternetAccess>,n");
@@ -277,7 +312,14 @@ void COptionsWindow::LoadBlockINet()
 	bool holdChange = m_HoldChange;
 	m_HoldChange = true;
 
-	if (IsAccessEntrySet(eFile, "!<InternetAccess>", eClosed, "InternetAccessDevices"))
+	if (!IsSbieTarget()) {
+		bool Blocked = m_pBox->GetBool("BlockNetwork", false)
+			|| (m_pBox->GetBool("UseSecurityMode", false) && !m_pBox->GetBool("AllowNetwork", false))
+			|| IsAccessEntrySet(eFile, "!<InternetAccess>", eClosed, "InternetAccessDevices")
+			|| FindEntryInSettingList("AllowNetworkAccess", "!<InternetAccess>,n");
+		ui.cmbBlockINet->setCurrentIndex(ui.cmbBlockINet->findData(Blocked ? 3 : 0));
+	}
+	else if (IsAccessEntrySet(eFile, "!<InternetAccess>", eClosed, "InternetAccessDevices"))
 		ui.cmbBlockINet->setCurrentIndex(ui.cmbBlockINet->findData(2));
 	else if (theGUI->IsWFPEnabled() && (FindEntryInSettingList("AllowNetworkAccess", "!<InternetAccess>,n") 
 		|| (m_WFPisBlocking && !FindEntryInSettingList("AllowNetworkAccess", "y"))))
@@ -630,7 +672,7 @@ void COptionsWindow::ParseAndAddFwRule(const QString& Value, bool disabled, cons
 	//NetworkAccess=explorer.exe,Allow;Port=137,138,139,445;Address=192.168.0.1-192.168.100.255;Protocol=TCP;
 
 	QString FirstStr;
-	TArguments Tags = GetArguments(Value, L';', L'=', &FirstStr, true);
+	TArguments Tags = GetArguments(Value, u';', u'=', &FirstStr, true);
 	StrPair ProgAction = Split2(FirstStr, ",", true);
 	QString Program = ProgAction.second.isEmpty() ? "" : ProgAction.first;
 	QString Action = ProgAction.second.isEmpty() ? ProgAction.first : ProgAction.second;
@@ -647,6 +689,13 @@ void COptionsWindow::ParseAndAddFwRule(const QString& Value, bool disabled, cons
 	else if(!bAll)
 		m_Programs.insert(Program);
 	pItem->setText(0, (Not ? "NOT " : "") + Program);
+	if (!IsSbieTarget()) {
+		// Rules are for the box. One that was written for a program is
+		// shown with it, and with what becomes of it.
+		pItem->setText(0, bAll ? QString() : pItem->data(0, Qt::UserRole).toString());
+		if (!bAll)
+			pItem->setToolTip(0, tr("This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box."));
+	}
 	
 	pItem->setText(1, Action + (Template.isEmpty() ? "" : " (" + Template + ")"));
 	pItem->setData(1, Qt::UserRole, Template.isEmpty() ? (int)GetFwRuleAction(Action) : -1);
@@ -719,6 +768,12 @@ void COptionsWindow::OnNetFwItemDoubleClicked(QTreeWidgetItem* pItem, int Column
 
 	QWidget* pProgram = new QWidget();
 	pProgram->setAutoFillBackground(true);
+	if (!IsSbieTarget()) {
+		// no choice of a program: the rule is for the box. The empty field
+		// stands for "being edited", as the program's does elsewhere.
+		ui.treeNetFw->setItemWidget(pItem, 0, pProgram);
+	}
+	else {
 	QHBoxLayout* pLayout = new QHBoxLayout();
 	pLayout->setContentsMargins(0,0,0,0);
 	pLayout->setSpacing(0);
@@ -750,6 +805,7 @@ void COptionsWindow::OnNetFwItemDoubleClicked(QTreeWidgetItem* pItem, int Column
 	pLayout->addWidget(pCombo);
 
 	ui.treeNetFw->setItemWidget(pItem, 0, pProgram);
+	}
 
 	QComboBox* pMode = new QComboBox();
 	pMode->addItem(tr("Allow"), (int)eAllow);
@@ -801,8 +857,8 @@ void COptionsWindow::CloseNetFwEdit(QTreeWidgetItem* pItem, bool bSave)
 	if (bSave)
 	{
 		QHBoxLayout* pLayout = (QHBoxLayout*)pProgram->layout();
-		QToolButton* pNot = (QToolButton*)pLayout->itemAt(0)->widget();
-		QComboBox* pCombo = (QComboBox*)pLayout->itemAt(1)->widget();
+		QToolButton* pNot = pLayout ? (QToolButton*)pLayout->itemAt(0)->widget() : NULL;
+		QComboBox* pCombo = pLayout ? (QComboBox*)pLayout->itemAt(1)->widget() : NULL;
 
 		QComboBox* pAction = (QComboBox*)ui.treeNetFw->itemWidget(pItem, 1);
 
@@ -812,6 +868,13 @@ void COptionsWindow::CloseNetFwEdit(QTreeWidgetItem* pItem, bool bSave)
 
 		QComboBox* pProt = (QComboBox*)ui.treeNetFw->itemWidget(pItem, 4);
 
+		if (!pCombo) {
+			// a rule for the box: it names no program, and no longer one it was written for
+			pItem->setText(0, QString());
+			pItem->setToolTip(0, QString());
+			pItem->setData(0, Qt::UserRole, QString());
+		}
+		else {
 		QString Program = pCombo->currentText();
 		int Index = pCombo->findText(Program);
 		if (Index != -1)
@@ -819,6 +882,7 @@ void COptionsWindow::CloseNetFwEdit(QTreeWidgetItem* pItem, bool bSave)
 
 		pItem->setText(0, (pNot->isChecked() ? "NOT " : "") + pCombo->currentText());
 		pItem->setData(0, Qt::UserRole, (pNot->isChecked() ? "!" : "") + Program);
+		}
 
 		pItem->setText(1, pAction->currentText());
 		pItem->setData(1, Qt::UserRole, pAction->currentData());
@@ -845,7 +909,7 @@ void COptionsWindow::OnAddNetFwRule()
 	QTreeWidgetItem* pItem = new QTreeWidgetItem();
 			
 	pItem->setData(0, Qt::UserRole, "");
-	pItem->setText(0, tr("All Programs"));
+	pItem->setText(0, IsSbieTarget() ? tr("All Programs") : QString());
 	
 	pItem->setText(1, GetFwRuleActionStr(eBlock));
 	pItem->setData(1, Qt::UserRole, (int)eBlock);
@@ -898,6 +962,8 @@ void COptionsWindow::AddDnsFilter(const QString& Prog, const QString& Domain, co
 	pItem->setCheckState(0, disabled ? Qt::Unchecked : Qt::Checked);
 	pItem->setData(1, Qt::UserRole, Template.isEmpty() ? 0 : -1);
 	SetProgramItem(Prog, pItem, 0, (Template.isEmpty() ? "" : " (" + Template + ")"));
+	if (!IsSbieTarget()) // a line is for the box as a whole: the column is its switch and no more
+		pItem->setText(0, Prog.isEmpty() ? QString() : Prog);
 	if(Template.isEmpty())
 		pItem->setFlags(pItem->flags() | Qt::ItemIsEditable);
 	pItem->setText(1, Domain);
@@ -938,7 +1004,7 @@ void COptionsWindow::SaveDnsFilter()
 
 void COptionsWindow::OnAddDnsFilter()
 {
-	QString Domain = QInputDialog::getText(this, "Sandboxie-Plus", tr("Please enter a domain to be filtered"));
+	QString Domain = QInputDialog::getText(this, "Sandboxie-Plus", IsSbieTarget() ? tr("Please enter a domain to be filtered") : tr("The host name to block or to answer differently (* for any run of characters):")).trimmed();
 	if (Domain.isEmpty())
 		return;
 	AddDnsFilter("", Domain);
@@ -1059,6 +1125,10 @@ void COptionsWindow::OnNetProxyItemDoubleClicked(QTreeWidgetItem* pItem, int Col
 	pCombo->setCurrentIndex(Index);
 	if (Index == -1)
 		pCombo->setCurrentText(Program);
+#ifndef _WIN32
+	pCombo->setEnabled(false); // one proxy for the box as a whole: Wine's programs are not told apart
+	pCombo->setVisible(false);
+#endif
 	pLayout->addWidget(pCombo);
 	ui.treeProxy->setItemWidget(pItem, 0, pProgram);
 
@@ -1084,6 +1154,9 @@ void COptionsWindow::OnNetProxyItemDoubleClicked(QTreeWidgetItem* pItem, int Col
 	QLineEdit* pPass = new QLineEdit();
 	pPass->setMaxLength(255);
 	pPass->setText(pItem->data(5, Qt::UserRole).toString());
+#ifndef _WIN32
+	pPass->setEchoMode(QLineEdit::PasswordEchoOnEdit);
+#endif
 	ui.treeProxy->setItemWidget(pItem, 5, pPass);
 
 	QLineEdit* pBypass = new QLineEdit();
@@ -1102,6 +1175,10 @@ void COptionsWindow::LoadNetProxy()
 		ParseAndAddNetProxy(Value, true);
 
 	m_NetProxyChanged = false;
+#ifndef _WIN32
+	// one proxy for the box: a second one is not offered; the first column holds only the check box
+	ui.btnAddProxy->setEnabled(ui.treeProxy->topLevelItemCount() == 0);
+#endif
 }
 
 void COptionsWindow::ParseAndAddNetProxy(const QString& Value, bool disabled, const QString& Template)
@@ -1114,10 +1191,13 @@ void COptionsWindow::ParseAndAddNetProxy(const QString& Value, bool disabled, co
 	QString Proxy = ProgProxy.second.isEmpty() ? ProgProxy.first : ProgProxy.second;
 	QString Program = ProgProxy.second.isEmpty() ? "*" : ProgProxy.first;
 
-	TArguments Tags = GetArguments(Proxy, L';', L'=', NULL, true);
+	TArguments Tags = GetArguments(Proxy, QChar(';'), QChar('='), NULL, true);
 
 	pItem->setCheckState(0, disabled ? Qt::Unchecked : Qt::Checked);
 	SetProgramItem(Program, pItem, 0, (Template.isEmpty() ? "" : " (" + Template + ")"));
+#ifndef _WIN32
+	pItem->setText(0, Template.isEmpty() ? QString() : "(" + Template + ")");	// one proxy for all programs: the column only holds the check box
+#endif
 
 	QString IP = Tags.value("address");
 	pItem->setText(1, IP);
@@ -1137,14 +1217,20 @@ void COptionsWindow::ParseAndAddNetProxy(const QString& Value, bool disabled, co
 	pItem->setData(4, Qt::UserRole, Login);
 
 	QString Pass = Tags.value("password");
+#ifdef _WIN32 // encrypted with a key of the machine's that Sandboxie's driver keeps: elsewhere the password is as it was entered
 	if(Pass.isEmpty()) {
 		Pass = Tags.value("encryptedpw");
 		auto res = theAPI->RC4Crypt(QByteArray::fromBase64(Pass.toLatin1()));
 		if (!res.IsError())
 			Pass = QString::fromWCharArray((wchar_t*)res.GetValue().data(), res.GetValue().length() / sizeof(wchar_t));
-	}		
+	}
+#endif
 	if (Pass.length() > 255) Pass = Pass.left(255);
+#ifdef _WIN32
 	pItem->setText(5, Pass);
+#else
+	pItem->setText(5, QString(Pass.length(), QChar(0x2022)));	// kept as it is, shown as dots: here it is not encrypted in the file
+#endif
 	pItem->setData(5, Qt::UserRole, Pass);
 
 	QString Bypass = Tags.value("bypass");
@@ -1194,6 +1280,7 @@ void COptionsWindow::SaveNetProxy()
 			case eAuthDisabled:		Tags.append("Auth=No"); break;
 		}
 		if (!Login.isEmpty()) Tags.append("Login=" + Login);
+#ifdef _WIN32
 		if (!Pass.isEmpty()) {
 			auto res = theAPI->RC4Crypt(QByteArray((char*)Pass.toStdWString().c_str(), Pass.length() * sizeof(wchar_t)));
 			if(res.IsError())
@@ -1202,6 +1289,16 @@ void COptionsWindow::SaveNetProxy()
 				Tags.append("EncryptedPW=" + res.GetValue().toBase64(QByteArray::KeepTrailingEquals));
 		}
 		Tags.append("Bypass=" + Bypass);
+#else
+		if (!Pass.isEmpty()) Tags.append("Password=" + Pass);
+		if (!Bypass.isEmpty()) Tags.append("Bypass=" + Bypass);
+		// one proxy for the box as a whole: a second one that is switched on would keep the box from starting
+		Program = "*";
+		if (pItem->checkState(0) == Qt::Checked && !NetworkUseProxy.isEmpty()) {
+			QMessageBox::warning(this, "Sandboxie-Plus", tr("A box has one proxy. Entry %1 is kept, switched off.").arg(i + 1));
+			pItem->setCheckState(0, Qt::Unchecked);
+		}
+#endif
 
 		QString Entry = Tags.join(";").prepend(Program + ",");
 
@@ -1254,7 +1351,9 @@ void COptionsWindow::CloseNetProxyEdit(QTreeWidgetItem* pItem, bool bSave)
 		if (Index != -1)
 			Program = pCombo->itemData(Index, Qt::UserRole).toString();
 
+#ifdef _WIN32
 		pItem->setText(0, pCombo->currentText());
+#endif
 		pItem->setData(0, Qt::UserRole, Program);
 
 		pItem->setText(1, pIP->text());
@@ -1269,7 +1368,11 @@ void COptionsWindow::CloseNetProxyEdit(QTreeWidgetItem* pItem, bool bSave)
 		pItem->setText(4, pLogin->text());
 		pItem->setData(4, Qt::UserRole, pLogin->text());
 
+#ifdef _WIN32
 		pItem->setText(5, pPass->text());
+#else
+		pItem->setText(5, QString(pPass->text().length(), QChar(0x2022)));
+#endif
 		pItem->setData(5, Qt::UserRole, pPass->text());
 
 		pItem->setText(6, pBypass->text());
@@ -1285,9 +1388,15 @@ void COptionsWindow::CloseNetProxyEdit(QTreeWidgetItem* pItem, bool bSave)
 
 void COptionsWindow::OnAddNetProxy()
 {
+#ifndef _WIN32
+	if (ui.treeProxy->topLevelItemCount() > 0)	// one proxy for the box
+		return;
+	ui.btnAddProxy->setEnabled(false);
+#endif
 	QTreeWidgetItem* pItem = new QTreeWidgetItem();
 
 	pItem->setData(0, Qt::UserRole, "");
+#ifdef _WIN32
 	pItem->setText(0, tr("All Programs"));
 
 	pItem->setData(1, Qt::UserRole, "192.0.2.0");
@@ -1295,6 +1404,10 @@ void COptionsWindow::OnAddNetProxy()
 
 	pItem->setData(2, Qt::UserRole, "24");
 	pItem->setText(2, "24");
+#else
+	pItem->setData(1, Qt::UserRole, "");
+	pItem->setData(2, Qt::UserRole, "");
+#endif
 
 	pItem->setData(3, Qt::UserRole, (int)eAuthDisabled);
 	pItem->setText(3, GetAuthModeStr(eAuthDisabled));
@@ -1304,11 +1417,18 @@ void COptionsWindow::OnAddNetProxy()
 
 	m_NetProxyChanged = true;
 	OnOptChanged();
+#ifndef _WIN32
+	ui.treeProxy->setCurrentItem(pItem);
+	OnNetProxyItemDoubleClicked(pItem, 1);	// to be filled in: there is no address to take for one
+#endif
 }
 
 void COptionsWindow::OnDelNetProxy()
 {
 	DeleteAccessEntry(ui.treeProxy->currentItem(), 1);
+#ifndef _WIN32
+	ui.btnAddProxy->setEnabled(ui.treeProxy->topLevelItemCount() == 0);
+#endif
 
 	m_NetProxyChanged = true;
 	OnOptChanged();

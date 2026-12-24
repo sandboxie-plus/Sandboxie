@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../../version.h"
 #include "McpConnectDialog.h"
 #include "McpSession.h"
 #include "../SandMan.h"
@@ -113,7 +114,8 @@ void CMcpConnectDialog::Refresh()
 
 	if (!CMcpClientSetup::IsShimAvailable()) {
 		m_pStatus->setText(tr("SbieMcp.exe was not found next to SandMan, so this installation "
-			"cannot accept agent connections."));
+			"cannot accept agent connections.")
+			.replace("SbieMcp.exe", MY_MCP_FILE).replace("SandMan", MY_MANAGER_NAME));
 	}
 
 	OnClientChanged();

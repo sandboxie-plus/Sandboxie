@@ -1,16 +1,32 @@
 #include "stdafx.h"
 #include "PopUpWindow.h"
 #include "../Views/LogAutoScroll.h"
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <QWindow>
 #include <QElapsedTimer>
 #include <QTimer>
 #include "../MiscHelpers/Common/Common.h"
 #include "../MiscHelpers/Common/Settings.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "RecoveryWindow.h"
 
 bool CPopUpWindow__DarkMode = false;
+
+// The window kept above all others for a while, without taking the keyboard.
+#ifdef _WIN32
+static void SetTopMost(QWidget* pWidget, bool bTopMost)
+{
+	SetWindowPos((HWND)pWidget->winId(), bTopMost ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+}
+#else
+void SetWindowAbove(QWidget* pWidget, bool bAbove); // LinuxHelper.cpp
+static void SetTopMost(QWidget* pWidget, bool bTopMost)
+{
+	SetWindowAbove(pWidget, bTopMost);
+}
+#endif
 
 CPopUpWindow::CPopUpWindow(QWidget* parent) : QMainWindow(parent)
 {
@@ -51,7 +67,9 @@ CPopUpWindow::CPopUpWindow(QWidget* parent) : QMainWindow(parent)
 	m_iTopMost = 0;
 	m_EntryFlushPending = false;
 	m_FlushingPendingEntries = false;
+#ifdef _WIN32
 	SetWindowPos((HWND)this->winId(), 0, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+#endif
 	
 	m_uTimerID = startTimer(1000);
 
@@ -179,7 +197,8 @@ void CPopUpWindow::Show()
 	if (this->isVisible())
 		return;
 
-	QScreen *screen = this->windowHandle()->screen();
+	// before it was shown for the first time the window has no handle yet
+	QScreen *screen = this->windowHandle() ? this->windowHandle()->screen() : QGuiApplication::primaryScreen();
 	QRect scrRect = screen->availableGeometry();
 
 	if (!m_ResetPosition)
@@ -198,12 +217,17 @@ void CPopUpWindow::Show()
 	}
 
 	CSandMan::SafeShow(this);
+#ifndef _WIN32
+	// a window that is not on the screen cannot be told to stay above: now it is
+	if (m_iTopMost > 0)
+		SetTopMost(this, true);
+#endif
 }
 
 void CPopUpWindow::Poke()
 {
 	if (!this->isVisible() || m_iTopMost <= -5) {
-		SetWindowPos((HWND)this->winId(), HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+		SetTopMost(this, true);
 		m_iTopMost = 5;
 	}
 }
@@ -255,16 +279,16 @@ void CPopUpWindow::timerEvent(QTimerEvent* pEvent)
 		if(topMostWindow && (topMostWindow->inherits("CCheckableMessageBox") || topMostWindow->inherits("QMessageBox")))
 		{
 			m_iTopMost = 0;
-			SetWindowPos((HWND)this->winId(), HWND_NOTOPMOST , 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+			SetTopMost(this, false);
 
-			SetWindowPos((HWND)topMostWindow->winId(), HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
-			SetWindowPos((HWND)topMostWindow->winId(), HWND_NOTOPMOST , 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+			SetTopMost(topMostWindow, true);
+			SetTopMost(topMostWindow, false);
 		}
 	}
 
 	if (m_iTopMost > -5 && (--m_iTopMost == 0)) 
 	{
-		SetWindowPos((HWND)this->winId(), HWND_NOTOPMOST , 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+		SetTopMost(this, false);
 	}
 }
 
@@ -316,7 +340,7 @@ void CPopUpWindow::AddLogMessage(quint32 MsgCode, const QStringList& MsgData, qu
 		QString Message2 = tr("Do you want to allow the print spooler to write outside the sandbox for %1 (%2)?").arg(pProcess->GetProcessName()).arg(pProcess->GetProcessId());
 
 		QVariantMap Result;
-		Result["id"] = (int)CSbieAPI::ePrintSpooler;
+		Result["id"] = (int)CBoxAPI::ePrintSpooler;
 
 		CPopUpPrompt* pEntry = new CPopUpPrompt(Message2, 0, Result, pProcess, this);
 		pEntry->m_pRemember->setVisible(false);
@@ -476,6 +500,7 @@ bool CPopUpWindow::RemoveOldestPopupMessage()
 
 void CPopUpWindow::AddUserPrompt(quint32 RequestId, const QVariantMap& Data, quint32 ProcessId)
 {
+#ifdef _WIN32 // what Sandboxie's driver asks about (a large file copied in, a program kept from the internet): nothing asks here
 	CBoxedProcessPtr pProcess = theAPI->GetProcessById(ProcessId);
 	if (pProcess.isNull() || pProcess->IsTerminated())
 		return;
@@ -494,13 +519,13 @@ void CPopUpWindow::AddUserPrompt(quint32 RequestId, const QVariantMap& Data, qui
 	QString Message;
 	switch (Data["id"].toInt())
 	{
-	case CSbieAPI::eFileMigration:
+	case CBoxAPI::eFileMigration:
 		Message = tr("Do you want to allow %4 (%5) to copy a %1 large file into sandbox: %2?\nFile name: %3")
 			.arg(FormatSize(Data["fileSize"].toULongLong())).arg(CSandMan::GetBoxDisplayName(pProcess->GetBoxName()))
 			.arg(Data["fileName"].toString())
 			.arg(pProcess->GetProcessName()).arg(pProcess->GetProcessId());
 		break;
-	case CSbieAPI::eInetBlockade:
+	case CBoxAPI::eInetBlockade:
 		Message = tr("Do you want to allow %1 (%2) access to the internet?\nFull path: %3")
 			.arg(pProcess->GetProcessName()).arg(pProcess->GetProcessId())
 			.arg(pProcess->GetFileName());
@@ -510,13 +535,14 @@ void CPopUpWindow::AddUserPrompt(quint32 RequestId, const QVariantMap& Data, qui
 	CPopUpPrompt* pEntry = new CPopUpPrompt(Message, RequestId, Result, pProcess, this);
 	switch (pEntry->m_Result["id"].toInt())
 	{
-		case CSbieAPI::eInetBlockade: 
+		case CBoxAPI::eInetBlockade: 
 			pEntry->AddAddToList();
 			pEntry->m_pRemember->setChecked(true); 
 			break;
 	}
 	connect(pEntry, SIGNAL(PromptResult(int)), this, SLOT(OnPromptResult(int)));
 	AddEntry(pEntry);
+#endif
 }
 
 void CPopUpWindow::OnPromptResult(int retval)
@@ -531,14 +557,15 @@ void CPopUpWindow::OnPromptResult(int retval)
 
 void CPopUpWindow::SendPromptResult(CPopUpPrompt* pEntry, int retval)
 {
+#ifdef _WIN32 // the answers to the driver's questions, see AddUserPrompt
 	if (retval == 1) 
 	{
 		switch (pEntry->m_Result["id"].toInt())
 		{
-			case CSbieAPI::ePrintSpooler: 
+			case CBoxAPI::ePrintSpooler: 
 				theAPI->SetProcessExemption(pEntry->m_pProcess->GetProcessId(), 'splr', true); 
 				break;
-			case CSbieAPI::eInetBlockade: 
+			case CBoxAPI::eInetBlockade: 
 				if (pEntry->m_bAddToList)
 					pEntry->m_pProcess.objectCast<CSbieProcess>()->SetInternetAccess(true);
 				theAPI->SetProcessExemption(pEntry->m_pProcess->GetProcessId(), 'inet', true);
@@ -554,6 +581,7 @@ void CPopUpWindow::SendPromptResult(CPopUpPrompt* pEntry, int retval)
 
 	if (pEntry->m_pRemember->isChecked())
 		pEntry->m_pProcess.objectCast<CSbieProcess>()->SetRememberedAction(pEntry->m_Result["id"].toInt(), retval);
+#endif
 }
 
 void CPopUpWindow::AddFileToRecover(const QString& FilePath, QString BoxPath, const CSandBoxPtr& pBox, quint32 ProcessId)
@@ -563,8 +591,15 @@ void CPopUpWindow::AddFileToRecover(const QString& FilePath, QString BoxPath, co
 
 	CBoxedProcessPtr pProcess = theAPI->GetProcessById(ProcessId);
 
+#ifndef _WIN32
+	// which program wrote a file is not known here: nothing is said about it then
+	QString Message = pProcess.isNull() ? tr("%1 is eligible for quick recovery from %2.")
+		.arg(FilePath.mid(FilePath.lastIndexOf("/") + 1)).arg(CSandMan::GetBoxDisplayName(pBox)) :
+	  tr("%1 is eligible for quick recovery from %2.\nThe file was written by: %3")
+#else
 	QString Message = tr("%1 is eligible for quick recovery from %2.\nThe file was written by: %3")
-		.arg(FilePath.mid(FilePath.lastIndexOf("\\") + 1)).arg(CSandMan::GetBoxDisplayName(pBox))
+#endif
+		.arg(FilePath.mid(qMax(FilePath.lastIndexOf("\\"), FilePath.lastIndexOf("/")) + 1)).arg(CSandMan::GetBoxDisplayName(pBox))
 		.arg(pProcess.isNull() ? tr("an UNKNOWN process.") : tr("%1 (%2)").arg(pProcess->GetProcessName()).arg(pProcess->GetProcessId()));
 
 	if (BoxPath.isEmpty()) // legacy case, no BoxName, no support for driver serial numbers
@@ -707,6 +742,27 @@ void CPopUpWindow::OnDismissProgress(bool bHide)
 
 	RemoveEntry(pEntry);
 }
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+void CPopUpWindow::ShowDiagPrompt(const CSandBoxPtr& pBox)
+{
+	QString Message = tr("%1 recorded %2 relevant diagnostic events.\nThis data can help improving sandboxie and aid in its developement.")
+		.arg(pBox->GetName()).arg(pBox.objectCast<CSandBoxPlus>()->GetDiagEvents().count());
+
+	for (int i = 0; i < ui.table->rowCount(); i++)
+	{
+		CPopUpDiagPrompt* pCurEntry = qobject_cast<CPopUpDiagPrompt*>(ui.table->cellWidget(i, 0));
+		if (pCurEntry && pCurEntry->m_pBox == pBox) {
+			pCurEntry->m_pLabel->setText(Message);
+			return;
+		}
+	}
+
+	CPopUpDiagPrompt* pEntry = new CPopUpDiagPrompt(Message, pBox, this);
+	QObject::connect(pEntry, SIGNAL(Dismiss()), this, SLOT(OnDismissMessage()));
+	AddEntry(pEntry);
+}
+#endif
 
 void CPopUpWindow::OnCopy()
 {

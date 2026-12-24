@@ -22,15 +22,17 @@
 
 #include "qsbieapi_global.h"
 
-#include "SbieStatus.h"
+// The box, the process, the ini section and the interface this class implements
+#include "../QBoxAPI/BoxAPI.h"
 
-#include "SbieTrace.h"
+//
+// CSbieAPI - Sandboxie's driver and service behind CBoxAPI.
+//
+// What is the same for every backend - the lists of boxes and processes, the
+// signals, the enums - is inherited from CBoxAPI.
+//
 
-#include "./Sandboxie/SandBox.h"
-#include "./Sandboxie/BoxedProcess.h"
-
-
-class QSBIEAPI_EXPORT CSbieAPI : public QThread
+class QSBIEAPI_EXPORT CSbieAPI : public CBoxAPI
 {
 	Q_OBJECT
 protected:
@@ -56,43 +58,26 @@ public:
 	static bool				IsSbieCtrlRunning();
 	static bool				TerminateSbieCtrl();
 
-	virtual SB_STATUS		Connect(bool takeOver, bool withQueue);
-	virtual SB_STATUS		Disconnect();
-	virtual bool			IsConnected() const;
+	virtual SB_STATUS		Connect(bool takeOver, bool withQueue) override;
+	virtual SB_STATUS		Disconnect() override;
+	virtual bool			IsConnected() const override;
 	static  bool			IsWow64();
 
-	virtual QString			GetVersion();
+	virtual QString			GetVersion() override;
 
 	virtual SB_STATUS		TakeOver();
-	virtual SB_STATUS		WatchIni(bool bEnable = true, bool bReLoad = true);
 
-	virtual QString			GetSbiePath() const { return m_SbiePath; }
-	virtual QString			GetIniPath() const { return m_IniPath; }
-
-	virtual QString			ResolveAbsolutePath(const QString& Path);
+	virtual QString			ResolveAbsolutePath(const QString& Path) override;
 
 	virtual void			UpdateDriveLetters();
-	virtual QString			Nt2DosPath(QString NtPath, bool* pOk = NULL) const;
+	virtual QString			Nt2DosPath(QString NtPath, bool* pOk = NULL) const override;
 	static quint32			GetVolumeSN(const wchar_t* path, std::wstring* pLabel = NULL);
 
-	virtual SB_STATUS		ReloadBoxes(bool bForceUpdate = false);
-	static  SB_STATUS		ValidateName(const QString& BoxName);
-	virtual QString			MkNewName(QString Name);
-	virtual SB_STATUS		CreateBox(const QString& BoxName, bool bReLoad = true);
+	virtual SB_STATUS		UpdateProcesses(int iKeep, bool bAllSessions) override;
+	virtual bool			IsProcessListInitialized() const override;
 
-	virtual SB_STATUS		UpdateProcesses(int iKeep, bool bAllSessions);
-	bool					IsProcessListInitialized() const;
-
-	// m_SandBoxes and m_BoxedProxesses are only modified on the UI thread, under m_BoxesLock;
-	// other threads (e.g. the CBoxBorder thread) must only access them through these getters
-	virtual QMap<QString, CSandBoxPtr> GetAllBoxes() { QReadLocker Lock(&m_BoxesLock); return m_SandBoxes; }
-	virtual QMap<quint32, CBoxedProcessPtr> GetAllProcesses() { QReadLocker Lock(&m_BoxesLock); return m_BoxedProxesses; }
-
-	virtual CSandBoxPtr		GetBoxByProcessId(quint32 ProcessId) const;
-	virtual CSandBoxPtr		GetBoxByName(const QString &BoxName) const { QReadLocker Lock(&m_BoxesLock); return m_SandBoxes.value(BoxName.toLower()); }
-	virtual CBoxedProcessPtr GetProcessById(quint32 ProcessId) const;
-
-	virtual SB_STATUS		TerminateAll(bool bNoExceptions = false);
+	using CBoxAPI::TerminateAll;
+	using CBoxAPI::GetIniPath;
 
 	virtual SB_STATUS		SetProcessExemption(quint32 process_id, quint32 action_id, bool NewState);
 	virtual bool			GetProcessExemption(quint32 process_id, quint32 action_id);
@@ -118,222 +103,169 @@ public:
 	static QString			GetBoxedPath(const SBoxPathContext& Context, const QString& Path, const QString& Snapshot = QString());
 	static QString			GetRealPath(const SBoxPathContext& Context, const QString& Path);
 
-	virtual QString			GetBoxedPath(const QString& BoxName, const QString& Path);
-	virtual QString			GetBoxedPath(CSandBox* pBox, const QString& Path, const QString& Snapshot = QString());
-	virtual QString			GetRealPath(CSandBox* pBox, const QString& Path);
+	using CBoxAPI::GetBoxedPath;
+	virtual QString			GetBoxedPath(CSandBox* pBox, const QString& Path, const QString& Snapshot = QString()) override;
+	virtual QString			GetRealPath(CSandBox* pBox, const QString& Path) override;
+
+	// What a box hands on to its API object, in Sandboxie/SandBox.cpp
+	virtual void			BoxInitConfig(CSandBox* pBox) override;
+	virtual void			BoxUpdateDetails(CSandBox* pBox) override;
+	virtual void			BoxOpenBox(CSandBox* pBox) override;
+	virtual SB_PROGRESS		BoxCleanBoxFolders(CSandBox* pBox, const QStringList& BoxFolders) override;
+	virtual bool			BoxIsInitialized(CSandBox* pBox) override;
+	virtual bool			BoxHasSnapshots(CSandBox* pBox) override;
+	virtual QMap<QString, SBoxSnapshot> BoxGetSnapshots(CSandBox* pBox, QString* pCurrent, QString* pDefault) override;
+	// The same by path, for workers which must not touch the box
+	static QMap<QString, SBoxSnapshot> GetSnapshots(const QString& FileRoot, QString* pCurrent, QString* pDefault = NULL);
+	virtual void			BoxSetDefaultSnapshot(CSandBox* pBox, QString Default) override;
+	virtual QString			BoxGetDefaultSnapshot(CSandBox* pBox, QString* pCurrent) override;
+	virtual SB_PROGRESS		BoxTakeSnapshot(CSandBox* pBox, const QString& Name) override;
+	virtual SB_PROGRESS		BoxRemoveSnapshot(CSandBox* pBox, const QString& ID) override;
+	virtual SB_PROGRESS		BoxSelectSnapshot(CSandBox* pBox, const QString& ID) override;
+	virtual SB_STATUS		BoxSetSnapshotInfo(CSandBox* pBox, const QString& ID, const QString& Name, const QString& Description) override;
+	virtual void			BoxCommitIniChanges(CSandBox* pBox) override;
+	virtual SB_STATUS		BoxSbieIniSet(CSandBox* pBox, const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode, bool bRefresh) override;
+	virtual QString			BoxSbieIniGetEx(CSandBox* pBox, const QString& Section, const QString& Setting) override;
+
+	virtual QSharedPointer<CBoxedProcessHandle> OpenProcessHandle(quint32 ProcessId) override;
+	virtual void			ResolveSymbolAsync(quint32 ProcessId, quint64 Address, QObject* receiver, const char* member) override;
 
 	// Config
-	virtual SB_STATUS		ReloadConfig(bool ReconfigureDrv = false);
-	virtual SB_STATUS		ReloadCert();
-	virtual void			CommitIniChanges();
-	virtual QString			SbieIniGet(const QString& Section, const QString& Setting, quint32 Index = 0, qint32* ErrCode = NULL, quint32* pType = NULL);
-	virtual QString			SbieIniGet2(const QString& Section, const QString& Setting, quint32 Index = 0, bool bWithGlobal = false, bool bNoExpand = true, bool withTemplates = false);
-	virtual QString			SbieIniGetEx(const QString& Section, const QString& Setting);
-	virtual SB_STATUS		SbieIniSet(const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode = CSbieIni::eIniUpdate, bool bRefresh = true);
-	virtual SB_STATUS		SbieIniSetDrv(const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode = CSbieIni::eIniUpdate);
-	virtual bool			IsBox(const QString& BoxName, bool& bIsEnabled);
-	virtual QSharedPointer<CSbieIni> GetGlobalSettings() const { return m_pGlobalSection; }
-	virtual QSharedPointer<CSbieIni> GetUserSettings() const { return m_pUserSection; }
-	virtual QString			GetCurrentUserName() const { return m_UserName; }
-	virtual QString			GetCurrentUserSid() const { return m_UserSid; }
-	virtual bool			IsConfigLocked();
-	virtual SB_STATUS		UnlockConfig(const QString& Password);
-	virtual SB_STATUS		LockConfig(const QString& NewPassword);
-	virtual void			ClearPassword();
+	virtual SB_STATUS		ReloadConfig(bool ReconfigureDrv = false) override;
+	virtual SB_STATUS		ReloadCert() override;
+	virtual QString			SbieIniGet(const QString& Section, const QString& Setting, quint32 Index = 0, qint32* ErrCode = NULL, quint32* pType = NULL) override;
+	virtual QString			SbieIniGetEx(const QString& Section, const QString& Setting) override;
+	virtual SB_STATUS		SbieIniSet(const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode = CSbieIni::eIniUpdate, bool bRefresh = true) override;
+	virtual SB_STATUS		SbieIniSetDrv(const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode = CSbieIni::eIniUpdate) override;
+	virtual bool			IsBox(const QString& BoxName, bool& bIsEnabled) override;
+	virtual bool			IsConfigLocked() override;
+	virtual SB_STATUS		UnlockConfig(const QString& Password) override;
+	virtual SB_STATUS		LockConfig(const QString& NewPassword) override;
+	virtual void			ClearPassword() override;
 
 	virtual SB_RESULT(QByteArray) RC4Crypt(const QByteArray& Data);
 
-	virtual bool			GetDriverInfo(quint32 InfoClass, void* pBuffer, size_t Size);
+	//virtual bool			SvcTest();
 
-	enum EFeatureFlags
-	{
-		eSbieFeatureWFP			= 0x00000001,
-		eSbieFeatureObCB		= 0x00000002,
-		eSbieFeaturePMod		= 0x00000004,
-		eSbieFeatureAppC		= 0x00000008,
-		eSbieFeatureSbiL		= 0x00000010,
+	virtual bool			GetDriverInfo(quint32 InfoClass, void* pBuffer, size_t Size) override;
 
-		eSbieFeatureARM64		= 0x40000000,
-		eSbieFeatureCert		= 0x80000000
-	};
-
-	virtual quint32			GetFeatureFlags();
-	virtual QString			GetFeatureStr();
+	virtual quint32			GetFeatureFlags() override;
+	virtual QString			GetFeatureStr() override;
 	virtual int				IsDyndataActive();
 
-	virtual bool			HasProcesses(const QString& BoxName);
+	virtual bool			HasProcesses(const QString& BoxName) override;
 
 	// Forced Processes
-	virtual SB_STATUS		DisableForceProcess(bool Set, int Seconds = 0);
-	virtual bool			AreForceProcessDisabled();
+	virtual SB_STATUS		DisableForceProcess(bool Set, int Seconds = 0) override;
+	virtual bool			AreForceProcessDisabled() override;
 
 	// Mount Manager
-	virtual SB_STATUS		ImBoxCreate(CSandBox* pBox, quint64 uSizeKb, const QString& Password = QString());
-	virtual SB_STATUS		ImBoxMount(CSandBox* pBox, const QString& Password = QString(), int iProtect = 0, bool bAutoUnmount = false);
-	virtual SB_STATUS		ImBoxUnmount(CSandBox* pBox);
+	virtual SB_STATUS		ImBoxCreate(CSandBox* pBox, quint64 uSizeKb, const QString& Password = QString()) override;
+	virtual SB_STATUS		ImBoxMount(CSandBox* pBox, const QString& Password = QString(), int iProtect = 0, bool bAutoUnmount = false) override;
+	virtual SB_STATUS		ImBoxUnmount(CSandBox* pBox) override;
 	virtual SB_RESULT(QStringList) ImBoxEnum();
 	virtual SB_RESULT(QVariantMap) ImBoxQuery(const QString& Root = QString());
 	//virtual SB_STATUS		ImBoxUpdate(  // todo
 	virtual SB_STATUS		ExecImDisk(const QString& ImageFile, const QString& Password, const QString& Command, bool bWrite, QByteArray* pBuffer, quint16 uId);
 
+	// Desktop Manager
+	virtual SB_RESULT(TDesktopMap) EnumBoxDesktops();
+	virtual SB_STATUS		SwitchToDesktop(const QString& Desktop) override;
+	static QString			GetCurrentDesktopName();
+	static bool				IsCurrentDesktopActive();
+	static QString			GetNameFromDesktopName(const QString& Desktop);
 
 	// Monitor
-	virtual SB_STATUS		EnableMonitor(bool Enable);
-	virtual bool			IsMonitoring();
+	virtual SB_STATUS		EnableMonitor(bool Enable) override;
+	virtual bool			IsMonitoring() override;
 
-	virtual const QVector<CTraceEntryPtr>& GetTrace();
-	virtual int				GetTraceCount() const { return m_TraceList.count(); }
-	virtual void			ClearTrace() { m_TraceList.clear(); QMutexLocker Lock(&m_TraceMutex); m_TraceCache.clear(); }
+	virtual const QVector<CTraceEntryPtr>& GetTrace() override;
 
 	// Other
-	virtual quint64			QueryProcessInfo(quint32 ProcessId, quint32 InfoClass = 0);
+	virtual quint64			QueryProcessInfo(quint32 ProcessId, quint32 InfoClass = 0) override;
 
-	enum EBoxedState
-	{
-		eBoxedUnknown = 0,	// the query itself failed - refuse, do not interpret
-		eNotBoxed,			// driver holds no live sandboxed process with this PID
-		eBoxed,				// sandboxed; pBoxName receives the box name
-	};
-	virtual EBoxedState		QueryProcessBox(quint32 ProcessId, QString* pBoxName = NULL, quint32* pSessionId = NULL) const;
+	// Driver-authoritative box membership for an arbitrary PID - no cache.
+	//
+	// Three outcomes, deliberately not two: the driver answers STATUS_INVALID_CID
+	// for a PID it has no live sandboxed process for, which is indistinguishable
+	// from a failed query unless they are reported separately. A caller gating
+	// access must refuse on anything that is not eNotBoxed, so that a broken
+	// query fails closed instead of reading as "not sandboxed".
+	virtual EBoxedState		QueryProcessBox(quint32 ProcessId, QString* pBoxName = NULL, quint32* pSessionId = NULL) const override;
 
-	virtual QString			GetSbieMsgStr(quint32 code, quint32 Lang = 1033);
+	virtual QString			GetSbieMsgStr(quint32 code, quint32 Lang = 1033) override;
 
-	enum EStartFlags
-	{
-		eStartDefault = 0,
-		eStartElevated = 1,
-		eStartFCP = 2
-	};
+	virtual SB_RESULT(quint32) RunStart(const QString& BoxName, const QString& Command, EStartFlags Flags = eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL) override;
+	virtual QString			GetStartPath() const override;
 
-	virtual SB_RESULT(quint32) RunStart(const QString& BoxName, const QString& Command, EStartFlags Flags = eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL);
-	virtual QString			GetStartPath() const;
+	virtual quint32			GetSessionID() const override;
 
-	virtual quint32			GetSessionID() const;
-
-	virtual SB_STATUS		SetSecureParam(const QString& Name, const void* data, size_t size);
-	virtual SB_STATUS		GetSecureParam(const QString& Name, void* data, size_t size, quint32* size_out = NULL, bool bVerify = false);
+	virtual SB_STATUS		SetSecureParam(const QString& Name, const void* data, size_t size) override;
+	virtual SB_STATUS		GetSecureParam(const QString& Name, void* data, size_t size, quint32* size_out = NULL, bool bVerify = false) override;
 
 	virtual bool			TestSignature(const QByteArray& Data, const QByteArray& Signature);
 
-	virtual SB_STATUS		SetDatFile(const QString& FileName, const QByteArray& Data);
+	virtual SB_STATUS		SetDatFile(const QString& FileName, const QByteArray& Data) override;
 	//virtual SB_RESULT(QByteArray) GetDatFile(const QString& FileName);
-
-
-	enum ESbieQueuedRequests
-	{
-		ePrintSpooler = -1,
-		eInvalidQueuedRequests = 0,
-		eFileMigration = 1,
-		eInetBlockade = 2,
-	};
 
 	void					LoadEventLog();
 
 	virtual SB_RESULT(int)	RunUpdateUtility(const QStringList& Params, quint32 Elevate = 0, bool Wait = false);
 
-	struct SWndInfo {
-		QString Title;
-		QList<quint32> hWnds;
-	};
-
-	virtual void			UpdateWindowMap();
-
-	virtual QString			GetProcessTitle(quint32 pid) { return m_WindowMap.value(pid).Title; }
-	virtual QList<quint32>	GetProcessWindows(quint32 pid) { return m_WindowMap.value(pid).hWnds; }
-	virtual QMap<quint32, SWndInfo> GetWindowMap() const { return m_WindowMap; }
+	virtual void			UpdateWindowMap() override;
 
 public slots:
 	virtual void			SendQueueRpl(quint32 RequestId, const QVariantMap& Result);
 
-signals:
-	void					StatusChanged();
-	void					ConfigReloaded();
-	//void					LogMessage(const QString& Message, bool bNotify = true);
-	void					LogSbieMessage(quint32 MsgCode, const QStringList& MsgData, quint32 ProcessId);
-	void					ProcessBoxed(quint32 ProcessId, const QString& Path, const QString& Box, quint32 ParentId, const QString& CmdLine);
-	void					FileToRecover(const QString& BoxName, const QString& FilePath, const QString& BoxPath, quint32 ProcessId);
-
-	void					BoxAdded(const CSandBoxPtr& pBox);
-	void					BoxOpened(const CSandBoxPtr& pBox);
-	void					BoxClosed(const CSandBoxPtr& pBox);
-	void					BoxRemoved(const CSandBoxPtr& pBox);
-
-	void					NotAuthorized(bool bLoginRequired, bool &bRetry);
-	void					QueuedRequest(quint32 ClientPid, quint32 ClientTid, quint32 RequestId, const QVariantMap& Data);
+#ifdef SANDBOXIE_DESKTOP
+	// flags: bit0 = compress (GUI_PRINT_FLAG_COMPRESS), bit1 = shared memory (GUI_PRINT_FLAG_SHAREDMEM)
+	virtual QByteArray		PrintDesktop(const QString& BoxName, quint32 width = -1, quint32 height = -1, quint32 flags = 0x2);
+	virtual QByteArray		PrintWindowById(const QString& BoxName, quint64 hwnd, quint32 flags = 0x2, quint32 bgColor = 0);
+	virtual bool			WindowCommand(const QString& BoxName, quint64 hwnd, quint32 flags, qint32 x = 0, qint32 y = 0, qint32 w = 0, qint32 h = 0);
+	virtual bool			DesktopAction(const QString& BoxName, quint32 msg, quint64 wParam, quint64 lParam);
+#endif
 
 protected slots:
-	virtual void			OnIniChanged(const QString &path);
-	virtual void			OnReloadConfig();
-	virtual CBoxedProcessPtr OnProcessBoxed(quint32 ProcessId, const QString& Path, const QString& Box, quint32 ParentId, const QString& CmdLine);
+	virtual void			OnReloadConfig() override;
+	virtual CBoxedProcessPtr OnProcessBoxed(quint32 ProcessId, const QString& Path, const QString& Box, quint32 ParentId, const QString& CmdLine) override;
 
 protected:
-	friend class CSandBox;
-	friend class CBoxedProcess;
-
 	virtual SB_STATUS		ReloadConf(quint32 flags, quint32 SessionId = -1);
 
-	virtual CSandBox*		NewSandBox(const QString& BoxName, class CSbieAPI* pAPI);
-	virtual CBoxedProcess*	NewBoxedProcess(quint32 ProcessId, class CSandBox* pBox);
-
 	virtual QString			GetSbieHome() const;
-	virtual QString			GetIniPath(bool* IsHome) const;
+	virtual QString			GetIniPath(bool* IsHome) const override;
 	virtual QString			GetUserSection(QString* pUserName = NULL, bool* pIsAdmin = NULL) const;
 
 	virtual bool			GetQueueReq();
 	virtual bool			GetLog();
 	virtual bool			GetMonitor();
 
-	virtual SB_STATUS		TerminateAll(const QString& BoxName);
-	virtual SB_STATUS		Terminate(quint32 ProcessId);
+	virtual SB_STATUS		TerminateAll(const QString& BoxName) override;
+	virtual SB_STATUS		Terminate(quint32 ProcessId) override;
 
-	virtual SB_STATUS		SetSuspendedAll(const QString& BoxName, bool bSuspended);
-	virtual SB_STATUS		SetSuspended(quint32 ProcessId, bool bSuspended);
+	virtual SB_STATUS		SetSuspendedAll(const QString& BoxName, bool bSuspended) override;
+	virtual SB_STATUS		SetSuspended(quint32 ProcessId, bool bSuspended) override;
 
-	virtual SB_STATUS		RunSandboxed(const QString& BoxName, const QString& Command, QString WrkDir = QString(), quint32 Flags = 0);
+	virtual SB_STATUS		RunSandboxed(const QString& BoxName, const QString& Command, QString WrkDir = QString(), quint32 Flags = 0) override;
 
-	virtual SB_STATUS		UpdateBoxPaths(CSandBox* pSandBox);
-	virtual SB_STATUS		UpdateProcessInfo(const CBoxedProcessPtr& pProcess);
+	virtual SB_STATUS		UpdateBoxPaths(CSandBox* pSandBox) override;
+	virtual SB_STATUS		UpdateProcessInfo(const CBoxedProcessPtr& pProcess) override;
 
-	virtual SB_STATUS		GetProcessInfo(quint32 ProcessId, quint32* pParentId = NULL, quint32* pInfo = NULL, bool* pSuspended = NULL, QString* pImagePath = NULL, QString* pCommandLine = NULL, QString* pWorkingDir = NULL);
+	virtual SB_STATUS		GetProcessInfo(quint32 ProcessId, quint32* pParentId = NULL, quint32* pInfo = NULL, bool* pSuspended = NULL, QString* pImagePath = NULL, QString* pCommandLine = NULL, QString* pWorkingDir = NULL) override;
 
 	virtual void			GetUserPaths();
 
 	virtual QString			GetDeviceMap();
 	virtual QByteArray		MakeEnvironment(bool AddDeviceMap);
 
-	virtual void			run();
+	virtual SB_STATUS		StartQueue(const wchar_t* QueueName) const;
+	virtual SB_STATUS		SendQueueReq(const wchar_t* QueueName, void* DataPtr, quint32 DataLen, quint32* pRequestId, void** pEventHandle) const;
+	virtual SB_STATUS		GetQueueRpl(const wchar_t* QueueName, quint32 RequestId, void** pDataPtr, quint32* pDataLen) const;
 
-	QMap<QString, CSandBoxPtr> m_SandBoxes;
-	QMap<quint32, CBoxedProcessPtr> m_BoxedProxesses;
-	mutable QReadWriteLock	m_BoxesLock; // guards modifications of m_SandBoxes and m_BoxedProxesses
-
-	QMap<quint32, SWndInfo> m_WindowMap;
-
-	mutable QMutex			m_TraceMutex;
-	QVector<CTraceEntryPtr>	m_TraceCache;
-	QVector<CTraceEntryPtr>	m_TraceList;
+	virtual void			run() override;
 
 	mutable QReadWriteLock	m_DriveLettersMutex;
 	QMap<QString, SDrive>	m_DriveLetters;
-
-	QString					m_SbiePath;
-	QString					m_IniPath;
-	QFileSystemWatcher		m_IniWatcher;
-	bool					m_IniReLoad;
-	bool					m_bReloadPending;
-	bool					m_bBoxesDirty;
-
-	bool					m_bWithQueue;
-	bool					m_bTerminate;
-
-	QSharedPointer<CSbieIni>m_pGlobalSection;
-	QSharedPointer<CSbieIni>m_pUserSection;
-	QString					m_UserName;
-	QString					m_UserSid;
-
-	QString					m_ProgramDataDir;
-	QString					m_PublicDir;
-	QString					m_UserDir;
 
 public:
 	
@@ -371,6 +303,10 @@ private:
 	mutable QWaitCondition	m_ThreadWait;
 
 	SB_STATUS CallServer(void* req, SScopedVoid* prpl) const;
+#ifdef SANDBOXIE_DESKTOP
+	SB_STATUS CallGuiProxy(void* req, size_t req_len, SScopedVoid* prpl) const;
+	QByteArray DecodeFrameReply(void* rplData, int rplSize);
+#endif
 	SB_STATUS SbieIniSet(void *RequestBuf, void *pPasswordWithinRequestBuf, const QString& SectionName, const QString& SettingName);
 	struct SSbieAPI* m;
 };

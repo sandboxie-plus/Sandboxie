@@ -5,9 +5,9 @@
 #include <QMutex>
 #include <QStringList>
 
-#include "../mischelpers_global.h"
+#include "../corehelpers_global.h"
 
-class MISCHELPERS_EXPORT CSettings: public QObject
+class COREHELPERS_EXPORT CSettings: public QObject
 {
 	Q_OBJECT
 
@@ -25,12 +25,16 @@ public:
 		const char* Ref;
 	};
 
+	// The members were named _Bool/_Int/_UInt/_UInt64. _Bool is a reserved
+	// keyword (C's boolean type, which GCC also recognises in C++), so the
+	// declaration parsed as two types. The v-prefix keeps them distinct from
+	// anything the standard library claims.
 	union SCacheVal
 	{
-        bool	_Bool;
-        qint32	_Int;
-        quint32	_UInt;
-        quint64	_UInt64;
+        bool	vBool;
+        qint32	vInt;
+        quint32	vUInt;
+        quint64	vUInt64;
 	};
 
 	struct SSetting
@@ -98,6 +102,35 @@ public:
 	};
 
 	CSettings(const QString& AppDir, const QString& AppName, const QString& GroupName = QString(), QMap<QString, SSetting> DefaultValues = QMap<QString, SSetting>(), QObject* qObject = NULL);
+
+	//
+	// Settings in a directory named outright, with no searching.
+	//
+	// For a program that has nowhere else to keep them: a system service has no
+	// home directory - systemd sets no HOME at all - and the usual search then
+	// lands on "/.config", a directory at the root of the filesystem that
+	// nothing else will ever look in. A daemon knows where its own state
+	// belongs; this lets it say so.
+	//
+	//
+	// The tag is not decoration, and this overload must never take a bool again.
+	//
+	// It used to, and a bool is what a string literal binds to in preference to
+	// a QString: "Xanasoft" is a const char*, and const char* -> bool is a
+	// standard conversion while const char* -> QString is a user-defined one,
+	// which loses. So every three-string call in this program - the viewer's,
+	// the console's, the daemon's - silently resolved to *this* constructor with
+	// bExplicit = true, and every one of them kept its settings in the directory
+	// the program was started from instead of the user's own. It looked like an
+	// elevation bug because writing next to the executable is what only an
+	// administrator may do; unelevated the same call landed in the VirtualStore.
+	//
+	// A const char* does not convert to an enumeration, so the two constructors
+	// can no longer be confused.
+	//
+	enum EExplicitDir { eExplicitDir };
+
+	CSettings(const QString& ConfigDir, const QString& AppName, EExplicitDir, QObject* qObject = NULL);
 	virtual ~CSettings();
 
 	void				DelValue(const QString& key);
@@ -113,12 +146,12 @@ public:
 		QMutexLocker Locker(&m_Mutex); \
 		QMap<SStrRef, SCacheVal>::Iterator I =  m_ValueCache.find(key); \
 		if(I != m_ValueCache.end()) \
-            return I.value()._##y; \
+            return I.value().v##y; \
 		Locker.unlock(); \
 		x val = GetValue(key, def).to##z(); \
 		Locker.relock(); \
 		SCacheVal entry; \
-        entry._##y = val; \
+        entry.v##y = val; \
 		m_ValueCache.insert(key, entry); \
 		return val; \
 	}
@@ -137,6 +170,13 @@ public:
 
 	QString				GetConfigDir()												{QMutexLocker Locker(&m_Mutex); return m_ConfigDir;}
 	bool				IsPortable()												{QMutexLocker Locker(&m_Mutex); return m_bPortable;}
+	//
+	// Whether the directory was named outright rather than searched for. Like
+	// portable, it means "everything of ours lives here" - the difference is
+	// only who decided, and nothing that follows the configuration around
+	// should care which of the two it was.
+	//
+	bool				IsExplicitDir()												{QMutexLocker Locker(&m_Mutex); return m_bExplicitDir;}
 
 	bool				IsWritable()												{QMutexLocker Locker(&m_Mutex); return m_pConf->isWritable();}
 
@@ -150,6 +190,7 @@ protected:
 
 	QString				m_ConfigDir;
 	bool				m_bPortable;
+	bool				m_bExplicitDir = false;
 
 	QSettings*			m_pConf;
 };

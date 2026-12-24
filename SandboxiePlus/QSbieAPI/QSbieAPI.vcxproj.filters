@@ -36,9 +36,6 @@
     <ClCompile Include="SbieAPI.cpp">
       <Filter>SbieAPI</Filter>
     </ClCompile>
-    <ClCompile Include="Sandboxie\BoxedProcess.cpp">
-      <Filter>Sandboxie</Filter>
-    </ClCompile>
     <ClCompile Include="Sandboxie\SandBox.cpp">
       <Filter>Sandboxie</Filter>
     </ClCompile>
@@ -48,17 +45,11 @@
     <ClCompile Include="Sandboxie\BoxBorder.cpp">
       <Filter>Sandboxie</Filter>
     </ClCompile>
-    <ClCompile Include="Sandboxie\SbieIni.cpp">
-      <Filter>Sandboxie</Filter>
-    </ClCompile>
     <ClCompile Include="Sandboxie\SbieTemplates.cpp">
       <Filter>Sandboxie</Filter>
     </ClCompile>
     <ClCompile Include="Helpers\NtIO.cpp">
       <Filter>Helpers</Filter>
-    </ClCompile>
-    <ClCompile Include="SbieTrace.cpp">
-      <Filter>SbieAPI</Filter>
     </ClCompile>
     <ClCompile Include="Helpers\DbgHelper.cpp">
       <Filter>Helpers</Filter>
@@ -71,9 +62,6 @@
     <ClInclude Include="..\..\Sandboxie\common\win32_ntddk.h">
       <Filter>SbieAPI</Filter>
     </ClInclude>
-    <ClInclude Include="SbieDefs.h">
-      <Filter>SbieAPI</Filter>
-    </ClInclude>
     <ClInclude Include="SbieUtils.h">
       <Filter>SbieAPI</Filter>
     </ClInclude>
@@ -83,9 +71,6 @@
     <ClInclude Include="resource.h">
       <Filter>Resource Files</Filter>
     </ClInclude>
-    <ClInclude Include="SbieTrace.h">
-      <Filter>SbieAPI</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="qsbieapi_global.h">
@@ -93,23 +78,11 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="Sandboxie\BoxedProcess.h">
-      <Filter>Sandboxie</Filter>
-    </QtMoc>
-    <QtMoc Include="Sandboxie\SandBox.h">
-      <Filter>Sandboxie</Filter>
-    </QtMoc>
     <QtMoc Include="SbieAPI.h">
       <Filter>SbieAPI</Filter>
     </QtMoc>
     <QtMoc Include="Sandboxie\BoxBorder.h">
       <Filter>Sandboxie</Filter>
-    </QtMoc>
-    <QtMoc Include="Sandboxie\SbieIni.h">
-      <Filter>Sandboxie</Filter>
-    </QtMoc>
-    <QtMoc Include="SbieStatus.h">
-      <Filter>SbieAPI</Filter>
     </QtMoc>
     <QtMoc Include="Sandboxie\SbieTemplates.h">
       <Filter>Sandboxie</Filter>

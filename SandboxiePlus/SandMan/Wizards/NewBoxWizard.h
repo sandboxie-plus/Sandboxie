@@ -1,7 +1,7 @@
 #pragma once
 
 #include <QWizard>
-#include "../../QSbieAPI/SbieStatus.h"
+#include "../../QBoxAPI/SbieStatus.h"
 
 QT_BEGIN_NAMESPACE
 class QCheckBox;
@@ -17,13 +17,16 @@ class CNewBoxWizard : public QWizard
     Q_OBJECT
 
 public:
-    enum { Page_Type, Page_Files, Page_Isolation, Page_Advanced, Page_Summary };
+    enum { Page_Type, Page_Files, Page_Isolation, Page_Advanced, Page_Summary, Page_Wine, Page_Components };
 
     CNewBoxWizard(bool bAlowTemp, QWidget *parent = nullptr);
 
     static QString CreateNewBox(bool bAlowTemp, QWidget* pParent = NULL);
 
     QString GetDefaultLocation();
+
+    bool IsAdvanced() const { return m_bAdvanced; }
+    bool IsInstant() const { return false; } // not for a Wine box: its pages are shown for every box
 
 private slots:
     void showHelp();

@@ -1,7 +1,7 @@
 #pragma once
 #include <QThread>
 #include <QJSEngine>
-#include "../../QSbieAPI/SbieAPI.h"
+#include "BoxBackend.h"
 
 #include "JSEngineExt.h"
 #include "../Boxes/BoxShadows.h"

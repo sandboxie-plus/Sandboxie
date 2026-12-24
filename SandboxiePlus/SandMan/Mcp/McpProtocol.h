@@ -1,4 +1,6 @@
 #pragma once
+
+#include "../../version.h"
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QStringList>
@@ -44,7 +46,10 @@ namespace McpProtocol
 	// So the listener refuses a name its protection does not cover. Refusing to
 	// arm is the right failure: the alternative is arming with one layer gone
 	// and nobody being told.
-	const char* const kEndpointPrefix = "SbieMcp";
+	//
+	// Elsewhere it is a socket in the user's runtime folder, and differs by
+	// product: they can be installed side by side.
+	const char* const kEndpointPrefix = MY_MCP_NAME;
 
 	// Also rejects anything that is not a plain name - a separator or a
 	// wildcard in a pipe name is either an escape from the namespace or a

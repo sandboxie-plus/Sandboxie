@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../MiscHelpers/Common/PanelView.h"
-#include "../../MiscHelpers/Common/TreeviewEx.h"
+#include "../../MiscHelpers/Common/TreeViewEx.h"
 #include "../Models/SbieModel.h"
 #include "../Models/TraceModel.h"
 #include "../Models/MonitorModel.h"

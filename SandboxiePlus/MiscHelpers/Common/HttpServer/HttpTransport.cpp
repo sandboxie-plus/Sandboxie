@@ -19,6 +19,15 @@
 #pragma comment(lib, "ws2_32.lib")
 #endif
 
+#ifdef Q_OS_LINUX
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#include <sys/socket.h>
+#include <sys/types.h>
+#include <unistd.h>
+#endif
+
 namespace HttpTransport
 {
 
@@ -109,7 +118,25 @@ quint32 GetPeerProcessId(const QIODevice* pDevice)
 	if (const QAbstractSocket* pSocket = qobject_cast<const QAbstractSocket*>(pDevice))
 		return GetTcpPeerPid(pSocket);
 #else
-	Q_UNUSED(pDevice);
+	// A local socket's other end, as the kernel noted it when it connected:
+	// nothing the peer can say otherwise. Only one of this user counts - the
+	// socket's file may be open to others.
+	if (const QLocalSocket* pSocket = qobject_cast<const QLocalSocket*>(pDevice))
+	{
+		const qintptr Desc = pSocket->socketDescriptor();
+		if (Desc == -1)
+			return 0;
+#if defined(Q_OS_LINUX)
+		struct ucred Cred;
+		socklen_t Len = sizeof(Cred);
+		if (getsockopt((int)Desc, SOL_SOCKET, SO_PEERCRED, &Cred, &Len) != 0 || Len != sizeof(Cred))
+			return 0;
+		if (Cred.uid != geteuid() || Cred.pid <= 0)
+			return 0;
+		return (quint32)Cred.pid;
+#endif
+	}
+	// A connection over the network stack names no process here.
 #endif
 	return 0;
 }

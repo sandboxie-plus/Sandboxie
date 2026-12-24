@@ -11,7 +11,7 @@
 #include "../version.h"
 
 
-//#include "../QSbieAPI/SbieAPI.h"
+//#include "BoxBackend.h"
 #include "SbiePlusAPI.h"
 
 class CStartupMessageBuffer;
@@ -44,7 +44,7 @@ class CSandMan : public QMainWindow
 	Q_OBJECT
 
 public:
-	CSandMan(CStartupMessageBuffer& StartupMessages, QWidget *parent = Q_NULLPTR);
+	CSandMan(const QString& BoxDesktop, bool bAutoRun, CStartupMessageBuffer& StartupMessages, QWidget *parent = Q_NULLPTR);
 	virtual ~CSandMan();
 
 	static void			RequestQuit();
@@ -111,6 +111,9 @@ public:
 
 	SB_PROGRESS			RecoverFiles(const QString& BoxName, const QList<QPair<QString, QString>>& FileList, QWidget* pParent, int Action = 0);
 	static QStringList	GetFileCheckers(const CSandBoxPtr& pBox);
+	// Boxes whose prefix Wine is still setting up (wineboot runs in them) are named and the
+	// user asked whether to end them all the same. True: go on. On Windows always true.
+	static bool			ConfirmEndDuringSetup(const QList<CSandBoxPtr>& Boxes, QWidget* pParent);
 	SB_PROGRESS			CheckFiles(const QString& BoxName, const QStringList& Files);
 
 	enum EDelMode {
@@ -137,6 +140,7 @@ public:
 	bool				KeepTerminated();
 	bool				IsAutoExpand() { return m_pAutoExpand && m_pAutoExpand->isChecked(); }
 	bool				ShowAllSessions() { return m_pShowAllSessions && m_pShowAllSessions->isChecked(); }
+	const QString&		GetBoxDesktop() const { return m_BoxDesktop; }
 	bool				IsSilentMode();
 	bool				IsDisableRecovery() {return IsSilentMode() || m_pDisableRecovery && m_pDisableRecovery->isChecked();}
 	bool				IsDisableMessages() {return IsSilentMode() || m_pDisableMessages && m_pDisableMessages->isChecked();}
@@ -150,7 +154,7 @@ public:
 	int					SafeExec(QDialog* pDialog);
 
 	bool				RunSandboxed(const QStringList& Commands, QString BoxName = QString(), const QString& WrkDir = QString(), bool bShowFCP = false);
-	SB_RESULT(quint32)	RunStart(const QString& BoxName, const QString& Command, CSbieAPI::EStartFlags Flags = CSbieAPI::eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL);
+	SB_RESULT(quint32)	RunStart(const QString& BoxName, const QString& Command, CBoxAPI::EStartFlags Flags = CBoxAPI::eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL);
 	SB_STATUS			ImBoxMount(const CSandBoxPtr& pBox, bool bAutoUnmount = false);
 
 	void				OpenSettings(const QString& Tab = QString());
@@ -159,6 +163,12 @@ public:
 
 	void				UpdateDrives();
 	void				UpdateForceUSB();
+	// The box the GUI takes when none is named (Global Settings > Default Box). In
+	// Wineboxie that box, if it is there, else "Default" (Wine's own ~/.wine).
+	static QString		GetDefaultBox();
+#ifdef PRODUCT_WINEBOXIE
+	void				EnsureDefaultPrefixBox();
+#endif
 
 	QIcon				GetBoxIcon(int boxType, bool inUse = false);
 	QRgb				GetBoxColor(int boxType) { return m_BoxColors[boxType]; }
@@ -167,17 +177,28 @@ public:
 	QIcon				IconAddOverlay(const QIcon& Icon, const QString& Name, int Size = 24);
 	QString				GetBoxDescription(int boxType);
 	
+	static QString		MkGoUrl(const QString& Target);
+
 	bool				SetCertificate(const QByteArray& Certificate);
 	bool				CheckCertificate(QWidget* pWidget, int iType = 0);
 
 	bool				IsAlwaysOnTop() const;
 
 	void				UpdateTheme();
+#ifdef _WIN32
 	void				UpdateTitleTheme(const HWND& hwnd);
+#endif
 
 	SB_STATUS			ReloadCert(QWidget* pWidget = NULL);
 
 	void				SaveMessageLog(QIODevice* pFile);
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void				ShowDiagReport(const CSandBoxPtr& pBox);
+	void				SubmitDiagReport(const CSandBoxPtr& pBox);
+#endif
+
+	static void			Restart(bool AsAdmin = false);
 
 signals:
 	void				CompatCheckChanged();
@@ -201,6 +222,11 @@ protected:
 	void				AddLogMessage(const QDateTime& TimeStamp, const QString& Message, const QString& Link = QString());
 	void				AddLogMessageNow(const QDateTime& TimeStamp, const QString& Message, const QString& Link, int Count);
 	void				ScheduleMessageLogFlush();
+	
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void				EvalDiagEvents(const CSandBoxPtr& pBox);
+	void				NotifyDiagEvents(const CSandBoxPtr& pBox);
+#endif
 
 	QIcon				GetTrayIcon(bool isConnected = true, bool bSun = false);
 	QString				GetTrayText(bool isConnected = true);
@@ -218,6 +244,7 @@ protected:
 	bool				m_bConnectPending;
 	bool				m_bStopPending;
 	CBoxBorder*			m_pBoxBorder;
+	QString				m_BoxDesktop;
 	CSbieTemplatesEx*	m_SbieTemplates;
 	int					m_CompatChecks = 0;
 	CMcpServer*         m_pMcpServerImpl;
@@ -331,6 +358,9 @@ public slots:
 	void				OnBoxDblClick(QTreeWidgetItem*);
 
 	void				SyncStartMenu();
+#ifdef PRODUCT_WINEBOXIE
+	void				SyncWineMenuBuilder();
+#endif
 	void				ClearStartMenu();
 
 	void				UpdateLabel();
@@ -346,11 +376,16 @@ private slots:
 	void				OnEmptyAll();
 	void				OnLockAll();
 	void				OnWndFinder();
+#ifdef PRODUCT_WINEBOXIE
+	void				OnImportPrefixes();
+	void				OnInstallProgram();
+#endif
 	void				OnBoxAssistant();
 	void				OnDisableForce();
 	void				OnDisableForce2();
 	void				OnDisablePopUp();
 	void				OnMaintenance();
+	void				OnDefaultDesktop();
 
 	void				OnViewMode(QAction* action);
 	void				OnAlwaysTop();
@@ -383,7 +418,9 @@ private slots:
 	void				OnSysTray(QSystemTrayIcon::ActivationReason Reason);
 
 	void				SetUITheme();
+#ifdef _WIN32
 	void				SetTitleTheme(const HWND& hwnd);
+#endif
 
     void				OnCertData(const QByteArray& Certificate, const QVariantMap& Params);
 
@@ -406,7 +443,7 @@ private:
 	void				CreateToolBar(bool bRebuild);
 	void				CreateLabel();
 	void				CreateView(int iViewMode);
-	void				CreateTrayIcon();
+	void				CreateTrayIcon(bool bAutoRun);
 	void				CreateTrayMenu();
 	void				CreateBoxMenu(QMenu* pMenu, int iOffset = 0, int iSysTrayFilter = 0);
 
@@ -479,6 +516,10 @@ private:
 	QAction*			m_pNewBox;
 	QAction*			m_pNewGroup;
 	QAction*			m_pImportBoxes;
+#ifdef PRODUCT_WINEBOXIE
+	QAction*			m_pImportPrefixes;
+	QAction*			m_pInstallProgram = NULL;
+#endif
 	QAction*			m_pExportBoxes;
 	QAction*			m_pPauseAll;
 	QAction*			m_pEmptyAll;
@@ -505,6 +546,8 @@ private:
 	QAction*			m_pImDiskCpl;
 	QAction*			m_pUninstallAll;
 	QAction*			m_pSetupWizard;
+	QAction*			m_pDefaultDesktop;
+	//QAction*			m_pUpdateCore;
 	QAction*			m_pExit;
 
 	QMenu*				m_pMenuView;

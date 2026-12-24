@@ -4,8 +4,10 @@
 #include "../SandMan.h"
 #include "../Helpers/WinHelper.h"
 
+#ifdef _WIN32
 #include <windows.h>
 #include <psapi.h>
+#endif
 #pragma comment(lib, "psapi.lib")
 
 // windows.h defines GetCommandLine as a macro (-> GetCommandLineW/A),
@@ -38,7 +40,14 @@ CSbieModel::~CSbieModel()
 double CSbieModel::CalcCpuUsage(quint32 pid, quint64 kernelTime, quint64 userTime)
 {
 	quint64 totalTime = kernelTime + userTime;
-	quint64 now = GetTickCount64() * 10000ULL; // ms → 100-ns intervals
+#ifdef _WIN32
+	quint64 now = GetTickCount64() * 10000ULL; // ms 100-ns intervals
+#else
+	static QElapsedTimer Clock;
+	if (!Clock.isValid())
+		Clock.start();
+	quint64 now = (quint64)Clock.nsecsElapsed() / 100;
+#endif
 
 	auto it = m_LastCpuTimes.find(pid);
 	if (it == m_LastCpuTimes.end()) {
@@ -55,9 +64,13 @@ double CSbieModel::CalcCpuUsage(quint32 pid, quint64 kernelTime, quint64 userTim
 
 	static int nProcessors = 0;
 	if (nProcessors == 0) {
+#ifdef _WIN32
 		SYSTEM_INFO si;
 		GetSystemInfo(&si);
 		nProcessors = (si.dwNumberOfProcessors > 0) ? (int)si.dwNumberOfProcessors : 1;
+#else
+		nProcessors = qMax(1, QThread::idealThreadCount());
+#endif
 	}
 
 	quint64 cpuDelta = totalTime - prevTotal;
@@ -112,6 +125,12 @@ void CSbieModel::RefreshResourceStats()
 			quint64 ws = 0, pb = 0;
 			double  cpu = 0.0;
 
+#ifndef _WIN32
+			// the backend knows its processes; nothing here asks the system
+			quint64 kernelTime = 0, userTime = 0;
+			if (theAPI->GetProcessResources(pid, &ws, &pb, &kernelTime, &userTime))
+				cpu = CalcCpuUsage(pid, kernelTime, userTime);
+#else
 			HANDLE hProc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, FALSE, pid);
 			if (hProc) {
 				PROCESS_MEMORY_COUNTERS_EX pmc = {};
@@ -128,6 +147,7 @@ void CSbieModel::RefreshResourceStats()
 				}
 				CloseHandle(hProc);
 			}
+#endif
 
 			boxWS  += ws;
 			boxPB  += pb;
@@ -315,13 +335,19 @@ QList<QVariant> CSbieModel::Sync(const QMap<QString, CSandBoxPtr>& BoxList, cons
 	bool bWatchSize = theConf->GetBool("Options/WatchBoxSize", false);
 	bool ColorIcons = theConf->GetBool("Options/ColorBoxIcons", false);
 	bool OverlayIcons = theConf->GetBool("Options/UseOverlayIcons", true);
-	bool bPlus = (theAPI->GetFeatureFlags() & CSbieAPI::eSbieFeatureCert) != 0;
+	bool bPlus = (theAPI->GetFeatureFlags() & CBoxAPI::eSbieFeatureCert) != 0;
 	bool bVintage = theConf->GetInt("Options/ViewMode", 1) == 2;
 	if (bVintage)
 		bPlus = false;
 	bool bHideCore = theConf->GetBool("Options/HideSbieProcesses", false);
 
-	foreach(const QString& Group, Groups.keys())
+	// When SandMan runs on a box's private desktop, focus on that one box only:
+	// show it flat (no groups) so the desktop's manager isn't cluttered with others.
+	QString FocusBox = theGUI ? theGUI->GetBoxDesktop() : QString();
+	static const QMap<QString, QStringList> s_NoGroups;
+	const QMap<QString, QStringList>& UseGroups = FocusBox.isEmpty() ? Groups : s_NoGroups;
+
+	foreach(const QString& Group, UseGroups.keys())
 	{
 		if (Group.isEmpty())
 			continue;
@@ -376,6 +402,9 @@ QList<QVariant> CSbieModel::Sync(const QMap<QString, CSandBoxPtr>& BoxList, cons
 		if (!ShowHidden && (!pBox->IsEnabled() /*|| pBox->GetBool("IsShadow")*/))
 			continue;
 
+		if (!FocusBox.isEmpty() && pBox->GetName().compare(FocusBox, Qt::CaseInsensitive) != 0)
+			continue;   // box-desktop mode: only the box that owns this desktop
+
 		QVariant ID = pBox->GetName();
 
 		QModelIndex Index;
@@ -387,7 +416,7 @@ QList<QVariant> CSbieModel::Sync(const QMap<QString, CSandBoxPtr>& BoxList, cons
 			pNode = static_cast<SSandBoxNode*>(MkNode(ID));
 			pNode->Values.resize(columnCount());
 			if (m_bTree)
-				pNode->Path = MakeBoxPath(ID, Groups);
+				pNode->Path = MakeBoxPath(ID, UseGroups);
 			pNode->pBox = pBox;
 			New[pNode->Path].append(pNode);
 			Added.append(ID);
@@ -405,7 +434,7 @@ QList<QVariant> CSbieModel::Sync(const QMap<QString, CSandBoxPtr>& BoxList, cons
 		int Changed = 0;
 
 		QString Group = pNode->Path.isEmpty() ? "" : CSbieModel__RemoveGroupMark(pNode->Path.last().toString());
-		int OrderNumber = Groups[Group].indexOf(pBox->GetName());
+		int OrderNumber = UseGroups[Group].indexOf(pBox->GetName());
 		if (pNode->OrderNumber != OrderNumber) {
 			pNode->OrderNumber = (OrderNumber == -1) ? Groups[Group].size() : OrderNumber;
 			Changed = 1;
@@ -532,7 +561,7 @@ QList<QVariant> CSbieModel::Sync(const QMap<QString, CSandBoxPtr>& BoxList, cons
 				case eName:				Value = pBoxEx->GetDisplayName(CSandBoxPlus::eDisplayNormal); break;
 				//case eName:				Value = pBox->GetName(); break;
 				case eStatus:			Value = pBox.objectCast<CSandBoxPlus>()->GetStatusStr(); break;
-				case eTitle:			break;
+				case eTitle:			Value = pBox->GetDesktop(); break;
 				case eInfo:				Value = pBox.objectCast<CSandBoxPlus>()->IsEmptyCached() ? -2 : (bWatchSize ? pBox.objectCast<CSandBoxPlus>()->GetSize() : 0); break;
 				case eCPU:
 				case eMemory:
@@ -631,7 +660,54 @@ bool CSbieModel::Sync(const CSandBoxPtr& pBox, const QList<QVariant>& Path, cons
 			//else
 			//	pNode->Icon = icons.first().pixmap;
 
+#ifdef _WIN32
 			QIcon Icon = m_IconProvider.icon(QFileInfo(pProcess->GetFileName()));
+#elif defined(PRODUCT_WINEBOXIE)
+			// The program's own icon, out of the file it is in the box. Its
+			// name is what Wine left in the process's command line:
+			//  - a path of this system ("/opt/x/TaskHelper64.exe"), where the
+			//    program was started by one: Wine keeps it as it was given;
+			//  - a Windows path ("C:\Program Files\x\x.exe");
+			//  - bare ("ping") for one of Windows' own programs, or relative
+			//    ("x.exe") to the folder it was started in.
+			// A path of this system is read through the process's own view of
+			// the files (/proc/<pid>/root), which is the box's for an isolated
+			// one; the first file with a picture in it wins.
+			QIcon Icon;
+			QString FileName = pProcess->GetFileName();
+			CSandBox* pProcBox = pProcess->GetBoxPtr();
+			if (pProcBox && !FileName.isEmpty()) {
+				QString ProcDir = QString("/proc/%1").arg(pProcess->GetProcessId());
+				QStringList Candidates;
+				if (FileName.startsWith('/')) {
+					Candidates << ProcDir + "/root" + FileName << FileName;
+				}
+				else {
+					QString Prefix = theAPI->GetPrefixView(pProcBox->GetName());
+					Candidates << theAPI->WinToUnixPath(Prefix, FileName);
+					if (!FileName.contains(':') && !FileName.startsWith('\\')) {
+						QString Relative = QString(FileName).replace('\\', '/');
+						Candidates << ProcDir + "/cwd/" + Relative;
+						if (!Relative.contains('.'))
+							Candidates << ProcDir + "/cwd/" + Relative + ".exe";
+						if (!FileName.contains('\\')) {
+							QString Exe = FileName + (FileName.contains('.') ? "" : ".exe");
+							Candidates << theAPI->WinToUnixPath(Prefix, "C:\\windows\\system32\\" + Exe);
+							Candidates << theAPI->WinToUnixPath(Prefix, "C:\\windows\\syswow64\\" + Exe);
+						}
+					}
+				}
+				foreach(const QString& UnixPath, Candidates) {
+					if (UnixPath.isEmpty() || !QFileInfo(UnixPath).isFile())
+						continue;
+					QPixmap Pixmap = LoadWindowsIcon(UnixPath, 0);
+					if (!Pixmap.isNull()) {
+						Icon = QIcon(Pixmap);
+						break;
+					}
+				}
+			}
+#endif
 			if (Icon.isNull())
 				Icon = m_ExeIcon;
 
@@ -640,6 +716,8 @@ bool CSbieModel::Sync(const CSandBoxPtr& pBox, const QList<QVariant>& Path, cons
 					Icon = theGUI->IconAddOverlay(Icon, ":/Actions/SystemShield.png");
 				else if (pProcess->HasElevatedToken())
 					Icon = theGUI->IconAddOverlay(Icon, ":/Actions/AdminShield.png");
+				else if (pProcess->HasFakeSysToken())
+					Icon = theGUI->IconAddOverlay(Icon, ":/Actions/Fake3Shield.png");
 				else if (pProcess->HasFakeToken())
 					Icon = theGUI->IconAddOverlay(Icon, ":/Actions/FakeShield.png");
 				else if (pProcess->HasAppContainerToken())
@@ -677,10 +755,10 @@ bool CSbieModel::Sync(const CSandBoxPtr& pBox, const QList<QVariant>& Path, cons
 			case ePrivBytes:		Value = pNode->Values[section].Raw; break; // managed by RefreshResourceStats()
 			//case ePath:				Value = pProcess->GetFileName(); break;
 			case ePath: {
-								QString CmdLine = pProcess->GetCommandLine(); 
-								Value = CmdLine.isEmpty() ? pProcess->GetFileName() : CmdLine;
-								break;
-					}
+									QString CmdLine = pProcess->GetCommandLine(); 
+									Value = CmdLine.isEmpty() ? pProcess->GetFileName() : CmdLine;
+									break;
+						}
 			}
 
 			SSandBoxNode::SValue& ColValue = pNode->Values[section];
@@ -839,8 +917,8 @@ QVariant CSbieModel::headerData(int section, Qt::Orientation orientation, int ro
 			//case eTimeStamp:		return tr("Start Time");
 			case eCPU:				return tr("CPU");
 			case eMemory:			return tr("Memory");
-		case ePrivBytes:		return tr("Private Bytes");
-		case ePath:				return tr("Path / Command Line");
+			case ePrivBytes:		return tr("Private Bytes");
+			case ePath:				return tr("Path / Command Line");
 		}
 	}
     return QVariant();

@@ -13,7 +13,9 @@
 #include "../../SandboxieTools/UpdUtil/UpdUtil.h"
 
 
+#ifdef _WIN32
 #include <Windows.h>
+#endif
 
 CAddonManager::CAddonManager(QObject* parent)
  : QObject(parent)
@@ -59,6 +61,7 @@ void CAddonManager::OnUpdateData(const QVariantMap& Data, const QVariantMap& Par
 
 QList<CAddonInfoPtr> CAddonManager::GetAddons() 
 {
+#ifdef _WIN32 // Windows only: add-ons are drivers and tools for Windows (the tab is hidden here)
 	if (m_KnownAddons.isEmpty()) {
 		if (!LoadAddons())
 			UpdateAddons();
@@ -97,6 +100,9 @@ QList<CAddonInfoPtr> CAddonManager::GetAddons()
 	}
 
 	return Addons.values(); 
+#else
+	return {};
+#endif
 }
 
 bool CAddonManager::LoadAddons()
@@ -275,6 +281,7 @@ QString CAddonManager::GetAppArch()
 
 QString CAddonManager::GetSysArch()
 {
+#ifdef _WIN32
     SYSTEM_INFO systemInfo;
     GetSystemInfo(&systemInfo);
     switch (systemInfo.wProcessorArchitecture)
@@ -284,6 +291,14 @@ QString CAddonManager::GetSysArch()
 	case PROCESSOR_ARCHITECTURE_ARM64: return "a64";
     }
 	return GetAppArch(); // fallback
+#else
+	// in the words used for Windows: x64, a64, x86
+	QString Arch = QSysInfo::currentCpuArchitecture();
+	if (Arch == "x86_64") return "x64";
+	if (Arch == "arm64") return "a64";
+	if (Arch == "i386") return "x86";
+	return Arch;
+#endif
 }
 
 QString CAddonManager::GetFramework()

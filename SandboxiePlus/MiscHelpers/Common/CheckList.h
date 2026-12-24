@@ -14,9 +14,9 @@
  * http://stackoverflow.com/questions/8422760/combobox-of-checkboxes
  */
 
-#include "../mischelpers_global.h"
+#include "../guihelpers_global.h"
 
-class MISCHELPERS_EXPORT QCheckList : public QComboBox
+class GUIHELPERS_EXPORT QCheckList : public QComboBox
 {
     Q_OBJECT
 

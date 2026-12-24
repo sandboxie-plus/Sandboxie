@@ -1,8 +1,9 @@
 #include "stdafx.h"
 #include "ArchiveInterface.h"
 //#include "../Functions.h"
-#ifdef __APPLE__
+#ifndef _WIN32
 #include <QCoreApplication>
+#include <QFile>
 #endif
 
 #ifdef USE_7Z
@@ -23,8 +24,23 @@ bool CArchiveInterface::Init()
 	if(!m_7z)
 		m_7z = new QLibrary("7z"); // intentionally never freed, theArc is a process lifetime global
 
-#ifdef __APPLE__
-	m_7z->setFileName(QCoreApplication::applicationDirPath() + "/7z.so");
+#ifndef _WIN32
+	// Our own 7z.so beside the program first; then the system's, where the
+	// distribution has one (7-Zip's own name for it is not a "lib" name).
+	QStringList Places;
+	// (a tool of the build is not beside it, and is told where it is)
+	if (!qEnvironmentVariableIsEmpty("WB_7Z_SO"))
+		Places << qEnvironmentVariable("WB_7Z_SO");
+	Places << QCoreApplication::applicationDirPath() + "/7z.so";
+#ifndef __APPLE__
+	Places << "/usr/lib/7zip/7z.so" << "/usr/lib64/7zip/7z.so" << "/usr/libexec/7zip/7z.so" << "/usr/lib/p7zip/7z.so" << "/usr/lib64/p7zip/7z.so";
+#endif
+	foreach(const QString& Place, Places) {
+		if (QFile::exists(Place)) {
+			m_7z->setFileName(Place);
+			break;
+		}
+	}
 #endif
 
 	//LogLine(LOG_INFO | LOG_DEBUG, QObject::tr("7z: Loading Library..."));

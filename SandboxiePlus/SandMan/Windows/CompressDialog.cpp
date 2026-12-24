@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CompressDialog.h"
 #include "SandMan.h"
+#include <QCheckBox>
 #include "../MiscHelpers/Common/Settings.h"
 #include "../MiscHelpers/Common/Common.h"
 
@@ -20,6 +21,9 @@ CCompressDialog::CCompressDialog(QWidget *parent)
 	setWindowFlags(flags);
 
 	ui.setupUi(this);
+#ifndef _WIN32
+	ui.chkSolid->setText(tr("Create a solid archive"));	// Sandboxie's text has a typo, kept there for its translations
+#endif
 	this->setWindowTitle(tr("Sandboxie-Plus - Sandbox Export"));
 
 	connect(ui.cmbFormat, SIGNAL(currentIndexChanged(int)), this, SLOT(OnFormatChanged(int)));
@@ -35,6 +39,14 @@ CCompressDialog::CCompressDialog(QWidget *parent)
 	ui.cmbCompression->addItem(tr("Ultra"), 9);
 	ui.cmbCompression->setCurrentIndex(ui.cmbCompression->findData(theConf->GetInt("Options/ExportCompression", 3)));
 
+#ifdef PRODUCT_WINEBOXIE
+	// About a third of a prefix is Wine's own files (system32, syswow64, winsxs...), which any Wine makes again
+	m_pOmitWine = new QCheckBox(tr("Leave out Wine's own files (Wine makes them again when the box is first started)"));
+	m_pOmitWine->setToolTip(tr("The copies of Wine's DLLs and programs in the prefix carry Wine's mark; the programs installed in it and their files are kept. "
+		"The archive is smaller, and the box gets the files of the Wine it runs with after the import."));
+	m_pOmitWine->setChecked(theConf->GetBool("Options/ExportOmitWineFiles", true));
+	ui.gridLayout->addWidget(m_pOmitWine, 5, 0, 1, 3);
+#endif
 	connect(ui.buttonBox, SIGNAL(accepted()), SLOT(accept()));
 	connect(ui.buttonBox, SIGNAL(rejected()), SLOT(reject()));
 
@@ -60,6 +72,14 @@ QString CCompressDialog::GetFormat()
 int CCompressDialog::GetLevel()
 {
 	return ui.cmbCompression->currentData().toInt();
+}
+
+bool CCompressDialog::OmitWineFiles()
+{
+	if (!m_pOmitWine)
+		return false;
+	theConf->SetValue("Options/ExportOmitWineFiles", m_pOmitWine->isChecked());
+	return m_pOmitWine->isChecked();
 }
 
 bool CCompressDialog::MakeSolid()

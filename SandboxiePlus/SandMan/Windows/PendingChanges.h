@@ -539,7 +539,8 @@ private:
 	void UpdateItemHighlights(QTreeWidget* pExcludedTree)
 	{
 		foreach(QTreeWidget* pTree, m_pRoot->findChildren<QTreeWidget*>()) {
-			if (pTree == pExcludedTree)
+			// a list that is not compared here: one of a page that fills it itself (the Wine pages)
+			if (pTree == pExcludedTree || IsValueExcluded(pTree))
 				continue;
 			QSignalBlocker Blocker(pTree);
 			QTreeWidgetItemIterator It(pTree);

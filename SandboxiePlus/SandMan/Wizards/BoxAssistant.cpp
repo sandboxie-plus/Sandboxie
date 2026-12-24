@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../Brand.h"
 
 #include "BoxAssistant.h"
 #include "../MiscHelpers/Common/Common.h"
@@ -21,6 +22,7 @@
 #include "../Views/TraceView.h"
 #include "../AddonManager.h"
 #include "../Boxes/BoxReport.h"
+
 #include "../MiscHelpers/Common/NetworkAccessManager.h"
 #include "../CustomStyles.h"
 #include "../OnlineUpdater.h"
@@ -28,6 +30,7 @@
 CBoxAssistant::CBoxAssistant(QWidget *parent)
     : QWizard(parent)
 {
+    BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
     setWindowTitle(tr("Troubleshooting Wizard"));
 
     m_pEngine = NULL;
@@ -49,7 +52,7 @@ CBoxAssistant::CBoxAssistant(QWidget *parent)
     setPage(Page_Complete, new CCompletePage);
     
     setWizardStyle(ModernStyle);
-    setPixmap(QWizard::LogoPixmap, QPixmap(":/SandMan.png").scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     theGUI->GetScripts()->LoadIssues();
     connect(theGUI->GetScripts(), SIGNAL(IssuesUpdated), this, SLOT(IssuesUpdated()));
@@ -256,7 +259,7 @@ CBeginPage::CBeginPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Troubleshooting Wizard"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -308,6 +311,10 @@ void CBeginPage::initializePage()
     if (!g_CertInfo.active || g_CertInfo.expired) {
         QLabel* pBottomLabel = new QLabel(tr("With a valid <a href=\"https://sandboxie-plus.com/go.php?to=sbie-cert\">supporter certificate</a> the wizard would be even more powerful. "
             "It could access the <a href=\"https://sandboxie-plus.com/go.php?to=sbie-issue-db\">online solution database</a> to retrieve the latest troubleshooting instructions."));
+#ifdef PRODUCT_WINEBOXIE
+        // Wineboxie's own pages on the same site (the text itself is left as it is translated)
+        pBottomLabel->setText(pBottomLabel->text().replace("go.php?to=sbie-", "go.php?to=wbie-"));
+#endif
         connect(pBottomLabel, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
         pBottomLabel->setWordWrap(true);
         m_pLayout->addWidget(pBottomLabel, row++, 0, 1, 3);
@@ -358,7 +365,7 @@ CGroupPage::CGroupPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Select issue from group"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -481,7 +488,7 @@ CListPage::CListPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Select issue from full list"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -840,7 +847,7 @@ CSubmitPage::CSubmitPage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Submit Issue Report"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);
@@ -928,7 +935,11 @@ void CSubmitPage::initializePage()
                 break;
             }
         }
+#ifdef _WIN32
         Report += "Used Sandbox: " + UsedBox.pBox->GetName() + "\n";
+#else
+        Report += "Used Box: " + UsedBox.pBox->GetName() + "\n";
+#endif
     }
 
     if (pEngine) {
@@ -996,7 +1007,7 @@ CCompletePage::CCompletePage(QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Troubleshooting Completed"));
-    QPixmap Logo = QPixmap(theGUI->m_DarkTheme ? ":/SideLogoDM.png" : ":/SideLogo.png");
+    QPixmap Logo = BrandSideLogo(theGUI->m_DarkTheme);
     int Scaling = theConf->GetInt("Options/FontScaling", 100);
     if(Scaling !=  100) Logo = Logo.scaled(Logo.width() * Scaling / 100, Logo.height() * Scaling / 100);
     setPixmap(QWizard::WatermarkPixmap, Logo);

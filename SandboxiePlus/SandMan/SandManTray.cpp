@@ -38,7 +38,7 @@ public:
 			*pTruncated = truncated;
 		if (!truncated)
 			return sourceText;
-		return sourceText.left(maxChars) + "â€¦";
+		return sourceText.left(maxChars) + "…";
 	}
 
 protected:
@@ -124,7 +124,7 @@ protected:
 
 bool CTrayBoxesItemDelegate::m_Hold = false;
 
-void CSandMan::CreateTrayIcon()
+void CSandMan::CreateTrayIcon(bool bAutoRun)
 {
 	m_pTrayIcon = new QSystemTrayIcon(GetTrayIcon(), this);
 	m_pTrayIcon->setToolTip(GetTrayText());
@@ -135,8 +135,6 @@ void CSandMan::CreateTrayIcon()
 	m_iDeletingContent = 0;
 
 	CreateTrayMenu();
-
-	bool bAutoRun = QApplication::arguments().contains("-autorun");
 
 	if(g_PendingMessage.isEmpty()){
 	m_pTrayIcon->show(); // Note: qt bug; hide does not work if not showing first :/
@@ -298,7 +296,7 @@ QIcon CSandMan::GetTrayIcon(bool isConnected, bool bSun)
 
 QString CSandMan::GetTrayText(bool isConnected)
 {
-	QString Text = "Sandboxie-Plus";
+	QString Text = Brand().Name;
 
 	if(!isConnected)
 		Text +=  tr(" - Driver/Service NOT Running!");
@@ -741,7 +739,7 @@ void CSandMan::CreateBoxMenu(QMenu* pMenu, int iOffset, int iSysTrayFilter)
 
 	QAction* pPos = pMenu->actions().at(iOffset);
 
-	bool bPlus = (theAPI->GetFeatureFlags() & CSbieAPI::eSbieFeatureCert) != 0;
+	bool bPlus = (theAPI->GetFeatureFlags() & CBoxAPI::eSbieFeatureCert) != 0;
 	QIcon Icon = QIcon(bPlus ? ":/Boxes/Group2" : ":/Boxes/Group"); // theGUI->GetBoxIcon(CSandBoxPlus::eDefault, false);
 
 	QList<CSandBoxPtr> Boxes = theAPI->GetAllBoxes().values(); // map is sorted by key (box name)
@@ -1122,7 +1120,12 @@ void CSandMan::OnSysTray(QSystemTrayIcon::ActivationReason Reason)
 						return;
 					}
 					this->setWindowState((this->windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+#ifdef _WIN32
 					SetForegroundWindow(MainWndHandle);
+#else
+					activateWindow();
+					raise();
+#endif
 				} );
 			}
 			if (m_pPopUpWindow)

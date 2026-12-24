@@ -2,7 +2,7 @@
 
 #include "qsbieapi_global.h"
 
-#include "SbieStatus.h"
+#include "../QBoxAPI/SbieStatus.h"
 
 class QSBIEAPI_EXPORT CSbieUtils
 {

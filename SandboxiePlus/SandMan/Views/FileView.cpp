@@ -1,4 +1,11 @@
 #include "stdafx.h"
+#ifndef _WIN32
+#include <sys/stat.h>
+#ifndef _WIN32
+#include <sys/xattr.h>
+#include <unistd.h>
+#endif
+#endif
 #include "FileView.h"
 #include "SandMan.h"
 #include "../MiscHelpers/Common/Common.h"
@@ -10,6 +17,13 @@
 #include <QKeyEvent>
 #include <QDir>
 #include <QDirIterator>
+#include <QMenu>
+#include <QStandardPaths>
+#include <QClipboard>
+#include <QDesktopServices>
+#include <QFileDialog>
+#include <QMessageBox>
+#include "SbieView.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////
 // CFileSearchThread
@@ -56,6 +70,12 @@ void CFileSearchThread::searchDirectory(const QString& dirPath, double baseProgr
 		if (m_SearchPattern.match(fileName).hasMatch())
 			emit pathFound(fullPath);
 
+#ifndef _WIN32
+		// A link to a folder is not the folder: a prefix's dosdevices has one to the root of the
+		// system (z:), and following it would be searching all of it, in circles.
+		if (entry.isSymLink())
+			continue;
+#endif
 		if (entry.isDir())
 			searchDirectory(fullPath, currentProgress, progressPerEntry);
 	}
@@ -161,8 +181,105 @@ void CFileFilterProxyModel::AddPathFilter(const QString& path)
     }
 }
 
+#ifndef _WIN32
+static bool IsDriveLink(const QFileInfo& Info)
+{
+	return Info.isSymLink() && Info.absoluteDir().dirName().compare("dosdevices", Qt::CaseInsensitive) == 0;
+}
+
+// What a program of a box deleted of the files below its layer is kept in the layer as a mark:
+// a device file with the numbers 0, 0 under the name of what is gone (the overlay's own way).
+// A folder that was deleted and made again has an attribute that hides what was in it below.
+// Both are shown for what they are: they are what the box did.
+static bool IsDeletionMark(const QFileInfo& Info)
+{
+	if (Info.isDir() || Info.isFile() || Info.isSymLink())
+		return false;
+	struct stat Stat;
+	return lstat(QFile::encodeName(Info.absoluteFilePath()).constData(), &Stat) == 0 && S_ISCHR(Stat.st_mode) && Stat.st_rdev == 0;
+}
+
+static bool IsReplacedFolder(const QFileInfo& Info)
+{
+	if (!Info.isDir() || Info.isSymLink())
+		return false;
+	char Value[8];
+	return lgetxattr(QFile::encodeName(Info.absoluteFilePath()).constData(), "user.overlay.opaque", Value, sizeof(Value)) > 0 && Value[0] == 'y';
+}
+
+QVariant CFileFilterProxyModel::data(const QModelIndex& index, int role) const
+{
+	if (role == Qt::DisplayRole || role == Qt::ToolTipRole || role == Qt::FontRole || role == Qt::ForegroundRole) {
+		if (QFileSystemModel* pModel = qobject_cast<QFileSystemModel*>(sourceModel())) {
+			QFileInfo Info = pModel->fileInfo(mapToSource(index).siblingAtColumn(0));
+			if (IsDeletionMark(Info)) {
+				if (role == Qt::FontRole && index.column() == 0) {
+					QFont Font = QSortFilterProxyModel::data(index, role).value<QFont>();
+					Font.setStrikeOut(true);
+					return Font;
+				}
+				if (role == Qt::ForegroundRole)
+					return QBrush(Qt::gray);
+				if (role == Qt::ToolTipRole)
+					return tr("%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.").arg(Info.fileName());
+				if (index.column() == 1)
+					return QString();
+				if (index.column() == 2)
+					return tr("Deleted in this box");
+			}
+			else if (role == Qt::ToolTipRole && index.column() == 0 && IsReplacedFolder(Info))
+				return tr("%1 was deleted and made again by a program of this box: what it held before is hidden.").arg(Info.fileName());
+			else if (role == Qt::DisplayRole && index.column() == 2 && IsReplacedFolder(Info))
+				return tr("Folder (replaces the one before)");
+		}
+	}
+	if ((role == Qt::DisplayRole && (index.column() == 0 || index.column() == 2)) || (role == Qt::ToolTipRole && index.column() == 0)) {
+		if (QFileSystemModel* pModel = qobject_cast<QFileSystemModel*>(sourceModel())) {
+			QFileInfo Info = pModel->fileInfo(mapToSource(index).siblingAtColumn(0));
+			if (IsDriveLink(Info))
+				return index.column() == 0 ? QString("%1 -> %2").arg(Info.fileName(), Info.symLinkTarget()) : tr("Link");
+		}
+	}
+	return QSortFilterProxyModel::data(index, role);
+}
+
+bool CFileFilterProxyModel::hasChildren(const QModelIndex& parent) const
+{
+	if (parent.isValid()) {
+		if (QFileSystemModel* pModel = qobject_cast<QFileSystemModel*>(sourceModel())) {
+			if (IsDriveLink(pModel->fileInfo(mapToSource(parent).siblingAtColumn(0))))
+				return false;
+		}
+	}
+	return QSortFilterProxyModel::hasChildren(parent);
+}
+
+bool CFileFilterProxyModel::canFetchMore(const QModelIndex& parent) const
+{
+	if (parent.isValid()) {
+		if (QFileSystemModel* pModel = qobject_cast<QFileSystemModel*>(sourceModel())) {
+			if (IsDriveLink(pModel->fileInfo(mapToSource(parent).siblingAtColumn(0))))
+				return false;
+		}
+	}
+	return QSortFilterProxyModel::canFetchMore(parent);
+}
+#endif
+
 bool CFileFilterProxyModel::filterAcceptsRow(int source_row, const QModelIndex& source_parent) const
 {
+#ifndef _WIN32
+	if (QFileSystemModel* pModel = qobject_cast<QFileSystemModel*>(sourceModel())) {
+		QModelIndex Index = pModel->index(source_row, 0, source_parent);
+		QFileInfo Info = pModel->fileInfo(Index);
+		// A prefix's dosdevices holds the links that are its drive letters - c: to its own drive_c,
+		// z: to the root of the system, others to drives and devices. The links are shown as what
+		// they are; what they lead to is no content of the box and is not gone into.
+		if (source_parent.isValid() && IsDriveLink(pModel->fileInfo(source_parent)))
+			return false;
+	}
+#endif
+
 	if (!m_bFilterActive)
 		return true;
 
@@ -604,6 +721,10 @@ void CFileView::SetBox(const CSandBoxPtr& pBox)
         QByteArray Columns = theConf->GetBlob("MainWindow/FileTree_Columns");
 	    if (!Columns.isEmpty())
 		    m_pTreeView->header()->restoreState(Columns);
+#ifndef _WIN32
+	    else
+		    m_pTreeView->setColumnWidth(0, 320); // names here are paths of some depth, and links with their targets
+#endif
     }
 
     if (!Root.isEmpty())
@@ -738,10 +859,12 @@ void CFileView::DoSearch()
 	m_pSearchThread->start();
 }
 
+#ifdef _WIN32
 #include <windows.h>
 #include <Shlobj.h>
 #include <sherrors.h>
 #include <atlbase.h>
+#endif
 
 #define MENU_SANDBOX            -1
 #define MENU_RECOVER            1
@@ -751,6 +874,7 @@ void CFileView::DoSearch()
 #define MENU_PIN_FILE           5
 #define MENU_DELETE_FILE        6
 
+#ifdef _WIN32 // the menu of Windows' shell; here the entries are our own, see OnFileMenu
 void addSeparatorToShellContextMenu(HMENU hMenu)
 {
     MENUITEMINFO menu_item_info;
@@ -760,7 +884,9 @@ void addSeparatorToShellContextMenu(HMENU hMenu)
     menu_item_info.wID = 0;
     InsertMenuItem(hMenu, 0, TRUE, &menu_item_info);
 }
+#endif
 
+#ifdef _WIN32 // the menu of Windows' shell; here the entries are our own, see OnFileMenu
 void addItemToShellContextMenu(HMENU hMenu, const wchar_t *name, int ID, bool bChecked = false)
 {
     MENUITEMINFOW menu_item_info;
@@ -775,7 +901,9 @@ void addItemToShellContextMenu(HMENU hMenu, const wchar_t *name, int ID, bool bC
     menu_item_info.dwTypeData = (wchar_t*)name;
     InsertMenuItemW(hMenu, 0, TRUE, &menu_item_info);
 }
+#endif
 
+#ifdef _WIN32 // the menu of Windows' shell; here the entries are our own, see OnFileMenu
 void RemoveMenuItemByVerb(HMENU hMenu, IContextMenu* pContextMenu, UINT idCmdFirst, UINT idCmdLast, const std::wstring& verbToRemove)
 {
     int itemCount = GetMenuItemCount(hMenu);
@@ -826,9 +954,11 @@ void RemoveMenuItemByVerb(HMENU hMenu, IContextMenu* pContextMenu, UINT idCmdFir
         }
     }
 }
+#endif
 
 int openShellContextMenu(const QStringList& Files, void* parentWindow, const CSandBoxPtr& pBox, QString* pPin = NULL)
 {
+#ifdef _WIN32
     CComPtr<IShellFolder> pDesktop;
     if (!SUCCEEDED(SHGetDesktopFolder(&pDesktop)))
         return 0;
@@ -964,8 +1094,12 @@ int openShellContextMenu(const QStringList& Files, void* parentWindow, const CSa
     DestroyMenu(hMenu);
 
     return 0;
+#else
+	return {};
+#endif
 }
 
+#ifdef _WIN32 // the menu of Windows' shell; here the entries are our own, see OnFileMenu
 static HRESULT deleteShellItems(const QStringList& Files, HWND parentWindow)
 {
     CComPtr<IFileOperation> operation;
@@ -1004,9 +1138,11 @@ static HRESULT deleteShellItems(const QStringList& Files, HWND parentWindow)
     hr = operation->GetAnyOperationsAborted(&aborted);
     return SUCCEEDED(hr) && aborted ? HRESULT_FROM_WIN32(ERROR_CANCELLED) : hr;
 }
+#endif
 
 void CFileView::OnFileMenu(const QPoint&)
 {
+#ifdef _WIN32
     if (!m_pFileModel) return;
 
     QStringList Files;
@@ -1043,7 +1179,7 @@ void CFileView::OnFileMenu(const QPoint&)
             if (!Files.isEmpty()) {
                 QString WrkDir = QFileInfo(Files.first()).absoluteDir().path().replace("/", "\\");
                 foreach(const QString & Command, Files)
-			        theGUI->RunStart(m_pBox->GetName(), Command, CSbieAPI::eStartDefault, WrkDir);
+			        theGUI->RunStart(m_pBox->GetName(), Command, CBoxAPI::eStartDefault, WrkDir);
             }
             break;
         }
@@ -1178,16 +1314,262 @@ void CFileView::OnFileMenu(const QPoint&)
         }
     }
 
+#elif defined(PRODUCT_WINEBOXIE)
+    // No shell to ask for a menu here: the entries are our own. A path is this
+    // system's, of a file in the box's folder; a file of the box's layer is, for
+    // the programs of the box, in the home folder (see CWineAPI::GetRealPath).
+    if (!m_pFileModel || m_pBox.isNull()) return;
+
+    QStringList Files; // folders with a "/" behind them
+    foreach(const QModelIndex & Index, m_pTreeView->selectionModel()->selectedIndexes()) {
+        QModelIndex sourceIndex = m_pProxyModel ? m_pProxyModel->mapToSource(Index) : Index;
+        QFileInfo Info = m_pFileModel->fileInfo(sourceIndex);
+        QString BoxedPath = Info.absoluteFilePath();
+        if (Info.isDir() && !Info.isSymLink())
+            BoxedPath += "/";
+
+        bool bFound = false;
+        foreach(const QString & File, Files) {
+            if (BoxedPath == File || (File.endsWith("/") && BoxedPath.startsWith(File)))
+                bFound = true;
+            else if (BoxedPath.endsWith("/") && File.startsWith(BoxedPath))
+                Files.removeOne(File);
+        }
+        if (!bFound)
+            Files.append(BoxedPath);
+    }
+    if (Files.isEmpty())
+        return;
+
+    auto pBoxPlus = m_pBox.objectCast<CSandBoxPlus>();
+    auto Plain = [](QString File) { while (File.length() > 1 && File.endsWith("/")) File.chop(1); return File; };
+
+    // Marks of what was deleted in the box: nothing to run, recover or throw away - only to take
+    // away again, which brings back what the box had before.
+    QStringList Marks;
+    foreach(const QString & File, Files) {
+        if (IsDeletionMark(QFileInfo(File)))
+            Marks.append(File);
+    }
+    if (!Marks.isEmpty()) {
+        // A snapshot stays what it was when it was taken: a deletion it holds is shown, not taken back.
+        QString Kept = m_pBox->GetFileRoot() + "/snapshots/";
+        bool bInSnapshot = false;
+        foreach(const QString & Mark, Marks)
+            bInSnapshot |= Mark.startsWith(Kept);
+        QMenu MarkMenu(this);
+        QAction* pRestore = MarkMenu.addAction(Marks.count() == 1 ? tr("Restore (Take the Deletion Back)") : tr("Restore %1 Items (Take the Deletions Back)").arg(Marks.count()));
+        if (bInSnapshot) {
+            pRestore->setEnabled(false);
+            MarkMenu.addAction(tr("Deleted before the snapshot was taken: a snapshot is not changed"))->setEnabled(false);
+        }
+        QAction* pCopy = MarkMenu.addAction(tr("Copy Path"));
+        QAction* pChosen = MarkMenu.exec(QCursor::pos());
+        if (pChosen == pCopy)
+            QApplication::clipboard()->setText(Marks.join("\n"));
+        else if (pChosen == pRestore) {
+            // the layer of a box that is up is in use by its overlay
+            if (m_pBox->GetActiveProcessCount() > 0) {
+                QMessageBox::warning(this, "Sandboxie-Plus", tr("A deletion cannot be taken back while programs of the box run. End them first."));
+                return;
+            }
+            QStringList Failed;
+            foreach(const QString & Mark, Marks) {
+                // once more, now: only a mark is removed, never a file
+                if (Mark.startsWith(Kept) || !IsDeletionMark(QFileInfo(Mark)) || unlink(QFile::encodeName(Mark).constData()) != 0)
+                    Failed.append(Mark);
+            }
+            if (!Failed.isEmpty())
+                QMessageBox::critical(this, "Sandboxie-Plus", tr("These could not be restored:\n\n%1").arg(Failed.join("\n")));
+        }
+        return;
+    }
+    // the name a program of the box knows the file by
+    auto InBox = [&](const QString& File) {
+        QString Real = theAPI->GetRealPath(m_pBox.data(), Plain(File));
+        return Real.isEmpty() ? Plain(File) : Real;
+    };
+    bool bSingleFile = Files.count() == 1 && !Files.first().endsWith("/");
+    bool bInLayer = true; // only what the box's programs wrote is recovered: a prefix is not taken apart
+    foreach(const QString & File, Files) {
+        if (theAPI->GetRealPath(m_pBox.data(), Plain(File)).isEmpty())
+            bInLayer = false;
+    }
+
+    QString FoundPin;
+    if (bSingleFile && pBoxPlus) {
+        foreach(const QString & RunOption, m_pBox->GetTextList("RunCommand", true)) {
+            QVariantMap Entry = GetRunEntry(RunOption);
+            QString CmdFile = pBoxPlus->GetCommandFile(Entry["Command"].toString());
+            if (CmdFile == InBox(Files.first()) || CmdFile == Plain(Files.first())) {
+                FoundPin = RunOption;
+                break;
+            }
+        }
+    }
+
+    QMenu Menu(this);
+    QAction* pRun = bSingleFile ? Menu.addAction(CSandMan::GetIcon("Start"), tr("Run in Box")) : NULL;
+    QAction* pOpen = bSingleFile ? Menu.addAction(tr("Open with the System's Program")) : NULL;
+    QAction* pShow = Files.count() == 1 ? Menu.addAction(tr("Show in File Manager")) : NULL;
+    Menu.addSeparator();
+    QAction* pRecover = Menu.addAction(tr("Recover to Same Folder"));
+    QAction* pRecoverAny = Menu.addAction(tr("Recover to Any Folder"));
+    pRecover->setEnabled(bInLayer);
+    pRecoverAny->setEnabled(bInLayer);
+    QAction* pCheck = NULL;
+    if (!CSandMan::GetFileCheckers(m_pBox).isEmpty()) {
+        pCheck = Menu.addAction(tr("Run Recovery Checks"));
+        pCheck->setEnabled(bInLayer);
+    }
+    QAction* pPin = NULL;
+    QAction* pShortcut = NULL;
+    if (bSingleFile && pBoxPlus) {
+        Menu.addSeparator();
+        pPin = Menu.addAction(tr("Pin to Box Run Menu"));
+        pPin->setCheckable(true);
+        pPin->setChecked(!FoundPin.isEmpty());
+        pShortcut = Menu.addAction(tr("Create Shortcut"));
+    }
+    Menu.addSeparator();
+    QAction* pCopyPath = Menu.addAction(tr("Copy Path"));
+    QAction* pDelete = Menu.addAction(CSandMan::GetIcon("Remove"), tr("Move to Trash"));
+
+    QAction* pAction = Menu.exec(QCursor::pos());
+    if (!pAction)
+        return;
+
+    if (pAction == pRun)
+    {
+        QString Program = InBox(Files.first());
+        theGUI->RunStart(m_pBox->GetName(), "\"" + Program + "\"", CBoxAPI::eStartDefault, QFileInfo(Program).absolutePath());
+    }
+    else if (pAction == pOpen)
+        QDesktopServices::openUrl(QUrl::fromLocalFile(Plain(Files.first())));
+    else if (pAction == pShow)
+        QDesktopServices::openUrl(QUrl::fromLocalFile(Files.first().endsWith("/") ? Plain(Files.first()) : QFileInfo(Files.first()).absolutePath()));
+    else if (pAction == pCopyPath)
+    {
+        QStringList Paths;
+        foreach(const QString & File, Files)
+            Paths.append(Plain(File));
+        QApplication::clipboard()->setText(Paths.join("\n"));
+    }
+    else if (pAction == pRecover || pAction == pRecoverAny)
+    {
+        QString RecoveryFolder;
+        if (pAction == pRecoverAny) {
+            RecoveryFolder = QFileDialog::getExistingDirectory(this, CFileView::tr("Select Directory"));
+            if (RecoveryFolder.isEmpty())
+                return;
+        }
+
+        // every file with the folder it was picked in, and its path from there
+        QList<QPair<QString, QString>> FileList;
+        foreach(const QString & File, Files)
+        {
+            QString Parent = QFileInfo(Plain(File)).absolutePath();
+            QStringList All;
+            if (File.endsWith("/")) {
+                QDirIterator I(Plain(File), QDir::Files | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+                while (I.hasNext())
+                    All.append(I.next());
+            }
+            else
+                All.append(File);
+            foreach(const QString & One, All) {
+                if (!RecoveryFolder.isEmpty())
+                    FileList.append(qMakePair(One, RecoveryFolder + One.mid(Parent.length())));
+                else
+                    FileList.append(qMakePair(One, theAPI->GetRealPath(m_pBox.data(), One)));
+            }
+        }
+
+        SB_PROGRESS Status = theGUI->RecoverFiles(m_pBox->GetName(), FileList, theGUI, 0);
+        if (Status.GetStatus() == OP_ASYNC)
+            theGUI->AddAsyncOp(Status.GetValue());
+    }
+    else if (pAction == pCheck)
+    {
+        QStringList Plains;
+        foreach(const QString & File, Files)
+            Plains.append(Plain(File));
+        SB_PROGRESS Status = theGUI->CheckFiles(m_pBox->GetName(), Plains);
+        if (Status.GetStatus() == OP_ASYNC)
+            theGUI->AddAsyncOp(Status.GetValue());
+    }
+    else if (pAction == pPin)
+    {
+        if (FoundPin.isEmpty())
+            pBoxPlus->AppendText("RunCommand", QFileInfo(Files.first()).fileName() + "|" + pBoxPlus->MakeBoxCommand(InBox(Files.first())));
+        else
+            pBoxPlus->DelValue("RunCommand", FoundPin);
+    }
+    else if (pAction == pShortcut)
+    {
+        QString Program = InBox(Files.first());
+        CSbieView::CreateShortcutEx("\"" + Program + "\"", m_pBox->GetName(), "", Program, 0, QFileInfo(Program).absolutePath());
+    }
+    else if (pAction == pDelete)
+    {
+        // The layer of a box that is up is in use by its overlay: what is taken
+        // out from under it is not gone for the programs, or worse.
+        if (m_pBox->GetBool("Isolated", false) && m_pBox->GetActiveProcessCount() > 0) {
+            QMessageBox::warning(this, "Sandboxie-Plus", tr("Files of a box cannot be deleted from here while its programs run. End them first."));
+            return;
+        }
+        if (QMessageBox::question(this, "Sandboxie-Plus", Files.count() == 1
+            ? tr("Move \"%1\" to the trash?").arg(QFileInfo(Plain(Files.first())).fileName())
+            : tr("Move the %1 selected items to the trash?").arg(Files.count()), QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
+            return;
+        // The user's trash, made where an account never used one: without the
+        // folders Qt does not move anything there.
+        QString Trash = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/Trash";
+        if (!QFileInfo(Trash).exists() && QDir().mkpath(Trash)) {
+            QFile::setPermissions(Trash, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+            QDir().mkpath(Trash + "/files");
+            QDir().mkpath(Trash + "/info");
+        }
+        QStringList Failed;
+        foreach(const QString & File, Files) {
+            if (!QFile::moveToTrash(Plain(File)))
+                Failed.append(Plain(File));
+        }
+        if (!Failed.isEmpty())
+            QMessageBox::critical(this, tr("Delete Failed"), tr("The selected files could not be deleted.\n\n%1").arg(Failed.join("\n")));
+    }
+#endif
 }
 
 void CFileView::OnFileDblClick(const QModelIndex &)
 {
+#ifdef _WIN32
     if (!m_pFileModel) return;
 
 	QModelIndex sourceIndex = m_pProxyModel ? m_pProxyModel->mapToSource(m_pTreeView->currentIndex()) : m_pTreeView->currentIndex();
     QString BoxedPath = m_pFileModel->fileInfo(sourceIndex).absoluteFilePath();
 
     ShellExecuteW(NULL, NULL, BoxedPath.toStdWString().c_str(), NULL, m_pBox->GetFileRoot().toStdWString().c_str(), SW_SHOWNORMAL);
+#else
+    // A program of Windows is run in the box it is in; anything else is opened
+    // by what this system has for it, as a double click in Windows' own
+    // file manager would.
+    if (!m_pFileModel || m_pBox.isNull()) return;
+
+    QModelIndex sourceIndex = m_pProxyModel ? m_pProxyModel->mapToSource(m_pTreeView->currentIndex()) : m_pTreeView->currentIndex();
+    QFileInfo Info = m_pFileModel->fileInfo(sourceIndex);
+    if (Info.isDir() || IsDeletionMark(Info))
+        return; // the tree opens a folder; a mark of something deleted is nothing to open
+    QString BoxedPath = Info.absoluteFilePath();
+    static const QStringList Programs = { "exe", "msi", "bat", "cmd", "com", "lnk" };
+    if (Programs.contains(Info.suffix().toLower())) {
+        QString Real = theAPI->GetRealPath(m_pBox.data(), BoxedPath);
+        QString Program = Real.isEmpty() ? BoxedPath : Real;
+        theGUI->RunStart(m_pBox->GetName(), "\"" + Program + "\"", CBoxAPI::eStartDefault, QFileInfo(Program).absolutePath());
+    }
+    else
+        QDesktopServices::openUrl(QUrl::fromLocalFile(BoxedPath));
+#endif
 }
 
 

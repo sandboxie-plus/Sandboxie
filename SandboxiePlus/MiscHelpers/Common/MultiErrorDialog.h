@@ -1,7 +1,7 @@
 #pragma once
 #include "PanelView.h"
 
-class MISCHELPERS_EXPORT CMultiErrorDialog : public QDialog
+class GUIHELPERS_EXPORT CMultiErrorDialog : public QDialog
 {
 	Q_OBJECT
 
@@ -23,4 +23,4 @@ private:
 	CPanelWidgetEx*			m_pErrors;
 
 	QDialogButtonBox *		m_pButtonBox;
-};
+};

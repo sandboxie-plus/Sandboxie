@@ -4,6 +4,14 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 
 
+## [1.20.0 / 5.75.0] - 2027-??-??
+
+### Changed
+- reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
+- Sandboxie-Plus can now also be built with CMake
+
+
+
 ## [1.19.3 / 5.74.3] - 2026-12-??
 
 ### Added
@@ -13,6 +21,19 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 - fixed incorrect SandMan security warnings for `StripSystemPrivileges` [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805) (thanks ilesssh)
 - fixed line numbers disappearing when returning to the global INI section editor
+
+## [1.20.0 / 5.75.0] - 2027-??-??
+
+### Added
+- added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
+  - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
+
+### Changed
+- Sandboxie-Plus can now also be built with CMake
+- MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll, and the code shared by both products was moved out of QSbieAPI.dll into QBoxAPI.dll
+
+### Removed
+- removed support for building Sandboxie-Plus with Qt 5
 
 
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../mischelpers_global.h"
+#include "../corehelpers_global.h"
 
 // *Note* no archiver specific includes here
 
@@ -23,7 +23,7 @@ struct SCompressParams
 	bool b7z = false;
 };
 
-class MISCHELPERS_EXPORT CArchive
+class COREHELPERS_EXPORT CArchive
 {
 public:
 	CArchive(const QString &ArchivePath, QIODevice* pDevice = NULL);
@@ -97,6 +97,13 @@ protected:
 	};
 	QVector<SFile>				m_Files;
 
+	// Path -> ArcIndex, so that adding many files does not take quadratic time;
+	// rebuilt on demand after a file was removed or renamed.
+	static QString				PathKey(QString Path);
+	void						IndexPaths();
+	QHash<QString, int>			m_PathIndex;
+	bool						m_PathIndexValid = true;
+
 	struct SProgress
 	{
 		SProgress(){
@@ -118,7 +125,7 @@ protected:
 
 #endif
 
-struct MISCHELPERS_EXPORT SArcInfo
+struct COREHELPERS_EXPORT SArcInfo
 {
 	SArcInfo() 
 	{
@@ -133,7 +140,7 @@ struct MISCHELPERS_EXPORT SArcInfo
 	bool		FixRar;
 };
 
-SArcInfo MISCHELPERS_EXPORT GetArcInfo(const QString &FileName);
+SArcInfo COREHELPERS_EXPORT GetArcInfo(const QString &FileName);
 
 class CArchiveInterface;
 extern CArchiveInterface theArc;

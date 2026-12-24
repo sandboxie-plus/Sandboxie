@@ -5,6 +5,7 @@
 #include "ui_SettingsWindow.h"
 #include "PendingChanges.h"
 #include "../../MiscHelpers/Common/SettingsWidgets.h"
+#include "SbiePlusAPI.h" // SBIE_HAS_DIAG_EVENTS
 
 void FixTriStateBoxPallete(QWidget* pWidget);
 
@@ -170,6 +171,10 @@ private slots:
 	void OnUpdateData(const QVariantMap& Data, const QVariantMap& Params);
 	void OnUpdate(const QString& Channel);
 
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void OnDiagChanged();
+#endif
+
 	void OnSetTree();
 
 	void OnSelectIniEditFont();
@@ -188,6 +193,8 @@ protected:
 	void	AddMessageItem(const QString& ID, const QString& Text = QString());
 
 	void	AddWarnEntry(const QString& Name, int type);
+
+	void	ApplyPlatform(); // SettingsPlatform.cpp
 
 	void	LoadSettings();
 	void	SaveSettings();
@@ -255,7 +262,11 @@ extern quint32 g_FeatureFlags;
 
 extern QByteArray g_Certificate;
 
-#include "..\..\Sandboxie\core\drv\verify.h"
+#ifdef _WIN32
+#include "../../Sandboxie/core/drv/verify.h"
+#else
+#include "../../QBoxAPI/BoxCert.h" // the same, for the other backends
+#endif
 
 extern SCertInfo g_CertInfo;
 

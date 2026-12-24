@@ -66,4 +66,4 @@ private:
 
     Node *stack = nullptr;
     QVector<Page*> pages;
-};
+};

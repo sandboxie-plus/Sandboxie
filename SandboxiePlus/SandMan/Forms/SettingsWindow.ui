@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>820</width>
-    <height>598</height>
+    <height>624</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -48,7 +48,7 @@
         <enum>QTabWidget::TabPosition::North</enum>
        </property>
        <property name="currentIndex">
-        <number>2</number>
+        <number>0</number>
        </property>
        <widget class="QWidget" name="tabGeneral">
         <attribute name="title">
@@ -58,7 +58,7 @@
          <item row="0" column="0">
           <widget class="QTabWidget" name="tabsGeneral">
            <property name="currentIndex">
-            <number>0</number>
+            <number>2</number>
            </property>
            <widget class="QWidget" name="tab_3">
             <attribute name="title">
@@ -1178,7 +1178,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
          <item row="1" column="0">
           <widget class="QTabWidget" name="tabsGUI">
            <property name="currentIndex">
-            <number>0</number>
+            <number>2</number>
            </property>
            <widget class="QWidget" name="tabUI">
             <attribute name="title">
@@ -2515,6 +2515,127 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
                   <string/>
                  </property>
                 </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="tabDiagnostics">
+            <attribute name="title">
+             <string>Troubleshooting</string>
+            </attribute>
+            <layout class="QGridLayout" name="gridLayout_27">
+             <item row="0" column="0">
+              <layout class="QGridLayout" name="gridLayout_21">
+               <item row="7" column="2">
+                <spacer name="verticalSpacer_21">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item row="1" column="1" colspan="4">
+                <widget class="QCheckBox" name="chkNoDiagData">
+                 <property name="text">
+                  <string>Record Diagnsotic Events</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="1">
+                <spacer name="verticalSpacer_19">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item row="4" column="3" colspan="2">
+                <widget class="QRadioButton" name="radDiagNotify">
+                 <property name="text">
+                  <string>Show Event Notification</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="2" colspan="3">
+                <widget class="QCheckBox" name="chkDiagMonitor">
+                 <property name="toolTip">
+                  <string>Monitor diagnostic events for issues and offer known remediations</string>
+                 </property>
+                 <property name="text">
+                  <string>Enable Automated Troubleshooting</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="4">
+                <spacer name="horizontalSpacer_23">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item row="5" column="4">
+                <widget class="QCheckBox" name="chkQuickDiag">
+                 <property name="text">
+                  <string>Submit with one click</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="2" colspan="3">
+                <widget class="QLabel" name="lblDiagReport">
+                 <property name="text">
+                  <string>Diagnostic Report Options</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="3" colspan="2">
+                <widget class="QRadioButton" name="radAutoReport">
+                 <property name="text">
+                  <string>Submit Reports Automatically</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblHelp">
+                 <property name="font">
+                  <font>
+                   <bold>true</bold>
+                   <kerning>true</kerning>
+                  </font>
+                 </property>
+                 <property name="text">
+                  <string>Diagnostic Events</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="3">
+                <spacer name="verticalSpacer_18">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
                </item>
               </layout>
              </item>

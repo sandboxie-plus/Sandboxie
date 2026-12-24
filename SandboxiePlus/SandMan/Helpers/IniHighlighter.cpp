@@ -179,11 +179,7 @@ namespace {
 		normalized.replace(QLatin1Char('\n'), QLatin1Char(';'));
 
 		QStringList result;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 		const QStringList tokens = normalized.split(';', Qt::SkipEmptyParts);
-#else
-		const QStringList tokens = normalized.split(';', QString::SkipEmptyParts);
-#endif
 		for (const QString& token : tokens) {
 			const QString item = token.trimmed();
 			if (item.isEmpty())
@@ -345,11 +341,7 @@ namespace {
 		normalized.replace(QLatin1Char('\n'), QLatin1Char(';'));
 
 		QHash<QString, QString> result;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 		const QStringList tokens = normalized.split(';', Qt::SkipEmptyParts);
-#else
-		const QStringList tokens = normalized.split(';', QString::SkipEmptyParts);
-#endif
 		for (const QString& token : tokens) {
 			const QStringList parts = token.split('|');
 			if (parts.size() < 2)
@@ -1027,11 +1019,7 @@ static QString ResolveTooltipStyleColor(const QString& colorValue)
 	if (trimmedColor.isEmpty())
 		return QString();
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 	const QStringList themedColors = trimmedColor.split(',', Qt::KeepEmptyParts);
-#else
-	const QStringList themedColors = trimmedColor.split(',', QString::KeepEmptyParts);
-#endif
 	if (themedColors.size() != 2)
 		return trimmedColor;
 
@@ -1164,9 +1152,6 @@ void CIniHighlighter::loadSettingsIni(const QString& filePath)
     QMap<QString, QMap<QString, QStringList>> localizedConfigLines;
 
     QTextStream in(&file);
-#if QT_VERSION < QT_VERSION_CHECK(6,0,0)
-    in.setCodec("UTF-8");
-#endif
 
     QString currentSection;
     currentSection.reserve(64);
@@ -1368,9 +1353,6 @@ void CIniHighlighter::applyUserIniOverrides(const QString& masterVersion, const 
 		return;
 
 	QTextStream userIn(&userFile);
-#if QT_VERSION < QT_VERSION_CHECK(6,0,0)
-	userIn.setCodec("UTF-8");
-#endif
 	QString userVersion;
 	QList<QPair<QString, QString>> userLines;
 	parseIniFile(userIn, [&](const QString& section, const QString& key, const QString& value) {
@@ -1425,11 +1407,7 @@ template<CIniHighlighter::KeywordType Type>
 CIniHighlighter::KeywordMappings<Type> CIniHighlighter::parseKeywordMappings(const QString& value)
 {
 	KeywordMappings<Type> mappings;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 	QStringList mappingStrings = value.split(';', Qt::SkipEmptyParts);
-#else
-	QStringList mappingStrings = value.split(';', QString::SkipEmptyParts);
-#endif
 
 	for (const QString& mapping : mappingStrings) {
 		QStringList parts = mapping.split('|');
@@ -1484,11 +1462,7 @@ CIniHighlighter::TooltipCellStyles CIniHighlighter::parseStyleConfig(const QStri
         // Parse format requirements (second part)
         if (parts.size() >= 2 && !parts[1].trimmed().isEmpty()) {
             QString formatStr = parts[1].trimmed().toLower();
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
             QStringList formats = formatStr.split(',', Qt::SkipEmptyParts);
-#else
-            QStringList formats = formatStr.split(',', QString::SkipEmptyParts);
-#endif
             for (const QString& format : formats) {
                 QString fmt = format.trimmed();
                 if (fmt == "bold") {
@@ -3335,11 +3309,7 @@ void CIniHighlighter::parseHideConfRules(const QString& value, QHash<QString, QS
 	if (value.isEmpty())
 		return;
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 	QStringList ruleStrings = value.split(';', Qt::SkipEmptyParts);
-#else
-	QStringList ruleStrings = value.split(';', QString::SkipEmptyParts);
-#endif
 
 	for (const QString& rule : ruleStrings) {
 		QStringList parts = rule.split('|');
@@ -3360,11 +3330,7 @@ void CIniHighlighter::parseDisabledSettingsRules(const QString& value)
 	normalized.replace(QStringLiteral("\\n"), QStringLiteral(";"));
 	normalized.replace(QLatin1Char('\n'), QLatin1Char(';'));
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 	const QStringList ruleStrings = normalized.split(';', Qt::SkipEmptyParts);
-#else
-	const QStringList ruleStrings = normalized.split(';', QString::SkipEmptyParts);
-#endif
 
 	for (const QString& ruleString : ruleStrings) {
 		const QStringList parts = ruleString.split('|');
@@ -3670,4 +3636,10 @@ void CIniHighlighter::MarkUserSettingsDirty()
 	QMutexLocker locker(&settingsMutex);
 	userSettingsDirty = true;
 	invalidateCompletionCandidatesCache();
+}
+
+const CIniHighlighter::TooltipCellStyles& CIniHighlighter::noCellStyles()
+{
+	static const TooltipCellStyles Styles;
+	return Styles;
 }

@@ -7,6 +7,15 @@
 #include "../MiscHelpers/Common/Common.h"
 #include "SettingsWindow.h"
 
+// what parts of a path are separated with
+#ifdef _WIN32
+#define PSEP "\\"
+#define DIR_ALL QDir::AllEntries
+#else
+#define PSEP "/"
+#define DIR_ALL (QDir::AllEntries | QDir::Hidden | QDir::System)
+#endif
+
 
 #if defined(Q_OS_WIN)
 #include <wtypes.h>
@@ -131,10 +140,12 @@ bool IsNtNamespacePath(const QString& path)
 	return path.startsWith('\\') && !path.startsWith("\\\\");
 }
 
+#ifdef _WIN32 // Windows only: used by the Windows branches below
 int OrdinalWCharEqual(WCHAR leftChar, WCHAR rightChar)
 {
 	return CompareStringOrdinal(&leftChar, 1, &rightChar, 1, TRUE) == CSTR_EQUAL;
 }
+#endif
 
 QString NormalizePath(QString path)
 {
@@ -318,6 +329,7 @@ QString ResolveNtCandidatePath(const QString& path)
 bool WildcardMatchWhole(const QString& pattern, const QString& text, bool relative,
 	QVector<quint8>& rows)
 {
+#ifdef _WIN32 // the other branch is for everything else
 	const size_t textLen = static_cast<size_t>(text.length());
 	const size_t rowsRequired = (textLen + 1) * 2;
 	rows.resize(static_cast<int>(rowsRequired));
@@ -337,10 +349,26 @@ bool WildcardMatchWhole(const QString& pattern, const QString& text, bool relati
 		reinterpret_cast<unsigned char*>(rows.data()),
 		rowsRequired,
 		OrdinalWCharEqual) != 0;
+#else
+	// The same matching, with the letters as they are written (names on this system differ by
+	// case) and either way of writing a path's separator taken for the other: a pattern is kept
+	// with "\", a path here is written with "/".
+	const std::wstring patternText = pattern.toStdWString(), candidateText = text.toStdWString();
+	const size_t textLen = candidateText.size();
+	const size_t rowsRequired = (textLen + 1) * 2;
+	rows.resize(static_cast<int>(rowsRequired));
+	const size_t matchStart = relative ? static_cast<size_t>(RelativeMatchStart(text)) : static_cast<size_t>(0);
+	return RecoveryWildcardMatchWholeCore(patternText.c_str(), candidateText.c_str(), textLen, matchStart,
+		reinterpret_cast<unsigned char*>(rows.data()), rowsRequired,
+		[](wchar_t patternChar, wchar_t textChar) -> int {
+			return patternChar == textChar || (RecoveryWildcardIsPathSeparator(patternChar) && RecoveryWildcardIsPathSeparator(textChar));
+		}) != 0;
+#endif
 }
 
 bool LiteralIgnoreMatch(const QString& pattern, const QString& text)
 {
+#ifdef _WIN32 // the other branch is for everything else
 	const wchar_t* patternText = reinterpret_cast<const wchar_t*>(pattern.utf16());
 	const wchar_t* candidateText = reinterpret_cast<const wchar_t*>(text.utf16());
 	const size_t patternLength = static_cast<size_t>(pattern.length());
@@ -358,6 +386,24 @@ bool LiteralIgnoreMatch(const QString& pattern, const QString& text)
 	}
 
 	return false;
+#else
+	// as above: letters as written, either separator for the other
+	auto Same = [&](int textFrom) {
+		for (int i = 0; i < pattern.length(); i++) {
+			const QChar p = pattern.at(i), t = text.at(textFrom + i);
+			if (p != t && !(IsPathSeparator(p) && IsPathSeparator(t)))
+				return false;
+		}
+		return true;
+	};
+	if (text.length() < pattern.length())
+		return false;
+	// the folder itself, or what is in it
+	if (Same(0) && (text.length() == pattern.length() || IsPathSeparator(text.at(pattern.length()))))
+		return true;
+	// what a name ends with: ".tmp"
+	return Same(text.length() - pattern.length());
+#endif
 }
 
 bool IgnorePatternMatch(const QString& pattern, bool hasWildcard,
@@ -425,11 +471,17 @@ CRecoveryWindow::CRecoveryWindow(const CSandBoxPtr& pBox, bool bImmediate, QWidg
 	setWindowFlags(flags);
 
 	//setWindowState(Qt::WindowActive);
+#ifdef _WIN32
 	SetForegroundWindow((HWND)QWidget::winId());
+#else
+	activateWindow();
+	raise();
+#endif
 
 	bool bAlwaysOnTop = theGUI->IsAlwaysOnTop() || (bImmediate && theConf->GetBool("Options/RecoveryOnTop", true));
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, bAlwaysOnTop);
 
+#ifdef _WIN32
 	if (!bAlwaysOnTop) {
 		HWND hWnd = (HWND)this->winId();
 		SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
@@ -437,6 +489,7 @@ CRecoveryWindow::CRecoveryWindow(const CSandBoxPtr& pBox, bool bImmediate, QWidg
 			SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 		});
 	}
+#endif
 
 	ui.setupUi(this);
 	this->setWindowTitle(tr("%1 - File Recovery").arg(CSandMan::GetBoxDisplayName(pBox)));
@@ -528,6 +581,7 @@ CRecoveryWindow::CRecoveryWindow(const CSandBoxPtr& pBox, bool bImmediate, QWidg
 	QMenu* pDelMenu = new QMenu(ui.btnDeleteAll);
 	pDelMenu->addAction(tr("Delete everything, including all snapshots"), this, SLOT(OnDeleteEverything()));
 	ui.btnDeleteAll->setPopupMode(QToolButton::MenuButtonPopup);
+	ui.btnDeleteAll->setMinimumWidth(ui.btnDeleteAll->fontMetrics().horizontalAdvance(ui.btnDeleteAll->text()) + 44); // the text and the arrow: it was cut short
 	ui.btnDeleteAll->setMenu(pDelMenu);
 
 	restoreGeometry(theConf->GetBlob("RecoveryWindow/Window_Geometry"));
@@ -547,6 +601,12 @@ CRecoveryWindow::CRecoveryWindow(const CSandBoxPtr& pBox, bool bImmediate, QWidg
 			m_WildcardRecoverFolders.append(NormalizeIgnorePattern(NtFolder));
 			continue;
 		}
+#ifndef _WIN32
+		// a folder of this system, as it is written
+		if (NtFolder.startsWith('/'))
+			m_RecoveryFolders.append(QDir::cleanPath(NtFolder));
+		continue;
+#endif
 
 		QString RecFolder = theAPI->ResolveAbsolutePath(NtFolder);
 
@@ -606,7 +666,7 @@ void CRecoveryWindow::closeEvent(QCloseEvent *e)
 
 void CRecoveryWindow::OnAddFolder()
 {
-	QString Folder = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
+	QString Folder = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", PSEP);
 	if (Folder.isEmpty())
 		return;
 
@@ -801,7 +861,12 @@ int CRecoveryWindow::FindFiles()
 		ui.lblInfo->setText(tr("There are %1 new files available to recover.").arg(m_NewFiles.count()));
 	}
 	else if (m_pCounter == NULL) {
+#ifdef _WIN32
 		m_pCounter = new CRecoveryCounter(m_pBox->GetFileRoot(), this);
+#else
+		// what the box's programs wrote to the home folder; the prefix is not content
+		m_pCounter = new CRecoveryCounter(theAPI->GetBoxedPath(m_pBox.data(), QDir::homePath()), this);
+#endif
 		connect(m_pCounter, SIGNAL(Count(quint32, quint32, quint64)), this, SLOT(OnCount(quint32, quint32, quint64)));
 	}
 
@@ -809,6 +874,16 @@ int CRecoveryWindow::FindFiles()
 	int Count = 0;
 	int UnfilteredCount = 0;
 
+#ifndef _WIN32
+	// The files are in the layer over the home folder, laid out as the home
+	// folder is. Without folders to look in, all of it is shown.
+	if (ui.chkShowAll->checkState() == Qt::Checked || m_RecoveryFolders.isEmpty())
+	{
+		QString Home = QDir::homePath();
+		Count += FindFiles(theAPI->GetBoxedPath(m_pBox.data(), Home), Home, QString(), Home, QString(), &UnfilteredCount).first;
+	}
+	else
+#else
 	if (ui.chkShowAll->checkState() == Qt::Checked)
 	{
 		//for(char drive = 'A'; drive <= 'Z'; drive++)
@@ -832,6 +907,7 @@ int CRecoveryWindow::FindFiles()
 		}
 	}
 	else
+#endif
 	{
 		foreach(const QString & Folder, m_RecoveryFolders)
 			Count += FindFiles(Folder, &UnfilteredCount);
@@ -1129,12 +1205,17 @@ QPair<int, quint64>	CRecoveryWindow::FindFiles(const QString& BoxedFolder,
 	quint64 Size = 0;
 
 	QDir Dir(BoxedFolder);
-	foreach(const QFileInfo& Info, Dir.entryInfoList(QDir::AllEntries))
+	foreach(const QFileInfo& Info, Dir.entryInfoList(DIR_ALL))
 	{
 		QString Name = Info.fileName();
 		if (Name == "." || Name == "..")
 			continue;
-		QString Path = Info.filePath().replace("/", "\\");
+		QString Path = Info.filePath().replace("/", PSEP);
+#ifndef _WIN32
+		// a link to a folder leads out of the layer; and what marks a deleted file is no file
+		if (!Info.isFile() && (Info.isSymLink() || !Info.isDir()))
+			continue;
+#endif
 
 		if (Info.isFile())
 		{
@@ -1180,7 +1261,7 @@ QPair<int, quint64>	CRecoveryWindow::FindFiles(const QString& BoxedFolder,
 		{
 			const QString NtPath = NtFolder.isEmpty()
 				? QString() : NtFolder + "\\" + Name;
-			auto CountSize = FindFiles(Path, RealFolder + "\\" + Name,
+			auto CountSize = FindFiles(Path, RealFolder + PSEP + Name,
 				NtPath, Name, RealFolder, pUnfilteredCount, bWildcardOnly);
 			Count += CountSize.first;
 			Size += CountSize.second;
@@ -1224,7 +1305,7 @@ QMap<QString, CRecoveryWindow::SRecItem> CRecoveryWindow::GetFiles()
 			//	HasShare = true;
 			QString CurPath = File["DiskPath"].toString();;
 			FileMap[File["BoxPath"].toString()].FullPath = CurPath;
-			FileMap[File["BoxPath"].toString()].RelPath = CurPath.mid(CurPath.lastIndexOf("\\"));
+			FileMap[File["BoxPath"].toString()].RelPath = CurPath.mid(CurPath.lastIndexOf(PSEP));
 		}
 		else
 		{
@@ -1253,7 +1334,7 @@ QMap<QString, CRecoveryWindow::SRecItem> CRecoveryWindow::GetFiles()
 						QString CurPath = File["DiskPath"].toString();
 						FileMap[File["BoxPath"].toString()].FullPath = CurPath;
 
-						QString RelPath = CurPath.mid(Split2(DirPath, "\\", true).first.length());
+						QString RelPath = CurPath.mid(Split2(DirPath, PSEP, true).first.length());
 						if (RelPath.length() > FileMap[File["BoxPath"].toString()].RelPath.length())
 							FileMap[File["BoxPath"].toString()].RelPath = RelPath;
 					}
@@ -1277,7 +1358,7 @@ void CRecoveryWindow::RecoverFiles(bool bBrowse, QString RecoveryFolder)
 	}*/
 
 	if (bBrowse && RecoveryFolder.isEmpty()) {
-		RecoveryFolder = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
+		RecoveryFolder = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", PSEP);
 		if (RecoveryFolder.isEmpty())
 			return;
 		
@@ -1344,14 +1425,18 @@ void CRecoveryCounter::run()
 		if (!m_run) break;
 
 		QDir Dir(Folders.takeFirst());
-		foreach(const QFileInfo & Info, Dir.entryInfoList(QDir::AllEntries))
+		foreach(const QFileInfo & Info, Dir.entryInfoList(DIR_ALL))
 		{
 			if (!m_run) break;
 
 			QString Name = Info.fileName();
 			if (Name == "." || Name == "..")
 				continue;
-			QString Path = Info.filePath().replace("/", "\\");
+			QString Path = Info.filePath().replace("/", PSEP);
+#ifndef _WIN32
+			if (!Info.isFile() && (Info.isSymLink() || !Info.isDir()))
+				continue;
+#endif
 			if (Info.isFile())
 			{
 				fileCount++;

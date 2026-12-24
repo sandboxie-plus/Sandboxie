@@ -1,4 +1,6 @@
 #include "stdafx.h"
+#include <QDesktopServices>
+#include <QStyledItemDelegate>
 #include "OptionsWindow.h"
 #include "BorderFontDialog.h"
 #include "SandMan.h"
@@ -10,9 +12,22 @@
 #include "Helpers/WinAdmin.h"
 #include "Helpers/WinHelper.h"
 #include "Windows/BoxImageWindow.h"
+#ifdef PRODUCT_WINEBOXIE
+#include "WinePresetPage.h"
+#include "WineSetupPage.h"
+#include "WineEnvPage.h"
+#include "WineDebugPage.h"
+#include "WineDllPage.h"
+#include "WineGamingPage.h"
+#include "WineDisplayPage.h"
+#include "../Brand.h"
+#include "WineProgramDialog.h"
+#endif
 #include "AddonManager.h"
 #include "../Views/SbieView.h"
+#ifdef _WIN32
 #include "../../../SandboxieTools/ImBox/ImBox.h"
+#endif
 #include "../QSbieAPI/Sandboxie/BoxBorder.h"
 #include <QFormLayout>
 #include <QDialogButtonBox>
@@ -47,9 +62,37 @@ protected:
 	bool m_bAdvanced;
 };
 
+// The badge and its option sit in a holder of their own: an option taken out
+// of sight (where a kind of box has it not, OptionsPlatform.cpp) takes the
+// holder and its badge with it, whether before or after the badge was added.
+class CCertBadgeHolder: public QWidget
+{
+public:
+	CCertBadgeHolder(QWidget* pOption): m_pOption(pOption)
+	{
+		pOption->installEventFilter(this);
+	}
+
+	void Follow()
+	{
+		// hidden on purpose; a widget being moved into a layout is hidden for a moment too
+		setVisible(!(m_pOption->isHidden() && m_pOption->testAttribute(Qt::WA_WState_ExplicitShowHide)));
+	}
+
+protected:
+	bool eventFilter(QObject* pObject, QEvent* pEvent)
+	{
+		if (pObject == m_pOption && (pEvent->type() == QEvent::ShowToParent || pEvent->type() == QEvent::HideToParent))
+			Follow();
+		return QWidget::eventFilter(pObject, pEvent);
+	}
+
+	QWidget* m_pOption;
+};
+
 void COptionsWindow__AddCertIcon(QWidget* pOriginalWidget, bool bAdvanced = false)
 {
-	QWidget* pWidget = new QWidget();
+	CCertBadgeHolder* pWidget = new CCertBadgeHolder(pOriginalWidget);
 	QHBoxLayout* pLayout = new QHBoxLayout(pWidget);
 	pLayout->setContentsMargins(0, 0, 0, 0);
 	pLayout->setSpacing(0);
@@ -57,6 +100,7 @@ void COptionsWindow__AddCertIcon(QWidget* pOriginalWidget, bool bAdvanced = fals
 	pLayout->setAlignment(Qt::AlignLeft);
 	pOriginalWidget->parentWidget()->layout()->replaceWidget(pOriginalWidget, pWidget);
 	pLayout->insertWidget(0, pOriginalWidget);
+	pWidget->Follow();
 }
 
 void COptionsWindow::CreateGeneral()
@@ -107,6 +151,10 @@ void COptionsWindow::CreateGeneral()
 	});
 
 
+#ifndef _WIN32
+	// a Wine prefix and nothing more; the others are levels of isolation on top
+	ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eOpen), tr("Open Box (no isolation)"), (int)CSandBoxPlus::eOpen);
+#endif
 	ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eHardenedPlus), tr("Hardened Sandbox with Data Protection"), (int)CSandBoxPlus::eHardenedPlus);
 	ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eHardened), tr("Security Hardened Sandbox"), (int)CSandBoxPlus::eHardened);
 	ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eDefaultPlus), tr("Sandbox with Data Protection"), (int)CSandBoxPlus::eDefaultPlus);
@@ -114,6 +162,13 @@ void COptionsWindow::CreateGeneral()
 	//ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eInsecure), tr("INSECURE Configuration (please change)"), (int)CSandBoxPlus::eInsecure);
 	ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eAppBoxPlus), tr("Application Compartment with Data Protection"), (int)CSandBoxPlus::eAppBoxPlus);
 	ui.cmbBoxType->addItem(theGUI->GetBoxIcon(CSandBoxPlus::eAppBox), tr("Application Compartment"), (int)CSandBoxPlus::eAppBox);
+
+#ifndef _WIN32
+	// The list of a combo box is drawn like a menu by the styles here, and menus go without
+	// icons where the desktop says so. The type's icon is what tells the types apart: with a
+	// delegate of its own the list is drawn as a list, icons and all.
+	ui.cmbBoxType->setItemDelegate(new QStyledItemDelegate(ui.cmbBoxType));
+#endif
 
 	connect(ui.lblBoxInfo, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
 
@@ -126,7 +181,11 @@ void COptionsWindow::CreateGeneral()
 		for (int i = 0; i < ui.cmbBoxType->count(); i++)
 		{
 			int BoxType = ui.cmbBoxType->itemData(i, Qt::UserRole).toInt();
+#ifdef _WIN32
 			bool disabled = BoxType != CSandBoxPlus::eDefault;
+#else
+			bool disabled = BoxType != CSandBoxPlus::eOpen; // every isolated type needs the certificate
+#endif
 
 			QStandardItemModel* model = qobject_cast<QStandardItemModel*>(ui.cmbBoxType->model());
 			QStandardItem* item = model->item(i);
@@ -231,6 +290,174 @@ void COptionsWindow::CreateGeneral()
 	connect(ui.chkShowForRun, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
 	connect(ui.chkPinToTray, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
 
+#ifdef PRODUCT_WINEBOXIE
+	// Wineboxie: in the empty line under the box type
+	m_pPortableBox = new QCheckBox(tr("Portable box: keep a copy of this box's settings in its folder"));
+	m_pPortableBox->setToolTip(tr("The copy is updated whenever the settings change. A box folder carrying one brings its settings along when it is imported, on this or another machine."));
+	ui.label_58->hide();
+	connect(m_pPortableBox, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
+
+	// Which Wine the box runs with, and what kind of prefix a new one becomes.
+	m_pWineRunner = new QComboBox();
+	m_pWineRunner->setToolTip(tr("The Wine installation programs in this box are run with. More are found in ~/.local/share/xanasoft/wineboxie/runners and in the folders named by RunnerPath in the global settings."));
+	m_pWineArch = new QComboBox();
+	m_pWineArch->addItem(tr("Wine's default"), "");
+	m_pWineArch->addItem(tr("64 bit (win64)"), "win64");
+	m_pWineArch->addItem(tr("32 bit (win32)"), "win32");
+	connect(m_pWineRunner, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
+	connect(m_pWineArch, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
+
+	// In the page's own grid, so that the label lines up with the others and the fields with theirs:
+	// "Wine:" under "Box Type Preset:", the two fields where the type's field is, and the box under
+	// them where the other boxes of the page begin.
+	// (on the Wine page since 2026-12-08, see below)
+	QWidget* pWineBox = new QWidget();
+	QHBoxLayout* pWineLayout = new QHBoxLayout(pWineBox);
+	pWineLayout->setContentsMargins(0, 0, 0, 0);
+	pWineLayout->addWidget(m_pWineRunner, 1);
+	pWineLayout->addWidget(new QLabel(tr("Prefix:")));
+	pWineLayout->addWidget(m_pWineArch);
+
+	// The box for "portable" goes under them, where the other boxes of the page begin. The grid has no
+	// row left there: the two texts below (what the type is, and the note on the certificate) share
+	// one row from now on, and the box takes the row that frees.
+	QWidget* pTexts = new QWidget();
+	QVBoxLayout* pTextsLayout = new QVBoxLayout(pTexts);
+	pTextsLayout->setContentsMargins(0, 0, 0, 0);
+	ui.gridLayout_8->removeWidget(ui.lblBoxInfo);
+	ui.gridLayout_8->removeWidget(ui.lblSupportCert);
+	pTextsLayout->addWidget(ui.lblBoxInfo);
+	pTextsLayout->addWidget(ui.lblSupportCert);
+	// (with the box for "portable": Wine's own questions when the prefix is made, and where the box is)
+	m_pAskMono = new QCheckBox(tr("Let Wine ask about Mono and Gecko when the prefix is made"));
+	m_pAskMono->setToolTip(tr("Wine offers to fetch its replacements for the .NET Framework (Mono) and for Internet Explorer's engine (Gecko) in a window of its own while a new prefix is made, and the first program waits for the answer. "
+		"Without this the prefix is made without the questions; both can be chosen as components under App Templates."));
+	connect(m_pAskMono, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
+	m_pWineMenus = new QCheckBox(tr("Let Wine add its own menu entries and file types"));
+	m_pWineMenus->setToolTip(tr("Wine's menu builder: for each program a box installs it writes an entry into this system's menu and onto the desktop, and registers the program for the file types it opens, "
+		"so that a file manager opens them with it. Where Wineboxie puts the boxes' programs into the menu and onto the desktop itself (global settings), "
+		"Wine's is turned off in all boxes, its entries being the same ones once more; a box whose programs are to open files from the file manager needs it."));
+	connect(m_pWineMenus, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
+	m_pOpenLinks = new QCheckBox(tr("Open web and mail links outside the box"));
+	m_pOpenLinks->setToolTip(tr("A link a program opens - a web page, a mail address - goes to this system's browser or mail program, which runs outside the box. "
+		"Without this an isolated box keeps them: nothing is opened, and Messages says what was asked for."));
+	connect(m_pOpenLinks, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
+	QWidget* pBoxes = new QWidget();
+	QVBoxLayout* pBoxesLayout = new QVBoxLayout(pBoxes);
+	pBoxesLayout->setContentsMargins(0, 0, 0, 0);
+	pBoxesLayout->addWidget(m_pPortableBox);
+
+	if (!m_Template) {
+		CSandBoxPtr pOwnBox = theAPI->GetBoxByName(m_pBox->GetName());
+		QString Folder = pOwnBox ? pOwnBox->GetFileRoot() : QString();
+		if (!Folder.isEmpty()) {
+			// Where the box is: told, not changed here - that is decided when the box is made.
+			QWidget* pFolder = new QWidget();
+			QHBoxLayout* pFolderLayout = new QHBoxLayout(pFolder);
+			pFolderLayout->setContentsMargins(0, 0, 0, 0);
+			QString Shown = Folder;
+			if (Shown.startsWith(QDir::homePath() + "/")) Shown = "~" + Shown.mid(QDir::homePath().length());
+			QLabel* pPath = new QLabel(tr("Box folder: %1").arg(Shown));
+			pPath->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+			pPath->setToolTip(Folder);
+			QPushButton* pShow = new QPushButton(tr("Show in File Manager"));
+			pShow->setProperty("pending_value_excluded", true);
+			connect(pShow, &QPushButton::clicked, this, [Folder]() {
+				if (QFileInfo(Folder).isDir())
+					QDesktopServices::openUrl(QUrl::fromLocalFile(Folder));
+				else
+					QMessageBox::information(theGUI, "Wineboxie", tr("The folder is made when the first program is started in the box:\n%1").arg(Folder));
+			});
+			pFolderLayout->addWidget(pPath, 1);
+			pFolderLayout->addWidget(pShow);
+			pBoxesLayout->addWidget(pFolder);
+		}
+	}
+	ui.gridLayout_8->addWidget(pBoxes, 10, 1, 1, 13);
+	ui.gridLayout_8->addWidget(pTexts, 11, 1, 1, 13);
+
+	// What is Wine's about the box, each where it is looked for. A page is
+	// read when it is turned to; it is told apart by itself, not by its
+	// number: pages that do not apply are taken out of the tabs later.
+	if (!m_Template) {
+		auto AddPage = [](QTabWidget* pTabs, QWidget* pPage, const QString& Icon, const QString& Title, const std::function<void()>& Reload) {
+			pTabs->addTab(pPage, CSandMan::GetIcon(Icon), Title);
+			// these pages write what is changed at once: nothing in them is ever "not yet applied"
+			foreach(QWidget* pChild, pPage->findChildren<QWidget*>())
+				pChild->setProperty("pending_value_excluded", true);
+			QObject::connect(pTabs, &QTabWidget::currentChanged, pPage, [pTabs, pPage, Reload](int Index) { if (pTabs->widget(Index) == pPage) Reload(); });
+		};
+		// A page of its own, after General Options, for what is Wine's about the box - built the way
+		// the window's other pages are (a grid with tabs in it), so that showTab finds what is in it.
+		QWidget* pWinePage = new QWidget();
+		QGridLayout* pWineGrid = new QGridLayout(pWinePage);
+		QTabWidget* pWineTabs = new QTabWidget();
+		pWineGrid->addWidget(pWineTabs, 0, 0);
+		ui.tabs->insertTab(1, pWinePage, QIcon(BrandAppIcon()), tr("Wine"));
+		// first the Wine itself: which one, what kind of prefix, which Windows it plays
+		QWidget* pMain = new QWidget();
+		QVBoxLayout* pMainLayout = new QVBoxLayout(pMain);
+		QLabel* pMainInfo = new QLabel(tr("The Wine the programs of this box run with, and what Windows they see. "
+			"More Wines are installed in the global settings, on the Wine page."));
+		pMainInfo->setWordWrap(true);
+		pMainLayout->addWidget(pMainInfo);
+		if (CWineAPI::IsDefaultPrefixBox(m_pBox->GetName())) {
+			QLabel* pDefaultInfo = new QLabel(tr("<b>This is Wine's own default prefix, ~/.wine</b>, the one plain \"wine\" uses outside Wineboxie too. "
+				"So it runs with the system's Wine, stays an open box, and has no snapshots."));
+			pDefaultInfo->setWordWrap(true);
+			pMainLayout->addWidget(pDefaultInfo);
+		}
+		QFormLayout* pMainForm = new QFormLayout();
+		pMainForm->addRow(tr("Wine:"), pWineBox);
+		m_pWineWindows = new QComboBox();
+		m_pWineWindows->addItem(tr("Wine's default"), "");
+		const QList<QPair<QString, QString>> Versions = { { "Windows 11", "win11" }, { "Windows 10", "win10" }, { "Windows 8.1", "win81" }, { "Windows 8", "win8" },
+			{ "Windows 7", "win7" }, { "Windows Vista", "vista" }, { "Windows XP", "winxp" }, { "Windows 2000", "win2k" }, { "Windows 98", "win98" } };
+		for (const auto& V : Versions)
+			m_pWineWindows->addItem(V.first, V.second);
+		m_pWineWindows->setToolTip(tr("What Windows the box's programs are told they run on. A program of the run menu can have its own (its Settings)."));
+		connect(m_pWineWindows, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
+		pMainForm->addRow(tr("Windows version:"), m_pWineWindows);
+		pMainLayout->addLayout(pMainForm);
+		pMainLayout->addWidget(m_pAskMono);
+		pMainLayout->addWidget(m_pWineMenus);
+		pMainLayout->addWidget(m_pOpenLinks);
+		pMainLayout->addStretch(1);
+		pWineTabs->addTab(pMain, QIcon(BrandAppIcon()), tr("Wine"));
+		// how its programs are shown, and in which language
+		CWineDisplayPage* pDisplayPage = m_pWineDisplay = new CWineDisplayPage(m_pBox);
+		AddPage(pWineTabs, pDisplayPage, "Desktop", tr("Display and Language"), [pDisplayPage]() { pDisplayPage->Reload(); });
+		// Gamescope, MangoHud, GameMode and the like, for the games of the box
+		CWineGamingPage* pGamingPage = m_pWineGaming = new CWineGamingPage(m_pBox);
+		AddPage(pWineTabs, pGamingPage, "Monitor", tr("Gaming"), [pGamingPage]() { pGamingPage->Reload(); });
+		// what its programs are started with
+		CWineEnvPage* pEnvPage = m_pWineEnv = new CWineEnvPage(m_pBox);
+		AddPage(pWineTabs, pEnvPage, "Advanced", tr("Environment"), [pEnvPage]() { pEnvPage->Reload(); });
+		// which version of a library its programs get: Wine's own or the Windows file
+		CWineDllPage* pDllPage = m_pWineDlls = new CWineDllPage(m_pBox);
+		AddPage(pWineTabs, pDllPage, "Dll", tr("DLL Overrides"), [pDllPage]() { pDllPage->Reload(); });
+		// the box's settings of Wine against what is in its prefix - for when something is off
+		CWinePresetPage* pPresetPage = new CWinePresetPage(m_pBox->GetName());
+		AddPage(pWineTabs, pPresetPage, "RegEdit", tr("Settings in the Prefix"), [pPresetPage]() { pPresetPage->Reload(); });
+		// what is changed on them is written with the rest of the options, on OK or Apply
+		connect(pDisplayPage, &CWineDisplayPage::Changed, this, &COptionsWindow::OnGeneralChanged);
+		connect(pGamingPage, &CWineGamingPage::Changed, this, &COptionsWindow::OnGeneralChanged);
+		connect(pEnvPage, &CWineEnvPage::Changed, this, &COptionsWindow::OnGeneralChanged);
+		// What is for finding out why a program fails, in one place: the first page of Advanced
+		// Options, Debug. Its choices that are environment variables are lines of the page above.
+		CWineDebugPage* pDebugPage = m_pWineDebug = new CWineDebugPage(m_pBox, pEnvPage);
+		ui.tabsDebug->insertTab(0, pDebugPage, CSandMan::GetIcon("Bug"), tr("Wine Debugging"));
+		ui.tabsDebug->setCurrentIndex(0);
+		foreach(QWidget* pChild, pDebugPage->findChildren<QWidget*>())
+			pChild->setProperty("pending_value_excluded", true);
+		connect(pDebugPage, &CWineDebugPage::Changed, this, &COptionsWindow::OnGeneralChanged);
+		connect(pDllPage, &CWineDllPage::Changed, this, &COptionsWindow::OnGeneralChanged);
+		// App Templates: the setup steps the templates bring, and what became of them.
+		CWineSetupPage* pSetupPage = new CWineSetupPage(m_pBox->GetName());
+		AddPage(ui.tabsTemplates, pSetupPage, "Software", tr("Setup Steps"), [pSetupPage]() { pSetupPage->Reload(); });
+	}
+#endif
+
 	connect(ui.cmbDblClick, SIGNAL(currentIndexChanged(int)), this, SLOT(OnActionChanged()));
 
 	connect(ui.chkSecurityMode, SIGNAL(clicked(bool)), this, SLOT(OnSecurityMode()));
@@ -248,7 +475,9 @@ void COptionsWindow::CreateGeneral()
 
 	connect(ui.chkOpenProtectedStorage, SIGNAL(clicked(bool)), this, SLOT(OnPSTChanged()));
 	connect(ui.chkOpenCredentials, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
+#ifdef INSIDER_BUILD
 	connect(ui.chkCloseClipBoard, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
+#endif
 	//connect(ui.chkBlockCapture, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
 	connect(ui.chkProtectPower, SIGNAL(clicked(bool)), this, SLOT(OnGeneralChanged()));
 	connect(ui.chkVmRead, SIGNAL(clicked(bool)), this, SLOT(OnVmRead()));
@@ -325,6 +554,35 @@ void COptionsWindow::CreateGeneral()
 	connect(ui.btnCmdDown, SIGNAL(clicked(bool)), this, SLOT(OnCommandDown()));
 	connect(ui.btnDelCmd, SIGNAL(clicked(bool)), this, SLOT(OnDelCommand()));
 	connect(ui.treeRun, SIGNAL(itemChanged(QTreeWidgetItem *, int)), this, SLOT(OnRunChanged()));
+#ifdef PRODUCT_WINEBOXIE
+	// Wineboxie: the settings of one program of the run menu, over the box's
+	if (theAPI->GetTarget() == CBoxAPI::eTargetWine && !m_Template) {
+		QToolButton* pSettings = new QToolButton();
+		pSettings->setText(tr("Settings..."));
+		pSettings->setToolTip(tr("What the selected program is started with where it is to differ from the box: Gamescope, MangoHud, its language, its Windows version, Direct3D, ..."));
+		pSettings->setSizePolicy(ui.btnCmdUp->sizePolicy());
+		pSettings->setMinimumSize(ui.btnCmdUp->minimumSize());
+		ui.gridLayout_33->addWidget(pSettings, 2, 1);
+		auto Open = [this]() {
+			QTreeWidgetItem* pItem = ui.treeRun->currentItem();
+			if (!pItem)
+				return;
+			QVariantMap Entry = pItem->data(0, Qt::UserRole).toMap();
+			Entry["Name"] = pItem->text(0);
+			Entry["Command"] = pItem->text(1);
+			CWineProgramDialog Dialog(Entry, this, theAPI->GetPrefixView(m_pBox->GetName()));
+			if (!theGUI->SafeExec(&Dialog))
+				return;
+			QVariantMap Changed = Dialog.GetEntry();
+			pItem->setData(0, Qt::UserRole, Changed);
+			pItem->setText(0, Changed.value("Name").toString());
+			pItem->setText(1, Changed.value("Command").toString());
+			OnRunChanged();
+		};
+		connect(pSettings, &QToolButton::clicked, this, Open);
+		connect(ui.treeRun, &QTreeWidget::itemActivated, this, [Open](QTreeWidgetItem*, int Column) { if (Column != 1) Open(); });
+	}
+#endif
 
 	connect(ui.txtNotes, SIGNAL(textChanged()), this, SLOT(OnGeneralChanged()));
 }
@@ -334,7 +592,15 @@ void COptionsWindow::LoadGeneral()
 	QString BoxNameTitle = ReadTextSafe("BoxNameTitle", "n");
 	ui.cmbBoxIndicator->setCurrentIndex(ui.cmbBoxIndicator->findData(BoxNameTitle.toLower()));
 
+#ifdef _WIN32
 	QStringList BorderCfg = m_pBox->GetText("BorderColor").split(",");
+#elif defined(PRODUCT_WINEBOXIE)
+	// where the box says nothing: what is in force for it, so that the page shows what is drawn
+	QString BorderText = m_pBox->GetText("BorderColor").trimmed();
+	if (BorderText.isEmpty())
+		BorderText = theAPI->GetBoxBorder(m_pBox->GetName());
+	QStringList BorderCfg = BorderText.split(",");
+#endif
 	bool borderLabelOnly = false;
 	{
 		QString rawMode = BorderCfg.size() >= 2 ? BorderCfg[1].toLower() : "on";
@@ -416,6 +682,103 @@ void COptionsWindow::LoadGeneral()
 
 	ui.chkShowForRun->setChecked(m_pBox->GetBool("ShowForRunIn", true));
 	ui.chkPinToTray->setChecked(m_pBox->GetBool("PinToTray", false));
+	if (m_pPortableBox)
+		m_pPortableBox->setChecked(m_pBox->GetBool("PortableBox", false));
+	if (m_pAskMono)
+		m_pAskMono->setChecked(m_pBox->GetBool("PrefixAskMono", false));
+	if (m_pOpenLinks)
+		m_pOpenLinks->setChecked(m_pBox->GetBool("OpenLinksOutside", false));
+#ifdef PRODUCT_WINEBOXIE
+	LoadWineMenus();
+#endif
+	if (m_pWineWindows) {
+		// the box's own, not one of a program's ("app.exe,win7")
+		QString Version;
+		foreach(const QString& Line, m_pBox->GetTextList("WindowsVersion", false))
+			if (!Line.contains(',')) Version = Line.trimmed().toLower();
+		int Index = m_pWineWindows->findData(Version);
+		if (Index < 0 && !Version.isEmpty()) { m_pWineWindows->addItem(Version, Version); Index = m_pWineWindows->count() - 1; }
+		m_pWineWindows->setCurrentIndex(Index < 0 ? 0 : Index);
+	}
+#ifdef PRODUCT_WINEBOXIE
+	// the pages of the Wine page read the box when the window opens
+	if (m_pWineDisplay) m_pWineDisplay->Reload();
+	if (m_pWineGaming) m_pWineGaming->Reload();
+	if (m_pWineEnv) m_pWineEnv->Reload();
+	if (m_pWineDebug) m_pWineDebug->Reload();
+	if (m_pWineDlls) m_pWineDlls->Reload();
+#endif
+#ifdef PRODUCT_WINEBOXIE
+	m_bWineIsolated = m_pBox->GetBool("Isolated", false);
+	ui.lblSupportCert->setText(tr("<b>Isolated boxes</b> - every type but the open box - are available to <u>project supporters</u>. "
+		"If you are not yet a supporter, please consider <a href=\"https://sandboxie-plus.com/go.php?to=sbie-get-cert\">supporting the project</a> to receive a <a href=\"https://sandboxie-plus.com/go.php?to=sbie-cert\">supporter certificate</a>. Open boxes need none."));
+	if (m_pWineRunner)
+	{
+		// the box's own choice; without one it follows the global setting
+		QString Own = m_pBox->GetText("Runner", "", false, true, m_Template);
+		CWineAPI::SWineRunner Default = theAPI->GetBoxRunner("GlobalSettings");
+		m_pWineRunner->blockSignals(true);
+		m_pWineRunner->clear();
+		m_pWineRunner->addItem(Default.Wine.isEmpty() ? tr("Default (no Wine found)") : tr("Default (%1)").arg(Default.Name), "");
+		bool Known = Own.isEmpty();
+		foreach(const CWineAPI::SWineRunner& Runner, theAPI->FindRunners()) {
+			m_pWineRunner->addItem(Runner.Name, Runner.Name);
+			m_pWineRunner->setItemData(m_pWineRunner->count() - 1, Runner.Path, Qt::ToolTipRole);
+			if (Runner.Name.compare(Own, Qt::CaseInsensitive) == 0 || Runner.Path == Own)
+				Known = true;
+		}
+		if (!Known && Own.compare("system", Qt::CaseInsensitive) == 0) {	// the box Default's: the Wine of the system's PATH
+			bool bSystem = false;
+			foreach(const CWineAPI::SWineRunner& Runner, theAPI->FindRunners())
+				bSystem |= Runner.Origin == "system";
+			CWineAPI::SWineRunner Used = theAPI->GetBoxRunner(m_pBox->GetName());
+			// without a Wine of the system's own, the default one stands in (CWineAPI::GetBoxRunner)
+			m_pWineRunner->addItem(bSystem || Used.Wine.isEmpty() ? tr("This system's Wine") : tr("This system's Wine (there is none: %1 for now)").arg(Used.Name), Own);
+			m_pWineRunner->setItemData(m_pWineRunner->count() - 1, theAPI->GetBoxRunner(m_pBox->GetName()).Wine, Qt::ToolTipRole);
+		}
+		else if (!Known) // a folder, or one that is no longer there: kept as it is written
+			m_pWineRunner->addItem(theAPI->GetBoxRunner(m_pBox->GetName()).Wine.isEmpty() ? tr("%1 (not found)").arg(Own) : Own, Own);
+		int Pos = Own.isEmpty() ? 0 : m_pWineRunner->findData(Own, Qt::UserRole, Qt::MatchFixedString);
+		if (Pos == -1) Pos = m_pWineRunner->count() - 1;
+		m_pWineRunner->setCurrentIndex(Pos);
+		m_pWineRunner->blockSignals(false);
+
+		m_pWineArch->blockSignals(true);
+		m_pWineArch->setCurrentIndex(qMax(0, m_pWineArch->findData(m_pBox->GetText("WineArch", "", false, true, m_Template))));
+		// What a prefix is, it stays: shown as it is (a prefix of snapshots has it in one of its layers).
+		// And Wine's questions about Mono and Gecko come only while it makes one.
+		QString Root = m_pBox.objectCast<CSandBox>() ? m_pBox.objectCast<CSandBox>()->GetFileRoot() : QString();
+		QStringList Layers({ Root });
+		if (CWineAPI::IsLayeredPrefix(Root)) {
+			Layers = QStringList({ Root + "/current" });
+			foreach(const QString& Snap, QDir(Root + "/snapshots").entryList(QStringList() << "snapshot-*", QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::Reversed))
+				Layers.append(Root + "/snapshots/" + Snap);
+		}
+		QString Arch;
+		foreach(const QString& Layer, Layers)
+			if (Arch.isEmpty()) Arch = CWineAPI::GetPrefixArch(Layer);
+		bool bMade = !Root.isEmpty() && (CWineAPI::IsPrefix(Root) || CWineAPI::IsLayeredPrefix(Root));
+		if (bMade && !m_Template) {
+			if (!Arch.isEmpty())
+				m_pWineArch->setCurrentIndex(qMax(0, m_pWineArch->findData(Arch)));
+			SetSettingUsable(m_pWineArch, false, tr("The prefix is made: what it is, it stays. A box of the other kind is a new box."));
+			if (m_pAskMono)
+				SetSettingUsable(m_pAskMono, false, tr("The prefix is made: Wine asks only while it makes one."));
+		}
+		else
+			m_pWineArch->setEnabled(true);
+		m_pWineArch->blockSignals(false);
+
+		// the box Default is Wine's own ~/.wine: what plain "wine" uses, so it stays as Wine has it
+		if (!m_Template && CWineAPI::IsDefaultPrefixBox(m_pBox->GetName())) {
+			QString Why = tr("Fixed for the box Default: it is Wine's own default prefix, ~/.wine, which the system's Wine uses outside Wineboxie too.");
+			SetSettingUsable(m_pWineRunner, false, Why);
+			SetSettingUsable(m_pWineArch, false, Why);
+			if (m_pPortableBox) SetSettingUsable(m_pPortableBox, false, tr("Not for the box Default: ~/.wine is Wine's own prefix, Wineboxie's settings are not put into it."));
+			SetSettingUsable(ui.cmbBoxType, false, tr("The box Default is an open box: programs started with plain \"wine\" use ~/.wine too, and would not be confined."));
+		}
+	}
+#endif
 	
 	ui.chkSecurityMode->setChecked(m_pBox->GetBool("UseSecurityMode", false));
 	ui.chkLockDown->setChecked(m_pBox->GetBool("SysCallLockDown", false));
@@ -433,7 +796,9 @@ void COptionsWindow::LoadGeneral()
 	//ui.chkOpenProtectedStorage->setChecked(m_pBox->GetBool("OpenProtectedStorage", false));
 	ui.chkOpenProtectedStorage->setChecked(m_BoxTemplates.contains("OpenProtectedStorage"));
 	ui.chkOpenCredentials->setChecked(!ui.chkOpenCredentials->isEnabled() || m_pBox->GetBool("OpenCredentials", false));
+#ifdef INSIDER_BUILD
 	ui.chkCloseClipBoard->setChecked(!m_pBox->GetBool("OpenClipboard", true));
+#endif
 	//ui.chkBlockCapture->setChecked(m_pBox->GetBool("BlockScreenCapture", false));
 	ui.chkProtectPower->setChecked(m_pBox->GetBool("BlockInterferePower", false));
 	ui.chkVmReadNotify->setChecked(m_pBox->GetBool("NotifyProcessAccessDenied", false));
@@ -620,6 +985,40 @@ void COptionsWindow::SaveGeneral()
 
 	WriteAdvancedCheck(ui.chkShowForRun, "ShowForRunIn", "", "n");
 	WriteAdvancedCheck(ui.chkPinToTray, "PinToTray", "y", "");
+	if (m_pPortableBox)
+		WriteAdvancedCheck(m_pPortableBox, "PortableBox", "y", "");
+	if (m_pAskMono)
+		WriteAdvancedCheck(m_pAskMono, "PrefixAskMono", "y", "");
+	if (m_pOpenLinks)
+		WriteAdvancedCheck(m_pOpenLinks, "OpenLinksOutside", "y", "");
+	if (m_pWineWindows) {
+		// the box's own line; those of single programs ("app.exe,win7") stay
+		QStringList Lines;
+		foreach(const QString& Line, m_pBox->GetTextList("WindowsVersion", false))
+			if (Line.contains(',')) Lines << Line;
+		QString Version = m_pWineWindows->currentData().toString();
+		if (!Version.isEmpty()) Lines.prepend(Version);
+		m_pBox->UpdateTextList("WindowsVersion", Lines, false);
+	}
+#ifdef PRODUCT_WINEBOXIE
+	if (m_pWineDisplay) m_pWineDisplay->Apply();
+	if (m_pWineGaming) m_pWineGaming->Apply();
+	if (m_pWineEnv) m_pWineEnv->Apply();
+	if (m_pWineDebug) m_pWineDebug->Apply();
+	if (m_pWineDlls) m_pWineDlls->Apply();
+#endif
+	// after the library page, which writes the box's DllOverride lines as a whole
+#ifdef PRODUCT_WINEBOXIE
+	if (SaveWineMenus() && m_pWineDlls) m_pWineDlls->Reload();
+#endif
+#ifdef PRODUCT_WINEBOXIE
+	WriteText("Isolated", m_bWineIsolated ? "y" : "");
+#endif
+	if (m_pWineRunner) {
+		WriteText("Runner", m_pWineRunner->currentData().toString());
+		if (m_pWineArch->isEnabled())
+			WriteText("WineArch", m_pWineArch->currentData().toString());
+	}
 
 	QString Action = ui.cmbDblClick->currentData().toString();
 	if (Action.isEmpty()) Action = ui.cmbDblClick->currentText();
@@ -643,7 +1042,9 @@ void COptionsWindow::SaveGeneral()
 	SetTemplate("OpenProtectedStorage", ui.chkOpenProtectedStorage->isChecked());
 	if (ui.chkOpenCredentials->isEnabled())
 		WriteAdvancedCheck(ui.chkOpenCredentials, "OpenCredentials", "y", "");
+#ifdef INSIDER_BUILD
 	WriteAdvancedCheck(ui.chkCloseClipBoard, "OpenClipboard", "n", "");
+#endif
 	//WriteAdvancedCheck(ui.chkBlockCapture, "BlockScreenCapture", "y", "");
 	WriteAdvancedCheck(ui.chkProtectPower, "BlockInterferePower", "y", "");
 	WriteAdvancedCheck(ui.chkForceProtection, "ForceProtectionOnMount", "y", "");
@@ -662,6 +1063,9 @@ void COptionsWindow::SaveGeneral()
 	m_pBox->DelValue("RunCommand");
 	foreach(const QString& Value, RunCommands)
 		m_pBox->AppendText("RunCommand", Value);
+#ifdef PRODUCT_WINEBOXIE
+	SaveProgramDefaults();
+#endif
 
 
 	if (ui.cmbVersion->isEnabled()) 
@@ -1034,6 +1438,7 @@ void COptionsWindow::OnDelCopyRule()
 
 void COptionsWindow::SetBorderLabelFont(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	ui.btnBorderLabelFont->setProperty("fontValue", value);
 	SBoxBorderFont font = CBoxBorder::ParseLabelFont(value);
 	ui.lblBorderLabelFont->setToolTip(font.family);
@@ -1050,6 +1455,7 @@ void COptionsWindow::SetBorderLabelFont(const QString& value)
 	ui.spinLabelWidth->setValue(points > 0 ? points : 1);
 	ui.btnBorderLabelFont->setToolTip(tr("Select the font, native style, writing system and point size.") + "\n" +
 		(value.isEmpty() ? tr("Default: Segoe UI Bold; legacy sizing") : value) + (error.isEmpty() ? QString() : "\n" + error));
+#endif
 }
 
 void COptionsWindow::UpdateBorderLabelFontName()
@@ -1083,6 +1489,7 @@ void COptionsWindow::OnSelectBorderLabelFont()
 
 void COptionsWindow::OnBorderLabelSizeChanged(double points)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	if (m_HoldChange) return;
 	QString current = ui.btnBorderLabelFont->property("fontValue").toString();
 	SBoxBorderFont font = CBoxBorder::ParseLabelFont(current);
@@ -1097,6 +1504,7 @@ void COptionsWindow::OnBorderLabelSizeChanged(double points)
 	DeleteObject(native);
 	SetBorderLabelFont(CBoxBorder::SerializeLabelFont(font));
 	OnGeneralChanged();
+#endif
 }
 
 void COptionsWindow::OnResetBorderLabelFont()
@@ -1230,6 +1638,12 @@ bool COptionsWindow::OnPickIcon()
 		Index = PathIndex.second.toInt();
 	}
 
+#ifndef _WIN32
+	// where the box's programs are, when no picture was picked before
+	CSandBoxPtr pOwnBox = theAPI->GetBoxByName(m_pBox->GetName());
+	if (Path.isEmpty() && pOwnBox && QDir(pOwnBox->GetFileRoot() + "/drive_c").exists())
+		Path = pOwnBox->GetFileRoot() + "/drive_c/.";
+#endif
 	if (!PickWindowsIcon(this, Path, Index))
 		return false;
 
@@ -1331,6 +1745,13 @@ void COptionsWindow::OnActionChanged()
 
 void COptionsWindow::OnBrowsePath()
 {
+#ifdef PRODUCT_WINEBOXIE
+	// in the dialog, where Browse starts in the box's drive C
+	if (theAPI->GetTarget() == CBoxAPI::eTargetWine && !m_Template) {
+		AddWineProgram(QString(), QString());
+		return;
+	}
+#endif
 	QString Value = QFileDialog::getOpenFileName(this, tr("Select Program"), "", tr("Executables (*.exe *.cmd)")).replace("/", "\\");
 	if (Value.isEmpty())
 		return;
@@ -1350,8 +1771,30 @@ void COptionsWindow::OnBrowsePath()
 	OnOptChanged();
 }
 
+// Wineboxie: a program of the run menu is added with its dialog - name, command, what it is started with
+bool COptionsWindow::AddWineProgram(const QString& Command, const QString& Name)
+{
+#ifdef PRODUCT_WINEBOXIE
+	if (theAPI->GetTarget() != CBoxAPI::eTargetWine || m_Template)
+		return false;
+	QVariantMap Entry;
+	Entry["Name"] = Name;
+	Entry["Command"] = Command;
+	CWineProgramDialog Dialog(Entry, this, theAPI->GetPrefixView(m_pBox->GetName()));
+	if (theGUI->SafeExec(&Dialog)) {
+		AddRunItem(ui.treeRun, Dialog.GetEntry());
+		OnRunChanged();
+	}
+	return true;
+#else
+	return false;
+#endif
+}
+
 void COptionsWindow::OnAddCommand()
 {
+	if (AddWineProgram(QString(), QString()))
+		return;
 	QString Value = QInputDialog::getText(this, "Sandboxie-Plus", tr("Please enter a command"), QLineEdit::Normal);
 	if (Value.isEmpty())
 		return;
@@ -1413,6 +1856,10 @@ void COptionsWindow::UpdateBoxType()
 		BoxType = bPrivacyMode ? (int)CSandBoxPlus::eHardenedPlus : (int)CSandBoxPlus::eHardened;
 	else 
 		BoxType = bPrivacyMode ? (int)CSandBoxPlus::eDefaultPlus : (int)CSandBoxPlus::eDefault;
+#ifdef PRODUCT_WINEBOXIE
+	if (!m_bWineIsolated)
+		BoxType = (int)CSandBoxPlus::eOpen;
+#endif
 
 	ui.lblBoxInfo->setText(theGUI->GetBoxDescription(BoxType));
 
@@ -1422,6 +1869,10 @@ void COptionsWindow::UpdateBoxType()
 		else
 			ui.btnBoxIcon->setIcon(theGUI->GetBoxIcon(BoxType));
 	}
+
+#ifdef PRODUCT_WINEBOXIE
+	ApplyOpenBox(); // what an open box has no use for, by the type as it is now
+#endif
 
 	if (m_HoldBoxType)
 		return;
@@ -1437,6 +1888,9 @@ void COptionsWindow::OnBoxTypChanged()
 		return;
 
 	int BoxType = ui.cmbBoxType->currentData().toInt();
+#ifdef PRODUCT_WINEBOXIE
+	m_bWineIsolated = BoxType != CSandBoxPlus::eOpen;
+#endif
 
 	switch (BoxType) {
 	case CSandBoxPlus::eHardenedPlus:
@@ -1447,7 +1901,9 @@ void COptionsWindow::OnBoxTypChanged()
 		//ui.chkRestrictServices->setChecked(true);
 		ui.chkPrivacy->setChecked(BoxType == CSandBoxPlus::eHardenedPlus);
 		//SetTemplate("NoUACProxy", false);
+#ifdef _WIN32
 		SetTemplate("RpcPortBindingsExt", false);
+#endif
 		break;
 	case CSandBoxPlus::eDefaultPlus:
 	case CSandBoxPlus::eDefault:
@@ -1465,7 +1921,9 @@ void COptionsWindow::OnBoxTypChanged()
 		//ui.chkRestrictServices->setChecked(false);
 		ui.chkPrivacy->setChecked(BoxType == CSandBoxPlus::eAppBoxPlus);
 		//SetTemplate("NoUACProxy", true);
+#ifdef _WIN32
 		SetTemplate("RpcPortBindingsExt", true);
+#endif
 		break;
 	}
 
@@ -1518,6 +1976,7 @@ void COptionsWindow::OnDiskChanged()
 
 bool COptionsWindow::RunImBox(const QStringList& Arguments)
 {
+#ifdef _WIN32 // Windows only: encrypted box images (hidden here)
 	QProcess Process;
 	Process.start(theAPI->GetSbiePath() + "\\ImBox.exe", Arguments);
 	Process.waitForFinished();
@@ -1533,10 +1992,14 @@ bool COptionsWindow::RunImBox(const QStringList& Arguments)
 		return false;
 	}
 	return true;
+#else
+	return {};
+#endif
 }
 
 void COptionsWindow::OnSetPassword()
 {
+#ifdef _WIN32 // Windows only: encrypted box images (hidden here)
 	auto pBoxEx = m_pBox.objectCast<CSandBoxPlus>();
 	bool bNew = !QFile::exists(pBoxEx->GetBoxImagePath());
 	CBoxImageWindow window(bNew ? CBoxImageWindow::eNew : CBoxImageWindow::eChange, this);
@@ -1560,6 +2023,7 @@ void COptionsWindow::OnSetPassword()
 				QMessageBox::critical(this, "Sandboxie-Plus", tr("Failed to Change Password"));
 		}
 	}
+#endif
 }
 
 void COptionsWindow::OnBackupHeader()
@@ -1591,3 +2055,92 @@ void COptionsWindow::OnRestoreHeader()
 	if (RunImBox(Arguments))
 		QMessageBox::information(this, "Sandboxie-Plus", tr("Image Header Restored"));
 }
+#ifdef PRODUCT_WINEBOXIE
+// What Wine keeps for a program by the name of its .exe, as the run menu's programs say it (their "AppDefaults"):
+// the box's WindowsVersion=, DllOverride= and VirtualDesktop= lines for that .exe are made to say the same.
+// Only the lines of programs that are in the run menu are touched; others written by hand stay.
+void COptionsWindow::SaveProgramDefaults()
+{
+	if (theAPI->GetTarget() != CBoxAPI::eTargetWine || m_Template)
+		return;
+	static const QStringList Direct3D = { "d3d8", "d3d9", "d3d10core", "d3d11", "dxgi" };
+	QMap<QString, QVariantMap> ByExe;	// lower case
+	for (int i = 0; i < ui.treeRun->topLevelItemCount(); i++) {
+		QTreeWidgetItem* pItem = ui.treeRun->topLevelItem(i);
+		QString Exe = CWineProgramDialog::ExeOf(pItem->text(1));
+		if (!Exe.isEmpty())
+			ByExe[Exe.toLower()] = pItem->data(0, Qt::UserRole).toMap().value("AppDefaults").toMap(), ByExe[Exe.toLower()]["_Exe"] = Exe;
+	}
+	if (ByExe.isEmpty())
+		return;
+	auto Ours = [&](const QString& Value, bool bDll) {
+		QString Exe = Value.section(',', 0, 0).trimmed().toLower();
+		if (!ByExe.contains(Exe))
+			return false;
+		return !bDll || Direct3D.contains(Value.section(',', 1, 1).trimmed().toLower());
+	};
+	QStringList Versions, Dlls, Desktops;
+	foreach(const QString& V, m_pBox->GetTextList("WindowsVersion", false)) if (!Ours(V, false)) Versions << V;
+	foreach(const QString& V, m_pBox->GetTextList("DllOverride", false)) if (!Ours(V, true)) Dlls << V;
+	foreach(const QString& V, m_pBox->GetTextList("VirtualDesktop", false)) if (!Ours(V, false)) Desktops << V;
+	foreach(const QVariantMap& D, ByExe) {
+		QString Exe = D.value("_Exe").toString();
+		if (!D.value("WindowsVersion").toString().isEmpty()) Versions << Exe + "," + D.value("WindowsVersion").toString();
+		if (!D.value("VirtualDesktop").toString().isEmpty()) Desktops << Exe + "," + D.value("VirtualDesktop").toString();
+		if (!D.value("Direct3D").toString().isEmpty()) {
+			foreach(const QString& Dll, Direct3D) Dlls << Exe + "," + Dll + "," + D.value("Direct3D").toString();
+		}
+	}
+	m_pBox->UpdateTextList("WindowsVersion", Versions, false);
+	m_pBox->UpdateTextList("DllOverride", Dlls, false);
+	m_pBox->UpdateTextList("VirtualDesktop", Desktops, false);
+}
+#endif
+
+#ifdef PRODUCT_WINEBOXIE
+// Wine's menu builder in this box: off in all boxes while Wineboxie makes the entries itself (a line
+// of the global settings, CSandMan::SyncWineMenuBuilder); a line of the box's own brings it back.
+static bool IsWineMenusLine(const QString& Line)
+{
+	QStringList Fields = Line.split(',');
+	return Fields.size() == 2 && Fields.at(0).trimmed().compare("winemenubuilder.exe", Qt::CaseInsensitive) == 0;
+}
+
+static bool WineboxieMakesEntries()
+{
+	return theConf->GetInt("Options/IntegrateStartMenu", 0) != 0 || theConf->GetInt("Options/IntegrateDesktop", 0) != 0;
+}
+
+void COptionsWindow::LoadWineMenus()
+{
+	if (!m_pWineMenus)
+		return;
+	bool bOwn = false;
+	foreach(const QString& Line, m_pBox->GetTextList("DllOverride", false))
+		if (IsWineMenusLine(Line)) bOwn = !Line.section(',', 1).trimmed().isEmpty();
+	if (m_Template || !WineboxieMakesEntries()) {
+		m_pWineMenus->setChecked(true);
+		SetSettingUsable(m_pWineMenus, false, tr("Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine's menu builder runs in every box."));
+	}
+	else {
+		m_pWineMenus->setChecked(bOwn);
+		SetSettingUsable(m_pWineMenus, true, QString());
+	}
+}
+
+// true where the box's lines were changed
+bool COptionsWindow::SaveWineMenus()
+{
+	if (!m_pWineMenus || !m_pWineMenus->isEnabled())
+		return false;
+	QStringList Lines, Old = m_pBox->GetTextList("DllOverride", false);
+	foreach(const QString& Line, Old)
+		if (!IsWineMenusLine(Line)) Lines.append(Line);
+	if (m_pWineMenus->isChecked())
+		Lines.append("winemenubuilder.exe,builtin");
+	if (Lines == Old)
+		return false;
+	m_pBox->UpdateTextList("DllOverride", Lines, false);
+	return true;
+}
+#endif

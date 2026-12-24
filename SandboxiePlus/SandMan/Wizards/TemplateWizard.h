@@ -1,7 +1,7 @@
 #pragma once
 
 #include <QWizard>
-#include "../../QSbieAPI/SbieStatus.h"
+#include "../../QBoxAPI/SbieStatus.h"
 #include "../SbiePlusAPI.h"
 
 QT_BEGIN_NAMESPACE

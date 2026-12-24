@@ -10,16 +10,20 @@
 #include <QFontInfo>
 #include <QRawFont>
 #include <QGuiApplication>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 static void TraceBorderFontDialog(const QString& message)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	DWORD lastError = GetLastError();
 	if (IsDebuggerPresent()) {
 		QString line = QString("[SbieBorderFont tid=%1] dialog %2\r\n").arg(GetCurrentThreadId()).arg(message);
 		OutputDebugStringW(reinterpret_cast<LPCWSTR>(line.utf16()));
 	}
 	SetLastError(lastError);
+#endif
 }
 
 static void TraceBorderFontNames(const QByteArray& table)
@@ -73,32 +77,19 @@ static void TraceBorderFontNames(const QByteArray& table)
 
 static void TraceQtBorderFont(const QFont& comboFont, const QString& comboText, const QString& styleHint, int script, double points)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	if (!IsDebuggerPresent()) return;
 	DWORD lastError = GetLastError();
 	QString family = comboFont.family();
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	QFontDatabase database;
-	bool listedBefore = database.families().contains(family, Qt::CaseInsensitive);
-	QStringList styles = database.styles(family);
-#else
 	bool listedBefore = QFontDatabase::families().contains(family, Qt::CaseInsensitive);
 	QStringList styles = QFontDatabase::styles(family);
-#endif
 	QString style = styles.contains(styleHint) ? styleHint : styles.value(0);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	QFont query = database.font(family, style, qMax(1, qRound(points)));
-#else
 	QFont query = QFontDatabase::font(family, style, qMax(1, qRound(points)));
-#endif
 	query.setPointSizeF(points);
 	QFontInfo info(query);
 	QFontDatabase::WritingSystem system = script >= 0 && script < QFontDatabase::WritingSystemsCount ? (QFontDatabase::WritingSystem)script : QFontDatabase::Any;
 	QRawFont raw = QRawFont::fromFont(query, system);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	bool listedAfter = database.families().contains(family, Qt::CaseInsensitive);
-#else
 	bool listedAfter = QFontDatabase::families().contains(family, Qt::CaseInsensitive);
-#endif
 	TraceBorderFontDialog(QString("qt-family version=%1 platform=%2 combo=\"%3\" family=\"%4\" script=%5 listedBefore=%6 listedAfter=%7 styles=[%8] styleHint=\"%9\" chosenStyle=\"%10\"")
 		.arg(qVersion()).arg(QGuiApplication::platformName()).arg(comboText).arg(family).arg(script)
 		.arg(listedBefore).arg(listedAfter).arg(styles.join(" | ").left(2048)).arg(styleHint).arg(style));
@@ -113,6 +104,7 @@ static void TraceQtBorderFont(const QFont& comboFont, const QString& comboText, 
 		TraceBorderFontNames(raw.fontTable("name"));
 	}
 	SetLastError(lastError);
+#endif
 }
 
 CBorderFontDialog::CBorderFontDialog(const SBoxBorderFont& initial, int legacyReference, double points, const QString& appliedValue,
@@ -251,6 +243,7 @@ void CBorderFontDialog::accept()
 
 void CBorderFontDialog::UpdateStyles(const SBoxBorderFont* initial)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	SBoxBorderFont wanted = initial ? *initial : Specification();
 	QSignalBlocker blocker(m_Style);
 	m_Style->clear();
@@ -277,10 +270,12 @@ void CBorderFontDialog::UpdateStyles(const SBoxBorderFont* initial)
 			TraceQtBorderFont(m_Family->currentFont(), m_Family->currentText(), wanted.style, m_Script->currentData().toInt(), m_Size->value());
 		}
 	}
+#endif
 }
 
 void CBorderFontDialog::UpdatePreview()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	m_Ok->setEnabled(false);
 	m_Apply->setEnabled(false);
 	m_Preview->clear();
@@ -343,4 +338,5 @@ void CBorderFontDialog::UpdatePreview()
 	m_Ok->setEnabled(true);
 	m_Apply->setEnabled(m_ApplyFont && CBoxBorder::SerializeLabelFont(font) != m_AppliedValue);
 	TraceBorderFontDialog("preview-ready");
+#endif
 }

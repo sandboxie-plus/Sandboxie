@@ -26,6 +26,19 @@ public slots:
 
     bool            MakeShortcut(const QString& Target, const QVariantMap& Options);
 
+    // What a box for Wine has to tell (empty where boxes are Sandboxie's):
+    // the Wine and the prefix, what Wine wrote to the box's log, the prefix's
+    // registry as it is on disk, and the components there are to choose.
+    QVariantMap     GetWineInfo();
+    QVariantMap     GetLog(const QVariantMap& Options);
+    QVariant        GetRegValue(const QString& Key, const QString& Name);
+    QVariantMap     ListRegKey(const QString& Key);
+    QVariantList    ListComponents();
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+    QVariantList    GetDiagLog();
+#endif
+
 protected:
     QVariantMap     TaskInfo(const CBoxedProcessPtr& pProcess);
 
@@ -116,6 +129,44 @@ public:
         QMetaObject::invokeMethod(m_pObject, "MakeShortcut", Qt::BlockingQueuedConnection, Q_RETURN_ARG(bool, Success), Q_ARG(QString, Target), Q_ARG(const QVariantMap&, Options));
         return Success;
     }
+
+    // { wine, path, version, kind ("wow64", "both", "64", "32"), arch ("win64", "win32", "" before the prefix is made), prefix, isolated }
+    Q_INVOKABLE QJSValue getWineInfo() {
+        QVariantMap Info;
+        QMetaObject::invokeMethod(m_pObject, "GetWineInfo", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariantMap, Info));
+        return m_pEngine->m_pEngine->toScriptValue(Info);
+    }
+    // What Wine and the box's programs wrote: { text, size }. Options: from (a size got earlier: only what came after it).
+    Q_INVOKABLE QJSValue getLog(const QVariantMap& Options = QVariantMap()) {
+        QVariantMap Log;
+        QMetaObject::invokeMethod(m_pObject, "GetLog", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariantMap, Log), Q_ARG(const QVariantMap&, Options));
+        return m_pEngine->m_pEngine->toScriptValue(Log);
+    }
+    // The prefix's registry as it is on disk. Key: "HKCU\\Software\\Wine", "HKLM\\...".
+    Q_INVOKABLE QJSValue getRegValue(const QString& Key, const QString& Name) {
+        QVariant Value;
+        QMetaObject::invokeMethod(m_pObject, "GetRegValue", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariant, Value), Q_ARG(QString, Key), Q_ARG(QString, Name));
+        return m_pEngine->m_pEngine->toScriptValue(Value);
+    }
+    Q_INVOKABLE QJSValue listRegKey(const QString& Key) {
+        QVariantMap Values;
+        QMetaObject::invokeMethod(m_pObject, "ListRegKey", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariantMap, Values), Q_ARG(QString, Key));
+        return m_pEngine->m_pEngine->toScriptValue(Values);
+    }
+    // [{ id, title, group, note, available, chosen, state ("", "done", "pending", "failed") }]; one is chosen with appendIniValue('Template', id)
+    Q_INVOKABLE QJSValue listComponents() {
+        QVariantList List;
+        QMetaObject::invokeMethod(m_pObject, "ListComponents", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariantList, List));
+        return m_pEngine->m_pEngine->toScriptValue(List);
+    }
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+    Q_INVOKABLE QJSValue getDiagLog() {
+        QVariantList List;
+        QMetaObject::invokeMethod(m_pObject, "GetDiagLog", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariantList, List));
+        return m_pEngine->m_pEngine->toScriptValue(List);
+    }
+#endif
 
 };
 

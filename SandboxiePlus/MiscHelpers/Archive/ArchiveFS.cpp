@@ -177,15 +177,21 @@ C7zFileEngine::IteratorUniquePtr C7zFileEngine::beginEntryList(const QString &pa
 {
     QMutexLocker Lock(_pMutex);
 
+    // Paths are written with "\\" by 7-Zip on Windows and with "/" elsewhere, and an archive
+    // need not name its folders: both ways are read, and a folder is there if a file is in it.
     QStringList allEntries;
+    QString Folder = QString(_filename).replace("\\", "/");
     for (int i = 0; i < _pArchive->FileCount(); i++) {
-        QString Path = _pArchive->FileProperty(i, "Path").toString();
-        if (!_filename.isEmpty()) {
-            if (!Path.startsWith(QString(_filename).replace("/", "\\")))
+        QString Path = _pArchive->FileProperty(i, "Path").toString().replace("\\", "/");
+        if (!Folder.isEmpty()) {
+            if (!Path.startsWith(Folder + "/"))
                 continue;
-            Path = Path.mid(_filename.length() + 1);
+            Path = Path.mid(Folder.length() + 1);
         }
-        if (!Path.isEmpty() && !Path.contains("\\"))
+        int Slash = Path.indexOf('/');
+        if (Slash != -1)
+            Path = Path.left(Slash); // the folder it lies in
+        if (!Path.isEmpty() && !allEntries.contains(Path))
             allEntries.append(Path);
     }
 
@@ -261,6 +267,16 @@ void C7zFileEngine::setFileName(const QString& file)
             _flags |= DirectoryType;
         else
             _flags |= FileType;
+    }
+    else {
+        // a folder the archive does not name by itself: there if something lies in it
+        QString Folder = QString(_filename).replace("\\", "/") + "/";
+        for (int i = 0; i < _pArchive->FileCount(); i++) {
+            if (_pArchive->FileProperty(i, "Path").toString().replace("\\", "/").startsWith(Folder)) {
+                _flags = ExistsFlag | DirectoryType | ReadOwnerPerm | ReadUserPerm | ReadGroupPerm | ReadOtherPerm;
+                break;
+            }
+        }
     }
 }
 

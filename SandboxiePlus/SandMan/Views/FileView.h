@@ -2,7 +2,7 @@
 
 
 //#include "../../MiscHelpers/Common/PanelView.h"
-#include "../../MiscHelpers/Common/TreeviewEx.h"
+#include "../../MiscHelpers/Common/TreeViewEx.h"
 #include "../../MiscHelpers/Common/Finder.h"
 #include "SbiePlusAPI.h"
 #include <QFileSystemModel>
@@ -69,6 +69,14 @@ public slots:
 
 protected:
 	bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const override;
+#ifndef _WIN32
+public:
+	// a prefix's drive letters are links: shown as what they are, "z: -> /", and not gone into
+	QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+	bool hasChildren(const QModelIndex& parent = QModelIndex()) const override;
+	bool canFetchMore(const QModelIndex& parent) const override;
+protected:
+#endif
 	bool lessThan(const QModelIndex &source_left, const QModelIndex &source_right) const override;
 
 private:

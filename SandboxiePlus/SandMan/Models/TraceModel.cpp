@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "TraceModel.h"
 #include "../MiscHelpers/Common/Common.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 
 #define FIRST_COLUMN 0
 

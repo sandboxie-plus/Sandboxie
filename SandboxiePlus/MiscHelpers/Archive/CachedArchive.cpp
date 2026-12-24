@@ -34,4 +34,4 @@ bool CCachedArchive::Extract(QMap<int, QIODevice*> *FileList, bool bDelete)
 	return true;
 }
 
-#endif
+#endif

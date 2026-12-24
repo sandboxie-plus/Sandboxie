@@ -5,6 +5,9 @@
 CBoxMonitor::CBoxMonitor() 
 { 
 	m_bTerminate = false;
+#ifndef _WIN32
+	connect(&m_Watcher, &QFileSystemWatcher::directoryChanged, this, [this](const QString& Path) { MarkChanged(Path); });
+#endif
 }
 
 CBoxMonitor::~CBoxMonitor() 
@@ -12,11 +15,37 @@ CBoxMonitor::~CBoxMonitor()
 	Stop();
 }
 
+#ifdef _WIN32
 void CBoxMonitor::Notify(const std::wstring& strDirectory)
 {
+	MarkChanged(QString::fromStdWString(strDirectory));
+}
+#endif
+
+void CBoxMonitor::MarkChanged(const QString& Path)
+{
 	m_Mutex.lock();
-	m_Boxes[QString::fromStdWString(strDirectory)].Changed = true;
+	m_Boxes[Path].Changed = true;
 	m_Mutex.unlock();
+}
+
+void CBoxMonitor::AddWatch(const QString& Path)
+{
+#ifdef _WIN32
+	AddDirectory(Path.toStdWString().c_str(), true, FILE_NOTIFY_CHANGE_SIZE);
+#else
+	if (QDir(Path).exists())
+		m_Watcher.addPath(Path);
+#endif
+}
+
+void CBoxMonitor::RemoveWatch(const QString& Path)
+{
+#ifdef _WIN32
+	DetachDirectory(Path.toStdWString().c_str());
+#else
+	m_Watcher.removePath(Path);
+#endif
 }
 
 quint64 CBoxMonitor::CounDirSize(const QString& Directory, SBox* Box) 
@@ -48,7 +77,7 @@ void CBoxMonitor::run()
 {
 	while (!m_bTerminate) 
 	{
-		Sleep(100);
+		QThread::msleep(100);
 
 		m_Mutex.lock();
 		QList<QString> Keys = m_Boxes.keys();
@@ -119,7 +148,7 @@ void CBoxMonitor::WatchBox(CSandBoxPlus* pBox)
 	Box.pBox = pBox;
 
 	Box.IsWatched = true;
-	AddDirectory(pBox->GetFileRoot().toStdWString().c_str(), true, FILE_NOTIFY_CHANGE_SIZE);
+	AddWatch(pBox->GetFileRoot());
 }
 
 void CBoxMonitor::ScanBox(CSandBoxPlus* pBox)
@@ -141,7 +170,7 @@ void CBoxMonitor::CloseBox(CSandBoxPlus* pBox)
 	SBox& Box = m_Boxes[pBox->GetFileRoot()];
 
 	if(Box.IsWatched)
-		DetachDirectory(pBox->GetFileRoot().toStdWString().c_str());
+		RemoveWatch(pBox->GetFileRoot());
 	Box.IsWatched = false;
 
 	//Box.Changed = true;
@@ -157,7 +186,7 @@ void CBoxMonitor::RemoveBox(CSandBoxPlus* pBox)
 		return;
 
 	if(I->IsWatched)
-		DetachDirectory(pBox->GetFileRoot().toStdWString().c_str());
+		RemoveWatch(pBox->GetFileRoot());
 	I->pBox.clear();
 }
 
@@ -189,7 +218,7 @@ void CBoxMonitor::Stop()
 	while (!m_Boxes.isEmpty()) {
 		SBox Box = m_Boxes.take(m_Boxes.firstKey());
 		if(Box.IsWatched && Box.pBox)
-			DetachDirectory(Box.pBox->GetFileRoot().toStdWString().c_str());
+			RemoveWatch(Box.pBox->GetFileRoot());
 	}
 
 	m_bTerminate = false;

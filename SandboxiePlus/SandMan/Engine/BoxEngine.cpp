@@ -51,12 +51,10 @@ void CBoxEngine::Stop()
         return;
 
     m_Mutex.lock();
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     // Abort the running script at its next instruction, so it does not issue any further calls.
     // m_pEngine is only cleared by run() while holding m_Mutex, so it is valid here.
     if (m_pEngine)
         m_pEngine->setInterrupted(true);
-#endif
     if (m_State == eQuery || m_State == eReady)
         Continue(true, eCanceled);
     else {
@@ -151,11 +149,7 @@ QV4::ReturnedValue method_invoke(const QV4::FunctionObject *b, const QV4::Value 
     if (!Script.isEmpty()) {
         QJSValue ret = pJSEngine->evaluateScript(Script, Name + ".js");
         if (ret.isError()) {
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-			pJSEngine->throwError(ret.toString());
-#else
             pJSEngine->throwError(ret);
-#endif
             return QV4::Encode::undefined();
         } else {
             QV4::ScopedValue rv(scope, scope.engine->fromVariant(ret.toVariant()));
@@ -181,7 +175,12 @@ void CBoxEngine::init()
     scope.engine->globalObject->defineDefaultProperty(QStringLiteral("invoke"), method_invoke);
 
     m_pEngine->globalObject().setProperty("system", m_pEngine->newQObject(new JSysObject(this)));
+    // the program itself: "sbie" in Sandboxie's scripts, "wbie" in Wineboxie's
+#ifdef _WIN32
     m_pEngine->globalObject().setProperty("sbie", m_pEngine->newQObject(new JSbieObject(new CSbieObject(this), this)));
+#elif defined(PRODUCT_WINEBOXIE)
+    m_pEngine->globalObject().setProperty("wbie", m_pEngine->newQObject(new JSbieObject(new CSbieObject(this), this)));
+#endif
 }
 
 bool CBoxEngine::RunScript(const QString& Script, const QString& Name, const QVariantMap& Params)

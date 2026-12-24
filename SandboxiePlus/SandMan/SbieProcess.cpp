@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "SbieProcess.h"
 
+#ifdef _WIN32
 #include <ntstatus.h>
 #define WIN32_NO_STATUS
 typedef long NTSTATUS;
@@ -9,6 +10,9 @@ typedef long NTSTATUS;
 #include "..\..\Sandboxie\common\win32_ntddk.h"
 
 #include <winnt.h>
+#endif
+
+#include "BoxPlusHost.h"
 
 CSbieProcess::CSbieProcess(quint32 ProcessId, class CSandBox* pBox) 
 	: CBoxedProcess(ProcessId, pBox) 
@@ -108,7 +112,9 @@ QString CSbieProcess::GetStatusStr() const
 		Status += tr(" Elevated");
 	if (m_ProcessInfo.IsSystem)
 		Status += tr(" as System");
-	if (m_ProcessInfo.IsFakeAdmin)
+	if (m_ProcessInfo.IsFakeSystem)
+		Status += tr(" fake System");
+	else if (m_ProcessInfo.IsFakeAdmin)
 		Status += tr(" fake Admin");
 
 	if(m_SessionId != theAPI->GetSessionID() && m_SessionId != -1)

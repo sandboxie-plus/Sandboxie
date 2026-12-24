@@ -16,20 +16,20 @@ CArchiveUpdater::~CArchiveUpdater()
 		delete pFile;
 }
 
-STDMETHODIMP CArchiveUpdater::SetTotal(UInt64 size)
+Z7_COM7F_IMF(CArchiveUpdater::SetTotal(UInt64 size))
 {
 	m_pArchive->m_Progress.SetTotal(size);
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveUpdater::SetCompleted(const UInt64 *completeValue)
+Z7_COM7F_IMF(CArchiveUpdater::SetCompleted(const UInt64 *completeValue))
 {
 	ASSERT(completeValue);
 	m_pArchive->m_Progress.SetCompleted(*completeValue);
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveUpdater::GetUpdateItemInfo(UInt32 index, Int32 *newData, Int32 *newProperties, UInt32 *indexInArchive)
+Z7_COM7F_IMF(CArchiveUpdater::GetUpdateItemInfo(UInt32 index, Int32 *newData, Int32 *newProperties, UInt32 *indexInArchive))
 {
 	if (newData != NULL)
 		*newData = true;
@@ -40,7 +40,7 @@ STDMETHODIMP CArchiveUpdater::GetUpdateItemInfo(UInt32 index, Int32 *newData, In
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveUpdater::GetProperty(UInt32 index, PROPID propID, PROPVARIANT *value)
+Z7_COM7F_IMF(CArchiveUpdater::GetProperty(UInt32 index, PROPID propID, PROPVARIANT *value))
 {
 	NWindows::NCOM::CPropVariant prop;
 	if (propID == kpidIsAnti)
@@ -52,7 +52,7 @@ STDMETHODIMP CArchiveUpdater::GetProperty(UInt32 index, PROPID propID, PROPVARIA
 		switch(propID)
 		{
 			case kpidPath:		prop = m_pArchive->FileProperty(ArcIndex, "Path").toString().toStdWString().c_str();	break;
-			case kpidSize:		prop = m_pArchive->FileProperty(ArcIndex, "Size").toULongLong();						break;
+			case kpidSize:		prop = (UInt64)m_pArchive->FileProperty(ArcIndex, "Size").toULongLong();						break;
 			case kpidAttrib:	prop = m_pArchive->FileProperty(ArcIndex, "Attrib").toUInt();							break;
 			case kpidIsDir:		prop = m_pArchive->FileProperty(ArcIndex, "IsDir").toBool();							break;
 			case kpidCTime:	{quint64 date = m_pArchive->FileProperty(ArcIndex, "CTime").toULongLong(); // ToDo
@@ -68,7 +68,7 @@ STDMETHODIMP CArchiveUpdater::GetProperty(UInt32 index, PROPID propID, PROPVARIA
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveUpdater::GetStream(UInt32 index, ISequentialInStream **inStream)
+Z7_COM7F_IMF(CArchiveUpdater::GetStream(UInt32 index, ISequentialInStream **inStream))
 {
 	*inStream = NULL;
 	Q_ASSERT(index < m_pArchive->m_Files.count());
@@ -96,11 +96,11 @@ STDMETHODIMP CArchiveUpdater::GetStream(UInt32 index, ISequentialInStream **inSt
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveUpdater::CryptoGetTextPassword2(Int32 *passwordIsDefined, BSTR *password)
+Z7_COM7F_IMF(CArchiveUpdater::CryptoGetTextPassword2(Int32 *passwordIsDefined, BSTR *password))
 {
 	QString Password = m_pArchive->GetPassword(true);
 	*passwordIsDefined = Password.isEmpty() ? false : true;
 	return StringToBstr(Password.toStdWString().c_str(), password);
 }
 
-#endif
+#endif

@@ -1,12 +1,15 @@
 #include "stdafx.h"
+#include "../../version.h"
 #include "McpSession.h"
 #include <QFileInfo>
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include "../SandMan.h"
 #include <QDir>
+#ifdef _WIN32
 #include <windows.h>
 #include <tlhelp32.h>
+#endif
 
 static const char* const kRememberedKey = "Options/McpRememberedClients";
 
@@ -266,7 +269,9 @@ CMcpSession::EPairResult CMcpSessionManager::SubmitCodeFor(CMcpSession* pSession
 // CMcpClients
 //
 
-static QString ImagePathOf(DWORD Pid)
+// The program file of a process, and the process that started it.
+#ifdef _WIN32
+static QString ImagePathOf(quint32 Pid)
 {
 	HANDLE hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, Pid);
 	if (!hProcess)
@@ -281,7 +286,7 @@ static QString ImagePathOf(DWORD Pid)
 	return Result;
 }
 
-static DWORD ParentPidOf(DWORD Pid)
+static quint32 ParentPidOf(quint32 Pid)
 {
 	HANDLE Snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
 	if (Snapshot == INVALID_HANDLE_VALUE)
@@ -299,23 +304,53 @@ static DWORD ParentPidOf(DWORD Pid)
 	return Parent;
 }
 
+static const char* const kShimName = MY_MCP_FILE;
+static const Qt::CaseSensitivity kPathCase = Qt::CaseInsensitive;
+#else
+static QString ImagePathOf(quint32 Pid)
+{
+	// the link the kernel keeps: not what the process calls itself
+	QString Path = QFile::symLinkTarget(QString("/proc/%1/exe").arg(Pid));
+	// a program file replaced or removed while it runs
+	if (Path.endsWith(" (deleted)"))
+		Path.chop(10);
+	return Path.isEmpty() ? QString() : QDir::cleanPath(Path);
+}
+
+static quint32 ParentPidOf(quint32 Pid)
+{
+	QFile Stat(QString("/proc/%1/stat").arg(Pid));
+	if (!Stat.open(QFile::ReadOnly))
+		return 0;
+	// "pid (name) state ppid ...": the name may hold blanks and brackets, so from the last one
+	const QByteArray Text = Stat.readAll();
+	const int End = Text.lastIndexOf(')');
+	if (End < 0)
+		return 0;
+	return Text.mid(End + 2).split(' ').value(1).toUInt();
+}
+
+static const char* const kShimName = MY_MCP_FILE;
+static const Qt::CaseSensitivity kPathCase = Qt::CaseSensitive;
+#endif
+
 QString CMcpClients::ResolveIdentity(quint32 PeerPid)
 {
 	if (!PeerPid)
 		return QString();
 
-	const QString PeerPath = ImagePathOf((DWORD)PeerPid);
+	const QString PeerPath = ImagePathOf(PeerPid);
 	if (PeerPath.isEmpty())
 		return QString();
 
 	// Only our own bridge earns the parent indirection, and only by full path.
 	// Trusting the image *name* would let anything called SbieMcp.exe choose
 	// which program it claims to be acting for.
-	const QString OurShim = QDir::cleanPath(QApplication::applicationDirPath() + "/SbieMcp.exe");
-	if (PeerPath.compare(OurShim, Qt::CaseInsensitive) != 0)
+	const QString OurShim = QDir::cleanPath(QApplication::applicationDirPath() + "/" + kShimName);
+	if (PeerPath.compare(OurShim, kPathCase) != 0)
 		return PeerPath;
 
-	const DWORD ParentPid = ParentPidOf((DWORD)PeerPid);
+	const quint32 ParentPid = ParentPidOf(PeerPid);
 	if (!ParentPid)
 		return PeerPath;
 	const QString ParentPath = ImagePathOf(ParentPid);

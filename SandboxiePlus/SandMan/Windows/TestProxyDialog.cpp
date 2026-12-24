@@ -9,6 +9,11 @@ CTestProxyDialog::CTestProxyDialog(const QString& IP, const QString& Port, COpti
 	: QDialog(parent)
 {
 	m_ProxyIP = IP;
+	if (m_ProxyIP.startsWith("http://", Qt::CaseInsensitive)) {
+		m_bWebProxy = true;
+		m_ProxyIP = m_ProxyIP.mid(7);
+		while (m_ProxyIP.endsWith('/')) m_ProxyIP.chop(1);
+	}
 	m_ProxyPort = Port;
 	m_ProxyUsername = Username;
 	m_ProxyPass = Password;
@@ -22,6 +27,8 @@ CTestProxyDialog::CTestProxyDialog(const QString& IP, const QString& Port, COpti
 
 	ui.setupUi(this);
 	RestoreDefaults();
+	if (m_bWebProxy)
+		ui.labelProtocolOut->setText("HTTP");
 	this->setWindowTitle(tr("Sandboxie-Plus - Test Proxy"));
 	this->setFixedSize(this->size());
 	ui.stackedWidget->setCurrentIndex(0);
@@ -123,7 +130,7 @@ void CTestProxyDialog::RunTest2(bool& failed, int& progress, int segment, bool l
 	emit emitTestMessage(tr("[%1] Starting Test 2: Connection through the Proxy Server").arg(time));
 
 	QNetworkProxy proxy;
-	proxy.setType(QNetworkProxy::Socks5Proxy);
+	proxy.setType(m_bWebProxy ? QNetworkProxy::HttpProxy : QNetworkProxy::Socks5Proxy);
 	proxy.setHostName(m_ProxyIP);
 	proxy.setPort(m_ProxyPort.toInt());
 	if (m_AuthMode == COptionsWindow::EAuthMode::eAuthEnabled) {
@@ -225,7 +232,12 @@ void CTestProxyDialog::RunTest3(bool& failed, int& progress, int segment)
 	bool finished = false;
 	QProcess pingProc;
 	QString program = "ping";
+#ifdef _WIN32
 	QStringList args = { "-n", QString::number(m_TestPingCount), "-w", QString::number(m_TestTimeout), m_ProxyIP };
+#else
+	// the count, and the wait for each answer in seconds
+	QStringList args = { "-c", QString::number(m_TestPingCount), "-W", QString::number(qMax(1, m_TestTimeout / 1000)), m_ProxyIP };
+#endif
 	pingProc.start(program, args);
 
 	for (int elapsed = 0; !finished && elapsed < totalTimeout; elapsed += pollInterval)
@@ -248,7 +260,12 @@ void CTestProxyDialog::RunTest3(bool& failed, int& progress, int segment)
 	time = QTime::currentTime().toString("hh:mm:ss");
 	if (pingProc.exitStatus() == QProcess::NormalExit && pingProc.exitCode() == 0)
 	{
+#ifdef _WIN32
 		QRegularExpression re(" = (\\d+)ms");
+#else
+		// "rtt min/avg/max/mdev = 0.031/0.040/0.049/0.007 ms": the average
+		QRegularExpression re(" = [0-9.]+/(\\d+)[0-9.]*/");
+#endif
 		QRegularExpressionMatchIterator it = re.globalMatch(pingOutput);
 
 		QVector<int> values;
@@ -336,7 +353,7 @@ void CTestProxyDialog::OnRetry()
 			"\tAuthentication:\t%4%5")
 		.arg(QTime::currentTime().toString("hh:mm:ss"))
 		.arg(m_ProxyIP + ":" + m_ProxyPort)
-		.arg("SOCKS 5")
+		.arg(m_bWebProxy ? "HTTP" : "SOCKS 5")
 		.arg(COptionsWindow::GetAuthModeStr(m_AuthMode).toUpper())
 		.arg(m_AuthMode == COptionsWindow::eAuthEnabled ? QString("\n\tUsername:\t\t%1").arg(m_ProxyUsername) : QString()));
 

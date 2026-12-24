@@ -19,7 +19,7 @@ class CSetupWizard : public QWizard
     Q_OBJECT
 
 public:
-    enum { Page_Intro, Page_Certificate, Page_UI, Page_Shell, Page_Update, Page_Finish };
+    enum { Page_Intro, Page_Wine, Page_Certificate, Page_UI, Page_Shell, Page_Update, Page_Finish };
 
     CSetupWizard(int iOldLevel = 0, QWidget *parent = nullptr);
 
@@ -50,6 +50,31 @@ private:
     QRadioButton *m_pPersonal;
     QRadioButton *m_pBusiness;
 };
+
+//////////////////////////////////////////////////////////////////////////////////////////
+// CWinePage
+//
+
+#ifdef PRODUCT_WINEBOXIE
+class CWineRunnersPage;
+
+// Wineboxie: the Wines found on this computer, and the way to install one where there is none that will do.
+class CWinePage : public QWizardPage
+{
+    Q_OBJECT
+
+public:
+    CWinePage(QWidget *parent = nullptr);
+
+    int nextId() const override;
+    bool isComplete() const override;
+    bool validatePage() override;
+
+private:
+    CWineRunnersPage* m_pRunners;
+    QLabel* m_pLabel;
+};
+#endif
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // CCertificatePage

@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "McpConsent.h"
 #include "../SandMan.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "McpSessionWindow.h"
 
 CMcpConsent::CMcpConsent(QObject* parent)

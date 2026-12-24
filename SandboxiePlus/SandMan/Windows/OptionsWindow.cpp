@@ -341,6 +341,9 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 		ui.treeOptions = NULL;
 	}
 
+	// what this kind of box does not have goes out of sight
+	ApplyPlatform();
+
 	foreach(QTreeWidget* pTree, this->findChildren<QTreeWidget*>()) {
 		if (pTree == ui.treeFolders) continue;
 		pTree->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);
@@ -348,9 +351,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	}
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
 	AddIconToLabel(ui.lblAppearance, CSandMan::GetIcon("Design").pixmap(size,size));
 	AddIconToLabel(ui.lblBorderFrameTitle, CSandMan::GetIcon("Window").pixmap(size,size));
 	AddIconToLabel(ui.lblBorderLabelTitle, CSandMan::GetIcon("Font").pixmap(size,size));
@@ -370,6 +370,9 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	AddIconToLabel(ui.lblNetwork, CSandMan::GetIcon("Network").pixmap(size,size));
 	AddIconToLabel(ui.lblBind, CSandMan::GetIcon("EthSocket2").pixmap(size,size));
 	AddIconToLabel(ui.lblPrinting, CSandMan::GetIcon("Printer").pixmap(size,size));
+#ifdef INSIDER_BUILD
+	AddIconToLabel(ui.lblClipboard, CSandMan::GetIcon("Clipboard").pixmap(size,size));
+#endif
 	AddIconToLabel(ui.lblOther, CSandMan::GetIcon("NoAccess").pixmap(size,size));
 
 	AddIconToLabel(ui.lblPorts, CSandMan::GetIcon("Port").pixmap(size,size));
@@ -696,6 +699,8 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	ui.treeStop->header()->setSectionResizeMode(0, QHeaderView::Interactive);
 	ui.treeStop->header()->setSectionResizeMode(1, QHeaderView::Stretch);
 	m_StopTypeWidth = ui.treeStop->columnWidth(0);
+	// a layout remembered from before must not bring back what this kind of box does not have
+	ApplyPlatformColumns();
 
 	if (theAPI->GetGlobalSettings()->GetBool("EditAdminOnly", false) && !IsAdminUser())
 	{
@@ -1110,6 +1115,7 @@ void COptionsWindow::LoadConfig()
 
 	LoadINetAccess();
 	LoadNetFwRules();
+	LoadWineLists();
 	LoadDnsFilter();
 	LoadNetProxy();
 	LoadNetwork();
@@ -1257,6 +1263,8 @@ void COptionsWindow::SaveConfig()
 			SaveDnsFilter();
 		if (m_NetProxyChanged)
 			SaveNetProxy();
+		if (m_WineListsChanged)
+			SaveWineLists();
 		if (m_NetworkChanged)
 			SaveNetwork();
 
@@ -1365,7 +1373,9 @@ bool COptionsWindow::apply()
 					OnSetPassword();
 				if (m_Password.isEmpty())
 					return false;
+#ifdef _WIN32
 				pBoxEx->ImBoxCreate(m_ImageSize / 1024, m_Password);
+#endif
 			}
 		}
 
@@ -1379,6 +1389,24 @@ bool COptionsWindow::apply()
 	//emit OptionsChanged();
 
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
+
+#ifdef PRODUCT_WINEBOXIE
+	// An isolated box is set up when its first program starts; what is running
+	// in it keeps what it was started with. Said here, where the change was
+	// made, with the way to put it in force.
+	if (!m_Template && theAPI->IsBoxStale(m_pBox->GetName())) {
+		QMessageBox Ask(QMessageBox::Question, "Sandboxie-Plus", tr("Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.\n\nEnd the programs of the box now?").arg(m_pBox->GetName()), QMessageBox::NoButton, this);
+		QPushButton* pEnd = Ask.addButton(tr("End Them Now"), QMessageBox::AcceptRole);
+		Ask.addButton(tr("Later"), QMessageBox::RejectRole);
+		Ask.exec();
+		if (Ask.clickedButton() == pEnd) {
+			CSandBoxPtr pRunning = theAPI->GetBoxByName(m_pBox->GetName());
+			SB_STATUS Status = pRunning ? pRunning->TerminateAll() : SB_OK;
+			if (Status.IsError())
+				theGUI->CheckResults(QList<SB_STATUS>() << Status, this);
+		}
+	}
+#endif
 
 	return true;
 }
@@ -1873,7 +1901,9 @@ bool COptionsWindow::SaveIniSection()
 #include "OptionsStop.cpp"
 #include "OptionsTemplates.cpp"
 
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 void COptionsWindow::TriggerPathReload()
 {
@@ -1881,8 +1911,10 @@ void COptionsWindow::TriggerPathReload()
 	// this message makes all boxes reload their path presets
 	//
 
+#ifdef _WIN32
 	DWORD bsm_app = BSM_APPLICATIONS;
 	BroadcastSystemMessage(BSF_POSTMESSAGE, &bsm_app, WM_DEVICECHANGE, 'sb', 0);
+#endif
 }
 
 // Helper to load/save consent from config

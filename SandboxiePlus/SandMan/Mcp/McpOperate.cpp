@@ -5,7 +5,7 @@
 #include "McpSession.h"
 #include "McpTools.h"
 #include "../SandMan.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../Helpers/IniHighlighter.h"
 #include <QJsonDocument>
 
@@ -835,7 +835,7 @@ static QJsonObject CallBoxCreate(const QJsonObject& Arguments, CMcpSession* pSes
 	if (Name.isEmpty())
 		return McpTools::MakeErrorResult(QObject::tr("The 'box' argument is required."));
 
-	SB_STATUS Valid = CSbieAPI::ValidateName(Name);
+	SB_STATUS Valid = CBoxAPI::ValidateName(Name);
 	if (Valid.IsError())
 		return McpTools::MakeErrorResult(QObject::tr(
 			"'%1' is not a usable sandbox name. Use letters, digits and underscores.").arg(Name));
@@ -953,7 +953,7 @@ static QJsonObject CallBoxRun(const QJsonObject& Arguments, CMcpSession* pSessio
 
 	// Routed through CSandMan rather than the API directly: it mounts an image
 	// box that is not mounted yet, and handles the box-desktop modes.
-	SB_RESULT(quint32) Result = theGUI->RunStart(RunIn, Command, CSbieAPI::eStartDefault, WorkingDir);
+	SB_RESULT(quint32) Result = theGUI->RunStart(RunIn, Command, CBoxAPI::eStartDefault, WorkingDir);
 	if (Result.IsError())
 		return McpTools::MakeErrorResult(QObject::tr("The program could not be started: %1")
 			.arg(CSandMan::FormatError(Result)));

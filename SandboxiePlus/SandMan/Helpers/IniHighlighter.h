@@ -302,15 +302,20 @@ private:
                                    const QString& baseKey, 
                                    KeywordGroup<Type>& keywordGroup);
 
+	// No particular style. A function and not "TooltipCellStyles{}" in the
+	// default arguments below, which GCC cannot build while the class that
+	// holds the type is still being defined.
+	static const TooltipCellStyles& noCellStyles();
+
 	// Unified tooltip row generation
 	static void appendGenericTooltipRow(QString& tooltip, const QString& label, const QString& value,
 		const QString& labelStyle, const QString& valuePrefix = ": ",
-		const TooltipCellStyles& cellStyles = TooltipCellStyles{});
+		const TooltipCellStyles& cellStyles = noCellStyles());
 	
 	static void appendMultiLineTooltipRow(QString& tooltip, const QString& label, 
 		const QStringList& lines, const QString& labelStyle, const QString& valuePrefix,
 		const QString& settingName, bool applySpecialFormatting = false,
-		const TooltipCellStyles& cellStyles = TooltipCellStyles{});
+		const TooltipCellStyles& cellStyles = noCellStyles());
 
 	static void appendTableRowForContent(QString& tooltip, const QString& label, const QString& content, const QString& labelStyle, const QString& valuePrefix, const QString& settingName, bool isSyntax, const QString& styleKey = QString());
 

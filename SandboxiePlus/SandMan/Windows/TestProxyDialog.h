@@ -34,6 +34,7 @@ private:
 	Ui::TestProxyDialog ui;
 
 	QString m_ProxyIP;
+	bool m_bWebProxy = false;	// asked with CONNECT, as a web proxy is; the address was written http://...
 	QString m_ProxyPort;
 	QString m_ProxyUsername;
 	QString m_ProxyPass;

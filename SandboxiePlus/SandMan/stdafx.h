@@ -3,7 +3,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 
 
-
 // std includes
 #include <string>
 #include <sstream>
@@ -108,9 +107,6 @@
 #include <QGridLayout>
 #include <QActionGroup>
 #include <QStandardPaths>
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-#include <QDesktopWidget>
-#endif
 
 // other includes
 
@@ -131,6 +127,11 @@
 
 #ifdef _DEBUG
 #define SAFE_MODE
+#endif
+
+// A keyword of the Microsoft compiler.
+#ifndef _MSC_VER
+#define __forceinline inline __attribute__((always_inline))
 #endif
 
 #include "../MiscHelpers/Common/DebugHelpers.h"

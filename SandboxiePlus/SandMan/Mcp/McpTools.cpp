@@ -5,10 +5,10 @@
 #include "../SandMan.h"
 // for g_CertInfo - the certificate state lives there
 #include "../Windows/SettingsWindow.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../Helpers/IniHighlighter.h"
 #include "McpRedact.h"
-#include "../../QSbieAPI/SbieTrace.h"
+#include "../../QBoxAPI/SbieTrace.h"
 #include <QJsonDocument>
 #include <QRegularExpression>
 
@@ -528,10 +528,15 @@ static QJsonObject CallVersion()
 	}
 	else {
 		QStringList On;
+#ifdef _WIN32
 		if (g_CertInfo.opt_desk) On.append(QObject::tr("isolated desktops"));
 		if (g_CertInfo.opt_net)  On.append(QObject::tr("advanced network features"));
 		if (g_CertInfo.opt_enc)  On.append(QObject::tr("box encryption and protection"));
 		if (g_CertInfo.opt_sec)  On.append(QObject::tr("enhanced security box types"));
+#else
+		// what needs the certificate here is what runs a box through bubblewrap
+		On << QObject::tr("isolated boxes") << QObject::tr("a network of a box's own (firewall, filter on names, proxy, forwarded ports)") << QObject::tr("snapshots");
+#endif
 
 		Text += QObject::tr("\n\nSupporter certificate: active");
 		if (g_CertInfo.expired)

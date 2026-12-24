@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include <QRegularExpression>
 #include "OptionsWindow.h"
 #include "SandMan.h"
 #include "SettingsWindow.h"
@@ -8,6 +9,23 @@
 #include "../MiscHelpers/Common/SettingsWidgets.h"
 #include "../AddonManager.h"
 #include "Helpers/WinAdmin.h"
+
+// A size as it is typed: a number of bytes, or one with a unit - 512M, 8G, "1.5 GB" (K, M, G, T,
+// each 1024 of the one before). What is no size is none.
+static qint64 ParseByteSize(const QString& Text)
+{
+	static const QRegularExpression Exp("^\\s*([0-9]+(?:[.,][0-9]+)?)\\s*([kKmMgGtT]?)(?:[iI]?[bB])?\\s*$");
+	QRegularExpressionMatch Match = Exp.match(Text);
+	if (!Match.hasMatch())
+		return 0;
+	double Value = Match.captured(1).replace(',', '.').toDouble();
+	QString Unit = Match.captured(2).toUpper();
+	if (Unit == "K") Value *= 1024.0;
+	else if (Unit == "M") Value *= 1024.0 * 1024.0;
+	else if (Unit == "G") Value *= 1024.0 * 1024.0 * 1024.0;
+	else if (Unit == "T") Value *= 1024.0 * 1024.0 * 1024.0 * 1024.0;
+	return Value >= 9.0e18 ? 0 : (qint64)Value;
+}
 
 void COptionsWindow::CreateAdvanced()
 {
@@ -50,10 +68,21 @@ void COptionsWindow::CreateAdvanced()
 
 #ifdef INSIDER_BUILD
 	connect(ui.chkSbieDesktop, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
+	connect(ui.chkSeamlessDesktop, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
+	connect(ui.chkSbieDesktop, &QCheckBox::toggled, ui.chkSeamlessDesktop, &QWidget::setEnabled);
 #else
 	ui.chkSbieDesktop->setVisible(false);
+	ui.chkSeamlessDesktop->setVisible(false);
 #endif
 	connect(ui.chkOpenWndStation, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
+
+	connect(ui.chkClipboardNoRead, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
+	connect(ui.chkClipboardNoWrite, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
+#ifdef INSIDER_BUILD
+	connect(ui.chkClipboardPrivate, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
+#else
+	ui.chkClipboardPrivate->setVisible(false);
+#endif
 
 	connect(ui.chkOpenDevCMApi, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
 	//connect(ui.chkOpenLsaSSPI, SIGNAL(clicked(bool)), this, SLOT(OnAdvancedChanged()));
@@ -172,7 +201,9 @@ void COptionsWindow::CreateAdvanced()
 	ui.treeCfgDump = pCfgDump->GetTree();
 
 	ui.tabsDebug->setCurrentIndex(0);
-	connect(ui.tabsDebug, &QTabWidget::currentChanged, this, [&](int tab) { if(tab == 1) OnDumpConfig(); });
+	connect(ui.tabsDebug, &QTabWidget::currentChanged, this, [&](int tab) { if(ui.tabsDebug->widget(tab) == ui.tabConfigDump) OnDumpConfig(); });
+	// where the dump is the only page of the tab, coming to the tab is what shows it
+	connect(ui.tabsAdvanced, &QTabWidget::currentChanged, this, [&](int tab) { if (ui.tabsAdvanced->widget(tab) == ui.tabDebug && ui.tabsDebug->currentWidget() == ui.tabConfigDump) OnDumpConfig(); });
 }
 
 
@@ -226,8 +257,17 @@ void COptionsWindow::LoadAdvanced()
 
 #ifdef INSIDER_BUILD
 	ui.chkSbieDesktop->setChecked(m_pBox->GetBool("UseSandboxDesktop", false));
+	ui.chkSeamlessDesktop->setChecked(m_pBox->GetBool("SeamlessDesktop", false));
+	ui.chkSeamlessDesktop->setEnabled(ui.chkSbieDesktop->isChecked());
 #endif
 	ui.chkOpenWndStation->setChecked(m_pBox->GetBool("OpenWndStation", false));
+
+	QString ClipBoard = m_pBox->GetText("OpenClipboard", "y").left(1);
+	ui.chkClipboardNoRead->setChecked(ClipBoard.compare("n", Qt::CaseInsensitive) == 0 || ClipBoard.compare("w", Qt::CaseInsensitive) == 0);
+	ui.chkClipboardNoWrite->setChecked(ClipBoard.compare("n", Qt::CaseInsensitive) == 0 || ClipBoard.compare("r", Qt::CaseInsensitive) == 0);
+#ifdef INSIDER_BUILD
+	ui.chkClipboardPrivate->setChecked(m_pBox->GetBool("UseBoxClipboard", false));
+#endif
 
 	ui.chkOpenDevCMApi->setChecked(m_pBox->GetBool("OpenDevCMApi", false));
 	//ui.chkOpenLsaSSPI->setChecked(!m_pBox->GetBool("BlockPassword", true)); // OpenLsaSSPI
@@ -310,6 +350,8 @@ void COptionsWindow::LoadAdvanced()
 	ui.chkHookTrace->setChecked(m_pBox->GetBool("HookTrace", false));
 	ui.chkDbgTrace->setChecked(m_pBox->GetBool("DebugTrace", false));
 	ui.chkErrTrace->setChecked(m_pBox->GetBool("ErrorTrace", false));
+	if (m_pImageTrace)
+		m_pImageTrace->setChecked(m_pBox->GetBool("ImageTrace", false));
 
 	// triggers
 	ui.treeTriggers->clear();
@@ -463,7 +505,7 @@ void COptionsWindow::SaveAdvanced()
 	else
 		m_pBox->DelValue("ProcessMemoryLimit");
 
-	qint64 iTotalMemory = !ui.txtTotalMemory->text().isEmpty() ? ui.txtTotalMemory->text().toLongLong() : -1;
+	qint64 iTotalMemory = !ui.txtTotalMemory->text().isEmpty() ? ParseByteSize(ui.txtTotalMemory->text()) : -1;
 	if (iTotalMemory > 0x0LL && iTotalMemory <= 0x7FFFFFFFFFFFFFFFLL)
 		WriteText("TotalMemoryLimit", QString::number(iTotalMemory));
 	else
@@ -498,8 +540,29 @@ void COptionsWindow::SaveAdvanced()
 
 #ifdef INSIDER_BUILD
 	WriteAdvancedCheck(ui.chkSbieDesktop, "UseSandboxDesktop", "y", "");
+	WriteAdvancedCheck(ui.chkSeamlessDesktop, "SeamlessDesktop", "y", "");
+#ifdef SANDBOXIE_DESKTOP
+	{
+		// apply the seamless flag live (start/stop proxying immediately)
+		extern void SetSeamlessDesktop(const QString& BoxName, bool enabled);
+		bool wantSeamless = ui.chkSeamlessDesktop->isChecked() && ui.chkSbieDesktop->isChecked();
+		SetSeamlessDesktop(m_pBox->GetName(), wantSeamless);
+	}
+#endif
 #endif
 	WriteAdvancedCheck(ui.chkOpenWndStation, "OpenWndStation", "y", "");
+
+	if (ui.chkClipboardNoRead->isChecked() && ui.chkClipboardNoWrite->isChecked())
+		WriteText("OpenClipboard", "n");
+	else if (ui.chkClipboardNoWrite->isChecked())
+		WriteText("OpenClipboard", "r");
+	else if (ui.chkClipboardNoRead->isChecked())
+		WriteText("OpenClipboard", "w");
+	else
+		m_pBox->DelValue("OpenClipboard");
+#ifdef INSIDER_BUILD
+	WriteAdvancedCheck(ui.chkClipboardPrivate, "UseBoxClipboard", "y", "");
+#endif
 
 	WriteAdvancedCheck(ui.chkOpenDevCMApi, "OpenDevCMApi", "y", "");
 	//WriteAdvancedCheck(ui.chkOpenLsaSSPI, "BlockPassword", "n", ""); // OpenLsaSSPI
@@ -587,6 +650,8 @@ void COptionsWindow::SaveAdvanced()
 	WriteAdvancedCheck(ui.chkHookTrace, "HookTrace", "y");
 	WriteAdvancedCheck(ui.chkDbgTrace, "DebugTrace", "y");
 	WriteAdvancedCheck(ui.chkErrTrace, "ErrorTrace", "y");
+	if (m_pImageTrace)
+		WriteAdvancedCheck(m_pImageTrace, "ImageTrace", "y");
 
 	// triggers
 	QStringList StartProgram;
@@ -740,7 +805,9 @@ void COptionsWindow::UpdateBoxIsolation()
 	ui.chkOpenSpooler->setEnabled(!ui.chkBlockSpooler->isChecked() && !ui.chkNoSecurityIsolation->isChecked());
 	ui.chkPrintToFile->setEnabled(!ui.chkBlockSpooler->isChecked() && !ui.chkNoSecurityFiltering->isChecked());
 
+#ifndef INSIDER_BUILD
 	ui.chkCloseClipBoard->setEnabled(!ui.chkNoSecurityIsolation->isChecked());
+#endif
 	ui.chkVmRead->setEnabled(!ui.chkNoSecurityIsolation->isChecked());
 
 	//ui.chkBlockCapture->setEnabled(!ui.chkNoSecurityIsolation->isChecked());
@@ -801,6 +868,8 @@ void COptionsWindow::UpdateJobOptions()
 	ui.chkAddToJob->setEnabled(!IsAllWndOpen);
 
 	bool bUseJobObject = !IsAllWndOpen && ui.chkAddToJob->isChecked();
+	if (theAPI->GetTarget() != CBoxAPI::eTargetWindows)
+		bUseJobObject = true; // a control group, which every kind of box can be given
 	ui.chkNestedJobs->setEnabled(bUseJobObject);
 
 	qint64 iSingleMemory = ui.txtSingleMemory->text().toLongLong();
@@ -812,18 +881,20 @@ void COptionsWindow::UpdateJobOptions()
 	}
 	ui.txtSingleMemory->setEnabled(bUseJobObject);
 
-	qint64 iTotalMemory = ui.txtTotalMemory->text().toLongLong();
+	qint64 iTotalMemory = ParseByteSize(ui.txtTotalMemory->text());
+	// a control group takes a unit (512M, 8G): there the field is not in bytes
+	bool bUnits = theAPI->GetTarget() != CBoxAPI::eTargetWindows;
 	if (!(iTotalMemory > 0x0LL && iTotalMemory <= 0x7FFFFFFFFFFFFFFFLL)) {
-		ui.lblTotalMemory->setText(tr("bytes (unlimited)"));
+		ui.lblTotalMemory->setText(bUnits ? QString() : tr("bytes (unlimited)"));	// the field says it
 	}
 	else {
-		ui.lblTotalMemory->setText(tr("bytes (%1)").arg(FormatSize(iTotalMemory)));
+		ui.lblTotalMemory->setText(bUnits ? FormatSize(iTotalMemory) : tr("bytes (%1)").arg(FormatSize(iTotalMemory)));
 	}
 	ui.txtTotalMemory->setEnabled(bUseJobObject);
 
 	qint64 iTotalNumber = ui.txtTotalNumber->text().toLongLong();
 	if (!(iTotalNumber > 0x0LL && iTotalNumber <= 0xFFFFFFFFLL)) {
-		ui.lblTotalNumber->setText(tr("unlimited"));
+		ui.lblTotalNumber->setText(bUnits ? QString() : tr("unlimited"));
 	}
 	else {
 		ui.lblTotalNumber->setText("");
@@ -832,7 +903,7 @@ void COptionsWindow::UpdateJobOptions()
 
 	qint64 iCpuRateLimit = ui.txtCpuRateLimit->text().toLongLong();
 	if (!(iCpuRateLimit > 0x0LL && iCpuRateLimit <= 100LL)) {
-		ui.lblCpuRateLimit->setText(tr("unlimited"));
+		ui.lblCpuRateLimit->setText(bUnits ? QString() : tr("unlimited"));
 	}
 	else {
 		ui.lblCpuRateLimit->setText(tr("%"));
@@ -1392,6 +1463,7 @@ void COptionsWindow::AddHostProcEntry(const QString& Name, bool Deny, const QStr
 }
 
 
+#ifdef _WIN32 // Windows only: the Windows user picker (the tab is hidden here)
 #include <wtypes.h>
 #include <objsel.h>
 
@@ -1461,6 +1533,11 @@ void COptionsWindow::OnAddUser()
 
 	OnAdvancedChanged();
 }
+#else
+void COptionsWindow::OnAddUser()
+{
+}
+#endif
 
 void COptionsWindow::OnDelUser()
 {
@@ -1473,8 +1550,12 @@ void COptionsWindow::OnDelUser()
 void COptionsWindow::CreateDebug()
 {
 	QStringList DebugOptions = theConf->ListKeys("DebugOptions");
-	if(DebugOptions.isEmpty())
-		ui.tabsAdvanced->removeTab(ui.tabsAdvanced->count() - 1);
+	if (DebugOptions.isEmpty()) {
+		// Sandboxie: no debug options, no Debug tab. Elsewhere the tab stays for the
+		// dump of the box's settings (its Debug Options page goes with OptionsPlatform.cpp).
+		if (theAPI->GetTarget() == CBoxAPI::eTargetWindows)
+			ui.tabsAdvanced->removeTab(ui.tabsAdvanced->indexOf(ui.tabDebug));
+	}
 	else
 	{
 		int RowCount = 0;
@@ -1552,10 +1633,13 @@ void COptionsWindow::OnDumpConfig()
 	}
 }
 
+#ifdef _WIN32
 #define WIN32_NO_STATUS
 typedef long NTSTATUS;
 
-#include "..\..\Sandboxie\common\win32_ntddk.h"
+#ifdef _WIN32
+#include "../../Sandboxie/common/win32_ntddk.h"
+#endif
 
 typedef struct _SYSTEM_FIRMWARE_TABLE_INFORMATION {
     ULONG ProviderSignature;
@@ -1573,8 +1657,10 @@ typedef enum _SYSTEM_FIRMWARE_TABLE_ACTION {
     SystemFirmwareTable_Get
 } SYSTEM_FIRMWARE_TABLE_ACTION;
 
+#endif
 void COptionsWindow::OnDumpFW()
 {
+#ifdef _WIN32 // Windows only: firmware tables (the tab is hidden here)
     ULONG returnLength = 0;
     NTSTATUS status;
     SYSTEM_FIRMWARE_TABLE_INFORMATION* firmwareTableInfo;
@@ -1611,6 +1697,7 @@ retry:
     }
 
     free(firmwareTableInfo);
+#endif
 }
 
 void COptionsWindow::InitLangID()

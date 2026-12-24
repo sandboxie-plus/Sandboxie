@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../MiscHelpers/Common/PanelView.h"
-#include "../../MiscHelpers/Common/TreeviewEx.h"
+#include "../../MiscHelpers/Common/TreeViewEx.h"
 #include "../Models/SbieModel.h"
 #include <QFileIconProvider>
 #include <QElapsedTimer>
@@ -81,6 +81,7 @@ public:
 
 signals:
 	void						BoxSelected();
+	void						ProcessDblClicked(quint64 PID);
 
 public slots:
 	void						Clear();
@@ -135,6 +136,7 @@ protected:
 	void						OnMoveTo(const QString& Group);
 
 	QMap<QString, QStringList>	m_Groups;
+	bool					m_ShadowsTidied = false;	// the saved order was looked through for shadows that are gone
 	QHash<QString, bool>		m_BoxExpandState;
 	QHash<QString, bool>		m_ProcessExpandState;
 	bool						m_HoldExpand;
@@ -215,6 +217,10 @@ private:
 	QAction*				m_pMenuRunExplorer;
 	QAction*				m_pMenuRunRegEdit;
 	QAction*				m_pMenuRunAppWiz;
+	QAction*				m_pMenuRunWineCfg = NULL;	// Wineboxie: Wine's own tools
+	QAction*				m_pMenuRunTaskMgr = NULL;
+	QAction*				m_pMenuRunControl = NULL;
+	QAction*				m_pMenuRunReboot = NULL;
 	QAction*				m_pMenuAutoRun;
 	QAction*				m_pMenuRunCmd;
 	QAction*				m_pMenuRunCmdAdmin;
@@ -232,8 +238,14 @@ private:
 	QAction*				m_pMenuOptions;
 	QAction*				m_pMenuSnapshots;
 	QAction*				m_pMenuEmptyBox;
+	QAction*				m_pMenuSwitchDesk;
+#ifdef SANDBOXIE_DESKTOP
+	QAction*				m_pMenuViewDesk;
+	QAction*				m_pMenuSeamlessDesk;
+#endif
 	QMenu*					m_pMenuContent;
 	QAction*				m_pMenuExplore;
+	QAction*				m_pMenuShowLog = NULL;	// Wineboxie: the box's log of starts, stops and Wine's messages
 	QAction*				m_pMenuBrowseNT;
 	QAction*				m_pMenuBrowse;
 	QAction*				m_pMenuRefresh;
@@ -274,6 +286,7 @@ private:
 	QMenu*					m_pCtxMenu;
 	QAction*				m_pCtxPinToRun;
 	QAction*				m_pCtxMkLink;
+	QAction*				m_pCtxDebug = NULL;	// Wineboxie: the program under Wine's debugger, for gdb
 
 	QMenu*					m_pCurMenu;
 

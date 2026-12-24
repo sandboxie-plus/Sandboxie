@@ -2,10 +2,12 @@
 #include "NtObjectModel.h"
 #include "../../MiscHelpers/Common/Common.h"
 
+#ifdef _WIN32
 #include <ntstatus.h>
 #define WIN32_NO_STATUS
 typedef long NTSTATUS;
 #include <Windows.h>
+#endif
 #include <Winternl.h>
 
 

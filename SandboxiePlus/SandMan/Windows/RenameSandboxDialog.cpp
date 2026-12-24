@@ -6,7 +6,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSignalBlocker>
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 
 CRenameSandboxDialog::CRenameSandboxDialog(const QString& boxName, const QString& alias, bool aliasDisabled, bool hasAliasSetting,
 	QWidget* parent, int index, int count, bool pendingDrafts)
@@ -47,6 +47,9 @@ CRenameSandboxDialog::CRenameSandboxDialog(const QString& boxName, const QString
 
 	connect(ui.txtBoxName, &QLineEdit::textChanged, this, &CRenameSandboxDialog::OnBoxNameChanged);
 	connect(ui.chkGuidName, &QCheckBox::toggled, this, &CRenameSandboxDialog::OnGuidNameToggled);
+#ifndef _WIN32
+	ui.chkGuidName->setVisible(false); // Wineboxie: random names are not offered, see the new box wizard
+#endif
 	connect(ui.chkHideAlias, SIGNAL(toggled(bool)), this, SLOT(OnHideAliasToggled(bool)));
 	connect(ui.txtBoxAlias, SIGNAL(textChanged(const QString&)), this, SLOT(OnAliasTextChanged(const QString&)));
 	connect(ui.buttonBox, SIGNAL(accepted()), this, SLOT(accept()));

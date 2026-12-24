@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../mischelpers_global.h"
+#include "../guihelpers_global.h"
 
 #include <QSyntaxHighlighter>
 #include <QCompleter>
@@ -9,7 +9,7 @@
 #include <QList>
 #include <QStringListModel>
 
-class MISCHELPERS_EXPORT CCodeEdit : public QWidget
+class GUIHELPERS_EXPORT CCodeEdit : public QWidget
 {
 	Q_OBJECT
 
@@ -250,4 +250,4 @@ private:
 	private slots:
 		void OnCursorPositionChanged();
 		void OnPopupSelectionChanged(const QModelIndex& current, const QModelIndex& previous);
-};
+};

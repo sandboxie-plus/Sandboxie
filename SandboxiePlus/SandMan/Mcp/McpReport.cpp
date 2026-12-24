@@ -6,7 +6,7 @@
 #include "McpTools.h"
 #include "McpRedact.h"
 #include "../SandMan.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../Boxes/BoxReport.h"
 #include <QJsonDocument>
 #include <QDesktopServices>

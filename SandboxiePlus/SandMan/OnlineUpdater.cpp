@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "Brand.h"
 #include "OnlineUpdater.h"
 #include "../MiscHelpers/Common/Common.h"
 #include "../MiscHelpers/Common/OtherFunctions.h"
@@ -12,7 +13,9 @@
 #include "../../SandboxieTools/UpdUtil/UpdUtil.h"
 #include <QCryptographicHash>
 #include "Helpers/WinAdmin.h"
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <QRandomGenerator>
 
 #ifdef QT_NO_SSL
@@ -23,24 +26,30 @@
 
 // mess with a dummy installation when debugging
 
-/*#undef VERSION_MJR
+#undef VERSION_MJR
 #define VERSION_MJR		1
 #undef VERSION_MIN
-#define VERSION_MIN 	11
+#define VERSION_MIN 	18
 #undef VERSION_REV
-#define VERSION_REV 	4
+#define VERSION_REV 	0
 #undef VERSION_UPD
-#define VERSION_UPD 	0*/
+#define VERSION_UPD 	0
 
-#define DUMMY_PATH "C:\\Projects\\Sandboxie\\SandboxieTools\\x64\\Debug\\Test"
+//#define DUMMY_PATH "C:\\Projects\\Sandboxie\\SandboxieTools\\x64\\Debug\\Test"
+#define DUMMY_PATH "C:\\Projects\\Sandboxie\\SandboxiePlus\\x64\\Test"
+
+#undef INSIDER_BUILD
+
 #endif
 
+#ifdef _WIN32 // LINUX-TODO: Windows only so far
 DWORD GetIdleTime() // in seconds
 {
 	LASTINPUTINFO lastInPut;
 	GetLastInputInfo(&lastInPut);
     return (GetTickCount() - lastInPut.dwTime) / 1000;
 }
+#endif
 
 COnlineUpdater::COnlineUpdater(QObject* parent) : QObject(parent)
 {
@@ -95,7 +104,7 @@ SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, co
 {
 	QUrlQuery Query;
 	Query.addQueryItem("action", "update");
-	Query.addQueryItem("software", "sandboxie-plus");
+	Query.addQueryItem("software", MY_UPDATE_SOFTWARE);
 	//QString Branch = theConf->GetString("Options/ReleaseBranch");
 	//if (!Branch.isEmpty())
 	//	Query.addQueryItem("branch", Branch);
@@ -106,13 +115,18 @@ SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, co
 #else
 	Query.addQueryItem("version", QString::number(VERSION_MJR) + "." + QString::number(VERSION_MIN) + "." + QString::number(VERSION_REV));
 #endif
+#ifdef _WIN32
 	Query.addQueryItem("system", "windows-" + QSysInfo::kernelVersion() + "-" + QSysInfo::currentCpuArchitecture());
+#else
+	Query.addQueryItem("system", "linux-" + QSysInfo::kernelVersion() + "-" + QSysInfo::currentCpuArchitecture());
+#endif
 	Query.addQueryItem("language", QLocale::system().name());
 #ifdef _DEBUG
+	Query.addQueryItem("language", "zh_CN");
 	Query.addQueryItem("debug", "1");
 #endif
 
-	QString UpdateKey = GetArguments(g_Certificate, L'\n', L':').value("UPDATEKEY");
+	QString UpdateKey = GetArguments(g_Certificate, u'\n', u':').value("UPDATEKEY");
 	//if (UpdateKey.isEmpty())
 	//	UpdateKey = theAPI->GetGlobalSettings()->GetText("UpdateKey"); // theConf->GetString("Options/UpdateKey");
 	//if (UpdateKey.isEmpty())
@@ -142,7 +156,7 @@ SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, co
 	QString Test = Query.toString();
 #endif
 
-	QUrl Url("https://sandboxie-plus.com/update.php");
+	QUrl Url("https://" MY_UPDATE_DOMAIN "/update.php");
 	Url.setQuery(Query);
 
 	CUpdatesJob* pJob = new CGetUpdatesJob(Params, this);
@@ -153,6 +167,7 @@ SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, co
 
 void CGetUpdatesJob::Finish(QNetworkReply* pReply)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	QVariantMap Data;
 
 	auto err = pReply->error();
@@ -212,6 +227,7 @@ void CGetUpdatesJob::Finish(QNetworkReply* pReply)
 	m_pProgress->Finish(SB_OK);
 
 	emit UpdateData(Data, m_Params);
+#endif
 }
 
 QDateTime COnlineUpdater::GetLastUpdateDate()
@@ -351,7 +367,7 @@ SB_PROGRESS COnlineUpdater::GetSupportCert(const QString& Serial, QObject* recei
 	QString Test = Query.toString();
 #endif
 
-	QUrl Url("https://sandboxie-plus.com/get_cert.php?");
+	QUrl Url("https://" MY_UPDATE_DOMAIN "/get_cert.php?");
 	Url.setQuery(Query);
 
 	CUpdatesJob* pJob = new CGetCertJob(Params, this);
@@ -360,10 +376,13 @@ SB_PROGRESS COnlineUpdater::GetSupportCert(const QString& Serial, QObject* recei
 	return SB_PROGRESS(OP_ASYNC, pJob->m_pProgress);
 }
 
+#ifdef _WIN32
 extern "C" NTSTATUS NTAPI NtQueryInstallUILanguage(LANGID* LanguageId);
+#endif
 
 bool COnlineUpdater::IsLockRequired()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	if (theConf->GetBool("Debug/LockedRegion", false))
 		return true;
 
@@ -378,6 +397,9 @@ bool COnlineUpdater::IsLockRequired()
 		return true;
 
 	return false;
+#else
+	return {};
+#endif
 }
 
 void CGetCertJob::Finish(QNetworkReply* pReply)
@@ -495,6 +517,7 @@ bool COnlineUpdater::ShowCertWarningIfNeeded()
 
 void COnlineUpdater::Process() 
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	int UpdateInterval = theConf->GetInt("Options/UpdateInterval", UPDATE_INTERVAL); // in seconds
 	QDateTime CurretnDate = QDateTime::currentDateTime();
 	time_t NextUpdateCheck = theConf->GetUInt64("Options/NextCheckForUpdates", 0);
@@ -567,6 +590,7 @@ void COnlineUpdater::Process()
 			m_CheckMode = eInit;
 		}
 	}
+#endif
 }
 
 void COnlineUpdater::CheckForUpdates(bool bManual)
@@ -781,7 +805,7 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 
 	CCheckableMessageBox mb(theGUI);
 	mb.setWindowTitle("Sandboxie-Plus");
-	QIcon ico(QLatin1String(":/SandMan.png"));
+	QIcon ico(BrandAppIcon());
 	mb.setIconPixmap(ico.pixmap(64, 64));
 	//mb.setTextFormat(Qt::RichText);
 	mb.setText(FullMessage);
@@ -822,6 +846,7 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 
 COnlineUpdater::EUpdateScope COnlineUpdater::GetFileScope(const QString& Path)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	static const WCHAR CoreFiles[] = SCOPE_CORE_FILES;
 	static const WCHAR LangFiles[] = SCOPE_LANG_FILES;
 	static const WCHAR TmplFiles[] = SCOPE_TMPL_FILES;
@@ -842,6 +867,9 @@ COnlineUpdater::EUpdateScope COnlineUpdater::GetFileScope(const QString& Path)
 		return eMeta;
 	// unknown files are handled the same as known Plus files
 	return eFull;
+#else
+	return {};
+#endif
 }
 
 COnlineUpdater::EUpdateScope COnlineUpdater::ScanUpdateFiles(const QVariantMap& Update)
@@ -1054,6 +1082,7 @@ bool COnlineUpdater::ApplyUpdate(EUpdateScope Scope, bool bSilent)
 
 SB_RESULT(int) COnlineUpdater::RunUpdater(const QStringList& Params, bool bSilent, bool Wait)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	if (bSilent) {
 		SB_RESULT(int) Result = theAPI->RunUpdateUtility(Params, 2, Wait);
 		if (!Result.IsError())
@@ -1074,6 +1103,9 @@ SB_RESULT(int) COnlineUpdater::RunUpdater(const QStringList& Params, bool bSilen
 	if (ExitCode == STATUS_PENDING && !Wait)
 		ExitCode = 0;
 	return CSbieResult<int>(ExitCode);
+#else
+	return {};
+#endif
 }
 
 bool COnlineUpdater::DownloadInstaller(const QVariantMap& Release, bool bAndRun)
@@ -1226,6 +1258,7 @@ void COnlineUpdater::OnUpdateDataTmpl(const QVariantMap& Data, const QVariantMap
 
 bool COnlineUpdater::RunInstaller2(const QString& FilePath, bool bSilent)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	if (bSilent && !theGUI->IsFullyPortable()) 
 	{
 		QStringList Params;
@@ -1255,6 +1288,9 @@ bool COnlineUpdater::RunInstaller2(const QString& FilePath, bool bSilent)
 #endif
 
 	return RunElevated(wFile, wParams) == 0;
+#else
+	return {};
+#endif
 }
 
 bool COnlineUpdater::HandleUserMessage(const QVariantMap& Data)
@@ -1282,7 +1318,7 @@ bool COnlineUpdater::HandleUserMessage(const QVariantMap& Data)
 			}
 			else
 			{
-				QIcon ico(QLatin1String(":/SandMan.png"));
+				QIcon ico(BrandAppIcon());
 				mb.setIconPixmap(ico.pixmap(64, 64));
 			}
 			

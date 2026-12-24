@@ -188,4 +188,4 @@ void CItemChooser::ChooseItem(const QVariant& Data)
 
 	if (pItem)
 		AddItem(pItem);
-}
+}

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../mischelpers_global.h"
+#include "../../corehelpers_global.h"
 // ASSERT comes from DebugHelpers.h via stdafx.h, as elsewhere in MiscHelpers.
 #include <QMap>
 #include <QString>
@@ -14,9 +14,9 @@
 // twice for the same name. HTTP headers, post fields and template variables are
 // all single-valued, so they get a plain QMap and their own parser.
 typedef QMap<QString, QString> THttpArgs;
-THttpArgs MISCHELPERS_EXPORT GetHttpArguments(const QString& Arguments, QChar Separator = u';', QChar Assigner = u'=', QString* First = NULL);
+THttpArgs COREHELPERS_EXPORT GetHttpArguments(const QString& Arguments, QChar Separator = u';', QChar Assigner = u'=', QString* First = NULL);
 
-struct MISCHELPERS_EXPORT SHttpPost
+struct COREHELPERS_EXPORT SHttpPost
 {
 	SHttpPost(QString sName = "", QString sValue = "")
 	{
@@ -81,20 +81,20 @@ struct MISCHELPERS_EXPORT SHttpPost
 	bool	IsBufferClosed() const	{return Buff == eBuffNone || Buff == eBuffExternClosed || Buff == eBuffInternClosed;}
 };
 
-typedef MISCHELPERS_EXPORT QList<SHttpPost*> TPostList;
+typedef COREHELPERS_EXPORT QList<SHttpPost*> TPostList;
 
-QString	MISCHELPERS_EXPORT GetArgument(const THttpArgs& Arguments, const QString& Name);
+QString	COREHELPERS_EXPORT GetArgument(const THttpArgs& Arguments, const QString& Name);
 
-QString MISCHELPERS_EXPORT Url2FileName(QString Url, bool bDecode = true);
-QString MISCHELPERS_EXPORT GetFileExt(const QString& FileName);
+QString COREHELPERS_EXPORT Url2FileName(QString Url, bool bDecode = true);
+QString COREHELPERS_EXPORT GetFileExt(const QString& FileName);
 
-QDateTime MISCHELPERS_EXPORT GetHttpDate(const QString &value);
+QDateTime COREHELPERS_EXPORT GetHttpDate(const QString &value);
 
-bool MISCHELPERS_EXPORT EscalatePath(QString& Path);
+bool COREHELPERS_EXPORT EscalatePath(QString& Path);
 
-QString MISCHELPERS_EXPORT GetTemplate(const QString& File, const QString& Section = "");
-QString MISCHELPERS_EXPORT FillTemplate(QString Template, const THttpArgs& Variables);
+QString COREHELPERS_EXPORT GetTemplate(const QString& File, const QString& Section = "");
+QString COREHELPERS_EXPORT FillTemplate(QString Template, const THttpArgs& Variables);
 
-QString	MISCHELPERS_EXPORT GetHttpContentType(QString FileName);
-QString MISCHELPERS_EXPORT GetContentDisposition(const QString& FileName);
-QString MISCHELPERS_EXPORT GetHttpErrorString(int Code);
+QString	COREHELPERS_EXPORT GetHttpContentType(QString FileName);
+QString COREHELPERS_EXPORT GetContentDisposition(const QString& FileName);
+QString COREHELPERS_EXPORT GetHttpErrorString(int Code);

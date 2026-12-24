@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../mischelpers_global.h"
+#include "../../corehelpers_global.h"
 #include <QIODevice>
 #include <QAbstractSocket>
 #include <QLocalSocket>
@@ -79,7 +79,7 @@ namespace HttpTransport
 	// refuse on 0 rather than fall through. Out of line because the pipe and TCP
 	// paths need windows.h and iphlpapi, which do not belong in every TU that
 	// includes this header.
-	quint32 MISCHELPERS_EXPORT GetPeerProcessId(const QIODevice* pDevice);
+	quint32 COREHELPERS_EXPORT GetPeerProcessId(const QIODevice* pDevice);
 
 	// For log lines only - never parse this.
 	inline QString GetPeerName(const QIODevice* pDevice)

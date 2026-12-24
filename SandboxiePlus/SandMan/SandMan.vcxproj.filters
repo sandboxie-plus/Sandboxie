@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -77,6 +77,18 @@
     </ClCompile>
     <ClCompile Include="SbiePlusAPI.cpp">
       <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="SbiePlusAPI_win.cpp">
+      <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="Brand.cpp">
+      <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="Windows\OptionsPlatform.cpp">
+      <Filter>Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="Windows\SettingsPlatform.cpp">
+      <Filter>Windows</Filter>
     </ClCompile>
     <ClCompile Include="Helpers\WinAdmin.cpp">
       <Filter>Helpers</Filter>
@@ -297,6 +309,9 @@
     <ClCompile Include="Windows\TestProxyDialog.cpp">
       <Filter>Windows</Filter>
     </ClCompile>
+    <ClCompile Include="Helpers\DesktopViewer.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
     <ClCompile Include="Windows\ExtractDialog.cpp">
       <Filter>Windows</Filter>
     </ClCompile>
@@ -330,6 +345,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BoxBackend.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BoxPlusHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Brand.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Views\LogAutoScroll.h">
@@ -436,6 +460,9 @@
     </ClInclude>
     <ClInclude Include="Windows\ShellBoxSelector.h">
       <Filter>Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="Helpers\DesktopViewer.h">
+      <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="Helpers\TabOrder.h">
       <Filter>Helpers</Filter>
@@ -633,25 +660,40 @@
     <None Include="Resources\finder.cur">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="sandman_cs.ts">
-      <Filter>Translation Files</Filter>
-    </None>
     <None Include="sandman_de.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_en.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_es.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_fa.ts">
       <Filter>Translation Files</Filter>
     </None>
     <None Include="sandman_fr.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_hi.ts">
+    <None Include="sandman_pt_BR.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_pt_PT.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_ru.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="Resources\finder.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sandman_tr.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_zh_TW.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_pl.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_uk.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_zh_CN.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_es.ts">
       <Filter>Translation Files</Filter>
     </None>
     <None Include="sandman_it.ts">
@@ -666,34 +708,16 @@
     <None Include="sandman_nl.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_pl.ts">
+    <None Include="sandman_en.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_pt_BR.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_pt_PT.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_ru.ts">
+    <None Include="sandman_cs.ts">
       <Filter>Translation Files</Filter>
     </None>
     <None Include="sandman_sv_SE.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_tr.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_uk.ts">
-      <Filter>Translation Files</Filter>
-    </None>
     <None Include="sandman_vi.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_zh_CN.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_zh_TW.ts">
       <Filter>Translation Files</Filter>
     </None>
   </ItemGroup>

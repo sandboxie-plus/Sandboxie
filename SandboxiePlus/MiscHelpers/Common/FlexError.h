@@ -5,9 +5,9 @@
 #define ERROR_INTERNAL (3)
 #define ERROR_PARAMS (4)
 
-#include "../mischelpers_global.h"
+#include "../corehelpers_global.h"
 
-class MISCHELPERS_EXPORT CFlexError
+class COREHELPERS_EXPORT CFlexError
 {
 public:
 	CFlexError() 
@@ -84,4 +84,4 @@ private:
 
 typedef CFlexError STATUS;
 #define OK CFlexError()
-#define ERR CFlexError
+#define ERR CFlexError

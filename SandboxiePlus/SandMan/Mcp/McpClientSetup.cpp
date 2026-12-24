@@ -1,5 +1,8 @@
 #include "stdafx.h"
+#include "../../version.h"
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <string>
 // theConf, for the configuration directory
 #include "../../MiscHelpers/Common/Settings.h"
@@ -10,12 +13,17 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QStandardPaths>
+#include <QProcess>
 
-const char* const CMcpClientSetup::kServerName = "sandboxie";
+const char* const CMcpClientSetup::kServerName = MY_PRODUCT_ID;
 
 QString CMcpClientSetup::GetShimPath()
 {
-	return QDir::toNativeSeparators(QApplication::applicationDirPath() + "/SbieMcp.exe");
+#ifdef _WIN32
+	return QDir::toNativeSeparators(QApplication::applicationDirPath() + "/" MY_MCP_FILE);
+#else
+	return QApplication::applicationDirPath() + "/" MY_MCP_FILE;
+#endif
 }
 
 bool CMcpClientSetup::IsShimAvailable()
@@ -57,7 +65,12 @@ QList<CMcpClientSetup::SClient> CMcpClientSetup::Detect()
 	const QString AppData = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 	// AppDataLocation already ends in the application name on Windows, so step
 	// up to Roaming itself.
+#ifdef _WIN32
 	const QString Roaming = QFileInfo(AppData).dir().absolutePath();
+#else
+	// here programs keep such files under ~/.config
+	const QString Roaming = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+#endif
 
 	{
 		// Claude Desktop keeps one file in a fixed place, which is the only
@@ -170,7 +183,7 @@ bool CMcpClientSetup::WriteConfig(const SClient& Client, QString* pError, QStrin
 		return false;
 	}
 	if (!IsShimAvailable()) {
-		*pError = QObject::tr("SbieMcp.exe was not found next to SandMan.");
+		*pError = QObject::tr("SbieMcp.exe was not found next to SandMan.").replace("SbieMcp.exe", MY_MCP_FILE).replace("SandMan", MY_MANAGER_NAME);
 		return false;
 	}
 
@@ -244,7 +257,7 @@ bool CMcpClientSetup::PrepareAgentFolder(QString* pError)
 	const QString Folder = GetAgentFolder();
 
 	if (!IsShimAvailable()) {
-		if (pError) *pError = QObject::tr("SbieMcp.exe was not found next to SandMan.");
+		if (pError) *pError = QObject::tr("SbieMcp.exe was not found next to SandMan.").replace("SbieMcp.exe", MY_MCP_FILE).replace("SandMan", MY_MANAGER_NAME);
 		return false;
 	}
 
@@ -312,6 +325,7 @@ bool CMcpClientSetup::LaunchClaudeCode(QString* pError, QString* pFolder)
 	if (!PrepareAgentFolder(pError))
 		return false;
 
+#ifdef _WIN32
 	// CreateProcess rather than QProcess, and the reason is the whole bug this
 	// replaced: QProcess adds CREATE_NO_WINDOW on Windows, because it assumes
 	// a child process is something you want to read the output of rather than
@@ -346,5 +360,36 @@ bool CMcpClientSetup::LaunchClaudeCode(QString* pError, QString* pFolder)
 	CloseHandle(ProcessInfo.hThread);
 	CloseHandle(ProcessInfo.hProcess);
 	return true;
+#else
+	// Claude Code is a program for a terminal: it is started in one, in the
+	// agent's folder, and the terminal is kept open after it ended so that an
+	// error at start can be read. There is no one terminal on every system;
+	// the ones tried are asked for by name, each in its own words.
+	const QString Shell = "claude; exec \"${SHELL:-sh}\"";
+	struct STerminal { const char* Program; QStringList Before; };
+	const QList<STerminal> Terminals = {
+		{ "konsole",          QStringList() << "--workdir" << Folder << "-e" },
+		{ "gnome-terminal",   QStringList() << ("--working-directory=" + Folder) << "--" },
+		{ "kgx",              QStringList() << ("--working-directory=" + Folder) << "-e" },
+		{ "xfce4-terminal",   QStringList() << ("--working-directory=" + Folder) << "-x" },
+		{ "mate-terminal",    QStringList() << ("--working-directory=" + Folder) << "-x" },
+		{ "tilix",            QStringList() << ("--working-directory=" + Folder) << "-e" },
+		{ "kitty",            QStringList() << "--directory" << Folder },
+		{ "alacritty",        QStringList() << "--working-directory" << Folder << "-e" },
+		{ "foot",             QStringList() << ("--working-directory=" + Folder) },
+		{ "x-terminal-emulator", QStringList() << "-e" },
+		{ "xterm",            QStringList() << "-e" },
+	};
+	foreach(const STerminal& Terminal, Terminals) {
+		const QString Program = QStandardPaths::findExecutable(Terminal.Program);
+		if (Program.isEmpty())
+			continue;
+		if (QProcess::startDetached(Program, Terminal.Before + QStringList({ "sh", "-c", Shell }), Folder))
+			return true;
+	}
+	if (pError) *pError = QObject::tr("No terminal program was found to start Claude Code in. Open a "
+		"terminal yourself, go to %1 and run: claude").arg(Folder);
+	return false;
+#endif
 }
 

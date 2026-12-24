@@ -127,7 +127,10 @@ void COptionsWindow::SaveRecoveryList()
 
 void COptionsWindow::OnAddRecFolder()
 {
-	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
+	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory"));
+#ifdef _WIN32
+	Value.replace("/", "\\");
+#endif
 	if (Value.isEmpty())
 		return;
 
@@ -138,7 +141,10 @@ void COptionsWindow::OnAddRecFolder()
 
 void COptionsWindow::OnAddRecIgnore()
 {
-	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
+	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory"));
+#ifdef _WIN32
+	Value.replace("/", "\\");
+#endif
 	if (Value.isEmpty())
 		return;
 
@@ -152,6 +158,16 @@ void COptionsWindow::OnAddRecIgnoreExt()
 	QString Value = QInputDialog::getText(this, "Sandboxie-Plus", tr("Please enter a file extension to be excluded"), QLineEdit::Normal);
 	if (Value.isEmpty())
 		return;
+
+#ifndef _WIN32
+	// An entry is the end of a file's name: "tmp" would also fit "mytmp". An
+	// extension is kept with its dot, however it was typed.
+	Value = Value.trimmed();
+	if (Value.startsWith("*."))
+		Value.remove(0, 1);
+	if (!Value.startsWith('.') && !Value.contains('*') && !Value.contains('?') && !Value.contains('/') && !Value.contains('\\'))
+		Value.prepend('.');
+#endif
 
 	AddRecIgnoreEntry(Value);
 	m_RecoveryChanged = true;

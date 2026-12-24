@@ -1,7 +1,7 @@
 #pragma once
 #include <qwidget.h>
-#include "../SbiePlusAPI.h"
-#include "../SbieProcess.h"
+#include "SbiePlusAPI.h"
+#include "SbieProcess.h"
 #include "../../MiscHelpers/Common/TreeItemModel.h"
 #include <QMimeData>
 #include <QFileIconProvider>
@@ -32,7 +32,8 @@ public:
 		eGroup,
 		eBox,
 		eProcess
-	}				GetType(const QModelIndex &index) const;
+	};
+	ETypes			GetType(const QModelIndex &index) const;
 
 	Qt::DropActions supportedDropActions() const { return Qt::MoveAction; }
 	QVariant data(const QModelIndex &index, int role) const;

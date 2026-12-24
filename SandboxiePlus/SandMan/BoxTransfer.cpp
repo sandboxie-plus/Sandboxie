@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "BoxTransfer.h"
 #include "SandMan.h"
-#include "..\MiscHelpers\Common\Common.h"
-#include "..\MiscHelpers\Common\OtherFunctions.h"
+#include "../MiscHelpers/Common/Common.h"
+#include "../MiscHelpers/Common/OtherFunctions.h"
 #include "../MiscHelpers/Archive/Archive.h"
 #include "Windows/CompressDialog.h"
 #include "Windows/BoxImageWindow.h"
@@ -22,7 +22,16 @@
 #include <QTemporaryFile>
 #include <QtConcurrent>
 
+#ifdef _WIN32
 #include <windows.h>
+#else
+#include <sys/stat.h>
+#include <sys/xattr.h>
+#include <sys/sysmacros.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <limits.h>
+#endif
 
 static QMap<QString, QString> ReadArchiveBoxAliases(const QString& path,
 	const QString& password, const QStringList& boxNames);
@@ -127,14 +136,11 @@ CBoxTransferDialog::CBoxTransferDialog(EMode mode, QWidget* parent)
 
 		m_pBoxLocation = new QComboBox(this);
 		m_pBoxLocation->setEditable(true);
-		m_pBoxLocation->setToolTip(tr("Where the imported sandboxes are created. Keep %SANDBOX% in the path so that each box gets its own folder."));
+		m_pBoxLocation->setToolTip(tr("Where the imported sandboxes are created. Keep %SANDBOX% in the path so that each box gets its own folder.").replace("%SANDBOX%", BOX_NAME_VAR));
 
-		QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%");
+		QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", theAPI->GetStdBoxLocations().first());
 		m_pBoxLocation->addItem(Location);
-		QStringList StdLocations = QStringList()
-			<< "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%"
-			<< "\\??\\%SystemDrive%\\Sandbox\\%SANDBOX%"
-			<< "\\??\\%SystemDrive%\\Users\\%USER%\\Sandbox\\%SANDBOX%";
+		QStringList StdLocations = theAPI->GetStdBoxLocations();
 		foreach(const QString& StdLocation, StdLocations) {
 			if (StdLocation != Location)
 				m_pBoxLocation->addItem(StdLocation);
@@ -185,10 +191,10 @@ QString CBoxTransferDialog::GetImportLocation() const
 	// below the selected location
 	//
 
-	if (!Location.contains("%SANDBOX%", Qt::CaseInsensitive)) {
-		while (Location.endsWith("\\"))
+	if (!Location.contains(QRegularExpression(BOX_NAME_VAR_RE, QRegularExpression::CaseInsensitiveOption))) {
+		while (Location.endsWith(QDir::separator()))
 			Location.chop(1);
-		Location += "\\%SANDBOX%";
+		Location += QDir::separator() + QString(BOX_NAME_VAR);
 	}
 
 	return Location;
@@ -201,10 +207,10 @@ void CBoxTransferDialog::OnBrowseLocation()
 		return;
 
 	Location = QDir::toNativeSeparators(Location);
-	while (Location.endsWith("\\"))
+	while (Location.endsWith(QDir::separator()))
 		Location.chop(1);
 
-	m_pBoxLocation->setCurrentText(Location + "\\%SANDBOX%");
+	m_pBoxLocation->setCurrentText(Location + QDir::separator() + BOX_NAME_VAR);
 }
 
 void CBoxTransferDialog::accept()
@@ -220,7 +226,7 @@ void CBoxTransferDialog::accept()
 			}
 
 			QString Folder = Location;
-			Folder.remove(QRegularExpression("\\\\?%SANDBOX%\\\\?$", QRegularExpression::CaseInsensitiveOption));
+			Folder.remove(QRegularExpression("[\\\\/]?" BOX_NAME_VAR_RE "[\\\\/]?$", QRegularExpression::CaseInsensitiveOption));
 			int offset = Folder.left(4) == "\\??\\" ? 4 : 0;
 			if (Folder.length() < offset + 4) {
 				QMessageBox::critical(this, "Sandboxie-Plus", tr("A sandbox cannot be located at the root of a partition, please select a folder."));
@@ -493,6 +499,241 @@ void CBoxTransferDialog::SetFilter(const QRegularExpression& Exp, int iOptions, 
 }
 
 
+#ifdef PRODUCT_WINEBOXIE
+///////////////////////////////////////////////////////////////////////////////
+// A box's folder as it is on Linux
+//
+// An archive holds files with their content. A box's folder has more: links
+// (the drives of a prefix, the user's folders in it), folders that are empty,
+// who may run a file, and - in a box with layers - the marks an overlay
+// leaves for what was deleted (a device without numbers in the place of a
+// file, an attribute on a folder that hides what is below it). All of that is
+// written into one list beside the box's files, "<box>.manifest", and put
+// back from it after the files were extracted. Links are not followed: one
+// that points out of the box is kept as the link it is.
+//
+// One line each, tabs between the parts, names with percent signs for what a
+// line cannot hold:
+//   dir       <mode>    <path>
+//   opaque    -         <path>
+//   mode      <mode>    <path>      a file
+//   link      <target>  <path>
+//   whiteout  -         <path>
+//
+
+static QString ManifestWord(const QString& Text)
+{
+	return QString::fromLatin1(Text.toUtf8().toPercentEncoding("/ ()[]{}!$&'+,;=@~^"));
+}
+
+static QString ManifestText(const QString& Word)
+{
+	return QString::fromUtf8(QByteArray::fromPercentEncoding(Word.toLatin1()));
+}
+
+struct SBoxFile
+{
+	QString Rel;
+	quint32 Mode;
+	quint64 Time;	// last written, as an archive keeps it: 100 ns since 1601
+};
+
+static quint64 ArchiveTime(const struct timespec& Time)
+{
+	return ((quint64)Time.tv_sec + 11644473600ULL) * 10000000ULL + (quint64)Time.tv_nsec / 100;
+}
+
+// A file's time put back from what the archive says of it.
+static void SetArchiveTime(const QString& Path, quint64 Time)
+{
+	if (Time < 11644473600ULL * 10000000ULL)
+		return; // none kept
+	struct timespec Times[2];
+	Times[0].tv_sec = 0; Times[0].tv_nsec = UTIME_OMIT;
+	Times[1].tv_sec = (time_t)(Time / 10000000ULL - 11644473600ULL);
+	Times[1].tv_nsec = (long)(Time % 10000000ULL) * 100;
+	utimensat(AT_FDCWD, QFile::encodeName(Path).constData(), Times, AT_SYMLINK_NOFOLLOW);
+}
+
+// What of a box's folder goes into an archive. Not the overlay's own working
+// folder (it cannot be read and is made anew), nothing that is not a file, a
+// folder, a link or a deletion mark, and no file that cannot be read.
+// Wine's own files in a prefix: the copies of its DLLs and programs, which carry its mark
+// (winebuild's builtin_signature at 0x40), where the update of a prefix (wineboot -u)
+// puts them back. Mono's and Gecko's are kept: one missing makes Wine fetch them again.
+// Rel is inside the box's folder; its prefix is the folder itself, or a layer of it
+// (current/, snapshots/snapshot-*/).
+static bool IsWineOwnFile(const QString& Full, const QString& Rel, qint64 Size)
+{
+	QString InPrefix = Rel;
+	if (InPrefix.startsWith("current/"))
+		InPrefix = InPrefix.mid(8);
+	else if (InPrefix.startsWith("snapshots/snapshot-"))
+		InPrefix = InPrefix.section('/', 2);
+	if (InPrefix == ".update-timestamp")
+		return true;	// without it Wine sees the prefix as out of date, and makes its files again
+	QString Lower = InPrefix.toLower();
+	if (!Lower.startsWith("drive_c/windows/") || Size < 0x50 || Lower.contains("/mono/") || Lower.contains("/gecko/"))
+		return false;
+	static const QStringList Dirs = { "drive_c/windows/system32/", "drive_c/windows/syswow64/", "drive_c/windows/winsxs/",
+		"drive_c/windows/command/", "drive_c/windows/twain_32/", "drive_c/windows/twain_64/" };
+	bool bPlace = Lower.count('/') == 2;	// directly in the windows folder: explorer.exe and the like
+	foreach(const QString& Dir, Dirs) bPlace = bPlace || Lower.startsWith(Dir);
+	if (!bPlace)
+		return false;
+	QFile File(Full);
+	if (!File.open(QIODevice::ReadOnly))
+		return false;
+	QByteArray Head = File.read(0x50);
+	return Head.size() == 0x50 && Head.startsWith("MZ") && Head.mid(0x40, 16) == "Wine builtin DLL";
+}
+
+static void CollectBoxFolder(const QString& Root, const QString& Rel, QList<SBoxFile>& Files, QStringList& Manifest, QStringList& Skipped, const CSbieProgressPtr& pProgress, bool bOmitWine = false, qint64* pOmitted = NULL)
+{
+	QDir Dir(Rel.isEmpty() ? Root : Root + "/" + Rel);
+	foreach(const QString& Name, Dir.entryList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot, QDir::Name))
+	{
+		if (pProgress->IsCanceled())
+			return;
+		QString RelPath = Rel.isEmpty() ? Name : Rel + "/" + Name;
+		if (RelPath == ".wineboxie/work" || RelPath == ".wineboxie/held")
+			continue;
+		QByteArray Full = QFile::encodeName(Root + "/" + RelPath);
+		struct stat St;
+		if (lstat(Full.constData(), &St) != 0)
+			continue;
+		if (S_ISLNK(St.st_mode)) {
+			char Target[PATH_MAX];
+			ssize_t Len = readlink(Full.constData(), Target, sizeof(Target) - 1);
+			if (Len > 0)
+				Manifest.append("link\t" + ManifestWord(QFile::decodeName(QByteArray(Target, (int)Len))) + "\t" + ManifestWord(RelPath));
+		}
+		else if (S_ISDIR(St.st_mode)) {
+			// its mode, and behind an @ when it was last changed: a folder has no entry of its own in the archive to keep that
+			Manifest.append("dir\t" + QString::number(St.st_mode & 07777, 8) + "@" + QString::number((qint64)St.st_mtim.tv_sec) + "\t" + ManifestWord(RelPath));
+			char Value[8];
+			if (lgetxattr(Full.constData(), "user.overlay.opaque", Value, sizeof(Value)) > 0 && Value[0] == 'y')
+				Manifest.append("opaque\t-\t" + ManifestWord(RelPath));
+			if (access(Full.constData(), R_OK | X_OK) == 0)
+				CollectBoxFolder(Root, RelPath, Files, Manifest, Skipped, pProgress, bOmitWine, pOmitted);
+			else
+				Skipped.append(RelPath);
+		}
+		else if (S_ISREG(St.st_mode)) {
+			if (access(Full.constData(), R_OK) != 0) {
+				Skipped.append(RelPath);
+				continue;
+			}
+			if (bOmitWine && IsWineOwnFile(QFile::decodeName(Full), RelPath, St.st_size)) {
+				if (pOmitted) *pOmitted += St.st_size;
+				continue;
+			}
+			Files.append(SBoxFile{ RelPath, (quint32)St.st_mode, ArchiveTime(St.st_mtim) });
+			// every one: what a file gets when it is extracted depends on who extracts it
+			Manifest.append("mode\t" + QString::number(St.st_mode & 07777, 8) + "\t" + ManifestWord(RelPath));
+		}
+		else if (S_ISCHR(St.st_mode) && St.st_rdev == 0)
+			Manifest.append("whiteout\t-\t" + ManifestWord(RelPath));
+	}
+}
+
+// A path of a manifest inside the box's folder, or nothing: it names no place
+// outside of it, and nothing on the way to it is a link (one made by an
+// earlier line would lead out).
+static QString ManifestTarget(const QString& Root, const QString& Rel)
+{
+	if (Rel.isEmpty() || Rel.startsWith("/"))
+		return QString();
+	QString Path = Root;
+	QStringList Parts = Rel.split("/");
+	for (int i = 0; i < Parts.size(); i++) {
+		if (Parts[i].isEmpty() || Parts[i] == "." || Parts[i] == "..")
+			return QString();
+		if (i > 0) {
+			struct stat St;
+			if (lstat(QFile::encodeName(Path).constData(), &St) != 0 || !S_ISDIR(St.st_mode))
+				return QString();
+		}
+		Path += "/" + Parts[i];
+	}
+	return Path;
+}
+
+// What the manifest says of a box, done to the folder its files were extracted to.
+// Returns what could not be done.
+static QStringList ApplyBoxManifest(const QString& Root, const QString& Text)
+{
+	QStringList Failed;
+	// the folders first, then what is in them
+	for (int Pass = 0; Pass < 2; Pass++)
+	foreach(const QString& Line, Text.split('\n', Qt::SkipEmptyParts))
+	{
+		QStringList Parts = Line.split('\t');
+		if (Parts.size() != 3)
+			continue;
+		QString Kind = Parts[0], Rel = ManifestText(Parts[2]);
+		if ((Kind == "dir") != (Pass == 0))
+			continue;
+		QString Path = ManifestTarget(Root, Rel);
+		if (Path.isEmpty()) {
+			if (Kind != "dir") Failed.append(Rel);
+			continue;
+		}
+		QByteArray Full = QFile::encodeName(Path);
+		struct stat St;
+		bool bThere = lstat(Full.constData(), &St) == 0;
+		bool bOk = true;
+		if (Kind == "dir") {
+			// with what its owner needs to fill it; the mode it had comes last
+			if (!bThere) bOk = mkdir(Full.constData(), 0700) == 0;
+			else bOk = S_ISDIR(St.st_mode);
+		}
+		else if (Kind == "mode") {
+			bOk = bThere && S_ISREG(St.st_mode) && chmod(Full.constData(), Parts[1].toUInt(nullptr, 8) & 0777) == 0;
+		}
+		else if (Kind == "link") {
+			if (bThere && !S_ISDIR(St.st_mode)) unlink(Full.constData());
+			bOk = symlink(QFile::encodeName(ManifestText(Parts[1])).constData(), Full.constData()) == 0;
+		}
+		else if (Kind == "whiteout") {
+			if (bThere && !S_ISDIR(St.st_mode)) unlink(Full.constData());
+			bOk = mknod(Full.constData(), S_IFCHR | 0000, makedev(0, 0)) == 0;
+		}
+		else if (Kind == "opaque") {
+			bOk = bThere && S_ISDIR(St.st_mode) && lsetxattr(Full.constData(), "user.overlay.opaque", "y", 1, 0) == 0;
+		}
+		if (!bOk)
+			Failed.append(Rel);
+	}
+	// the folders' own modes, the deepest first, when all is in them
+	{
+		struct SDir { QString Rel; quint32 Mode; qint64 Time; };
+		QList<SDir> Dirs;
+		foreach(const QString& Line, Text.split('\n', Qt::SkipEmptyParts)) {
+			QStringList Parts = Line.split('\t');
+			if (Parts.size() == 3 && Parts[0] == "dir")
+				Dirs.append(SDir{ ManifestText(Parts[2]), Parts[1].section('@', 0, 0).toUInt(nullptr, 8) & 0777, Parts[1].contains('@') ? Parts[1].section('@', 1).toLongLong() : 0 });
+		}
+		for (int i = Dirs.size() - 1; i >= 0; i--) {
+			QString Path = ManifestTarget(Root, Dirs[i].Rel);
+			struct stat St;
+			if (!Path.isEmpty() && lstat(QFile::encodeName(Path).constData(), &St) == 0 && S_ISDIR(St.st_mode))
+			{
+				chmod(QFile::encodeName(Path).constData(), Dirs[i].Mode | 0700);
+				// the time last: nothing is put into the folder after this
+				if (Dirs[i].Time > 0) {
+					struct timespec Times[2];
+					Times[0].tv_sec = 0; Times[0].tv_nsec = UTIME_OMIT;
+					Times[1].tv_sec = (time_t)Dirs[i].Time; Times[1].tv_nsec = 0;
+					utimensat(AT_FDCWD, QFile::encodeName(Path).constData(), Times, AT_SYMLINK_NOFOLLOW);
+				}
+			}
+		}
+	}
+	return Failed;
+}
+#endif
+
 ///////////////////////////////////////////////////////////////////////////////
 // Export
 //
@@ -506,6 +747,8 @@ static void ExportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 
 	QMap<int, QIODevice*> Files;
 	QMap<int, quint32> Attributes;
+	QStringList AllSkipped; // what could not be read and is not in the archive
+	qint64 AllOmitted = 0;	// Wine's own files left out, which Wine puts back
 
 	// Global config
 	if (exportGlobalConfig && !globalConfig.isEmpty()) {
@@ -541,6 +784,34 @@ static void ExportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 		else
 			delete pConfigFile;
 
+#ifndef _WIN32
+		// The box's folder with its links, modes and deletion marks, see above.
+		QList<SBoxFile> BoxFiles;
+		QStringList Manifest, Skipped;
+		qint64 Omitted = 0;
+		CollectBoxFolder(rootPath, QString(), BoxFiles, Manifest, Skipped, pProgress, params.value("omit_wine").toBool(), &Omitted);
+		AllOmitted += Omitted;
+		foreach(const SBoxFile& BoxFile, BoxFiles) {
+			int ArcIndex = Archive.AddFile(boxName + "/" + BoxFile.Rel);
+			if (ArcIndex != -1) {
+				Files.insert(ArcIndex, new QFileXProgress(rootPath + "/" + BoxFile.Rel, pProgress, &Archive));
+				// 7-Zip's own way to keep a mode: other tools put it back too
+				Attributes.insert(ArcIndex, 0x8000 | 0x20 | ((BoxFile.Mode & 0xFFFF) << 16));
+				Archive.FileProperty(ArcIndex, "MTime", (qulonglong)BoxFile.Time);
+			}
+		}
+		foreach(const QString& Rel, Skipped)
+			AllSkipped.append(boxName + "/" + Rel);
+		QTemporaryFile* pManifestFile = new QTemporaryFile();
+		pManifestFile->open();
+		pManifestFile->write((Manifest.join("\n") + "\n").toUtf8());
+		pManifestFile->close();
+		int ManifestIndex = Archive.AddFile(boxName + ".manifest");
+		if (ManifestIndex != -1)
+			Files.insert(ManifestIndex, pManifestFile);
+		else
+			delete pManifestFile;
+#else
 		// Add all box files
 		QStringList FileList = ListDir(rootPath + "\\");
 		for (const QString& File : FileList) {
@@ -558,6 +829,7 @@ static void ExportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 				Attributes.insert(ArcIndex, GetFileAttributesW(QString(FileName).replace("/", "\\").toStdWString().c_str()));
 			}
 		}
+#endif
 	}
 
 	if (params.contains("password"))
@@ -576,6 +848,25 @@ static void ExportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 			Status = SB_ERR((ESbieMsgCodes)SBX_7zCreateFailed);
 	}
 
+	// What was written, and why it is small where Wine's files were left out
+	if (!Status.IsError() && !pProgress->IsCanceled()) {
+		QString Text = CBoxTransferDialog::tr("Exported to %1 (%2).").arg(exportPath).arg(FormatSize(QFileInfo(exportPath).size()));
+		if (AllOmitted > 0)
+			Text += " " + CBoxTransferDialog::tr("%1 of Wine's own files were left out: Wine puts them back at the first start after the import.").arg(FormatSize(AllOmitted));
+		QMetaObject::invokeMethod(theGUI, [Text]() { theGUI->OnLogMessage(Text); }, Qt::QueuedConnection);
+	}
+
+	// An archive that is not all of a box is said to be one.
+	if (!AllSkipped.isEmpty() && !Status.IsError() && !pProgress->IsCanceled()) {
+		QMetaObject::invokeMethod(theGUI, [AllSkipped, exportPath]() {
+			QString List = QStringList(AllSkipped.mid(0, 15)).join("\n");
+			if (AllSkipped.size() > 15)
+				List += "\n" + CBoxTransferDialog::tr("... and %1 more").arg(AllSkipped.size() - 15);
+			QMessageBox::warning(theGUI, "Sandboxie-Plus", CBoxTransferDialog::tr("%1 was written, but these could not be read and are not in it:\n\n%2").arg(exportPath).arg(List));
+		}, Qt::QueuedConnection);
+	}
+
+#ifdef _WIN32 // box images: Windows only
 	// Unmount boxes that we mounted for this export
 	if (!boxesToUnmount.isEmpty()) {
 		QMetaObject::invokeMethod(theGUI, [boxesToUnmount]() {
@@ -589,6 +880,7 @@ static void ExportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 			}
 		}, Qt::QueuedConnection);
 	}
+#endif
 
 	pProgress->Finish(Status);
 }
@@ -691,6 +983,7 @@ void ExportMultiBoxes(QWidget* parent, const QList<CSandBoxPtr>& SandBoxes)
 		auto pBoxEx = pBox.objectCast<CSandBoxPlus>();
 		if (!pBoxEx) continue;
 
+#ifdef _WIN32 // box images: Windows only
 		// Handle encrypted boxes - ensure they are mounted before export
 		if (pBoxEx->UseImageFile()) {
 			bool wasAlreadyMounted = !pBoxEx->GetMountRoot().isEmpty();
@@ -733,6 +1026,7 @@ void ExportMultiBoxes(QWidget* parent, const QList<CSandBoxPtr>& SandBoxes)
 					boxesToUnmount.append(boxName);
 			}
 		}
+#endif
 
 		if (!pBoxEx->IsInitialized()) {
 			// Empty box - still export the config but warn
@@ -753,6 +1047,7 @@ void ExportMultiBoxes(QWidget* parent, const QList<CSandBoxPtr>& SandBoxes)
 		vParams["password"] = Password;
 	vParams["level"] = compDlg.GetLevel();
 	vParams["solid"] = compDlg.MakeSolid();
+	vParams["omit_wine"] = compDlg.OmitWineFiles();
 
 	if (exportSeparateFiles) {
 		// Folder picker for separate files export
@@ -881,7 +1176,7 @@ static QString GetImportRootSetting(const CSandBoxPtr& pBox, bool importGlobalCo
 	root = pBox->GetText("BoxRootFolder", QString(), true, true, true);
 	if (!root.isEmpty())
 		return root + "\\Sandbox\\%SANDBOX%";
-	return "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%";
+	return theAPI->GetStdBoxLocations().first();
 }
 
 static QString PrepareImportedBoxConfig(const QString& rawContent, const QString& archiveName, const QString& rootSetting)
@@ -923,6 +1218,8 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 		QString TempPath;
 	};
 	QList<SConfigEntry> configEntries;
+	QMap<QString, QString> manifestPaths; // target box -> the extracted manifest (Linux)
+	QMap<int, QString> extractedPaths;    // what went into a box's folder, to give it its time back (Linux)
 	int globalConfigIndex = -1;
 	QString globalConfigTempPath;
 
@@ -979,9 +1276,10 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 				Files.insert(ArcIndex, new QFileXProgress(TempPath, pProgress, &Archive));
 			} else {
 				// Regular file - extract to box root
-				QString TargetPath = CArchive::PrepareExtraction(FilePath, singleBoxRoot + "\\");
+				QString TargetPath = CArchive::PrepareExtraction(FilePath, singleBoxRoot + "/");
 				if (TargetPath.isEmpty()) // entry tried to escape the box root
 					continue;
+				extractedPaths.insert(ArcIndex, TargetPath);
 				Files.insert(ArcIndex, new QFileXProgress(TargetPath, pProgress, &Archive));
 			}
 		} else {
@@ -1005,6 +1303,20 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 				Files.insert(ArcIndex, new QFileXProgress(TempPath, pProgress, &Archive));
 				continue;
 			}
+
+#ifndef _WIN32
+			// the list of what an archive cannot hold, see ApplyBoxManifest
+			if (sep <= 0 && FilePath.endsWith(".manifest")) {
+				QString archiveBoxName = FilePath.left(FilePath.length() - 9);
+				if (!boxNameMapping.contains(archiveBoxName))
+					continue;
+				QString newBoxName = boxNameMapping.value(archiveBoxName);
+				QString TempPath = QDir::tempPath() + "/SbiePlus_BoxManifest_" + newBoxName + "_" + QString::number(QCoreApplication::applicationPid()) + ".txt";
+				manifestPaths.insert(newBoxName, TempPath);
+				Files.insert(ArcIndex, new QFileXProgress(TempPath, pProgress, &Archive));
+				continue;
+			}
+#endif
 
 			if (sep <= 0) continue;
 
@@ -1030,9 +1342,10 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 				Files.insert(ArcIndex, new QFileXProgress(TempPath, pProgress, &Archive));
 			} else {
 				// Regular file - extract to box root
-				QString TargetPath = CArchive::PrepareExtraction(relPath, boxRoot + "\\");
+				QString TargetPath = CArchive::PrepareExtraction(relPath, boxRoot + "/");
 				if (TargetPath.isEmpty()) // entry tried to escape the box root
 					continue;
+				extractedPaths.insert(ArcIndex, TargetPath);
 				Files.insert(ArcIndex, new QFileXProgress(TargetPath, pProgress, &Archive));
 			}
 		}
@@ -1041,6 +1354,39 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 	SB_STATUS Status = SB_OK;
 	if (!Archive.Extract(&Files))
 		Status = SB_ERR((ESbieMsgCodes)SBX_7zExtractFailed);
+
+#ifdef PRODUCT_WINEBOXIE
+	if (!Status.IsError()) {
+		for (auto I = extractedPaths.constBegin(); I != extractedPaths.constEnd(); ++I)
+			SetArchiveTime(I.value(), Archive.FileProperty(I.key(), "MTime").toULongLong());
+	}
+	for (auto I = manifestPaths.constBegin(); I != manifestPaths.constEnd(); ++I) {
+		QFile File(I.value());
+		if (!Status.IsError() && !pProgress->IsCanceled() && File.open(QFile::ReadOnly)) {
+			QStringList Failed = ApplyBoxManifest(boxRoots.value(I.key()), QString::fromUtf8(File.readAll()));
+			File.close();
+			if (!Failed.isEmpty()) {
+				qDebug() << "import of" << I.key() << ": could not be put back:" << Failed;
+				Status = SB_ERR((ESbieMsgCodes)SBX_7zExtractFailed);
+			}
+		}
+		File.remove();
+	}
+	// A prefix of another account made this user's: its Windows profile, the registry, the links
+	QMap<QString, QString> OldHomes;	// target box -> the home folder it came from, where that was another
+	if (!Status.IsError() && !pProgress->IsCanceled()) {
+		for (const QString& newBoxName : boxNameMapping.values()) {
+			QString OldHome;
+			QStringList Notes = CWineAPI::AdaptPrefixToUser(boxRoots.value(newBoxName), &OldHome);
+			if (!OldHome.isEmpty())
+				OldHomes.insert(newBoxName, OldHome);
+			if (!Notes.isEmpty()) {
+				QString Text = CBoxTransferDialog::tr("Box %1 was made yours: %2").arg(newBoxName).arg(Notes.join(" "));
+				QMetaObject::invokeMethod(theGUI, [Text]() { theGUI->OnLogMessage(Text); }, Qt::QueuedConnection);
+			}
+		}
+	}
+#endif
 
 	if (!Status.IsError() && !pProgress->IsCanceled()) {
 
@@ -1066,6 +1412,14 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 
 				QString configContent = PrepareImportedBoxConfig(rawContent, entry.ArchiveBoxName,
 					boxRootSettings.value(entry.TargetBoxName));
+#ifndef _WIN32
+				// what the box's settings say of the old home folder: its programs, folders it is given
+				QString OldHome = OldHomes.value(entry.TargetBoxName);
+				if (!OldHome.isEmpty()) {
+					configContent.replace(QRegularExpression("(^|[=|\"\\s,])" + QRegularExpression::escape(OldHome) + "(?=/|$|[\"\\s,|])", QRegularExpression::MultilineOption),
+						"\\1" + QDir::homePath());
+				}
+#endif
 
 				QMetaObject::invokeMethod(theAPI, "SbieIniSetSection", Qt::BlockingQueuedConnection,
 					Q_ARG(QString, entry.TargetBoxName),
@@ -1097,6 +1451,7 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 			QFile::remove(entry.TempPath);
 	}
 
+#ifdef _WIN32 // box images: Windows only
 	// Unmount boxes that we mounted for this import
 	if (!boxesToUnmount.isEmpty()) {
 		QMetaObject::invokeMethod(theGUI, [boxesToUnmount]() {
@@ -1110,6 +1465,7 @@ static void ImportMultiBoxesAsync(const CSbieProgressPtr& pProgress, const QStri
 			}
 		}, Qt::QueuedConnection);
 	}
+#endif
 
 	pProgress->Finish(Status);
 }
@@ -1389,6 +1745,7 @@ QStringList ImportMultiBoxes(QWidget* parent)
 			// capture the root pattern now, before a box image gets mounted
 			boxRootSettings.insert(entry.ImportName, GetImportRootSetting(pBox, importGlobalConfig));
 
+#ifdef _WIN32 // box images: Windows only
 			if (!entry.Password.isEmpty())
 			{
 				Status = pBoxEx->ImBoxCreate(entry.ImageSize / 1024, entry.Password);
@@ -1400,6 +1757,7 @@ QStringList ImportMultiBoxes(QWidget* parent)
 				if (!Status.IsError())
 					boxesToUnmount.append(entry.ImportName);
 			}
+#endif
 
 			boxRoots.insert(entry.ImportName, pBox->GetFileRoot());
 		}

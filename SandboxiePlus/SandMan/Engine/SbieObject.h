@@ -12,6 +12,7 @@ public:
 public slots:
     CBoxObject*     GetBox(const QString& Name);
     QStringList     ListBoxes();
+    QVariantList    ListWines();    // the Wines there are to run programs with (none where boxes are Sandboxie's)
     CBoxObject*     NewBox(const QString& Name);
 
     CIniObject*     GetTemplate(const QString& Name);
@@ -75,6 +76,12 @@ public:
     Q_INVOKABLE QJSValue listBoxes() {
         QStringList List;
         QMetaObject::invokeMethod(m_pObject, "ListBoxes", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QStringList, List));
+        return m_pEngine->m_pEngine->toScriptValue(List);
+    }
+    // [{ name, path, version, kind ("wow64", "both", "64", "32"), origin, isDefault, proton }]
+    Q_INVOKABLE QJSValue listWines() {
+        QVariantList List;
+        QMetaObject::invokeMethod(m_pObject, "ListWines", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariantList, List));
         return m_pEngine->m_pEngine->toScriptValue(List);
     }
     Q_INVOKABLE QJSValue newBox(const QString& Name) {

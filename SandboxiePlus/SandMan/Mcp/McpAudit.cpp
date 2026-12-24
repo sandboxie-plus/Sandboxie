@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../../version.h"
 #include "McpAudit.h"
 #include "../SandMan.h"
 #include <QJsonDocument>
@@ -29,7 +30,7 @@ bool CMcpAudit::Open()
 {
 	Close();
 
-	const QString Path = theConf->GetConfigDir() + "/SbieMcpAudit.log";
+	const QString Path = theConf->GetConfigDir() + "/" MY_MCP_NAME "Audit.log";
 	if (QFileInfo(Path).size() >= kMaxBytes)
 		Rotate(Path);
 

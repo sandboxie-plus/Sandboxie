@@ -2,8 +2,8 @@
 
 #include <QtWidgets/QMainWindow>
 #include "ui_PopUpWindow.h"
-#include "../SbiePlusAPI.h"
-#include "../SbieProcess.h"
+#include "SbiePlusAPI.h"
+#include "SbieProcess.h"
 #include "../SandMan.h"
 
 class CPopUpEntry: public QWidget
@@ -438,6 +438,81 @@ protected:
 	qint32				m_iTimeOutSec;
 };
 
+#ifdef SBIE_HAS_DIAG_EVENTS
+class CPopUpDiagPrompt : public CPopUpEntry
+{
+	Q_OBJECT
+public:
+	CPopUpDiagPrompt(const QString& Message, const CSandBoxPtr& pBox, QWidget* parent = 0) : CPopUpEntry(Message, parent)
+	{
+		m_pBox = pBox.objectCast<CSandBoxPlus>();
+
+		m_pLabel = new QLabel(Message);
+		m_pLabel->setToolTip(Message);
+		m_pLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Maximum);
+		//m_pLabel->setWordWrap(true);
+		m_pMainLayout->addWidget(m_pLabel, 1, 0, 3, 4);
+
+		QToolButton* pSubmit = new QToolButton();
+		QFont fnt = pSubmit->font();
+		fnt.setBold(true);
+		//fnt.setWeight(QFont::DemiBold);
+		pSubmit->setFont(fnt);
+		pSubmit->setText(tr("Submit"));
+		if (!theConf->GetBool("Options/QuickSendIssueReports", false)) {
+			pSubmit->setToolTip(tr("Review and Submit an issue report with diagnostic data."));
+			pSubmit->setPopupMode(QToolButton::MenuButtonPopup);
+			QMenu* pMenu = new QMenu();
+			pMenu->addAction(tr("Submit an issue report without review."), this, SLOT(OnFastSubmit()));
+			pSubmit->setMenu(pMenu);
+			QObject::connect(pSubmit, SIGNAL(clicked(bool)), this, SLOT(OnSlowSubmit()));
+		} else {
+			pSubmit->setToolTip(tr("Submit an issue report with diagnostic data."));
+			pSubmit->setPopupMode(QToolButton::MenuButtonPopup);
+			QMenu* pMenu = new QMenu();
+			pMenu->addAction(tr("Review and Submit an issue report using the wizard."), this, SLOT(OnSlowSubmit()));
+			pSubmit->setMenu(pMenu);
+			QObject::connect(pSubmit, SIGNAL(clicked(bool)), this, SLOT(OnFastSubmit()));
+		}
+		m_pMainLayout->addWidget(pSubmit, 1, 2);
+
+		QToolButton* pDiscard = new QToolButton();
+		pDiscard->setText(tr("Discard"));
+		pDiscard->setToolTip(tr("Discard the collected diagnostic data."));
+		QObject::connect(pDiscard, SIGNAL(clicked(bool)), this, SLOT(OnDiscard()));
+		m_pMainLayout->addWidget(pDiscard, 1, 3);
+
+		QToolButton* pDismiss = new QToolButton();
+		pDismiss->setText(tr("Dismiss"));
+		pDismiss->setToolTip(tr("Dismiss this notification, you will be prompted again later"));
+		pDismiss->setPopupMode(QToolButton::MenuButtonPopup);
+		QMenu* pMenu = new QMenu();
+		pMenu->addAction(tr("Disable collection of diagnostic data (not recomended)"), this, SLOT(OnKillDiag()));
+		pDismiss->setMenu(pMenu);
+		QObject::connect(pDismiss, SIGNAL(clicked(bool)), this, SIGNAL(Dismiss()));
+		m_pMainLayout->addWidget(pDismiss, 1, 4);
+	}
+
+signals:
+	void				Dismiss();
+
+private slots:
+	void				OnSlowSubmit()	{ theGUI->ShowDiagReport(m_pBox); emit Dismiss(); }
+	void				OnFastSubmit()  { theGUI->SubmitDiagReport(m_pBox); emit Dismiss(); }
+	void				OnDiscard()		{ m_pBox->ClearDiagEvents(); emit Dismiss(); }
+	void				OnKillDiag()	{ 
+		//theConf->SetValue("Options/IgnoreDiagnosticEvents", true); 
+		theGUI->OpenSettings("Diagnostics");
+		emit Dismiss(); 
+	}
+
+protected:
+	friend class CPopUpWindow;
+	QLabel* m_pLabel;
+	QSharedPointer<CSandBoxPlus> m_pBox;
+};
+#endif
+
 
 class CPopUpWindow : public QMainWindow
 {
@@ -450,6 +525,9 @@ public:
 	virtual void		AddUserPrompt(quint32 RequestId, const QVariantMap& Data, quint32 ProcessId);
 	virtual void		AddFileToRecover(const QString& FilePath, QString BoxPath, const CSandBoxPtr& pBox, quint32 ProcessId);
 	virtual void		ShowProgress(quint32 MsgCode, const QStringList& MsgData, quint32 ProcessId);
+#ifdef SBIE_HAS_DIAG_EVENTS
+	virtual void		ShowDiagPrompt(const CSandBoxPtr& pBox);
+#endif
 
 	static void			SetDarkMode(bool bDark) { extern bool CPopUpWindow__DarkMode;  CPopUpWindow__DarkMode = bDark; }
 

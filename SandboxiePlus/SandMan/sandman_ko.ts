@@ -3910,7 +3910,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsAdvanced.cpp" line="1472"/>
         <source>%1 (%2)</source>
-        <translation></translation>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsAdvanced.cpp" line="1527"/>
@@ -4030,7 +4030,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <location filename="Windows/OptionsGeneral.cpp" line="91"/>
         <location filename="Windows/OptionsGeneral.cpp" line="95"/>
         <source>Show only when title is in focus</source>
-        <translation></translation>
+        <translation>제목이 포커스일 때만 표시</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="110"/>
@@ -6707,7 +6707,7 @@ sandboxie에 업데이트가 있는지 확인해 주세요.</translation>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="113"/>
         <source>Sandboxie-Plus Warning</source>
-        <translation></translation>
+        <translation>Sandboxie-Plus 경고</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2133"/>
@@ -8269,7 +8269,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="Views/SbieView.cpp" line="1561"/>
         <source>... and %1 more</source>
-        <translation></translation>
+        <translation>... 그리고 %1 더</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="1692"/>
@@ -8765,13 +8765,13 @@ FileRootPath 변경을 계속하시겠습니까?</translation>
         <location filename="Windows/SettingsWindow.cpp" line="3569"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
-        <translation type="unfinished">기존 지원 서버 인증서를 입력하지 않은 상태에서 업데이트-키 기능을 사용하려고 합니다. 이 유형의 키는 (&lt;b&gt;웹사이트의 굵은 글씨로 명시된 대로&lt;/b&gt; 기존의 유효한 지원자 인증서가 있어야만 사용할 수 있으며, 인증서가 없으면 쓸모가 없습니다. 참고해 주세요.고급 기능을 사용하려면 표준 인증서와 고급 기능을 활성화하는 기능 업그레이드 키를 모두 발급받아야 합니다.</translation>
+        <translation>기존에 지원자 인증서를 입력하지 않은 상태에서 업그레이드 키 기능을 사용하려고 합니다. 이 키 유형(&lt;b&gt;웹사이트에서 굵은 글씨로 명확히 표시된 대로&lt;/b&gt; )은 기존에 유효한 지원자 인증서가 있어야만 사용할 수 있으며, 인증서가 없으면 쓸모가 없다는 점 참고해 주세요.고급 기능을 사용하시려면 표준 인증서와 기능 업그레이드 키를 모두 발급받으셔야 고급 기능을 사용하실 수 있습니다.</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3575"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</oldsource>
-        <translation type="unfinished">기존 지원자 인증서를 입력하지 않은 상태에서 갱신갱신-키를 사용하려고 합니다. 이 유형의 키는 (&lt;b&gt;웹사이트의 굵은 글씨로 명시된 대로&lt;/b) 기존의 유효한 지원자 인증서가 있어야만 사용할 수 있으며, 인증서가 없으면 쓸모가 없습니다. 참고해 주세요.</translation>
+        <translation>기존 지원자 인증서를 입력하지 않은 상태에서 갱신 키를 사용하려고 합니다. 이 키 유형(&lt;b&gt;웹사이트에서 굵은 글씨로 명확히 표시된 대로&lt;/b&gt; )은 기존에 유효한 지원자 인증서가 있어야만 사용할 수 있으며, 인증서가 없으면 쓸모가 없다는 점 참고해 주세요.</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3580"/>
@@ -11816,7 +11816,7 @@ To specify a process use &apos;$:program.exe&apos; as path.</source>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3803"/>
         <source>Apply Close...=!&lt;program&gt;,... rules also to all binaries located in the sandbox.</source>
-        <translation>Apply Close...=!&lt;program&gt;,...  규칙을 샌드박스 내에 있는 모든 바이너리 파일에도 적용합니다.</translation>
+        <translation>적용 닫기...=!&lt;program&gt;,...  규칙을 샌드박스 내에 있는 모든 바이너리 파일에도 적용합니다.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="4182"/>
@@ -12026,7 +12026,7 @@ The process match level has a higher priority than the specificity and describes
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3796"/>
         <source>Apply File and Key Open directives only to binaries located outside the sandbox.</source>
-        <translation>File 및 Key Open 지시문은 샌드박스 외부에 있는 바이너리에만 적용하세요.</translation>
+        <translation>파일 및 키 열기 지시문은 샌드박스 외부에 있는 바이너리에만 적용하세요.</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2544"/>
@@ -14831,27 +14831,27 @@ How to confirm it worked:
     <message>
         <location filename="SandMan.cpp" line="5804"/>
         <source>OK</source>
-        <translation></translation>
+        <translation>확인</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="5805"/>
         <source>Apply</source>
-        <translation></translation>
+        <translation>적용</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="5806"/>
         <source>Cancel</source>
-        <translation></translation>
+        <translation>취소</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="5807"/>
         <source>&amp;Yes</source>
-        <translation></translation>
+        <translation>예(&amp;Y)</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="5808"/>
         <source>&amp;No</source>
-        <translation></translation>
+        <translation>아니요(&amp;N)</translation>
     </message>
 </context>
 <context>

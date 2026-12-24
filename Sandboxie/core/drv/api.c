@@ -798,7 +798,12 @@ _FX NTSTATUS Api_GetMessage(PROCESS *proc, ULONG64 *parms)
 			{
 				msgtext->Length = (USHORT)entry_size;
 				ProbeForWrite(msgtext_buffer, entry_size, sizeof(WCHAR));
-				memcpy(msgtext_buffer, read_ptr, entry_size);
+				// the entry's payload may wrap around the end of the ring
+				// buffer, so it must be copied wrap-aware - a flat memcpy from
+				// read_ptr reads past the buffer end and drops the wrapped
+				// tail, yielding a randomly truncated message (rare: only when
+				// an entry straddles the ring boundary)
+				log_buffer_get_bytes((CHAR*)msgtext_buffer, entry_size, &read_ptr, Api_LogBuffer);
 			}
 			else
 			{

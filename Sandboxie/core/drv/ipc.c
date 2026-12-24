@@ -24,6 +24,7 @@
 #include "ipc.h"
 #include "syscall.h"
 #include "process.h"
+#include "token.h"
 #include "session.h"
 #include "obj.h"
 #include "conf.h"
@@ -61,7 +62,12 @@ static NTSTATUS Ipc_CheckJobObject(
     PROCESS *proc, void *Object, UNICODE_STRING *Name,
     ULONG Operation, ACCESS_MASK GrantedAccess);
 
-static NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode);
+static NTSTATUS Ipc_CheckObjectName(
+    HANDLE handle, KPROCESSOR_MODE mode, BOOLEAN *IsSection);
+
+static NTSTATUS Ipc_CheckDuplicateObjectPolicy(
+    PROCESS *proc, HANDLE ProcessId, ACCESS_MASK DesiredAccess,
+    ULONG Options, BOOLEAN IsSection);
 
 
 //---------------------------------------------------------------------------
@@ -1323,6 +1329,20 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
         return STATUS_NOT_IMPLEMENTED;
 
     //
+    // The whole cross-boundary handle-duplication broker is disabled by
+    // default.  It has no known use in normal operation and it widens the
+    // sandbox boundary (it is the mechanism behind GHSA-6569-rhc2-gf4v).
+    // A box that genuinely needs it must opt back in with
+    // 'AllowCrossBoundaryHandleDuplication=y'; STATUS_NOT_SUPPORTED lets the
+    // SbieDll caller tell "disabled entirely" apart from a policy denial
+    // (STATUS_ACCESS_DENIED) and raise the matching SBIE2340 message.
+    //
+
+    if (! Conf_Get_Boolean(
+            proc->box->name, L"AllowCrossBoundaryHandleDuplication", 0, FALSE))
+        return STATUS_NOT_SUPPORTED;
+
+    //
     // collect and verify parameters
     //
 
@@ -1382,6 +1402,37 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
         if (! NT_SUCCESS(status)) {
             ObDereferenceObject(OtherProcessObject);
             return status;
+        }
+    }
+
+    //
+    // integrity guard: a sandboxed caller must never broker a handle across
+    // an UPWARD integrity boundary.  the actual duplication below runs in
+    // kernel mode on an EPROCESS pointer (ObDuplicateObject) and so bypasses
+    // both Windows' MIC access check and our own object-filter callback; this
+    // check is therefore evaluated here, from the target's real primary token
+    // and the box's driver-side ceiling (proc->integrity_level, taken from the
+    // real pre-restriction token - never a value the box can influence).  it
+    // closes a sandbox -> elevated(admin) escalation for every object type.
+    //
+
+    {
+        void *OtherToken = PsReferencePrimaryToken(OtherProcessObject);
+        ULONG OtherLevel = 0;
+        ULONG BoxLevel = proc->integrity_level;
+
+        if (OtherToken) {
+            OtherLevel = (ULONG)(ULONG_PTR)Token_Query(
+                        OtherToken, TokenIntegrityLevel, proc->box->session_id);
+            PsDereferencePrimaryToken(OtherToken);
+        }
+
+        if (BoxLevel == tzuk || BoxLevel == 0)
+            BoxLevel = 0x2000;  // SECURITY_MANDATORY_MEDIUM_RID, conservative
+
+        if (OtherLevel > BoxLevel) {
+            ObDereferenceObject(OtherProcessObject);
+            return STATUS_ACCESS_DENIED;
         }
     }
 
@@ -1449,6 +1500,7 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
         PEPROCESS TargetProcessObject = IS_ARG_CURRENT_PROCESS(TargetProcessHandle)
                                       ? PsGetCurrentProcess() : OtherProcessObject;
         HANDLE CapturedHandle = NULL;
+        BOOLEAN IsSection = FALSE;
 
         //
         // capture the source object (SAME_ACCESS, no close) into a private
@@ -1462,7 +1514,18 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
             0, OBJ_KERNEL_HANDLE, DUPLICATE_SAME_ACCESS, KernelMode);
 
         if (NT_SUCCESS(status))
-            status = Ipc_CheckObjectName(CapturedHandle, KernelMode);
+            status = Ipc_CheckObjectName(CapturedHandle, KernelMode, &IsSection);
+
+        //
+        // apply the box's IPC policy to cross-boundary Section duplication
+        // (unnamed sections carry no name to match a path, so the policy is
+        // keyed on the other process via OpenIpcPath/ReadIpcPath=$:name)
+        //
+
+        if (NT_SUCCESS(status))
+            status = Ipc_CheckDuplicateObjectPolicy(
+                        proc, PsGetProcessId(OtherProcessObject),
+                        DesiredAccess, Options, IsSection);
 
         if (NT_SUCCESS(status)) {
 
@@ -1505,6 +1568,7 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
 
         HANDLE SourceProcessKernelHandle = ZwCurrentProcess();
         HANDLE CapturedHandle = NULL;
+        BOOLEAN IsSection = FALSE;
 
         if (! IS_ARG_CURRENT_PROCESS(SourceProcessHandle))
             status = Thread_GetKernelHandleForUserHandle(
@@ -1517,11 +1581,18 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
                 0, OBJ_KERNEL_HANDLE, DUPLICATE_SAME_ACCESS);
 
         //
-        // only unnamed objects may be duplicated across the sandbox boundary
+        // only unnamed objects may be duplicated across the sandbox boundary,
+        // and cross-boundary Section duplication is further gated by the box's
+        // IPC policy (keyed on the other process via $:name)
         //
 
         if (NT_SUCCESS(status))
-            status = Ipc_CheckObjectName(CapturedHandle, KernelMode);
+            status = Ipc_CheckObjectName(CapturedHandle, KernelMode, &IsSection);
+
+        if (NT_SUCCESS(status))
+            status = Ipc_CheckDuplicateObjectPolicy(
+                        proc, PsGetProcessId(OtherProcessObject),
+                        DesiredAccess, Options, IsSection);
 
         //
         // duplicate the captured object into the target process with the
@@ -1594,12 +1665,16 @@ _FX NTSTATUS Ipc_Api_DuplicateObject(PROCESS *proc, ULONG64 *parms)
 //---------------------------------------------------------------------------
 
 
-_FX NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode)
+_FX NTSTATUS Ipc_CheckObjectName(
+    HANDLE handle, KPROCESSOR_MODE mode, BOOLEAN *IsSection)
 {
     NTSTATUS status;
     OBJECT_TYPE *object;
     USHORT TypeLength;
     WCHAR *TypeBuffer;
+
+    if (IsSection)
+        *IsSection = FALSE;
 
     status = ObReferenceObjectByHandle(
                     handle, 0, NULL, mode, &object, NULL);
@@ -1680,12 +1755,25 @@ _FX NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode)
             (TypeLength == l * sizeof(WCHAR) &&     \
              _wcsnicmp(TypeBuffer, n, l) == 0)
 
+        //
+        // SECURITY-SENSITIVE ALLOWLIST: only these unnamed types may cross the
+        // sandbox boundary via Ipc_Api_DuplicateObject.  Of these, only Section
+        // conveys memory (read/write/execute of the peer's address space), so
+        // it is reported to the caller for the extra IPC-policy gate.  NEVER
+        // add File, Key, Process, Token or any memory/credential-bearing type
+        // here without a corresponding policy gate - doing so reopens a host
+        // containment break.
+        //
+
         if (IS_OBJECT_TYPE( 5,Ipc_Event_TypeName)       ||
             IS_OBJECT_TYPE( 9,Ipc_EventPair_TypeName)   ||
             IS_OBJECT_TYPE(10,Ipc_KeyedEvent_TypeName)  ||
             IS_OBJECT_TYPE( 6,Ipc_Mutant_TypeName)      ||
             IS_OBJECT_TYPE( 9,Ipc_Semaphore_TypeName)   ||
             IS_OBJECT_TYPE( 7,Ipc_Section_TypeName)      ) {
+
+            if (IsSection && IS_OBJECT_TYPE(7, Ipc_Section_TypeName))
+                *IsSection = TRUE;
 
             status = STATUS_SUCCESS;
         }
@@ -1700,6 +1788,87 @@ _FX NTSTATUS Ipc_CheckObjectName(HANDLE handle, KPROCESSOR_MODE mode)
     ObDereferenceObject(object);
 
     return status;
+}
+
+
+//---------------------------------------------------------------------------
+// Ipc_CheckDuplicateObjectPolicy
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS Ipc_CheckDuplicateObjectPolicy(
+    PROCESS *proc, HANDLE ProcessId, ACCESS_MASK DesiredAccess,
+    ULONG Options, BOOLEAN IsSection)
+{
+    ULONG_PTR idProcess = (ULONG_PTR)ProcessId;
+    BOOLEAN writeAccess;
+
+    //
+    // Only unnamed Section objects convey memory across the boundary, so only
+    // they are gated here; the synchronization types keep legacy behavior
+    // (they cannot read or corrupt memory, and the integrity guard in
+    // Ipc_Api_DuplicateObject already blocks pulling any object from a higher-
+    // integrity process).
+    //
+
+    if (! IsSection)
+        return STATUS_SUCCESS;
+
+    //
+    // Per-box opt-in to restore the pre-fix behavior wholesale, for a box that
+    // genuinely relies on sharing unnamed sections with an unboxed peer.
+    //
+
+    if (Conf_Get_Boolean(
+            proc->box->name, L"AllowUnnamedSectionDuplication", 0, FALSE))
+        return STATUS_SUCCESS;
+
+    //
+    // An explicit ClosedIpcPath=$:ProcessName.exe rule always denies.
+    //
+
+    if (Process_CheckProcessName(
+            proc, &proc->closed_ipc_paths, idProcess, NULL))
+        return STATUS_ACCESS_DENIED;
+
+    //
+    // The final duplication re-applies the caller's Options, so a request with
+    // DUPLICATE_SAME_ACCESS (or DesiredAccess==MAXIMUM_ALLOWED) can still yield
+    // a writable/executable mapping even when no explicit write bits are set -
+    // treat those as write access.
+    //
+
+    writeAccess =
+        (Options & DUPLICATE_SAME_ACCESS) ? TRUE :
+        ((DesiredAccess & (SECTION_MAP_WRITE | SECTION_MAP_EXECUTE |
+                           GENERIC_WRITE | GENERIC_EXECUTE | GENERIC_ALL |
+                           MAXIMUM_ALLOWED)) != 0);
+
+    if (writeAccess) {
+
+        //
+        // Writable/executable cross-boundary Section requires an explicit
+        // OpenIpcPath=$:ProcessName.exe for the peer process.
+        //
+
+        if (! Process_CheckProcessName(
+                proc, &proc->open_ipc_paths, idProcess, NULL))
+            return STATUS_ACCESS_DENIED;
+
+    } else {
+
+        //
+        // Read-only Section follows the normal read policy: Read or Open rule.
+        //
+
+        if (! Process_CheckProcessName(
+                proc, &proc->open_ipc_paths, idProcess, NULL) &&
+            ! Process_CheckProcessName(
+                proc, &proc->read_ipc_paths, idProcess, NULL))
+            return STATUS_ACCESS_DENIED;
+    }
+
+    return STATUS_SUCCESS;
 }
 
 

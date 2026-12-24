@@ -7,6 +7,7 @@
 #include <QUrlQuery>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSettings>
 #include "../QSbieAPI/Sandboxie/SbieTemplates.h"
 #include <QtConcurrent>
 #include "../../SandboxieTools/UpdUtil/UpdUtil.h"
@@ -81,8 +82,9 @@ QList<CAddonInfoPtr> CAddonManager::GetAddons()
 			bool Installed = false;
 			
 			QString Key = pAddon->GetSpecificEntry("uninstallKey").toString();
-			if (!Key.isEmpty()) {
-				if(theGUI->GetCompat()->CheckRegistryKey(Key)) {
+			if (!Key.isEmpty() && theGUI->GetCompat()->CheckRegistryKey(Key)) {
+				QSettings reg(Key, QSettings::NativeFormat);
+				if (!reg.value("UninstallString").toString().isEmpty()) {
 					Installed = true;
 					m_Installed.append(CAddonPtr(new CAddon(pAddon->Data)));
 				}
@@ -201,6 +203,8 @@ SB_PROGRESS CAddonManager::InstallAddon(const QString& Id)
 	Params.append("/temp:" + theGUI->m_pUpdater->GetUpdateDir().replace("/", "\\"));
 
 	pAddon->pProgress = CSbieProgressPtr(new CSbieProgress());
+	// Connect before starting the worker so a quick completion cannot be missed.
+	connect(pAddon->pProgress.data(), &CSbieProgress::Finished, this, [this]() { emit DataUpdated(); });
 	QtConcurrent::run(CAddonManager::RunUpdaterAsync, pAddon, Params);
 	//QTimer::singleShot(10, this, [=]() { CAddonManager::RunUpdaterAsync(pAddon, Params); });
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);
@@ -219,6 +223,8 @@ SB_PROGRESS CAddonManager::RemoveAddon(const QString& Id)
 	Params.append("/embedded");
 
 	pAddon->pProgress = CSbieProgressPtr(new CSbieProgress());
+	// Connect before starting the worker so a quick completion cannot be missed.
+	connect(pAddon->pProgress.data(), &CSbieProgress::Finished, this, [this]() { emit DataUpdated(); });
 	QtConcurrent::run(CAddonManager::RunUpdaterAsync, pAddon, Params);
 	//QTimer::singleShot(10, this, [=]() { CAddonManager::RunUpdaterAsync(pAddon, Params); });
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);

@@ -96,8 +96,14 @@ copy /y %~dp07-Zip\7-Zip-%archPath%\7z.dll %instPath%\
 
 
 ECHO Copying SandMan project and libraries
-copy %srcPath%\MiscHelpers.dll %instPath%\
-copy %srcPath%\MiscHelpers.pdb %instPath%\
+copy %srcPath%\CoreHelpers.dll %instPath%\
+copy %srcPath%\CoreHelpers.pdb %instPath%\
+copy %srcPath%\GuiHelpers.dll %instPath%\
+copy %srcPath%\GuiHelpers.pdb %instPath%\
+copy %srcPath%\qextwidgets.dll %instPath%\
+copy %srcPath%\qextwidgets.pdb %instPath%\
+copy %srcPath%\QBoxAPI.dll %instPath%\
+copy %srcPath%\QBoxAPI.pdb %instPath%\
 copy %srcPath%\QSbieAPI.dll %instPath%\
 copy %srcPath%\QSbieAPI.pdb %instPath%\
 copy %srcPath%\QtSingleApp.dll %instPath%\

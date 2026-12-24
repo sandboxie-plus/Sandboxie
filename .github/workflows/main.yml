@@ -163,7 +163,11 @@ jobs:
     #
 
       - name: Build Sandboxie-Plus x64
-        run: SandboxiePlus\qmake_plus.cmd x64 build_qt6
+        shell: cmd
+        run: |
+          call Installer\buildVariables.cmd
+          set "SBIE_QT_DIR=%GITHUB_WORKSPACE%\..\Qt\%qt_version%\msvc2022_64"
+          SandboxiePlus\cmake_plus.cmd x64 build_qt6
 
       - name: Build SbieShell x64
         run: msbuild /t:restore,build -p:RestorePackagesConfig=true SandboxiePlus\SbieShell\SbieShell.sln /p:Configuration="Release" /p:Platform=x64
@@ -313,7 +317,7 @@ jobs:
     #
 
       - name: Build Sandboxie-Plus ARM64
-        run: SandboxiePlus\qmake_plus.cmd ARM64 build_qt6
+        run: SandboxiePlus\cmake_plus.cmd ARM64 build_qt6
 
       - name: Build SbieShell ARM64
         run: msbuild /t:restore,build -p:RestorePackagesConfig=true SandboxiePlus\SbieShell\SbieShell.sln /p:Configuration="Release" /p:Platform=ARM64

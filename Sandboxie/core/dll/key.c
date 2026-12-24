@@ -751,7 +751,7 @@ check_sandbox_prefix:
         if (_wcsnicmp(path, MachineSoftware, ARRAYSIZE(MachineSoftware) - 1) == 0) {
             const SIZE_T wowPrefixLength = wcslen(Key_Wow6432Node + 1);
             path += ARRAYSIZE(MachineSoftware) - 1;
-            if (_wcsnicmp(path, Key_Wow6432Node + 1, wowPrefixLength) == 0)
+            while (_wcsnicmp(path, Key_Wow6432Node + 1, wowPrefixLength) == 0)
                 path += wowPrefixLength;
             if (_wcsnicmp(path, RpcTriggers, ARRAYSIZE(RpcTriggers) - 1) == 0 &&
                     (path[ARRAYSIZE(RpcTriggers) - 1] == L'\0' ||

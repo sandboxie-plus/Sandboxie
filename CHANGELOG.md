@@ -7,6 +7,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.19.3 / 5.74.3] - 2026-12-??
 
 ### Added
+- added `RpcPortBindingOnDemand` to let a configured process resolve a local RPC interface on the host [#5792](https://github.com/sandboxie-plus/Sandboxie/pull/5792)
 - added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800) (thanks vrablikr-max)
 - added a compatibility rule to prevent migration of VMware virtual disk files when creating linked clones [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804) (thanks 0x391F)
 

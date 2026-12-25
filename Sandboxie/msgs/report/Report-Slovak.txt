@@ -581,6 +581,10 @@ Empty response from server.
 Unknown server error.
 .
 
+2340;pop;err;01
+SBIE2340 Blocked cross-boundary handle duplication (%2); it is disabled by default - set 'AllowCrossBoundaryHandleDuplication=y' to re-enable it, then permit a specific peer with 'OpenIpcPath=$:ProcessName.exe' ('ReadIpcPath=$:ProcessName.exe' for read-only) or 'AllowUnnamedSectionDuplication=y'
+.
+
 *==========
 * Extraneous Messages in Text-Slovak-1051.txt
 *==========

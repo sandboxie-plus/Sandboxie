@@ -15,6 +15,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
   - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
 
+### Added
+- added `JunctionPath=source,target` to redirect accesses from a virtual source path to a real target path (DOS and NT path forms, including drive roots), with `JunctionBlockRawAccess=[y|n]` as a best-effort user-mode compatibility option to deny direct access to the target; note that this option is not a security boundary and can be bypassed, real blocking would require driver support
+
 ### Changed
 - reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
 - Sandboxie-Plus can now also be built with CMake

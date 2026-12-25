@@ -55,6 +55,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - merged Leader and Lingering program lists in Stop Behaviour, with inline type editing and shared template visibility [#5773](https://github.com/sandboxie-plus/Sandboxie/issues/5773) [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
 
 ### Fixed
+- fixed INI values with leading or trailing control characters not being deleted, causing entries to reappear after saving [#5552](https://github.com/sandboxie-plus/Sandboxie/issues/5552)
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
 - fixed translation extraction for conditional MCP messages across build configurations [#5762](https://github.com/sandboxie-plus/Sandboxie/pull/5762)

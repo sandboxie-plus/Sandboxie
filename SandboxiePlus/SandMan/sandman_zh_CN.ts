@@ -578,24 +578,26 @@ Try submitting without the log attached.</source>
     <message>
         <location filename="BoxTransfer.cpp" line="853"/>
         <source>Exported to %1 (%2).</source>
-        <translation type="unfinished"></translation>
+        <translation>已导出到 %1 (%2)。</translation>
     </message>
     <message>
         <location filename="BoxTransfer.cpp" line="855"/>
         <source>%1 of Wine&apos;s own files were left out: Wine puts them back at the first start after the import.</source>
-        <translation type="unfinished"></translation>
+        <translation>已省略总计 %1 的 Wine 自带文件：导入后首次启动时 Wine 会自动重新生成它们。</translation>
     </message>
     <message>
         <location filename="BoxTransfer.cpp" line="864"/>
         <source>... and %1 more</source>
-        <translation type="unfinished">... 及 %1 项</translation>
+        <translation>……以及另外 %1 项</translation>
     </message>
     <message>
         <location filename="BoxTransfer.cpp" line="865"/>
         <source>%1 was written, but these could not be read and are not in it:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已写入 %1，但以下项目无法读取，未包含在其中：
+
+%2</translation>
     </message>
     <message>
         <location filename="BoxTransfer.cpp" line="891"/>
@@ -656,7 +658,7 @@ Try submitting without the log attached.</source>
     <message>
         <location filename="BoxTransfer.cpp" line="1384"/>
         <source>Box %1 was made yours: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>已将沙盒 %1 的 Wine 前缀适配到当前用户：%2</translation>
     </message>
     <message>
         <location filename="BoxTransfer.cpp" line="1558"/>
@@ -740,7 +742,7 @@ Try submitting without the log attached.</source>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="413"/>
         <source>A box is a Wine prefix: a Windows installation of its own for the programs you put into it. The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say.</source>
-        <translation type="unfinished"></translation>
+        <translation>每个沙盒都是一个独立的 Wine 前缀，即为其中运行的程序准备的专属 Windows 环境。开放沙盒仅提供这一独立环境；其他类型还会按名称所示，将程序与您的文件、网络或其他程序隔离开来。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="435"/>
@@ -762,13 +764,14 @@ Try submitting without the log attached.</source>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="530"/>
         <source>Open Box (a Wine prefix, no isolation)</source>
-        <translation type="unfinished"></translation>
+        <translation>开放沙盒（仅 Wine 前缀，无隔离）</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="531"/>
         <source>A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. 
 This is what other prefix managers make. It needs no certificate.</source>
-        <translation type="unfinished"></translation>
+        <translation>纯粹的 Wine 前缀，不带额外隔离。其中的程序可以通过 Z: 盘及链接到前缀中的文件夹访问您有权限访问的所有文件。
+这与其他前缀管理器创建的环境相同，无需赞助者证书。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="535"/>
@@ -1286,7 +1289,7 @@ You can click Finish to close this wizard.</oldsource>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="25"/>
         <source>Create a solid archive</source>
-        <translation type="unfinished"></translation>
+        <translation>创建固实压缩包</translation>
     </message>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="27"/>
@@ -1336,12 +1339,12 @@ You can click Finish to close this wizard.</oldsource>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="44"/>
         <source>Leave out Wine&apos;s own files (Wine makes them again when the box is first started)</source>
-        <translation type="unfinished"></translation>
+        <translation>省略 Wine 自带文件（首次启动沙盒时由 Wine 重新生成）</translation>
     </message>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="45"/>
         <source>The copies of Wine&apos;s DLLs and programs in the prefix carry Wine&apos;s mark; the programs installed in it and their files are kept. The archive is smaller, and the box gets the files of the Wine it runs with after the import.</source>
-        <translation type="unfinished"></translation>
+        <translation>前缀中的 Wine DLL 和自带程序副本带有 Wine 标记；在其中安装的应用程序及其数据会被保留。这样可以减小压缩包体积，且导入后沙盒会使用当前运行所用 Wine 的对应文件。</translation>
     </message>
 </context>
 <context>
@@ -1548,27 +1551,27 @@ You can click Finish to close this wizard.</oldsource>
     <message>
         <location filename="Views/FileView.cpp" line="224"/>
         <source>%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 已被此沙盒中的程序删除。沙盒中原先保留的内容只是被隐藏而非彻底清除：选择“还原”可将其恢复。</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="228"/>
         <source>Deleted in this box</source>
-        <translation type="unfinished"></translation>
+        <translation>已在此沙盒中删除</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="231"/>
         <source>%1 was deleted and made again by a program of this box: what it held before is hidden.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 已被此沙盒中的程序删除并重新创建：原先包含的内容现处于隐藏状态。</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="233"/>
         <source>Folder (replaces the one before)</source>
-        <translation type="unfinished"></translation>
+        <translation>文件夹（已替换原有文件夹）</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="240"/>
         <source>Link</source>
-        <translation type="unfinished"></translation>
+        <translation>链接</translation>
     </message>
 </context>
 <context>
@@ -1632,77 +1635,81 @@ Error: 0x%1</source>
     <message>
         <location filename="Views/FileView.cpp" line="1361"/>
         <source>Restore (Take the Deletion Back)</source>
-        <translation type="unfinished"></translation>
+        <translation>还原（撤销删除）</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1361"/>
         <source>Restore %1 Items (Take the Deletions Back)</source>
-        <translation type="unfinished"></translation>
+        <translation>还原 %1 个项目（撤销删除）</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1364"/>
         <source>Deleted before the snapshot was taken: a snapshot is not changed</source>
-        <translation type="unfinished"></translation>
+        <translation>在创建快照前已被删除：快照内容不会被修改</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1366"/>
         <location filename="Views/FileView.cpp" line="1435"/>
         <source>Copy Path</source>
-        <translation type="unfinished"></translation>
+        <translation>复制路径</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1373"/>
         <source>A deletion cannot be taken back while programs of the box run. End them first.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒中有程序正在运行时无法撤销删除。请先结束这些程序。</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1383"/>
         <source>These could not be restored:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>以下项目无法还原：
+
+%1</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1412"/>
         <source>Run in Box</source>
-        <translation type="unfinished"></translation>
+        <translation>在沙盒中运行</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1413"/>
         <source>Open with the System&apos;s Program</source>
-        <translation type="unfinished"></translation>
+        <translation>使用系统默认程序打开</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1414"/>
         <source>Show in File Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>在文件管理器中显示</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1436"/>
         <source>Move to Trash</source>
-        <translation type="unfinished"></translation>
+        <translation>移至回收站</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1518"/>
         <source>Files of a box cannot be deleted from here while its programs run. End them first.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒中有程序正在运行时无法从此处删除文件。请先结束这些程序。</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1522"/>
         <source>Move &quot;%1&quot; to the trash?</source>
-        <translation type="unfinished"></translation>
+        <translation>确定要将“%1”移至回收站吗？</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1523"/>
         <source>Move the %1 selected items to the trash?</source>
-        <translation type="unfinished"></translation>
+        <translation>确定要将所选的 %1 个项目移至回收站吗？</translation>
     </message>
     <message>
         <location filename="Views/FileView.cpp" line="1539"/>
         <source>The selected files could not be deleted.
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>无法删除所选文件。
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -1770,7 +1777,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="845"/>
         <source>Where the box&apos;s Wine prefix is kept, and whether what its programs write is deleted when they end.</source>
-        <translation type="unfinished"></translation>
+        <translation>设置沙盒 Wine 前缀的存放位置，以及程序退出后是否删除写入的内容。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="903"/>
@@ -2121,22 +2128,22 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="200"/>
         <source>Welcome to &lt;b&gt;Wineboxie&lt;/b&gt;, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace.</source>
-        <translation type="unfinished"></translation>
+        <translation>欢迎使用 &lt;b&gt;Wineboxie&lt;/b&gt; —— 一款 Wine 前缀管理工具。每个 Windows 程序都会获得专属沙盒：即一套独立配置的前缀环境，可单独设置、创建快照、迁移至其他计算机或彻底清除不留痕迹。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="205"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. A plain prefix - an &lt;b&gt;open box&lt;/b&gt; - only keeps programs apart from each other.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;注意：&lt;/b&gt;Wine 本身并不保护您的文件。在 Wine 中运行的程序可以读取、修改和删除您能访问的一切内容，并自由访问网络。普通前缀（即&lt;b&gt;开放沙盒&lt;/b&gt;）仅将不同程序彼此分开。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="210"/>
         <source>For programs you trust less, Wineboxie offers &lt;b&gt;box types with isolation&lt;/b&gt;: no changes to your files, an empty home folder, no network or only what firewall rules allow.</source>
-        <translation type="unfinished"></translation>
+        <translation>对于不太信任的程序，Wineboxie 提供&lt;b&gt;带隔离的沙盒类型&lt;/b&gt;：阻止修改宿主机文件、提供空的主目录、禁止联网或仅放行防火墙规则允许的连接。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="215"/>
         <source>You can start this wizard again from Winebox → Maintenance.</source>
-        <translation type="unfinished"></translation>
+        <translation>您随时可以通过 Winebox → 维护 重新启动此向导。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="220"/>
@@ -2189,7 +2196,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
         <source>Block network/internet access</source>
-        <translation type="unfinished"></translation>
+        <translation>阻止网络/互联网访问</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="956"/>
@@ -2255,7 +2262,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1014"/>
         <source>Rules for single addresses, ports and host names are in the box&apos;s options, under Network Options, once it is created.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒创建完成后，可在其沙盒选项的“网络选项”下为特定地址、端口和主机名配置规则。</translation>
     </message>
 </context>
 <context>
@@ -2734,7 +2741,7 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
     <message>
         <location filename="Mcp/McpServer.cpp" line="289"/>
         <source>process %1 runs isolated from this system, as the programs of a box do</source>
-        <translation type="unfinished"></translation>
+        <translation>进程 %1 在与此系统隔离的环境中运行，与沙盒内程序相同</translation>
     </message>
     <message>
         <location filename="Mcp/McpServer.cpp" line="301"/>
@@ -3761,7 +3768,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsAdvanced.cpp" line="105"/>
         <source>Override &apos;Drop rights from Administrators and Power Users groups&apos; for specified processes. A process can only keep admin rights if the process starting it has them too, hence when a program is set to &apos;n&apos;, start.exe is set to &apos;n&apos; as well, as it starts programs launched from SandMan or the context menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>针对指定进程覆盖“撤销管理员和 Power Users 用户组的权限”。仅当启动它的父进程也具有管理员权限时，子进程才能保留管理员权限；因此将某个程序设为 'n' 时，若 start.exe 尚未配置规则，也会一并设为 'n'（由 SandMan 或右键菜单启动的程序均经由 start.exe 拉起）。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsAdvanced.cpp" line="106"/>
@@ -4114,7 +4121,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="156"/>
         <source>Open Box (no isolation)</source>
-        <translation type="unfinished"></translation>
+        <translation>开放沙盒（无隔离）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="164"/>
@@ -4129,150 +4136,151 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="295"/>
         <source>Portable box: keep a copy of this box&apos;s settings in its folder</source>
-        <translation type="unfinished"></translation>
+        <translation>便携沙盒：在沙盒文件夹内保存一份此沙盒设置的副本</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="296"/>
         <source>The copy is updated whenever the settings change. A box folder carrying one brings its settings along when it is imported, on this or another machine.</source>
-        <translation type="unfinished"></translation>
+        <translation>每当设置发生变更时都会同步更新该副本。带有此副本的沙盒文件夹在当前计算机或其他计算机上导入时会自动带入其设置。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="302"/>
         <source>The Wine installation programs in this box are run with. More are found in ~/.local/share/xanasoft/wineboxie/runners and in the folders named by RunnerPath in the global settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>运行此沙盒内程序所用的 Wine 版本。其他版本可从 ~/.local/share/xanasoft/wineboxie/runners 及全局设置中 RunnerPath 指定的文件夹中查找。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="304"/>
         <location filename="Windows/OptionsGeneral.cpp" line="413"/>
         <source>Wine&apos;s default</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine 默认</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="305"/>
         <source>64 bit (win64)</source>
-        <translation type="unfinished"></translation>
+        <translation>64 位 (win64)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="306"/>
         <source>32 bit (win32)</source>
-        <translation type="unfinished"></translation>
+        <translation>32 位 (win32)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="318"/>
         <source>Prefix:</source>
-        <translation type="unfinished"></translation>
+        <translation>前缀：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="332"/>
         <source>Let Wine ask about Mono and Gecko when the prefix is made</source>
-        <translation type="unfinished"></translation>
+        <translation>创建前缀时允许 Wine 询问是否安装 Mono 和 Gecko</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="333"/>
         <source>Wine offers to fetch its replacements for the .NET Framework (Mono) and for Internet Explorer&apos;s engine (Gecko) in a window of its own while a new prefix is made, and the first program waits for the answer. Without this the prefix is made without the questions; both can be chosen as components under App Templates.</source>
-        <translation type="unfinished"></translation>
+        <translation>在新建前缀时，Wine 会弹出独立窗口询问是否下载用于替代 .NET Framework 的 Mono 及替代 Internet Explorer 引擎的 Gecko，首个程序会等待您的选择。取消此项则在创建前缀时不弹出询问；两者后续均可在“应用模板”下作为组件选用。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="336"/>
         <source>Let Wine add its own menu entries and file types</source>
-        <translation type="unfinished"></translation>
+        <translation>允许 Wine 添加自身的菜单项和文件类型关联</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="337"/>
         <source>Wine&apos;s menu builder: for each program a box installs it writes an entry into this system&apos;s menu and onto the desktop, and registers the program for the file types it opens, so that a file manager opens them with it. Where Wineboxie puts the boxes&apos; programs into the menu and onto the desktop itself (global settings), Wine&apos;s is turned off in all boxes, its entries being the same ones once more; a box whose programs are to open files from the file manager needs it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine 的菜单生成器：每当沙盒内安装程序时，都会在系统应用菜单与桌面写入快捷方式，并将程序注册到其支持打开的文件类型，以便文件管理器直接调用。若已在全局设置中启用由 Wineboxie 统一将沙盒程序加入菜单和桌面，则会为所有沙盒关闭 Wine 自带的菜单生成器以避免重复条目；如果某个沙盒内的程序需要从文件管理器直接打开文件，则需开启此项。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="341"/>
         <source>Open web and mail links outside the box</source>
-        <translation type="unfinished"></translation>
+        <translation>在沙盒外打开网页和邮件链接</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="342"/>
         <source>A link a program opens - a web page, a mail address - goes to this system&apos;s browser or mail program, which runs outside the box. Without this an isolated box keeps them: nothing is opened, and Messages says what was asked for.</source>
-        <translation type="unfinished"></translation>
+        <translation>程序打开的网页或邮件地址链接将交由沙盒外的系统默认浏览器或邮件程序处理。关闭此项时，隔离沙盒会拦截此类链接：不会打开任何外部程序，并在“沙盒消息”中记录请求内容。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="360"/>
         <source>Box folder: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒文件夹：%1</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="363"/>
         <source>Show in File Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>在文件管理器中显示</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="369"/>
         <source>The folder is made when the first program is started in the box:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>该文件夹将在首次启动此沙盒中的程序时创建：
+%1</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="396"/>
         <location filename="Windows/OptionsGeneral.cpp" line="426"/>
         <source>Wine</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="400"/>
         <source>The Wine the programs of this box run with, and what Windows they see. More Wines are installed in the global settings, on the Wine page.</source>
-        <translation type="unfinished"></translation>
+        <translation>指定此沙盒程序运行所使用的 Wine 版本及其看到的 Windows 版本。更多 Wine 版本可在全局设置的 Wine 页面安装。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="405"/>
         <source>&lt;b&gt;This is Wine&apos;s own default prefix, ~/.wine&lt;/b&gt;, the one plain &quot;wine&quot; uses outside Wineboxie too. So it runs with the system&apos;s Wine, stays an open box, and has no snapshots.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;这是 Wine 自带的默认前缀 ~/.wine&lt;/b&gt;，在 Wineboxie 外直接运行 “wine” 命令时使用的也是它。因此它固定使用系统 Wine、保持开放沙盒模式，且不支持快照。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="411"/>
         <source>Wine:</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="418"/>
         <source>What Windows the box&apos;s programs are told they run on. A program of the run menu can have its own (its Settings).</source>
-        <translation type="unfinished"></translation>
+        <translation>向此沙盒内程序报告的 Windows 版本。运行菜单中的单个程序也可以在其“设置”中单独覆盖此项。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="420"/>
         <source>Windows version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Windows 版本：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="429"/>
         <source>Display and Language</source>
-        <translation type="unfinished"></translation>
+        <translation>显示与语言</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="432"/>
         <source>Gaming</source>
-        <translation type="unfinished"></translation>
+        <translation>游戏</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="435"/>
         <source>Environment</source>
-        <translation type="unfinished"></translation>
+        <translation>环境变量</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="438"/>
         <source>DLL Overrides</source>
-        <translation type="unfinished"></translation>
+        <translation>DLL 覆盖</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="441"/>
         <source>Settings in the Prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>前缀内设置</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="449"/>
         <source>Wine Debugging</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine 调试</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="457"/>
         <source>Setup Steps</source>
-        <translation type="unfinished"></translation>
+        <translation>初始化步骤</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="488"/>
@@ -4292,67 +4300,67 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="561"/>
         <source>Settings...</source>
-        <translation type="unfinished"></translation>
+        <translation>设置...</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="562"/>
         <source>What the selected program is started with where it is to differ from the box: Gamescope, MangoHud, its language, its Windows version, Direct3D, ...</source>
-        <translation type="unfinished"></translation>
+        <translation>为所选程序配置不同于沙盒默认值的启动参数：Gamescope、MangoHud、语言、Windows 版本、Direct3D 等。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="713"/>
         <source>&lt;b&gt;Isolated boxes&lt;/b&gt; - every type but the open box - are available to &lt;u&gt;project supporters&lt;/u&gt;. If you are not yet a supporter, please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. Open boxes need none.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;隔离沙盒&lt;/b&gt;（除开放沙盒外的所有类型）面向&lt;u&gt;项目赞助者&lt;/u&gt;提供。如果您尚未成为赞助者，欢迎考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;支持本项目&lt;/a&gt;以获取&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;。开放沙盒无需证书。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="722"/>
         <source>Default (no Wine found)</source>
-        <translation type="unfinished"></translation>
+        <translation>默认（未找到 Wine）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="722"/>
         <source>Default (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>默认 (%1)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="736"/>
         <source>This system&apos;s Wine</source>
-        <translation type="unfinished"></translation>
+        <translation>系统自带的 Wine</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="736"/>
         <source>This system&apos;s Wine (there is none: %1 for now)</source>
-        <translation type="unfinished"></translation>
+        <translation>系统自带的 Wine（当前未安装：暂用 %1）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="740"/>
         <source>%1 (not found)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1（未找到）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="764"/>
         <source>The prefix is made: what it is, it stays. A box of the other kind is a new box.</source>
-        <translation type="unfinished"></translation>
+        <translation>前缀已创建，其架构类型无法更改。如需另一种架构，请新建沙盒。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="766"/>
         <source>The prefix is made: Wine asks only while it makes one.</source>
-        <translation type="unfinished"></translation>
+        <translation>前缀已创建：Wine 仅在首次创建前缀时弹出该询问。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="774"/>
         <source>Fixed for the box Default: it is Wine&apos;s own default prefix, ~/.wine, which the system&apos;s Wine uses outside Wineboxie too.</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 沙盒已固定：它对应 Wine 自身的默认前缀 ~/.wine，在 Wineboxie 外直接运行系统 Wine 时也使用该目录。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="777"/>
         <source>Not for the box Default: ~/.wine is Wine&apos;s own prefix, Wineboxie&apos;s settings are not put into it.</source>
-        <translation type="unfinished"></translation>
+        <translation>不适用于 Default 沙盒：~/.wine 是 Wine 自身的前缀，Wineboxie 不会将设置写入其中。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="778"/>
         <source>The box Default is an open box: programs started with plain &quot;wine&quot; use ~/.wine too, and would not be confined.</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 沙盒固定为开放沙盒：直接用 “wine” 命令启动的程序也会使用 ~/.wine，无法受到隔离约束。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="809"/>
@@ -4476,7 +4484,7 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="2123"/>
         <source>Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine&apos;s menu builder runs in every box.</source>
-        <translation type="unfinished"></translation>
+        <translation>由于在全局设置的“系统集成”中未启用由 Wineboxie 向菜单或桌面添加程序，因此每个沙盒都会运行 Wine 自带的菜单生成器。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="536"/>
@@ -4541,17 +4549,19 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
 
 End the programs of the box now?</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 中仍有程序正在运行。这些程序会继续沿用启动时的旧设置，待所有程序退出后，下次启动任一程序时新设置才会生效。
+
+是否立即结束该沙盒中的程序？</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="1399"/>
         <source>End Them Now</source>
-        <translation type="unfinished"></translation>
+        <translation>立即结束</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="1400"/>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>稍后</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="1439"/>
@@ -4785,7 +4795,7 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsAccess.cpp" line="332"/>
         <source>Open RT</source>
-        <translation type="unfinished"></translation>
+        <translation>开放 RT</translation>
     </message>
     <message>
         <location filename="Windows/OptionsAccess.cpp" line="334"/>
@@ -4795,7 +4805,7 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsAccess.cpp" line="334"/>
         <source>Box Only</source>
-        <translation type="unfinished"></translation>
+        <translation>仅限沙盒</translation>
     </message>
     <message>
         <location filename="Windows/OptionsAccess.cpp" line="335"/>
@@ -4842,7 +4852,7 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsAccess.cpp" line="350"/>
         <source>Allow access to a WinRT class through an unsandboxed host process.</source>
-        <translation type="unfinished"></translation>
+        <translation>允许通过未沙盒化的宿主机进程访问 WinRT 类。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsAccess.cpp" line="351"/>
@@ -4969,22 +4979,22 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="97"/>
         <source>Wine Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine 设置</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="98"/>
         <source>Runtime Components</source>
-        <translation type="unfinished"></translation>
+        <translation>运行库组件</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="99"/>
         <source>Isolation</source>
-        <translation type="unfinished">隔离</translation>
+        <translation>隔离</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="100"/>
         <source>Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>应用程序</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="101"/>
@@ -5034,22 +5044,22 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="130"/>
         <source>Do not suggest this template for this box</source>
-        <translation type="unfinished"></translation>
+        <translation>不再为此沙盒推荐此模板</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="164"/>
         <source> - suggested: found in this box</source>
-        <translation type="unfinished"></translation>
+        <translation> - 推荐：已在此沙盒中检测到</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="167"/>
         <source>What this template is meant for was found in this box&apos;s prefix. Right-click to stop suggesting it.</source>
-        <translation type="unfinished"></translation>
+        <translation>已在此沙盒的前缀中检测到该模板对应的程序或组件。右键点击可停止推荐。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="170"/>
         <source> - not meant for this box&apos;s version of Wine</source>
-        <translation type="unfinished"></translation>
+        <translation> - 不适用于此沙盒的 Wine 版本</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="201"/>
@@ -5059,12 +5069,12 @@ Choose autocomplete mode:
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="221"/>
         <source>%1 needs the file %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 需要文件 %2</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="222"/>
         <source>All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>所有文件 (*)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsTemplates.cpp" line="262"/>
@@ -5222,7 +5232,7 @@ Please select a folder which contains this file.</source>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="221"/>
         <source>Block for all programs of the box</source>
-        <translation type="unfinished"></translation>
+        <translation>阻止此沙盒中的所有程序</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="224"/>
@@ -5237,7 +5247,7 @@ Please select a folder which contains this file.</source>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="697"/>
         <source>This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>该规则指定了单个程序。但此处的规则作用于整个沙盒：阻止规则对沙盒内所有程序生效，而允许规则不会被使用。编辑该规则后会转为沙盒级规则。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
@@ -5247,7 +5257,7 @@ Please select a folder which contains this file.</source>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
         <source>The host name to block or to answer differently (* for any run of characters):</source>
-        <translation type="unfinished"></translation>
+        <translation>要阻止或改写解析结果的主机名（* 可匹配任意字符串）：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="1037"/>
@@ -5273,7 +5283,7 @@ Please select a folder which contains this file.</source>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="1298"/>
         <source>A box has one proxy. Entry %1 is kept, switched off.</source>
-        <translation type="unfinished"></translation>
+        <translation>每个沙盒仅支持一个代理。条目 %1 已保留但处于关闭状态。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
@@ -5386,489 +5396,489 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <location filename="Windows/OptionsPlatform.cpp" line="94"/>
         <location filename="Windows/OptionsPlatform.cpp" line="98"/>
         <source>On</source>
-        <translation type="unfinished"></translation>
+        <translation>启用</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="99"/>
         <source>Host name</source>
-        <translation type="unfinished"></translation>
+        <translation>主机名</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="100"/>
         <source>Answer with (empty: blocked)</source>
-        <translation type="unfinished"></translation>
+        <translation>解析结果（留空表示阻止）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="197"/>
         <source>Files and folders of this system an isolated box is given as they are (Open), shown without the right to change them (Read Only), kept from (Closed), or given an own, empty copy of (Box Only). Paths are those of this system; %HOME% stands for your home folder. Of two rules the one for the longer path holds for what is under it. The rules are those in force when the box starts, and an open box has none: it reaches everything.</source>
-        <translation type="unfinished"></translation>
+        <translation>控制隔离沙盒对宿主机文件与文件夹的访问方式：按原样访问（开放）、仅查看不可修改（只读）、完全屏蔽（封禁），或提供独立的空白副本（仅限沙盒）。路径采用宿主机路径格式；%HOME% 代表您的主目录。两条规则重叠时，路径更长者对其子项生效。规则在沙盒启动时固定生效；开放沙盒不受规则限制，可访问一切内容。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="200"/>
         <source>Box icon:</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒图标：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="204"/>
         <source>Allow only selected programs to start in this box.</source>
-        <translation type="unfinished"></translation>
+        <translation>仅允许所选程序在此沙盒中启动。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="205"/>
         <source>Show a message when a program was ended for this</source>
-        <translation type="unfinished"></translation>
+        <translation>当程序因此被终止时显示提示消息</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="206"/>
         <source>Network access of the box:</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒网络访问权限：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="208"/>
         <source>Host names the programs of the box do not get resolved, or get resolved to addresses given here. A name is taken as written; * stands for any run of characters, so *.example.com is every name below example.com. Several addresses are separated by semicolons. A box with such a filter gets a network connection and a resolver of its own (the packages passt and nftables are needed), and its programs cannot ask any other resolver; names looked up through a web service (DNS over HTTPS) are not seen. A firewall rule may name a host in place of an address as well. Changes hold from the next start of the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>指定沙盒内程序禁止解析或改写为指定地址的主机名。名称按字面匹配；* 代表任意字符序列，因此 *.example.com 匹配 example.com 下的所有子域名。多个地址以分号分隔。启用此过滤器的沙盒会获得独立的网络连接与解析器（需要安装 passt 和 nftables 软件包），沙盒内程序无法查询其他解析器；但经由网页服务（DNS over HTTPS）进行的解析不可见。防火墙规则中也可以直接使用主机名代替 IP 地址。更改将在下次启动沙盒时生效。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="215"/>
         <source>Rules for all programs of the box: allow or block by port, address and protocol. What no rule speaks of is allowed, or refused when Network Access is set to block - the rules are then the exceptions, and looking up names needs a rule that allows port 53. Of two rules that fit, the one that says more holds. A box with rules gets a network connection of its own; this needs the packages passt and nftables, and a box whose rules cannot be put in place is not started. Rules hold from the next start of the box. An open box is changed in nothing else by this: its programs see this system as it is, but for the network.</source>
-        <translation type="unfinished"></translation>
+        <translation>作用于此沙盒全部程序的规则：按端口、地址和协议允许或阻止流量。未命中任何规则的流量默认放行；当“网络访问权限”设为阻止时默认拒绝，此时规则作为例外生效，且域名解析需要放行 53 端口的规则。两条规则同时匹配时，条件更具体者优先。配置了规则的沙盒会获得独立网络连接（需要安装 passt 和 nftables 软件包）；若规则无法成功应用，沙盒将不会启动。更改在下次启动沙盒时生效。对开放沙盒而言，除此网络限制外不会改变其他隔离行为：其中的程序仍能像平时一样访问宿主机。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="221"/>
         <source>Network Access</source>
-        <translation type="unfinished">网络访问权限</translation>
+        <translation>网络访问权限</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="223"/>
         <source>Offer this box where a program is started in a box of one&apos;s choice</source>
-        <translation type="unfinished"></translation>
+        <translation>在选择沙盒启动程序时提供此沙盒作为选项</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="224"/>
         <source>Always show this box in the tray icon&apos;s menu (pinned)</source>
-        <translation type="unfinished"></translation>
+        <translation>始终在托盘图标菜单中显示此沙盒（已固定）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="225"/>
         <source>Templates add settings to the box: components to install, a Windows version, settings for particular programs, and what an isolated box may reach.</source>
-        <translation type="unfinished"></translation>
+        <translation>模板会向沙盒添加一组预设配置：包括要安装的组件、Windows 版本、特定程序的兼容设置，以及隔离沙盒可访问的资源。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="227"/>
         <source>Note: Wine starts programs itself, nothing outside it can keep one from starting. A program that may not run is ended as soon as it is seen, about a second after it started. While the setup steps of the box run, every program may.</source>
-        <translation type="unfinished"></translation>
+        <translation>注意：由于程序由 Wine 自行拉起，外部机制无法在其启动前阻止。不允许运行的程序会在被检测到后（通常在启动约一秒内）立即被终止。在沙盒执行初始化步骤期间，所有程序均允许运行。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="233"/>
         <source>Data protection: an empty home folder, but for the prefix and the box&apos;s folders</source>
-        <translation type="unfinished"></translation>
+        <translation>数据保护：向沙盒呈现空白主目录（仅保留前缀与已授权文件夹）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="235"/>
         <source>With data protection the box&apos;s programs see an empty home folder: only the prefix and the folders the box is given (Files tab) are there. The rest of the system they see as an isolated box does. The same as the box types &quot;with Data Protection&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>启用数据保护后，沙盒内程序看到的是一个空白主目录：其中仅包含 Wine 前缀以及您在“文件”选项卡中授予该沙盒的文件夹，系统其余部分则与普通隔离沙盒一致。效果等同于“数据保护”类型的沙盒。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="249"/>
         <source>What the programs of this box do, written to the box&apos;s log and shown in the Trace Log</source>
-        <translation type="unfinished"></translation>
+        <translation>将此沙盒内程序的活动写入沙盒日志，并显示在跟踪日志中</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="261"/>
         <source>Files: every file opened, with its path and the result</source>
-        <translation type="unfinished"></translation>
+        <translation>文件：打开的每一个文件及其路径与结果</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="262"/>
         <source>Registry: every key opened, and the values read and set</source>
-        <translation type="unfinished"></translation>
+        <translation>注册表：打开的每一个注册表项以及读取和写入的值</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="263"/>
         <source>COM objects created</source>
-        <translation type="unfinished"></translation>
+        <translation>创建的 COM 对象</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="264"/>
         <source>What programs write for a debugger</source>
-        <translation type="unfinished"></translation>
+        <translation>程序向调试器输出的内容</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="265"/>
         <source>Every call into Windows&apos; libraries (a great deal of output, and slow)</source>
-        <translation type="unfinished"></translation>
+        <translation>对 Windows 系统库的每一次调用（日志量极大，且会明显变慢）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="266"/>
         <source>Offer files for recovery as soon as a program of the box has saved them (Immediate Recovery)</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒程序保存文件后立即提示恢复（即时恢复）</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="267"/>
         <source>For an isolated box, while it runs: a file saved into one of the folders above is offered at once. With no folders listed these are your desktop, documents, downloads, music, pictures and videos folders.</source>
-        <translation type="unfinished"></translation>
+        <translation>在隔离沙盒运行期间，凡保存到上述任一文件夹的文件都会立即提示恢复。若未列出文件夹，则默认监控桌面、文档、下载、音乐、图片和视频文件夹。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="268"/>
         <source>Network connections: where the box&apos;s programs connect to, and what the firewall refused</source>
-        <translation type="unfinished"></translation>
+        <translation>网络连接：沙盒程序的连接目标及被防火墙拒绝的连接</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="269"/>
         <source>TCP and UDP, by address and port. Noted by the box&apos;s firewall, which the box is given for this: the packages passt and nftables are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>按地址和端口记录 TCP 与 UDP 连接。由为此配置的沙盒防火墙负责记录，需要安装 passt 和 nftables 软件包。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="272"/>
         <source>Host names looked up (DNS)</source>
-        <translation type="unfinished"></translation>
+        <translation>查询的主机名 (DNS)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="273"/>
         <source>Noted by a resolver of the box&apos;s own, which the box is given for this: the packages passt and nftables are needed.</source>
-        <translation type="unfinished"></translation>
+        <translation>由为此配置的沙盒独立解析器记录，需要安装 passt 和 nftables 软件包。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="274"/>
         <source>Libraries loaded, and whether Wine&apos;s own or a Windows one</source>
-        <translation type="unfinished"></translation>
+        <translation>加载的动态库，以及它来自 Wine 还是 Windows</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="281"/>
         <source>These hold for programs started after they were set. Errors are written to the log in any case. The log is the file .wineboxie/programs.log in the box&apos;s folder (the box&apos;s menu, Box Content, Show Log); with the Trace Log switched on in the View menu, what is added to it is shown there as it comes.</source>
-        <translation type="unfinished"></translation>
+        <translation>上述设置对配置之后新启动的程序生效；错误信息无论如何都会写入日志。日志位于沙盒文件夹下的 .wineboxie/programs.log（可通过沙盒右键菜单 &gt; 沙盒内容 &gt; 显示日志 查看）；若在“视图”菜单中开启了跟踪日志，新增记录也会实时显示在其中。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="290"/>
         <source>Resource Limits</source>
-        <translation type="unfinished"></translation>
+        <translation>资源限制</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="293"/>
         <source>Limits on what the programs of this box may use, all of them together</source>
-        <translation type="unfinished"></translation>
+        <translation>限制此沙盒中所有程序合计可使用的系统资源</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="294"/>
         <source>Memory:</source>
-        <translation type="unfinished"></translation>
+        <translation>内存：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="295"/>
         <source>Processes and threads:</source>
-        <translation type="unfinished"></translation>
+        <translation>进程和线程数：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="296"/>
         <source>Processor time (% of all processors):</source>
-        <translation type="unfinished"></translation>
+        <translation>处理器时间（占全部处理器的百分比）：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="297"/>
         <source>In bytes, or with a unit: 512M, 8G; empty: no limit. A program that needs more than is left is ended by the system; nothing is moved to swap space to get around the limit.</source>
-        <translation type="unfinished"></translation>
+        <translation>以字节为单位或附带单位（如 512M、8G），留空表示不限制。超出剩余配额的程序会被系统终止，不会转移到交换空间以绕过限制。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="298"/>
         <source>Empty: no limit. Threads count as well as processes: Wine alone uses some dozens, a program easily a hundred.</source>
-        <translation type="unfinished"></translation>
+        <translation>留空表示不限制。线程与进程均计入总数：仅 Wine 自身就会占用数十个，一个程序轻松可达上百个。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="299"/>
         <source>1 to 100; empty: no limit. 100 is all processors of this computer fully used.</source>
-        <translation type="unfinished"></translation>
+        <translation>1 到 100，留空表示不限制。100 表示占满本机所有处理器。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="322"/>
         <source>The limits are those of a control group of your session&apos;s systemd, in which every program of the box is started. They hold from the next program started, and for what runs in the box already. A box whose limits cannot be put in force is not started.</source>
-        <translation type="unfinished"></translation>
+        <translation>上述限制通过当前会话的 systemd 控制组实现，沙盒中的每个程序都会在该控制组内启动。限制从下次启动程序时起生效，同时也适用于沙盒中已运行的程序。若限制无法应用，沙盒将不会启动。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="326"/>
         <source>On this system: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>在此系统上：%1。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="347"/>
         <source>The frame is drawn inside Wine, by the helper this program keeps in every running box, around the window of the box that is in front. It is there while this program runs. Changes show at once.</source>
-        <translation type="unfinished"></translation>
+        <translation>边框由本程序在每个运行中的沙盒内驻留的辅助进程于 Wine 中绘制，围绕处于前台的沙盒窗口显示。只要本程序在运行，边框即会显示，修改后立即生效。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="350"/>
         <source>The helper is switched off in the global settings (Wine page): no frame is drawn until it is switched on there.</source>
-        <translation type="unfinished"></translation>
+        <translation>该辅助进程已在全局设置的 Wine 页面中关闭：重新开启后才会绘制边框。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="363"/>
         <source>This needs a supporter certificate. Switching the network of an open box off does not.</source>
-        <translation type="unfinished"></translation>
+        <translation>此功能需要赞助者证书。仅关闭开放沙盒的网络则无需证书。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="364"/>
         <source>This needs a supporter certificate with the network option.</source>
-        <translation type="unfinished"></translation>
+        <translation>此功能需要包含网络功能选项的赞助者证书。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="402"/>
         <source>Add</source>
-        <translation type="unfinished"></translation>
+        <translation>添加</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="403"/>
         <source>Remove</source>
-        <translation type="unfinished">移除</translation>
+        <translation>移除</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="419"/>
         <source>Port Forwarding</source>
-        <translation type="unfinished"></translation>
+        <translation>端口转发</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="420"/>
         <source>Ports of this system passed on into the box, for a program in it that is to be reached from outside. A box with a network of its own - one with firewall rules, a filter on names, a proxy or a port named here - is reached by nothing else. Changes hold from the next start of the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>将宿主机的端口转发到沙盒内部，以便外部访问沙盒中运行的程序。拥有独立网络的沙盒（即配置了防火墙规则、域名过滤、代理或此处端口的沙盒）只能通过这些端口被外部访问。更改将在下次启动沙盒时生效。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="422"/>
         <source>Port here</source>
-        <translation type="unfinished"></translation>
+        <translation>宿主机端口</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="422"/>
         <source>Port in the box</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒内端口</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="422"/>
         <source>Protocol</source>
-        <translation type="unfinished">协议</translation>
+        <translation>协议</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="422"/>
         <source>Address here</source>
-        <translation type="unfinished"></translation>
+        <translation>宿主机监听地址</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="430"/>
         <source>Drives</source>
-        <translation type="unfinished"></translation>
+        <translation>驱动器</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="431"/>
         <source>Folders of this system the box has as drives of its Windows - a stick, a disk, any folder - and images of discs (ISO), for an old game that wants its CD. The box may read and write a folder, whatever its kind; an image only read. A drive appears with the next program started; an isolated box that is running has to be ended and started again to see it.</source>
-        <translation type="unfinished"></translation>
+        <translation>将宿主机文件夹（U 盘、磁盘或任意目录）映射为沙盒内 Windows 环境的驱动器，或挂载光盘镜像 (ISO) 供需要光盘的老游戏使用。无论类型如何，沙盒对映射的文件夹均可读写，对镜像则仅可读。新映射的驱动器会在下次启动程序时出现；正在运行的隔离沙盒需先结束并重启才能看到。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="434"/>
         <source>Drive</source>
-        <translation type="unfinished"></translation>
+        <translation>盘符</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="434"/>
         <source>Folder or image</source>
-        <translation type="unfinished"></translation>
+        <translation>文件夹或镜像</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="434"/>
         <source>Type</source>
-        <translation type="unfinished">类型</translation>
+        <translation>类型</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="447"/>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>地址</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="448"/>
         <source>Bypass</source>
-        <translation type="unfinished"></translation>
+        <translation>绕过列表</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="450"/>
         <source>All TCP connections of the box go through this proxy - SOCKS5, or a web proxy where the address is written http://... - but for the addresses and names listed under Bypass; anything else but questions for names does not leave the box. One proxy, for all programs of the box. Names are looked up by the proxy, not by this system. The box gets a network connection of its own for this (the packages passt and nftables are needed). Changes hold from the next start of the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒内所有 TCP 连接都将通过此代理转发（支持 SOCKS5，或以 http://... 开头填写的 HTTP 代理），但在“绕过列表”中指定的地址和主机名除外；除域名查询外，其他非代理流量均不会离开沙盒。一个沙盒使用一个全局代理，域名由代理而非宿主机解析。为此沙盒会获得独立网络连接（需要安装 passt 和 nftables 软件包）。更改将在下次启动沙盒时生效。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="465"/>
         <location filename="Windows/OptionsPlatform.cpp" line="535"/>
         <source>the same</source>
-        <translation type="unfinished"></translation>
+        <translation>相同</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="466"/>
         <location filename="Windows/OptionsPlatform.cpp" line="537"/>
         <source>TCP and UDP</source>
-        <translation type="unfinished"></translation>
+        <translation>TCP 和 UDP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="466"/>
         <source>all</source>
-        <translation type="unfinished"></translation>
+        <translation>全部</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="480"/>
         <source>CD-ROM</source>
-        <translation type="unfinished"></translation>
+        <translation>光驱 (CD-ROM)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="481"/>
         <source>Floppy disk</source>
-        <translation type="unfinished"></translation>
+        <translation>软盘</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="482"/>
         <source>Network drive</source>
-        <translation type="unfinished"></translation>
+        <translation>网络驱动器</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="483"/>
         <source>Disk</source>
-        <translation type="unfinished"></translation>
+        <translation>本地磁盘</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="495"/>
         <source>An image of a disc: mounted for the box, read only.</source>
-        <translation type="unfinished"></translation>
+        <translation>光盘镜像：以只读方式挂载供沙盒使用。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="529"/>
         <source>Pass a Port on into the Box</source>
-        <translation type="unfinished"></translation>
+        <translation>将端口转发至沙盒</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="533"/>
         <source>8080, or a range: 5000-5010</source>
-        <translation type="unfinished"></translation>
+        <translation>8080，或范围：5000-5010</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="541"/>
         <source>all; 127.0.0.1 for this computer alone</source>
-        <translation type="unfinished"></translation>
+        <translation>全部；填 127.0.0.1 则仅限本机访问</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="542"/>
         <source>Port of this system:</source>
-        <translation type="unfinished"></translation>
+        <translation>宿主机端口：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="543"/>
         <source>Port in the box:</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒内端口：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="544"/>
         <source>Protocol:</source>
-        <translation type="unfinished">协议：</translation>
+        <translation>协议：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="545"/>
         <source>On the address:</source>
-        <translation type="unfinished"></translation>
+        <translation>监听地址：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="557"/>
         <source>A port is a number from 1 to 65535, or a range of them: 5000-5010.</source>
-        <translation type="unfinished"></translation>
+        <translation>端口号必须是 1 到 65535 之间的数字，或端口范围（如 5000-5010）。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="561"/>
         <source>%1 is not an address of this system.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 不是本机的有效地址。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="600"/>
         <source>Add a Drive to the Box</source>
-        <translation type="unfinished"></translation>
+        <translation>向沙盒添加驱动器</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="604"/>
         <source>A folder of this system</source>
-        <translation type="unfinished"></translation>
+        <translation>宿主机文件夹</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="605"/>
         <source>An image of a disc (ISO)</source>
-        <translation type="unfinished"></translation>
+        <translation>光盘镜像 (ISO)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="611"/>
         <source>Images are mounted with fuseiso, which is not installed (package fuseiso).</source>
-        <translation type="unfinished"></translation>
+        <translation>挂载镜像需要 fuseiso，但当前尚未安装（请安装 fuseiso 软件包）。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="618"/>
         <source>Browse...</source>
-        <translation type="unfinished">浏览...</translation>
+        <translation>浏览...</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="626"/>
         <source>What Windows programs are told the drive is. A game that checks for its disc wants a CD-ROM.</source>
-        <translation type="unfinished"></translation>
+        <translation>向 Windows 程序报告的驱动器类型。需要检测光盘的游戏通常要求设为光驱 (CD-ROM)。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="629"/>
         <source>Drive of:</source>
-        <translation type="unfinished"></translation>
+        <translation>来源类型：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="630"/>
         <source>Folder or image:</source>
-        <translation type="unfinished"></translation>
+        <translation>文件夹或镜像：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="631"/>
         <source>Type:</source>
-        <translation type="unfinished">类型：</translation>
+        <translation>类型：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="632"/>
         <source>Letter in the box:</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒内盘符：</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="645"/>
         <source>Select the image of a disc</source>
-        <translation type="unfinished"></translation>
+        <translation>选择光盘镜像</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="645"/>
         <source>Images of discs (*.iso *.ISO);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>光盘镜像 (*.iso *.ISO);;所有文件 (*)</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="646"/>
         <source>Select the folder the box is to have as a drive</source>
-        <translation type="unfinished"></translation>
+        <translation>选择要映射为驱动器的文件夹</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="656"/>
         <source>Select an image of a disc, a file of this system.</source>
-        <translation type="unfinished"></translation>
+        <translation>请选择本机上的光盘镜像文件。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="656"/>
         <source>Select a folder of this system.</source>
-        <translation type="unfinished"></translation>
+        <translation>请选择本机上的文件夹。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="660"/>
         <source>A path with a &apos;;&apos; in it cannot be a drive of the box.</source>
-        <translation type="unfinished"></translation>
+        <translation>包含分号 ';' 的路径无法作为沙盒驱动器。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="747"/>
         <source>No effect in an open box: it does not isolate. What is set here is kept, for when the box is made an isolated one.</source>
-        <translation type="unfinished"></translation>
+        <translation>在开放沙盒中无效（开放沙盒不执行隔离）。此处配置会被保留，待沙盒切换为隔离类型后生效。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="752"/>
         <source>An open box does not isolate: its links always go to this system&apos;s browser and mail program.</source>
-        <translation type="unfinished"></translation>
+        <translation>开放沙盒不执行隔离：其中的链接始终交由系统默认浏览器和邮件程序打开。</translation>
     </message>
     <message>
         <location filename="Windows/OptionsPlatform.cpp" line="772"/>
         <source>No effect in an open box: it does not isolate.</source>
-        <translation type="unfinished"></translation>
+        <translation>在开放沙盒中无效（开放沙盒不执行隔离）。</translation>
     </message>
 </context>
 <context>
@@ -5894,52 +5904,52 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
     <message>
         <location filename="Windows/PopUpWindow.h" line="461"/>
         <source>Submit</source>
-        <translation type="unfinished"></translation>
+        <translation>提交</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="463"/>
         <source>Review and Submit an issue report with diagnostic data.</source>
-        <translation type="unfinished"></translation>
+        <translation>审阅并提交包含诊断数据的问题报告。</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="466"/>
         <source>Submit an issue report without review.</source>
-        <translation type="unfinished"></translation>
+        <translation>不经审阅直接提交问题报告。</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="470"/>
         <source>Submit an issue report with diagnostic data.</source>
-        <translation type="unfinished"></translation>
+        <translation>提交包含诊断数据的问题报告。</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="473"/>
         <source>Review and Submit an issue report using the wizard.</source>
-        <translation type="unfinished"></translation>
+        <translation>使用向导审阅并提交问题报告。</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="480"/>
         <source>Discard</source>
-        <translation type="unfinished"></translation>
+        <translation>丢弃</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="481"/>
         <source>Discard the collected diagnostic data.</source>
-        <translation type="unfinished"></translation>
+        <translation>丢弃已收集的诊断数据。</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="486"/>
         <source>Dismiss</source>
-        <translation type="unfinished">关闭</translation>
+        <translation>关闭</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="487"/>
         <source>Dismiss this notification, you will be prompted again later</source>
-        <translation type="unfinished"></translation>
+        <translation>暂时关闭此通知，稍后将再次提示</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="490"/>
         <source>Disable collection of diagnostic data (not recomended)</source>
-        <translation type="unfinished"></translation>
+        <translation>禁用诊断数据收集（不推荐）</translation>
     </message>
 </context>
 <context>
@@ -6138,7 +6148,7 @@ Full path: %3</source>
     <message>
         <location filename="Windows/PopUpWindow.cpp" line="596"/>
         <source>%1 is eligible for quick recovery from %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 符合从 %2 快速恢复的条件。</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.cpp" line="598"/>
@@ -6175,7 +6185,8 @@ Full path: %4</source>
         <location filename="Windows/PopUpWindow.cpp" line="749"/>
         <source>%1 recorded %2 relevant diagnostic events.
 This data can help improving sandboxie and aid in its developement.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 记录了 %2 条相关诊断事件。
+这些数据有助于改进 Sandboxie 并协助开发。</translation>
     </message>
 </context>
 <context>
@@ -6567,12 +6578,12 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
     <message>
         <location filename="SbiePlusAPI.cpp" line="623"/>
         <source>Setting up</source>
-        <translation type="unfinished"></translation>
+        <translation>正在初始化</translation>
     </message>
     <message>
         <location filename="SbiePlusAPI.cpp" line="625"/>
         <source>Setup incomplete</source>
-        <translation type="unfinished"></translation>
+        <translation>初始化未完成</translation>
     </message>
     <message>
         <location filename="SbiePlusAPI.cpp" line="629"/>
@@ -6954,12 +6965,14 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <source>Something is about to be installed into box %1. Take a snapshot of the box first, so that the installation can be gone back on (Snapshots Manager)?
 
 Yes turns this on for all boxes; it can be turned off again in the global settings, on the Wine page.</source>
-        <translation type="unfinished"></translation>
+        <translation>即将向沙盒 %1 安装内容。是否先为该沙盒创建快照，以便需要时通过快照管理器回退本次安装？
+
+选择“是”将为所有沙盒启用此选项；日后可在全局设置的 Wine 页面中重新关闭。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="590"/>
         <source>Don&apos;t ask again</source>
-        <translation type="unfinished"></translation>
+        <translation>不再询问</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="609"/>
@@ -6970,32 +6983,32 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
     <message>
         <location filename="SandMan.cpp" line="718"/>
         <source>%1: setup: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：初始化：%2</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="731"/>
         <source>%1: templates suggested for what is in this box: %2. They can be turned on in the box&apos;s options under App Templates.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：根据沙盒内容推荐启用以下模板：%2。可在该沙盒选项的“应用模板”中开启。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="733"/>
         <source>%1: templates of this box that are not meant for its version of Wine: %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：此沙盒中的以下模板不适用于当前 Wine 版本：%2。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="744"/>
         <source>%1: setup finished.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：初始化完成。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="746"/>
         <source>%1: setup incomplete, the program was not started; it is tried again with the next start. %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1：初始化未完成，程序未启动；将在下次启动时重试。%2</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="941"/>
         <source>Start the Wineboxie service so that it stays until it is stopped. Without this it is started when it is needed and leaves when no box is running.</source>
-        <translation type="unfinished"></translation>
+        <translation>启动 Wineboxie 服务并保持常驻直到手动停止。若未启用，该服务仅在需要时按需启动，并在没有沙盒运行时自动退出。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="948"/>
@@ -7042,19 +7055,19 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
         <location filename="SandMan.cpp" line="1011"/>
         <location filename="SandMan.cpp" line="1300"/>
         <source>&amp;Winebox</source>
-        <translation type="unfinished"></translation>
+        <translation>Winebox(&amp;W)</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="1016"/>
         <location filename="SandMan.cpp" line="1309"/>
         <source>Import Wine Prefixes</source>
-        <translation type="unfinished"></translation>
+        <translation>导入 Wine 前缀</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="1017"/>
         <location filename="SandMan.cpp" line="1310"/>
         <source>Install a Program...</source>
-        <translation type="unfinished"></translation>
+        <translation>安装程序...</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="1024"/>
@@ -7079,7 +7092,7 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
         <location filename="SandMan.cpp" line="1058"/>
         <location filename="SandMan.cpp" line="1256"/>
         <source>Return to Default Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>返回默认桌面</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="1090"/>
@@ -7526,32 +7539,32 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
     <message>
         <location filename="SandMan.cpp" line="2243"/>
         <source>&lt;b&gt;Open box.&lt;/b&gt; A Wine prefix and nothing more: a Windows installation of its own for its programs, apart from the other boxes but not from your system. Its programs can read and change every file you can (the whole system is their drive Z:), use the network, and see your other programs. For software you trust and that needs no confinement. It is the one type that needs no certificate.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;开放沙盒。&lt;/b&gt;纯粹的 Wine 前缀：为其中程序提供独立的 Windows 安装环境，与其他沙盒分开，但不提供针对宿主机的访问隔离。其中的程序可以读取和修改您有权限访问的一切文件（整个系统映射为 Z: 盘）、自由访问网络并查看您的其他进程。适用于受信任且不需要限制的软件，也是唯一无需赞助者证书的沙盒类型。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2248"/>
         <source>&lt;b&gt;Application compartment.&lt;/b&gt; It keeps a program&apos;s changes together without confining the program. The box&apos;s programs see your files, but what they change or create in your home folder is written into the box and not into the real files; there it can be looked at, recovered, or deleted with the box. Processes, devices, the network and your session are shared with the system, so this is no protection from a program that means harm. For software you trust but do not want writing into your home folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;应用程序隔离沙盒。&lt;/b&gt;集中管理程序产生的变更而不限制程序本身。沙盒内程序可以看到您的文件，但其在主目录中修改或新建的内容均写入沙盒内部，不会改动真实文件，便于查看、恢复或随沙盒一并删除。进程、设备、网络及桌面会话均与宿主机共享，因此无法防范恶意程序。适用于受信任但不想让其污染主目录的软件。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2255"/>
         <source>&lt;b&gt;Standard isolated box.&lt;/b&gt; For software you want to keep at a distance. Its programs see your files but cannot change them: what they write to your home folder stays in the box. They run apart from your other programs and can neither see nor signal them, reach only the graphics and sound devices, have no access to your session&apos;s services (D-Bus), and are refused what a program has no business asking of the system, such as mounting or loading kernel modules. The network is there unless you block it or give the box firewall rules.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;标准隔离沙盒。&lt;/b&gt;适用于需要保持距离的软件。程序可读取您的文件但无法修改：写入主目录的内容均留在沙盒中。程序在独立空间运行，无法看到或向其他进程发送信号，仅可访问图形和音频设备，无法访问会话服务 (D-Bus)，并被禁止执行挂载或加载内核模块等越权系统请求。除非主动禁用或配置防火墙规则，否则允许访问网络。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2263"/>
         <source>&lt;b&gt;Security hardened box.&lt;/b&gt; For software you do not trust. All that a standard isolated box does, and stricter: no network unless you allow it, more requests to the system refused, and no access to the X11 display where your session offers Wayland, so that its programs cannot watch your other windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;安全加固沙盒。&lt;/b&gt;适用于不信任的软件。在标准隔离沙盒的基础上进一步收紧：默认禁止联网（除非显式放行）、拦截更多系统请求，且在会话支持 Wayland 时禁止访问 X11 显示服务，以防程序窥探其他窗口。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2271"/>
         <source>&lt;b&gt;With data protection&lt;/b&gt; your files are not shown to the box at all: not your home folder, not the folders of other users, and not the drives mounted under /media, /mnt and /run/media. Its programs see the Wine prefix, a home folder of the box&apos;s own, and the folders you give the box on the Resource Access page. For software that should not be able to read your documents.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;启用数据保护后&lt;/b&gt;，沙盒将完全看不到您的文件：包括您的主目录、其他用户目录，以及挂载在 /media、/mnt 和 /run/media 下的驱动器。程序仅能看到 Wine 前缀、沙盒专属的空白主目录，以及您在“资源访问”页面中授权的文件夹。适用于不应读取您个人文档的软件。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2274"/>
         <source>A box&apos;s rules are put in place when it starts and hold until it stops. Under X11 a program in any box can see your other windows and what is typed into them. A Windows program under Wine can also act as a Linux program, so no box here is as tight as a driver-based sandbox on Windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒规则在启动时生效并持续至沙盒停止。在 X11 会话下，任何沙盒内的程序都可能看到其他窗口及其输入内容。Wine 中的 Windows 程序也能以 Linux 程序方式运行，因此此处的任何沙盒在隔离强度上均不及 Windows 上基于驱动的沙盒。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2547"/>
@@ -7571,27 +7584,27 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
     <message>
         <location filename="SandMan.cpp" line="2558"/>
         <source>Desktop test command &apos;%1&apos; %2</source>
-        <translation type="unfinished"></translation>
+        <translation>桌面测试命令 '%1' %2</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2558"/>
         <source>ok</source>
-        <translation type="unfinished"></translation>
+        <translation>成功</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2558"/>
         <source>FAILED</source>
-        <translation type="unfinished"></translation>
+        <translation>失败</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2610"/>
         <source>Run in box %1</source>
-        <translation type="unfinished"></translation>
+        <translation>在沙盒 %1 中运行</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="2611"/>
         <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Windows 程序 (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;所有文件 (*)</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3734"/>
@@ -8087,37 +8100,37 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="SandMan.cpp" line="3017"/>
         <source>The box %1 is for %2, not for Wine&apos;s default prefix %3, and could not be renamed: %4</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 对应的是 %2，而非 Wine 默认前缀 %3，且无法重命名：%4</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3021"/>
         <source>The box %1 was for %2; it is %3 now, as %1 is Wine&apos;s default prefix %4.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 原先对应 %2，现已改名为 %3，因为 %1 保留用于 Wine 默认前缀 %4。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3030"/>
         <source>The box %1 is Wine&apos;s default prefix %2 as well, as the box %3 is.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 与沙盒 %3 同样指向 Wine 默认前缀 %2。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3036"/>
         <source>The box %1, Wine&apos;s default prefix %2, was added.</source>
-        <translation type="unfinished"></translation>
+        <translation>已添加对应 Wine 默认前缀 %2 的沙盒 %1。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3043"/>
         <source>The box %1 runs with the system&apos;s Wine again: it is Wine&apos;s default prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 已恢复使用系统 Wine：它对应 Wine 默认前缀。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3047"/>
         <source>The box %1 is an open box again: it is Wine&apos;s default prefix.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 已恢复为开放沙盒：它对应 Wine 默认前缀。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3051"/>
         <source>The box %1 is no portable box: it is Wine&apos;s default prefix, Wineboxie&apos;s settings are not kept in it.</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒 %1 不可设为便携沙盒：它对应 Wine 默认前缀，Wineboxie 不会将设置保存在其中。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3066"/>
@@ -8133,7 +8146,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="SandMan.cpp" line="3529"/>
         <source>The content of %1 could not be deleted: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>无法删除 %1 的内容：%2</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="3565"/>
@@ -8487,7 +8500,7 @@ Error: %1</source>
     <message>
         <location filename="SandMan.cpp" line="5934"/>
         <source>No editor could be started for %1. Set one in the settings, under General Config.</source>
-        <translation type="unfinished"></translation>
+        <translation>无法为 %1 启动任何编辑器。请在全局设置的“常规选项”中指定编辑器。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6157"/>
@@ -8603,7 +8616,7 @@ Error: %1</source>
     <message>
         <location filename="SandMan.cpp" line="6578"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Sandboxie-Plus 是 Sandboxie 的开源延续项目。&lt;br /&gt;访问 &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; 获取更多信息。&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;安装路径：%1&lt;br /&gt;&lt;br /&gt;图标来源：&lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6589"/>
@@ -8904,7 +8917,7 @@ Error: %1</source>
     <message>
         <location filename="SbieProcess.cpp" line="116"/>
         <source> fake System</source>
-        <translation type="unfinished"></translation>
+        <translation> 模拟 System</translation>
     </message>
     <message>
         <location filename="SbieProcess.cpp" line="118"/>
@@ -9290,7 +9303,7 @@ Error: %1</source>
     <message>
         <location filename="Views/SbieView.cpp" line="195"/>
         <source>Run under Debugger</source>
-        <translation type="unfinished"></translation>
+        <translation>在调试器下运行</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="295"/>
@@ -9301,61 +9314,61 @@ Error: %1</source>
     <message>
         <location filename="Views/SbieView.cpp" line="307"/>
         <source>Run Windows&apos; Startup Programs</source>
-        <translation type="unfinished"></translation>
+        <translation>运行 Windows 启动项程序</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="325"/>
         <source>Wine Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine 工具</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="330"/>
         <source>Wine Configuration (winecfg)</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine 配置 (winecfg)</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="331"/>
         <source>Task Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>任务管理器</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="332"/>
         <source>Control Panel</source>
-        <translation type="unfinished"></translation>
+        <translation>控制面板</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="333"/>
         <source>Restart Windows (wineboot -r)</source>
-        <translation type="unfinished"></translation>
+        <translation>重启 Windows (wineboot -r)</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="334"/>
         <source>What a program&apos;s installer asks for when it wants Windows restarted: Wine runs what is to run at a restart, without ending the box&apos;s programs.</source>
-        <translation type="unfinished"></translation>
+        <translation>对应安装程序要求重启 Windows 时的操作：Wine 会运行重启待执行任务，而不会结束沙盒内现有程序。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="347"/>
         <location filename="Views/SbieView.cpp" line="549"/>
         <source>Switch to Isolated Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>切换到隔离桌面</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="349"/>
         <location filename="Views/SbieView.cpp" line="551"/>
         <source>Open Desktop Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>打开桌面查看器</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="350"/>
         <location filename="Views/SbieView.cpp" line="552"/>
         <source>Mirror Desktop Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>镜像桌面窗口</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="366"/>
         <location filename="Views/SbieView.cpp" line="561"/>
         <source>Show Log</source>
-        <translation type="unfinished"></translation>
+        <translation>显示日志</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="401"/>
@@ -9462,7 +9475,7 @@ Error: %1</source>
     <message>
         <location filename="Views/SbieView.cpp" line="1701"/>
         <source>The box Default is Wine&apos;s own default prefix, ~/.wine, and is always there: it cannot be removed or renamed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Default 沙盒对应 Wine 自身的默认前缀 ~/.wine，始终存在且无法移除或重命名。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="1720"/>
@@ -9533,12 +9546,12 @@ Error: %1</source>
     <message>
         <location filename="Views/SbieView.cpp" line="2220"/>
         <source>Do you really want to remove the following box(es)?&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;The files their programs wrote to your home folder will be deleted as well.</source>
-        <translation type="unfinished"></translation>
+        <translation>确定要移除以下沙盒吗？&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;这些沙盒内程序写入您主目录的文件也将一并删除。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2223"/>
         <source>Also delete the Wine prefix with all programs installed in it</source>
-        <translation type="unfinished"></translation>
+        <translation>同时删除 Wine 前缀及其中安装的所有程序</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2306"/>
@@ -9548,12 +9561,12 @@ Error: %1</source>
     <message>
         <location filename="Views/SbieView.cpp" line="2309"/>
         <source>&lt;br /&gt;&lt;br /&gt;This deletes the files its programs wrote to your home folder. The Wine prefix with the installed programs is kept.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;br /&gt;&lt;br /&gt;此操作将删除该沙盒内程序写入您主目录的文件，同时保留 Wine 前缀及其已安装的程序。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2316"/>
         <source>Also take the Wine prefix back to the snapshot it is on: what was installed or changed in it since is lost</source>
-        <translation type="unfinished"></translation>
+        <translation>同时将 Wine 前缀还原至当前所处快照：此后在其中安装或更改的内容将会丢失</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2332"/>
@@ -9563,77 +9576,77 @@ Error: %1</source>
     <message>
         <location filename="Views/SbieView.cpp" line="2397"/>
         <source>Capturing an inactive desktop is highly experimental. Certain features may not function properly, and some windows might fail to render. If you encounter issues, you can always switch to that desktop.</source>
-        <translation type="unfinished"></translation>
+        <translation>捕获非活动桌面属于高度实验性功能，部分特性可能无法正常工作，某些窗口也可能渲染失败。如遇问题，您随时可以切换到该桌面。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2424"/>
         <source>Choose a program of the box next: one from its start menu, or any other in it. A shortcut to it is then made on your desktop or in your applications menu; started from there, the program runs in this box.</source>
-        <translation type="unfinished"></translation>
+        <translation>接下来请选择沙盒中的一个程序（可从其开始菜单或任意位置选取）。随后会在桌面或应用菜单中为其创建快捷方式；通过该快捷方式启动时，程序将在此沙盒中运行。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2455"/>
         <source>Another program...</source>
-        <translation type="unfinished"></translation>
+        <translation>其他程序...</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2458"/>
         <source>Create a shortcut to which program of box %1?</source>
-        <translation type="unfinished"></translation>
+        <translation>要为沙盒 %1 中的哪个程序创建快捷方式？</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2463"/>
         <source>Select a program of box %1</source>
-        <translation type="unfinished"></translation>
+        <translation>选择沙盒 %1 中的程序</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2463"/>
         <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Windows 程序 (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;所有文件 (*)</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2536"/>
         <source>Where should the shortcut to &quot;%1&quot; in box %2 be created?</source>
-        <translation type="unfinished"></translation>
+        <translation>要在何处为沙盒 %2 中的“%1”创建快捷方式？</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2537"/>
         <source>Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>桌面</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2538"/>
         <source>Applications menu</source>
-        <translation type="unfinished"></translation>
+        <translation>应用程序菜单</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2539"/>
         <source>Choose...</source>
-        <translation type="unfinished"></translation>
+        <translation>选择位置...</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2553"/>
         <source>Desktop entries (*.desktop)</source>
-        <translation type="unfinished"></translation>
+        <translation>桌面入口文件 (*.desktop)</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2562"/>
         <source>The shortcut %1 could not be written.</source>
-        <translation type="unfinished"></translation>
+        <translation>无法写入快捷方式 %1。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2936"/>
         <source>Starts the program stopped, with Wine&apos;s debugger waiting for gdb or an IDE.</source>
-        <translation type="unfinished"></translation>
+        <translation>以挂起状态启动程序，并由 Wine 调试器等待 gdb 或 IDE 附加。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2937"/>
         <source>The box has a network of its own (blocked, or with firewall rules): the port Wine&apos;s debugger waits on cannot be reached from here.</source>
-        <translation type="unfinished"></translation>
+        <translation>此沙盒使用独立网络（已禁止联网或配置了防火墙规则）：外部无法连接到 Wine 调试器监听的端口。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="2982"/>
         <source>No free port was found for the debugger.</source>
-        <translation type="unfinished"></translation>
+        <translation>找不到可供调试器使用的空闲端口。</translation>
     </message>
     <message>
         <location filename="Views/SbieView.cpp" line="3084"/>
@@ -10139,7 +10152,7 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1497"/>
         <source>The desktop&apos;s text editor</source>
-        <translation type="unfinished"></translation>
+        <translation>桌面默认文本编辑器</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1879"/>
@@ -10208,13 +10221,13 @@ Continue changing FileRootPath?</source>
         <location filename="Windows/SettingsWindow.cpp" line="3669"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
-        <translation type="unfinished">您尝试在未输入预先存在的赞助者证书的情况下使用功能升级密钥。请注意，这种类型的密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b）要求您拥有预先存在的有效赞助者证书； &lt;br /&gt;如果您想使用高级功能，您需要同时获得标准许可证和功能升级密钥来解锁高级功能。</translation>
+        <translation>您正在尝试在未输入已有赞助者证书的情况下使用功能升级密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。&lt;br /&gt;如需使用高级功能，您必须同时具备标准证书和功能升级密钥。</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3675"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</oldsource>
-        <translation type="unfinished">您试图在未输入预先存在的赞助者证书的情况下使用续订密钥。请注意，这种类型的密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b）要求您拥有预先存在的有效赞助者证书；没有它则毫无用处。</translation>
+        <translation>您正在尝试在未输入已有赞助者证书的情况下使用续订密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3680"/>
@@ -10680,42 +10693,42 @@ Right-click to copy</oldsource>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="114"/>
         <source>Wine</source>
-        <translation type="unfinished"></translation>
+        <translation>Wine</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="123"/>
         <source>The same can be put on keys in your desktop&apos;s own shortcut settings, with these commands:</source>
-        <translation type="unfinished"></translation>
+        <translation>也可以在桌面环境自身的快捷键设置中为以下命令行绑定快捷键：</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="124"/>
         <source>In this session (Wayland) a program cannot take keys for itself. Put these commands on keys in your desktop&apos;s own shortcut settings:</source>
-        <translation type="unfinished"></translation>
+        <translation>在当前会话 (Wayland) 下，应用程序无法自行注册全局快捷键。请在桌面环境自身的快捷键设置中绑定以下命令：</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="126"/>
         <source>&lt;tt&gt;TerminateAll&lt;/tt&gt; (end all boxed programs), &lt;tt&gt;SuspendAll&lt;/tt&gt;, &lt;tt&gt;ResumeAll&lt;/tt&gt;, &lt;tt&gt;ShowWindow&lt;/tt&gt; (bring this window to the front)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;tt&gt;TerminateAll&lt;/tt&gt;（结束所有沙盒程序）、&lt;tt&gt;SuspendAll&lt;/tt&gt;（挂起全部）、&lt;tt&gt;ResumeAll&lt;/tt&gt;（恢复全部）、&lt;tt&gt;ShowWindow&lt;/tt&gt;（将主窗口置于前台）</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="137"/>
         <source>Start Wineboxie when you log in</source>
-        <translation type="unfinished"></translation>
+        <translation>登录时启动 Wineboxie</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="138"/>
         <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
-        <translation type="unfinished"></translation>
+        <translation>在文件管理器右键菜单中添加“在沙盒中运行”</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="139"/>
         <source>For programs of Windows and their installers: an entry in Dolphin&apos;s menu, a script for Files (Nautilus), and an entry under &quot;Open With&quot; for every other file manager.</source>
-        <translation type="unfinished"></translation>
+        <translation>针对 Windows 程序及其安装程序：在 Dolphin 中添加右键菜单项，为 Files (Nautilus) 添加脚本，并在其他文件管理器的“打开方式”中添加条目。</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="141"/>
         <source>Desktop</source>
-        <translation type="unfinished"></translation>
+        <translation>桌面</translation>
     </message>
 </context>
 <context>
@@ -10782,12 +10795,12 @@ Right-click to copy</oldsource>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="666"/>
         <source>Start Wineboxie when you log in</source>
-        <translation type="unfinished"></translation>
+        <translation>登录时启动 Wineboxie</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="667"/>
         <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
-        <translation type="unfinished"></translation>
+        <translation>在文件管理器右键菜单中添加“在沙盒中运行”</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="680"/>
@@ -11009,57 +11022,63 @@ This box will DISCARD its content when its closed, its suitable only for tempora
         <location filename="Wizards/NewBoxWizard.cpp" line="1302"/>
         <source>
 No Wine was found to run its programs with: install one in the global settings on the Wine page.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+未找到可用于运行程序的 Wine：请在全局设置的 Wine 页面中安装一个。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
         <source>
 Its programs run with the Wine %1%2.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+其中的程序将使用 Wine %1%2 运行。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
         <source>of this system</source>
-        <translation type="unfinished"></translation>
+        <translation>（系统自带）</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
         <source>, in a %1 prefix</source>
-        <translation type="unfinished"></translation>
+        <translation>，前缀架构为 %1</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
         <source>32-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>32 位</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
         <source>64-bit</source>
-        <translation type="unfinished"></translation>
+        <translation>64 位</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1308"/>
         <source>
 Its programs are told they run on %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+向程序报告的 Windows 版本为 %1。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1313"/>
         <source>
 Before its first program starts, these are installed into it: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+在首次启动程序前，将自动安装以下组件：%1。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1315"/>
         <source>
 Programs in this box will not be able to access the internet or the local network.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+此沙盒中的程序将无法访问互联网或局域网。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1317"/>
         <source>
 Next: to install a program, right-click the box and choose Run &gt; Run Program, then pick its setup file. Installed programs are then in Run &gt; Run from Start Menu.</source>
-        <translation type="unfinished"></translation>
+        <translation>
+下一步：如需安装程序，请右键点击该沙盒并选择 运行 &gt; 运行程序(Run)，然后选取安装包。安装完成后可在 运行 &gt; 从开始菜单运行 中启动。</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="1325"/>
@@ -11754,34 +11773,36 @@ If you are a great patreaon supporter already, sandboxie can check online for an
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="298"/>
         <source>Choose the &lt;b&gt;Wine&lt;/b&gt; to run Windows programs with</source>
-        <translation type="unfinished"></translation>
+        <translation>选择用于运行 Windows 程序的 &lt;b&gt;Wine&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="299"/>
         <source>Wineboxie runs Windows programs with Wine. These are the Wines found on this computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wineboxie 通过 Wine 运行 Windows 程序。以下是本机已检测到的 Wine 版本。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="314"/>
         <source>Please wait until the Wine is installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>请等待 Wine 安装完成。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="316"/>
         <source>There is no Wine to run programs with yet. Press &lt;b&gt;Install a Wine...&lt;/b&gt;: Wine-Plus is recommended, and needs no administrator&apos;s password when installed for you only.</source>
-        <translation type="unfinished"></translation>
+        <translation>目前尚未安装可用于运行程序的 Wine。请点击 &lt;b&gt;安装 Wine...&lt;/b&gt;：推荐使用 Wine-Plus，仅限当前用户安装时无需管理员密码。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="318"/>
         <source>The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page.</source>
-        <translation type="unfinished"></translation>
+        <translation>标为默认的条目将用于新创建的沙盒。您随时可以在全局设置的 Wine 页面安装更多版本或更改默认项。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="341"/>
         <source>No Wine is installed. Without one no Windows program can be run.
 
 Continue anyway? A Wine can be installed later in the global settings on the Wine page.</source>
-        <translation type="unfinished"></translation>
+        <translation>尚未安装任何 Wine。没有 Wine 将无法运行任何 Windows 程序。
+
+仍要继续吗？稍后可在全局设置的 Wine 页面安装 Wine。</translation>
     </message>
 </context>
 <context>
@@ -14036,32 +14057,32 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1781"/>
         <source>Per-process exceptions can be added under Advanced Options &gt; Miscellaneous using the DropAdminRights option. A process can only keep admin rights if the process starting it has them too, so start.exe is exempted automatically along with it.</source>
-        <translation type="unfinished"></translation>
+        <translation>可在 高级选项 &gt; 杂项 中通过 DropAdminRights 选项添加按进程豁免。仅当启动它的父进程也具有管理员权限时，子进程才能保留管理员权限，因此若 start.exe 尚未配置规则，会随之自动豁免。</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1917"/>
         <source>Block read access to the host clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>阻止读取宿主机剪贴板</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1940"/>
         <source>Clipboard Isoaltion</source>
-        <translation type="unfinished"></translation>
+        <translation>剪贴板隔离</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1947"/>
         <source>Enable private clipboard (Allows to use the clipboard functionality without access to the hosts data)</source>
-        <translation type="unfinished"></translation>
+        <translation>启用私有剪贴板（允许在沙盒内使用剪贴板功能，同时不访问宿主机数据）</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1987"/>
         <source>Block write access to the host clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>阻止写入宿主机剪贴板</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="2063"/>
         <source>Mirror sandboxed windows from the secure to the main desktop (seamless)</source>
-        <translation type="unfinished"></translation>
+        <translation>将安全桌面中的沙盒窗口无缝镜像到主桌面</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="3069"/>
@@ -14627,7 +14648,7 @@ These protections do not prevent termination after the last leader exits.</sourc
     <message>
         <location filename="Mcp/McpClientSetup.cpp" line="390"/>
         <source>No terminal program was found to start Claude Code in. Open a terminal yourself, go to %1 and run: claude</source>
-        <translation type="unfinished"></translation>
+        <translation>未找到可用于启动 Claude Code 的终端程序。请自行打开终端，进入 %1 并运行：claude</translation>
     </message>
     <message>
         <location filename="Mcp/McpDocs.cpp" line="151"/>
@@ -16034,17 +16055,17 @@ No active supporter certificate. Settings whose Requirements name one will not t
     <message>
         <location filename="Mcp/McpTools.cpp" line="538"/>
         <source>isolated boxes</source>
-        <translation type="unfinished"></translation>
+        <translation>隔离沙盒</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="538"/>
         <source>a network of a box&apos;s own (firewall, filter on names, proxy, forwarded ports)</source>
-        <translation type="unfinished"></translation>
+        <translation>沙盒专属网络（防火墙、域名过滤、代理、端口转发）</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="538"/>
         <source>snapshots</source>
-        <translation type="unfinished"></translation>
+        <translation>快照</translation>
     </message>
     <message>
         <location filename="Mcp/McpTools.cpp" line="541"/>
@@ -16453,57 +16474,57 @@ How to confirm it worked:
     <message>
         <location filename="../MiscHelpers/Common/CredentialStore.cpp" line="137"/>
         <source>no location for the key store was set</source>
-        <translation type="unfinished"></translation>
+        <translation>未设置密钥存储的位置</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/Crypto.cpp" line="639"/>
         <source>libsecret is not installed on this machine.</source>
-        <translation type="unfinished"></translation>
+        <translation>本机未安装 libsecret。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/Crypto.cpp" line="660"/>
         <source>The libsecret on this machine is not the one this expects.</source>
-        <translation type="unfinished"></translation>
+        <translation>本机安装的 libsecret 版本不符合预期。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/Crypto.cpp" line="703"/>
         <source>The keyring did not answer. It is most likely waiting for a prompt that this session cannot show; saved connections still work and ask for the password each time.</source>
-        <translation type="unfinished"></translation>
+        <translation>密钥环未响应，很可能正在等待当前会话无法显示的确认提示；已保存的连接仍可正常使用，但每次都需要重新输入密码。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/Crypto.cpp" line="720"/>
         <source>No keyring service is running, so there is nowhere to keep the key. Saved connections still work; they ask for the password each time.</source>
-        <translation type="unfinished"></translation>
+        <translation>当前没有运行密钥环服务，无法保存密钥。已保存的连接仍可正常使用，但每次都需要输入密码。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="225"/>
         <source>No daemon answered as &quot;%1&quot; on this machine. (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>本机上没有以“%1”身份响应的守护进程。(%2)</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="240"/>
         <source>No transport key for this machine.</source>
-        <translation type="unfinished"></translation>
+        <translation>本机缺少传输密钥。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="247"/>
         <source>This build has no TLS support.</source>
-        <translation type="unfinished"></translation>
+        <translation>此构建版本不支持 TLS。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="309"/>
         <source>The machine did not accept this identity and key. (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>目标主机拒绝了此身份与密钥。(%1)</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="324"/>
         <source>%1:%2 did not answer within %3 seconds. Either nothing is listening on that port, or a firewall is discarding the connection rather than refusing it.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1:%2 在 %3 秒内未响应。可能是该端口上没有服务在监听，或防火墙直接丢弃而非拒绝了连接。</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="331"/>
         <source>Could not reach %1:%2: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>无法连接到 %1:%2：%3</translation>
     </message>
 </context>
 <context>
@@ -17133,47 +17154,47 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2525"/>
         <source>Troubleshooting</source>
-        <translation type="unfinished">故障排除</translation>
+        <translation>故障排除</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2546"/>
         <source>Record Diagnsotic Events</source>
-        <translation type="unfinished"></translation>
+        <translation>记录诊断事件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2566"/>
         <source>Show Event Notification</source>
-        <translation type="unfinished"></translation>
+        <translation>显示事件通知</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2573"/>
         <source>Monitor diagnostic events for issues and offer known remediations</source>
-        <translation type="unfinished"></translation>
+        <translation>监控诊断事件以发现问题，并提供已知的修复方案</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2576"/>
         <source>Enable Automated Troubleshooting</source>
-        <translation type="unfinished"></translation>
+        <translation>启用自动故障排除</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2596"/>
         <source>Submit with one click</source>
-        <translation type="unfinished"></translation>
+        <translation>一键提交</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2603"/>
         <source>Diagnostic Report Options</source>
-        <translation type="unfinished"></translation>
+        <translation>诊断报告选项</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2610"/>
         <source>Submit Reports Automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>自动提交报告</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2623"/>
         <source>Diagnostic Events</source>
-        <translation type="unfinished"></translation>
+        <translation>诊断事件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="2777"/>

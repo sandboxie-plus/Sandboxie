@@ -3927,3 +3927,7 @@ Sandboxie 控制的應用程式仍在執行中。
 在繼續安裝程式之前，以下的應用程式必須關閉。
 按 [確定] 關閉應用程式並且繼續安裝，按 [取消] 則退出安裝。
 .
+
+2340;pop;err;01
+SBIE2340 已封鎖跨邊界控制代碼複製 (%2)；此功能預設停用 - 可設定 'AllowCrossBoundaryHandleDuplication=y' 重新啟用，再透過 'OpenIpcPath=$:ProcessName.exe'（唯讀存取使用 'ReadIpcPath=$:ProcessName.exe'）允許特定對端處理程序，或設定 'AllowUnnamedSectionDuplication=y'
+.

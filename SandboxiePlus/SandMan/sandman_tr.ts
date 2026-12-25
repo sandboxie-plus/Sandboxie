@@ -63,67 +63,67 @@
 <context>
     <name>CAddonManager</name>
     <message>
-        <location filename="AddonManager.cpp" line="155"/>
+        <location filename="AddonManager.cpp" line="163"/>
         <source>Do you want to download and install %1?</source>
         <translation>%1 eklentisini indirmek ve kurmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="161"/>
+        <location filename="AddonManager.cpp" line="169"/>
         <source>Installing: %1</source>
         <translation>Yükleniyor: %1</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="185"/>
+        <location filename="AddonManager.cpp" line="193"/>
         <source>Add-on not found, please try updating the add-on list in the global settings!</source>
         <translation>Eklenti bulunamadı, lütfen genel ayarlardan eklenti listesini güncellemeyi deneyin!</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="233"/>
+        <location filename="AddonManager.cpp" line="245"/>
         <source>Add-on Not Found</source>
         <translation>Eklenti Bulunamadı</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="234"/>
+        <location filename="AddonManager.cpp" line="246"/>
         <source>Add-on is not available for this platform</source>
         <translation>Eklenti bu platform için mevcut değil</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="235"/>
+        <location filename="AddonManager.cpp" line="247"/>
         <source>Missing installation instructions</source>
         <translation>Kurulum talimatları eksik</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="236"/>
+        <location filename="AddonManager.cpp" line="248"/>
         <source>Executing add-on setup failed</source>
         <translation>Eklenti kurulumu yürütülemedi</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="237"/>
+        <location filename="AddonManager.cpp" line="249"/>
         <source>Failed to delete a file during add-on removal</source>
         <translation>Eklenti kaldırma işlemi sırasında bir dosya silinemedi</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="251"/>
+        <location filename="AddonManager.cpp" line="263"/>
         <source>Updater failed to perform add-on operation</source>
         <translation>Güncelleyici, eklenti işlemini gerçekleştiremedi</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="253"/>
+        <location filename="AddonManager.cpp" line="265"/>
         <source>Updater failed to perform add-on operation, error: %1</source>
         <translation>Güncelleyici, eklenti işlemini gerçekleştiremedi, hata: %1</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="169"/>
+        <location filename="AddonManager.cpp" line="177"/>
         <source>Do you want to remove %1?</source>
         <translation>%1 eklentisini kaldırmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="175"/>
+        <location filename="AddonManager.cpp" line="183"/>
         <source>Removing: %1</source>
         <translation>Kaldırılıyor: %1</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="213"/>
+        <location filename="AddonManager.cpp" line="223"/>
         <source>Add-on not found!</source>
         <translation>Eklenti bulunamadı!</translation>
     </message>
@@ -131,42 +131,42 @@
 <context>
     <name>CAdvancedPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="953"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1097"/>
         <source>Advanced Sandbox options</source>
         <translation>Gelişmiş Korumalı Alan Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1098"/>
         <source>On this page advanced sandbox options can be configured.</source>
         <translation>Bu sayfada gelişmiş korumalı alan seçenekleri yapılandırılabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="966"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1110"/>
         <source>Prevent sandboxed programs on the host from loading sandboxed DLLs</source>
         <translation>Sistemde yüklü korumalı çalışan işlemlerin alan içinden DLL yüklemesi önlensin</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="967"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1111"/>
         <source>This feature may reduce compatibility as it also prevents box located processes from writing to host located ones and even starting them.</source>
         <translation>Bu özellik, korumalı alan konumundan çalışan işlemlerin ana sistem konumundan çalışan işlemlere veri yazmasını ve hatta onları başlatmasını da engellediği için uyumluluğu azaltabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="974"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
         <source>This feature can cause a decline in the user experience because it also prevents normal screenshots.</source>
         <translation>Bu özellik, normal ekran görüntüsü işlevselliğini de engelleyerek kullanıcı deneyimini potansiyel olarak olumsuz etkileyebilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="979"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1123"/>
         <source>Shared Template</source>
         <translation>Paylaşımlı Şablon</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="980"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1124"/>
         <source>Shared template mode</source>
         <translation>Paylaşımlı şablon modu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="981"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1125"/>
         <source>This setting adds a local template or its settings to the sandbox configuration so that the settings in that template are shared between sandboxes.
 However, if &apos;use as a template&apos; option is selected as the sharing mode, some settings may not be reflected in the user interface.
 To change the template&apos;s settings, simply locate the &apos;%1&apos; template in the App Templates list under Sandbox Options, then double-click on it to edit it.
@@ -174,62 +174,62 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
         <translation>Bu ayar, korumalı alan yapılandırmasına yerel bir şablon veya bunun ayarlarını ekler, böylece bu şablondaki ayarlar korumalı alanlar arasında paylaşılır. Ancak paylaşım modu olarak &apos;Şablon olarak kullan&apos; seçeneği seçildiğinde bazı ayarların durumu kullanıcı arayüzüne yansımayabilir. Şablonun ayarlarını değiştirmek için, Korumalı Alan Seçenekleri altındaki Uygulama Şablonları listesinde &apos;%1&apos; şablonunu bulmanız ve ardından düzenlemek için üzerine çift tıklamanız yeterlidir. Bu şablonu bir korumalı alan için devre dışı bırakmak istiyorsanız şablon listesindeki işaretini kaldırmanız yeterlidir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="987"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1131"/>
         <source>This option does not add any settings to the box configuration and does not remove the default box settings based on the removal settings within the template.</source>
         <translation>Bu seçenek, korumalı alan yapılandırmasına herhangi bir ayar eklemez ve şablon içindeki kaldırma ayarlarına bağlı olarak varsayılan korumalı alan ayarlarını kaldırmaz.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="988"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1132"/>
         <source>This option adds the shared template to the box configuration as a local template and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>Bu seçenek, paylaşımlı şablonu korumalı alan yapılandırmasına bir yerel şablon olarak ekler ve şablon içindeki kaldırma ayarlarına bağlı olarak varsayılan korumalı alan ayarlarını kaldırabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="989"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1133"/>
         <source>This option adds the settings from the shared template to the box configuration and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>Bu seçenek, paylaşımlı şablondaki ayarları korumalı alan yapılandırmasına ekler ve ayrıca şablon içindeki kaldırma ayarlarına bağlı olarak varsayılan korumalı alan ayarlarını kaldırabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="990"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1134"/>
         <source>This option does not add any settings to the box configuration, but may remove the default box settings based on the removal settings within the template.</source>
         <translation>Bu seçenek, korumalı alan yapılandırmasına herhangi bir ayar eklemez ancak şablon içindeki kaldırma ayarlarına bağlı olarak varsayılan korumalı alan ayarlarını kaldırabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="998"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1142"/>
         <source>Remove defaults if set</source>
         <translation>Ayarlıysa varsayılanları kaldır</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1005"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1149"/>
         <source>Shared template selection</source>
         <translation>Paylaşımlı şablon seçimi</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1027"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1171"/>
         <source>This option specifies the template to be used in shared template mode. (%1)</source>
         <translation>Bu seçenek, paylaşımlı şablon modunda kullanılacak şablonu belirtir. (%1)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="992"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1136"/>
         <source>Disabled</source>
         <translation>Devre dışı</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="959"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1103"/>
         <source>Advanced Options</source>
         <translation>Gelişmiş Seçenekler</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="973"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1117"/>
         <source>Prevent sandboxed windows from being captured</source>
         <translation>Korumalı alandaki pencerelerin yakalanmasını önle</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="994"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1138"/>
         <source>Use as a template</source>
         <translation>Şablon olarak kullan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="996"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1140"/>
         <source>Append to the configuration</source>
         <translation>Yapılandırmaya ekle</translation>
     </message>
@@ -237,22 +237,22 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBeginPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="258"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="261"/>
         <source>Troubleshooting Wizard</source>
         <translation>Sorun Giderme Sihirbazı</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="266"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
         <source>Welcome to the Troubleshooting Wizard for Sandboxie-Plus. This interactive assistant is designed to help you in resolving sandboxing issues.</source>
         <translation>Sandboxie-Plus için Sorun Giderme Sihirbazına hoş geldiniz. Bu etkileşimli asistan, korumalı alan sorunlarını çözmenize yardımcı olmak için tasarlanmıştır.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="309"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="312"/>
         <source>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerful. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retrieve the latest troubleshooting instructions.</source>
         <translation>Geçerli bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; ile sihirbaz daha da güçlü olacaktır. En son sorun giderme talimatlarını almak için &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;çevrimiçi çözümler veritabanına&lt;/a&gt; erişebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="347"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="354"/>
         <source>Another issue</source>
         <translation>Başka bir sorun</translation>
     </message>
@@ -260,37 +260,37 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBoxAssistant</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="31"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="34"/>
         <source>Troubleshooting Wizard</source>
         <translation>Sorun Giderme Sihirbazı</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="37"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="40"/>
         <source>Toggle Debugger</source>
         <translation>Hata Ayıklayıcıyı Aç/Kapa</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="131"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="134"/>
         <source>To debug troubleshooting scripts you need the V4 Script Debugger add-on, do you want to download and install it?</source>
         <translation>Sorun giderme betiklerinde hata ayıklamak için V4 Script Debugger eklentisine ihtiyacınız var, onu indirip yüklemek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="135"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="138"/>
         <source>Debugger Enabled</source>
         <translation>Hata Ayıklayıcı Etkin</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="190"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="193"/>
         <source>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debugger could not be opened.</source>
         <translation>V4ScriptDebuggerBackend başlatılamadı, muhtemelen V4ScriptDebugger.dll ve/veya bağımlılıkları eksik, betik hata ayıklayıcı açılamadı.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="240"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="243"/>
         <source>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an inconsistent state.</source>
         <translation>Bir sorun giderme işlemi devam ediyor, eğer sihirbaz iptal edilirse bu işlem de tamamlanmadan bırakılacaktır. Bu durum, korumalı alanın tutarsız bir durumda kalmasına neden olabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="241"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="244"/>
         <source>Don&apos;t ask in future</source>
         <translation>Gelecekte sorma</translation>
     </message>
@@ -298,12 +298,12 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBoxEngine</name>
     <message>
-        <location filename="Engine/BoxEngine.cpp" line="200"/>
+        <location filename="Engine/BoxEngine.cpp" line="199"/>
         <source>Failed to initialize the script engine, not enough memory or memory access blocked by third-party software.</source>
         <translation>Betik motoru başlatılamadı; yeterli bellek yok veya bellek erişimi üçüncü taraf yazılımlar tarafından engelleniyor.</translation>
     </message>
     <message>
-        <location filename="Engine/BoxEngine.cpp" line="253"/>
+        <location filename="Engine/BoxEngine.cpp" line="252"/>
         <source>Uncaught exception at line %1: %2</source>
         <translation>%1 satırında yakalanmamış özel durum: %2</translation>
     </message>
@@ -341,17 +341,17 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
         <translation>Arşivi içe aktarmak için parolayı girin:</translation>
     </message>
     <message>
-        <location filename="Windows/BoxImageWindow.cpp" line="129"/>
+        <location filename="Windows/BoxImageWindow.cpp" line="134"/>
         <source>kilobytes (%1)</source>
         <translation>kilobayt (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/BoxImageWindow.cpp" line="140"/>
+        <location filename="Windows/BoxImageWindow.cpp" line="145"/>
         <source>Passwords don&apos;t match!!!</source>
         <translation>Parolalar eşleşmiyor!</translation>
     </message>
     <message>
-        <location filename="Windows/BoxImageWindow.cpp" line="144"/>
+        <location filename="Windows/BoxImageWindow.cpp" line="149"/>
         <source>WARNING: Short passwords are easy to crack using brute force techniques!
 
 It is recommended to choose a password consisting of 20 or more characters. Are you sure you want to use a short password?</source>
@@ -359,7 +359,7 @@ It is recommended to choose a password consisting of 20 or more characters. Are 
 20 veya daha fazla karakterden oluşan bir parola belirlemeniz önerilir. Kısa bir parola kullanmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="Windows/BoxImageWindow.cpp" line="150"/>
+        <location filename="Windows/BoxImageWindow.cpp" line="155"/>
         <source>The password is constrained to a maximum length of 128 characters. 
 This length permits approximately 384 bits of entropy with a passphrase composed of actual English words, 
 increases to 512 bits with the application of Leet (L337) speak modifications, and exceeds 768 bits when composed of entirely random printable ASCII characters.</source>
@@ -368,7 +368,7 @@ Bu uzunluk, gerçek İngilizce kelimelerden oluşan bir parola ile yaklaşık 38
 Leet (L337) Konuşma değişikliklerinin uygulanmasıyla 512 bit&apos;e çıkar ve tamamen rastgele yazdırılabilir ASCII karakterlerden oluşursa 768 biti aşar.</translation>
     </message>
     <message>
-        <location filename="Windows/BoxImageWindow.cpp" line="167"/>
+        <location filename="Windows/BoxImageWindow.cpp" line="176"/>
         <source>The Box Disk Image must be at least 256 MB in size, 2GB are recommended.</source>
         <translation>Alan Disk Görüntüsünün boyutu en az 256 MB olmalıdır, 2 GB önerilir.</translation>
     </message>
@@ -384,29 +384,29 @@ Leet (L337) Konuşma değişikliklerinin uygulanmasıyla 512 bit&apos;e çıkar 
 <context>
     <name>CBoxReport</name>
     <message>
-        <location filename="Boxes/BoxReport.cpp" line="122"/>
+        <location filename="Boxes/BoxReport.cpp" line="129"/>
         <source>Compressing Logs</source>
         <translation>Günlükler Sıkıştırılıyor</translation>
     </message>
     <message>
-        <location filename="Boxes/BoxReport.cpp" line="150"/>
+        <location filename="Boxes/BoxReport.cpp" line="157"/>
         <source>Compressing Dumps</source>
         <translation>Çökme Dosyaları Sıkıştırılıyor</translation>
     </message>
     <message>
-        <location filename="Boxes/BoxReport.cpp" line="187"/>
+        <location filename="Boxes/BoxReport.cpp" line="202"/>
         <source>Submitting report...</source>
         <translation>Rapor gönderiliyor...</translation>
     </message>
     <message>
-        <location filename="Boxes/BoxReport.cpp" line="255"/>
+        <location filename="Boxes/BoxReport.cpp" line="270"/>
         <source>Failed to submit report, error %1
 Try submitting without the log attached.</source>
         <translation>Rapor gönderilemedi, hata %1
 Günlüğü eklemeden göndermeyi deneyin.</translation>
     </message>
     <message>
-        <location filename="Boxes/BoxReport.cpp" line="257"/>
+        <location filename="Boxes/BoxReport.cpp" line="272"/>
         <source>Your issue report has been successfully submitted, thank you.</source>
         <translation>Sorun raporunuz başarıyla gönderildi, teşekkür ederiz.</translation>
     </message>
@@ -414,256 +414,283 @@ Günlüğü eklemeden göndermeyi deneyin.</translation>
 <context>
     <name>CBoxTransferDialog</name>
     <message>
-        <location filename="BoxTransfer.cpp" line="78"/>
+        <location filename="BoxTransfer.cpp" line="87"/>
         <source>Export Sandboxes</source>
         <translation>Alanları Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="80"/>
+        <location filename="BoxTransfer.cpp" line="89"/>
         <source>Import Sandboxes</source>
         <translation>Alanları İçe Aktar</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="87"/>
+        <location filename="BoxTransfer.cpp" line="96"/>
         <source>Box Name</source>
         <translation>Alan Adı</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="87"/>
+        <location filename="BoxTransfer.cpp" line="96"/>
         <source>Status</source>
         <translation>Durum</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="90"/>
+        <location filename="BoxTransfer.cpp" line="99"/>
         <source>Archive Box Name</source>
         <translation>Arşiv Alan Adı</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="90"/>
+        <location filename="BoxTransfer.cpp" line="99"/>
         <source>Import As</source>
         <translation>Farklı İçe Aktar</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="90"/>
+        <location filename="BoxTransfer.cpp" line="99"/>
         <source>Conflict</source>
         <translation>Çakışma</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="90"/>
+        <location filename="BoxTransfer.cpp" line="99"/>
         <source>Source</source>
         <translation>Kaynak</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="100"/>
+        <location filename="BoxTransfer.cpp" line="109"/>
         <source>Export Global Configuration</source>
         <translation>Genel Ayarları dışa aktar</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="100"/>
+        <location filename="BoxTransfer.cpp" line="109"/>
         <source>Import Global Configuration</source>
         <translation>Genel Ayarları İçe Aktar</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="113"/>
+        <location filename="BoxTransfer.cpp" line="122"/>
         <source>Export each box to its own file</source>
         <translation>Her bir alan ayrı dosyaya aktarılsın</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="152"/>
+        <location filename="BoxTransfer.cpp" line="158"/>
         <source>Select All</source>
         <translation>Tümünü Seç</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="156"/>
+        <location filename="BoxTransfer.cpp" line="162"/>
         <source>Select None</source>
         <translation>Hiçbirini Seçme</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="252"/>
+        <location filename="BoxTransfer.cpp" line="258"/>
         <source>Running</source>
         <translation>Çalışıyor</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="254"/>
+        <location filename="BoxTransfer.cpp" line="260"/>
         <source>Encrypted</source>
         <translation>Şifreli</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="256"/>
+        <location filename="BoxTransfer.cpp" line="262"/>
         <source>Empty</source>
         <translation>Boş</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="364"/>
+        <location filename="BoxTransfer.cpp" line="370"/>
         <source>Exists!</source>
         <translation>Mevcut!</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="800"/>
+        <location filename="BoxTransfer.cpp" line="1095"/>
         <source>7-Zip Archive (*.7z);;Zip Archive (*.zip)</source>
         <translation>7-Zip Arşivi (*.7z);;Zip Arşivi (*.zip)</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="783"/>
-        <location filename="BoxTransfer.cpp" line="793"/>
-        <location filename="BoxTransfer.cpp" line="806"/>
+        <location filename="BoxTransfer.cpp" line="1078"/>
+        <location filename="BoxTransfer.cpp" line="1088"/>
+        <location filename="BoxTransfer.cpp" line="1101"/>
         <source>Exporting: %1</source>
         <translation>Dışa aktarılıyor: %1</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="105"/>
+        <location filename="BoxTransfer.cpp" line="114"/>
         <source>Show sandbox aliases (reads archive configuration)</source>
         <translation>Korumalı alan takma adlarını göster (arşiv yapılandırmasını okur)</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="106"/>
+        <location filename="BoxTransfer.cpp" line="115"/>
         <source>Disabled by default because reading aliases requires opening and extracting configuration from every selected archive.</source>
         <translation>Varsayılan olarak devre dışı bırakılmıştır çünkü takma adları okumak, seçilen her arşivden yapılandırma dosyasını açmayı ve çıkarmayı gerektirir.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="126"/>
+        <location filename="BoxTransfer.cpp" line="135"/>
         <source>Create sandboxes in:</source>
         <translation>Korumalı alanların oluşturulacağı konum:</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="130"/>
+        <location filename="BoxTransfer.cpp" line="139"/>
         <source>Where the imported sandboxes are created. Keep %SANDBOX% in the path so that each box gets its own folder.</source>
         <translation>İçe aktarılan korumalı alanların oluşturulacağı konum. Her alanın kendi klasörüne sahip olması için yolda %SANDBOX% ifadesini koruyun.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="144"/>
+        <location filename="BoxTransfer.cpp" line="150"/>
         <source>Browse...</source>
         <translation>Gözat...</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="199"/>
+        <location filename="BoxTransfer.cpp" line="205"/>
         <source>Select the folder to create the sandboxes in</source>
         <translation>Korumalı alanların oluşturulacağı klasörü seçin</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="218"/>
+        <location filename="BoxTransfer.cpp" line="224"/>
         <source>A sandbox cannot be located on a network share, please select a local folder.</source>
         <translation>Korumalı alan bir ağ paylaşımında bulunamaz, lütfen yerel bir klasör seçin.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="226"/>
+        <location filename="BoxTransfer.cpp" line="232"/>
         <source>A sandbox cannot be located at the root of a partition, please select a folder.</source>
         <translation>Korumalı alan bir disk bölümünün kök dizininde bulunamaz, lütfen bir alt klasör seçin.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="368"/>
+        <location filename="BoxTransfer.cpp" line="374"/>
         <source>Duplicate!</source>
         <translation>Çift!</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="478"/>
+        <location filename="BoxTransfer.cpp" line="484"/>
         <source>Sandbox name: %1</source>
         <translation>Alan adı: %1</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="599"/>
-        <location filename="BoxTransfer.cpp" line="1273"/>
+        <location filename="BoxTransfer.cpp" line="853"/>
+        <source>Exported to %1 (%2).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="BoxTransfer.cpp" line="855"/>
+        <source>%1 of Wine&apos;s own files were left out: Wine puts them back at the first start after the import.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="BoxTransfer.cpp" line="864"/>
+        <source>... and %1 more</source>
+        <translation type="unfinished">... ve %1 tane daha</translation>
+    </message>
+    <message>
+        <location filename="BoxTransfer.cpp" line="865"/>
+        <source>%1 was written, but these could not be read and are not in it:
+
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="BoxTransfer.cpp" line="891"/>
+        <location filename="BoxTransfer.cpp" line="1629"/>
         <source>7-Zip library is not available.</source>
         <translation>7-Zip kütüphanesi kullanılamıyor.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="614"/>
+        <location filename="BoxTransfer.cpp" line="906"/>
         <source>Cannot export: Sandbox has running processes.</source>
         <translation>Dışa aktarılamıyor: Korumalı alanda çalışan işlemler var.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="633"/>
+        <location filename="BoxTransfer.cpp" line="925"/>
         <source>Nothing selected for export.</source>
         <translation>Dışa aktarılacak hiçbir şey seçilmedi.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="638"/>
+        <location filename="BoxTransfer.cpp" line="930"/>
         <source>No boxes selected for separate file export.</source>
         <translation>Ayrı dosyaya aktarım için hiçbir alan seçilmedi.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="685"/>
+        <location filename="BoxTransfer.cpp" line="977"/>
         <source>Sandbox &apos;%1&apos; has running processes. Skip it?</source>
         <translation>&apos;%1&apos; korumalı alanında çalışan işlemler var. Atlansın mı?</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="703"/>
+        <location filename="BoxTransfer.cpp" line="996"/>
         <source>Mount &apos;%1&apos; for Export</source>
         <translation>Dışa Aktarım için &apos;%1&apos; Alanını Bağlayın</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="706"/>
+        <location filename="BoxTransfer.cpp" line="999"/>
         <source>Encrypted sandbox &apos;%1&apos; is not mounted. Skip it?</source>
         <translation>Şifrelenmiş &apos;%1&apos; korumalı alanına bağlanılamadı. Atlansın mı?</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="717"/>
+        <location filename="BoxTransfer.cpp" line="1010"/>
         <source>Failed to unmount &apos;%1&apos; for remounting.</source>
         <translation>&apos;%1&apos; alanına yeniden bağlanılabilmesi için bağlantısının kesilmesi başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="727"/>
+        <location filename="BoxTransfer.cpp" line="1020"/>
         <source>Failed to mount encrypted sandbox &apos;%1&apos;.</source>
         <translation>Şifrelenmiş &apos;%1&apos; korumalı alanına bağlanılamadı.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="759"/>
+        <location filename="BoxTransfer.cpp" line="1054"/>
         <source>Select Export Folder</source>
         <translation>Dışa Aktarma Klasörünü Seçin</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="798"/>
+        <location filename="BoxTransfer.cpp" line="1093"/>
         <source>Export Sandbox</source>
         <translation>Korumalı Alanı Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1202"/>
+        <location filename="BoxTransfer.cpp" line="1384"/>
+        <source>Box %1 was made yours: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="BoxTransfer.cpp" line="1558"/>
         <source>Password for %1</source>
         <translation>%1 için parola</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1218"/>
+        <location filename="BoxTransfer.cpp" line="1574"/>
         <source>Failed to open archive (%1): %2</source>
         <translation>Arşiv açılamadı (%1): %2</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1278"/>
+        <location filename="BoxTransfer.cpp" line="1634"/>
         <source>Select Archives</source>
         <translation>Arşivleri Seçin</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1279"/>
+        <location filename="BoxTransfer.cpp" line="1635"/>
         <source>7-Zip Archive (*.7z);;Zip Archive (*.zip);;All Archives (*.7z *.zip)</source>
         <translation>7-Zip Arşivi (*.7z);;Zip Arşivi (*.zip);;Tüm Arşivler (*.7z *.zip)</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1316"/>
+        <location filename="BoxTransfer.cpp" line="1672"/>
         <source>The selected archives do not contain any sandbox data.</source>
         <translation>Seçilen arşivler herhangi bir korumalı alan verisi içermemektedir.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1343"/>
+        <location filename="BoxTransfer.cpp" line="1699"/>
         <source>Cannot import multiple boxes with the same name &apos;%1&apos;. Please rename them first.</source>
         <translation>Aynı ada sahip (&apos;%1&apos;) birden fazla alanı içe aktaramazsınız. Lütfen önce adlarını değiştirin.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1443"/>
-        <location filename="BoxTransfer.cpp" line="1451"/>
+        <location filename="BoxTransfer.cpp" line="1801"/>
+        <location filename="BoxTransfer.cpp" line="1809"/>
         <source>Importing: %1</source>
         <translation>İçe aktarılıyor: %1</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1208"/>
+        <location filename="BoxTransfer.cpp" line="1564"/>
         <source>Failed to open archive, wrong password?</source>
         <translation>Arşiv açılamadı, yanlış parola mı girdiniz?</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1331"/>
+        <location filename="BoxTransfer.cpp" line="1687"/>
         <source>Nothing selected for import.</source>
         <translation>İçe aktarılacak hiçbir şey seçilmedi.</translation>
     </message>
     <message>
-        <location filename="BoxTransfer.cpp" line="1360"/>
+        <location filename="BoxTransfer.cpp" line="1716"/>
         <source>Sandbox &apos;%1&apos; already exists. Its configuration will be overwritten. Continue?</source>
         <translation>&apos;%1&apos; korumalı alan zaten mevcut. Yapılandırmanın üzerine yazılacak. Devam edilsin mi?</translation>
     </message>
@@ -671,54 +698,70 @@ Günlüğü eklemeden göndermeyi deneyin.</translation>
 <context>
     <name>CBoxTypePage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="332"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="389"/>
         <source>Create new Sandbox</source>
         <translation>Yeni Korumalı Alan Oluştur</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="344"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="401"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. </source>
         <translation>Korumalı alan, ana sisteminizi korumalı alan içinde çalışan işlemlerden yalıtır ve onların diğer programlarda ve bilgisayarınızdaki verilerde kalıcı değişiklikler yapmasını engeller. </translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="347"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="404"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. The level of isolation impacts your security as well as the compatibility with applications, hence there will be a different level of isolation depending on the selected Box Type. Sandboxie can also protect your personal data from being accessed by processes running under its supervision.</source>
         <translation>Korumalı alan, ana sisteminizi korumalı alan içinde çalışan işlemlerden yalıtır ve onların diğer programlarda ve bilgisayarınızdaki verilerde kalıcı değişiklikler yapmasını engeller. Yalıtım düzeyi, güvenliği ve uygulama uyumluluğunu etkiler, dolayısıyla seçilmiş &apos;Alan Türüne&apos; bağlı olarak farklı bir yalıtım düzeyi sağlayacaktır. Sandboxie ayrıca kişisel verilerinize, kendi gözetimi altında çalışan işlemler tarafından erişilmesine karşı da koruyabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="371"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="440"/>
         <source>Alias:</source>
         <translation>Takma ad:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="358"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="426"/>
         <source>Enter box name:</source>
         <translatorcomment>&apos;Sandbox&apos; için &apos;Korumalı Alan&apos; kullanıldığından dolayı &apos;Box&apos; için de &apos;Alan&apos; kullanıldı.</translatorcomment>
         <translation>Alan adı girin:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="366"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="569"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="413"/>
+        <source>A box is a Wine prefix: a Windows installation of its own for the programs you put into it. The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="435"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
         <source>Use a random GUID as sandbox name</source>
         <translation>Korumalı alan adı olarak rastgele bir GUID kullan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="367"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="436"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
         <translation>Yeni bir GUID oluşturun. GUID olmayan bir ad takma ad alanına kopyalanabilir. Önceki adı geri yüklemek için seçimi kaldırın; takma ad değişiklikleri korunur.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="400"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="478"/>
         <source>Select box type:</source>
         <translation>Alan türü seçin:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="440"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="530"/>
+        <source>Open Box (a Wine prefix, no isolation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="531"/>
+        <source>A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. 
+This is what other prefix managers make. It needs no certificate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="535"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Veri Korumalı&lt;/a&gt; &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Güçlendirilmiş&lt;/a&gt; Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="441"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="536"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes. 
 It strictly limits access to user data, allowing processes within this box to only access C:\Windows and C:\Program Files directories. 
 The entire user profile remains hidden, ensuring maximum security.</source>
@@ -727,58 +770,58 @@ Kullanıcı verilerine erişimi katı bir biçimde sınırlandırarak bu alandak
 Kullanıcı profilinin tamamı gizlenerek en yüksek derecede güvenlik sağlanır.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="444"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="539"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox</source>
         <translation>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Güvenliği Güçlendirilmiş&lt;/a&gt; Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="445"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="540"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes.</source>
         <translation>Bu alan türü, korumalı alan işlemlerinin maruz kalabileceği saldırı yüzeyini önemli ölçüde azaltarak en yüksek derecede koruma sağlar.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="446"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="541"/>
         <source>Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Veri Korumalı&lt;/a&gt; Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="447"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="542"/>
         <source>In this box type, sandboxed processes are prevented from accessing any personal user files or data. The focus is on protecting user data, and as such, 
 only C:\Windows and C:\Program Files directories are accessible to processes running within this sandbox. This ensures that personal files remain secure.</source>
         <translation>Bu alan türü, korumalı alan işlemlerinin herhangi bir kişisel kullanıcı dosyasına veya verisine erişimi engeller. Odak noktası ise kullanıcı verilerinin korunmasıdır.
 Bu nedenle bu korumalı alanda çalışan işlemler yalnızca C:\Windows ve C:\Program Files dizinlerine erişebilir. Bu kısıtlama, kişisel dosyaların güvende kalmasını sağlar.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="449"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="544"/>
         <source>Standard Sandbox</source>
         <translation>Standart Korumalı Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="450"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="545"/>
         <source>This box type offers the default behavior of Sandboxie classic. It provides users with a familiar and reliable sandboxing scheme. 
 Applications can be run within this sandbox, ensuring they operate within a controlled and isolated space.</source>
         <translation>Bu alan türü, Sandboxie Classic&apos;in varsayılan davranışını sunar. Kullanıcıların alıştığı ve güvenilir bir korumalı alan şeması sunar. Uygulamalar bu korumalı alanda çalıştırılarak denetimli ve yalıtılmış bir alanda çalışmaları sağlanır.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="452"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="547"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Veri Korumalı&lt;/a&gt; &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Uygulama Bölmesi&lt;/a&gt; Alanı</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="453"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="456"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="548"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="551"/>
         <source>This box type prioritizes compatibility while still providing a good level of isolation. It is designed for running trusted applications within separate compartments. 
 While the level of isolation is reduced compared to other box types, it offers improved compatibility with a wide range of applications, ensuring smooth operation within the sandboxed environment.</source>
         <translation>Bu alan türü, uyumluluğa öncelik verirken iyi düzeyde yalıtım sağlar. Güvenilir uygulamaları ayrı bölmelerde çalıştırmak için tasarlanmıştır.
 Diğer alan türlerine göre yalıtım düzeyi azalırken, çok çeşitli uygulamalarla uyumluluğu arttırır ve böylece korumalı alanda sorunsuz çalışmalarını sağlar.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="455"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="550"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box</source>
         <translation>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Uygulama Bölmesi&lt;/a&gt; Alanı</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="465"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="560"/>
         <source>In this box type the sandbox uses an encrypted disk image as its root folder. This provides an additional layer of privacy and security. 
 Access to the virtual disk when mounted is restricted to programs running within the sandbox. Sandboxie prevents other processes on the host system from accessing the sandboxed processes. 
 This ensures the utmost level of privacy and data protection within the confidential sandbox environment.</source>
@@ -787,77 +830,77 @@ Korumalı alan sisteme bağlandığında onun sanal diskine erişebilecek progra
 Bu şekilde gizli korumalı alan ortamında en yüksek düzeyde gizlilik ve veri koruması sağlanmış olur.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="487"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="586"/>
         <source>Hardened Sandbox with Data Protection</source>
         <translation>Veri Korumalı Güçlendirilmiş Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="488"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="587"/>
         <source>Security Hardened Sandbox</source>
         <translation>Güvenliği Güçlendirilmiş Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="489"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="588"/>
         <source>Sandbox with Data Protection</source>
         <translation>Veri Korumalı Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="490"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="589"/>
         <source>Standard Isolation Sandbox (Default)</source>
         <translation>Standart Yalıtımlı Korumalı Alan (Varsayılan)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="492"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="591"/>
         <source>Application Compartment with Data Protection</source>
         <translation>Veri Korumalı Uygulama Bölmesi</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="493"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="592"/>
         <source>Application Compartment Box</source>
         <translation>Uygulama Bölmesi</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="494"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="593"/>
         <source>Confidential Encrypted Box</source>
         <translation>Gizli Şifreli Alan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="569"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
         <source>Generate a new GUID</source>
         <translation>Yeni bir GUID oluştur</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="577"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
         <source>Replace alias?</source>
         <translation>Takma ad değiştirilsin mi?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="578"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="681"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
         <translation>Takma ad alanı boş değil. Geçerli korumalı alan adıyla değiştirilsin mi?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="648"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="753"/>
         <source>To use encrypted boxes you need to install the ImDisk driver, do you want to download and install it?</source>
         <translation>Şifreli alanları kullanmak için ImDisk sürücüsünü yüklemeniz gerekir. Şimdi indirip yüklemek ister misiniz?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="512"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="611"/>
         <source>Remove after use</source>
         <translation>Kullanıldıktan sonra kaldır</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="464"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="559"/>
         <source>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Encrypt&lt;/a&gt; Box content and set &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Confidential&lt;/a&gt;</source>
         <translation>Alan içeriğini &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Şifrele&lt;/a&gt; ve &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Gizle&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="513"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="612"/>
         <source>After the last process in the box terminates, all data in the box will be deleted and the box itself will be removed.</source>
         <translation>Alandaki son işlem sona erdikten sonra alandaki tüm verilerle birlikte alanın kendisi de kaldırılacaktır.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="518"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="617"/>
         <source>Configure advanced options</source>
         <translation>Gelişmiş seçenekleri yapılandır</translation>
     </message>
@@ -865,62 +908,62 @@ Bu şekilde gizli korumalı alan ortamında en yüksek düzeyde gizlilik ve veri
 <context>
     <name>CBrowserOptionsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="847"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="849"/>
         <source>Create Web Browser Template</source>
         <translation>Web Tarayıcı Şablonu Oluşturun</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="848"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="850"/>
         <source>Configure web browser template options.</source>
         <translation>Web tarayıcı şablonu seçeneklerini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="858"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="860"/>
         <source>Force the Web Browser to run in this sandbox</source>
         <translation>Web Tarayıcısını bu korumalı alanda çalışmaya zorlansın</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="862"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="864"/>
         <source>Allow direct access to the entire Web Browser profile folder</source>
         <translation>Web Tarayıcısının profil klasörünün tamamına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="866"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="868"/>
         <source>Allow direct access to Web Browser&apos;s phishing database</source>
         <translation>Web Tarayıcısının kimlik avı veritabanına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="870"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="872"/>
         <source>Allow direct access to Web Browser&apos;s session management</source>
         <translation>Web Tarayıcısının oturum yönetimine doğrudan erişime izn verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="874"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="876"/>
         <source>Allow direct access to Web Browser&apos;s sync data</source>
         <translation>Web Tarayıcısının eşitleme verilerine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="878"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
         <source>Allow direct access to Web Browser&apos;s preferences</source>
         <translation>Web Tarayıcısının tercihlerine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="882"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="884"/>
         <source>Allow direct access to Web Browser&apos;s passwords</source>
         <translation>Web Tarayıcısının parolalarına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="886"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="888"/>
         <source>Allow direct access to Web Browser&apos;s cookies</source>
         <translation>Web Tarayıcısının tanımlama bilgilerine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="890"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="892"/>
         <source>Allow direct access to Web Browser&apos;s bookmarks</source>
         <translation>Web Tarayıcısının yer imlerine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="894"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="896"/>
         <source>Allow direct access to Web Browser&apos;s bookmark and history database</source>
         <translation>Web Tarayıcısının yer imi ve geçmiş veritabanına doğrudan erişim izni verilsin</translation>
     </message>
@@ -928,47 +971,47 @@ Bu şekilde gizli korumalı alan ortamında en yüksek düzeyde gizlilik ve veri
 <context>
     <name>CBrowserPathsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="520"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
         <source>Create Web Browser Template</source>
         <translation>Web Tarayıcı Şablonu Oluşturun</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="521"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="523"/>
         <source>Configure your Web Browser&apos;s profile directories.</source>
         <translation>Web Tarayıcılarınızın profil dizinlerini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="529"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="531"/>
         <source>User profile(s) directory:</source>
         <translation>Kullanıcı profil(ler)i dizini:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="531"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="533"/>
         <source>Show also imperfect matches</source>
         <translation>Eksik eşleşmeleri de göster</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="537"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="539"/>
         <source>Browser Executable (*.exe)</source>
         <translation>Yürütülebilir Tarayıcı Dosyası (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="554"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="556"/>
         <source>Continue without browser profile</source>
         <translation>Tarayıcı profili olmadan devam et</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="715"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="717"/>
         <source>Configure your Gecko based Browsers profile directories.</source>
         <translation>Gecko tabanlı Tarayıcıların profil dizinlerini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="719"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="721"/>
         <source>Configure your Chromium based Browsers profile directories.</source>
         <translation>Chromium tabanlı Tarayıcıların profil dizinlerini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="799"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="801"/>
         <source>No suitable folders have been found.
 Note: you need to run the browser unsandboxed for them to get created.
 Please browse to the correct user profile directory.</source>
@@ -977,22 +1020,22 @@ Not: Oluşturulmaları için tarayıcıyı korumalı alanda dışında çalışt
 Lütfen doğru kullanıcı profili dizinine göz atın.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="804"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="806"/>
         <source>Please choose the correct user profile directory, if it is not listed you may need to browse to it.</source>
         <translation>Lütfen doğru kullanıcı profili dizinini seçin, listelenmemişse ona göz atmanız gerekebilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="810"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="812"/>
         <source>Please ensure the selected directory is correct, the wizard is not confident in all the presented options.</source>
         <translation>Lütfen seçilen dizinin doğruluğundan emin olunuz, sihirbaza sunulan seçenekler yeterli değil.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="813"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="815"/>
         <source>Please ensure the selected directory is correct.</source>
         <translation>Lütfen seçilen dizinin doğruluğundan emin olunuz.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="818"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="820"/>
         <source>This path does not look like a valid profile directory.</source>
         <translation>Bu yol geçerli bir profil dizini gibi görünmüyor.</translation>
     </message>
@@ -1000,47 +1043,47 @@ Lütfen doğru kullanıcı profili dizinine göz atın.</translation>
 <context>
     <name>CBrowserTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="328"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
         <source>Create Web Browser Template</source>
         <translation>Web Tarayıcı Şablonu Oluşturun</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="329"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="331"/>
         <source>Select your Web Browsers main executable, this will allow Sandboxie to identify the browser.</source>
         <translation>Web Tarayıcınızın ana yürütülebilir dosyasını seçin, bu, Sandboxie&apos;nin tarayıcıyı tanımlamasını sağlayacaktır.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="339"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="341"/>
         <source>Enter browser name:</source>
         <translation>Tarayıcı adını girin:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="350"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="352"/>
         <source>Main executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</source>
         <translation>Ana yürütülebilir dosya (ör. firefox.exe, chrome.exe, msedge.exe, vb...):</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="354"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="356"/>
         <source>Browser executable (*.exe)</source>
         <translation>Yürütülebilir tarayıcı dosyası (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="454"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="456"/>
         <source>The browser appears to be Gecko based, like Mozilla Firefox and its derivatives.</source>
         <translation>Tarayıcı, Mozilla Firefox ve türevleri gibi Gecko tabanlı görünüyor.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="457"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="459"/>
         <source>The browser appears to be Chromium based, like Microsoft Edge or Google Chrome and its derivatives.</source>
         <translation>Tarayıcı, Microsoft Edge veya Google Chrome ve türevleri gibi Chromium tabanlı görünüyor.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="460"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="462"/>
         <source>Browser could not be recognized, template cannot be created.</source>
         <translation>Tarayıcı tanınamadı, şablon oluşturulamıyor.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="507"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="509"/>
         <source>This browser name is already in use, please choose an other one.</source>
         <translation>Bu tarayıcı adı zaten kullanımda, lütfen başka bir ad seçin.</translation>
     </message>
@@ -1048,59 +1091,59 @@ Lütfen doğru kullanıcı profili dizinine göz atın.</translation>
 <context>
     <name>CCertificatePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="248"/>
+        <location filename="Wizards/SetupWizard.cpp" line="352"/>
         <source>Install your &lt;b&gt;Sandboxie-Plus&lt;/b&gt; support certificate</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; destek sertifikanızı yükleyin</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="249"/>
+        <location filename="Wizards/SetupWizard.cpp" line="353"/>
         <source>If you have a supporter certificate, please fill it into the field below.</source>
         <translation>Destekçi sertifikanız varsa lütfen aşağıdaki alana doldurunuz.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="276"/>
+        <location filename="Wizards/SetupWizard.cpp" line="380"/>
         <source>Retrieve certificate using Serial Number:</source>
         <translation>Sertifikayı Seri Numarasını kullanarak alın:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="282"/>
+        <location filename="Wizards/SetupWizard.cpp" line="386"/>
         <source>Start evaluation without a certificate for a limited period of time.</source>
         <translation>Sınırlı bir süre için sertifika olmadan denemeye başlayın.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="291"/>
+        <location filename="Wizards/SetupWizard.cpp" line="395"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Get a free evaluation certificate&lt;/font&gt;&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Ücretsiz deneme sertifikanızı alın&lt;/font&gt;&lt;/a&gt; ve tüm premium özelliklerin %1 gün boyunca keyfini çıkarın.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="292"/>
+        <location filename="Wizards/SetupWizard.cpp" line="396"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <translation>Donanım Kimliği başına %2 kereye kadar ücretsiz %1 günlük deneme sertifikası talep edebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="317"/>
+        <location filename="Wizards/SetupWizard.cpp" line="421"/>
         <source>To use &lt;b&gt;Sandboxie-Plus&lt;/b&gt; in a business setting, an appropriate &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt; for business use is required. If you do not yet have the required certificate(s), you can get those from the &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com web shop&lt;/a&gt;.</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt;&apos;ı bir iş ortamında kullanmak için uygun bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;destek sertifikası&lt;/a&gt; iş kullanımı için gereklidir. Henüz gerekli sertifika(lara) sahip değilseniz, bunları &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com web mağazasından&lt;/a&gt; alabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="331"/>
+        <location filename="Wizards/SetupWizard.cpp" line="435"/>
         <source>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; provides additional features and box types exclusively to &lt;u&gt;project supporters&lt;/u&gt;. Boxes like the Privacy Enhanced boxes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;protect user data from illicit access&lt;/font&gt;&lt;/b&gt; by the sandboxed programs. If you are not yet a supporter, then please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to ensure further development of Sandboxie and to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt;, yalnızca &lt;u&gt;proje destekçilerine&lt;/u&gt; ek özellikler ve alan türleri sunar. Gizliliği geliştirilmiş alanlarda, &lt;b&gt;&lt;font color=&apos;red&apos;&gt;kullanıcı verileriniz korumalı alanda çalışan programların yetkisiz erişimlerine karşı daha iyi korunur.&lt;/font&gt;&lt;/b&gt; Henüz bir destekçimiz değilseniz, Sandboxie&apos;nin daha iyi geliştirilmesine katkıda bulunmak için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; alarak lütfen &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;projeyi desteklemeyi&lt;/a&gt; düşünün.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="368"/>
+        <location filename="Wizards/SetupWizard.cpp" line="472"/>
         <source>Failed to retrieve the certificate.</source>
         <translation>Sertifika alınamadı.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="369"/>
+        <location filename="Wizards/SetupWizard.cpp" line="473"/>
         <source>
 Error: %1</source>
         <translation>
 Hata: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="389"/>
+        <location filename="Wizards/SetupWizard.cpp" line="493"/>
         <source>Retrieving certificate...</source>
         <translation>Sertifika alınıyor...</translation>
     </message>
@@ -1124,7 +1167,7 @@ Hata: %1</translation>
 <context>
     <name>CCleanUpJob</name>
     <message>
-        <location filename="BoxJob.h" line="36"/>
+        <location filename="BoxJob.h" line="35"/>
         <source>Deleting Content</source>
         <translation>İçerik Silme</translation>
     </message>
@@ -1181,12 +1224,12 @@ Dize Bul:</translation>
 <context>
     <name>CCompletePage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="998"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1009"/>
         <source>Troubleshooting Completed</source>
         <translation>Sorun Giderme Tamamlandı</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1008"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1019"/>
         <source>Thank you for using the Troubleshooting Wizard for Sandboxie-Plus. We apologize for any inconvenience you experienced during the process. If you have any additional questions or need further assistance, please don&apos;t hesitate to reach out. We&apos;re here to help. Thank you for your understanding and cooperation. 
 
 You can click Finish to close this wizard.</source>
@@ -1198,49 +1241,64 @@ Bu sihirbazı kapatmak için Son&apos;a tıklayabilirsiniz.</translation>
 <context>
     <name>CCompressDialog</name>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="23"/>
+        <location filename="Windows/CompressDialog.cpp" line="25"/>
+        <source>Create a solid archive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/CompressDialog.cpp" line="27"/>
         <source>Sandboxie-Plus - Sandbox Export</source>
         <translation>Sandboxie-Plus - Korumalı Alanı Dışa Aktarma</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="27"/>
+        <location filename="Windows/CompressDialog.cpp" line="31"/>
         <source>7-Zip</source>
         <translation>7-Zip</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="28"/>
+        <location filename="Windows/CompressDialog.cpp" line="32"/>
         <source>Zip</source>
         <translation>Zip</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="30"/>
+        <location filename="Windows/CompressDialog.cpp" line="34"/>
         <source>Store</source>
         <translation>Sıkıştırmasız</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="31"/>
+        <location filename="Windows/CompressDialog.cpp" line="35"/>
         <source>Fastest</source>
         <translation>En hızlı</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="32"/>
+        <location filename="Windows/CompressDialog.cpp" line="36"/>
         <source>Fast</source>
         <translation>Hızlı</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="33"/>
+        <location filename="Windows/CompressDialog.cpp" line="37"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="34"/>
+        <location filename="Windows/CompressDialog.cpp" line="38"/>
         <source>Maximum</source>
         <translation>Yüksek</translation>
     </message>
     <message>
-        <location filename="Windows/CompressDialog.cpp" line="35"/>
+        <location filename="Windows/CompressDialog.cpp" line="39"/>
         <source>Ultra</source>
         <translation>Çok yüksek</translation>
+    </message>
+    <message>
+        <location filename="Windows/CompressDialog.cpp" line="44"/>
+        <source>Leave out Wine&apos;s own files (Wine makes them again when the box is first started)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/CompressDialog.cpp" line="45"/>
+        <source>The copies of Wine&apos;s DLLs and programs in the prefix carry Wine&apos;s mark; the programs installed in it and their files are kept. The archive is smaller, and the box gets the files of the Wine it runs with after the import.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1411,7 +1469,7 @@ Bu sihirbazı kapatmak için Son&apos;a tıklayabilirsiniz.</translation>
 <context>
     <name>CExitDialog</name>
     <message>
-        <location filename="../MiscHelpers/Common/ExitDialog.h" line="44"/>
+        <location filename="../MiscHelpers/Common/ExitDialog.h" line="55"/>
         <source>Yes (%1)</source>
         <translation>Evet (%1)</translation>
     </message>
@@ -1424,12 +1482,12 @@ Bu sihirbazı kapatmak için Son&apos;a tıklayabilirsiniz.</translation>
         <translation>Sandboxie-Plus - Korumalı Alan İçe Aktarımı</translation>
     </message>
     <message>
-        <location filename="Windows/ExtractDialog.cpp" line="39"/>
+        <location filename="Windows/ExtractDialog.cpp" line="36"/>
         <source>Select Directory</source>
         <translation>Dizin Seç</translation>
     </message>
     <message>
-        <location filename="Windows/ExtractDialog.cpp" line="61"/>
+        <location filename="Windows/ExtractDialog.cpp" line="58"/>
         <source>This name is already in use, please select an alternative box name</source>
         <translation>Bu ad zaten kullanılıyor, lütfen alan için alternatif bir ad seçin</translation>
     </message>
@@ -1437,50 +1495,85 @@ Bu sihirbazı kapatmak için Son&apos;a tıklayabilirsiniz.</translation>
 <context>
     <name>CFileBrowserWindow</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1216"/>
+        <location filename="Views/FileView.cpp" line="1598"/>
         <source>%1 - Files</source>
         <translation>%1 - Dosyalar</translation>
     </message>
 </context>
 <context>
+    <name>CFileFilterProxyModel</name>
+    <message>
+        <location filename="Views/FileView.cpp" line="224"/>
+        <source>%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="228"/>
+        <source>Deleted in this box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="231"/>
+        <source>%1 was deleted and made again by a program of this box: what it held before is hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="233"/>
+        <source>Folder (replaces the one before)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="240"/>
+        <source>Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CFileView</name>
     <message>
-        <location filename="Views/FileView.cpp" line="889"/>
+        <location filename="Views/FileView.cpp" line="1019"/>
+        <location filename="Views/FileView.cpp" line="1432"/>
         <source>Create Shortcut</source>
         <translation>Kısayol Oluştur</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="912"/>
+        <location filename="Views/FileView.cpp" line="1042"/>
+        <location filename="Views/FileView.cpp" line="1429"/>
         <source>Pin to Box Run Menu</source>
         <translation>Alanın Çalıştır Menüsüne Sabitle</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="919"/>
+        <location filename="Views/FileView.cpp" line="1049"/>
+        <location filename="Views/FileView.cpp" line="1417"/>
         <source>Recover to Any Folder</source>
         <translation>Herhangi Bir Klasöre Kurtar</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="921"/>
+        <location filename="Views/FileView.cpp" line="1051"/>
+        <location filename="Views/FileView.cpp" line="1416"/>
         <source>Recover to Same Folder</source>
         <translation>Aynı Klasöre Kurtar</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="925"/>
+        <location filename="Views/FileView.cpp" line="1055"/>
+        <location filename="Views/FileView.cpp" line="1422"/>
         <source>Run Recovery Checks</source>
         <translation>Kurtarma Denetimlerini Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1051"/>
+        <location filename="Views/FileView.cpp" line="1187"/>
+        <location filename="Views/FileView.cpp" line="1462"/>
         <source>Select Directory</source>
         <translation>Dizin Seç</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1139"/>
+        <location filename="Views/FileView.cpp" line="1275"/>
+        <location filename="Views/FileView.cpp" line="1539"/>
         <source>Delete Failed</source>
         <translation>Silme Başarısız</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1140"/>
+        <location filename="Views/FileView.cpp" line="1276"/>
         <source>The selected files could not be deleted.
 
 Error: 0x%1</source>
@@ -1489,92 +1582,174 @@ Error: 0x%1</source>
 Hata: 0x%1</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1169"/>
+        <location filename="Views/FileView.cpp" line="1305"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>%1 korumalı alanına kısayol oluştur</translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1361"/>
+        <source>Restore (Take the Deletion Back)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1361"/>
+        <source>Restore %1 Items (Take the Deletions Back)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1364"/>
+        <source>Deleted before the snapshot was taken: a snapshot is not changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1366"/>
+        <location filename="Views/FileView.cpp" line="1435"/>
+        <source>Copy Path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1373"/>
+        <source>A deletion cannot be taken back while programs of the box run. End them first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1383"/>
+        <source>These could not be restored:
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1412"/>
+        <source>Run in Box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1413"/>
+        <source>Open with the System&apos;s Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1414"/>
+        <source>Show in File Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1436"/>
+        <source>Move to Trash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1518"/>
+        <source>Files of a box cannot be deleted from here while its programs run. End them first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1522"/>
+        <source>Move &quot;%1&quot; to the trash?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1523"/>
+        <source>Move the %1 selected items to the trash?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/FileView.cpp" line="1539"/>
+        <source>The selected files could not be deleted.
+
+%1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CFilesPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="666"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="771"/>
         <source>Sandbox location and behavior</source>
         <translation>Korumalı Alan Konumu ve Davranışı</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="667"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="772"/>
         <source>On this page the sandbox location and its behavior can be customized.
 You can use %USER% to save each users sandbox to an own folder.</source>
         <translation>Bu sayfadan korumalı alan konumu ve davranışı özelleştirilebilir.
 Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER% kullanabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
         <source>Sandboxed Files</source>
         <translation>Korumalı Alan Dosyaları</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="695"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="800"/>
         <source>Select Directory</source>
         <translation>Dizin Seç</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="703"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="808"/>
         <source>Virtualization scheme</source>
         <translation>Sanallaştırma şeması</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="707"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="812"/>
         <source>Version 1</source>
         <translation>Sürüm 1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="708"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="813"/>
         <source>Version 2</source>
         <translation>Sürüm 2</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="714"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="819"/>
         <source>Separate user folders</source>
         <translation>Ayrı kullanıcı klasörleri</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="719"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="824"/>
         <source>Use volume serial numbers for drives</source>
         <translation>Sürücüler için birim seri numaraları kullanılsın</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="724"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="829"/>
         <source>Auto delete content when last process terminates</source>
         <translation>Son işlem sona erdiğinde içerik otomatik olarak silinsin</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="731"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="836"/>
         <source>Enable Immediate Recovery of files from recovery locations</source>
         <translation>Kurtarma konumlarındaki dosyalar için Anında Kurtarma etkinleştirilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="775"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="845"/>
+        <source>Where the box&apos;s Wine prefix is kept, and whether what its programs write is deleted when they end.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="903"/>
         <source>A sandbox cannot be located at the root of a partition, please select a folder.</source>
         <translation>Korumalı alan bir disk bölümünün kök dizininde bulunamaz, lütfen bir alt klasör seçin.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="779"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
         <source>A sandbox cannot be located on a network share, please select a local folder.</source>
         <translation>Korumalı alan bir ağ paylaşımında bulunamaz, lütfen yerel bir klasör seçin.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="783"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="889"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
         <source>The selected box location is not a valid path.</source>
         <translation>Seçilen alan konumu geçerli bir yol değildir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="788"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="894"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="916"/>
         <source>The selected box location exists and is not empty, it is recommended to pick a new or empty folder. Are you sure you want to use an existing folder?</source>
         <translation>Seçilen alan konumu zaten mevcut ve boş değil, yeni veya boş bir klasör seçmeniz önerilir. Mevcut klasörü kullanmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="793"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="921"/>
         <source>The selected box location is not placed on a currently available drive.</source>
         <translation>Seçilen alan konumu şu anda kullanılabilir bir sürücüde bulunmuyor.</translation>
     </message>
@@ -1600,12 +1775,12 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CFinishPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="763"/>
+        <location filename="Wizards/SetupWizard.cpp" line="880"/>
         <source>Complete your configuration</source>
         <translation>Yapılandırmanızı tamamlayın</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="773"/>
+        <location filename="Wizards/SetupWizard.cpp" line="890"/>
         <source>Almost complete, click Finish to apply all selected options and conclude the wizard.</source>
         <translation>Neredeyse tamamlandı, tüm seçimleri uygulamak ve sihirbazı tamamlamak için Bitir&apos;e tıklayın.</translation>
     </message>
@@ -1613,52 +1788,52 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CFinishTemplatePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="939"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
         <source>Create Web Browser Template</source>
         <translation>Web Tarayıcı Şablonu Oluşturun</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="950"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="952"/>
         <source>Almost complete, click Finish to create a new  Web Browser Template and conclude the wizard.</source>
         <translation>Neredeyse tamamlandı, yeni bir Web Tarayıcı Şablonu oluşturmak ve sihirbazı sonlandırmak için Bitiş&apos;e tıklayın.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="968"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="970"/>
         <source>Browser name: %1
 </source>
         <translation>Tarayıcı adı: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="972"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="974"/>
         <source>Browser Type: Gecko (Mozilla Firefox)
 </source>
         <translation>Tarayıcı türü: Gecko (Mozilla Firefox)
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="973"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="975"/>
         <source>Browser Type: Chromium (Google Chrome)
 </source>
         <translation>Tarayıcı türü: Chromium (Google Chrome)
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="975"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="977"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="976"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="978"/>
         <source>Browser executable path: %1
 </source>
         <translation>Tarayıcı yürütülebilir dosya yolu: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="986"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="988"/>
         <source>Browser profile path: %1
 </source>
         <translation>Tarayıcı profili yolu: %1
@@ -1668,9 +1843,9 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CGetFileJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="250"/>
-        <location filename="OnlineUpdater.cpp" line="269"/>
-        <location filename="OnlineUpdater.cpp" line="304"/>
+        <location filename="OnlineUpdater.cpp" line="266"/>
+        <location filename="OnlineUpdater.cpp" line="285"/>
+        <location filename="OnlineUpdater.cpp" line="320"/>
         <source>Failed to download file from: %1</source>
         <translation>Şu kaynaktan dosya indirilemedi: %1</translation>
     </message>
@@ -1678,7 +1853,7 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CGetUpdatesJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="163"/>
+        <location filename="OnlineUpdater.cpp" line="178"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -1686,17 +1861,17 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CGroupPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="360"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="367"/>
         <source>Select issue from group</source>
         <translation>Gruptan sorunu seçin</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="369"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="376"/>
         <source>Please specify the exact issue:</source>
         <translation>Lütfen sorunu tam olarak belirtin:</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="422"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="429"/>
         <source>Another issue</source>
         <translation>Başka bir sorun</translation>
     </message>
@@ -1764,12 +1939,12 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
         <translation>Geçersiz uç nokta &apos;%1&apos;: %2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="196"/>
+        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="213"/>
         <source>Failed to listen on local socket %1: %2</source>
         <translation>Yerel soket %1 dinlenemedi: %2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="325"/>
+        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="342"/>
         <source>received new request, before the previous response was completely sent</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1843,72 +2018,72 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CIniHighlighter</name>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1135"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1123"/>
         <source>Validate (Failed)</source>
         <translation>Doğrula (Başarısız)</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1522"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1496"/>
         <source>Added in version</source>
         <translation>Eklendiği sürüm</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1523"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2868"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1497"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2842"/>
         <source>Removed in version</source>
         <translation>Kaldırıldığı sürüm</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1524"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1498"/>
         <source>Re-added in version</source>
         <translation>Yeniden eklendiği sürüm</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1525"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2867"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1499"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2841"/>
         <source>Renamed in version</source>
         <translation>Adının değiştirildiği sürüm</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1526"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2869"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1500"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2843"/>
         <source>Superseded by</source>
         <translation>Yerini alan</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2158"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2132"/>
         <source>Category</source>
         <translation>Kategori</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2159"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2133"/>
         <source>Context</source>
         <translation>Bağlam</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2160"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2134"/>
         <source>Requirements</source>
         <translation>Gereksinimler</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2370"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2894"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2344"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2868"/>
         <source>Syntax</source>
         <translation>Söz dizimi</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2371"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2889"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2345"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2863"/>
         <source>Description</source>
         <translation>Açıklama</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2680"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2654"/>
         <source>Line %1: Semicolons (;) are not supported as comment markers. Use # instead.</source>
         <translation>Satır %1: Noktalı virgül (;) yorum işareti olarak desteklenmez. Bunun yerine # kullanın.</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2909"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2883"/>
         <source>Attention</source>
         <translation>Dikkat</translation>
     </message>
@@ -1916,32 +2091,52 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CIntroPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="167"/>
+        <location filename="Wizards/SetupWizard.cpp" line="188"/>
         <source>Introduction</source>
         <translation>Giriş</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="174"/>
+        <location filename="Wizards/SetupWizard.cpp" line="200"/>
+        <source>Welcome to &lt;b&gt;Wineboxie&lt;/b&gt;, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="205"/>
+        <source>&lt;b&gt;Note:&lt;/b&gt; Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. A plain prefix - an &lt;b&gt;open box&lt;/b&gt; - only keeps programs apart from each other.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="210"/>
+        <source>For programs you trust less, Wineboxie offers &lt;b&gt;box types with isolation&lt;/b&gt;: no changes to your files, an empty home folder, no network or only what firewall rules allow.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="215"/>
+        <source>You can start this wizard again from Winebox → Maintenance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="220"/>
         <source>Welcome to the Setup Wizard. This wizard will help you to configure your copy of &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. You can start this wizard at any time from the Sandbox-&gt;Maintenance menu if you do not wish to complete it now.</source>
         <translation>Kurulum Sihirbazına hoş geldiniz. Bu sihirbaz, &lt;b&gt;Sandboxie-Plus&lt;/b&gt; kopyanızı yapılandırmanıza yardımcı olacaktır. Bu sihirbazı, şimdi tamamlamak istemiyorsanız, Korumalı Alan-&gt;Bakım menüsünden istediğiniz zaman başlatabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="183"/>
+        <location filename="Wizards/SetupWizard.cpp" line="229"/>
         <source>Select how you would like to use Sandboxie-Plus</source>
         <translation>Sandboxie-Plus&apos;ı nasıl kullanmak istediğinizi seçin</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="186"/>
+        <location filename="Wizards/SetupWizard.cpp" line="232"/>
         <source>&amp;Personally, for private non-commercial use</source>
         <translation>&amp;Kişisel olarak, ticari olmayan özel kullanım için</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="191"/>
+        <location filename="Wizards/SetupWizard.cpp" line="237"/>
         <source>&amp;Commercially, for business or enterprise use</source>
         <translation>&amp;Ticari olarak, ticari veya kurumsal kullanım için</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="196"/>
+        <location filename="Wizards/SetupWizard.cpp" line="242"/>
         <source>Note: this option is persistent</source>
         <translation>Not: Bu seçenek kalıcıdır</translation>
     </message>
@@ -1949,85 +2144,95 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CIsolationPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="809"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="937"/>
         <source>Sandbox Isolation options</source>
         <translation>Korumalı Alan Yalıtımı Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="810"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="938"/>
         <source>On this page sandbox isolation options can be configured.</source>
         <translation>Bu sayfada korumalı alan yalıtım seçenekleri yapılandırılabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="815"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="943"/>
         <source>Network Access</source>
         <translation>Ağ Erişimi</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="823"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="952"/>
         <source>Allow network/internet access</source>
         <translation>Ağ/internet erişimine izin ver</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="824"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
+        <source>Block network/internet access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="956"/>
         <source>Block network/internet by denying access to Network devices</source>
         <translation>Ağ cihazlarına erişimi reddederek ağı/interneti engelle</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="826"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="958"/>
         <source>Block network/internet using Windows Filtering Platform</source>
         <translation>Windows Filtreleme Platformunu kullanarak ağı/interneti engelle</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="832"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="965"/>
         <source>Allow access to network files and folders</source>
         <translation>Ağ dosyalarına ve klasörlerine erişime izin verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="833"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="860"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="966"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
         <source>This option is not recommended for Hardened boxes</source>
         <translation>Güçlendirilmiş alanlar için bu seçenek önerilmez</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="838"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="971"/>
         <source>Prompt user whether to allow an exemption from the blockade</source>
         <translation>Ağ engellemesinden muafiyete izin verilip verilmeyeceği sorulsun</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="844"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="977"/>
         <source>Admin Options</source>
         <translation>Yönetici Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="848"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="981"/>
         <source>Drop rights from Administrators and Power Users groups</source>
         <translation>Yöneticiler ve Yetkili Kullanıcılar grup hakları bırakılsın</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="854"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="987"/>
         <source>Make applications think they are running elevated</source>
         <translation>Uygulamaların yetkilendirilmiş çalıştıklarını düşünmeleri sağlansın</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="859"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="992"/>
         <source>Allow MSIServer to run with a sandboxed system token</source>
         <translation>MSIServer&apos;in korumalı alan sistem belirteci ile çalışmasına izin verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="866"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="999"/>
         <source>Box Options</source>
         <translation>Alan Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="870"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1003"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Anonim kullanıcı yerine Sandboxie oturum açma belirteci kullanılsın</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="871"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1004"/>
         <source>Using a custom Sandboxie Token allows to isolate individual sandboxes from each other better, and it shows in the user column of task managers the name of the box a process belongs to. Some 3rd party security solutions may however have problems with custom tokens.</source>
         <translation>Özel bir Sandboxie belirteci kullanmak korumalı alanların daha iyi yalıtılmasını sağlar ve görev yöneticilerinin kullanıcı sütununda bir işlemin hangi alana ait olduğunu gösterir. Ancak bazı 3. parti güvenlik çözümleri özel belirteçlerle sorun yaşayabilir.</translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1014"/>
+        <source>Rules for single addresses, ports and host names are in the box&apos;s options, under Network Options, once it is created.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2074,17 +2279,17 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CListPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="483"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="490"/>
         <source>Select issue from full list</source>
         <translation>Tam listeden sorunu seçin</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="497"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="504"/>
         <source>Search filter</source>
         <translation>Arama filtresi</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="555"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="562"/>
         <source>None of the above</source>
         <translation>Yukarıdakilerin hiçbiri</translation>
     </message>
@@ -2092,12 +2297,12 @@ Her kullanıcının korumalı alanını kendi klasörüne kaydetmek için %USER%
 <context>
     <name>CMcpConnectDialog</name>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="17"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="18"/>
         <source>Connect an AI Agent</source>
         <translation>Bir Yapay Zeka Aracısı Bağla</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="22"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="23"/>
         <source>An AI agent can read your sandbox configuration, the bundled documentation and diagnostic data, and help you work out why something does not run in a sandbox.
 
 It is off until you turn it on, it is not reachable from inside a sandbox, and it has to be authorised with a code shown on your screen before it can do anything.</source>
@@ -2106,76 +2311,76 @@ It is off until you turn it on, it is not reachable from inside a sandbox, and i
 Siz açana kadar kapalıdır, korumalı alanın içinden erişilemez ve herhangi bir işlem yapabilmesi için önce ekranınızda gösterilen bir kodla yetkilendirilmesi gerekir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="34"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="35"/>
         <source>Which client do you want to use?</source>
         <translation>Hangi istemciyi kullanmak istiyorsunuz?</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="50"/>
-        <location filename="Mcp/McpConnectDialog.cpp" line="144"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="51"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="146"/>
         <source>Configure It For Me</source>
         <translation>Benim İçin Yapılandır</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="51"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="52"/>
         <source>Start It For Me</source>
         <translation>Benim İçin Başlat</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="52"/>
-        <location filename="Mcp/McpConnectDialog.cpp" line="219"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="53"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="221"/>
         <source>Copy</source>
         <translation>Kopyala</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="91"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="92"/>
         <source>   (found, already configured)</source>
         <translation>   (bulundu, zaten yapılandırılmış)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="93"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="94"/>
         <source>   (found)</source>
         <translation>   (bulundu)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="95"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="96"/>
         <source>   (not found)</source>
         <translation>   (bulunamadı)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="102"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="103"/>
         <source>Turn Off</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="102"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="103"/>
         <source>Turn On</source>
         <translation>Aç</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="106"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="107"/>
         <source>The connection is ON. A client can connect now.</source>
         <translation>Bağlantı AÇIK. Bir istemci şimdi bağlanabilir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="107"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="108"/>
         <source>The connection is OFF. Turn it on here, or let the client ask for it - Sandboxie-Plus will offer when something tries to connect.</source>
         <translation>Bağlantı KAPALI. Buradan açın veya istemcinin talep etmesini bekleyin - bir şey bağlanmaya çalıştığında Sandboxie-Plus bunu önerecektir.</translation>
     </message>
     <message numerus="yes">
-        <location filename="Mcp/McpConnectDialog.cpp" line="112"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="113"/>
         <source>Forget %1 Remembered Program(s)</source>
         <translation>
             <numerusform>Hatırlanan %1 Programı Unut</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="115"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="116"/>
         <source>SbieMcp.exe was not found next to SandMan, so this installation cannot accept agent connections.</source>
         <translation>SbieMcp.exe, SandMan&apos;in yanında bulunamadı; bu nedenle bu kurulum aracı bağlantılarını kabul edemez.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="138"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="140"/>
         <source>Configuration file:
 %1
 
@@ -2186,12 +2391,12 @@ Your other servers are kept; only the Sandboxie entry is added or updated, and t
 Diğer sunucularınız korunur; yalnızca Sandboxie girdisi eklenir veya güncellenir ve önce dosyanın yedeği alınır.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="144"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="146"/>
         <source>Update It For Me</source>
         <translation>Benim İçin Güncelle</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="149"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="151"/>
         <source>%1
 
 Or let Sandboxie-Plus start it for you, in a folder of its own:
@@ -2206,12 +2411,12 @@ Veya Sandboxie-Plus&apos;ın sizin için kendi klasöründe başlatmasına izin 
 Buraya yazılan yapılandırma yalnızca o oturuma uygulanır; onunla yaptığınız diğer işlemleri etkilemez.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="180"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="182"/>
         <source>%1 is configured. Restart it if it is running, so it picks up the change.</source>
         <translation>%1 yapılandırıldı. Değişikliğin uygulanması için çalışıyorsa yeniden başlatın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="182"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="184"/>
         <source>
 
 The previous configuration was kept as:
@@ -2222,22 +2427,22 @@ The previous configuration was kept as:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="185"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="187"/>
         <source>MCP: wrote the agent configuration for %1</source>
         <translation>MCP: %1 için aracı yapılandırması yazıldı</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="207"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="209"/>
         <source>MCP: started %1 in %2</source>
         <translation>MCP: %1, %2 içinde başlatıldı</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="218"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="220"/>
         <source>Copied</source>
         <translation>Kopyalandı</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="232"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="234"/>
         <source>Forget these programs? Each will have to be authorised with a code again.
 
 %1</source>
@@ -2246,7 +2451,7 @@ The previous configuration was kept as:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpConnectDialog.cpp" line="238"/>
+        <location filename="Mcp/McpConnectDialog.cpp" line="240"/>
         <source>MCP: the remembered agent programs were forgotten</source>
         <translation>MCP: hatırlanan aracı programları unutuldu</translation>
     </message>
@@ -2504,82 +2709,88 @@ Uyarı: Bunlardan en az biri Sandboxie&apos;nin tanıdığı bir ayar değil. Bi
         <translation>bağlanan işlem tanımlanamadı</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="283"/>
+        <location filename="Mcp/McpServer.cpp" line="289"/>
+        <source>process %1 runs isolated from this system, as the programs of a box do</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpServer.cpp" line="301"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
         <translation>%1 işlemi, &apos;%2&apos; alanında korumalı olarak çalışıyor</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="288"/>
+        <location filename="Mcp/McpServer.cpp" line="285"/>
+        <location filename="Mcp/McpServer.cpp" line="306"/>
         <source>box membership of process %1 could not be established</source>
         <translation>%1 işleminin hangi alana ait olduğu belirlenemedi</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="297"/>
+        <location filename="Mcp/McpServer.cpp" line="315"/>
         <source>refused an MCP connection: %1</source>
         <translation>bir MCP bağlantısı reddedildi: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="299"/>
+        <location filename="Mcp/McpServer.cpp" line="317"/>
         <source>Refused: %1</source>
         <translation>Reddedildi: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="307"/>
+        <location filename="Mcp/McpServer.cpp" line="325"/>
         <source>refused an MCP connection from origin &apos;%1&apos;</source>
         <translation>&apos;%1&apos; kaynağından gelen bir MCP bağlantısı reddedildi</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="308"/>
+        <location filename="Mcp/McpServer.cpp" line="326"/>
         <source>Origin not allowed</source>
         <translation>Kaynağa izin verilmiyor</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="315"/>
+        <location filename="Mcp/McpServer.cpp" line="333"/>
         <source>The MCP endpoint accepts POST only</source>
         <translation>MCP uç noktası yalnızca POST kabul eder</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="344"/>
+        <location filename="Mcp/McpServer.cpp" line="362"/>
         <source>rejected an MCP message: %1</source>
         <translation>bir MCP iletisi reddedildi: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="414"/>
+        <location filename="Mcp/McpServer.cpp" line="432"/>
         <source>authorised without a code, because asking for one is turned off</source>
         <translation>kod isteme kapalı olduğundan kod olmadan yetkilendirildi</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="448"/>
+        <location filename="Mcp/McpServer.cpp" line="466"/>
         <source>asked for %1</source>
         <translation>%1 istendi</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="467"/>
+        <location filename="Mcp/McpServer.cpp" line="485"/>
         <source>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</source>
         <translation>Raporunuz artık güncel değil - bu, raporda yer almıyor. Kullanıcıya sunulan raporun gerçekten yaptıklarınızı açıklaması için report_compose aracını yeniden çağırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="469"/>
+        <location filename="Mcp/McpServer.cpp" line="487"/>
         <source>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</source>
         <translation>Bu makinede bir şeyi değiştirdiniz ve henüz hiçbir rapor yazılmadı. Şu ana kadar bildiklerinizle report_compose aracını şimdi çağırın - belirti ve elediğiniz olasılıklar bile kayda değerdir - ve yeni şeyler öğrendikçe yeniden çağırın. Kullanıcıya en son hazırladığınız rapor sunulur ve kullanıcı aracı penceresini her an kapatabilir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="492"/>
+        <location filename="Mcp/McpServer.cpp" line="510"/>
         <source>Method not found: %1</source>
         <translation>Yöntem bulunamadı: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="530"/>
+        <location filename="Mcp/McpServer.cpp" line="548"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="538"/>
+        <location filename="Mcp/McpServer.cpp" line="556"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="547"/>
+        <location filename="Mcp/McpServer.cpp" line="565"/>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
 You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
@@ -2720,67 +2931,67 @@ Raporu siz göndermezsiniz - bu kullanıcıya aittir ve bunun için bir aracın�
 Yalnızca vardığınız sonucu değil, elediğiniz olasılıkları da doldurun. Bir nedeni tanımlanabilir kılan, ne olmadığıdır ve bir raporu başka birinin makinesindeki aynı arızayı tanıyabilecek bir kayda dönüştüren alan budur.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="795"/>
+        <location filename="Mcp/McpServer.cpp" line="813"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
         <translation>Bu işlem yetkilendirme gerektirir: belgeleri değil, bu makineyi okur. pair aracını çağırın, Sandboxie-Plus&apos;ın kullanıcıya gösterdiği kodu okuyun ve gönderin. Belge ve şema araçları bu olmadan da çalışır.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="814"/>
+        <location filename="Mcp/McpServer.cpp" line="832"/>
         <source>Unknown tool: %1</source>
         <translation>Bilinmeyen araç: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="824"/>
+        <location filename="Mcp/McpServer.cpp" line="842"/>
         <source>This connection is already authorised.</source>
         <translation>Bu bağlantı zaten yetkilendirilmiş.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="832"/>
+        <location filename="Mcp/McpServer.cpp" line="850"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
         <translation>Sandboxie-Plus şimdi altı haneli bir kod gösteriyor. Kullanıcıdan kodu size okumasını isteyin, ardından pair aracını bu kodla yeniden çağırın. Kod beş dakika geçerlidir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="842"/>
+        <location filename="Mcp/McpServer.cpp" line="860"/>
         <source>an agent was authorised: %1 (process %2)</source>
         <translation>bir aracı yetkilendirildi: %1 (işlem %2)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="843"/>
+        <location filename="Mcp/McpServer.cpp" line="861"/>
         <source>unidentified client</source>
         <translation>tanımlanamayan istemci</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="850"/>
+        <location filename="Mcp/McpServer.cpp" line="868"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
         <translation>Yetkilendirildi. Reddedenler dahil, gördüğünüz bütün araçlar artık yanıt verecek. Değişiklikler için yine de kullanıcının her birini ayrı ayrı onaylaması gerekir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="855"/>
+        <location filename="Mcp/McpServer.cpp" line="873"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
         <translation>Henüz kod istenmedi. Önce pair aracını bağımsız değişken olmadan çağırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="859"/>
+        <location filename="Mcp/McpServer.cpp" line="877"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
         <translation>Bu kodun süresi doldu. Yeni bir kod istemek için pair aracını bağımsız değişken olmadan çağırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="863"/>
+        <location filename="Mcp/McpServer.cpp" line="881"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
         <translation>Çok fazla yanlış deneme yapıldı; kod geçersiz kılındı. Yeni bir kod istemek için pair aracını bağımsız değişken olmadan çağırın ve kullanıcıdan kodu yeniden okumasını isteyin.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="868"/>
+        <location filename="Mcp/McpServer.cpp" line="886"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
         <translation>Bu kod doğru değil. Kullanıcıdan kodu Sandboxie-Plus penceresinden yeniden okumasını isteyin.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="913"/>
+        <location filename="Mcp/McpServer.cpp" line="931"/>
         <source>the user allowed: %1</source>
         <translation>kullanıcı izin verdi: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="914"/>
+        <location filename="Mcp/McpServer.cpp" line="932"/>
         <source>the user refused: %1 (%2)</source>
         <translation>kullanıcı reddetti: %1 (%2)</translation>
     </message>
@@ -2788,27 +2999,27 @@ Yalnızca vardığınız sonucu değil, elediğiniz olasılıkları da doldurun.
 <context>
     <name>CMcpSessionManager</name>
     <message>
-        <location filename="Mcp/McpSession.cpp" line="253"/>
+        <location filename="Mcp/McpSession.cpp" line="256"/>
         <source>no code had been requested</source>
         <translation>henüz kod istenmemişti</translation>
     </message>
     <message>
-        <location filename="Mcp/McpSession.cpp" line="254"/>
+        <location filename="Mcp/McpSession.cpp" line="257"/>
         <source>wrong code</source>
         <translation>yanlış kod</translation>
     </message>
     <message>
-        <location filename="Mcp/McpSession.cpp" line="255"/>
+        <location filename="Mcp/McpSession.cpp" line="258"/>
         <source>the code had expired</source>
         <translation>kodun süresi dolmuştu</translation>
     </message>
     <message>
-        <location filename="Mcp/McpSession.cpp" line="256"/>
+        <location filename="Mcp/McpSession.cpp" line="259"/>
         <source>too many attempts</source>
         <translation>çok fazla deneme</translation>
     </message>
     <message>
-        <location filename="Mcp/McpSession.cpp" line="257"/>
+        <location filename="Mcp/McpSession.cpp" line="260"/>
         <source>refused</source>
         <translation>reddedildi</translation>
     </message>
@@ -3185,39 +3396,39 @@ Siz seçmedikçe hiçbir şey gönderilmez ve siz okumadan hiçbir şey gitmez. 
 <context>
     <name>CNewBoxWizard</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="35"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="47"/>
         <source>New Box Wizard</source>
         <translation>Yeni Alan Sihirbazı</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="78"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="90"/>
         <source>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently inaccessible. Corruption can occur as a result of a BSOD, a storage hardware failure, or a malicious application overwriting random files. This feature is provided under a strict &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</source>
         <translation>Bu korumalı alanın içeriği şifrelenmiş bir konteyner dosyasına yerleştirilecektir. Lütfen konteyner dosyasında oluşabilecek herhangi bir bozulmanın içeriğin tamamını kalıcı olarak erişilemez hale getireceğini unutmayın. Bu bozulma bir BSOD (Mavi Ekran), bir depolama donanım yazılımı arızası veya kötü amaçlı bir uygulamanın rastgele dosyaların üzerine yazması sonucunda meydana gelebilir. Bu özellik katı bir &lt;b&gt;Yedekleme Yoksa Merhamet Yok&lt;/b&gt; politikası kapsamında sağlanır. Şifrelenmiş bir alana kaydettiğiniz verilerden kullanıcı olarak SİZ KENDİNİZ sorumlusunuz. &lt;br /&gt;&lt;br /&gt;VERİLERİNİZİN TAM SORUMLULUĞUNU ALMAYI KABUL EDİYORSANIZ [EVET]&apos;E TIKLAYIN, AKSİ TAKDİRDE [HAYIR]&apos;A TIKLAYIN.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="107"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="119"/>
         <source>The new box &apos;%1&apos; could not be found after creation.</source>
         <translation>Yeni &apos;%1&apos; alanı oluşturulduktan sonra bulunamadı.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="124"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="136"/>
         <source>Add your settings after this line.</source>
         <translation>Bu satırdan sonra ayarlarınızı ekleyin.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="126"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="127"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="138"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="139"/>
         <source>Shared Template</source>
         <translation>Paylaşımlı Şablon</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="301"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="354"/>
         <source>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you experience any unexpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure group.</source>
         <translation>Yeni korumalı alan, yeni &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Sanallaştırma Şeması Sürüm 2&lt;/a&gt; kullanılarak oluşturulmuştur. Bu alanla ilgili herhangi bir beklenmeyen sorunla karşılaşırsanız, lütfen Sanallaştırma Şeması Sürüm 1&apos;e geçip sorunu bize bildirin. Bu ön ayarı değiştirmek için Alan Seçenekleri sayfasındaki Dosya Seçenekleri grubunda bulunan Alan Yapısı bölümüne bakabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="84"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="96"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="357"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Bu mesajı bir daha gösterme.</translation>
     </message>
@@ -3233,17 +3444,17 @@ Siz seçmedikçe hiçbir şey gönderilmez ve siz okumadan hiçbir şey gitmez. 
 <context>
     <name>CNtObjectModel</name>
     <message>
-        <location filename="Models/NtObjectModel.cpp" line="726"/>
+        <location filename="Models/NtObjectModel.cpp" line="728"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="Models/NtObjectModel.cpp" line="727"/>
+        <location filename="Models/NtObjectModel.cpp" line="729"/>
         <source>Type</source>
         <translation>Tür</translation>
     </message>
     <message>
-        <location filename="Models/NtObjectModel.cpp" line="728"/>
+        <location filename="Models/NtObjectModel.cpp" line="730"/>
         <source>Access</source>
         <translation>Erişim</translation>
     </message>
@@ -3251,7 +3462,7 @@ Siz seçmedikçe hiçbir şey gönderilmez ve siz okumadan hiçbir şey gitmez. 
 <context>
     <name>COnDeleteJob</name>
     <message>
-        <location filename="BoxJob.h" line="58"/>
+        <location filename="BoxJob.h" line="57"/>
         <source>OnDelete: %1</source>
         <translation>Silmede: %1</translation>
     </message>
@@ -3259,158 +3470,158 @@ Siz seçmedikçe hiçbir şey gönderilmez ve siz okumadan hiçbir şey gitmez. 
 <context>
     <name>COnlineUpdater</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="514"/>
+        <location filename="OnlineUpdater.cpp" line="537"/>
         <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
         <translation>Sandboxie-Plus&apos;ın yeni sürümünü denetlemek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="515"/>
+        <location filename="OnlineUpdater.cpp" line="538"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Bu mesajı bir daha gösterme.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="542"/>
+        <location filename="OnlineUpdater.cpp" line="565"/>
         <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
         <translation>Yazılımlarınızla en iyi uyumluluğu sağlamak için Sandboxie&apos;nin uyumluluk şablonlarını güncellemesi gerekiyor. Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="543"/>
+        <location filename="OnlineUpdater.cpp" line="566"/>
         <source>Enable auto template updates</source>
         <translation>Otomatik şablon güncellemelerini etkinleştir</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="591"/>
+        <location filename="OnlineUpdater.cpp" line="615"/>
         <source>Checking for updates...</source>
         <translation>Güncellemeler denetleniyor...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="598"/>
+        <location filename="OnlineUpdater.cpp" line="622"/>
         <source>server not reachable</source>
         <translation>sunucuya ulaşılamıyor</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="599"/>
-        <location filename="OnlineUpdater.cpp" line="601"/>
+        <location filename="OnlineUpdater.cpp" line="623"/>
+        <location filename="OnlineUpdater.cpp" line="625"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>Güncellemeler denetlenemedi, hata: %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="626"/>
+        <location filename="OnlineUpdater.cpp" line="650"/>
         <source>Update Check completed, no new updates</source>
         <translation>Güncelleme denetimi tamamlandı, yeni güncelleme yok</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="771"/>
+        <location filename="OnlineUpdater.cpp" line="795"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Yükleyiciyi indirmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="775"/>
+        <location filename="OnlineUpdater.cpp" line="799"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Güncellemeleri indirmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="779"/>
+        <location filename="OnlineUpdater.cpp" line="803"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;a href=&quot;%1&quot;&gt; İndirme sayfasına&lt;/a&gt; gitmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="788"/>
+        <location filename="OnlineUpdater.cpp" line="812"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>Bu güncellemeyi artık gösterme.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="916"/>
+        <location filename="OnlineUpdater.cpp" line="944"/>
         <source>Downloading updates...</source>
         <translation>Güncellemeler indiriliyor...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="942"/>
+        <location filename="OnlineUpdater.cpp" line="970"/>
         <source>invalid parameter</source>
         <translation>geçersiz parametre</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="943"/>
+        <location filename="OnlineUpdater.cpp" line="971"/>
         <source>failed to download updated information</source>
         <translation>güncelleme bilgisi indirilemedi</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="944"/>
+        <location filename="OnlineUpdater.cpp" line="972"/>
         <source>failed to load updated json file</source>
         <translation>güncel json dosyası yüklenemedi</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="945"/>
+        <location filename="OnlineUpdater.cpp" line="973"/>
         <source>failed to download a particular file</source>
         <translation>belirli bir dosya indirilemedi</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="946"/>
+        <location filename="OnlineUpdater.cpp" line="974"/>
         <source>failed to scan existing installation</source>
         <translation>mevcut kurulum taranamadı</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="947"/>
+        <location filename="OnlineUpdater.cpp" line="975"/>
         <source>updated signature is invalid !!!</source>
         <translation>güncelleme imzası geçersiz!</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="948"/>
+        <location filename="OnlineUpdater.cpp" line="976"/>
         <source>downloaded file is corrupted</source>
         <translation>indirilen dosya bozuk</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="949"/>
+        <location filename="OnlineUpdater.cpp" line="977"/>
         <source>internal error</source>
         <translation>iç hata</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="950"/>
+        <location filename="OnlineUpdater.cpp" line="978"/>
         <source>unknown error</source>
         <translation>bilinmeyen hata</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="975"/>
+        <location filename="OnlineUpdater.cpp" line="1003"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>Güncellemeler sunucudan indirilemedi, hata %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="999"/>
+        <location filename="OnlineUpdater.cpp" line="1027"/>
         <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sandboxie-Plus güncellemeleri indirildi.&lt;/p&gt;&lt;p&gt;Bu güncellemeleri uygulamak istiyor musunuz? Herhangi bir program korumalı alanda çalışıyorsa sonlandırılacaktır.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1112"/>
+        <location filename="OnlineUpdater.cpp" line="1144"/>
         <source>Downloading installer...</source>
         <translation>Yükleyici indiriliyor...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1159"/>
+        <location filename="OnlineUpdater.cpp" line="1191"/>
         <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Yeni bir Sandboxie-Plus yükleyicisi şu konuma indirildi:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Kuruluma başlamak istiyor musunuz? Herhangi bir program korumalı alanda çalışıyorsa sonlandırılacaktır.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1221"/>
+        <location filename="OnlineUpdater.cpp" line="1253"/>
         <source>There is a new Templates.ini available, do you want to download it?</source>
         <translation>Yeni bir Templates.ini dosyası mevcut, indirmek ister misiniz?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1271"/>
+        <location filename="OnlineUpdater.cpp" line="1307"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Bilgi sayfasına &lt;a href=&quot;%1&quot;&gt;gitmek istiyor musunuz&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1291"/>
+        <location filename="OnlineUpdater.cpp" line="1327"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>Bu duyuruyu gelecekte gösterme.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="757"/>
+        <location filename="OnlineUpdater.cpp" line="781"/>
         <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;Sandboxie-Plus&apos;ın yeni bir sürümü mevcut.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Yeni sürüm:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="483"/>
+        <location filename="OnlineUpdater.cpp" line="505"/>
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
@@ -3418,7 +3629,7 @@ Do you still want to update?</source>
 Yine de güncellemek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="630"/>
+        <location filename="OnlineUpdater.cpp" line="654"/>
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
@@ -3430,36 +3641,36 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
 <context>
     <name>COptionsWindow</name>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="628"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1041"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="905"/>
+        <location filename="Windows/OptionsAccess.cpp" line="641"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1132"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1309"/>
         <location filename="Windows/OptionsGrouping.cpp" line="236"/>
         <location filename="Windows/OptionsGrouping.cpp" line="260"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="714"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="763"/>
         <location filename="Windows/OptionsStop.cpp" line="102"/>
         <source>Template values can not be edited.</source>
         <translation>Şablon değerleri düzenlenemez.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="533"/>
-        <location filename="Windows/OptionsWindow.cpp" line="539"/>
-        <location filename="Windows/OptionsWindow.cpp" line="554"/>
+        <location filename="Windows/OptionsWindow.cpp" line="536"/>
+        <location filename="Windows/OptionsWindow.cpp" line="542"/>
+        <location filename="Windows/OptionsWindow.cpp" line="557"/>
         <location filename="Windows/OptionsAccess.cpp" line="26"/>
         <source>Browse for File</source>
         <translation>Dosya için Göz At</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1338"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1359"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1759"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1802"/>
         <source>Please enter a menu title</source>
         <translation>Lütfen bir menü başlığı girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="380"/>
+        <location filename="Windows/OptionsAccess.cpp" line="386"/>
         <location filename="Windows/OptionsForce.cpp" line="311"/>
         <location filename="Windows/OptionsForce.cpp" line="322"/>
         <location filename="Windows/OptionsRecovery.cpp" line="130"/>
-        <location filename="Windows/OptionsRecovery.cpp" line="141"/>
+        <location filename="Windows/OptionsRecovery.cpp" line="144"/>
         <source>Select Directory</source>
         <translation>Dizin Seç</translation>
     </message>
@@ -3469,12 +3680,12 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
         <translation>Lütfen yeni grup için bir isim girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="695"/>
+        <location filename="Windows/OptionsAccess.cpp" line="708"/>
         <source>Template values can not be removed.</source>
         <translation>Şablon değerleri kaldırılamaz.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="66"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="110"/>
         <source>Display box name in title</source>
         <translation>Başlıkta korumalı alan adını göster</translation>
     </message>
@@ -3539,15 +3750,15 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
         <translation>Sandboxie Plus - &apos;%1&apos; Ayarlar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1467"/>
-        <location filename="Windows/OptionsAccess.cpp" line="422"/>
-        <location filename="Windows/OptionsAccess.cpp" line="653"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="837"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="939"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="358"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="646"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="739"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1477"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1495"/>
+        <location filename="Windows/OptionsAccess.cpp" line="432"/>
+        <location filename="Windows/OptionsAccess.cpp" line="666"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1241"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1343"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="400"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="688"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="794"/>
         <source>Group: %1</source>
         <translation>Grup: %1</translation>
     </message>
@@ -3558,37 +3769,37 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
         <translation>İşlem</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="65"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="109"/>
         <source>Display [#] indicator only</source>
         <translation>Yalnızca [#] göstergesini görüntüle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1472"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1573"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="90"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="134"/>
         <source>Border disabled</source>
         <translation>Kenarlık devre dışı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="56"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="57"/>
         <source>All Categories</source>
         <translation>Tüm Kategoriler</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsRecovery.cpp" line="152"/>
+        <location filename="Windows/OptionsRecovery.cpp" line="158"/>
         <source>Please enter a file extension to be excluded</source>
         <translation>Lütfen hariç tutulacak bir dosya uzantısı girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="369"/>
+        <location filename="Windows/OptionsAccess.cpp" line="373"/>
         <source>Select File</source>
         <translation>Dosya Seç</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="155"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="201"/>
         <source>This template is enabled globally. To configure it, use the global options.</source>
         <translation>Bu şablon genel (global) olarak etkindir. Yapılandırmak için genel ayarları kullanın.</translation>
     </message>
@@ -3598,64 +3809,64 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
         <translation>Lütfen önce grubu seçin.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="369"/>
+        <location filename="Windows/OptionsAccess.cpp" line="373"/>
         <source>All Files (*.*)</source>
         <translation>Tüm Dosyalar (*.*)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="91"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="95"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="135"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="139"/>
         <source>Show only when title is in focus</source>
         <translation>Yalnızca başlık odaktayken göster</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="116"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="164"/>
         <source>Application Compartment</source>
         <translation>Uygulama Bölmesi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1334"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
         <source>Select Program</source>
         <translation>Program Seç</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1355"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1798"/>
         <source>Please enter a command</source>
         <translation>Lütfen bir komut girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1136"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1544"/>
         <source>kilobytes (%1)</source>
         <translation>kilobayt (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="33"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="48"/>
         <source>This option requires an active &lt;b&gt;advanced&lt;/b&gt; supporter certificate</source>
         <translation>Bu seçenek etkin bir &lt;b&gt;gelişmiş&lt;/b&gt; destekçi sertifikası gerektirir</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="35"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="50"/>
         <source>This option requires an active supporter certificate</source>
         <translation>Bu seçenek geçerli bir destekçi sertifikası gerektirir</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="64"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="108"/>
         <source>Don&apos;t alter the window title</source>
         <translation>Pencere başlığını değiştirme</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
-        <location filename="Windows/OptionsAccess.cpp" line="417"/>
-        <location filename="Windows/OptionsAccess.cpp" line="649"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="990"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1065"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="832"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="935"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="641"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="735"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="848"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1052"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1291"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1479"/>
+        <location filename="Windows/OptionsAccess.cpp" line="427"/>
+        <location filename="Windows/OptionsAccess.cpp" line="662"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1081"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1156"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1236"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1339"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="683"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="790"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="912"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1118"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1400"/>
         <source>All Programs</source>
         <translation>Tüm Programlar</translation>
     </message>
@@ -3665,27 +3876,27 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
         <translation>Klasör için Göz At</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1460"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1488"/>
         <source>Enter program:</source>
         <translation>Program girin:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="555"/>
+        <location filename="Windows/OptionsAccess.cpp" line="566"/>
         <source>COM objects must be specified by their GUID, like: {00000000-0000-0000-0000-000000000000}</source>
         <translation>COM nesneleri GUID&apos;lerine göre belirtilmelidir, bunun gibi: {00000000-0000-0000-0000-000000000000}</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="561"/>
+        <location filename="Windows/OptionsAccess.cpp" line="573"/>
         <source>RT interfaces must be specified by their name.</source>
         <translation>RT arayüzleri isimleriyle belirtilmelidir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="321"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="550"/>
         <source>Browse for Program</source>
         <translation>Program için Göz At</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1204"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1295"/>
         <source>Please enter a service identifier</source>
         <translation>Lütfen bir hizmet tanımlayıcısı girin</translation>
     </message>
@@ -3700,57 +3911,74 @@ Not: Güncellemeler, yalnızca test edilen güncellemelerin sunulmasını sağla
         <translation>Gruplama</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="613"/>
+        <location filename="Windows/OptionsWindow.cpp" line="616"/>
         <source>Add %1 Template</source>
         <translation>%1 Şablonu Ekle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="742"/>
+        <location filename="Windows/OptionsWindow.cpp" line="747"/>
         <source>Search for options</source>
         <translation>Seçeneklerde ara</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1067"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1072"/>
         <source>Box: %1</source>
         <translation>Alan: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1068"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1073"/>
         <source>Template: %1</source>
         <translation>Şablon: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1069"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1074"/>
         <source>Global: %1</source>
         <translation>Genel: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1070"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1075"/>
         <source>Default: %1</source>
         <translation>Varsayılan: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1325"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1333"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>Bu korumalı alan silindi, bu nedenle yapılandırma kaydedilemiyor.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1411"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1398"/>
+        <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
+
+End the programs of the box now?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1399"/>
+        <source>End Them Now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1400"/>
+        <source>Later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1439"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>Bazı değişiklikler henüz kaydedilmedi, bu seçenekler penceresini gerçekten kapatmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1910"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1942"/>
         <source>Autocomplete Consent Required</source>
         <translation>Otomatik Tamamlama Onayı Gerekli</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1912"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1944"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Otomatik tamamlama özelliğinin kullanılabilmesi için onay vermeniz gerekmektedir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1914"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1946"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -3765,224 +3993,289 @@ Otomatik tamamlama modunu seçin:
 %1 Yazarken: Otomatik tamamlama önerileri yazarken görüntülenir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1922"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1954"/>
         <source>Manual</source>
         <translation>Elle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1923"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1955"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Otomatik tamamlama önerileri %1 ile görüntülenir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1925"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1957"/>
         <source>While Typing</source>
         <translation>Yazarken</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1926"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1958"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Ootomatik tamamlama önerileri yazarken görüntülenir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1929"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1961"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Otomatik tamamlama önerilerinin görüntülenmesini devre dışı bırakır.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1928"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1960"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="327"/>
+        <location filename="Windows/OptionsAccess.cpp" line="329"/>
         <source>No Rename</source>
         <translation>Yeniden Adlandırma Yok</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="328"/>
+        <location filename="Windows/OptionsAccess.cpp" line="330"/>
         <source>Closed</source>
         <translation>Kapalı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="329"/>
+        <location filename="Windows/OptionsAccess.cpp" line="331"/>
         <source>Closed RT</source>
         <translation>Kapalı RT</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="330"/>
+        <location filename="Windows/OptionsAccess.cpp" line="332"/>
+        <source>Open RT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsAccess.cpp" line="333"/>
         <source>Read Only</source>
         <translation>Salt Okunur</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="332"/>
+        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <source>Box Only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsAccess.cpp" line="335"/>
         <source>Ignore UIPI</source>
         <translation>UIPI Yok Say</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
-        <location filename="Windows/OptionsAccess.cpp" line="351"/>
-        <location filename="Windows/OptionsAccess.cpp" line="364"/>
+        <location filename="Windows/OptionsAccess.cpp" line="337"/>
+        <location filename="Windows/OptionsAccess.cpp" line="355"/>
+        <location filename="Windows/OptionsAccess.cpp" line="368"/>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="341"/>
+        <location filename="Windows/OptionsAccess.cpp" line="344"/>
         <source>Regular Sandboxie behavior - allow read and also copy on write.</source>
         <translation>Normal Sandboxie davranışı - okumaya izin verir ve ayrıca yazma üzerine kopyalar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="342"/>
+        <location filename="Windows/OptionsAccess.cpp" line="345"/>
         <source>Allow write-access outside the sandbox.</source>
         <translation>Korumalı alanın dışına yazma erişimine izin verir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="343"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Allow write-access outside the sandbox, also for applications installed inside the sandbox.</source>
         <translation>Korumalı alanın içine yüklenen uygulamalar için de korumalı alanın dışına yazma erişimine izin verir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="344"/>
+        <location filename="Windows/OptionsAccess.cpp" line="347"/>
         <source>Don&apos;t rename window classes.</source>
         <translation>Pencere sınıfları yeniden adlandırmaz.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="345"/>
+        <location filename="Windows/OptionsAccess.cpp" line="348"/>
         <source>Deny access to host location and prevent creation of sandboxed copies.</source>
         <translation>Ana sistem konumuna erişimi reddeder ve korumalı alan kopyalarının oluşturulmasını önler.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="346"/>
+        <location filename="Windows/OptionsAccess.cpp" line="349"/>
         <source>Block access to WinRT class.</source>
         <translation>WinRT sınıfına erişimi engeller.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="347"/>
+        <location filename="Windows/OptionsAccess.cpp" line="350"/>
+        <source>Allow access to a WinRT class through an unsandboxed host process.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsAccess.cpp" line="351"/>
         <source>Allow read-only access only.</source>
         <translation>Yalnızca salt okunur erişime izin verir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="348"/>
+        <location filename="Windows/OptionsAccess.cpp" line="352"/>
         <source>Hide host files, folders or registry keys from sandboxed processes.</source>
         <translation>Ana sistem dosyalarını, klasörlerini veya kayıt defteri anahtarlarını korumalı alan işlemlerinden gizler.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="353"/>
         <source>Ignore UIPI restrictions for processes.</source>
         <translation>İşlemler için UIPI kısıtlamalarını yok sayar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="358"/>
+        <location filename="Windows/OptionsAccess.cpp" line="362"/>
         <source>File/Folder</source>
         <translation>Dosya/Klasör</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="359"/>
+        <location filename="Windows/OptionsAccess.cpp" line="363"/>
         <source>Registry</source>
         <translation>Kayıt</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="360"/>
+        <location filename="Windows/OptionsAccess.cpp" line="364"/>
         <source>IPC Path</source>
         <translation>IPC Yolu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="361"/>
+        <location filename="Windows/OptionsAccess.cpp" line="365"/>
         <source>Wnd Class</source>
         <translation>Wnd Sınıfı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="362"/>
+        <location filename="Windows/OptionsAccess.cpp" line="366"/>
         <source>COM Object</source>
         <translation>COM Objesi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="575"/>
+        <location filename="Windows/OptionsAccess.cpp" line="587"/>
         <source>Opening all IPC access also opens COM access, do you still want to restrict COM to the sandbox?</source>
         <translation>Tüm IPC erişimini açmak COM erişimini de açar, COM&apos;u yine de korumalı alanla sınırlandırmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="576"/>
+        <location filename="Windows/OptionsAccess.cpp" line="588"/>
         <source>Don&apos;t ask in future</source>
         <translation>Gelecekte sorma</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="585"/>
+        <location filename="Windows/OptionsAccess.cpp" line="597"/>
         <source>&apos;OpenWinClass=program.exe,#&apos; is not supported, use &apos;NoRenameWinClass=program.exe,*&apos; instead</source>
         <translation>&apos;OpenWinClass=program.exe,#&apos; desteklenmiyor, bunun yerine &apos;NoRenameWinClass=program.exe,*&apos; kullanın</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="95"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="96"/>
         <source>Custom Templates</source>
         <translation>Özel Şablonlar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="96"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="97"/>
+        <source>Wine Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="98"/>
+        <source>Runtime Components</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="99"/>
+        <source>Isolation</source>
+        <translation type="unfinished">Yalıtım</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="100"/>
+        <source>Applications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="101"/>
         <source>Email Reader</source>
         <translation>E-posta Okuyucu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="97"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="102"/>
         <source>PDF/Print</source>
         <translation>PDF/Baskı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="98"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="103"/>
         <source>Security/Privacy</source>
         <translation>Güvenlik/Gizlilik</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="99"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="104"/>
         <source>Desktop Utilities</source>
         <translation>Masaüstü Yardımcı Programları</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="100"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="105"/>
         <source>Download Managers</source>
         <translation>İndirme Yöneticileri</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="101"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="106"/>
         <source>Miscellaneous</source>
         <translation>Çeşitli</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="102"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="107"/>
         <source>Web Browser</source>
         <translation>Web Tarayıcısı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="103"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="108"/>
         <source>Media Player</source>
         <translation>Medya Oynatıcı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="104"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="109"/>
         <source>Torrent Client</source>
         <translation>Torrent İstemcisi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="191"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="130"/>
+        <source>Do not suggest this template for this box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="164"/>
+        <source> - suggested: found in this box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="167"/>
+        <source>What this template is meant for was found in this box&apos;s prefix. Right-click to stop suggesting it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="170"/>
+        <source> - not meant for this box&apos;s version of Wine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="221"/>
+        <source>%1 needs the file %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="222"/>
+        <source>All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsTemplates.cpp" line="262"/>
         <source>Please enter the template identifier</source>
         <translation>Lütfen şablon tanımlayıcısını girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="199"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="270"/>
         <source>Error: %1</source>
         <translation>Hata: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="233"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="304"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>Seçili yerel şablonları gerçekten silmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="239"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="310"/>
         <source>Only local templates can be removed!</source>
         <translation>Yalnızca yerel şablonlar kaldırılabilir!</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsTemplates.cpp" line="294"/>
+        <location filename="Windows/OptionsTemplates.cpp" line="365"/>
         <source>An alternate location for &apos;%1&apos;
 should contain the following file:
 
@@ -3999,688 +4292,936 @@ Seçilen konum bu dosyayı içermiyor.
 Lütfen bu dosyayı içeren bir klasör seçin.</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="128"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1094"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="120"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1501"/>
         <source>Border label font</source>
         <translation>Kenarlık etiketi yazı tipi</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="133"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="55"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="769"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="125"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="66"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="825"/>
         <source>Any</source>
         <translation>Herhangi</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="138"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="130"/>
         <source>Unavailable writing system (%1)</source>
         <translation>Kullanılamayan yazı sistemi (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="142"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="134"/>
         <source>&amp;Writing system:</source>
         <translation>&amp;Yazı sistemi:</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="152"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="144"/>
         <source>Font &amp;family:</source>
         <translation>Yazı tipi &amp;ailesi:</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="154"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="146"/>
         <source>Font st&amp;yle:</source>
         <translation>Yazı tipi &amp;stili:</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="159"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="151"/>
         <source> pt</source>
         <translation> nk</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="161"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="153"/>
         <source>&amp;Size:</source>
         <translation>&amp;Boyut:</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="162"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="154"/>
         <source>&amp;Underline</source>
         <translation>&amp;Altı çizili</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="164"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="156"/>
         <source>Stri&amp;keout</source>
         <translation>&amp;Üstü çizili</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="173"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="165"/>
         <source>Native font preview</source>
         <translation>Yerel yazı tipi önizlemesi</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="182"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="174"/>
         <source>Save only this font and size immediately. Other pending box options are not applied. Cancel keeps the last applied font.</source>
         <translation>Yalnızca bu yazı tipini ve boyutunu hemen kaydet. Bekleyen diğer alan seçenekleri uygulanmaz. İptal, son uygulanan yazı tipini korur.</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="183"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="175"/>
         <source>This template is read-only.</source>
         <translation>Bu şablon salt okunurdur.</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="291"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="286"/>
         <source>The saved selection is unavailable. Choose an installed family and a native style.</source>
         <translation>Kaydedilen seçim kullanılamıyor. Yüklü bir yazı tipi ailesi ve yerel bir stil seçin.</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="325"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="320"/>
         <source>Sandbox name</source>
         <translation>Alan adı</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="340"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="335"/>
         <source>Unable to create the native font preview.</source>
         <translation>Yerel yazı tipi önizlemesi oluşturulamıyor.</translation>
     </message>
     <message>
-        <location filename="Windows/BorderFontDialog.cpp" line="342"/>
+        <location filename="Windows/BorderFontDialog.cpp" line="337"/>
         <source>Native GDI preview. Writing system filters the font list; it does not change label language or direction.</source>
         <translation>Yerel GDI önizlemesi. Yazı sistemi yazı tipi listesini filtreler; etiketin dilini veya yönünü değiştirmez.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="56"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="770"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="67"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="826"/>
         <source>TCP</source>
         <translation>TCP</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="57"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="771"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="68"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="827"/>
         <source>UDP</source>
         <translation>UDP</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="58"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="772"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="69"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="828"/>
         <source>ICMP</source>
         <translation>ICMP</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="111"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="122"/>
         <source>None (Don&apos;t bind to adapter)</source>
         <translation>Hiçbiri (Bağdaştırıcıya bağlama)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="206"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="217"/>
         <source>Allow access</source>
         <translation>Erişime izin ver</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="207"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="221"/>
+        <source>Block for all programs of the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsNetwork.cpp" line="224"/>
         <source>Block using Windows Filtering Platform</source>
         <translation>Windows Filtreleme Platformunu kullanarak engelle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="208"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="225"/>
         <source>Block by denying access to Network devices</source>
         <translation>Ağ cihazlarına erişimi reddederek engelle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="941"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="697"/>
+        <source>This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
         <source>Please enter a domain to be filtered</source>
         <translation>Lütfen filtrelenecek bir alan adı girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="971"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <source>The host name to block or to answer differently (* for any run of characters):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsNetwork.cpp" line="1037"/>
         <source>Yes</source>
         <translation>Evet</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="972"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1038"/>
         <source>No</source>
         <translation>Hayır</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="996"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1062"/>
         <source>Please enter IP and Port.</source>
         <translation>Lütfen IP ve Bağlantı Noktasını girin.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1178"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1264"/>
         <source>Entry %1 : IP or Port cannot be empty</source>
         <translation>Giriş %1: IP veya Bağlantı Noktası boş olamaz</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="336"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="755"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1298"/>
+        <source>A box has one proxy. Entry %1 is kept, switched off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="378"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="811"/>
         <source>Allow</source>
         <translation>İzin ver</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="337"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="379"/>
         <source>Block (WFP)</source>
         <translation>Engelle (WFP)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="338"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="380"/>
         <source>Block (NDev)</source>
         <translation>Engelle (NDev)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="446"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="488"/>
         <source>A non empty program name is required.</source>
         <translation>Boş olmayan bir program adı gereklidir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="756"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="812"/>
         <source>Block</source>
         <translation>Engelle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="324"/>
+        <location filename="Windows/OptionsAccess.cpp" line="326"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="325"/>
+        <location filename="Windows/OptionsAccess.cpp" line="327"/>
         <source>Open</source>
         <translation>Açık</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="326"/>
+        <location filename="Windows/OptionsAccess.cpp" line="328"/>
         <source>Open for All</source>
         <translation>Hepsine Açık</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="68"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="112"/>
         <source>Don&apos;t show in border</source>
         <translation>Kenarlık ile gösterme</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="69"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="113"/>
         <source>Show within the border</source>
         <translation>Kenarlık içinde göster</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="70"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="114"/>
         <source>Show outside the border</source>
         <oldsource>Show above the border</oldsource>
         <translation>Kenarlığın dışında göster</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="71"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="115"/>
         <source>Top</source>
         <translation>Üst</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="72"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="116"/>
         <source>Bottom</source>
         <translation>Alt</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="73"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="117"/>
         <source>Left</source>
         <translation>Sol</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="74"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="118"/>
         <source>Right</source>
         <translation>Sağ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="75"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="119"/>
         <source>Stacked upright letters</source>
         <translation>Dikey sıralanmış dik harfler</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="76"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="120"/>
         <source>Stacked (compact)</source>
         <translation>Dikey sıralı (sıkışık)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="77"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="121"/>
         <source>Rotated down</source>
         <translation>Aşağı döndürülmüş</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="78"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="122"/>
         <source>Rotated up</source>
         <translation>Yukarı döndürülmüş</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="79"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="123"/>
         <source>Fixed</source>
         <translation>Sabit</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="80"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="124"/>
         <source>Adaptive (same edge)</source>
         <translation>Uyarlanabilir (aynı kenar)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="81"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="125"/>
         <source>Adaptive (opposite edge)</source>
         <translation>Uyarlanabilir (karşı kenar)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="82"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="126"/>
         <source>Adaptive (any edge)</source>
         <translation>Uyarlanabilir (herhangi bir kenar)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="83"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="127"/>
         <source>Use inherited/default setting</source>
         <translation>Devralınan/varsayılan ayarı kullan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="84"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="128"/>
         <source>Avoid covering the taskbar</source>
         <translation>Görev çubuğunu örtmekten kaçın</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="85"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="129"/>
         <source>Allow covering the taskbar</source>
         <translation>Görev çubuğunun örtülmesine izin ver</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="86"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="130"/>
         <source>Use inherited/automatic setting</source>
         <translation>Devralınan/otomatik ayarı kullan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="87"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="131"/>
         <source>Hide border and label from capture</source>
         <translation>Kenarlığı ve etiketi ekran yakalamalarından gizle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="88"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="132"/>
         <source>Include border and label in capture</source>
         <translation>Kenarlığı ve etiketi ekran yakalamalarına dahil et</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="92"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="96"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="136"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="140"/>
         <source>Always show (focused window only)</source>
         <translation>Her zaman göster (odaktayken)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="93"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="97"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="137"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="141"/>
         <source>Show for all windows in this box</source>
         <translation>Alandaki tüm pencereler için göster</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="94"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="138"/>
         <source> (outside)</source>
         <translation> (dışta)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="99"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="143"/>
         <source>Active snapshot</source>
         <translation>Etkin anlık görüntü</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="100"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="144"/>
         <source>Default snapshot</source>
         <translation>Varsayılan anlık görüntü</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="101"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="145"/>
         <source>Selects the snapshot restored by SandMan after automatic deletion. The active state may be the empty sandbox rather than a saved snapshot.</source>
         <translation>SandMan tarafından otomatik silme işleminden sonra geri yüklenen anlık görüntüyü seçer. Etkin durum, kaydedilmiş bir anlık görüntü yerine boş bir korumalı alan da olabilir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="110"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="156"/>
+        <source>Open Box (no isolation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="158"/>
         <source>Hardened Sandbox with Data Protection</source>
         <translation>Veri Korumalı Güçlendirilmiş Alan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="111"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="159"/>
         <source>Security Hardened Sandbox</source>
         <translation>Güvenliği Güçlendirilmiş Alan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="112"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="160"/>
         <source>Sandbox with Data Protection</source>
         <translation>Veri Korumalı Alan</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="113"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="161"/>
         <source>Standard Isolation Sandbox (Default)</source>
         <translation>Standart Yalıtımlı Alan (Varsayılan)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="115"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="163"/>
         <source>Application Compartment with Data Protection</source>
         <translation>Veri Korumalı Uygulama Bölmesi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="172"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="231"/>
         <source>Custom icon</source>
         <translation>Özel simge</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="259"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="295"/>
+        <source>Portable box: keep a copy of this box&apos;s settings in its folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="296"/>
+        <source>The copy is updated whenever the settings change. A box folder carrying one brings its settings along when it is imported, on this or another machine.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="302"/>
+        <source>The Wine installation programs in this box are run with. More are found in ~/.local/share/xanasoft/wineboxie/runners and in the folders named by RunnerPath in the global settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="304"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="413"/>
+        <source>Wine&apos;s default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="305"/>
+        <source>64 bit (win64)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="306"/>
+        <source>32 bit (win32)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="318"/>
+        <source>Prefix:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="332"/>
+        <source>Let Wine ask about Mono and Gecko when the prefix is made</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="333"/>
+        <source>Wine offers to fetch its replacements for the .NET Framework (Mono) and for Internet Explorer&apos;s engine (Gecko) in a window of its own while a new prefix is made, and the first program waits for the answer. Without this the prefix is made without the questions; both can be chosen as components under App Templates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="336"/>
+        <source>Let Wine add its own menu entries and file types</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="337"/>
+        <source>Wine&apos;s menu builder: for each program a box installs it writes an entry into this system&apos;s menu and onto the desktop, and registers the program for the file types it opens, so that a file manager opens them with it. Where Wineboxie puts the boxes&apos; programs into the menu and onto the desktop itself (global settings), Wine&apos;s is turned off in all boxes, its entries being the same ones once more; a box whose programs are to open files from the file manager needs it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="341"/>
+        <source>Open web and mail links outside the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="342"/>
+        <source>A link a program opens - a web page, a mail address - goes to this system&apos;s browser or mail program, which runs outside the box. Without this an isolated box keeps them: nothing is opened, and Messages says what was asked for.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="360"/>
+        <source>Box folder: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="363"/>
+        <source>Show in File Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="369"/>
+        <source>The folder is made when the first program is started in the box:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="396"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="426"/>
+        <source>Wine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="400"/>
+        <source>The Wine the programs of this box run with, and what Windows they see. More Wines are installed in the global settings, on the Wine page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="405"/>
+        <source>&lt;b&gt;This is Wine&apos;s own default prefix, ~/.wine&lt;/b&gt;, the one plain &quot;wine&quot; uses outside Wineboxie too. So it runs with the system&apos;s Wine, stays an open box, and has no snapshots.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="411"/>
+        <source>Wine:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="418"/>
+        <source>What Windows the box&apos;s programs are told they run on. A program of the run menu can have its own (its Settings).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="420"/>
+        <source>Windows version:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="429"/>
+        <source>Display and Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="432"/>
+        <source>Gaming</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="435"/>
+        <source>Environment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="438"/>
+        <source>DLL Overrides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="441"/>
+        <source>Settings in the Prefix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="449"/>
+        <source>Wine Debugging</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="457"/>
+        <source>Setup Steps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="488"/>
         <source>Version 1</source>
         <translation>Sürüm 1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="260"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="489"/>
         <source>Version 2</source>
         <translation>Sürüm 2</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="444"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="561"/>
+        <source>Settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="562"/>
+        <source>What the selected program is started with where it is to differ from the box: Gamescope, MangoHud, its language, its Windows version, Direct3D, ...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="713"/>
+        <source>&lt;b&gt;Isolated boxes&lt;/b&gt; - every type but the open box - are available to &lt;u&gt;project supporters&lt;/u&gt;. If you are not yet a supporter, please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. Open boxes need none.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="722"/>
+        <source>Default (no Wine found)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="722"/>
+        <source>Default (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="736"/>
+        <source>This system&apos;s Wine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="736"/>
+        <source>This system&apos;s Wine (there is none: %1 for now)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="740"/>
+        <source>%1 (not found)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="764"/>
+        <source>The prefix is made: what it is, it stays. A box of the other kind is a new box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="766"/>
+        <source>The prefix is made: Wine asks only while it makes one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="774"/>
+        <source>Fixed for the box Default: it is Wine&apos;s own default prefix, ~/.wine, which the system&apos;s Wine uses outside Wineboxie too.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="777"/>
+        <source>Not for the box Default: ~/.wine is Wine&apos;s own prefix, Wineboxie&apos;s settings are not put into it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="778"/>
+        <source>The box Default is an open box: programs started with plain &quot;wine&quot; use ~/.wine too, and would not be confined.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsGeneral.cpp" line="809"/>
         <source>Open Box Options</source>
         <translation>Alan Seçeneklerini Aç</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="445"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="810"/>
         <source>Browse Content</source>
         <translation>İçeriğe Göz At</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="446"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="811"/>
         <source>Start File Recovery</source>
         <translation>Dosya Kurtarmayı Başlat</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="447"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="812"/>
         <source>Show Run Dialog</source>
         <translation>Çalıştır Diyaloğunu Göster</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="475"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="840"/>
         <source>Indeterminate</source>
         <translation>Belirsiz</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="495"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="860"/>
         <source>Backup Image Header</source>
         <translation>Görüntü Başlığını Yedekle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="496"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="861"/>
         <source>Restore Image Header</source>
         <translation>Görüntü Başlığını Geri Yükle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="500"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="865"/>
         <source>Change Password</source>
         <translation>Parolayı Değiştir</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="803"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="910"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1207"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1314"/>
         <source>Always copy</source>
         <translation>Her zaman kopyala</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="804"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="911"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1208"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1315"/>
         <source>Don&apos;t copy</source>
         <translation>Kopyalama</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="805"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="912"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1209"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
         <source>Copy empty</source>
         <translation>Boş kopyala</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="806"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="913"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1210"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
         <source>Copy newer</source>
         <translation>Yeni kopyala</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1051"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1456"/>
         <source>Select the font, native style, writing system and point size.</source>
         <translation>Yazı tipini, yerel stili, yazı sistemini ve punto boyutunu seçin.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1052"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1457"/>
         <source>Default: Segoe UI Bold; legacy sizing</source>
         <translation>Varsayılan: Segoe UI Kalın; eski boyutlandırma</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1247"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1661"/>
         <source>Select color</source>
         <translation>Renk seç</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1334"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Yürütülebilir dosyalar (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1528"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1987"/>
         <source>The image file does not exist</source>
         <translation>Görüntü dosyası mevcut değil</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1529"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1988"/>
         <source>The password is wrong</source>
         <translation>Parola hatalı</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1530"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1989"/>
         <source>Unexpected error: %1</source>
         <translation>Beklenmeyen hata: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1558"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2021"/>
         <source>Image Password Changed</source>
         <translation>Görüntü Parolası Değiştirildi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1560"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2023"/>
         <source>Failed to Change Password</source>
         <translation>Şifre Değiştirilemedi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1569"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2033"/>
         <source>Backup Image Header for %1</source>
         <translation>%1 için Görüntü Başlığını Yedekle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1577"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2041"/>
         <source>Image Header Backuped</source>
         <translation>Görüntü Başlığı Yedeklendi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1584"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2048"/>
         <source>Restore Image Header for %1</source>
         <translation>%1 için Görüntü Başlığını Geri Yükle</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1592"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2056"/>
         <source>Image Header Restored</source>
         <translation>Görüntü Başlığı Geri Yüklendi</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="331"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2123"/>
+        <source>Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine&apos;s menu builder runs in every box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsAccess.cpp" line="334"/>
         <source>Box Only (Write Only)</source>
         <translation>Yalnızca Alan (Salt Yazma)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="67"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="96"/>
         <source>Enable the use of win32 hooks for selected processes. Note: You need to enable win32k syscall hook support globally first.</source>
         <translation>Seçili işlemler için win32 kancalarının kullanımını etkinleştirir. Not: Önce win32k syscall kanca desteğini global olarak etkinleştirmeniz gerekir.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="68"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="97"/>
         <source>Enable crash dump creation in the sandbox folder</source>
         <translation>Korumalı alan klasöründe kilitlenme döküm dosyası oluşturmayı etkinleştirir</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="69"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="98"/>
         <source>Always use ElevateCreateProcess fix, as sometimes applied by the Program Compatibility Assistant.</source>
         <translation>Bazen Program Uyumluluk Yardımcısı tarafından uygulandığı gibi her zaman ElevateCreateProcess düzeltmesini kullanır.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="70"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="74"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="75"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="78"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="340"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="99"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="103"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="104"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="382"/>
         <source></source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="71"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="100"/>
         <source>Enable special inconsistent PreferExternalManifest behaviour, as needed for some Edge fixes</source>
         <translation>Bazı Edge düzeltmeleri için gerektiği gibi özel tutarsız PreferExternalManifest davranışını etkinleştirir</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="72"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="101"/>
         <source>Set RpcMgmtSetComTimeout usage for specific processes</source>
         <translation>Belirli işlemler için RpcMgmtSetComTimeout kullanımını ayarlar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="73"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="102"/>
         <source>Makes a write open call to a file that won&apos;t be copied fail instead of turning it read-only.</source>
         <translation>Kopyalanmayacak bir dosyaya yapılan yazma açma çağrısını salt okunur hale getirmek yerine başarısız kılar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="76"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="105"/>
+        <source>Override &apos;Drop rights from Administrators and Power Users groups&apos; for specified processes. A process can only keep admin rights if the process starting it has them too, hence when a program is set to &apos;n&apos;, start.exe is set to &apos;n&apos; as well, as it starts programs launched from SandMan or the context menu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsAdvanced.cpp" line="106"/>
         <source>Make specified processes think they have admin permissions.</source>
         <translation>Belirtilen işlemlerin yönetici izinlerine sahip olduklarını düşünmelerini sağlar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="77"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="107"/>
         <source>Force specified processes to wait for a debugger to attach.</source>
         <translation>Belirtilen işlemleri bir hata ayıklayıcının bağlanmasına beklemeye zorlar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="79"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
         <source>Sandbox file system root</source>
         <translation>Korumalı alan dosya sistemi kökü</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="80"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
         <source>Sandbox registry root</source>
         <translation>Korumalı alan kayıt defteri kökü</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="81"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="111"/>
         <source>Sandbox ipc root</source>
         <translation>Korumalı alan ipc kökü</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="167"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="197"/>
         <source>Name|Type|Value</source>
         <translation>Ad|Tür|Değer</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="807"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="816"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="877"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="888"/>
         <source>bytes (unlimited)</source>
         <translation>bayt (sınırsız)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="810"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="819"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="880"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="891"/>
         <source>bytes (%1)</source>
         <translation>bayt (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="825"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="834"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="897"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="906"/>
         <source>unlimited</source>
         <translation>sınırsız</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="837"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="909"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1011"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1102"/>
         <source>Add special option:</source>
         <translation>Özel seçenek ekle:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1160"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1164"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1251"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1255"/>
         <source>On Start</source>
         <translation>Başlangıçta</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1161"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1169"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1173"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1177"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1181"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1252"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1260"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1264"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1268"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1272"/>
         <source>Run Command</source>
         <translation>Komutu Çalıştır</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1165"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1256"/>
         <source>Start Service</source>
         <translation>Hizmeti Başlat</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1168"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1259"/>
         <source>On Init</source>
         <translation>İlk Kullanımda</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1172"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1263"/>
         <source>On File Recovery</source>
         <translation>Doysa Kurtarmada</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1176"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1267"/>
         <source>On Delete Content</source>
         <translation>İçerik Silmede</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1180"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1271"/>
         <source>On Terminate</source>
         <translation>Sonlandığında</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1278"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
         <source>Please enter a program file name to allow access to this sandbox</source>
         <translation>Bu korumalı alana erişime izin vermek için lütfen bir program dosyası adı girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1289"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1380"/>
         <source>Please enter a program file name to deny access to this sandbox</source>
         <translation>Bu korumalı alana erişimi reddetmek için lütfen bir program dosyası adı girin</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
         <source>Deny</source>
         <translation>Reddet</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1527"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1628"/>
         <source>Global</source>
         <translation>Genel</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1528"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1629"/>
         <source>Template</source>
         <translation>Şablon</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1579"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1685"/>
         <source>Failed to retrieve firmware table information.</source>
         <translation>Ürün yazılımı tablosu bilgileri alınamadı.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1587"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1693"/>
         <source>Firmware table saved successfully to host registry: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;you can copy it to the sandboxed registry to have a different value for each box.</source>
         <translation>Ürün yazılımı tablosu ana bilgisayar kayıt defterine başarıyla kaydedildi: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;her alan için farklı bir değere sahip olacak şekilde bu anahtarı korumalı alan kayıt defterine kopyalayabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1194"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1214"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1224"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1234"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1244"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1285"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1305"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1315"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1325"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1335"/>
         <source>Please enter the command line to be executed</source>
         <translation>Lütfen çalıştırılacak komut satırını girin</translation>
     </message>
@@ -4758,6 +5299,494 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <source>Save anyway</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="94"/>
+        <location filename="Windows/OptionsPlatform.cpp" line="98"/>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="99"/>
+        <source>Host name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="100"/>
+        <source>Answer with (empty: blocked)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="197"/>
+        <source>Files and folders of this system an isolated box is given as they are (Open), shown without the right to change them (Read Only), kept from (Closed), or given an own, empty copy of (Box Only). Paths are those of this system; %HOME% stands for your home folder. Of two rules the one for the longer path holds for what is under it. The rules are those in force when the box starts, and an open box has none: it reaches everything.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="200"/>
+        <source>Box icon:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="204"/>
+        <source>Allow only selected programs to start in this box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="205"/>
+        <source>Show a message when a program was ended for this</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="206"/>
+        <source>Network access of the box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="208"/>
+        <source>Host names the programs of the box do not get resolved, or get resolved to addresses given here. A name is taken as written; * stands for any run of characters, so *.example.com is every name below example.com. Several addresses are separated by semicolons. A box with such a filter gets a network connection and a resolver of its own (the packages passt and nftables are needed), and its programs cannot ask any other resolver; names looked up through a web service (DNS over HTTPS) are not seen. A firewall rule may name a host in place of an address as well. Changes hold from the next start of the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="215"/>
+        <source>Rules for all programs of the box: allow or block by port, address and protocol. What no rule speaks of is allowed, or refused when Network Access is set to block - the rules are then the exceptions, and looking up names needs a rule that allows port 53. Of two rules that fit, the one that says more holds. A box with rules gets a network connection of its own; this needs the packages passt and nftables, and a box whose rules cannot be put in place is not started. Rules hold from the next start of the box. An open box is changed in nothing else by this: its programs see this system as it is, but for the network.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="221"/>
+        <source>Network Access</source>
+        <translation type="unfinished">Ağ Erişimi</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="223"/>
+        <source>Offer this box where a program is started in a box of one&apos;s choice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="224"/>
+        <source>Always show this box in the tray icon&apos;s menu (pinned)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="225"/>
+        <source>Templates add settings to the box: components to install, a Windows version, settings for particular programs, and what an isolated box may reach.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="227"/>
+        <source>Note: Wine starts programs itself, nothing outside it can keep one from starting. A program that may not run is ended as soon as it is seen, about a second after it started. While the setup steps of the box run, every program may.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="233"/>
+        <source>Data protection: an empty home folder, but for the prefix and the box&apos;s folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="235"/>
+        <source>With data protection the box&apos;s programs see an empty home folder: only the prefix and the folders the box is given (Files tab) are there. The rest of the system they see as an isolated box does. The same as the box types &quot;with Data Protection&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="249"/>
+        <source>What the programs of this box do, written to the box&apos;s log and shown in the Trace Log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="261"/>
+        <source>Files: every file opened, with its path and the result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="262"/>
+        <source>Registry: every key opened, and the values read and set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="263"/>
+        <source>COM objects created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="264"/>
+        <source>What programs write for a debugger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="265"/>
+        <source>Every call into Windows&apos; libraries (a great deal of output, and slow)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="266"/>
+        <source>Offer files for recovery as soon as a program of the box has saved them (Immediate Recovery)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="267"/>
+        <source>For an isolated box, while it runs: a file saved into one of the folders above is offered at once. With no folders listed these are your desktop, documents, downloads, music, pictures and videos folders.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="268"/>
+        <source>Network connections: where the box&apos;s programs connect to, and what the firewall refused</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="269"/>
+        <source>TCP and UDP, by address and port. Noted by the box&apos;s firewall, which the box is given for this: the packages passt and nftables are needed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="272"/>
+        <source>Host names looked up (DNS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="273"/>
+        <source>Noted by a resolver of the box&apos;s own, which the box is given for this: the packages passt and nftables are needed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="274"/>
+        <source>Libraries loaded, and whether Wine&apos;s own or a Windows one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="281"/>
+        <source>These hold for programs started after they were set. Errors are written to the log in any case. The log is the file .wineboxie/programs.log in the box&apos;s folder (the box&apos;s menu, Box Content, Show Log); with the Trace Log switched on in the View menu, what is added to it is shown there as it comes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="290"/>
+        <source>Resource Limits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="293"/>
+        <source>Limits on what the programs of this box may use, all of them together</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="294"/>
+        <source>Memory:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="295"/>
+        <source>Processes and threads:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="296"/>
+        <source>Processor time (% of all processors):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="297"/>
+        <source>In bytes, or with a unit: 512M, 8G; empty: no limit. A program that needs more than is left is ended by the system; nothing is moved to swap space to get around the limit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="298"/>
+        <source>Empty: no limit. Threads count as well as processes: Wine alone uses some dozens, a program easily a hundred.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="299"/>
+        <source>1 to 100; empty: no limit. 100 is all processors of this computer fully used.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="322"/>
+        <source>The limits are those of a control group of your session&apos;s systemd, in which every program of the box is started. They hold from the next program started, and for what runs in the box already. A box whose limits cannot be put in force is not started.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="326"/>
+        <source>On this system: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="347"/>
+        <source>The frame is drawn inside Wine, by the helper this program keeps in every running box, around the window of the box that is in front. It is there while this program runs. Changes show at once.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="350"/>
+        <source>The helper is switched off in the global settings (Wine page): no frame is drawn until it is switched on there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="363"/>
+        <source>This needs a supporter certificate. Switching the network of an open box off does not.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="364"/>
+        <source>This needs a supporter certificate with the network option.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="402"/>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="403"/>
+        <source>Remove</source>
+        <translation type="unfinished">Kaldır</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="419"/>
+        <source>Port Forwarding</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="420"/>
+        <source>Ports of this system passed on into the box, for a program in it that is to be reached from outside. A box with a network of its own - one with firewall rules, a filter on names, a proxy or a port named here - is reached by nothing else. Changes hold from the next start of the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="422"/>
+        <source>Port here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="422"/>
+        <source>Port in the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="422"/>
+        <source>Protocol</source>
+        <translation type="unfinished">Protokol</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="422"/>
+        <source>Address here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="430"/>
+        <source>Drives</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="431"/>
+        <source>Folders of this system the box has as drives of its Windows - a stick, a disk, any folder - and images of discs (ISO), for an old game that wants its CD. The box may read and write a folder, whatever its kind; an image only read. A drive appears with the next program started; an isolated box that is running has to be ended and started again to see it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="434"/>
+        <source>Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="434"/>
+        <source>Folder or image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="434"/>
+        <source>Type</source>
+        <translation type="unfinished">Tür</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="447"/>
+        <source>Address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="448"/>
+        <source>Bypass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="450"/>
+        <source>All TCP connections of the box go through this proxy - SOCKS5, or a web proxy where the address is written http://... - but for the addresses and names listed under Bypass; anything else but questions for names does not leave the box. One proxy, for all programs of the box. Names are looked up by the proxy, not by this system. The box gets a network connection of its own for this (the packages passt and nftables are needed). Changes hold from the next start of the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="465"/>
+        <location filename="Windows/OptionsPlatform.cpp" line="535"/>
+        <source>the same</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="466"/>
+        <location filename="Windows/OptionsPlatform.cpp" line="537"/>
+        <source>TCP and UDP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="466"/>
+        <source>all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="480"/>
+        <source>CD-ROM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="481"/>
+        <source>Floppy disk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="482"/>
+        <source>Network drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="483"/>
+        <source>Disk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="495"/>
+        <source>An image of a disc: mounted for the box, read only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="529"/>
+        <source>Pass a Port on into the Box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="533"/>
+        <source>8080, or a range: 5000-5010</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="541"/>
+        <source>all; 127.0.0.1 for this computer alone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="542"/>
+        <source>Port of this system:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="543"/>
+        <source>Port in the box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="544"/>
+        <source>Protocol:</source>
+        <translation type="unfinished">Protokol:</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="545"/>
+        <source>On the address:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="557"/>
+        <source>A port is a number from 1 to 65535, or a range of them: 5000-5010.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="561"/>
+        <source>%1 is not an address of this system.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="600"/>
+        <source>Add a Drive to the Box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="604"/>
+        <source>A folder of this system</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="605"/>
+        <source>An image of a disc (ISO)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="611"/>
+        <source>Images are mounted with fuseiso, which is not installed (package fuseiso).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="618"/>
+        <source>Browse...</source>
+        <translation type="unfinished">Gözat...</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="626"/>
+        <source>What Windows programs are told the drive is. A game that checks for its disc wants a CD-ROM.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="629"/>
+        <source>Drive of:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="630"/>
+        <source>Folder or image:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="631"/>
+        <source>Type:</source>
+        <translation type="unfinished">Tür:</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="632"/>
+        <source>Letter in the box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="645"/>
+        <source>Select the image of a disc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="645"/>
+        <source>Images of discs (*.iso *.ISO);;All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="646"/>
+        <source>Select the folder the box is to have as a drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="656"/>
+        <source>Select an image of a disc, a file of this system.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="656"/>
+        <source>Select a folder of this system.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="660"/>
+        <source>A path with a &apos;;&apos; in it cannot be a drive of the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="747"/>
+        <source>No effect in an open box: it does not isolate. What is set here is kept, for when the box is made an isolated one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="752"/>
+        <source>An open box does not isolate: its links always go to this system&apos;s browser and mail program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsPlatform.cpp" line="772"/>
+        <source>No effect in an open box: it does not isolate.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>CPathEdit</name>
@@ -4775,6 +5804,59 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="38"/>
         <source>Browse</source>
         <translation>Göz At</translation>
+    </message>
+</context>
+<context>
+    <name>CPopUpDiagPrompt</name>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="461"/>
+        <source>Submit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="463"/>
+        <source>Review and Submit an issue report with diagnostic data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="466"/>
+        <source>Submit an issue report without review.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="470"/>
+        <source>Submit an issue report with diagnostic data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="473"/>
+        <source>Review and Submit an issue report using the wizard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="480"/>
+        <source>Discard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="481"/>
+        <source>Discard the collected diagnostic data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="486"/>
+        <source>Dismiss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="487"/>
+        <source>Dismiss this notification, you will be prompted again later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="490"/>
+        <source>Disable collection of diagnostic data (not recomended)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4947,64 +6029,76 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpWindow</name>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="568"/>
+        <location filename="Windows/PopUpWindow.cpp" line="603"/>
         <source>an UNKNOWN process.</source>
         <translation>BİLİNMEYEN bir işlem.</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="28"/>
+        <location filename="Windows/PopUpWindow.cpp" line="44"/>
         <source>Sandboxie-Plus Notifications</source>
         <translation>Sandboxie-Plus Bildirimleri</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="568"/>
+        <location filename="Windows/PopUpWindow.cpp" line="603"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="658"/>
-        <location filename="Windows/PopUpWindow.cpp" line="660"/>
+        <location filename="Windows/PopUpWindow.cpp" line="693"/>
+        <location filename="Windows/PopUpWindow.cpp" line="695"/>
         <source>UNKNOWN</source>
         <translation>BİLİNMEYEN</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="316"/>
+        <location filename="Windows/PopUpWindow.cpp" line="340"/>
         <source>Do you want to allow the print spooler to write outside the sandbox for %1 (%2)?</source>
         <translation>Yazdırma biriktiricisinin %1 (%2) için korumalı alanın dışına yazmasına izin vermek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="498"/>
+        <location filename="Windows/PopUpWindow.cpp" line="523"/>
         <source>Do you want to allow %4 (%5) to copy a %1 large file into sandbox: %2?
 File name: %3</source>
         <translation>%4&apos;nin (%5) %1 boyutundaki dosyayı korumalı alana kopyalanmasına izin vermek istiyor musunuz: %2?
 Dosya adı: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="504"/>
+        <location filename="Windows/PopUpWindow.cpp" line="529"/>
         <source>Do you want to allow %1 (%2) access to the internet?
 Full path: %3</source>
         <translation>%1&apos;nin (%2) internete erişmesine izin vermek istiyor musunuz?
 Tam yol: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="566"/>
+        <location filename="Windows/PopUpWindow.cpp" line="596"/>
+        <source>%1 is eligible for quick recovery from %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.cpp" line="598"/>
+        <location filename="Windows/PopUpWindow.cpp" line="600"/>
         <source>%1 is eligible for quick recovery from %2.
 The file was written by: %3</source>
         <translation>%1 dosyası %2 içinden hızlı kurtarılmaya uygundur.
 Dosyayı yazan: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="666"/>
+        <location filename="Windows/PopUpWindow.cpp" line="701"/>
         <source>Migrating a large file %1 into the sandbox %2, %3 left.
 Full path: %4</source>
         <translation>%1 boyutundaki dosya %2 korumalı alanına taşınıyor, %3 kaldı.
 Tam yol: %4</translation>
     </message>
+    <message>
+        <location filename="Windows/PopUpWindow.cpp" line="749"/>
+        <source>%1 recorded %2 relevant diagnostic events.
+This data can help improving sandboxie and aid in its developement.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>CProgressDialog</name>
     <message>
-        <location filename="../MiscHelpers/Common/ProgressDialog.h" line="101"/>
+        <location filename="../MiscHelpers/Common/ProgressDialog.h" line="136"/>
         <source>Close (%1)</source>
         <translation>Kapat (%1)</translation>
     </message>
@@ -5012,22 +6106,22 @@ Tam yol: %4</translation>
 <context>
     <name>CRecoveryLogWnd</name>
     <message>
-        <location filename="SandManRecovery.cpp" line="351"/>
+        <location filename="SandManRecovery.cpp" line="376"/>
         <source>Sandboxie-Plus - Recovery Log</source>
         <translation>Sandboxie-Plus - Kurtarma Günlüğü</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="362"/>
+        <location filename="SandManRecovery.cpp" line="387"/>
         <source>Time|Box Name|File Path</source>
         <translation>Zaman|Alan Adı|Dosya Yolu</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="370"/>
+        <location filename="SandManRecovery.cpp" line="395"/>
         <source>Cleanup Recovery Log</source>
         <translation>Temizleme Kurtarma Günlüğü</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="380"/>
+        <location filename="SandManRecovery.cpp" line="405"/>
         <source>The following files were recently recovered and moved out of a sandbox.</source>
         <translation>Şu dosyalar yakın zamanda kurtarıldı ve bir korumalı alandan taşındı.</translation>
     </message>
@@ -5035,94 +6129,94 @@ Tam yol: %4</translation>
 <context>
     <name>CRecoveryWindow</name>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="475"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="528"/>
         <source>File Name</source>
         <translation>Dosya Adı</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="476"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="529"/>
         <source>File Size</source>
         <translation>Dosya Boyutu</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="477"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="530"/>
         <source>Full Path</source>
         <translation>Tam yol</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="609"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="638"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="1280"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="669"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="698"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1361"/>
         <source>Select Directory</source>
         <translation>Dizin Seç</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="442"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="495"/>
         <source>%1 - File Recovery</source>
         <translation>%1 - Dosya Kurtarma</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="959"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1035"/>
         <source>%1 file(s) hidden by AutoRecoverIgnore</source>
         <translation>%1 dosya AutoRecoverIgnore tarafından gizlendi</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1310"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1391"/>
         <source>Recovering File(s)...</source>
         <translation>Dosya(lar) Kurtarılıyor...</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1316"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1397"/>
         <source>There are %1 files and %2 folders in the sandbox, occupying %3 of disk space.</source>
         <translation>Korumalı alanda %3 disk alanı kaplayan %1 dosya ve %2 klasör var.</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="801"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="861"/>
         <source>There are %1 new files available to recover.</source>
         <translation>Kurtarılabilecek %1 yeni dosya var.</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="523"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="576"/>
         <source>Remember target selection</source>
         <translation>Hedef seçimini hatırla</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="567"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="627"/>
         <source>Original location</source>
         <translation>Gerçek konum</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="568"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="628"/>
         <source>Browse for location</source>
         <translation>Konum için göz atın</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="569"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="629"/>
         <source>Clear folder list</source>
         <translation>Klasör listesini temizle</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="683"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="743"/>
         <source>No Files selected!</source>
         <translation>Hiçbir Dosya Seçilmedi!</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="687"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="747"/>
         <source>Do you really want to delete %1 selected files?</source>
         <translation>Seçili %1 dosyayı gerçekten silmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="744"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="804"/>
         <source>Close until all programs stop in this box</source>
         <translation>Bu alandaki tüm programlar sonlanıncaya kadar kapat</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="529"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="582"/>
         <source>Delete everything, including all snapshots</source>
         <translation>Tüm anlık görüntüler dahil her şeyi sil</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="745"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="805"/>
         <source>Close and Disable Immediate Recovery for this box</source>
         <translation>Kapat ve bu alan için Anında Kurtarmayı devre dışı bırak</translation>
     </message>
@@ -5160,34 +6254,34 @@ Tam yol: %4</translation>
         <translation>Kaydedilmemiş taslakları at. Tamam ile daha önce kaydedilen değişiklikler korunur.</translation>
     </message>
     <message>
-        <location filename="Windows/RenameSandboxDialog.cpp" line="87"/>
+        <location filename="Windows/RenameSandboxDialog.cpp" line="90"/>
         <source>Discard unsaved renames?</source>
         <translation>Kaydedilmemiş yeniden adlandırmalar atılsın mı?</translation>
     </message>
     <message>
-        <location filename="Windows/RenameSandboxDialog.cpp" line="88"/>
+        <location filename="Windows/RenameSandboxDialog.cpp" line="91"/>
         <source>Discard all unsaved sandbox names and aliases?
 Changes already saved with OK will be kept.</source>
         <translation>Kaydedilmemiş tüm korumalı alan adları ve takma adları atılsın mı?
 Tamam ile daha önce kaydedilen değişiklikler korunacaktır.</translation>
     </message>
     <message>
-        <location filename="Windows/RenameSandboxDialog.cpp" line="111"/>
+        <location filename="Windows/RenameSandboxDialog.cpp" line="114"/>
         <source>Generate a new GUID</source>
         <translation>Yeni bir GUID oluştur</translation>
     </message>
     <message>
-        <location filename="Windows/RenameSandboxDialog.cpp" line="111"/>
+        <location filename="Windows/RenameSandboxDialog.cpp" line="114"/>
         <source>Use a random GUID as sandbox name</source>
         <translation>Korumalı alan adı olarak rastgele bir GUID kullan</translation>
     </message>
     <message>
-        <location filename="Windows/RenameSandboxDialog.cpp" line="119"/>
+        <location filename="Windows/RenameSandboxDialog.cpp" line="122"/>
         <source>Replace alias?</source>
         <translation>Takma ad değiştirilsin mi?</translation>
     </message>
     <message>
-        <location filename="Windows/RenameSandboxDialog.cpp" line="120"/>
+        <location filename="Windows/RenameSandboxDialog.cpp" line="123"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
         <translation>Takma ad alanı boş değil. Geçerli korumalı alan adıyla değiştirilsin mi?</translation>
     </message>
@@ -5195,27 +6289,27 @@ Tamam ile daha önce kaydedilen değişiklikler korunacaktır.</translation>
 <context>
     <name>CRunPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="621"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="628"/>
         <source>Troubleshooting ...</source>
         <translation>Sorun giderme ...</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="622"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="629"/>
         <source></source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="644"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="651"/>
         <source>This troubleshooting procedure could not be initialized. You can click on next to submit an issue report.</source>
         <translation>Bu sorunu giderme işlemi başlatılamadı. Bir sorun raporu göndermek için ileri&apos;ye tıklayabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="757"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="764"/>
         <source>Something failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</source>
         <translation>Dahili olarak bir sorun oluştu ve bu sorun giderme işlemi devam edemiyor. Bir sorun raporu göndermek için İleri&apos;ye tıklayabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="758"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="765"/>
         <source>
 
 Error: </source>
@@ -5227,114 +6321,114 @@ Hata: </translation>
 <context>
     <name>CSBUpdate</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="622"/>
+        <location filename="Wizards/SetupWizard.cpp" line="739"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; updater</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; güncelleyiciyi yapılandırın</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="623"/>
+        <location filename="Wizards/SetupWizard.cpp" line="740"/>
         <source>Like with any other security product, it&apos;s important to keep your Sandboxie-Plus up to date.</source>
         <translation>Diğer tüm güvenlik ürünlerinde olduğu gibi, Sandboxie-Plus&apos;ınızı güncel tutmanız önemlidir.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="631"/>
+        <location filename="Wizards/SetupWizard.cpp" line="748"/>
         <source>Regularly check for all updates to Sandboxie-Plus and optional components</source>
         <translation>Sandboxie-Plus ve isteğe bağlı bileşenlere yönelik tüm güncellemeleri düzenli olarak denetle</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="632"/>
+        <location filename="Wizards/SetupWizard.cpp" line="749"/>
         <source>Let Sandboxie regularly check for latest updates.</source>
         <translation>Sandboxie&apos;nin en son güncellemeleri düzenli olarak denetlemesine izin verir.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="642"/>
+        <location filename="Wizards/SetupWizard.cpp" line="759"/>
         <source>Check for new Sandboxie-Plus versions:</source>
         <translation>Yeni Sandboxie-Plus sürümlerini denetle:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="643"/>
+        <location filename="Wizards/SetupWizard.cpp" line="760"/>
         <source>Check for new Sandboxie-Plus builds.</source>
         <translation>Yeni Sandboxie-Plus derlemelerini denetler.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="649"/>
+        <location filename="Wizards/SetupWizard.cpp" line="766"/>
         <source>Select in which update channel to look for new Sandboxie-Plus builds:</source>
         <translation>Yeni Sandboxie-Plus derlemeleri için arama yapılacak kanalı seçin:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="658"/>
+        <location filename="Wizards/SetupWizard.cpp" line="775"/>
         <source>In the Stable Channel</source>
         <translation>Kararlı Kanalda</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="659"/>
+        <location filename="Wizards/SetupWizard.cpp" line="776"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
         <translation>Kararlı kanal, en son yayınlanan kararlı GitHub sürümlerini içerir.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="663"/>
+        <location filename="Wizards/SetupWizard.cpp" line="780"/>
         <source>In the Preview Channel - with newest experimental changes</source>
         <translation>Ön İzleme Kanalında - en yeni deneysel değişikliklerle</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="664"/>
+        <location filename="Wizards/SetupWizard.cpp" line="781"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
         <translation>Ön izleme kanalı, en son yayınlanan GitHub ön sürümlerini içerir.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="668"/>
+        <location filename="Wizards/SetupWizard.cpp" line="785"/>
         <source>In the Insider Channel - exclusive features</source>
         <translation>Insider Kanalında - ayrıcalıklı özellikler</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="669"/>
+        <location filename="Wizards/SetupWizard.cpp" line="786"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <translation>Insider kanalı, herkese açılacak yeni özelliklere ve hata düzeltmelerine erken erişim sağlar ve ayrıca kararlı kanaldaki ilgili tüm iyileştirmeleri de bulundurur.
 Ön izleme kanalından farklı olarak, genel kullanıma hazır olmayan denenmemiş, potansiyel olarak bozuk veya deneysel değişiklikleri içermez.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="674"/>
+        <location filename="Wizards/SetupWizard.cpp" line="791"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Kanalı&lt;/a&gt; hakkında daha fazla bilgi</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="683"/>
+        <location filename="Wizards/SetupWizard.cpp" line="800"/>
         <source>Keep Compatibility Templates up to date and apply hotfixes</source>
         <translation>Uyumluluk Şablonlarını güncel tut ve düzeltmeleri uygula</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="684"/>
+        <location filename="Wizards/SetupWizard.cpp" line="801"/>
         <source>Check for latest compatibility templates and hotfixes.</source>
         <translation>En son uyumluluk şablonlarını ve düzeltmelerini denetler.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="688"/>
+        <location filename="Wizards/SetupWizard.cpp" line="805"/>
         <source>Get the latest Scripts for the Troubleshooting Wizard</source>
         <translation>Sorun Giderme Sihirbazı için en son Betik Dosyalarını indir</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="689"/>
+        <location filename="Wizards/SetupWizard.cpp" line="806"/>
         <source>Check for latest troubleshooting scripts for the troubleshooting wizard.</source>
         <translation>Sorun giderme sihirbazı için en son sorun giderme betik dosyalarını denetler.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="693"/>
+        <location filename="Wizards/SetupWizard.cpp" line="810"/>
         <source>Keep the list of optional Add-on components up to date</source>
         <translation>İsteğe bağlı Eklenti bileşenlerinin listesini güncel tut</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="694"/>
+        <location filename="Wizards/SetupWizard.cpp" line="811"/>
         <source>Check for latest available add-ons.</source>
         <translation>Mevcut en son eklentileri denetler.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="703"/>
+        <location filename="Wizards/SetupWizard.cpp" line="820"/>
         <source>Sandboxie-Plus applies strict application restrictions, which can lead to compatibility issues. Stay updated with Sandboxie-Plus, including compatibility templates and troubleshooting, to ensure smooth operation amid Windows updates and application changes.</source>
         <translation>Sandboxie-Plus, uyumluluk sorunlarına yol açabilecek katı uygulama kısıtlamaları uygular. Windows güncellemeleri ve uygulama değişiklikleri sırasında sorunsuz çalışmayı sağlamak için uyumluluk şablonları ve sorun giderme de dahil olmak üzere Sandboxie-Plus ile güncel kalın.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="709"/>
+        <location filename="Wizards/SetupWizard.cpp" line="826"/>
         <source>Access to the latest compatibility templates and the online troubleshooting database requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>En son uyumluluk şablonlarına ve çevrimiçi sorun giderme veritabanına erişim geçerli bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; gerektirir.</translation>
     </message>
@@ -5342,27 +6436,27 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandBox</name>
     <message>
-        <location filename="SandMan.cpp" line="5814"/>
+        <location filename="SandMan.cpp" line="6669"/>
         <source>Waiting for folder: %1</source>
         <translation>Klasör bekleniyor: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5815"/>
+        <location filename="SandMan.cpp" line="6670"/>
         <source>Deleting folder: %1</source>
         <translation>Klasör siliniyor: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5816"/>
+        <location filename="SandMan.cpp" line="6671"/>
         <source>Merging folders: %1 &amp;gt;&amp;gt; %2</source>
         <translation>Klasörler birleştiriliyor: %1 &amp;gt;&amp;gt; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5817"/>
+        <location filename="SandMan.cpp" line="6672"/>
         <source>Finishing Snapshot Merge...</source>
         <translation>Anlık Görüntü Birleştirme Tamamlanıyor...</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="209"/>
+        <location filename="SbiePlusAPI_win.cpp" line="37"/>
         <source>Copying folder: %1</source>
         <translation>Klasör kopyalanıyor: %1</translation>
     </message>
@@ -5370,77 +6464,87 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandBoxPlus</name>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="843"/>
+        <location filename="SbiePlusAPI.cpp" line="651"/>
         <source>No Admin</source>
         <translation>Yönetici Yok</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="838"/>
+        <location filename="SbiePlusAPI.cpp" line="646"/>
         <source>No INet</source>
         <translation>INet Yok</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="836"/>
+        <location filename="SbiePlusAPI.cpp" line="644"/>
         <source>No INet (with Exceptions)</source>
         <translation>INet Yok (İstisnalarla)</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="846"/>
+        <location filename="SbiePlusAPI.cpp" line="654"/>
         <source>Auto Delete</source>
         <translation>Oto Silme</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="851"/>
+        <location filename="SbiePlusAPI.cpp" line="659"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="841"/>
+        <location filename="SbiePlusAPI.cpp" line="649"/>
         <source>Net Share</source>
         <translation>Net Paylaşımı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="829"/>
+        <location filename="SbiePlusAPI.cpp" line="637"/>
         <source>Enhanced Isolation</source>
         <translation>Geliştirilmiş Yalıtım</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="827"/>
+        <location filename="SbiePlusAPI.cpp" line="635"/>
         <source>Reduced Isolation</source>
         <translation>Azaltılmış Yalıtım</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="810"/>
+        <location filename="SbiePlusAPI.cpp" line="610"/>
         <source>Disabled</source>
         <translation>Devre Dışı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="821"/>
+        <location filename="SbiePlusAPI.cpp" line="623"/>
+        <source>Setting up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbiePlusAPI.cpp" line="625"/>
+        <source>Setup incomplete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbiePlusAPI.cpp" line="629"/>
         <source>OPEN Root Access</source>
         <translation>AÇIK Kök Erişimi</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="823"/>
+        <location filename="SbiePlusAPI.cpp" line="631"/>
         <source>Application Compartment</source>
         <translation>Uygulama Bölmesi</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="825"/>
+        <location filename="SbiePlusAPI.cpp" line="633"/>
         <source>NOT SECURE</source>
         <translation>GÜVENLİ DEĞİL</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="832"/>
+        <location filename="SbiePlusAPI.cpp" line="640"/>
         <source>Privacy Enhanced</source>
         <translation>Gelişmiş Gizlilik</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="855"/>
+        <location filename="SbiePlusAPI.cpp" line="663"/>
         <source> (Portable)</source>
         <translation> (Taşınabilir)</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="858"/>
+        <location filename="SbiePlusAPI.cpp" line="666"/>
         <source> (Virtual)</source>
         <translation> (Sanal)</translation>
     </message>
@@ -5448,157 +6552,157 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandMan</name>
     <message>
-        <location filename="SandMan.cpp" line="929"/>
-        <location filename="SandMan.cpp" line="1101"/>
+        <location filename="SandMan.cpp" line="1069"/>
+        <location filename="SandMan.cpp" line="1266"/>
         <source>Exit</source>
         <translation>Çıkış</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4646"/>
+        <location filename="SandMan.cpp" line="5355"/>
         <source>Sandboxie-Plus was started in portable mode and it needs to create necessary services. This will prompt for administrative privileges.</source>
         <translation>Sandboxie-Plus taşınabilir modda başlatıldı ve gerekli hizmetleri oluşturması gerekiyor. Bunun için yönetici ayrıcalıkları isteyecektir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="965"/>
+        <location filename="SandMan.cpp" line="1105"/>
         <source>Cleanup Processes</source>
         <translation>İşlemleri Temizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="864"/>
+        <location filename="SandMan.cpp" line="982"/>
         <source>&amp;Help</source>
         <translation>&amp;Yardım</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="932"/>
-        <location filename="SandMan.cpp" line="1103"/>
+        <location filename="SandMan.cpp" line="1072"/>
+        <location filename="SandMan.cpp" line="1268"/>
         <source>&amp;View</source>
         <translation>&amp;Görünüm</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5347"/>
+        <location filename="SandMan.cpp" line="6149"/>
         <source>Error deleting sandbox folder: %1</source>
         <translation>Korumalı alan klasörü silinirken hata: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="883"/>
-        <location filename="SandMan.cpp" line="5752"/>
+        <location filename="SandMan.cpp" line="1001"/>
+        <location filename="SandMan.cpp" line="6607"/>
         <source>About Sandboxie-Plus</source>
         <translation>Sandboxie-Plus Hakkında</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="553"/>
-        <location filename="SandMan.cpp" line="3011"/>
+        <location filename="SandMan.cpp" line="611"/>
+        <location filename="SandMan.cpp" line="3551"/>
         <source>Sandboxie-Plus v%1</source>
         <translation>Sandboxie-Plus v%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="819"/>
+        <location filename="SandMan.cpp" line="923"/>
         <source>Start Driver</source>
         <translation>Sürücüyü Başlat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="818"/>
+        <location filename="SandMan.cpp" line="922"/>
         <source>Install Driver</source>
         <translation>Sürücüyü Yükle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="821"/>
+        <location filename="SandMan.cpp" line="925"/>
         <source>Uninstall Driver</source>
         <translation>Sürücüyü Kaldır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="880"/>
+        <location filename="SandMan.cpp" line="998"/>
         <source>Check for Updates</source>
         <translation>Güncellemeleri Denetle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="878"/>
+        <location filename="SandMan.cpp" line="996"/>
         <source>Visit Support Forum</source>
         <translation>Destek Forumu&apos;nu Ziyaret Et</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="6140"/>
         <source>Failed to copy configuration from sandbox %1: %2</source>
         <translation>%1 korumalı alanından yapılandırma kopyalaması başarısız oldu: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="852"/>
+        <location filename="SandMan.cpp" line="970"/>
         <source>Simple View</source>
         <translation>Basit Görünüm</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4511"/>
+        <location filename="SandMan.cpp" line="5213"/>
         <source>Login Failed: %1</source>
         <translation>Giriş başarısız: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="964"/>
+        <location filename="SandMan.cpp" line="1104"/>
         <source>Clean Up</source>
         <translation>Temizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1832"/>
-        <location filename="SandMan.cpp" line="2503"/>
-        <location filename="SandMan.cpp" line="3050"/>
-        <location filename="SandMan.cpp" line="4647"/>
-        <location filename="SandMan.cpp" line="5104"/>
-        <location filename="SandMan.cpp" line="5120"/>
+        <location filename="SandMan.cpp" line="2043"/>
+        <location filename="SandMan.cpp" line="2904"/>
+        <location filename="SandMan.cpp" line="3595"/>
+        <location filename="SandMan.cpp" line="5356"/>
+        <location filename="SandMan.cpp" line="5850"/>
+        <location filename="SandMan.cpp" line="5866"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Bu mesajı bir daha gösterme.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="826"/>
+        <location filename="SandMan.cpp" line="930"/>
         <source>Uninstall Service</source>
         <translation>Hizmeti Kaldır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="824"/>
+        <location filename="SandMan.cpp" line="928"/>
         <source>Start Service</source>
         <translation>Hizmeti Başlat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="823"/>
+        <location filename="SandMan.cpp" line="927"/>
         <source>Install Service</source>
         <translation>Hizmeti Yükle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5358"/>
+        <location filename="SandMan.cpp" line="6160"/>
         <source>Failed to remove old snapshot directory &apos;%1&apos;</source>
         <translation>Eski anlık görüntü dizini kaldırılamadı &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5119"/>
+        <location filename="SandMan.cpp" line="5865"/>
         <source>The changes will be applied automatically as soon as the editor is closed.</source>
         <translation>Düzenleyici kapatılır kapatılmaz değişiklikler otomatik olarak uygulanacaktır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1815"/>
+        <location filename="SandMan.cpp" line="2026"/>
         <source>Do you want to close Sandboxie Manager?</source>
         <translation>Sandboxie Yöneticisi&apos;ni kapatmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5354"/>
+        <location filename="SandMan.cpp" line="6156"/>
         <source>Failed to create directory for new snapshot</source>
         <translation>Yeni anlık görüntü için dizin oluşturulamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="820"/>
+        <location filename="SandMan.cpp" line="924"/>
         <source>Stop Driver</source>
         <translation>Sürücüyü Durdur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1709"/>
+        <location filename="SandMan.cpp" line="1884"/>
         <source>Sbie Messages</source>
         <translation>Sbie Mesajları</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="143"/>
-        <location filename="SandManRecovery.cpp" line="197"/>
+        <location filename="SandManRecovery.cpp" line="148"/>
+        <location filename="SandManRecovery.cpp" line="207"/>
         <source>Checking file %1</source>
         <translation>%1 dosyası denetleniyor</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="151"/>
+        <location filename="SandManRecovery.cpp" line="156"/>
         <source>The file %1 failed a security check!
 
 %2</source>
@@ -5607,12 +6711,12 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 %2</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="159"/>
+        <location filename="SandManRecovery.cpp" line="164"/>
         <source>All files passed the checks</source>
         <translation>Tüm dosyalar denetimi geçti</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="216"/>
+        <location filename="SandManRecovery.cpp" line="226"/>
         <source>The file %1 failed a security check, do you want to recover it anyway?
 
 %2</source>
@@ -5621,257 +6725,257 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 %2</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="281"/>
+        <location filename="SandManRecovery.cpp" line="301"/>
         <source>Failed to recover some files: 
 </source>
         <translation>Bazı dosyalar kurtarılamadı: 
 </translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="317"/>
+        <location filename="SandManRecovery.cpp" line="342"/>
         <source>Sandbox name: %1</source>
         <translation>Alan adı: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5351"/>
+        <location filename="SandMan.cpp" line="6153"/>
         <source>Failed to move directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>&apos;%1&apos; dizini, &apos;%2&apos; dizinine taşınamadı</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="240"/>
+        <location filename="SandManRecovery.cpp" line="250"/>
         <source>Recovering file %1 to %2</source>
         <translation>%1&apos;dan %2&apos;a dosya kurtarılıyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="877"/>
+        <location filename="SandMan.cpp" line="995"/>
         <source>Online Documentation</source>
         <translation>Çevrimiçi Belgeler</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4783"/>
-        <location filename="SandMan.cpp" line="4785"/>
-        <location filename="SandMan.cpp" line="5406"/>
+        <location filename="SandMan.cpp" line="5502"/>
+        <location filename="SandMan.cpp" line="5504"/>
+        <location filename="SandMan.cpp" line="6208"/>
         <source>Sandboxie-Plus - Error</source>
         <translation>Sandboxie-Plus - Hata</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1692"/>
+        <location filename="SandMan.cpp" line="1867"/>
         <source>Time|Message</source>
         <translation>Zaman|Mesaj</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="996"/>
+        <location filename="SandMan.cpp" line="1136"/>
         <source>&amp;Options</source>
         <translation>&amp;Seçenekler</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="152"/>
+        <location filename="SandManTray.cpp" line="150"/>
         <source>Show/Hide</source>
         <translation>Göster/Gizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5350"/>
+        <location filename="SandMan.cpp" line="6152"/>
         <source>A sandbox must be emptied before it can be deleted.</source>
         <translation>Bir korumalı alan, silinmeden önce boşaltılmalıdır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5343"/>
+        <location filename="SandMan.cpp" line="6145"/>
         <source>The sandbox name can contain only letters, digits and underscores which are displayed as spaces.</source>
         <translation>Korumalı alan adı yalnızca harf, rakam ve alt çizgi içerebilir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="812"/>
+        <location filename="SandMan.cpp" line="916"/>
         <source>&amp;Maintenance</source>
         <translation>&amp;Bakım</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5342"/>
+        <location filename="SandMan.cpp" line="6144"/>
         <source>The sandbox name can not be a device name.</source>
         <translation>Korumalı alan adı bir cihaz adı olamaz.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5408"/>
+        <location filename="SandMan.cpp" line="6210"/>
         <source>Operation failed for %1 item(s).</source>
         <translation>%1 öge için işlem başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="997"/>
-        <location filename="SandMan.cpp" line="1156"/>
+        <location filename="SandMan.cpp" line="1137"/>
+        <location filename="SandMan.cpp" line="1329"/>
         <source>Global Settings</source>
         <translation>Genel Ayarlar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="890"/>
-        <location filename="SandMan.cpp" line="1132"/>
+        <location filename="SandMan.cpp" line="1009"/>
+        <location filename="SandMan.cpp" line="1298"/>
         <source>&amp;Sandbox</source>
         <translation>&amp;Korumalı Alan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1245"/>
-        <location filename="SandMan.cpp" line="1426"/>
-        <location filename="SandMan.cpp" line="1427"/>
+        <location filename="SandMan.cpp" line="1418"/>
+        <location filename="SandMan.cpp" line="1601"/>
+        <location filename="SandMan.cpp" line="1602"/>
         <source>Cleanup</source>
         <translation>Temizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="814"/>
+        <location filename="SandMan.cpp" line="918"/>
         <source>Disconnect</source>
         <translation>Bağlantıyı Kes</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="813"/>
+        <location filename="SandMan.cpp" line="917"/>
         <source>Connect</source>
         <translation>Bağlan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4493"/>
+        <location filename="SandMan.cpp" line="5195"/>
         <source>Only Administrators can change the config.</source>
         <translation>Yalnızca Yöneticiler yapılandırmayı değiştirebilir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5356"/>
+        <location filename="SandMan.cpp" line="6158"/>
         <source>Snapshot not found</source>
         <translation>Anlık görüntü bulunamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="816"/>
+        <location filename="SandMan.cpp" line="920"/>
         <source>Stop All</source>
         <translation>Tümünü Durdur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5345"/>
+        <location filename="SandMan.cpp" line="6147"/>
         <source>Delete protection is enabled for the sandbox</source>
         <translation>Korumalı alan için silme koruması etkinleştirilmiş</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="817"/>
+        <location filename="SandMan.cpp" line="921"/>
         <source>&amp;Advanced</source>
         <translation>&amp;Gelişmiş</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4812"/>
+        <location filename="SandMan.cpp" line="5534"/>
         <source>Executing maintenance operation, please wait...</source>
         <translation>Bakım işlemi yapılıyor, lütfen bekleyin...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="825"/>
+        <location filename="SandMan.cpp" line="929"/>
         <source>Stop Service</source>
         <translation>Hizmeti Durdur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="891"/>
-        <location filename="SandMan.cpp" line="1438"/>
-        <location filename="SandMan.cpp" line="1439"/>
+        <location filename="SandMan.cpp" line="1013"/>
+        <location filename="SandMan.cpp" line="1613"/>
+        <location filename="SandMan.cpp" line="1614"/>
         <source>Create New Box</source>
         <translation>Yeni Alan Oluştur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5344"/>
+        <location filename="SandMan.cpp" line="6146"/>
         <source>Failed to terminate all processes</source>
         <translation>Tüm işlemler sonlandırılamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="853"/>
+        <location filename="SandMan.cpp" line="971"/>
         <source>Advanced View</source>
         <translation>Gelişmiş Görünüm</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5340"/>
+        <location filename="SandMan.cpp" line="6142"/>
         <source>Failed to delete sandbox %1: %2</source>
         <translation>%1: %2 Korumalı alanı silinemedi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="900"/>
-        <location filename="SandMan.cpp" line="1059"/>
+        <location filename="SandMan.cpp" line="1026"/>
+        <location filename="SandMan.cpp" line="1205"/>
         <source>Terminate All Processes</source>
         <translation>Tüm İşlemleri Sonlandır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4503"/>
+        <location filename="SandMan.cpp" line="5205"/>
         <source>Please enter the configuration password.</source>
         <translation>Lütfen yapılandırma parolasını girin.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5361"/>
+        <location filename="SandMan.cpp" line="6163"/>
         <source>You are not authorized to update configuration in section &apos;%1&apos;</source>
         <translation>&apos;%1&apos; bölümündeki yapılandırmayı güncelleme yetkiniz yok</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5357"/>
+        <location filename="SandMan.cpp" line="6159"/>
         <source>Error merging snapshot directories &apos;%1&apos; with &apos;%2&apos;, the snapshot has not been fully merged.</source>
         <translation>&apos;%1&apos; ve &apos;%2&apos; anlık görüntü dizinleri birleştirilirken hata oluştu, anlık görüntü tam olarak birleştirilmedi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="967"/>
+        <location filename="SandMan.cpp" line="1107"/>
         <source>Cleanup Message Log</source>
         <translation>Mesaj Günlüğünü Temizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="882"/>
+        <location filename="SandMan.cpp" line="1000"/>
         <source>About the Qt Framework</source>
         <translation>Qt Framework Hakkında</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="971"/>
+        <location filename="SandMan.cpp" line="1111"/>
         <source>Keep terminated</source>
         <translation>Sonlandırılmışları Tut</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5339"/>
+        <location filename="SandMan.cpp" line="6141"/>
         <source>A sandbox of the name %1 already exists</source>
         <translation>%1 adında bir korumalı alan zaten var</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5362"/>
+        <location filename="SandMan.cpp" line="6164"/>
         <source>Failed to set configuration setting %1 in section %2: %3</source>
         <translation>%2 bölümündeki %1 yapılandırma ayarı ayarlanamadı: %3</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1040"/>
-        <location filename="SandMan.cpp" line="1166"/>
+        <location filename="SandMan.cpp" line="1185"/>
+        <location filename="SandMan.cpp" line="1339"/>
         <source>Reset all hidden messages</source>
         <translation>Tüm Gizlenmiş Mesajları Sıfırla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="831"/>
+        <location filename="SandMan.cpp" line="948"/>
         <source>Virtual Disks</source>
         <translation>Sanal Diskler</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="899"/>
-        <location filename="SandMan.cpp" line="1058"/>
+        <location filename="SandMan.cpp" line="1025"/>
+        <location filename="SandMan.cpp" line="1204"/>
         <source>Suspend All Processes</source>
         <translation>Tüm İşlemleri Askıya Al</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="901"/>
-        <location filename="SandMan.cpp" line="1060"/>
+        <location filename="SandMan.cpp" line="1027"/>
+        <location filename="SandMan.cpp" line="1206"/>
         <source>Lock All Encrypted Boxes</source>
         <translation>Tüm Şifreli Alanları Kilitle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="927"/>
-        <location filename="SandMan.cpp" line="1099"/>
+        <location filename="SandMan.cpp" line="1064"/>
+        <location filename="SandMan.cpp" line="1261"/>
         <source>Restart As Admin</source>
         <translation>Yönetici Olarak Başlat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1006"/>
+        <location filename="SandMan.cpp" line="1151"/>
         <source>Disable File Recovery</source>
         <translation>Dosya Kurtarmayı Devre Dışı Bırak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1009"/>
+        <location filename="SandMan.cpp" line="1154"/>
         <source>Disable Message Popup</source>
         <translation>Açılır Mesaj Penceresini Devre Dışı Bırak</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1519"/>
+        <location filename="SandMan.cpp" line="1694"/>
         <source>Click to download update</source>
         <translation>Güncellemeyi indirmek için tıklayın</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2040"/>
+        <location filename="SandMan.cpp" line="2294"/>
         <source>This box will be &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; and &lt;a href=&quot;sbie://docs/black-box&quot;&gt;access to sandboxed processes will be guarded&lt;/a&gt;.</source>
         <translation>Bu alan &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;şifrelenecek&lt;/a&gt; ve &lt;a href=&quot;sbie://docs/black-box&quot;&gt;korumalı alandaki işlemler izinsiz erişime karşı korunacak&lt;/a &gt;.</translation>
     </message>
@@ -5891,7 +6995,7 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>Birden fazla korumalı alan bu takma adı kullanıyor. Listeden bir korumalı alan seçin veya gerçek adını yazın. Hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2133"/>
+        <location filename="SandMan.cpp" line="2447"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="52"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="89"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
@@ -5905,42 +7009,42 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>Kullanıcı bu işlemi iptal etti.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2133"/>
+        <location filename="SandMan.cpp" line="2447"/>
         <source>The value is not an existing directory or executable.</source>
         <translation>Değer mevcut bir dizin veya yürütülebilir dosya değil.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="556"/>
+        <location filename="SandMan.cpp" line="614"/>
         <source> (Administrator)</source>
         <translation> (Yönetici)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="893"/>
+        <location filename="SandMan.cpp" line="1019"/>
         <source>Import Boxes</source>
         <translation>Alanları İçe Aktar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="895"/>
+        <location filename="SandMan.cpp" line="1021"/>
         <source>Export Boxes</source>
         <translation>Alanları Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="974"/>
+        <location filename="SandMan.cpp" line="1114"/>
         <source>Auto Expand Tree</source>
         <translation>Ağacı Otomatik Genişlet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1139"/>
+        <location filename="SandMan.cpp" line="1312"/>
         <source>Import Sandboxes</source>
         <translation>Alanları İçe Aktar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1141"/>
+        <location filename="SandMan.cpp" line="1314"/>
         <source>Export Sandboxes</source>
         <translation>Alanları Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1611"/>
+        <location filename="SandMan.cpp" line="1786"/>
         <source>Boxes: %1 (%2 active)  |  Processes: %3  |  Memory: %4</source>
         <translation>Alanlar: %1 (%2 etkin) | İşlemler: %3 | Bellek: %4</translation>
     </message>
@@ -5950,181 +7054,222 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>Yanlış alan adı yazdınız! Hiçbir şey eklenmedi.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2501"/>
+        <location filename="SandMan.cpp" line="2902"/>
         <source>Some compatibility templates are missing:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Probably deleted, do you want to remove them from all boxes?</source>
         <translation>Bazı uyumluluk şablonları eksik:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Muhtemelen silinmiştir, bunları tüm alanlardan kaldırmak ister misiniz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2588"/>
+        <location filename="SandMan.cpp" line="3017"/>
+        <source>The box %1 is for %2, not for Wine&apos;s default prefix %3, and could not be renamed: %4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3021"/>
+        <source>The box %1 was for %2; it is %3 now, as %1 is Wine&apos;s default prefix %4.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3030"/>
+        <source>The box %1 is Wine&apos;s default prefix %2 as well, as the box %3 is.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3036"/>
+        <source>The box %1, Wine&apos;s default prefix %2, was added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3043"/>
+        <source>The box %1 runs with the system&apos;s Wine again: it is Wine&apos;s default prefix.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3047"/>
+        <source>The box %1 is an open box again: it is Wine&apos;s default prefix.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3051"/>
+        <source>The box %1 is no portable box: it is Wine&apos;s default prefix, Wineboxie&apos;s settings are not kept in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3066"/>
         <source>USB sandbox not found; creating: %1</source>
         <translation>USB korumalı alanı bulunamadı; oluşturuluyor: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2826"/>
+        <location filename="SandMan.cpp" line="3326"/>
         <source>Removed Shortcut: %1</source>
         <translation>Kaldırılan Kısayol: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2920"/>
+        <location filename="SandMan.cpp" line="3421"/>
         <source>Updated Shortcut to: %1</source>
         <translation>Kısayol şu şekilde güncellendi: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2922"/>
+        <location filename="SandMan.cpp" line="3423"/>
         <source>Added Shortcut to: %1</source>
         <translation>Eklenen Kısayol: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2954"/>
+        <location filename="SandMan.cpp" line="3479"/>
+        <location filename="SandMan.cpp" line="3487"/>
         <source>Executing OnBoxTerminate: %1</source>
         <translation>OnBoxTerminate yürütülüyor: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2999"/>
+        <location filename="SandMan.cpp" line="3529"/>
+        <source>The content of %1 could not be deleted: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3539"/>
         <source>Auto removing sandbox %1</source>
         <translation>%1 korumalı alanı otomatik olarak kaldırıyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3023"/>
+        <location filename="SandMan.cpp" line="3563"/>
         <source>%1 Directory: %2</source>
         <translation>%1 Dizini: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3023"/>
+        <location filename="SandMan.cpp" line="3563"/>
         <source>Application</source>
         <translation>Uygulama</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3023"/>
+        <location filename="SandMan.cpp" line="3563"/>
         <source>Installation</source>
         <translation>Kurulum</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3089"/>
+        <location filename="SandMan.cpp" line="3638"/>
         <source> for Personal use</source>
         <translation> Kişisel kullanım için</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3091"/>
+        <location filename="SandMan.cpp" line="3640"/>
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   -   Ticari Olmayan kullanım için</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3127"/>
+        <location filename="SandMan.cpp" line="3676"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation>Kesintiye uğrayan bir sorun giderme oturumundan kalan %1 korumalı alan yapılandırma kopyası kaldırıldı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3206"/>
+        <location filename="SandMan.cpp" line="3774"/>
         <source>Do you want the setup wizard to be omitted?</source>
         <translation>Kurulum sihirbazının çıkarılmasını istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3213"/>
+        <location filename="SandMan.cpp" line="3781"/>
         <source>Sandman did not finish enumerating installed windows updates last time, it probably hangs.
 Do you want to disable Windows Updates scanning from the software compatibility detection?</source>
         <translation>SandMan yüklü Windows güncellemelerini saymayı bitirememiş, muhtemelen askıda kaldı.
 Yazılım uyumluluğu denetiminden Windows Güncellemeleri taramasını devre dışı bırakmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3223"/>
+        <location filename="SandMan.cpp" line="3791"/>
         <source>   -   NOT connected</source>
         <translation>   -   Bağlı DEĞİL</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3424"/>
+        <location filename="SandMan.cpp" line="4008"/>
         <source>Failed to configure hotkey %1, error: %2</source>
         <translation>%1 kısayol tuşu yapılandırılamadı, hata: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3506"/>
+        <location filename="SandMan.cpp" line="4095"/>
         <source>The AI agent connection is turned off in the settings</source>
         <translation>Yapay zeka aracısı bağlantısı ayarlarda kapalı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3518"/>
+        <location filename="SandMan.cpp" line="4107"/>
         <source>The AI agent connection is disabled by AllowAiAgent=n in Sandboxie.ini</source>
         <translation>Yapay zeka aracısı bağlantısı Sandboxie.ini dosyasındaki AllowAiAgent=n ile devre dışı bırakılmış</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3535"/>
+        <location filename="SandMan.cpp" line="4128"/>
         <source>An AI agent can now connect to Sandboxie on %1%2</source>
         <translation>Bir yapay zeka aracısı artık %1%2 üzerinden Sandboxie&apos;ye bağlanabilir</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3546"/>
+        <location filename="SandMan.cpp" line="4139"/>
         <source>The AI agent connection is closed</source>
         <translation>Yapay zeka aracısı bağlantısı kapalı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3590"/>
-        <location filename="SandMan.cpp" line="3624"/>
+        <location filename="SandMan.cpp" line="4183"/>
+        <location filename="SandMan.cpp" line="4217"/>
         <source>Turned off for this machine by AllowAiAgent=n in Sandboxie.ini.</source>
         <translation>Bu makinede Sandboxie.ini dosyasındaki AllowAiAgent=n ile kapatılmış.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3592"/>
+        <location filename="SandMan.cpp" line="4185"/>
         <source>Turned off in Settings, under General Config, AI Agent.</source>
         <translation>Ayarlar&apos;da Genel Yapılandırma altındaki Yapay Zeka Aracısı bölümünde kapatılmış.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3594"/>
+        <location filename="SandMan.cpp" line="4187"/>
         <source>An AI agent can connect. Click to close the connection.</source>
         <translation>Bir yapay zeka aracısı bağlanabilir. Bağlantıyı kapatmak için tıklayın.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3633"/>
-        <location filename="SandMan.cpp" line="3732"/>
+        <location filename="SandMan.cpp" line="4226"/>
+        <location filename="SandMan.cpp" line="4325"/>
         <source>The AI agent connection could not be opened. The message log has the reason.</source>
         <translation>Yapay zeka aracısı bağlantısı açılamadı. Nedeni ileti günlüğünde bulunuyor.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3656"/>
+        <location filename="SandMan.cpp" line="4249"/>
         <source>An unidentified program</source>
         <translation>Tanımlanamayan bir program</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3663"/>
+        <location filename="SandMan.cpp" line="4256"/>
         <source>connected, waiting to be authorised</source>
         <translation>bağlandı, yetkilendirilmeyi bekliyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3664"/>
+        <location filename="SandMan.cpp" line="4257"/>
         <source>%1 connected</source>
         <translation>%1 bağlandı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3685"/>
+        <location filename="SandMan.cpp" line="4278"/>
         <source>MCP: ignored a connection request from %1 (asked too recently)</source>
         <translation>MCP: %1 kaynağından gelen bir bağlantı isteği yok sayıldı (çok kısa süre önce istenmişti)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3686"/>
+        <location filename="SandMan.cpp" line="4279"/>
         <source>an unidentified application</source>
         <translation>tanımlanamayan bir uygulama</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3690"/>
+        <location filename="SandMan.cpp" line="4283"/>
         <source>An application</source>
         <translation>Bir uygulama</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3693"/>
+        <location filename="SandMan.cpp" line="4286"/>
         <source>asking to connect</source>
         <translation>bağlanmak istiyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3694"/>
+        <location filename="SandMan.cpp" line="4287"/>
         <source>%1 is asking to connect</source>
         <translation>%1 bağlanmak istiyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3698"/>
+        <location filename="SandMan.cpp" line="4291"/>
         <source>%1 is asking to connect an AI agent to Sandboxie-Plus.</source>
         <translation>%1, Sandboxie-Plus&apos;a bir yapay zeka aracısı bağlamak istiyor.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3699"/>
+        <location filename="SandMan.cpp" line="4292"/>
         <source>Allowing this lets the agent read Sandboxie&apos;s own documentation straight away.
 
 To look at YOUR sandboxes - what exists, what is running, what was blocked - it then has to ask you for a code, which this window will show you. To change anything, start anything or stop anything, it has to ask you again, every time.
@@ -6141,425 +7286,435 @@ Korumalı alan içinden erişilemez.
 Bir yapay zeka asistanından az önce Sandboxie&apos;yi incelemesini istemediyseniz bu isteği reddedin.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3705"/>
+        <location filename="SandMan.cpp" line="4298"/>
         <source>Allow the Connection</source>
         <translation>Bağlantıya İzin Ver</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3715"/>
+        <location filename="SandMan.cpp" line="4308"/>
         <source>the connection was refused</source>
         <translation>bağlantı reddedildi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3716"/>
+        <location filename="SandMan.cpp" line="4309"/>
         <source>not connected</source>
         <translation>bağlı değil</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3719"/>
+        <location filename="SandMan.cpp" line="4312"/>
         <source>MCP: declined a connection request from %1 (%2 in a row - further requests ignored for a minute)</source>
         <translation>MCP: %1 tarafından gönderilen bağlantı isteği reddedildi (art arda %2 - sonraki istekler bir dakika boyunca yok sayılacak)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3723"/>
+        <location filename="SandMan.cpp" line="4316"/>
         <source>MCP: declined a connection request from %1</source>
         <translation>MCP: %1 tarafından gönderilen bağlantı isteği reddedildi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3729"/>
+        <location filename="SandMan.cpp" line="4322"/>
         <source>the connection was allowed</source>
         <translation>bağlantıya izin verildi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3758"/>
+        <location filename="SandMan.cpp" line="4351"/>
         <source>An AI agent</source>
         <translation>Bir yapay zeka aracısı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3760"/>
+        <location filename="SandMan.cpp" line="4353"/>
         <source>waiting for the code below to be read to it</source>
         <translation>aşağıdaki kodun kendisine okunmasını bekliyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3761"/>
+        <location filename="SandMan.cpp" line="4354"/>
         <source>%1 asked to be authorised</source>
         <translation>%1 yetkilendirme istedi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3766"/>
+        <location filename="SandMan.cpp" line="4359"/>
         <source>MCP: %1 is asking to connect; a pairing code is displayed</source>
         <translation>MCP: %1 bağlanmak istiyor; bir eşleştirme kodu gösteriliyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3771"/>
-        <location filename="SandMan.cpp" line="3792"/>
-        <location filename="SandMan.cpp" line="3800"/>
+        <location filename="SandMan.cpp" line="4364"/>
+        <location filename="SandMan.cpp" line="4385"/>
+        <location filename="SandMan.cpp" line="4393"/>
         <source>an AI agent</source>
         <translation>bir yapay zeka aracısı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3778"/>
+        <location filename="SandMan.cpp" line="4371"/>
         <source>this program will be authorised without asking from now on</source>
         <translation>bu program bundan sonra sorulmadan yetkilendirilecek</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3779"/>
+        <location filename="SandMan.cpp" line="4372"/>
         <source>MCP: %1 will be authorised without asking from now on</source>
         <translation>MCP: %1 bundan sonra sorulmadan yetkilendirilecek</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3785"/>
+        <location filename="SandMan.cpp" line="4378"/>
         <source>authorised - it can read freely, and must ask for anything else</source>
         <translation>yetkilendirildi - serbestçe okuyabilir, diğer her şey için izin istemelidir</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3786"/>
+        <location filename="SandMan.cpp" line="4379"/>
         <source>%1 is now authorised</source>
         <translation>%1 artık yetkilendirildi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3787"/>
+        <location filename="SandMan.cpp" line="4380"/>
         <source>MCP: %1 is now authorised</source>
         <translation>MCP: %1 artık yetkilendirildi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3794"/>
+        <location filename="SandMan.cpp" line="4387"/>
         <source>%1 failed to authorise (%2)</source>
         <translation>%1 yetkilendirilemedi (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3795"/>
+        <location filename="SandMan.cpp" line="4388"/>
         <source>MCP: %1 failed to authorise (%2)</source>
         <translation>MCP: %1 yetkilendirilemedi (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3802"/>
+        <location filename="SandMan.cpp" line="4395"/>
         <source>suspended after an hour idle - it must be authorised again</source>
         <translation>bir saat boşta kaldıktan sonra askıya alındı - yeniden yetkilendirilmesi gerekiyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3803"/>
+        <location filename="SandMan.cpp" line="4396"/>
         <source>the session for %1 was suspended after an hour idle</source>
         <translation>%1 oturumu bir saat boşta kaldıktan sonra askıya alındı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3804"/>
+        <location filename="SandMan.cpp" line="4397"/>
         <source>MCP: the session for %1 was suspended after an hour idle; it can be resumed by authorising again</source>
         <translation>MCP: %1 oturumu bir saat boşta kaldıktan sonra askıya alındı; yeniden yetkilendirilerek sürdürülebilir</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3812"/>
+        <location filename="SandMan.cpp" line="4405"/>
         <source>MCP: %1</source>
         <translation>MCP: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4175"/>
+        <location filename="SandMan.cpp" line="4768"/>
         <source>The box %1 is configured to use features exclusively available to project supporters.</source>
         <translation>%1 alanı, yalnızca proje destekçilerine sunulan özellikleri kullanacak şekilde yapılandırılmıştır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4180"/>
+        <location filename="SandMan.cpp" line="4773"/>
         <source>The box %1 is configured to use features which require an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>%1 alanı, &lt;b&gt;gelişmiş&lt;/b&gt; destekçi sertifikası gerektiren özellikleri kullanacak şekilde yapılandırılmıştır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4182"/>
-        <location filename="SandMan.cpp" line="4301"/>
+        <location filename="SandMan.cpp" line="4775"/>
+        <location filename="SandMan.cpp" line="5001"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation>Gelişmiş özelliklerin kilidini açmak için &lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Sertifikanızı yükseltin&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4297"/>
+        <location filename="SandMan.cpp" line="4997"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>Seçilen özellik, &lt;b&gt;gelişmiş&lt;/b&gt; bir destekçi sertifikası gerektiriyor.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4299"/>
+        <location filename="SandMan.cpp" line="4999"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
         <translation>&lt;br /&gt;Bu özelliğin kilidini açmak için Great Patreon düzeyinde veya daha yüksek bir düzeyde olmanız gerekir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4311"/>
+        <location filename="SandMan.cpp" line="5011"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>Seçilen özellik seti yalnızca proje destekçileri tarafından kullanılabilir. &lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Proje destekçisi olmak&lt;/a&gt; için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; edinin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4357"/>
+        <location filename="SandMan.cpp" line="5057"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
         <translation>Kullanmaya çalıştığınız sertifika engellendi, yani geçersiz kılındı. Bunu kullanmaya yönelik herhangi bir girişim, kullanım şartlarının ihlali anlamına gelir!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4369"/>
+        <location filename="SandMan.cpp" line="5069"/>
         <source>The Certificate Signature is invalid!</source>
         <translation>Sertifika İmzası geçersiz!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4370"/>
+        <location filename="SandMan.cpp" line="5070"/>
         <source>The Certificate is not suitable for this product.</source>
         <translation>Sertifika bu ürün için uygun değildir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4371"/>
+        <location filename="SandMan.cpp" line="5071"/>
         <source>The Certificate is node locked.</source>
         <translation>Sertifika düğüm kilitli.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4375"/>
+        <location filename="SandMan.cpp" line="5075"/>
         <source>The support certificate is not valid.
 Error: %1</source>
         <translation>Destek sertifikası geçerli değil. 
 Hata: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4439"/>
+        <location filename="SandMan.cpp" line="5139"/>
         <source>The evaluation period has expired!!!</source>
         <translation>Deneme süresi dolmuştur!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4551"/>
-        <location filename="SandMan.cpp" line="4576"/>
+        <location filename="SandMan.cpp" line="5253"/>
+        <location filename="SandMan.cpp" line="5284"/>
         <source>Don&apos;t ask in future</source>
         <translation>Gelecekte sorma</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4575"/>
+        <location filename="SandMan.cpp" line="5283"/>
         <source>Do you want to terminate all processes in encrypted sandboxes, and unmount them?</source>
         <translation>Şifreli korumalı alanlardaki tüm işlemleri sonlandırmak ve bağlantılarını kaldırmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4622"/>
+        <location filename="SandMan.cpp" line="5331"/>
         <source>No Recovery</source>
         <translation>Kurtarma Yok</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4628"/>
+        <location filename="SandMan.cpp" line="5337"/>
         <source>No Messages</source>
         <translation>Mesaj Yok</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4684"/>
+        <location filename="SandMan.cpp" line="5397"/>
         <source>&lt;b&gt;ERROR:&lt;/b&gt; The Sandboxie-Plus Manager (SandMan.exe) does not have a valid signature (SandMan.exe.sig). Please download a trusted release from the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;official Download page&lt;/a&gt;.</source>
         <translation>&lt;b&gt;HATA:&lt;/b&gt; Sandboxie-Plus Yöneticisi (SandMan.exe) geçerli bir imzaya sahip değil (SandMan.exe.sig). Lütfen &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;resmî indirme sayfasından&lt;/a&gt; güvenilir bir sürüm indirin.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4792"/>
+        <location filename="SandMan.cpp" line="5513"/>
         <source>Maintenance operation completed</source>
         <translation>Bakım işlemi tamamlandı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4945"/>
+        <location filename="SandMan.cpp" line="5678"/>
         <source>In the Plus UI, this functionality has been integrated into the main sandbox list view.</source>
         <translation>Bu işlevsellik, Plus kullanıcı arayüzünde korumalı alan liste görünümüne entegre edilmiştir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4946"/>
+        <location filename="SandMan.cpp" line="5679"/>
         <source>Using the box/group context menu, you can move boxes and groups to other groups. You can also use drag and drop to move the items around. Alternatively, you can also use the arrow keys while holding ALT down to move items up and down within their group.&lt;br /&gt;You can create new boxes and groups from the Sandbox menu.</source>
         <translation>Alan/grup bağlam menüsünü kullanarak alanları ve grupları diğer gruplara taşıyabilirsiniz. Öğeleri hareket ettirmek için sürükle ve bırak özelliğini de kullanabilirsiniz. Alternatif olarak, öğeleri grupları içinde yukarı ve aşağı taşımak için ALT tuşunu basılı tutarken ok tuşlarını da kullanabilirsiniz.&lt;br /&gt;Korumalı Alan menüsünden yeni alanlar ve gruplar oluşturabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5014"/>
+        <location filename="SandMan.cpp" line="5747"/>
         <source>Do you also want to reset hidden message boxes (yes), or only all log messages (no)?</source>
         <translation>Gizlenmiş mesaj kutuları dahil her şeyi (evet) veya yalnızca tüm günlük mesajlarını (hayır) sıfırlamak mı istiyorsunuz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5102"/>
+        <location filename="SandMan.cpp" line="5848"/>
         <source>You are about to edit the Templates.ini, this is generally not recommended.
 This file is part of Sandboxie and all change done to it will be reverted next time Sandboxie is updated.</source>
         <translation>Templates.ini dosyasını düzenlemek üzeresiniz, bu genellikle önerilmez. Bu dosya Sandboxie&apos;nin bir parçasıdır ve üzerinde yapılan tüm değişiklikler Sandboxie güncellendiğinde kaybolacaktır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5118"/>
+        <location filename="SandMan.cpp" line="5864"/>
         <source>The changes will be applied automatically whenever the file gets saved.</source>
         <translation>Dosya her kaydedildiğinde değişiklikler otomatik olarak uygulanacaktır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5332"/>
+        <location filename="SandMan.cpp" line="5934"/>
+        <source>No editor could be started for %1. Set one in the settings, under General Config.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6134"/>
         <source>Administrator rights are required for this operation.</source>
         <translation>Bu işlem için yönetici hakları gereklidir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5333"/>
+        <location filename="SandMan.cpp" line="6135"/>
         <source>Failed to execute: %1</source>
         <translation>%1 çalıştırılamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5334"/>
+        <location filename="SandMan.cpp" line="6136"/>
         <source>Failed to connect to the driver</source>
         <translation>Sürücüye bağlanılamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5335"/>
+        <location filename="SandMan.cpp" line="6137"/>
         <source>Failed to communicate with Sandboxie Service: %1</source>
         <translation>Sandboxie Hizmeti ile iletişim kurulamadı: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5336"/>
+        <location filename="SandMan.cpp" line="6138"/>
         <source>An incompatible Sandboxie %1 was found. Compatible versions: %2</source>
         <translation>Uyumsuz bir Sandboxie %1 bulundu. Uyumlu sürümler: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5337"/>
+        <location filename="SandMan.cpp" line="6139"/>
         <source>Can&apos;t find Sandboxie installation path.</source>
         <translation>Sandboxie kurulum yolu bulunamıyor.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5341"/>
+        <location filename="SandMan.cpp" line="6143"/>
         <source>The sandbox name can not be longer than 32 characters.</source>
         <translation>Korumalı alan adı 32 karakterden uzun olamaz.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5348"/>
+        <location filename="SandMan.cpp" line="6150"/>
         <source>All processes in a sandbox must be stopped before it can be renamed.</source>
         <translation>Bir korumalı alanın yeniden adlandırılabilmesi için oradaki tüm işlemlerin durdurulması gerekir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5352"/>
+        <location filename="SandMan.cpp" line="6154"/>
         <source>Failed to move box image &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>&apos;%1&apos; korumalı alan görüntüsü &apos;%2&apos; konumuna taşınamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5353"/>
+        <location filename="SandMan.cpp" line="6155"/>
         <source>This Snapshot operation can not be performed while processes are still running in the box.</source>
         <translation>Bu Anlık Görüntü işlemi, alan içinde işlemler çalışırken gerçekleştirilemez.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5359"/>
+        <location filename="SandMan.cpp" line="6161"/>
         <source>Can&apos;t remove a snapshot that is shared by multiple later snapshots</source>
         <translation>Birden çok anlık görüntü tarafından paylaşılan bir anlık görüntü kaldırılamaz</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5367"/>
+        <location filename="SandMan.cpp" line="6169"/>
         <source>The content of an unmounted sandbox can not be deleted</source>
         <translation>Bağlanmamış bir korumalı alanın içeriği silinemez</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5369"/>
+        <location filename="SandMan.cpp" line="6171"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5371"/>
+        <location filename="SandMan.cpp" line="6173"/>
         <source>Import/Export not available, 7z.dll could not be loaded</source>
         <translation>İçe/Dışa Aktarma kullanılamıyor, 7z.dll yüklenemedi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5372"/>
+        <location filename="SandMan.cpp" line="6174"/>
         <source>Failed to create the box archive</source>
         <translation>Alan arşivi oluşturulamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5373"/>
+        <location filename="SandMan.cpp" line="6175"/>
         <source>Failed to open the 7z archive</source>
         <translation>7z arşivi açılamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5374"/>
+        <location filename="SandMan.cpp" line="6176"/>
         <source>Failed to unpack the box archive</source>
         <translation>Alan arşivi açılamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5375"/>
+        <location filename="SandMan.cpp" line="6177"/>
         <source>The selected 7z file is NOT a box archive</source>
         <translation>Seçilen 7z dosyası bir alan arşivi DEĞİLDİR</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5376"/>
+        <location filename="SandMan.cpp" line="6178"/>
         <source>Failed to copy directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>&apos;%1&apos; dizini &apos;%2&apos; dizinine kopyalanamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5481"/>
+        <location filename="SandMan.cpp" line="6300"/>
         <source>Remember choice for later.</source>
         <translation>Seçimi sonrası için hatırla.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5660"/>
+        <location filename="SandMan.cpp" line="6488"/>
         <source>Copy Cell</source>
         <translation>Hücreyi Kopyala</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5661"/>
+        <location filename="SandMan.cpp" line="6489"/>
         <source>Copy Row</source>
         <translation>Satırı Kopyala</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5662"/>
+        <location filename="SandMan.cpp" line="6490"/>
         <source>Copy Panel</source>
         <translation>Paneli Kopyala</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5721"/>
+        <location filename="SandMan.cpp" line="6562"/>
         <source>&lt;h3&gt;About Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</source>
         <translation>&lt;h3&gt;Sandboxie-Plus Hakkında&lt;/h3&gt;&lt;p&gt;Sürüm %1&lt;/p&gt;&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5729"/>
+        <location filename="SandMan.cpp" line="6570"/>
         <source>This copy of Sandboxie-Plus is certified for: %1</source>
         <translation>Sandboxie&apos;nin bu kopyası şu kişiler için sertifikalandırılmıştır: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5731"/>
+        <location filename="SandMan.cpp" line="6572"/>
         <source>Sandboxie-Plus is free for personal and non-commercial use.</source>
         <translation>Sandboxie-Plus, kişisel ve ticari olmayan kullanım için ücretsizdir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5735"/>
+        <location filename="SandMan.cpp" line="6578"/>
+        <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6589"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Features: %3&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>Sandboxie-Plus, Sandboxie&apos;nin açık kaynaklı bir devamıdır.&lt;br /&gt;Daha fazla bilgi için &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; adresini ziyaret ediniz.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Özellikler: %3&lt;br /&gt;&lt;br /&gt;Kurulum: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Simgeler için &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4783"/>
+        <location filename="SandMan.cpp" line="5502"/>
         <source>Failed to stop all Sandboxie components</source>
         <translation>Tüm Sandboxie bileşenleri durdurulamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4785"/>
+        <location filename="SandMan.cpp" line="5504"/>
         <source>Failed to start required Sandboxie components</source>
         <translation>Gerekli Sandboxie bileşenleri başlatılamadı</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="252"/>
+        <location filename="SandManRecovery.cpp" line="262"/>
         <source>The file %1 already exists, do you want to overwrite it?</source>
         <translation>%1 dosyası zaten var, üzerine yazmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="SandManRecovery.cpp" line="217"/>
-        <location filename="SandManRecovery.cpp" line="253"/>
+        <location filename="SandManRecovery.cpp" line="227"/>
+        <location filename="SandManRecovery.cpp" line="263"/>
         <source>Do this for all files!</source>
         <translation>Bunu tüm dosyalara uygula!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="858"/>
+        <location filename="SandMan.cpp" line="976"/>
         <source>Always on Top</source>
         <translation>Her Zaman Üstte</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2531"/>
+        <location filename="SandMan.cpp" line="2932"/>
         <source>Cleaned up removed templates...</source>
         <translation>Kaldırılan şablonlar temizlendi...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5363"/>
+        <location filename="SandMan.cpp" line="6165"/>
         <source>Can not create snapshot of an empty sandbox</source>
         <translation>Boş bir korumalı alanın anlık görüntüsü oluşturulamaz</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5364"/>
+        <location filename="SandMan.cpp" line="6166"/>
         <source>A sandbox with that name already exists</source>
         <translation>Bu adda bir korumalı alan zaten var</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5659"/>
+        <location filename="SandMan.cpp" line="6487"/>
         <source>Reset Columns</source>
         <translation>Sütunları Sıfırla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="939"/>
+        <location filename="SandMan.cpp" line="1079"/>
         <source>Show Hidden Boxes</source>
         <translation>Gizli Alanları Göster</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4550"/>
+        <location filename="SandMan.cpp" line="5252"/>
         <source>Do you want to terminate all processes in all sandboxes?</source>
         <translation>Tüm korumalı alanlardaki tüm işlemleri sonlandırmak istiyor musunuz?</translation>
     </message>
@@ -6584,77 +7739,77 @@ This file is part of Sandboxie and all change done to it will be reverted next t
         <translation>Sandboxie-Plus - Pencere Bulucu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3142"/>
+        <location filename="SandMan.cpp" line="3695"/>
         <source>Default sandbox not found; creating: %1</source>
         <translation>Varsayılan korumalı alan bulunamadı; oluşturuluyor: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="968"/>
+        <location filename="SandMan.cpp" line="1108"/>
         <source>Cleanup Trace Log</source>
         <translation>İzleme Günlüğünü Temizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1725"/>
+        <location filename="SandMan.cpp" line="1909"/>
         <source>Trace Log</source>
         <translation>İzleme Günlüğü</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="989"/>
+        <location filename="SandMan.cpp" line="1129"/>
         <source>Trace Logging</source>
         <translation>İzlemeleri Günlükle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2217"/>
+        <location filename="SandMan.cpp" line="2563"/>
         <source>Unknown operation &apos;%1&apos; requested via command line</source>
         <translation>Bilinmeyen işlem &apos;%1&apos; komut satırı aracılığıyla istendi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4680"/>
+        <location filename="SandMan.cpp" line="5393"/>
         <source>CAUTION: Another agent (probably SbieCtrl.exe) is already managing this Sandboxie session, please close it first and reconnect to take over.</source>
         <translation>DİKKAT: Bu Sandboxie oturumunu başka bir aracı (muhtemelen SbieCtrl.exe) zaten yönetiyor, lütfen önce onu kapatın ve devralmak için yeniden bağlanın.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5365"/>
+        <location filename="SandMan.cpp" line="6167"/>
         <source>The config password must not be longer than 64 characters</source>
         <translation>Yapılandırma parolası 64 karakterden uzun olmamalıdır</translation>
     </message>
     <message>
-        <location filename="main.cpp" line="235"/>
+        <location filename="main.cpp" line="350"/>
         <source>Sandboxie Manager can not be run sandboxed!</source>
         <translation>Sandboxie Yöneticisi korumalı alanda çalıştırılamaz!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="892"/>
+        <location filename="SandMan.cpp" line="1014"/>
         <source>Create Box Group</source>
         <translation>Alan Grubu Oluştur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="941"/>
+        <location filename="SandMan.cpp" line="1081"/>
         <source>Show All Sessions</source>
         <translation>Tüm Oturumları Göster</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5329"/>
+        <location filename="SandMan.cpp" line="6131"/>
         <source>Error Status: 0x%1 (%2)</source>
         <translation>Hata Durumu: 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5330"/>
+        <location filename="SandMan.cpp" line="6132"/>
         <source>Unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5378"/>
+        <location filename="SandMan.cpp" line="6180"/>
         <source>Unknown Error Status: 0x%1</source>
         <translation>Bilinmeyen Hata Durumu: 0x%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1529"/>
+        <location filename="SandMan.cpp" line="1704"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Support Sandboxie-Plus on Patreon&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon&apos;da Sandboxie-Plus&apos;ı destekleyin&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1831"/>
+        <location filename="SandMan.cpp" line="2042"/>
         <source>Sandboxie-Plus was running in portable mode, now it has to clean up the created services. This will prompt for administrative privileges.
 
 Do you want to do the clean up?</source>
@@ -6663,32 +7818,32 @@ Do you want to do the clean up?</source>
 Temizlik yapmak ister misin?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2029"/>
+        <location filename="SandMan.cpp" line="2283"/>
         <source>This box provides &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enhanced security isolation&lt;/a&gt;, it is suitable to test untrusted software.</source>
         <translation>Bu alan &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;gelişmiş güvenlik yalıtımı&lt;/a&gt; sağlar, güvenilmeyen yazılımları test etmek için uygundur.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2033"/>
+        <location filename="SandMan.cpp" line="2287"/>
         <source>This box provides standard isolation, it is suitable to run your software to enhance security.</source>
         <translation>Bu alan standart yalıtım sağlar, güvenliği artırmak için yazılımınızı çalıştırmaya uygundur.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2037"/>
+        <location filename="SandMan.cpp" line="2291"/>
         <source>This box does not enforce isolation, it is intended to be used as an &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;application compartment&lt;/a&gt; for software virtualization only.</source>
         <translation>Bu alan, yalıtımı zorla uygulamaz. Yalnızca yazılım sanallaştırması için &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;uygulama bölmesi&lt;/a&gt; olarak kullanımı amaçlanmıştır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2045"/>
+        <location filename="SandMan.cpp" line="2299"/>
         <source>&lt;br /&gt;&lt;br /&gt;This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to all user data&lt;/a&gt; locations, except explicitly granted in the Resource Access options.</source>
         <translation>&lt;br /&gt;&lt;br /&gt;Bu alan, Kaynak Erişimi seçeneklerinde açıkça verilen konumlar dışında &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;tüm kullanıcı verileri&lt;/a&gt; konumlarına erişimi engeller.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2427"/>
+        <location filename="SandMan.cpp" line="2828"/>
         <source>No Force Process</source>
         <translation>Zorlanmış İşlem Yok</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3047"/>
+        <location filename="SandMan.cpp" line="3592"/>
         <source>Sandboxie-Plus was started in portable mode, do you want to put the Sandbox folder into its parent directory?
 Yes will choose: %1
 No will choose: %2</source>
@@ -6697,546 +7852,668 @@ Evet şunları seçer: %1
 Hayır şunları seçer: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4314"/>
+        <location filename="SandMan.cpp" line="5014"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>Seçilen özellik seti yalnızca proje destekçileri tarafından kullanılabilir. Bu özellik setinin destekçi sertifikası olmadan etkinleştirildiği bir alanda başlatılan işlemler 5 dakika sonra sonlandırılacaktır.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Proje destekçisi olmak&lt;/a&gt; için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; edinin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="846"/>
+        <location filename="SandMan.cpp" line="964"/>
         <source>Uninstall All</source>
         <translation>Tümünü Kaldır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="854"/>
+        <location filename="SandMan.cpp" line="972"/>
         <source>Vintage View (like SbieCtrl)</source>
         <translation>Eski Görünüm (SbieCtrl gibi)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="871"/>
+        <location filename="SandMan.cpp" line="989"/>
         <source>Contribute to Sandboxie-Plus</source>
         <translation>Sandboxie-Plus&apos;a Katkıda Bulunun</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="898"/>
-        <location filename="SandMan.cpp" line="1057"/>
+        <location filename="SandMan.cpp" line="1024"/>
+        <location filename="SandMan.cpp" line="1203"/>
         <source>Run Sandboxed</source>
         <translation>Korumalı Alanda Çalıştır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="903"/>
-        <location filename="SandMan.cpp" line="1073"/>
+        <location filename="SandMan.cpp" line="1032"/>
+        <location filename="SandMan.cpp" line="1227"/>
         <source>Is Window Sandboxed?</source>
         <translation>Pencere Korumalı Alanda Mı?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="950"/>
+        <location filename="SandMan.cpp" line="1090"/>
         <source>Show File Panel</source>
         <translation>Dosya Panelini Göster</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="969"/>
+        <location filename="SandMan.cpp" line="1109"/>
         <source>Cleanup Recovery Log</source>
         <translation>Kurtarma Günlüğünü Temizle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1041"/>
-        <location filename="SandMan.cpp" line="1167"/>
+        <location filename="SandMan.cpp" line="1186"/>
+        <location filename="SandMan.cpp" line="1340"/>
         <source>Reset all GUI options</source>
         <translation>Tüm Arayüz Seçeneklerini Sıfırla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1028"/>
-        <location filename="SandMan.cpp" line="1174"/>
-        <location filename="SandMan.cpp" line="1454"/>
-        <location filename="SandMan.cpp" line="1455"/>
+        <location filename="SandMan.cpp" line="1173"/>
+        <location filename="SandMan.cpp" line="1347"/>
+        <location filename="SandMan.cpp" line="1629"/>
+        <location filename="SandMan.cpp" line="1630"/>
         <source>Edit Sandboxie.ini</source>
         <translation>Sandboxie.ini&apos;yi Düzenle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="551"/>
-        <location filename="SandMan.cpp" line="3009"/>
+        <location filename="SandMan.cpp" line="588"/>
+        <source>Something is about to be installed into box %1. Take a snapshot of the box first, so that the installation can be gone back on (Snapshots Manager)?
+
+Yes turns this on for all boxes; it can be turned off again in the global settings, on the Wine page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="590"/>
+        <source>Don&apos;t ask again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="609"/>
+        <location filename="SandMan.cpp" line="3549"/>
         <source>Sandboxie-Plus Insider [%1]</source>
         <translation>Sandboxie-Plus Insider [%1]</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="872"/>
+        <location filename="SandMan.cpp" line="718"/>
+        <source>%1: setup: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="731"/>
+        <source>%1: templates suggested for what is in this box: %2. They can be turned on in the box&apos;s options under App Templates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="733"/>
+        <source>%1: templates of this box that are not meant for its version of Wine: %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="744"/>
+        <source>%1: setup finished.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="746"/>
+        <source>%1: setup incomplete, the program was not started; it is tried again with the next start. %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="941"/>
+        <source>Start the Wineboxie service so that it stays until it is stopped. Without this it is started when it is needed and leaves when no box is running.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="990"/>
         <source>Troubleshooting Wizard</source>
         <translation>Sorun Giderme Sihirbazı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="874"/>
+        <location filename="SandMan.cpp" line="992"/>
         <source>Troubleshoot with an AI Agent</source>
         <translation>Yapay Zeka Aracısıyla Sorun Gider</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="875"/>
+        <location filename="SandMan.cpp" line="993"/>
         <source>Set up an AI agent to look at a sandbox with you - which clients are supported, and the exact configuration each one needs.</source>
         <translation>Bir korumalı alanı sizinle birlikte incelemesi için yapay zeka aracısı kurun - desteklenen istemciler ve her birinin gerektirdiği tam yapılandırma.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1020"/>
+        <location filename="SandMan.cpp" line="1011"/>
+        <location filename="SandMan.cpp" line="1300"/>
+        <source>&amp;Winebox</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1016"/>
+        <location filename="SandMan.cpp" line="1309"/>
+        <source>Import Wine Prefixes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1017"/>
+        <location filename="SandMan.cpp" line="1310"/>
+        <source>Install a Program...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1058"/>
+        <location filename="SandMan.cpp" line="1256"/>
+        <source>Return to Default Desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1165"/>
         <source>AI Agent Connection (MCP)</source>
         <translation>Yapay Zeka Aracısı Bağlantısı (MCP)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1022"/>
-        <location filename="SandMan.cpp" line="3596"/>
+        <location filename="SandMan.cpp" line="1167"/>
+        <location filename="SandMan.cpp" line="4189"/>
         <source>Let a local AI agent inspect this Sandboxie installation. Off until you turn it on, and unreachable from inside a sandbox.</source>
         <translation>Yerel bir yapay zeka aracısının bu Sandboxie kurulumunu incelemesine izin verin. Siz açana kadar kapalıdır ve korumalı alan içinden erişilemez.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1024"/>
+        <location filename="SandMan.cpp" line="1169"/>
         <source>AI Agent Session Window</source>
         <translation>Yapay Zeka Aracısı Oturum Penceresi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1025"/>
+        <location filename="SandMan.cpp" line="1170"/>
         <source>Everything the agent has asked for and what you answered. Opens on its own when an agent connects.</source>
         <translation>Aracının istediği her şey ve verdiğiniz yanıtlar. Bir aracı bağlandığında kendiliğinden açılır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1031"/>
+        <location filename="SandMan.cpp" line="1176"/>
         <source>Edit Templates.ini</source>
         <translation>Templates.ini&apos;yi Düzenle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1033"/>
+        <location filename="SandMan.cpp" line="1178"/>
         <source>Edit Sandboxie-Plus.ini</source>
         <translation>Sandboxie-Plus.ini&apos;yi Düzenle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1037"/>
-        <location filename="SandMan.cpp" line="1177"/>
+        <location filename="SandMan.cpp" line="1182"/>
+        <location filename="SandMan.cpp" line="1350"/>
         <source>Reload configuration</source>
         <translation>Yapılandırmayı Yeniden Yükle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1056"/>
+        <location filename="SandMan.cpp" line="1202"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1074"/>
+        <location filename="SandMan.cpp" line="1231"/>
         <source>Resource Access Monitor</source>
         <translation>Kaynak Erişim İzleyicisi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1109"/>
+        <location filename="SandMan.cpp" line="1274"/>
         <source>Programs</source>
         <translation>Programlar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1110"/>
+        <location filename="SandMan.cpp" line="1275"/>
         <source>Files and Folders</source>
         <translation>Dosyalar ve Klasörler</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1137"/>
+        <location filename="SandMan.cpp" line="1306"/>
         <source>Create New Sandbox</source>
         <translation>Yeni Korumalı Alan Oluştur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1138"/>
+        <location filename="SandMan.cpp" line="1307"/>
         <source>Create New Group</source>
         <translation>Yeni Grup Oluştur</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1144"/>
+        <location filename="SandMan.cpp" line="1317"/>
         <source>Set Container Folder</source>
         <translation>Kapsayıcı Klasörünü Ayarla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1147"/>
+        <location filename="SandMan.cpp" line="1320"/>
         <source>Set Layout and Groups</source>
         <translation>Düzeni ve Grupları Ayarla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1149"/>
+        <location filename="SandMan.cpp" line="1322"/>
         <source>Reveal Hidden Boxes</source>
         <translation>Gizli Alanları Göster</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1155"/>
+        <location filename="SandMan.cpp" line="1328"/>
         <source>&amp;Configure</source>
         <translation>&amp;Yapılandır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1159"/>
+        <location filename="SandMan.cpp" line="1332"/>
         <source>Program Alerts</source>
         <translation>Program Uyarıları</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1161"/>
+        <location filename="SandMan.cpp" line="1334"/>
         <source>Windows Shell Integration</source>
         <translation>Windows Kabuk Entegrasyonu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1163"/>
+        <location filename="SandMan.cpp" line="1336"/>
         <source>Software Compatibility</source>
         <translation>Yazılım Uyumluluğu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1172"/>
+        <location filename="SandMan.cpp" line="1345"/>
         <source>Lock Configuration</source>
         <translation>Yapılandırmayı Kilitle</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1191"/>
+        <location filename="SandMan.cpp" line="1364"/>
         <source>Sandbox %1</source>
         <translation>Korumalı Alan %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1234"/>
+        <location filename="SandMan.cpp" line="1407"/>
         <source>New-Box Menu</source>
         <translation>Yeni Alan Menüsü</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1254"/>
+        <location filename="SandMan.cpp" line="1427"/>
         <source>Edit-ini Menu</source>
         <translation>Ini Düzenleme Menüsü</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1272"/>
+        <location filename="SandMan.cpp" line="1445"/>
         <source>AI Agent</source>
         <translation>Yapay Zeka Aracısı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1301"/>
+        <location filename="SandMan.cpp" line="1476"/>
         <source>Toolbar Items</source>
         <translation>Araç Çubuğu Öğeleri</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1303"/>
+        <location filename="SandMan.cpp" line="1478"/>
         <source>Reset Toolbar</source>
         <translation>Araç Çubuğunu Sıfırla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1511"/>
+        <location filename="SandMan.cpp" line="1686"/>
         <source>Click to run installer</source>
         <translation>Yükleyiciyi çalıştırmak için tıklayın</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1515"/>
+        <location filename="SandMan.cpp" line="1690"/>
         <source>Click to apply update</source>
         <translation>Güncellemeyi uygulamak için tıklayın</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1735"/>
+        <location filename="SandMan.cpp" line="1919"/>
         <source>Time|Box Name|File Path</source>
         <translation>Zaman|Alan Adı|Dosya Yolu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="993"/>
-        <location filename="SandMan.cpp" line="1114"/>
-        <location filename="SandMan.cpp" line="1751"/>
+        <location filename="SandMan.cpp" line="1133"/>
+        <location filename="SandMan.cpp" line="1279"/>
+        <location filename="SandMan.cpp" line="1935"/>
         <source>Recovery Log</source>
         <translation>Kurtarma Günlüğü</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1510"/>
+        <location filename="SandMan.cpp" line="1685"/>
         <source>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus release %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;Yeni bir Sandboxie-Plus sürümü %1 hazır&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1514"/>
+        <location filename="SandMan.cpp" line="1689"/>
         <source>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;Yeni bir Sandboxie-Plus güncellemesi %1 hazır&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1518"/>
+        <location filename="SandMan.cpp" line="1693"/>
         <source>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update v%1 available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;Yeni bir Sandboxie-Plus güncellemesi v%1 mevcut&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2719"/>
+        <location filename="SandMan.cpp" line="3198"/>
         <source>Executing OnBoxDelete: %1</source>
         <translation>OnBoxDelete yürütülüyor: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2987"/>
+        <location filename="SandMan.cpp" line="3525"/>
         <source>Auto deleting content of %1</source>
         <translation>%1 içeriği otomatik olarak siliniyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3024"/>
+        <location filename="SandMan.cpp" line="3564"/>
         <source>Sandboxie-Plus Version: %1 (%2)</source>
         <translation>Sandboxie-Plus Sürümü: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3026"/>
+        <location filename="SandMan.cpp" line="3567"/>
+        <location filename="SandMan.cpp" line="3569"/>
         <source>Data Directory: %1</source>
         <translation>Veri Dizini: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3958"/>
-        <location filename="SandMan.cpp" line="3962"/>
-        <location filename="SandMan.cpp" line="3968"/>
-        <location filename="SandMan.cpp" line="3970"/>
+        <location filename="SandMan.cpp" line="4551"/>
+        <location filename="SandMan.cpp" line="4555"/>
+        <location filename="SandMan.cpp" line="4561"/>
+        <location filename="SandMan.cpp" line="4563"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4193"/>
+        <location filename="SandMan.cpp" line="4786"/>
         <source>The program %1 started in box %2 will be terminated in 5 minutes because the box was configured to use features exclusively available to project supporters.</source>
         <translation>%2 korumalı alanında başlatılan programlar 5 dakika içinde sonlandırılacaktır. Çünkü bu korumalı alan yalnızca proje destekçilerine sunulan %1 özelliğini kullanacak şekilde yapılandırılmış.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4195"/>
+        <location filename="SandMan.cpp" line="4788"/>
         <source>The box %1 is configured to use features exclusively available to project supporters, these presets will be ignored.</source>
         <translation>%1 alanı, yalnızca proje destekçilerine sunulan özellikleri kullanacak şekilde yapılandırılmıştır, bu ön ayarlar yok sayılacaktır.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4176"/>
-        <location filename="SandMan.cpp" line="4184"/>
-        <location filename="SandMan.cpp" line="4196"/>
-        <location filename="SandMan.cpp" line="4303"/>
+        <location filename="SandMan.cpp" line="4769"/>
+        <location filename="SandMan.cpp" line="4777"/>
+        <location filename="SandMan.cpp" line="4789"/>
+        <location filename="SandMan.cpp" line="5003"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;Proje destekçisi olmak&lt;/a&gt; için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; edinebilirsiniz</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2212"/>
+        <location filename="SandMan.cpp" line="2243"/>
+        <source>&lt;b&gt;Open box.&lt;/b&gt; A Wine prefix and nothing more: a Windows installation of its own for its programs, apart from the other boxes but not from your system. Its programs can read and change every file you can (the whole system is their drive Z:), use the network, and see your other programs. For software you trust and that needs no confinement. It is the one type that needs no certificate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2248"/>
+        <source>&lt;b&gt;Application compartment.&lt;/b&gt; It keeps a program&apos;s changes together without confining the program. The box&apos;s programs see your files, but what they change or create in your home folder is written into the box and not into the real files; there it can be looked at, recovered, or deleted with the box. Processes, devices, the network and your session are shared with the system, so this is no protection from a program that means harm. For software you trust but do not want writing into your home folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2255"/>
+        <source>&lt;b&gt;Standard isolated box.&lt;/b&gt; For software you want to keep at a distance. Its programs see your files but cannot change them: what they write to your home folder stays in the box. They run apart from your other programs and can neither see nor signal them, reach only the graphics and sound devices, have no access to your session&apos;s services (D-Bus), and are refused what a program has no business asking of the system, such as mounting or loading kernel modules. The network is there unless you block it or give the box firewall rules.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2263"/>
+        <source>&lt;b&gt;Security hardened box.&lt;/b&gt; For software you do not trust. All that a standard isolated box does, and stricter: no network unless you allow it, more requests to the system refused, and no access to the X11 display where your session offers Wayland, so that its programs cannot watch your other windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2271"/>
+        <source>&lt;b&gt;With data protection&lt;/b&gt; your files are not shown to the box at all: not your home folder, not the folders of other users, and not the drives mounted under /media, /mnt and /run/media. Its programs see the Wine prefix, a home folder of the box&apos;s own, and the folders you give the box on the Resource Access page. For software that should not be able to read your documents.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2274"/>
+        <source>A box&apos;s rules are put in place when it starts and hold until it stops. Under X11 a program in any box can see your other windows and what is typed into them. A Windows program under Wine can also act as a Linux program, so no box here is as tight as a driver-based sandbox on Windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2547"/>
         <source>MCP: %1 requested via command line, now %2</source>
         <translation>MCP: %1 komut satırı üzerinden istendi, artık %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2213"/>
+        <location filename="SandMan.cpp" line="2548"/>
         <source>on</source>
         <translation>açık</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2213"/>
+        <location filename="SandMan.cpp" line="2548"/>
         <source>off</source>
         <translation>kapalı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3179"/>
+        <location filename="SandMan.cpp" line="2558"/>
+        <source>Desktop test command &apos;%1&apos; %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2558"/>
+        <source>ok</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2558"/>
+        <source>FAILED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2610"/>
+        <source>Run in box %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="2611"/>
+        <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="3734"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
         <translation>Windows derlemeniz %1, Sandboxie sürümünüzün mevcut destek yeteneklerini aşıyor ve belirteç tabanlı güvenlik yalıtımının devre dışı bırakılmasına neden oluyor. Sonuç olarak, tüm uygulamalar güvenlik yalıtımı olmadan Uygulama Bölmesi Modunda çalışacaktır.
 Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3188"/>
+        <location filename="SandMan.cpp" line="3743"/>
         <source>Don&apos;t show this message again for the current build.</source>
         <translation>Mevcut derleme için bu mesajı bir daha gösterme.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3195"/>
+        <location filename="SandMan.cpp" line="3750"/>
         <source>Your Windows build %1 exceeds the current known support capabilities of your Sandboxie version, Sandboxie will attempt to use the last-known offsets which may cause system instability.</source>
         <translation>Windows derlemeniz %1, Sandboxie sürümünüzün bilinen mevcut destek yeteneklerini aşıyor; Sandboxie bilinen son ofsetleri kullanmaya çalışacak ve bu da sistem kararsızlığına neden olabilir.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4601"/>
+        <location filename="SandMan.cpp" line="5310"/>
         <source>Please enter the duration, in seconds, for disabling Forced Programs rules.</source>
         <translation>Lütfen Zorunlu Programlar kurallarını devre dışı bırakmak için süreyi saniye cinsinden girin.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4787"/>
+        <location filename="SandMan.cpp" line="5506"/>
         <source>Maintenance operation failed (%1)</source>
         <translation>Bakım işlemi başarısız oldu (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5346"/>
+        <location filename="SandMan.cpp" line="6148"/>
         <source>All sandbox processes must be stopped before the box content can be deleted</source>
         <translation>Alan içeriği silinmeden önce tüm korumalı alan işlemleri durdurulmalıdır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5355"/>
+        <location filename="SandMan.cpp" line="6157"/>
         <source>Failed to copy box data files</source>
         <translation>Alan veri dosyaları kopyalanamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5360"/>
+        <location filename="SandMan.cpp" line="6162"/>
         <source>Failed to remove old box data files</source>
         <translation>Eski alan veri dosyaları kaldırılamadı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5366"/>
+        <location filename="SandMan.cpp" line="6168"/>
         <source>The operation was canceled by the user</source>
         <translation>İşlem kullanıcı tarafından iptal edildi</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5480"/>
+        <location filename="SandMan.cpp" line="6299"/>
         <source>Do you want to open %1 in a sandboxed or unsandboxed Web browser?</source>
         <translation>%1 bağlantısını korumalı alanda veya korumasız olarak Web tarayıcısında açmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5484"/>
+        <location filename="SandMan.cpp" line="6303"/>
         <source>Sandboxed</source>
         <translation>Korumalı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5485"/>
+        <location filename="SandMan.cpp" line="6304"/>
         <source>Unsandboxed</source>
         <translation>Korumasız</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5663"/>
+        <location filename="SandMan.cpp" line="6491"/>
         <source>Case Sensitive</source>
         <translation>Harfe Duyarlı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5664"/>
+        <location filename="SandMan.cpp" line="6492"/>
         <source>RegExp</source>
         <translation>Düzİfa</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5665"/>
+        <location filename="SandMan.cpp" line="6493"/>
         <source>Highlight</source>
         <translation>Vurgula</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5666"/>
+        <location filename="SandMan.cpp" line="6494"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5667"/>
+        <location filename="SandMan.cpp" line="6495"/>
         <source>&amp;Find ...</source>
         <translation>&amp;Bul ...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5668"/>
+        <location filename="SandMan.cpp" line="6496"/>
         <source>All columns</source>
         <translation>Tüm Sütunlar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4444"/>
+        <location filename="SandMan.cpp" line="5144"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
         <translation>Bu destekçi sertifikası bu derleme için geçerli değildir, lütfen yenilenmiş bir sertifika edinin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4447"/>
+        <location filename="SandMan.cpp" line="5147"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
         <translation>Bu destekçi sertifikasının süresi dolmuş %1, lütfen yenilenmiş bir sertifika edinin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4448"/>
+        <location filename="SandMan.cpp" line="5148"/>
         <source>, but it remains valid for the current build</source>
         <translation>, ancak mevcut derleme için geçerli kalır</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4450"/>
+        <location filename="SandMan.cpp" line="5150"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
         <translation>Destekçi sertifikasının süresi %1 gün içinde dolacak, lütfen yenilenmiş bir sertifika edinin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="518"/>
+        <location filename="SandMan.cpp" line="559"/>
         <source>WARNING: Sandboxie-Plus.ini in %1 cannot be written to, settings will not be saved.</source>
         <translation>UYARI: %1 içindeki Sandboxie-Plus.ini&apos;ye yazılamıyor, ayarlar kaydedilmeyecek.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1000"/>
-        <location filename="SandMan.cpp" line="1002"/>
-        <location filename="SandMan.cpp" line="1061"/>
-        <location filename="SandMan.cpp" line="1063"/>
+        <location filename="SandMan.cpp" line="1140"/>
+        <location filename="SandMan.cpp" line="1142"/>
+        <location filename="SandMan.cpp" line="1210"/>
+        <location filename="SandMan.cpp" line="1212"/>
         <source>Pause Forcing Programs</source>
         <translation>Programları Zorlamayı Duraklat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="843"/>
+        <location filename="SandMan.cpp" line="961"/>
         <source>Setup Wizard</source>
         <translation>Kurulum Sihirbazı</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="958"/>
+        <location filename="SandMan.cpp" line="1098"/>
         <source>Refresh View</source>
         <translation>Görünümü Yenile</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1530"/>
+        <location filename="SandMan.cpp" line="1705"/>
         <source>Click to open web browser</source>
         <translation>Web tarayıcısını açmak için tıklayın</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="214"/>
+        <location filename="SandManTray.cpp" line="212"/>
         <source>Find sandbox...</source>
         <translation>Korumalı alan bul...</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="228"/>
+        <location filename="SandManTray.cpp" line="226"/>
         <source>Dismiss Update Notification</source>
         <translation>Güncelleme Bildirimini Kapat</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="304"/>
+        <location filename="SandManTray.cpp" line="302"/>
         <source> - Driver/Service NOT Running!</source>
         <translation> - Sürücü/Hizmet ÇALIŞMIYOR!</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="306"/>
+        <location filename="SandManTray.cpp" line="304"/>
         <source> - Deleting Sandbox Content</source>
         <translation> - Korumalı Alan İçeriğini Silme</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="314"/>
+        <location filename="SandManTray.cpp" line="312"/>
         <source>No pinned sandboxes to show.</source>
         <translation>Gösterilecek sabitlenmiş alan yok.</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="316"/>
+        <location filename="SandManTray.cpp" line="314"/>
         <source>No active or pinned sandboxes to show.</source>
         <translation>Gösterilecek etkin veya sabitlenmiş alan yok.</translation>
     </message>
     <message>
-        <location filename="SandManTray.cpp" line="317"/>
+        <location filename="SandManTray.cpp" line="315"/>
         <source>No sandboxes to show.</source>
         <translation>Gösterilecek alan yok.</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="339"/>
+        <location filename="SbiePlusAPI.cpp" line="311"/>
         <source>    Alias: %1
 </source>
         <translation>    Takma ad: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="340"/>
+        <location filename="SbiePlusAPI.cpp" line="312"/>
         <source>    File root: %1
 </source>
         <translation>    Dosya kökü: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="341"/>
+        <location filename="SbiePlusAPI.cpp" line="313"/>
         <source>    Registry root: %1
 </source>
         <translation>    Kayıt kökü: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="342"/>
+        <location filename="SbiePlusAPI.cpp" line="314"/>
         <source>    IPC root: %1
 </source>
         <translation>    IPC kökü: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="344"/>
+        <location filename="SbiePlusAPI.cpp" line="316"/>
         <source>    Disk root: %1
 </source>
         <translation>    Disk kökü: %1
 </translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="345"/>
+        <location filename="SbiePlusAPI.cpp" line="317"/>
         <source>Options:
     </source>
         <translation>Seçenekler:
     </translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2744"/>
+        <location filename="SandMan.cpp" line="3241"/>
         <source>Auto Deleting %1 Content</source>
         <translation>%1 İçeriği Otomatik Siliniyor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3025"/>
+        <location filename="SandMan.cpp" line="3565"/>
         <source>Current Config: %1</source>
         <translation>Geçerli Yapılandırma: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5182"/>
+        <location filename="SandMan.cpp" line="5976"/>
         <source>Sandboxie config has been reloaded</source>
         <translation>Sandboxie yapılandırması yeniden yüklendi</translation>
     </message>
@@ -7244,57 +8521,57 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSbieModel</name>
     <message>
-        <location filename="Models/SbieModel.cpp" line="832"/>
+        <location filename="Models/SbieModel.cpp" line="910"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="353"/>
+        <location filename="Models/SbieModel.cpp" line="379"/>
         <source>Box Group</source>
         <translation>Alan Grubu</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="554"/>
+        <location filename="Models/SbieModel.cpp" line="583"/>
         <source>Empty</source>
         <translation>Boş</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="834"/>
+        <location filename="Models/SbieModel.cpp" line="912"/>
         <source>Status</source>
         <translation>Durum</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="833"/>
+        <location filename="Models/SbieModel.cpp" line="911"/>
         <source>Process ID</source>
         <translation>İşlem Kimliği</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="840"/>
+        <location filename="Models/SbieModel.cpp" line="918"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="841"/>
+        <location filename="Models/SbieModel.cpp" line="919"/>
         <source>Memory</source>
         <translation>Bellek</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="842"/>
+        <location filename="Models/SbieModel.cpp" line="920"/>
         <source>Private Bytes</source>
         <translation>Özel Baytlar</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="843"/>
+        <location filename="Models/SbieModel.cpp" line="921"/>
         <source>Path / Command Line</source>
         <translation>Yol / Komut Satırı</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="835"/>
+        <location filename="Models/SbieModel.cpp" line="913"/>
         <source>Title</source>
         <translation>Başlık</translation>
     </message>
     <message>
-        <location filename="Models/SbieModel.cpp" line="836"/>
+        <location filename="Models/SbieModel.cpp" line="914"/>
         <source>Info</source>
         <translation>Bilgi</translation>
     </message>
@@ -7302,7 +8579,7 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSbieObject</name>
     <message>
-        <location filename="Engine/SbieObject.cpp" line="204"/>
+        <location filename="Engine/SbieObject.cpp" line="230"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>Korumalı Alanın &amp;Dışında Çalıştır</translation>
     </message>
@@ -7310,200 +8587,205 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSbieProcess</name>
     <message>
-        <location filename="SbieProcess.cpp" line="98"/>
+        <location filename="SbieProcess.cpp" line="102"/>
         <source>Terminated</source>
         <translation>Sonlandırılmış</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="102"/>
+        <location filename="SbieProcess.cpp" line="106"/>
         <source>Running</source>
         <translation>Çalışıyor</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="58"/>
+        <location filename="SbieProcess.cpp" line="62"/>
         <source>Sbie RpcSs</source>
         <translation>Sbie RpcSs</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="57"/>
-        <location filename="SbieProcess.cpp" line="89"/>
+        <location filename="SbieProcess.cpp" line="61"/>
+        <location filename="SbieProcess.cpp" line="93"/>
         <source></source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="59"/>
+        <location filename="SbieProcess.cpp" line="63"/>
         <source>Sbie DcomLaunch</source>
         <translation>Sbie DcomLaunch</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="60"/>
+        <location filename="SbieProcess.cpp" line="64"/>
         <source>Sbie Crypto</source>
         <translation>Sbie Kripto</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="62"/>
+        <location filename="SbieProcess.cpp" line="66"/>
         <source>Sbie BITS</source>
         <translation>Sbie BITS</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="63"/>
+        <location filename="SbieProcess.cpp" line="67"/>
         <source>Sbie Svc</source>
         <translation>Sbie Svc</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="65"/>
+        <location filename="SbieProcess.cpp" line="69"/>
         <source>Trusted Installer</source>
         <translation>Güvenilir Yükleyici</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="66"/>
+        <location filename="SbieProcess.cpp" line="70"/>
         <source>Windows Update</source>
         <translation>Windows Güncelleme</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="67"/>
+        <location filename="SbieProcess.cpp" line="71"/>
         <source>Windows Explorer</source>
         <translation>Windows Gezgini</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="68"/>
+        <location filename="SbieProcess.cpp" line="72"/>
         <source>Internet Explorer</source>
         <translation>Internet Explorer</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="70"/>
+        <location filename="SbieProcess.cpp" line="74"/>
         <source>Windows Media Player</source>
         <translatorcomment>Windows Media Player</translatorcomment>
         <translation>Windows Media Player</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="72"/>
+        <location filename="SbieProcess.cpp" line="76"/>
         <source>KMPlayer</source>
         <translation>KMPlayer</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="73"/>
+        <location filename="SbieProcess.cpp" line="77"/>
         <source>Windows Live Mail</source>
         <translation>Windows Live Mail</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="74"/>
+        <location filename="SbieProcess.cpp" line="78"/>
         <source>Service Model Reg</source>
         <translation>Service Model Reg</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="75"/>
+        <location filename="SbieProcess.cpp" line="79"/>
         <source>RunDll32</source>
         <translation>RunDll32</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="76"/>
-        <location filename="SbieProcess.cpp" line="77"/>
+        <location filename="SbieProcess.cpp" line="80"/>
+        <location filename="SbieProcess.cpp" line="81"/>
         <source>DllHost</source>
         <translation>DllHost</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="78"/>
+        <location filename="SbieProcess.cpp" line="82"/>
         <source>Windows Ink Services</source>
         <translation>Windows Ink Hizmetleri</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="79"/>
+        <location filename="SbieProcess.cpp" line="83"/>
         <source>Chromium Based</source>
         <translation>Chromium Tabanlı</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="80"/>
+        <location filename="SbieProcess.cpp" line="84"/>
         <source>Google Updater</source>
         <translation>Google Güncelleyici</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="81"/>
+        <location filename="SbieProcess.cpp" line="85"/>
         <source>Acrobat Reader</source>
         <translation>Acrobat Reader</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="82"/>
+        <location filename="SbieProcess.cpp" line="86"/>
         <source>MS Outlook</source>
         <translation>MS Outlook</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="83"/>
+        <location filename="SbieProcess.cpp" line="87"/>
         <source>MS Excel</source>
         <translation>MS Excel</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="84"/>
+        <location filename="SbieProcess.cpp" line="88"/>
         <source>Flash Player</source>
         <translation>Flash Player</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="86"/>
+        <location filename="SbieProcess.cpp" line="90"/>
         <source>Generic Web Browser</source>
         <translation>Genel Web Tarayıcısı</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="87"/>
+        <location filename="SbieProcess.cpp" line="91"/>
         <source>Generic Mail Client</source>
         <translation>Genel Posta İstemcisi</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="100"/>
+        <location filename="SbieProcess.cpp" line="104"/>
         <source>Suspended</source>
         <translation>Askıya Alınmış</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="108"/>
+        <location filename="SbieProcess.cpp" line="112"/>
         <source> Elevated</source>
         <translation> Yetkilendirilmiş</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="110"/>
+        <location filename="SbieProcess.cpp" line="114"/>
         <source> as System</source>
         <translation> Sistem olarak</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="112"/>
+        <location filename="SbieProcess.cpp" line="116"/>
+        <source> fake System</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbieProcess.cpp" line="118"/>
         <source> fake Admin</source>
         <translation> sahte Yönetici</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="64"/>
+        <location filename="SbieProcess.cpp" line="68"/>
         <source>MSI Installer</source>
         <translation>MSI Yükleyici</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="69"/>
+        <location filename="SbieProcess.cpp" line="73"/>
         <source>Firefox</source>
         <translation>Firefox</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="71"/>
+        <location filename="SbieProcess.cpp" line="75"/>
         <source>Winamp</source>
         <translation>Winamp</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="85"/>
+        <location filename="SbieProcess.cpp" line="89"/>
         <source>Firefox Plugin Container</source>
         <translation>Firefox Eklenti Konteyneri</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="61"/>
+        <location filename="SbieProcess.cpp" line="65"/>
         <source>Sbie WuauServ</source>
         <translation>Sbie WuauServ</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="115"/>
+        <location filename="SbieProcess.cpp" line="121"/>
         <source> in session %1</source>
         <translation> %1 oturumunda</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="88"/>
+        <location filename="SbieProcess.cpp" line="92"/>
         <source>Thunderbird</source>
         <translation>Thunderbird</translation>
     </message>
     <message>
-        <location filename="SbieProcess.cpp" line="104"/>
+        <location filename="SbieProcess.cpp" line="108"/>
         <source>Forced </source>
         <translation>Zorunlu </translation>
     </message>
@@ -7511,37 +8793,37 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSbieTemplatesEx</name>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1260"/>
+        <location filename="SbiePlusAPI_win.cpp" line="283"/>
         <source>Failed to initialize COM</source>
         <translation>COM başlatılamadı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1266"/>
+        <location filename="SbiePlusAPI_win.cpp" line="289"/>
         <source>Failed to create update session</source>
         <translation>Güncelleme oturumu oluşturulamadı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1272"/>
+        <location filename="SbiePlusAPI_win.cpp" line="295"/>
         <source>Failed to create update searcher</source>
         <translation>Güncelleme arayıcısı oluşturulamadı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1278"/>
+        <location filename="SbiePlusAPI_win.cpp" line="301"/>
         <source>Failed to set search options</source>
         <translation>Arama seçenekleri ayarlanamadı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1286"/>
+        <location filename="SbiePlusAPI_win.cpp" line="309"/>
         <source>Failed to enumerate installed Windows updates</source>
         <translation>Yüklü Windows güncellemeleri listelenemedi</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1292"/>
+        <location filename="SbiePlusAPI_win.cpp" line="315"/>
         <source>Failed to retrieve update list from search result</source>
         <translation>Arama sonucundan güncelleme listesi alınamadı</translation>
     </message>
     <message>
-        <location filename="SbiePlusAPI.cpp" line="1299"/>
+        <location filename="SbiePlusAPI_win.cpp" line="322"/>
         <source>Failed to get update count</source>
         <translation>Güncelleme sayısı alınamadı</translation>
     </message>
@@ -7549,651 +8831,817 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSbieView</name>
     <message>
-        <location filename="Views/SbieView.cpp" line="269"/>
-        <location filename="Views/SbieView.cpp" line="440"/>
+        <location filename="Views/SbieView.cpp" line="286"/>
+        <location filename="Views/SbieView.cpp" line="508"/>
         <source>Run</source>
         <translation>Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2204"/>
-        <location filename="Views/SbieView.cpp" line="2258"/>
+        <location filename="Views/SbieView.cpp" line="2516"/>
+        <location filename="Views/SbieView.cpp" line="2552"/>
+        <location filename="Views/SbieView.cpp" line="2625"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>%1 korumalı alanına kısayol oluştur</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="326"/>
+        <location filename="Views/SbieView.cpp" line="386"/>
         <source>Drop Admin Rights</source>
         <translation>Yönetici Haklarını Bırak</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="556"/>
+        <location filename="Views/SbieView.cpp" line="646"/>
         <source>Remove Group</source>
         <translation>Grubu Kaldır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="318"/>
+        <location filename="Views/SbieView.cpp" line="378"/>
         <source>Sandbox Options</source>
         <translation>Korumalı Alan Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="323"/>
+        <location filename="Views/SbieView.cpp" line="383"/>
         <source>Sandbox Presets</source>
         <translation>Korumalı Alan Ön Ayarları</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="370"/>
-        <location filename="Views/SbieView.cpp" line="511"/>
+        <location filename="Views/SbieView.cpp" line="438"/>
+        <location filename="Views/SbieView.cpp" line="601"/>
         <source>Remove Sandbox</source>
         <translation>Korumalı Alanı Kaldır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="355"/>
-        <location filename="Views/SbieView.cpp" line="496"/>
-        <location filename="Views/SbieView.cpp" line="794"/>
+        <location filename="Views/SbieView.cpp" line="423"/>
+        <location filename="Views/SbieView.cpp" line="586"/>
+        <location filename="Views/SbieView.cpp" line="911"/>
         <source>Rename Sandbox</source>
         <translation>Korumalı Alanı Yeniden Adlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="275"/>
+        <location filename="Views/SbieView.cpp" line="292"/>
         <source>Run from Start Menu</source>
         <translation>Başlat Menüsünden Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="378"/>
+        <location filename="Views/SbieView.cpp" line="446"/>
         <source>Preset</source>
         <translation>Ön Ayar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1489"/>
+        <location filename="Views/SbieView.cpp" line="1632"/>
         <source>Please enter a new group name</source>
         <translation>Lütfen yeni bir grup adı girin</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1040"/>
+        <location filename="Views/SbieView.cpp" line="1183"/>
         <source>[None]</source>
         <translation>[Yok]</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="307"/>
-        <location filename="Views/SbieView.cpp" line="474"/>
+        <location filename="Views/SbieView.cpp" line="357"/>
+        <location filename="Views/SbieView.cpp" line="558"/>
         <source>Delete Content</source>
         <translation>İçeriği Sil</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="274"/>
+        <location filename="Views/SbieView.cpp" line="291"/>
         <source>Run Program</source>
         <translation>Program Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="381"/>
+        <location filename="Views/SbieView.cpp" line="449"/>
         <source>Block and Terminate</source>
         <translation>Engelle ve Sonlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="375"/>
-        <location filename="Views/SbieView.cpp" line="533"/>
+        <location filename="Views/SbieView.cpp" line="443"/>
+        <location filename="Views/SbieView.cpp" line="623"/>
         <source>Terminate</source>
         <translation>Sonlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="391"/>
+        <location filename="Views/SbieView.cpp" line="459"/>
         <source>Set Leader Process</source>
         <translation>Lider İşlem Olarak Ayarla</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="302"/>
+        <location filename="Views/SbieView.cpp" line="345"/>
         <source>Terminate All Programs</source>
         <translation>Tüm Programları Sonlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1233"/>
+        <location filename="Views/SbieView.cpp" line="1376"/>
         <source>Do you really want to remove the selected group(s)?</source>
         <translation>Seçili grup(lar)ı gerçekten kaldırmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="445"/>
+        <location filename="Views/SbieView.cpp" line="513"/>
         <source>Run Web Browser</source>
         <translation>Web Tarayıcısını Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="337"/>
+        <location filename="Views/SbieView.cpp" line="397"/>
         <source>Allow Network Shares</source>
         <translation>Ağ Paylaşımlarına İzin Ver</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="316"/>
-        <location filename="Views/SbieView.cpp" line="482"/>
+        <location filename="Views/SbieView.cpp" line="376"/>
+        <location filename="Views/SbieView.cpp" line="569"/>
         <source>Snapshots Manager</source>
         <translation>Anlık Görüntü Yöneticisi</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="335"/>
+        <location filename="Views/SbieView.cpp" line="395"/>
         <source>Block Internet Access</source>
         <translation>İnternet Erişimini Engelle</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="389"/>
+        <location filename="Views/SbieView.cpp" line="457"/>
         <source>Set Linger Process</source>
         <translation>Oyalayıcı İşlem Olarak Ayarla</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="258"/>
-        <location filename="Views/SbieView.cpp" line="429"/>
+        <location filename="Views/SbieView.cpp" line="275"/>
+        <location filename="Views/SbieView.cpp" line="497"/>
         <source>Create New Box</source>
         <translation>Yeni Alan Oluştur</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="177"/>
-        <location filename="Views/SbieView.cpp" line="379"/>
+        <location filename="Views/SbieView.cpp" line="190"/>
+        <location filename="Views/SbieView.cpp" line="447"/>
         <source>Pin to Run Menu</source>
         <translation>Çalıştır Menüsüne Sabitle</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="306"/>
+        <location filename="Views/SbieView.cpp" line="356"/>
         <source>Recover Files</source>
         <translation>Dosyaları Kurtar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="314"/>
-        <location filename="Views/SbieView.cpp" line="475"/>
+        <location filename="Views/SbieView.cpp" line="364"/>
+        <location filename="Views/SbieView.cpp" line="559"/>
         <source>Explore Content</source>
         <translation>İçeriği Keşfet</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="179"/>
-        <location filename="Views/SbieView.cpp" line="312"/>
-        <location filename="Views/SbieView.cpp" line="377"/>
-        <location filename="Views/SbieView.cpp" line="493"/>
-        <location filename="Views/SbieView.cpp" line="535"/>
+        <location filename="Views/SbieView.cpp" line="192"/>
+        <location filename="Views/SbieView.cpp" line="362"/>
+        <location filename="Views/SbieView.cpp" line="445"/>
+        <location filename="Views/SbieView.cpp" line="583"/>
+        <location filename="Views/SbieView.cpp" line="625"/>
         <source>Create Shortcut</source>
         <translation>Kısayol Oluştur</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="260"/>
-        <location filename="Views/SbieView.cpp" line="431"/>
+        <location filename="Views/SbieView.cpp" line="277"/>
+        <location filename="Views/SbieView.cpp" line="499"/>
         <source>Import Boxes</source>
         <translation>Alanları İçe Aktar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="351"/>
+        <location filename="Views/SbieView.cpp" line="419"/>
         <source>Export Boxes</source>
         <translation>Alanları Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="385"/>
+        <location filename="Views/SbieView.cpp" line="453"/>
         <source>Allow internet access</source>
         <translation>İnternet Erişimine İzin Ver</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="387"/>
+        <location filename="Views/SbieView.cpp" line="455"/>
         <source>Force into this sandbox</source>
         <translation>Bu Korumalı Alana Zorla</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1559"/>
+        <location filename="Views/SbieView.cpp" line="1720"/>
         <source>&lt;br /&gt;</source>
         <translation>&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1561"/>
+        <location filename="Views/SbieView.cpp" line="1722"/>
         <source>... and %1 more</source>
         <translation>... ve %1 tane daha</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1692"/>
+        <location filename="Views/SbieView.cpp" line="1881"/>
         <source>WARNING: The opened registry editor is not sandboxed, please be careful and only do changes to the preselected sandbox locations.</source>
         <translation>UYARI: Açılan kayıt defteri düzenleyicisi korumalı alanda değildir, lütfen dikkatli olun ve yalnızca önceden seçilmiş korumalı alan konumlarında değişiklik yapın.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2288"/>
+        <location filename="Views/SbieView.cpp" line="2655"/>
         <source>This box does not have Internet restrictions in place, do you want to enable them?</source>
         <translation>Bu alanda İnternet kısıtlamaları yok, bunları etkinleştirmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1598"/>
-        <location filename="Views/SbieView.cpp" line="1674"/>
-        <location filename="Views/SbieView.cpp" line="2151"/>
+        <location filename="Views/SbieView.cpp" line="1759"/>
+        <location filename="Views/SbieView.cpp" line="1859"/>
+        <location filename="Views/SbieView.cpp" line="2398"/>
+        <location filename="Views/SbieView.cpp" line="2430"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Bu mesajı bir daha gösterme.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2072"/>
+        <location filename="Views/SbieView.cpp" line="2294"/>
         <source>This Sandbox is already empty.</source>
         <translation>Bu Korumalı Alan zaten boş.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2133"/>
+        <location filename="Views/SbieView.cpp" line="2369"/>
         <source>Do you want to terminate all processes in the selected sandbox(es)?</source>
         <translation>Seçili alan(lar)daki tüm işlemleri sonlandırmak istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2380"/>
+        <location filename="Views/SbieView.cpp" line="2774"/>
         <source>This sandbox is currently disabled or restricted to specific groups or users. Would you like to allow access for everyone?</source>
         <translation>Bu korumalı alan şu anda devre dışı veya belirli gruplarla veya kullanıcılarla sınırlı. Herkesin erişimine izin vermek ister misiniz?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1665"/>
-        <location filename="Views/SbieView.cpp" line="1685"/>
-        <location filename="Views/SbieView.cpp" line="2329"/>
+        <location filename="Views/SbieView.cpp" line="1850"/>
+        <location filename="Views/SbieView.cpp" line="1874"/>
+        <location filename="Views/SbieView.cpp" line="2701"/>
         <source>This Sandbox is empty.</source>
         <translation>Bu Korumalı Alan boş.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1406"/>
+        <location filename="Views/SbieView.cpp" line="1549"/>
         <source>A group can not be its own parent.</source>
         <translation>Bir grup kendi ebeveyni olamaz.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="325"/>
+        <location filename="Views/SbieView.cpp" line="385"/>
         <source>Ask for UAC Elevation</source>
         <translation>UAC Yetkilendirmesi İste</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="327"/>
+        <location filename="Views/SbieView.cpp" line="387"/>
         <source>Emulate Admin Rights</source>
         <translation>Yönetici Haklarını Taklit Et</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="286"/>
+        <location filename="Views/SbieView.cpp" line="309"/>
         <source>Default Web Browser</source>
         <translation>Varsayılan Web Tarayıcısı</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="287"/>
+        <location filename="Views/SbieView.cpp" line="310"/>
         <source>Default eMail Client</source>
         <translation>Varsayılan e-Posta İstemcisi</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="289"/>
+        <location filename="Views/SbieView.cpp" line="312"/>
         <source>Windows Explorer</source>
         <translation>Windows Gezgini</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="290"/>
+        <location filename="Views/SbieView.cpp" line="313"/>
         <source>Registry Editor</source>
         <translation>Kayıt Defteri Düzenleyicisi</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="291"/>
+        <location filename="Views/SbieView.cpp" line="314"/>
         <source>Programs and Features</source>
         <translation>Programlar ve Özellikler</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="259"/>
-        <location filename="Views/SbieView.cpp" line="430"/>
+        <location filename="Views/SbieView.cpp" line="276"/>
+        <location filename="Views/SbieView.cpp" line="498"/>
         <source>Create Box Group</source>
         <translation>Alan Grubu Oluştur</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="554"/>
+        <location filename="Views/SbieView.cpp" line="644"/>
         <source>Rename Group</source>
         <translation>Grubu Yeniden Adlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="294"/>
+        <location filename="Views/SbieView.cpp" line="317"/>
         <source>Command Prompt</source>
         <translation>Komut İstemi</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="295"/>
+        <location filename="Views/SbieView.cpp" line="318"/>
         <source>Command Prompt (as Admin)</source>
         <translation>Komut İstemi (Yönetici olarak)</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="299"/>
+        <location filename="Views/SbieView.cpp" line="322"/>
         <source>Command Prompt (32-bit)</source>
         <translation>Komut İstemi (32-bit)</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="284"/>
+        <location filename="Views/SbieView.cpp" line="307"/>
         <source>Execute Autorun Entries</source>
         <translation>Otomatik Çalıştırma Girişlerini Yürüt</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="309"/>
+        <location filename="Views/SbieView.cpp" line="359"/>
         <source>Browse Files</source>
         <translation>Dosyalara Gözat</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="356"/>
-        <location filename="Views/SbieView.cpp" line="497"/>
+        <location filename="Views/SbieView.cpp" line="424"/>
+        <location filename="Views/SbieView.cpp" line="587"/>
         <source>Move Sandbox</source>
         <translation>Korumalı Alanı Taşı</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="481"/>
+        <location filename="Views/SbieView.cpp" line="568"/>
         <source>Browse Content</source>
         <translation>İçeriğe Göz At</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="308"/>
+        <location filename="Views/SbieView.cpp" line="358"/>
         <source>Box Content</source>
         <translation>Alan İçeriği</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="315"/>
+        <location filename="Views/SbieView.cpp" line="368"/>
         <source>Open Registry</source>
         <translation>Kayıt Defterini Aç</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="311"/>
-        <location filename="Views/SbieView.cpp" line="492"/>
+        <location filename="Views/SbieView.cpp" line="361"/>
+        <location filename="Views/SbieView.cpp" line="582"/>
         <source>Refresh Info</source>
         <translation>Bilgileri Yenile</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="278"/>
-        <location filename="Views/SbieView.cpp" line="451"/>
+        <location filename="Views/SbieView.cpp" line="195"/>
+        <source>Run under Debugger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="295"/>
+        <location filename="Views/SbieView.cpp" line="523"/>
         <source>(Host) Start Menu</source>
         <translation>(Ana Sistem) Başlat Menüsü</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="304"/>
-        <location filename="Views/SbieView.cpp" line="471"/>
+        <location filename="Views/SbieView.cpp" line="307"/>
+        <source>Run Windows&apos; Startup Programs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="325"/>
+        <source>Wine Tools</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="330"/>
+        <source>Wine Configuration (winecfg)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="331"/>
+        <source>Task Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="332"/>
+        <source>Control Panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="333"/>
+        <source>Restart Windows (wineboot -r)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="334"/>
+        <source>What a program&apos;s installer asks for when it wants Windows restarted: Wine runs what is to run at a restart, without ending the box&apos;s programs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="347"/>
+        <location filename="Views/SbieView.cpp" line="549"/>
+        <source>Switch to Isolated Desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="349"/>
+        <location filename="Views/SbieView.cpp" line="551"/>
+        <source>Open Desktop Viewer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="350"/>
+        <location filename="Views/SbieView.cpp" line="552"/>
+        <source>Mirror Desktop Windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="354"/>
+        <location filename="Views/SbieView.cpp" line="555"/>
         <source>Mount Box Image</source>
         <translation>Alan Görüntüsünü Bağla</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="305"/>
-        <location filename="Views/SbieView.cpp" line="472"/>
+        <location filename="Views/SbieView.cpp" line="355"/>
+        <location filename="Views/SbieView.cpp" line="556"/>
         <source>Unmount Box Image</source>
         <translation>Alan Görüntüsünü Çıkar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="341"/>
+        <location filename="Views/SbieView.cpp" line="366"/>
+        <location filename="Views/SbieView.cpp" line="561"/>
+        <source>Show Log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="401"/>
         <source>Immediate Recovery</source>
         <translation>Anında Kurtarma</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="343"/>
+        <location filename="Views/SbieView.cpp" line="403"/>
         <source>Disable Force Rules</source>
         <translation>Zorlama Kurallarını Kapat</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="346"/>
-        <location filename="Views/SbieView.cpp" line="480"/>
+        <location filename="Views/SbieView.cpp" line="411"/>
+        <location filename="Views/SbieView.cpp" line="567"/>
         <source>Sandbox Tools</source>
         <translation>Korumalı Alan Araçları</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="347"/>
-        <location filename="Views/SbieView.cpp" line="484"/>
+        <location filename="Views/SbieView.cpp" line="412"/>
+        <location filename="Views/SbieView.cpp" line="571"/>
         <source>Browse NT Namespace</source>
         <translation>NT Ad Alanına Göz Atın</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="349"/>
+        <location filename="Views/SbieView.cpp" line="417"/>
         <source>Duplicate Box Config</source>
         <translation>Alan Yapılandırmasını Çoğalt</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="350"/>
+        <location filename="Views/SbieView.cpp" line="418"/>
         <source>Duplicate Box with Content</source>
         <translation>Alan Yap. İçeriğiyle Çoğalt</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="357"/>
-        <location filename="Views/SbieView.cpp" line="498"/>
+        <location filename="Views/SbieView.cpp" line="425"/>
+        <location filename="Views/SbieView.cpp" line="588"/>
         <source>Move Up</source>
         <translation>Yukarı Taşı</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="362"/>
-        <location filename="Views/SbieView.cpp" line="503"/>
+        <location filename="Views/SbieView.cpp" line="430"/>
+        <location filename="Views/SbieView.cpp" line="593"/>
         <source>Move Down</source>
         <translation>Aşağı Taşı</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="393"/>
+        <location filename="Views/SbieView.cpp" line="461"/>
         <source>Suspend</source>
         <translation>Askıya Al</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="394"/>
+        <location filename="Views/SbieView.cpp" line="462"/>
         <source>Resume</source>
         <translation>Sürdür</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="446"/>
+        <location filename="Views/SbieView.cpp" line="514"/>
         <source>Run eMail Reader</source>
         <translation>E-posta Okuyucuyu Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="447"/>
+        <location filename="Views/SbieView.cpp" line="519"/>
         <source>Run Any Program</source>
         <translation>Herhangi Bir Program Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="448"/>
+        <location filename="Views/SbieView.cpp" line="520"/>
         <source>Run From Start Menu</source>
         <translation>Başlat Menüsünden Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="456"/>
+        <location filename="Views/SbieView.cpp" line="534"/>
         <source>Run Windows Explorer</source>
         <translation>Windows Gezginini Çalıştır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="470"/>
+        <location filename="Views/SbieView.cpp" line="548"/>
         <source>Terminate Programs</source>
         <translation>Programları Sonlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="473"/>
+        <location filename="Views/SbieView.cpp" line="557"/>
         <source>Quick Recover</source>
         <translation>Hızlı Kurtarma</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="478"/>
+        <location filename="Views/SbieView.cpp" line="565"/>
         <source>Sandbox Settings</source>
         <translation>Korumalı Alan Ayarları</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="486"/>
+        <location filename="Views/SbieView.cpp" line="576"/>
         <source>Duplicate Sandbox Config</source>
         <translation>Korumalı Alan Yapılandırmasını Çoğalt</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="487"/>
+        <location filename="Views/SbieView.cpp" line="577"/>
         <source>Duplicate Sandbox with Content</source>
         <translation>Korumalı Alan Yap. İçeriğiyle Çoğalt</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="488"/>
+        <location filename="Views/SbieView.cpp" line="578"/>
         <source>Export Sandbox</source>
         <translation>Korumalı Alanı Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="555"/>
+        <location filename="Views/SbieView.cpp" line="645"/>
         <source>Move Group</source>
         <translation>Grubu Taşı</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="734"/>
+        <location filename="Views/SbieView.cpp" line="851"/>
         <source>    CPU: %1  |  Memory: %2  |  Private Bytes: %3
 </source>
         <translation>    CPU: %1  |  Bellek: %2  |  Özel Baytlar: %3
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="738"/>
+        <location filename="Views/SbieView.cpp" line="855"/>
         <source>    Sandbox: %1
 </source>
         <translation>    Korumalı Alan : %1
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="740"/>
+        <location filename="Views/SbieView.cpp" line="857"/>
         <source>    Image: %1
 </source>
         <translation>    Görüntü: %1
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="743"/>
+        <location filename="Views/SbieView.cpp" line="860"/>
         <source>    Start Time: %1
 </source>
         <translation>    Başlangıç Zamanı: %1
 </translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="794"/>
+        <location filename="Views/SbieView.cpp" line="911"/>
         <source>Rename Sandboxes</source>
         <translation>Korumalı Alanları Yeniden Adlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1221"/>
+        <location filename="Views/SbieView.cpp" line="1364"/>
         <source>Please enter a new name for the Group.</source>
         <translation>Lütfen Grup için yeni bir ad girin.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1299"/>
+        <location filename="Views/SbieView.cpp" line="1442"/>
         <source>Move entries by (negative values move up, positive values move down):</source>
         <translation>Girişleri hareket ettir (negatif değerler yukarı, pozitif değerler aşağı hareket eder):</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1519"/>
+        <location filename="Views/SbieView.cpp" line="1662"/>
         <source>The Sandbox name and Box Group name cannot use the &apos;,()&apos; symbol or control characters.</source>
         <translation>Korumalı Alan ve Alan Grubu adlarında &apos;,()&apos; veya kontrol karakterleri kullanılamaz.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1759"/>
-        <location filename="Views/SbieView.cpp" line="1775"/>
+        <location filename="Views/SbieView.cpp" line="1701"/>
+        <source>The box Default is Wine&apos;s own default prefix, ~/.wine, and is always there: it cannot be removed or renamed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="1950"/>
+        <location filename="Views/SbieView.cpp" line="1966"/>
         <source>Not Created</source>
         <translation>Oluşturulmadı</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1779"/>
+        <location filename="Views/SbieView.cpp" line="1970"/>
         <source>Copying: %1</source>
         <translation>Kopyalanıyor: %1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1846"/>
+        <location filename="Views/SbieView.cpp" line="2037"/>
         <source>Sandbox %1 was removed or changed while this dialog was open. Close the dialog and select the sandbox again.</source>
         <translation>Bu iletişim kutusu açıkken %1 korumalı alanı kaldırıldı veya değiştirildi. İletişim kutusunu kapatıp korumalı alanı yeniden seçin.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1851"/>
+        <location filename="Views/SbieView.cpp" line="2042"/>
         <source>Sandbox %1 cannot be edited by this dialog.</source>
         <translation>%1 korumalı alanı bu iletişim kutusuyla düzenlenemez.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1853"/>
+        <location filename="Views/SbieView.cpp" line="2044"/>
         <source>Sandbox %1 is disabled.</source>
         <translation>%1 korumalı alanı devre dışı.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1855"/>
+        <location filename="Views/SbieView.cpp" line="2046"/>
         <source>Sandbox %1 has an active or queued operation. Wait for it to finish before saving.</source>
         <translation>%1 korumalı alanında etkin veya sıraya alınmış bir işlem var. Kaydetmeden önce bitmesini bekleyin.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1860"/>
+        <location filename="Views/SbieView.cpp" line="2051"/>
         <source>Changes already saved are kept. Unsaved edits remain as drafts.</source>
         <translation>Önceden kaydedilmiş değişiklikler korunur. Kaydedilmemiş düzenlemeler taslak olarak kalır.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1873"/>
+        <location filename="Views/SbieView.cpp" line="2064"/>
         <source>Unmount sandbox %1 before renaming it.</source>
         <translation>Yeniden adlandırmadan önce %1 korumalı alanının bağlantısını kesin.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1978"/>
+        <location filename="Views/SbieView.cpp" line="2169"/>
         <source>More than one draft uses the sandbox name %1. Choose different names.</source>
         <translation>Birden fazla taslak %1 korumalı alan adını kullanıyor. Farklı adlar seçin.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2017"/>
+        <location filename="Views/SbieView.cpp" line="2210"/>
         <source>Do you really want to remove the following sandbox(es)?&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;Warning: The box content will also be deleted!</source>
         <translation>Aşağıdaki korumalı alan(lar)ı gerçekten kaldırmak istiyor musunuz?&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;Uyarı: Alanların içeriği de silinecek!</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2084"/>
+        <location filename="Views/SbieView.cpp" line="2220"/>
+        <source>Do you really want to remove the following box(es)?&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;&lt;br /&gt;The files their programs wrote to your home folder will be deleted as well.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2223"/>
+        <source>Also delete the Wine prefix with all programs installed in it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2306"/>
         <source>Do you want to delete the content of the following sandbox?&lt;br /&gt;&lt;br /&gt;%1</source>
         <translation>Aşağıdaki korumalı alanın içeriğini silmek istiyor musunuz?&lt;br /&gt;&lt;br /&gt;%1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2099"/>
+        <location filename="Views/SbieView.cpp" line="2309"/>
+        <source>&lt;br /&gt;&lt;br /&gt;This deletes the files its programs wrote to your home folder. The Wine prefix with the installed programs is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2316"/>
+        <source>Also take the Wine prefix back to the snapshot it is on: what was installed or changed in it since is lost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2332"/>
         <source>Do you really want to delete the content of the following sandboxes?&lt;br /&gt;&lt;br /&gt;%1</source>
         <translation>Aşağıdaki korumalı alanların içeriğini gerçekten silmek istiyor musunuz?&lt;br /&gt;&lt;br /&gt;%1</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2134"/>
-        <location filename="Views/SbieView.cpp" line="2230"/>
+        <location filename="Views/SbieView.cpp" line="2370"/>
+        <location filename="Views/SbieView.cpp" line="2587"/>
         <source>Terminate without asking</source>
         <translation>Sormadan sonlandır</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2149"/>
+        <location filename="Views/SbieView.cpp" line="2397"/>
+        <source>Capturing an inactive desktop is highly experimental. Certain features may not function properly, and some windows might fail to render. If you encounter issues, you can always switch to that desktop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2424"/>
+        <source>Choose a program of the box next: one from its start menu, or any other in it. A shortcut to it is then made on your desktop or in your applications menu; started from there, the program runs in this box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2426"/>
         <source>The Sandboxie Start Menu will now be displayed. Select an application from the menu, and Sandboxie will create a new shortcut icon on your real desktop, which you can use to invoke the selected application under the supervision of Sandboxie.</source>
         <translation>Sandboxie Başlat Menüsü şimdi görüntülenecektir. Menüden bir uygulama seçtikten sonra gerçek masaüstünüzde o uygulamayı Sandboxie&apos;nin gözetiminde çalıştırmak için kullanabileceğiniz yeni bir kısayol simgesi oluşturulacaktır.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2229"/>
+        <location filename="Views/SbieView.cpp" line="2455"/>
+        <source>Another program...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2458"/>
+        <source>Create a shortcut to which program of box %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2463"/>
+        <source>Select a program of box %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2463"/>
+        <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2536"/>
+        <source>Where should the shortcut to &quot;%1&quot; in box %2 be created?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2537"/>
+        <source>Desktop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2538"/>
+        <source>Applications menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2539"/>
+        <source>Choose...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2553"/>
+        <source>Desktop entries (*.desktop)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2562"/>
+        <source>The shortcut %1 could not be written.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2586"/>
         <source>Do you want to terminate %1?</source>
         <translation>%1 sonlandırılsın mı?</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2229"/>
+        <location filename="Views/SbieView.cpp" line="2586"/>
         <source>the selected processes</source>
         <translation>Seçilen işlemler</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2657"/>
-        <location filename="Views/SbieView.cpp" line="2731"/>
+        <location filename="Views/SbieView.cpp" line="2936"/>
+        <source>Starts the program stopped, with Wine&apos;s debugger waiting for gdb or an IDE.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2937"/>
+        <source>The box has a network of its own (blocked, or with firewall rules): the port Wine&apos;s debugger waits on cannot be reached from here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="2982"/>
+        <source>No free port was found for the debugger.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Views/SbieView.cpp" line="3084"/>
+        <location filename="Views/SbieView.cpp" line="3158"/>
         <source>Unable to refresh Start Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2687"/>
+        <location filename="Views/SbieView.cpp" line="3114"/>
         <source>Refreshing…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2735"/>
+        <location filename="Views/SbieView.cpp" line="3162"/>
         <source>No sandbox Start Menu entries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1739"/>
+        <location filename="Views/SbieView.cpp" line="1930"/>
         <source>Please enter a new name for the duplicated Sandbox.</source>
         <translation>Lütfen kopyalanan Korumalı Alan için yeni bir ad girin.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1739"/>
-        <location filename="Views/SbieView.cpp" line="1762"/>
+        <location filename="Views/SbieView.cpp" line="1930"/>
+        <location filename="Views/SbieView.cpp" line="1953"/>
         <source>%1 Copy</source>
         <translation>%1 Kopya</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="265"/>
-        <location filename="Views/SbieView.cpp" line="436"/>
+        <location filename="Views/SbieView.cpp" line="282"/>
+        <location filename="Views/SbieView.cpp" line="504"/>
         <source>Stop Operations</source>
         <translation>İşlemleri Durdur</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="285"/>
+        <location filename="Views/SbieView.cpp" line="308"/>
         <source>Standard Applications</source>
         <translation>Standart Uygulamalar</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1693"/>
+        <location filename="Views/SbieView.cpp" line="1882"/>
         <source>Don&apos;t show this warning in future</source>
         <translation>Bu uyarıyı gelecekte gösterme</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2089"/>
-        <location filename="Views/SbieView.cpp" line="2112"/>
+        <location filename="Views/SbieView.cpp" line="2322"/>
+        <location filename="Views/SbieView.cpp" line="2348"/>
         <source>Also delete all Snapshots</source>
         <translation>Tüm Anlık Görüntüleri de sil</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1524"/>
+        <location filename="Views/SbieView.cpp" line="1667"/>
         <source>This name is already used for a Box Group.</source>
         <translation>Bu ad zaten bir Alan Grubu için kullanılıyor.</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="1529"/>
+        <location filename="Views/SbieView.cpp" line="1672"/>
         <source>This name is already used for a Sandbox.</source>
         <translation>Bu ad zaten bir Korumalı Alan için kullanılıyor.</translation>
     </message>
@@ -8219,17 +9667,17 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSelectBoxWindow</name>
     <message>
-        <location filename="Windows/SelectBoxWindow.cpp" line="200"/>
+        <location filename="Windows/SelectBoxWindow.cpp" line="207"/>
         <source>Sandboxie-Plus - Run Sandboxed</source>
         <translation>Sandboxie-Plus - Korumalı Alanda Çalıştır</translation>
     </message>
     <message>
-        <location filename="Windows/SelectBoxWindow.cpp" line="258"/>
+        <location filename="Windows/SelectBoxWindow.cpp" line="272"/>
         <source>Are you sure you want to run the program outside the sandbox?</source>
         <translation>Programı korumalı alanın dışında çalıştırmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="Windows/SelectBoxWindow.cpp" line="281"/>
+        <location filename="Windows/SelectBoxWindow.cpp" line="295"/>
         <source>Please select a sandbox.</source>
         <translation>Lütfen bir korumalı alan seçiniz.</translation>
     </message>
@@ -8237,241 +9685,247 @@ Lütfen Sandboxie için herhangi bir güncelleme olup olmadığını denetleyin.
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2844"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2923"/>
         <source>Please enter the new configuration password.</source>
         <translation>Lütfen yeni yapılandırma parolasını girin.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2602"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2884"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2672"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2678"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2963"/>
         <source>Select Directory</source>
         <translation>Dizin Seç</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2875"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2954"/>
         <source>Please enter a program file name</source>
         <translation>Lütfen bir program dosyası adı girin</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2944"/>
         <source>Folder</source>
         <translation>Klasör</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2944"/>
         <source>Process</source>
         <translation>İşlem</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="207"/>
+        <location filename="Windows/SettingsWindow.cpp" line="214"/>
         <source>Sandboxie Plus - Global Settings</source>
         <translation>Sandboxie Plus - Genel Ayarlar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="353"/>
+        <location filename="Windows/SettingsWindow.cpp" line="370"/>
         <source>Hide (Run invisible in Background)</source>
         <translation>Gizle (arkaplanda görünmez olarak çalışır)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="961"/>
+        <location filename="Windows/SettingsWindow.cpp" line="985"/>
         <source>Search for settings</source>
         <translation>Ayarlarda ara</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1920"/>
         <source>kilobytes (%1)</source>
         <translation>kilobayt (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1953"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2009"/>
         <source>Volume not attached</source>
         <translation>Birim eklenmedi</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3541"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3640"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
         <translation>&lt;b&gt;%1/%2 deneme sertifikası kullandınız. Daha fazla ücretsiz sertifika oluşturulamaz.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3543"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3642"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Ücretsiz deneme sertifikası alın&lt;/a&gt; ve tüm premium özelliklerin %1 gün boyunca keyfini çıkarın.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3474"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3573"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <translation>Bu destekçi sertifikası &lt;font color=&apos;red&apos;&gt;%1 gün içinde sona erecek&lt;/font&gt;, lütfen &lt;a href=&quot;%2&quot;&gt;güncel bir sertifika edinin&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3899"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4008"/>
         <source>Autocomplete Consent Required</source>
         <translation>Otomatik Tamamlama Onayı Gerekli</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3371"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3464"/>
         <source>Click to reveal</source>
         <translation>Görüntülemek için tıklayın</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3372"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3465"/>
         <source>Click to hide</source>
         <translation>Gizlemek için tıklayın</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3464"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3563"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
         <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus özellikleri %1 gün içinde devre dışı bırakılacak.&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3466"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3565"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
         <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Mevcut sürümde Plus özellikleri etkin kalmaya devam ediyor&lt;/font&gt;, ancak uyumluluk güncellemeleri ve çevrimiçi sorun giderme veritabanı da dahil olmak üzere Sandboxie-Live hizmetlerine artık erişiminiz yok.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3468"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3567"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
         <translation>&lt;br /&gt;Plus özellikleri artık etkin değil.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3509"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3608"/>
         <source>Expires in: %1 days</source>
         <translation>Kalan kullanım süresi: %1 gün</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3511"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3610"/>
         <source>Expired: %1 days ago</source>
         <translation>Süresi doldu: %1 gün önce</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3513"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3612"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
         <translation>; Patreon aboneliği sürenler her zaman xanasoft.com üzerinden &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;güncel bir sertifika alabilirler&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3525"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
         <source>Options: %1</source>
         <translation>Seçenekler: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3528"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3627"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
         <translation>Gelişmiş Güvenlik/Gizlilik &amp; Uygulama Bölmeleri (SBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3528"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3529"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3530"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3531"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3627"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3628"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3629"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3630"/>
         <source>Enabled</source>
         <translation>Etkin</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="379"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3528"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3529"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3530"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3531"/>
+        <location filename="Windows/SettingsWindow.cpp" line="396"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3627"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3628"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3629"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3630"/>
         <source>Disabled</source>
         <translation>Devre dışı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="328"/>
+        <location filename="Windows/SettingsWindow.cpp" line="345"/>
         <source>Arabic (Morocco) - LTR</source>
         <translation>Arapça (Fas) - Soldan Sağa</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="347"/>
-        <location filename="Windows/SettingsWindow.cpp" line="594"/>
+        <location filename="Windows/SettingsWindow.cpp" line="364"/>
+        <location filename="Windows/SettingsWindow.cpp" line="608"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="348"/>
+        <location filename="Windows/SettingsWindow.cpp" line="365"/>
         <source>Shift</source>
         <translation>Shift</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="371"/>
         <source>Sandbox name</source>
         <translation>Alan adı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="372"/>
         <source>Sandbox alias</source>
         <translation>Alan takma adı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="356"/>
+        <location filename="Windows/SettingsWindow.cpp" line="373"/>
         <source>Sandbox alias and name</source>
         <translation>İkisini birden göster</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="359"/>
+        <location filename="Windows/SettingsWindow.cpp" line="376"/>
         <source>Same as main</source>
         <translation>Ana pencere ile aynı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="360"/>
+        <location filename="Windows/SettingsWindow.cpp" line="377"/>
         <source>Keep current monitor</source>
         <translation>Mevcut monitörde tut</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="361"/>
+        <location filename="Windows/SettingsWindow.cpp" line="378"/>
         <source>Active monitor</source>
         <translation>Etkin monitör</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="362"/>
+        <location filename="Windows/SettingsWindow.cpp" line="379"/>
         <source>Primary monitor</source>
         <translation>Birincil monitör</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="418"/>
+        <location filename="Windows/SettingsWindow.cpp" line="435"/>
         <source>Unknown Display</source>
         <translation>Bilinmeyen Ekran</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="420"/>
+        <location filename="Windows/SettingsWindow.cpp" line="437"/>
         <source>Display %1: %2</source>
         <translation>Ekran %1: %2</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="422"/>
+        <location filename="Windows/SettingsWindow.cpp" line="439"/>
         <source> (Primary)</source>
         <translation> (Birincil)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="595"/>
+        <location filename="Windows/SettingsWindow.cpp" line="609"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while %1 is held (default), checked = always.</source>
         <translation>Üç durumlu davranış: işaretlenmemiş = asla, kısmen işaretlenmiş = yalnızca %1 basılı tutulduğu sürece (varsayılan), işaretlenmiş = her zaman.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1829"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1497"/>
+        <source>The desktop&apos;s text editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1879"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation>Sandboxie.ini içindeki AllowAiAgent=n, bunu tüm makinede devre dışı bırakır.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1834"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1884"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation>Sandboxie.ini içindeki AiAgentRequirePairing=y, kod gereksiniminin kaldırılamayacağı anlamına gelir.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1839"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1889"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation>Sandboxie.ini içindeki AiAgentRequireConfirmation=y, onayları açık tutar.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2470"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2541"/>
         <source>This change may affect multiple existing sandboxes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2471"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2542"/>
         <source>This change affects an existing sandbox.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2472"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2543"/>
         <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
 
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
@@ -8480,146 +9934,146 @@ Continue changing FileRootPath?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2679"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2756"/>
         <source>Checking software compatibility...</source>
         <translation>Yazılım uyumluluğu denetleniyor...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3529"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3628"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
         <translation>Şifreli Korumalı Alanlar (EBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3530"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3629"/>
         <source>Network Interception (NetI): %1</source>
         <translation>Ağ Yakalama (NetI): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3531"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3630"/>
         <source>Sandboxie Desktop (Desk): %1</source>
         <translation>Sandboxie Masaüstü (Masa): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3662"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
         <translation>Bu numara Sandboxie-Plus Seri Numarasına benzemiyor.&lt;br /&gt;Bir sertifikanın yalnızca UPDATEKEY veya SIGNATURE değerini girmeyi denediyseniz, bu doğru değildir Lütfen bunun yerine yukarıdaki metin alanına sertifikanın tamamını giriniz.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3569"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3669"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
         <translation type="unfinished">Özellik yükseltme anahtarını mevcut bir destekçi sertifikası girmeden önce kullanmaya çalışıyorsunuz. Lütfen bu tür anahtarların (&lt;b&gt;web sitesinde kalın harflerle açıkça belirtildiği gibi&lt;/b&gt;) mevcut geçerli bir destekçi sertifikasına sahip olmanızı gerektirdiğini, sertifika olmadan hiçbir işe yaramadığını unutmayın.&lt;br /&gt;Gelişmiş özellikleri kullanmak için, hem standart bir sertifika hem de gelişmiş özelliklerin kilidini açacak bir özellik yükseltme anahtarı edinmeniz gerekir.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3575"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3675"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</oldsource>
         <translation type="unfinished">Yenileme anahtarını mevcut bir destekçi sertifikası girmeden önce kullanmaya çalışıyorsunuz. Lütfen bu tür anahtarların (&lt;b&gt;web sitesinde kalın harflerle açıkça belirtildiği gibi&lt;/b&gt;) mevcut geçerli bir destekçi sertifikasına sahip olmanızı gerektirdiğini, sertifika olmadan hiçbir işe yaramadığını unutmayın.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3580"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3680"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Ürün açıklamasını okumadan yanlışlıkla bu anahtarı aldıysanız, sorunu çözmek için lütfen e-posta (web sitemizde belirtilen) yoluyla bizimle iletişime geçin.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3611"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3712"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
         <translation>Sandboxie-Plus - DENEME Sertifikası Al</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3611"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3712"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
         <translation>Lütfen %2 için verilecek ve geçerli donanıma kilitlenecek ücretsiz %1 günlük deneme sertifikası almak için e-posta adresinizi girin.
 Her benzersiz donanım kimliği için %3 kereye kadar deneme sertifikası talep edebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3738"/>
         <source>Error retrieving certificate: %1</source>
         <translation>Sertifika alınırken hata oluştu: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3738"/>
         <source>Unknown Error (probably a network issue)</source>
         <translation>Bilinmeyen Hata (muhtemelen bir ağ sorunu)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3692"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3793"/>
         <source>Contributor</source>
         <translation>Katılımcı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3694"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3795"/>
         <source>Eternal</source>
         <translation>Sürekli</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3696"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3797"/>
         <source>Developer</source>
         <translation>Geliştirici</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3698"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3799"/>
         <source>Business</source>
         <translation>İş</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3700"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3801"/>
         <source>Personal</source>
         <translation>Kişisel</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3702"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3803"/>
         <source>Great Patreon</source>
         <translation>Büyük Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3704"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3805"/>
         <source>Patreon</source>
         <translation>Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3706"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3807"/>
         <source>Family</source>
         <translation>Aile</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3710"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3811"/>
         <source>Evaluation</source>
         <translation>Deneme</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3712"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3813"/>
         <source>Type %1</source>
         <translation>Tür %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3742"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3843"/>
         <source>Advanced</source>
         <translation>Gelişmiş</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3744"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3845"/>
         <source>Advanced (L)</source>
         <translation>Gelişmiş (L)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3746"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3847"/>
         <source>Max Level</source>
         <translation>En Üst Düzey</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3748"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3849"/>
         <source>Level %1</source>
         <translation>Düzey %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3901"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4010"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Otomatik tamamlama özelliğinin kullanılabilmesi için onay vermeniz gerekmektedir.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3903"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4012"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -8634,473 +10088,514 @@ Otomatik tamamlama modunu seçin:
 %1 Yazarken: Otomatik tamamlama önerileri yazarken görüntülenir.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3911"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4020"/>
         <source>Manual</source>
         <translation>Elle</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3912"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4021"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Otomatik tamamlama önerileri %1 ile görüntülenir.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3914"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4023"/>
         <source>While Typing</source>
         <translation>Yazarken</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3915"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4024"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Ootomatik tamamlama önerileri yazarken görüntülenir.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3918"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4027"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Otomatik tamamlama önerilerinin görüntülenmesini devre dışı bırakır.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3917"/>
+        <location filename="Windows/SettingsWindow.cpp" line="4026"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1981"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2038"/>
         <source>Supporter certificate required for access</source>
         <translation>Erişim için destekçi sertifikası gerekli</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1998"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2055"/>
         <source>Supporter certificate required for automation</source>
         <translation>Otomasyon için destekçi sertifikası gerekli</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3787"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3890"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
         <translation>Bu sertifika ne yazık ki mevcut derleme için geçerli değil, yeni bir sertifika almanız veya önceki bir derlemeye geçmeniz gerekiyor.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3789"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3892"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
         <translation>Bu sertifikanın süresi dolmuş olsa da, şu anda yüklü olan sürüm için Plus özellikleri etkin durumda kalır. Ancak, bundan sonraki sürümlerde uyumluluk güncellemeleri ve çevrimiçi sorun giderme veritabanı da dahil olmak üzere Sandboxie-Live hizmetlerine erişiminiz olmayacak.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3791"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3894"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
         <translation>Bu sertifikanın süresi ne yazık ki dolmuş, yeni bir sertifika almanız gerekiyor.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3795"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3898"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
         <translation>Deneme sertifikası başarıyla uygulandı. Ücretsiz denemenizin tadını çıkarın!</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3839"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3943"/>
         <source>Auto update in future</source>
         <translation>Gelecekte otomatik güncelle</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2634"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2711"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;check&quot;&gt;Şimdi Denetle&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2774"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2853"/>
         <source>Select Portable Box ini</source>
         <translation>Taşınabilir Alan INI dosyası seç</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2774"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2784"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2853"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2863"/>
         <source>Ini Files (*.ini)</source>
         <translation>INI Dosyaları (*.ini)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2784"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2863"/>
         <source>Save new Portable Box ini</source>
         <translation>Yeni Taşınabilir Alan INI dosyası kaydet</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2789"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2868"/>
         <source>File already exists, please select a different file name.</source>
         <translation>Dosya zaten mevcut, lütfen farklı bir dosya adı seçin.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2795"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2874"/>
         <source>Invalid box name</source>
         <translation>Geçersiz alan adı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2816"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2895"/>
         <source>Select Root Folder</source>
         <translation>Kök Klasörü Seçin</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2927"/>
         <source>Please re-enter the new configuration password.</source>
         <translation>Lütfen yeni yapılandırma parolasını tekrar girin.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2853"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2932"/>
         <source>Passwords did not match, please retry.</source>
         <translation>Parolalar eşleşmedi, lütfen tekrar deneyin.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="311"/>
+        <location filename="Windows/SettingsWindow.cpp" line="328"/>
         <source>Auto Detection</source>
         <translation>Otomatik Algıla</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3798"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3901"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
         <translation>Sandboxie-Plus&apos;ın gelişimini desteklediğiniz için teşekkür ederiz.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="340"/>
+        <location filename="Windows/SettingsWindow.cpp" line="357"/>
         <source>Don&apos;t show any icon</source>
         <translation>Herhangi bir simge gösterme</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="341"/>
+        <location filename="Windows/SettingsWindow.cpp" line="358"/>
         <source>Show Plus icon</source>
         <translation>Plus simgesini göster</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="342"/>
+        <location filename="Windows/SettingsWindow.cpp" line="359"/>
         <source>Show Classic icon</source>
         <translation>Classic simgesini göster</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="332"/>
-        <location filename="Windows/SettingsWindow.cpp" line="336"/>
+        <location filename="Windows/SettingsWindow.cpp" line="349"/>
+        <location filename="Windows/SettingsWindow.cpp" line="353"/>
         <source>Don&apos;t integrate links</source>
         <translation>Kısayolları entegre etme</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="333"/>
-        <location filename="Windows/SettingsWindow.cpp" line="337"/>
+        <location filename="Windows/SettingsWindow.cpp" line="350"/>
+        <location filename="Windows/SettingsWindow.cpp" line="354"/>
         <source>As sub group</source>
         <translation>Alt grup olarak</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="334"/>
-        <location filename="Windows/SettingsWindow.cpp" line="338"/>
+        <location filename="Windows/SettingsWindow.cpp" line="351"/>
+        <location filename="Windows/SettingsWindow.cpp" line="355"/>
         <source>Fully integrate</source>
         <translation>Tamamen entegre et</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="344"/>
+        <location filename="Windows/SettingsWindow.cpp" line="361"/>
         <source>All Boxes</source>
         <translation>Tüm Alanlar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="345"/>
+        <location filename="Windows/SettingsWindow.cpp" line="362"/>
         <source>Active + Pinned</source>
         <translation>Etkin + Sabitlenmiş</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="346"/>
+        <location filename="Windows/SettingsWindow.cpp" line="363"/>
         <source>Pinned Only</source>
         <translation>Yalnızca Sabitlenmiş</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="350"/>
+        <location filename="Windows/SettingsWindow.cpp" line="367"/>
         <source>Close to Tray</source>
         <translation>Tepsiye kapat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="351"/>
+        <location filename="Windows/SettingsWindow.cpp" line="368"/>
         <source>Prompt before Close</source>
         <translation>Kapatmadan önce sor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="352"/>
+        <location filename="Windows/SettingsWindow.cpp" line="369"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="442"/>
+        <location filename="Windows/SettingsWindow.cpp" line="459"/>
         <source>Remember previous state</source>
         <translation>Önceki durumu hatırla</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="443"/>
+        <location filename="Windows/SettingsWindow.cpp" line="460"/>
         <source>Expand all groups</source>
         <translation>Tüm grupları genişlet</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="444"/>
+        <location filename="Windows/SettingsWindow.cpp" line="461"/>
         <source>Collapse all groups</source>
         <translation>Tüm grupları daralt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="446"/>
+        <location filename="Windows/SettingsWindow.cpp" line="463"/>
         <source>None</source>
         <translation>Hiçbiri</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="447"/>
+        <location filename="Windows/SettingsWindow.cpp" line="464"/>
         <source>Native</source>
         <translation>Doğal</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="448"/>
+        <location filename="Windows/SettingsWindow.cpp" line="465"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="450"/>
+        <location filename="Windows/SettingsWindow.cpp" line="467"/>
         <source>Every Day</source>
         <translation>Her Gün</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="451"/>
+        <location filename="Windows/SettingsWindow.cpp" line="468"/>
         <source>Every Week</source>
         <translation>Her Hafta</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="452"/>
+        <location filename="Windows/SettingsWindow.cpp" line="469"/>
         <source>Every 2 Weeks</source>
         <translation>Her 2 Haftada Bir</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="453"/>
+        <location filename="Windows/SettingsWindow.cpp" line="470"/>
         <source>Every 30 days</source>
         <translation>Her 30 Günde Bir</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="455"/>
+        <location filename="Windows/SettingsWindow.cpp" line="472"/>
         <source>Ignore</source>
         <translation>Yok Say</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="467"/>
+        <location filename="Windows/SettingsWindow.cpp" line="484"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="652"/>
+        <location filename="Windows/SettingsWindow.cpp" line="666"/>
         <source>Browse for Program</source>
         <translation>Program için Göz At</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="782"/>
+        <location filename="Windows/SettingsWindow.cpp" line="796"/>
         <source>Add %1 Template</source>
         <translation>%1 Şablonu Ekle</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3374"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3383"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3467"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3476"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
         <translation>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3472"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
         <translation>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(kopyala)&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3392"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3485"/>
         <source>Sandboxie-Plus Version: %1</source>
         <translation>Sandboxie-Plus Sürüm: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="637"/>
-        <location filename="Windows/SettingsWindow.cpp" line="830"/>
+        <location filename="Windows/SettingsWindow.cpp" line="651"/>
+        <location filename="Windows/SettingsWindow.cpp" line="854"/>
         <source>Select font</source>
         <translation>Yazı tipini seç</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="639"/>
-        <location filename="Windows/SettingsWindow.cpp" line="832"/>
+        <location filename="Windows/SettingsWindow.cpp" line="653"/>
+        <location filename="Windows/SettingsWindow.cpp" line="856"/>
         <source>Reset font</source>
         <translation>Yazı tipini sıfırla</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="979"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1003"/>
         <source>%0, %1 pt</source>
         <translation>%0, %1 pt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1244"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1270"/>
         <source>Please enter message</source>
         <translation>Lütfen mesaj giriniz</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1276"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1302"/>
         <source>Select Program</source>
         <translation>Program Seç</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1276"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1302"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Yürütülebilir dosyalar (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1280"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1296"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1306"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1322"/>
         <source>Please enter a menu title</source>
         <translation>Lütfen bir menü başlığı girin</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1292"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1318"/>
         <source>Please enter a command</source>
         <translation>Lütfen bir komut girin</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1363"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1364"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1374"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1389"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1396"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1397"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1407"/>
         <source>Run &amp;Sandboxed</source>
         <translation>&amp;Korumalı Alanda Çalıştır</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="456"/>
-        <location filename="Windows/SettingsWindow.cpp" line="461"/>
+        <location filename="Windows/SettingsWindow.cpp" line="473"/>
+        <location filename="Windows/SettingsWindow.cpp" line="478"/>
         <source>Notify</source>
         <translation>Bildir</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="457"/>
-        <location filename="Windows/SettingsWindow.cpp" line="462"/>
+        <location filename="Windows/SettingsWindow.cpp" line="474"/>
+        <location filename="Windows/SettingsWindow.cpp" line="479"/>
         <source>Download &amp; Notify</source>
         <translation>İndir &amp; Bildir</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="458"/>
-        <location filename="Windows/SettingsWindow.cpp" line="463"/>
+        <location filename="Windows/SettingsWindow.cpp" line="475"/>
+        <location filename="Windows/SettingsWindow.cpp" line="480"/>
         <source>Download &amp; Install</source>
         <translation>İndir &amp; Yükle</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3544"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3643"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <translation>Donanım Kimliği başına %2 kereye kadar ücretsiz %1 günlük deneme sertifikası talep edebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3461"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <translation>Bu destekçi sertifikasının süresi doldu, lütfen &lt;a href=&quot;%1&quot;&gt;güncel bir sertifika edinin&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3595"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3852"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3695"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3724"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3956"/>
         <source>Retrieving certificate...</source>
         <translation>Sertifika alınıyor...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3708"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3809"/>
         <source>Home</source>
         <translation>Ev</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2117"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2179"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>&amp;Korumalı Alanın Dışında Çalıştır</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2125"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2187"/>
         <source>Set Force in Sandbox</source>
         <translation>Korumalı Alanda Zorlamaya Ayarla</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2134"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2196"/>
         <source>Set Open Path in Sandbox</source>
         <translation>Korumalı Alanda Açık Erişime Ayarla</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3800"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3903"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
         <translation>
 Bu, 3 ay geçerli geçici bir Patreon sertifikasıdır. Son kullanma tarihine yaklaştığında, tüm süre boyunca geçerli olacak yeni bir sertifikayı çevrimiçi olarak alabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3838"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3942"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
         <translation>Sandboxie-Plus Destekçi Sertifikanız için zorunlu bir güvenlik güncelleştirmesi gerekiyor. Güncel sertifikayı şimdi indirmek ister misiniz?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2550"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2621"/>
         <source>Update Available</source>
         <translation>Güncelleme Mevcut</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2552"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2623"/>
         <source>Installed</source>
         <translation>Kurulu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2557"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2628"/>
         <source>by %1</source>
         <translation>%1 tarafından</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2565"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2636"/>
         <source>(info website)</source>
         <translation>(bilgi sitesi)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2593"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2663"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>Bu Eklenti zorunludur ve kaldırılamaz.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2943"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3022"/>
         <source>Please enter the template identifier</source>
         <translation>Lütfen şablon tanımlayıcısını girin</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2951"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3030"/>
         <source>Error: %1</source>
         <translation>Hata: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2983"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>Seçili yerel şablonları gerçekten silmek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3298"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3378"/>
         <source>%1 (Current)</source>
         <translation>%1 (Kullanılan)</translation>
     </message>
     <message>
-        <location filename="Engine/BoxObject.cpp" line="91"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1395"/>
+        <location filename="Engine/BoxObject.cpp" line="110"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1432"/>
         <source>Sandboxed Web Browser</source>
         <translation>Korumalı Web Tarayıcısı</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3770"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3873"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
         <translation>Bu bir sertifikaya benzemiyor. Lütfen sertifikanın sadece bir kısmını değil tamamını girin.</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="114"/>
+        <source>Wine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="123"/>
+        <source>The same can be put on keys in your desktop&apos;s own shortcut settings, with these commands:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="124"/>
+        <source>In this session (Wayland) a program cannot take keys for itself. Put these commands on keys in your desktop&apos;s own shortcut settings:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="126"/>
+        <source>&lt;tt&gt;TerminateAll&lt;/tt&gt; (end all boxed programs), &lt;tt&gt;SuspendAll&lt;/tt&gt;, &lt;tt&gt;ResumeAll&lt;/tt&gt;, &lt;tt&gt;ShowWindow&lt;/tt&gt; (bring this window to the front)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="137"/>
+        <source>Start Wineboxie when you log in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="138"/>
+        <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="139"/>
+        <source>For programs of Windows and their installers: an entry in Dolphin&apos;s menu, a script for Files (Nautilus), and an entry under &quot;Open With&quot; for every other file manager.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsPlatform.cpp" line="141"/>
+        <source>Desktop</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CSetupWizard</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="34"/>
+        <location filename="Wizards/SetupWizard.cpp" line="51"/>
         <source>Setup Wizard</source>
         <translation>Kurulum Sihirbazı</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="45"/>
+        <location filename="Wizards/SetupWizard.cpp" line="62"/>
         <source>The decision you make here will affect which page you get to see next.</source>
         <translation>Burada vereceğiniz karar, bir sonraki adımda hangi sayfayı göreceğinizi etkileyecektir.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="48"/>
+        <location filename="Wizards/SetupWizard.cpp" line="65"/>
         <source>This help is likely not to be of any help.</source>
         <translation>Bu yardım muhtemelen herhangi bir yardım sağlamayacaktır.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="52"/>
+        <location filename="Wizards/SetupWizard.cpp" line="69"/>
         <source>Sorry, I already gave all the help I could.</source>
         <translation>Üzgünüm, elimden gelen tüm yardımı zaten yaptım.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="54"/>
+        <location filename="Wizards/SetupWizard.cpp" line="71"/>
         <source>Setup Wizard Help</source>
         <translation>Kurulum Sihirbazı Yardımı</translation>
     </message>
@@ -9108,42 +10603,52 @@ Bu, 3 ay geçerli geçici bir Patreon sertifikasıdır. Son kullanma tarihine ya
 <context>
     <name>CShellPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="533"/>
+        <location filename="Wizards/SetupWizard.cpp" line="639"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; shell integration</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; kabuk entegrasyonunu yapılandırın</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="534"/>
+        <location filename="Wizards/SetupWizard.cpp" line="640"/>
         <source>Configure how Sandboxie-Plus should integrate with your system.</source>
         <translation>Sandboxie-Plus&apos;ın sisteminizle nasıl entegre olacağını yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="538"/>
+        <location filename="Wizards/SetupWizard.cpp" line="644"/>
         <source>Start UI with Windows</source>
         <translation>Windows başlangıcında kullanıcı arayüzü başlatılsın</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="543"/>
+        <location filename="Wizards/SetupWizard.cpp" line="649"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>Dosya gezgini bağlam menüsüne &apos;Korumalı Alanda Çalıştır&apos; seçeneği eklensin</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="548"/>
+        <location filename="Wizards/SetupWizard.cpp" line="654"/>
         <source>Add desktop shortcut for starting Web browser under Sandboxie</source>
         <translation>Sandboxie altında Web tarayıcısını başlatmak için masaüstü kısayolu eklensin</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="553"/>
+        <location filename="Wizards/SetupWizard.cpp" line="659"/>
         <source>Only applications with admin rights can change configuration</source>
         <translation>Yalnızca yönetici haklarına sahip uygulamalar yapılandırmayı değiştirebilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="565"/>
+        <location filename="Wizards/SetupWizard.cpp" line="666"/>
+        <source>Start Wineboxie when you log in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="667"/>
+        <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="680"/>
         <source>Warning</source>
         <translation>Uyarı</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="565"/>
+        <location filename="Wizards/SetupWizard.cpp" line="680"/>
         <source>Enabling this option prevents changes to the Sandboxie.ini configuration from the user interface without admin rights. Be careful, as using Sandboxie Manager with normal user rights may result in a lockout. To make changes to the configuration, you must restart Sandboxie Manager as an admin by clicking &apos;Restart as Admin&apos; in the &apos;Sandbox&apos; menu in the main window.</source>
         <translation>Bu seçeneğin etkinleştirilmesi, Sandboxie.ini yapılandırmasında yönetici ayrıcalıkları olmadan kullanıcı arayüzünden değişiklik yapılmasını engeller. Sandboxie Yöneticisini normal kullanıcı haklarıyla kullanmak kilitlenmeye neden olabileceğinden dikkatli olun. Yapılandırmada değişiklik yapmak için ana penceredeki &apos;Sandbox&apos; menüsünde &apos;Yönetici Olarak Başlat&apos; seçeneğine tıklayarak Sandboxie Yöneticisini yönetici olarak yeniden başlatmalısınız.</translation>
     </message>
@@ -9213,83 +10718,83 @@ Bu, 3 ay geçerli geçici bir Patreon sertifikasıdır. Son kullanma tarihine ya
 <context>
     <name>CSubmitPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="842"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="849"/>
         <source>Submit Issue Report</source>
         <translation>Sorun Raporu Gönder</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="856"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="863"/>
         <source>Detailed issue description</source>
         <translation>Ayrıntılı sorun açıklaması</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="860"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="867"/>
         <source>Attach Sandboxie.ini</source>
         <translation>Sandboxie.ini&apos;yi Ekle</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="861"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="868"/>
         <source>Sandboxing compatibility is reliant on the configuration, hence attaching the Sandboxie.ini file helps a lot with finding the issue.</source>
         <translation>Sandboxie uyumluluğu yapılandırmaya bağlıdır, bu nedenle Sandboxie.ini&apos;yi eklemek sorunu bulmada çok yardımcı olur.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="864"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="871"/>
         <source>Attach Logs</source>
         <translation>Günlükleri Ekle</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="866"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="873"/>
         <source>Selecting partially checked state sends only the message log, but not the trace log.
 Before sending, you can review the logs in the main window.</source>
         <translation>İzleme günlüğü olmadan yalnızca mesaj günlüğü göndermek için işaret kutusunu kısmen işaretli duruma getirebilirsiniz. Göndermeden önce ana pencereden gönderilecek günlükleri inceleyebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="869"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="876"/>
         <source>Attach Crash Dumps</source>
         <translation>Çökme Dökümlerini Ekle</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="870"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="877"/>
         <source>An application crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</source>
         <translation>Sorun giderme işlemi sırasında bir uygulama çöktü, bir çökme dökümü eklemek hata ayıklamaya yardımcı olabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="875"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="882"/>
         <source>Email address</source>
         <translation>E-posta adresi</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="876"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="883"/>
         <source>You have the option to provide an email address to receive a notification once a solution for your issue has been identified.</source>
         <translation>Sorununuz için bir çözüm belirlendiğinde bildirim almak için bir e-posta adresi sağlama seçeneğiniz vardır.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="889"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="896"/>
         <source>Submit Diagnostic Data</source>
         <translation>Tanılama Verilerini Gönder</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="890"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="897"/>
         <source>%1 has collected some valuable diagnostic data. Thank you for taking the time to review and submit this information, as it helps improve Sandboxie for everyone! :-) </source>
         <translation>%1 bazı değerli tanılama verileri topladı. Bu bilgileri inceleyip göndermek için zaman ayırdığınız için teşekkür ederiz; bu, Sandboxie&apos;yi herkes için geliştirmeye yardımcı olur! :-) </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="892"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
         <source>We apologize for the inconvenience you are currently facing with Sandboxie-Plus. </source>
         <translation>Şu anda Sandboxie Plus ile yaşadığınız rahatsızlıktan dolayı özür dileriz. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="906"/>
         <source>Unfortunately, the automated troubleshooting procedure failed. </source>
         <translation>Ne yazık ki, otomatik sorun giderme işlemi başarısız oldu. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="908"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="915"/>
         <source>Regrettably, there is no automated troubleshooting procedure available for the specific issue you have described. </source>
         <translation>Maalesef, tanımladığınız belirli sorun için otomatik bir sorun giderme işlemi bulunmamaktadır. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="916"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
         <source>If you wish to submit an issue report, please review the report below and click &apos;Finish&apos;.</source>
         <translation>Sorun raporu göndermek istiyorsanız, lütfen aşağıdaki raporu inceleyin ve &apos;Bitir&apos;e tıklayın.</translation>
     </message>
@@ -9297,83 +10802,139 @@ Before sending, you can review the logs in the main window.</source>
 <context>
     <name>CSummaryPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1091"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1232"/>
         <source>Create the new Sandbox</source>
         <translation>Yeni Korumalı Alanı Oluştur</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1102"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
         <source>Almost complete, click Finish to create a new sandbox and conclude the wizard.</source>
         <translation>Neredeyse tamamlandı, yeni bir korumalı alan oluşturmak ve sihirbazı tamamlamak için Bitiş&apos;e tıklayın.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1111"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
         <source>Save options as new defaults</source>
         <translation>Seçenekleri yeni varsayılanlar olarak kaydet</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1122"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1263"/>
         <source>Skip this summary page when advanced options are not set</source>
         <translation>Gelişmiş seçenekler ayarlanmadığında bu özet sayfası atlansın</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1139"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1280"/>
         <source>
 The actual sandbox name is: %1</source>
         <translation>
 Korumalı alanın gerçek adı şudur: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1144"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1285"/>
         <source>
 This Sandbox will be saved to: %1</source>
         <translation>
 Bu Korumalı Alan şuraya kaydedilecek: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1147"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1288"/>
         <source>
 This box&apos;s content will be DISCARDED when it&apos;s closed, and the box will be removed.</source>
         <translation>
 Bu alandaki son işlem sona erdikten sonra alanın içeriği ATILACAKTIR ve alan kaldırılacaktır.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1149"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1290"/>
         <source>
 This box will DISCARD its content when it&apos;s closed, it&apos;s suitable only for temporary data.</source>
         <translation>
 Bu kutu kapatıldığında içindekiler ATILIR, sadece geçici veriler için uygundur.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1151"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1302"/>
+        <source>
+No Wine was found to run its programs with: install one in the global settings on the Wine page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <source>
+Its programs run with the Wine %1%2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <source>of this system</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <source>, in a %1 prefix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <source>32-bit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <source>64-bit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1308"/>
+        <source>
+Its programs are told they run on %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1313"/>
+        <source>
+Before its first program starts, these are installed into it: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1315"/>
+        <source>
+Programs in this box will not be able to access the internet or the local network.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1317"/>
+        <source>
+Next: to install a program, right-click the box and choose Run &gt; Run Program, then pick its setup file. Installed programs are then in Run &gt; Run from Start Menu.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1325"/>
         <source>
 Processes in this box will not be able to access the internet or the local network, this ensures all accessed data to stay confidential.</source>
         <translation>
 Bu alandaki işlemler internete veya yerel ağa erişemez, böylece erişilen tüm verilerin gizli kalmasını sağlar.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1153"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1327"/>
         <source>
 This box will run the MSIServer (*.msi installer service) with a system token, this improves the compatibility but reduces the security isolation.</source>
         <translation>
 Bu alan, MSIServer&apos;ı (*.msi yükleyici hizmeti) bir sistem belirteci ile çalıştıracaktır, bu uyumluluğu artırır ancak güvenlik yalıtımını azaltır.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1155"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1329"/>
         <source>
 Processes in this box will think they are run with administrative privileges, without actually having them, hence installers can be used even in a security hardened box.</source>
         <translation>
 Bu alandaki işlemler, aslında yönetici ayrıcalıklarına sahip olmadan, yönetici ayrıcalıklarıyla çalıştırıldıklarını düşünecektir. Böylece yükleyiciler güvenliği güçlendirilmiş bir alanda bile kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1157"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1331"/>
         <source>
 Processes in this box will be running with a custom process token indicating the sandbox they belong to.</source>
         <translation>
 Bu alandaki işlemler, ait oldukları korumalı alanı belirten özel bir işlem belirteci ile çalışacaktır.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1196"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1375"/>
         <source>Failed to create new box: %1</source>
         <translation>Yeni alan oluşturulamadı: %1</translation>
     </message>
@@ -9381,115 +10942,115 @@ Bu alandaki işlemler, ait oldukları korumalı alanı belirten özel bir işlem
 <context>
     <name>CSupportDialog</name>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="43"/>
+        <location filename="Windows/SupportDialog.cpp" line="50"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <translation>Bu Insider derlemesi, GREAT_PATREON, PERSONAL-HUGE veya CONTRIBUTOR türünde özel bir sertifika gerektirir.
  Halihazırda Great Patreaon destekçisiyseniz, Sandboxie sertifikanızın güncelliği çevrimiçi olarak denetlenebilir.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="51"/>
-        <location filename="Windows/SupportDialog.cpp" line="345"/>
+        <location filename="Windows/SupportDialog.cpp" line="58"/>
+        <location filename="Windows/SupportDialog.cpp" line="362"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
         <translation>Bu Insider derlemesi, GREAT_PATREON, PERSONAL-HUGE veya CONTRIBUTOR türünde özel bir sertifika gerektirir.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="72"/>
+        <location filename="Windows/SupportDialog.cpp" line="79"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
         <translation>Bu sistemde, engellenmiş bir sertifika kullanımı girişiminde bulunuldu. Bu eylem, destek sertifikasının kullanım koşullarını ihlal ediyor. Ücretsiz sürümün kullanımı kısıtlandığından dolayı artık geçerli bir sertifika satın almalısınız.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="163"/>
+        <location filename="Windows/SupportDialog.cpp" line="175"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
         <translation>Bu, Sandboxie-Plus&apos;ın &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;özel bir Insider derlemesidir&lt;/a&gt; ve yalnızca daha yüksek düzeylerdeki &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Destekçileri&lt;/a&gt; ile projeye katkıda bulunanlar ve BÜYÜK bir destekçi sertifikası sahipleri tarafından kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="169"/>
+        <location filename="Windows/SupportDialog.cpp" line="181"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
         <translation>Yüklü destekçi sertifikası, &lt;b&gt;%1 kişinin&lt;/b&gt; etkin olmasına izin verir.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="171"/>
+        <location filename="Windows/SupportDialog.cpp" line="183"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation>&lt;b&gt;Ancak ağınızda %1 Sandboxie-Plus örneği olduğu görülüyor, &lt;font color=&apos;red&apos;&gt;ek &lt;a href=&quot;https://sandboxie-plus.com/go.php? to=sbie-obtain-cert&amp;tip=more&quot;&gt;destek sertifikaları&lt;/a&gt; almanız gerekiyor.&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="178"/>
+        <location filename="Windows/SupportDialog.cpp" line="190"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation>Yüklü destekçi sertifikası &lt;b&gt;%1 gün önce sona erdi&lt;/b&gt; ve &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;yenilenmesi gerekiyor&lt; /a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="180"/>
+        <location filename="Windows/SupportDialog.cpp" line="192"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation>&lt;b&gt;Sandboxie-Plus&apos;ı %1 günden daha uzun süre önce yüklediniz.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="182"/>
+        <location filename="Windows/SupportDialog.cpp" line="194"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <translation>&lt;u&gt;Sandboxie&apos;nin deneme döneminin ötesinde ticari kullanımı&lt;/u&gt;, geçerli bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;destekçi sertifikası gerektirir&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="189"/>
+        <location filename="Windows/SupportDialog.cpp" line="201"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
         <translation>Yüklenen destekçi sertifikası &lt;b&gt;eski&lt;/b&gt; ve Sandboxie-Plus&apos;ın &lt;u&gt;bu sürüm için&lt;b&gt;geçerli değil&lt;/b&gt;&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="191"/>
+        <location filename="Windows/SupportDialog.cpp" line="203"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation>Yüklenen destekçi sertifikasının &lt;b&gt;süresi dolmuş&lt;/b&gt; ve &lt;u&gt;yenilenmesi gerekiyor&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="193"/>
+        <location filename="Windows/SupportDialog.cpp" line="205"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation>&lt;b&gt;Sandboxie-Plus&apos;ı %1 günden fazla süredir kullanıyorsunuz.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="196"/>
+        <location filename="Windows/SupportDialog.cpp" line="208"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
         <translation>ARM64&apos;teki Sandboxie, sürekli kullanım için geçerli bir destekçi sertifikası gerektirir.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="198"/>
+        <location filename="Windows/SupportDialog.cpp" line="210"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
         <translation>Sandboxie&apos;nin kişisel kullanımı, x86/x64&apos;te ücretsizdir, ancak bazı işlevler yalnızca proje destekçileri tarafından kullanılabilir.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="201"/>
+        <location filename="Windows/SupportDialog.cpp" line="213"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <translation>Lütfen &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikanızı&lt;/a&gt; yenileyerek &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;bu projeyi desteklemeye&lt;/a&gt; devam edin ve yeni sürümlerde &lt;b&gt;gelişmiş işlevselliği&lt;/b&gt; kullanmaya devam edin.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="204"/>
+        <location filename="Windows/SupportDialog.cpp" line="216"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <translation>Sandboxie geçerli bir destekçi sertifikası &lt;u&gt;olmadığında&lt;/u&gt; bazen &lt;b&gt;&lt;font color=&apos;red&apos;&gt;birkaç saniye duraklar&lt;/font&gt;&lt;/b&gt;. Bu duraklama, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;bir destekçi sertifikası satın almayı&lt;/a&gt; veya &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;projeye katkıda bulunarak bir tane kazanmayı&lt;/a&gt; düşünmenizi sağlar. &lt;br /&gt;&lt;br /&gt;Bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; yalnızca bu hatırlatıcıyı kaldırmakla kalmaz, aynı zamanda daha iyi güvenlik ve uyumluluk sağlayan &lt;b&gt;özel geliştirilmiş işlevsellik&lt;/b&gt; sunar.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="235"/>
+        <location filename="Windows/SupportDialog.cpp" line="252"/>
         <source>Sandboxie-Plus - Support Reminder</source>
         <translation>Sandboxie-Plus - Destek Hatırlatıcısı</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="310"/>
+        <location filename="Windows/SupportDialog.cpp" line="327"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="317"/>
+        <location filename="Windows/SupportDialog.cpp" line="334"/>
         <source>Quit</source>
         <translation>Çıkış</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="318"/>
+        <location filename="Windows/SupportDialog.cpp" line="335"/>
         <source>Continue</source>
         <translation>Devam et</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="319"/>
+        <location filename="Windows/SupportDialog.cpp" line="336"/>
         <source>Get Certificate</source>
         <translation>Sertifika Al</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="320"/>
+        <location filename="Windows/SupportDialog.cpp" line="337"/>
         <source>Enter Certificate</source>
         <translation>Sertifika Girin</translation>
     </message>
@@ -9497,17 +11058,17 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CTemplateTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="258"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="260"/>
         <source>Create new Template</source>
         <translation>Yeni Şablon oluştur</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="270"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="272"/>
         <source>Select template type:</source>
         <translation>Şablon türünü seçin:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="274"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="276"/>
         <source>%1 template</source>
         <translation>%1 şablonu</translation>
     </message>
@@ -9515,71 +11076,71 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CTemplateWizard</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="37"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="39"/>
         <source>Compatibility Template Wizard</source>
         <translation>Uyumluluk Şablonu Sihirbazı</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="48"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="50"/>
         <source>Custom</source>
         <translation>Özel</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="49"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="51"/>
         <source>Web Browser</source>
         <translation>Web Tarayıcısı</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="82"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="84"/>
         <source>Force %1 to run in this sandbox</source>
         <translation>%1 programını bu korumalı alanda çalışmaya zorla</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="100"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="102"/>
         <source>Allow direct access to the entire %1 profile folder</source>
         <translation>%1 profil klasörünün tamamına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="113"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="168"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="115"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="170"/>
         <source>Allow direct access to %1 phishing database</source>
         <translation>%1 kimlik avı veritabanına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="127"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="129"/>
         <source>Allow direct access to %1 session management</source>
         <translation>%1 oturum yönetimine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="136"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="199"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="138"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="201"/>
         <source>Allow direct access to %1 passwords</source>
         <translation>%1 parolalarına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="146"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="208"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="148"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="210"/>
         <source>Allow direct access to %1 cookies</source>
         <translation>%1 tanımlama bilgilerine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="155"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="227"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="157"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="229"/>
         <source>Allow direct access to %1 bookmark and history database</source>
         <translation>%1 yer imi ve geçmiş veritabanına doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="180"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="182"/>
         <source>Allow direct access to %1 sync data</source>
         <translation>%1 eşitleme verisine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="190"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="192"/>
         <source>Allow direct access to %1 preferences</source>
         <translation>%1 tercihlerine doğrudan erişim izni verilsin</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="217"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="219"/>
         <source>Allow direct access to %1 bookmarks</source>
         <translation>%1 yer imlerine doğrudan erişim izni verilsin</translation>
     </message>
@@ -9587,148 +11148,148 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CTestProxyDialog</name>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="25"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="62"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="380"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="387"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="393"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="399"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="32"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="69"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="397"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="404"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="410"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="416"/>
         <source>Sandboxie-Plus - Test Proxy</source>
         <translation>Sandboxie-Plus - Ara Sunucu Testi</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="37"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="44"/>
         <source>N/A</source>
         <translation>Yok</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="42"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="328"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="49"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="345"/>
         <source>Testing...</source>
         <translation>Test Ediliyor...</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="62"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="69"/>
         <source>This test cannot be disabled.</source>
         <translation>Bu test devre dışı bırakılamaz.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="89"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="96"/>
         <source>[%1] Starting Test 1: Connection to the Proxy Server</source>
         <translation>[%1] Test 1 Başlatılıyor: Ara sunucuya bağlantı</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="90"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="97"/>
         <source>[%1] IP Address: %2</source>
         <translation>[%1] IP Adresi: %2</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="106"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="113"/>
         <source>[%1] Connection established.</source>
         <translation>[%1] Bağlantı kuruldu.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="107"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="265"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="114"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="282"/>
         <source>[%1] Test passed.</source>
         <translation>[%1] Test başarılı oldu.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="112"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="119"/>
         <source>[%1] Connection to proxy server failed: %2.</source>
         <translation>[%1] Ara sunucuya bağlantı başarısız oldu: %2.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="113"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="167"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="271"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="278"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="120"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="174"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="288"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="295"/>
         <source>[%1] Test failed.</source>
         <translation>[%1] Test başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="123"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="130"/>
         <source>[%1] Starting Test 2: Connection through the Proxy Server</source>
         <translation>[%1] Test 2 Başlatılıyor: Ara sunucu üzerinden bağlantı</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="150"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="157"/>
         <source>[%1] Authentication was successful.</source>
         <translation>[%1] Kimlik doğrulama başarılı oldu.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="151"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="158"/>
         <source>[%1] Connection to %2 established through the proxy server.</source>
         <translation>[%1] Ara sunucu aracılığıyla %2 ile bağlantı kuruldu.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="155"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="162"/>
         <source>[%1] Loading a web page to test the proxy server.</source>
         <translation>[%1] Ara sunucuyu test etmek için bir web sayfası yükleniyor.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="161"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="168"/>
         <source>[%1] %2.</source>
         <translation>[%1] %2.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="166"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="173"/>
         <source>[%1] Connection through proxy server failed: %2.</source>
         <translation>[%1] Ara sunucu üzerinden bağlantı başarısız oldu: %2.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="200"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="207"/>
         <source>[%1] Web page loaded successfully.</source>
         <translation>[%1] Web sayfası başarıyla yüklendi.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="205"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="212"/>
         <source>Timeout</source>
         <translation>Zaman Aşımı</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="206"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="213"/>
         <source>[%1] Failed to load web page: %2.</source>
         <translation>[%1] Web sayfası yüklenemedi: %2.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="223"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="230"/>
         <source>[%1] Starting Test 3: Proxy Server latency</source>
         <translation>[%1] Test 3 Başlatılıyor: Ara sunucu gecikmesi</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="264"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="281"/>
         <source>[%1] Latency through proxy server: %2ms.</source>
         <translation>[%1] Ara sunucu üzerinden gecikme: %2ms.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="270"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="287"/>
         <source>[%1] Failed to get proxy server latency: Request timeout.</source>
         <translation>[%1] Ara sunucu gecikmesi alınamadı: İstek zaman aşımı.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="277"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="294"/>
         <source>[%1] Failed to get proxy server latency.</source>
         <translation>[%1] Ara sunucu gecikmesi alınamadı.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="307"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="324"/>
         <source>[%1] Test Finished.</source>
         <translation>[%1] Test Bitti.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="320"/>
-        <location filename="Windows/TestProxyDialog.cpp" line="357"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="337"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="374"/>
         <source>Stopped</source>
         <translation>Durduruldu</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="329"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="346"/>
         <source>Stop</source>
         <translation>Durdur</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="332"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="349"/>
         <source>[%1] Testing started...
 	Proxy Server
 	Address:		%2
@@ -9741,37 +11302,37 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 	Kimlik Doğrulama:	%4%5</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="352"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="369"/>
         <source>Retry</source>
         <translation>Yeniden Dene</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="361"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="378"/>
         <source>Test Passed</source>
         <translation>Test Başarılı</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="367"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="384"/>
         <source>Test Failed</source>
         <translation>Test Başarısız</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="380"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="397"/>
         <source>Invalid Timeout value. Please enter a value between 1 and 60.</source>
         <translation>Geçersiz zaman aşımı değeri. Lütfen 1 ile 60 arasında bir değer girin.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="387"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="404"/>
         <source>Invalid Port value. Please enter a value between 1 and 65535.</source>
         <translation>Geçersiz bağlantı noktası değeri. Lütfen 1 ile 65535 arasında bir değer girin.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="393"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="410"/>
         <source>Invalid Host value. Please enter a valid host name excluding &apos;http[s]://&apos;.</source>
         <translation>Geçersiz ana makine değeri. Lütfen &apos;http[s]://&apos; olmadan geçerli bir ana makine adı girin.</translation>
     </message>
     <message>
-        <location filename="Windows/TestProxyDialog.cpp" line="399"/>
+        <location filename="Windows/TestProxyDialog.cpp" line="416"/>
         <source>Invalid Ping Count value. Please enter a value between 1 and 10.</source>
         <translation>Geçersiz Ping sayısı değeri. Lütfen 1 ile 10 arasında bir değer giriniz.</translation>
     </message>
@@ -9984,39 +11545,74 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CUIPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="418"/>
+        <location filename="Wizards/SetupWizard.cpp" line="522"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; UI</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; kullanıcı arayüzünü yapılandırın</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="419"/>
+        <location filename="Wizards/SetupWizard.cpp" line="523"/>
         <source>Select the user interface style you prefer.</source>
         <translation>Tercih ettiğiniz kullanıcı arayüzü stilini seçin.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="423"/>
+        <location filename="Wizards/SetupWizard.cpp" line="527"/>
         <source>&amp;Advanced UI for experts</source>
         <translation>&amp;Deneyimliler için gelişmiş kullanıcı arayüzü</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="428"/>
+        <location filename="Wizards/SetupWizard.cpp" line="532"/>
         <source>&amp;Simple UI for beginners</source>
         <translation>&amp;Yeni başlayanlar için basit kullanıcı arayüzü</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="433"/>
+        <location filename="Wizards/SetupWizard.cpp" line="537"/>
         <source>&amp;Vintage SbieCtrl.exe UI</source>
         <translation>&amp;Eski SbieCtrl.exe Kullanıcı Arayüzü</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="458"/>
+        <location filename="Wizards/SetupWizard.cpp" line="564"/>
         <source>Use Bright Mode</source>
         <translation>Açık Modu Kullan</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="462"/>
+        <location filename="Wizards/SetupWizard.cpp" line="568"/>
         <source>Use Dark Mode</source>
         <translation>Koyu Modu Kullan</translation>
+    </message>
+</context>
+<context>
+    <name>CWinePage</name>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="298"/>
+        <source>Choose the &lt;b&gt;Wine&lt;/b&gt; to run Windows programs with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="299"/>
+        <source>Wineboxie runs Windows programs with Wine. These are the Wines found on this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="314"/>
+        <source>Please wait until the Wine is installed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="316"/>
+        <source>There is no Wine to run programs with yet. Press &lt;b&gt;Install a Wine...&lt;/b&gt;: Wine-Plus is recommended, and needs no administrator&apos;s password when installed for you only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="318"/>
+        <source>The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="341"/>
+        <source>No Wine is installed. Without one no Windows program can be run.
+
+Continue anyway? A Wine can be installed later in the global settings on the Wine page.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10107,57 +11703,57 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
     <name>OptionsWindow</name>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1576"/>
-        <location filename="Forms/OptionsWindow.ui" line="2652"/>
-        <location filename="Forms/OptionsWindow.ui" line="2764"/>
-        <location filename="Forms/OptionsWindow.ui" line="2862"/>
-        <location filename="Forms/OptionsWindow.ui" line="3222"/>
-        <location filename="Forms/OptionsWindow.ui" line="3984"/>
-        <location filename="Forms/OptionsWindow.ui" line="4608"/>
-        <location filename="Forms/OptionsWindow.ui" line="4724"/>
-        <location filename="Forms/OptionsWindow.ui" line="4949"/>
-        <location filename="Forms/OptionsWindow.ui" line="6112"/>
-        <location filename="Forms/OptionsWindow.ui" line="6271"/>
-        <location filename="Forms/OptionsWindow.ui" line="6357"/>
+        <location filename="Forms/OptionsWindow.ui" line="2725"/>
+        <location filename="Forms/OptionsWindow.ui" line="2837"/>
+        <location filename="Forms/OptionsWindow.ui" line="2935"/>
+        <location filename="Forms/OptionsWindow.ui" line="3295"/>
+        <location filename="Forms/OptionsWindow.ui" line="4074"/>
+        <location filename="Forms/OptionsWindow.ui" line="4681"/>
+        <location filename="Forms/OptionsWindow.ui" line="4797"/>
+        <location filename="Forms/OptionsWindow.ui" line="5022"/>
+        <location filename="Forms/OptionsWindow.ui" line="6185"/>
+        <location filename="Forms/OptionsWindow.ui" line="6344"/>
+        <location filename="Forms/OptionsWindow.ui" line="6430"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3296"/>
-        <location filename="Forms/OptionsWindow.ui" line="3396"/>
-        <location filename="Forms/OptionsWindow.ui" line="3529"/>
+        <location filename="Forms/OptionsWindow.ui" line="3369"/>
+        <location filename="Forms/OptionsWindow.ui" line="3469"/>
+        <location filename="Forms/OptionsWindow.ui" line="3602"/>
         <source>Path</source>
         <translation>Yol</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6623"/>
+        <location filename="Forms/OptionsWindow.ui" line="6696"/>
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2759"/>
-        <location filename="Forms/OptionsWindow.ui" line="2857"/>
-        <location filename="Forms/OptionsWindow.ui" line="3039"/>
-        <location filename="Forms/OptionsWindow.ui" line="3281"/>
-        <location filename="Forms/OptionsWindow.ui" line="3381"/>
-        <location filename="Forms/OptionsWindow.ui" line="3514"/>
-        <location filename="Forms/OptionsWindow.ui" line="3634"/>
-        <location filename="Forms/OptionsWindow.ui" line="3708"/>
-        <location filename="Forms/OptionsWindow.ui" line="6117"/>
+        <location filename="Forms/OptionsWindow.ui" line="2832"/>
+        <location filename="Forms/OptionsWindow.ui" line="2930"/>
+        <location filename="Forms/OptionsWindow.ui" line="3112"/>
+        <location filename="Forms/OptionsWindow.ui" line="3354"/>
+        <location filename="Forms/OptionsWindow.ui" line="3454"/>
+        <location filename="Forms/OptionsWindow.ui" line="3587"/>
+        <location filename="Forms/OptionsWindow.ui" line="3707"/>
+        <location filename="Forms/OptionsWindow.ui" line="3781"/>
+        <location filename="Forms/OptionsWindow.ui" line="6190"/>
         <source>Type</source>
         <translation>Tür</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3151"/>
+        <location filename="Forms/OptionsWindow.ui" line="3224"/>
         <source>Allow only selected programs to start in this sandbox. *</source>
         <translation>Bu korumalı alanda yalnızca seçilen programların başlamasına izin verilsin. *</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2804"/>
+        <location filename="Forms/OptionsWindow.ui" line="2877"/>
         <source>Force Folder</source>
         <translation>Klasörü Zorla</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3489"/>
+        <location filename="Forms/OptionsWindow.ui" line="3562"/>
         <source>Add IPC Path</source>
         <translation>IPC Yolu Ekle</translation>
     </message>
@@ -10167,17 +11763,17 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>Başlık göstergesi:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5942"/>
+        <location filename="Forms/OptionsWindow.ui" line="6015"/>
         <source>Debug</source>
         <translation>Hata Ayıklama</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5661"/>
+        <location filename="Forms/OptionsWindow.ui" line="5734"/>
         <source>Users</source>
         <translation>Kullanıcılar</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4557"/>
+        <location filename="Forms/OptionsWindow.ui" line="4630"/>
         <source>Block network files and folders, unless specifically opened.</source>
         <translation>Özel olarak açılmadıkça ağ dosyaları ve klasörleri engellensin</translation>
     </message>
@@ -10187,22 +11783,22 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>Komut Satırı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3657"/>
+        <location filename="Forms/OptionsWindow.ui" line="3730"/>
         <source>Don&apos;t alter window class names created by sandboxed programs</source>
         <translation>Korumalı alandaki programlar tarafından oluşturulan pencere sınıfı adları değiştirilmesin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5818"/>
+        <location filename="Forms/OptionsWindow.ui" line="5891"/>
         <source>Log Debug Output to the Trace Log</source>
         <translation>Hata Ayıklama Çıktısını İzleme Günlüğüne Kaydet</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3610"/>
+        <location filename="Forms/OptionsWindow.ui" line="3683"/>
         <source>Add Wnd Class</source>
         <translation>Wnd Sınıfı Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5791"/>
+        <location filename="Forms/OptionsWindow.ui" line="5864"/>
         <source>Access Tracing</source>
         <translation>Erişim İzleme</translation>
     </message>
@@ -10222,42 +11818,42 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>kilobayt</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3144"/>
+        <location filename="Forms/OptionsWindow.ui" line="3217"/>
         <source>Allow all programs to start in this sandbox.</source>
         <translation>Tüm programların bu alanda başlamasına izin verilsin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4700"/>
+        <location filename="Forms/OptionsWindow.ui" line="4773"/>
         <source>Enable Immediate Recovery prompt to be able to recover files as soon as they are created.</source>
         <translation>Dosyalar oluşturulur oluşturulmaz kurtarılması için Anında Kurtarma istemini etkinleştirilsin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3291"/>
-        <location filename="Forms/OptionsWindow.ui" line="3391"/>
-        <location filename="Forms/OptionsWindow.ui" line="3524"/>
-        <location filename="Forms/OptionsWindow.ui" line="3644"/>
-        <location filename="Forms/OptionsWindow.ui" line="3718"/>
-        <location filename="Forms/OptionsWindow.ui" line="3989"/>
+        <location filename="Forms/OptionsWindow.ui" line="3364"/>
+        <location filename="Forms/OptionsWindow.ui" line="3464"/>
+        <location filename="Forms/OptionsWindow.ui" line="3597"/>
+        <location filename="Forms/OptionsWindow.ui" line="3717"/>
+        <location filename="Forms/OptionsWindow.ui" line="3791"/>
+        <location filename="Forms/OptionsWindow.ui" line="4079"/>
         <source>Access</source>
         <translation>Erişim</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6001"/>
+        <location filename="Forms/OptionsWindow.ui" line="6074"/>
         <source>These options are intended for debugging compatibility issues, please do not use them in production use. </source>
         <translation>Bu seçenekler uyumluluk sorunlarındaki hataları ayıklamaya yönelik tasarlanmıştır, lütfen bu ayarları üretim amaçlı kullanmayın. </translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6149"/>
+        <location filename="Forms/OptionsWindow.ui" line="6222"/>
         <source>Templates</source>
         <translation>Şablonlar</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6207"/>
+        <location filename="Forms/OptionsWindow.ui" line="6280"/>
         <source>Text Filter</source>
         <translation>Metin Filtresi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6492"/>
+        <location filename="Forms/OptionsWindow.ui" line="6565"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -10292,7 +11888,7 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6593"/>
+        <location filename="Forms/OptionsWindow.ui" line="6666"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -10325,87 +11921,87 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6546"/>
+        <location filename="Forms/OptionsWindow.ui" line="6619"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5679"/>
+        <location filename="Forms/OptionsWindow.ui" line="5752"/>
         <source>Restrict Resource Access monitor to administrators only</source>
         <translation>Kaynak Erişimi İzleyicisine yalnızca yöneticiler erişebilsin</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1463"/>
-        <location filename="Forms/OptionsWindow.ui" line="1907"/>
-        <location filename="Forms/OptionsWindow.ui" line="1980"/>
-        <location filename="Forms/OptionsWindow.ui" line="2052"/>
-        <location filename="Forms/OptionsWindow.ui" line="2344"/>
-        <location filename="Forms/OptionsWindow.ui" line="2460"/>
-        <location filename="Forms/OptionsWindow.ui" line="2490"/>
-        <location filename="Forms/OptionsWindow.ui" line="4932"/>
+        <location filename="Forms/OptionsWindow.ui" line="2000"/>
+        <location filename="Forms/OptionsWindow.ui" line="2039"/>
+        <location filename="Forms/OptionsWindow.ui" line="2125"/>
+        <location filename="Forms/OptionsWindow.ui" line="2323"/>
+        <location filename="Forms/OptionsWindow.ui" line="2533"/>
+        <location filename="Forms/OptionsWindow.ui" line="2563"/>
+        <location filename="Forms/OptionsWindow.ui" line="5005"/>
         <source>Protect the sandbox integrity itself</source>
         <translation>Korumalı alan bütünlüğünü koruma</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4653"/>
+        <location filename="Forms/OptionsWindow.ui" line="4726"/>
         <source>Add Folder</source>
         <translation>Klasör Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3946"/>
+        <location filename="Forms/OptionsWindow.ui" line="4019"/>
         <source>Prompt user whether to allow an exemption from the blockade.</source>
         <translation>Ağ engellemesinden muafiyete izin verilip verilmeyeceği sorulsun.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5744"/>
+        <location filename="Forms/OptionsWindow.ui" line="5817"/>
         <source>IPC Trace</source>
         <translation>IPC İzleme</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1533"/>
-        <location filename="Forms/OptionsWindow.ui" line="2161"/>
-        <location filename="Forms/OptionsWindow.ui" line="2660"/>
-        <location filename="Forms/OptionsWindow.ui" line="2729"/>
-        <location filename="Forms/OptionsWindow.ui" line="2919"/>
-        <location filename="Forms/OptionsWindow.ui" line="3062"/>
-        <location filename="Forms/OptionsWindow.ui" line="3194"/>
-        <location filename="Forms/OptionsWindow.ui" line="3270"/>
-        <location filename="Forms/OptionsWindow.ui" line="3404"/>
-        <location filename="Forms/OptionsWindow.ui" line="3503"/>
-        <location filename="Forms/OptionsWindow.ui" line="3584"/>
-        <location filename="Forms/OptionsWindow.ui" line="3697"/>
-        <location filename="Forms/OptionsWindow.ui" line="3953"/>
-        <location filename="Forms/OptionsWindow.ui" line="4110"/>
-        <location filename="Forms/OptionsWindow.ui" line="4251"/>
-        <location filename="Forms/OptionsWindow.ui" line="4278"/>
-        <location filename="Forms/OptionsWindow.ui" line="4646"/>
-        <location filename="Forms/OptionsWindow.ui" line="4732"/>
-        <location filename="Forms/OptionsWindow.ui" line="5084"/>
-        <location filename="Forms/OptionsWindow.ui" line="5173"/>
-        <location filename="Forms/OptionsWindow.ui" line="5514"/>
-        <location filename="Forms/OptionsWindow.ui" line="5709"/>
-        <location filename="Forms/OptionsWindow.ui" line="6181"/>
+        <location filename="Forms/OptionsWindow.ui" line="2234"/>
+        <location filename="Forms/OptionsWindow.ui" line="2733"/>
+        <location filename="Forms/OptionsWindow.ui" line="2802"/>
+        <location filename="Forms/OptionsWindow.ui" line="2992"/>
+        <location filename="Forms/OptionsWindow.ui" line="3135"/>
+        <location filename="Forms/OptionsWindow.ui" line="3267"/>
+        <location filename="Forms/OptionsWindow.ui" line="3343"/>
+        <location filename="Forms/OptionsWindow.ui" line="3477"/>
+        <location filename="Forms/OptionsWindow.ui" line="3576"/>
+        <location filename="Forms/OptionsWindow.ui" line="3657"/>
+        <location filename="Forms/OptionsWindow.ui" line="3770"/>
+        <location filename="Forms/OptionsWindow.ui" line="4026"/>
+        <location filename="Forms/OptionsWindow.ui" line="4183"/>
+        <location filename="Forms/OptionsWindow.ui" line="4324"/>
+        <location filename="Forms/OptionsWindow.ui" line="4351"/>
+        <location filename="Forms/OptionsWindow.ui" line="4719"/>
+        <location filename="Forms/OptionsWindow.ui" line="4805"/>
+        <location filename="Forms/OptionsWindow.ui" line="5157"/>
+        <location filename="Forms/OptionsWindow.ui" line="5246"/>
+        <location filename="Forms/OptionsWindow.ui" line="5587"/>
+        <location filename="Forms/OptionsWindow.ui" line="5782"/>
+        <location filename="Forms/OptionsWindow.ui" line="6254"/>
         <source>Remove</source>
         <translation>Kaldır</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3316"/>
+        <location filename="Forms/OptionsWindow.ui" line="3389"/>
         <source>Add File/Folder</source>
         <translation>Dosya/Klasör Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3932"/>
+        <location filename="Forms/OptionsWindow.ui" line="4005"/>
         <source>Issue message 1307 when a program is denied internet access</source>
         <translation>Bir programın internet erişimi reddedildiğinde 1307 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4789"/>
-        <location filename="Forms/OptionsWindow.ui" line="4803"/>
+        <location filename="Forms/OptionsWindow.ui" line="4862"/>
+        <location filename="Forms/OptionsWindow.ui" line="4876"/>
         <source>Compatibility</source>
         <translation>Uyumluluk</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3960"/>
+        <location filename="Forms/OptionsWindow.ui" line="4033"/>
         <source>Note: Programs installed to this sandbox won&apos;t be able to access the internet at all.</source>
         <translation>Not: Bu alana yüklenen programlar internete hiçbir şekilde erişemez.</translation>
     </message>
@@ -10415,12 +12011,12 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>Alan Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5507"/>
+        <location filename="Forms/OptionsWindow.ui" line="5580"/>
         <source>Don&apos;t allow sandboxed processes to see processes running in other boxes</source>
         <translation>Korumalı alandaki işlemlerin diğer alanlarda çalışan işlemleri görmesine izin verilmesin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2624"/>
+        <location filename="Forms/OptionsWindow.ui" line="2697"/>
         <source>Add Group</source>
         <translation>Grup Ekle</translation>
     </message>
@@ -10430,12 +12026,12 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>Pencere kenarlığı:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3158"/>
+        <location filename="Forms/OptionsWindow.ui" line="3231"/>
         <source>Prevent selected programs from starting in this sandbox.</source>
         <translation>Seçili programların bu alanda başlaması önlensin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5045"/>
+        <location filename="Forms/OptionsWindow.ui" line="5118"/>
         <source>Miscellaneous</source>
         <translation>Çeşitli</translation>
     </message>
@@ -10445,7 +12041,7 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>Dosya çok büyükse 2102 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4574"/>
+        <location filename="Forms/OptionsWindow.ui" line="4647"/>
         <source>File Recovery</source>
         <translation>Dosya Kurtarma</translation>
     </message>
@@ -10455,45 +12051,45 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>Alan Silme Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5858"/>
+        <location filename="Forms/OptionsWindow.ui" line="5931"/>
         <source>Pipe Trace</source>
         <translation>Boru İzleme</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5872"/>
+        <location filename="Forms/OptionsWindow.ui" line="5945"/>
         <source>File Trace</source>
         <translation>Dosya İzleme</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1185"/>
-        <location filename="Forms/OptionsWindow.ui" line="3040"/>
-        <location filename="Forms/OptionsWindow.ui" line="3286"/>
-        <location filename="Forms/OptionsWindow.ui" line="3386"/>
-        <location filename="Forms/OptionsWindow.ui" line="3519"/>
-        <location filename="Forms/OptionsWindow.ui" line="3639"/>
-        <location filename="Forms/OptionsWindow.ui" line="3713"/>
-        <location filename="Forms/OptionsWindow.ui" line="4128"/>
-        <location filename="Forms/OptionsWindow.ui" line="4233"/>
-        <location filename="Forms/OptionsWindow.ui" line="4362"/>
-        <location filename="Forms/OptionsWindow.ui" line="5107"/>
+        <location filename="Forms/OptionsWindow.ui" line="3113"/>
+        <location filename="Forms/OptionsWindow.ui" line="3359"/>
+        <location filename="Forms/OptionsWindow.ui" line="3459"/>
+        <location filename="Forms/OptionsWindow.ui" line="3592"/>
+        <location filename="Forms/OptionsWindow.ui" line="3712"/>
+        <location filename="Forms/OptionsWindow.ui" line="3786"/>
+        <location filename="Forms/OptionsWindow.ui" line="4201"/>
+        <location filename="Forms/OptionsWindow.ui" line="4306"/>
+        <location filename="Forms/OptionsWindow.ui" line="4435"/>
+        <location filename="Forms/OptionsWindow.ui" line="5180"/>
         <source>Program</source>
         <translation>Program</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5521"/>
+        <location filename="Forms/OptionsWindow.ui" line="5594"/>
         <source>Add Process</source>
         <translation>İşlem Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2631"/>
-        <location filename="Forms/OptionsWindow.ui" line="3045"/>
-        <location filename="Forms/OptionsWindow.ui" line="3167"/>
-        <location filename="Forms/OptionsWindow.ui" line="3939"/>
+        <location filename="Forms/OptionsWindow.ui" line="2704"/>
+        <location filename="Forms/OptionsWindow.ui" line="3118"/>
+        <location filename="Forms/OptionsWindow.ui" line="3240"/>
+        <location filename="Forms/OptionsWindow.ui" line="4012"/>
         <source>Add Program</source>
         <translation>Program Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6217"/>
+        <location filename="Forms/OptionsWindow.ui" line="6290"/>
         <source>Filter Categories</source>
         <translation>Kategorileri Filtrele</translation>
     </message>
@@ -10510,12 +12106,13 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1244"/>
         <location filename="Forms/OptionsWindow.ui" line="1287"/>
-        <location filename="Forms/OptionsWindow.ui" line="1794"/>
-        <location filename="Forms/OptionsWindow.ui" line="1810"/>
-        <location filename="Forms/OptionsWindow.ui" line="1853"/>
-        <location filename="Forms/OptionsWindow.ui" line="2220"/>
-        <location filename="Forms/OptionsWindow.ui" line="4487"/>
-        <location filename="Forms/OptionsWindow.ui" line="4510"/>
+        <location filename="Forms/OptionsWindow.ui" line="1797"/>
+        <location filename="Forms/OptionsWindow.ui" line="1813"/>
+        <location filename="Forms/OptionsWindow.ui" line="1856"/>
+        <location filename="Forms/OptionsWindow.ui" line="1937"/>
+        <location filename="Forms/OptionsWindow.ui" line="2391"/>
+        <location filename="Forms/OptionsWindow.ui" line="4560"/>
+        <location filename="Forms/OptionsWindow.ui" line="4583"/>
         <source>Protect the system from sandboxed processes</source>
         <translation>Sistemi korumalı alandaki işlemlerden koru</translation>
     </message>
@@ -10525,27 +12122,27 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation>SandboxiePlus Ayarları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6266"/>
+        <location filename="Forms/OptionsWindow.ui" line="6339"/>
         <source>Category</source>
         <translation>Kategori</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1781"/>
+        <location filename="Forms/OptionsWindow.ui" line="1784"/>
         <source>Drop rights from Administrators and Power Users groups</source>
         <translation>Yöneticiler ve Yetkili Kullanıcılar grup hakları bırakılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3423"/>
+        <location filename="Forms/OptionsWindow.ui" line="3496"/>
         <source>Add Reg Key</source>
         <translation>Kayıt Anahtarı Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4616"/>
+        <location filename="Forms/OptionsWindow.ui" line="4689"/>
         <source>When the Quick Recovery function is invoked, the following folders will be checked for sandboxed content. </source>
         <translation>Hızlı Kurtarma işlevi çağrıldığında, aşağıdaki klasörler korumalı alan içeriği için denetlenecektir. </translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5879"/>
+        <location filename="Forms/OptionsWindow.ui" line="5952"/>
         <source>Log all access events as seen by the driver to the resource access log.
 
 This options set the event mask to &quot;*&quot; - All access events
@@ -10569,69 +12166,69 @@ günlüğe kaydetme özelleştirilebilir.
         <translation>px Genişliği</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5686"/>
+        <location filename="Forms/OptionsWindow.ui" line="5759"/>
         <source>Add User</source>
         <translation>Kullanıcı Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2712"/>
+        <location filename="Forms/OptionsWindow.ui" line="2785"/>
         <source>Programs entered here, or programs started from entered locations, will be put in this sandbox automatically, unless they are explicitly started in another sandbox.</source>
         <translation>Buraya girilen programlar veya konumlardan başlatılan programlar, özellikle başka bir korumalı alanda başlatılmadıkça, otomatik olarak bu alana yerleştirilecektir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2748"/>
+        <location filename="Forms/OptionsWindow.ui" line="2821"/>
         <source>Force Program</source>
         <translation>Program Zorla</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5991"/>
+        <location filename="Forms/OptionsWindow.ui" line="6064"/>
         <source>WARNING, these options can disable core security guarantees and break sandbox security!!!</source>
         <translation>UYARI, bu seçenekler temel güvenlik garantilerini devre dışı bırakabilir ve korumalı alan güvenliğini bozabilir!</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6520"/>
+        <location filename="Forms/OptionsWindow.ui" line="6593"/>
         <source>Edit ini</source>
         <translation>Ini Düzenle</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1169"/>
-        <location filename="Forms/OptionsWindow.ui" line="2006"/>
-        <location filename="Forms/OptionsWindow.ui" line="2604"/>
-        <location filename="Forms/OptionsWindow.ui" line="2722"/>
-        <location filename="Forms/OptionsWindow.ui" line="2883"/>
-        <location filename="Forms/OptionsWindow.ui" line="3057"/>
-        <location filename="Forms/OptionsWindow.ui" line="3187"/>
-        <location filename="Forms/OptionsWindow.ui" line="3263"/>
-        <location filename="Forms/OptionsWindow.ui" line="3370"/>
-        <location filename="Forms/OptionsWindow.ui" line="3496"/>
-        <location filename="Forms/OptionsWindow.ui" line="3591"/>
-        <location filename="Forms/OptionsWindow.ui" line="3731"/>
-        <location filename="Forms/OptionsWindow.ui" line="4156"/>
-        <location filename="Forms/OptionsWindow.ui" line="4639"/>
-        <location filename="Forms/OptionsWindow.ui" line="4746"/>
-        <location filename="Forms/OptionsWindow.ui" line="5120"/>
-        <location filename="Forms/OptionsWindow.ui" line="5353"/>
-        <location filename="Forms/OptionsWindow.ui" line="5424"/>
+        <location filename="Forms/OptionsWindow.ui" line="2079"/>
+        <location filename="Forms/OptionsWindow.ui" line="2677"/>
+        <location filename="Forms/OptionsWindow.ui" line="2795"/>
+        <location filename="Forms/OptionsWindow.ui" line="2956"/>
+        <location filename="Forms/OptionsWindow.ui" line="3130"/>
+        <location filename="Forms/OptionsWindow.ui" line="3260"/>
+        <location filename="Forms/OptionsWindow.ui" line="3336"/>
+        <location filename="Forms/OptionsWindow.ui" line="3443"/>
+        <location filename="Forms/OptionsWindow.ui" line="3569"/>
+        <location filename="Forms/OptionsWindow.ui" line="3664"/>
+        <location filename="Forms/OptionsWindow.ui" line="3804"/>
+        <location filename="Forms/OptionsWindow.ui" line="4229"/>
+        <location filename="Forms/OptionsWindow.ui" line="4712"/>
+        <location filename="Forms/OptionsWindow.ui" line="4819"/>
+        <location filename="Forms/OptionsWindow.ui" line="5193"/>
+        <location filename="Forms/OptionsWindow.ui" line="5426"/>
+        <location filename="Forms/OptionsWindow.ui" line="5497"/>
         <source>Show Templates</source>
         <translation>Şablonları Göster</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4739"/>
+        <location filename="Forms/OptionsWindow.ui" line="4812"/>
         <source>Ignore Folder</source>
         <translation>Klasörü Yok Say</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5778"/>
+        <location filename="Forms/OptionsWindow.ui" line="5851"/>
         <source>GUI Trace</source>
         <translation>GKA İzleme</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5919"/>
+        <location filename="Forms/OptionsWindow.ui" line="5992"/>
         <source>Key Trace</source>
         <translation>Anahtar İzleme</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5729"/>
+        <location filename="Forms/OptionsWindow.ui" line="5802"/>
         <source>Tracing</source>
         <translation>İzleme</translation>
     </message>
@@ -10641,12 +12238,12 @@ günlüğe kaydetme özelleştirilebilir.
         <translation>Görünüm</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2331"/>
+        <location filename="Forms/OptionsWindow.ui" line="2365"/>
         <source>Add sandboxed processes to job objects (recommended)</source>
         <translation>Korumalı alan işlemleri iş nesnelerine eklensin (Önerilir)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4683"/>
+        <location filename="Forms/OptionsWindow.ui" line="4756"/>
         <source>You can exclude folders and file types (or file extensions) from Immediate Recovery.</source>
         <translation>Klasörleri ve dosya türlerini (veya dosya uzantılarını) Anında Kurtarma&apos;nın dışında bırakabilirsiniz.</translation>
     </message>
@@ -10656,12 +12253,12 @@ günlüğe kaydetme özelleştirilebilir.
         <translation>Çalıştır Menüsü</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6139"/>
+        <location filename="Forms/OptionsWindow.ui" line="6212"/>
         <source>App Templates</source>
         <translation>Uygulama Şablonları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4693"/>
+        <location filename="Forms/OptionsWindow.ui" line="4766"/>
         <source>Ignore Extension</source>
         <translation>Uzantıyı Yok Say</translation>
     </message>
@@ -10671,7 +12268,7 @@ günlüğe kaydetme özelleştirilebilir.
         <translation>Bu korumalı alan silinmeye veya kaldırılmaya karşı korunsun</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5716"/>
+        <location filename="Forms/OptionsWindow.ui" line="5789"/>
         <source>Add user accounts and user groups to the list below to limit use of the sandbox to only those accounts.  If the list is empty, the sandbox can be used by all user accounts.
 
 Note:  Forced Programs and Force Folders settings for a sandbox do not apply to user accounts which cannot use the sandbox.</source>
@@ -10680,37 +12277,37 @@ Note:  Forced Programs and Force Folders settings for a sandbox do not apply to 
 Not: Bir korumalı alana ilişkin Zorunlu Programlar ve Zorunlu Klasörler ayarları, korumalı alanı kullanamayan kullanıcı hesapları için geçerli değildir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3134"/>
+        <location filename="Forms/OptionsWindow.ui" line="3207"/>
         <source>* Note: Programs installed to this sandbox won&apos;t be able to start at all.</source>
         <translation>* Not: Bu korumalı alana yüklenen programlar hiçbir şekilde başlatılamaz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6249"/>
+        <location filename="Forms/OptionsWindow.ui" line="6322"/>
         <source>This list contains a large amount of sandbox compatibility enhancing templates</source>
         <translation>Bu liste, korumalı alan uyumluluğunu geliştiren çok sayıda şablonlar içerir</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2596"/>
+        <location filename="Forms/OptionsWindow.ui" line="2669"/>
         <source>Program Groups</source>
         <translation>Program Grupları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3201"/>
+        <location filename="Forms/OptionsWindow.ui" line="3274"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>Bir program başlatılamadığında 1308 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3233"/>
+        <location filename="Forms/OptionsWindow.ui" line="3306"/>
         <source>Resource Access</source>
         <translation>Kaynak Erişimi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5029"/>
+        <location filename="Forms/OptionsWindow.ui" line="5102"/>
         <source>Advanced Options</source>
         <translation>Gelişmiş Seçenekler</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5484"/>
+        <location filename="Forms/OptionsWindow.ui" line="5557"/>
         <source>Hide host processes from processes running in the sandbox.</source>
         <translation>Korumalı alanda çalışan işlemlerden ana sistem işlemlerini gizler.</translation>
     </message>
@@ -10726,7 +12323,7 @@ Not: Bir korumalı alana ilişkin Zorunlu Programlar ve Zorunlu Klasörler ayarl
         <translation>Korumalı alandaki son işlem sonlandığında içerik otomatik olarak silinsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3750"/>
+        <location filename="Forms/OptionsWindow.ui" line="3823"/>
         <source>Add COM Object</source>
         <translation>COM Nesnesi Ekle</translation>
     </message>
@@ -10736,22 +12333,22 @@ Not: Bir korumalı alana ilişkin Zorunlu Programlar ve Zorunlu Klasörler ayarl
         <translation>Korumalı alanın çalıştırma menüsünde görünecek özel girişleri yapılandırabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3121"/>
+        <location filename="Forms/OptionsWindow.ui" line="3194"/>
         <source>Start Restrictions</source>
         <translation>Başlatma Kısıtlamaları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4810"/>
+        <location filename="Forms/OptionsWindow.ui" line="4883"/>
         <source>Force usage of custom dummy Manifest files (legacy behaviour)</source>
         <translation>Özel sahte Manifest dosyalarının kullanımı zorlansın (Eski davranış)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6486"/>
+        <location filename="Forms/OptionsWindow.ui" line="6559"/>
         <source>Edit ini Section</source>
         <translation>Ini Düzenleme Bölümü</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5825"/>
+        <location filename="Forms/OptionsWindow.ui" line="5898"/>
         <source>COM Class Trace</source>
         <translation>COM Sınıf İzleme</translation>
     </message>
@@ -10776,27 +12373,27 @@ Not: Bir korumalı alana ilişkin Zorunlu Programlar ve Zorunlu Klasörler ayarl
         <translation>Program Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2500"/>
+        <location filename="Forms/OptionsWindow.ui" line="2573"/>
         <source>Do not start sandboxed services using a system token (recommended)</source>
         <translation>Korumalı alan hizmetleri bir sistem belirteci kullanılarak başlatılmasın (Önerilir)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1797"/>
+        <location filename="Forms/OptionsWindow.ui" line="1800"/>
         <source>Elevation restrictions</source>
         <translation>Yetkilendirme Kısıtlamaları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1820"/>
+        <location filename="Forms/OptionsWindow.ui" line="1823"/>
         <source>Make applications think they are running elevated (allows to run installers safely)</source>
         <translation>Uygulamaların yetkilendirilmiş çalıştıklarını düşünmeleri sağlansın (Yükleyicileri güvenli bir şekilde çalıştırmanıza izin verir)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4490"/>
+        <location filename="Forms/OptionsWindow.ui" line="4563"/>
         <source>Network restrictions</source>
         <translation>Ağ Kısıtlamaları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1833"/>
+        <location filename="Forms/OptionsWindow.ui" line="1836"/>
         <source>(Recommended)</source>
         <translation>(Önerilen)</translation>
     </message>
@@ -11051,38 +12648,58 @@ Uyarlanabilir modlar görev çubuğundan kaçınmayı gözetir. Büyütülmüş/
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1601"/>
-        <location filename="Forms/OptionsWindow.ui" line="4315"/>
+        <location filename="Forms/OptionsWindow.ui" line="4388"/>
         <source>Move Up</source>
         <translation>Yukarı Taşı</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1620"/>
-        <location filename="Forms/OptionsWindow.ui" line="4326"/>
+        <location filename="Forms/OptionsWindow.ui" line="4399"/>
         <source>Move Down</source>
         <translation>Aşağı Taşı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1813"/>
+        <location filename="Forms/OptionsWindow.ui" line="1781"/>
+        <source>Per-process exceptions can be added under Advanced Options &gt; Miscellaneous using the DropAdminRights option. A process can only keep admin rights if the process starting it has them too, so start.exe is exempted automatically along with it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="1816"/>
         <source>File ACLs</source>
         <translation>Dosya ACL&apos;leri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1863"/>
+        <location filename="Forms/OptionsWindow.ui" line="1866"/>
         <source>Use original Access Control Entries for boxed Files and Folders (for MSIServer enable exemptions)</source>
         <translation>Alan dosyaları ve klasörleri için asıl Erişim Kontrol Girişleri kullanılsın (MSIServer etkinleştirme muafiyetleri için)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1873"/>
+        <location filename="Forms/OptionsWindow.ui" line="1876"/>
         <source>Security Isolation</source>
         <translation>Güvenlik Yalıtımı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1964"/>
+        <location filename="Forms/OptionsWindow.ui" line="1917"/>
+        <source>Block read access to the host clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="1940"/>
+        <source>Clipboard Isoaltion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="1947"/>
+        <source>Enable private clipboard (Allows to use the clipboard functionality without access to the hosts data)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="1977"/>
         <source>Various isolation features can break compatibility with some applications. If you are using this sandbox &lt;b&gt;NOT for Security&lt;/b&gt; but for application portability, by changing these options you can restore compatibility by sacrificing some security.</source>
         <translation>Çeşitli yalıtım özellikleri, bazı uygulamalarla uyumluluğu bozabilir. Bu korumalı alanı &lt;b&gt;Güvenlik için DEĞİL&lt;/b&gt; ancak uygulama taşınabilirliği için kullanıyorsanız, bu seçenekleri değiştirip biraz da güvenlikten ödün vererek uyumluluğu arttırabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1934"/>
+        <location filename="Forms/OptionsWindow.ui" line="1924"/>
         <source>Disable Security Isolation</source>
         <translation>Güvenlik Yalıtımı devre dışı bırakılsın</translation>
     </message>
@@ -11092,88 +12709,88 @@ Uyarlanabilir modlar görev çubuğundan kaçınmayı gözetir. Büyütülmüş/
         <translation>Erişim Yalıtımı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2000"/>
-        <location filename="Forms/OptionsWindow.ui" line="2055"/>
+        <location filename="Forms/OptionsWindow.ui" line="2073"/>
+        <location filename="Forms/OptionsWindow.ui" line="2128"/>
         <source>Box Protection</source>
         <translation>Alan Koruması</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2076"/>
+        <location filename="Forms/OptionsWindow.ui" line="2149"/>
         <source>Protect processes within this box from host processes</source>
         <translation>Bu alandaki işlemler ana sistemdeki işlemlerden korunsun</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2083"/>
+        <location filename="Forms/OptionsWindow.ui" line="2156"/>
         <source>Allow Process</source>
         <translation>İşleme İzin Ver</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2013"/>
+        <location filename="Forms/OptionsWindow.ui" line="2086"/>
         <source>Issue message 1318/1317 when a host process tries to access a sandboxed process/the box root</source>
         <translation>Ana sistemdeki bir işlem, korumalı alanda çalışan bir işleme/alan köküne erişmeye çalıştığında 1318/1317 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2097"/>
+        <location filename="Forms/OptionsWindow.ui" line="2170"/>
         <source>Sandboxie-Plus is able to create confidential sandboxes that provide robust protection against unauthorized surveillance or tampering by host processes. By utilizing an encrypted sandbox image, this feature delivers the highest level of operational confidentiality, ensuring the safety and integrity of sandboxed processes.</source>
         <translation>Sandboxie-Plus, gizlilik gerektiren işlemler için güçlü bir koruma sağlayarak ana sistem işlemlerinden gelebilecek yetkisiz izleme veya müdahaleye karşı kalkan oluşturabilen şifrelenmiş korumalı alan görüntüleri oluşturabilir. Bu özellik, korumalı alan ortamındaki işlemlerin güvenliğini ve bütünlüğünü sağlama alarak en üst düzeyde çalışma gizliliği sunar.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2062"/>
+        <location filename="Forms/OptionsWindow.ui" line="2135"/>
         <source>Deny Process</source>
         <translation>İşlemi Reddet</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2558"/>
+        <location filename="Forms/OptionsWindow.ui" line="2631"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Anonim kullanıcı yerine Sandboxie oturum açma belirteci kullanılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3664"/>
+        <location filename="Forms/OptionsWindow.ui" line="3737"/>
         <source>Configure which processes can access Desktop objects like Windows and alike.</source>
         <translation>Hangi işlemlerin pencereler ve benzeri masaüstü nesnelerine erişebileceğini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4392"/>
+        <location filename="Forms/OptionsWindow.ui" line="4465"/>
         <source>Bypass IPs</source>
         <translation>IP&apos;leri Atla</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4844"/>
+        <location filename="Forms/OptionsWindow.ui" line="4917"/>
         <source>When the global hotkey is pressed 3 times in short succession this exception will be ignored.</source>
         <translation>Genel kısayol tuşuna art arda 3 kez basıldığında bu istisna göz ardı edilecektir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4847"/>
+        <location filename="Forms/OptionsWindow.ui" line="4920"/>
         <source>Exclude this sandbox from being terminated when &quot;Terminate All Processes&quot; is invoked.</source>
         <translation>&quot;Tüm İşlemleri Sonlandır&quot; çalıştırıldığında bu korumalı alandaki işlemler sonlandırılmasın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4935"/>
+        <location filename="Forms/OptionsWindow.ui" line="5008"/>
         <source>Image Protection</source>
         <translation>Görüntü Koruması</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4973"/>
+        <location filename="Forms/OptionsWindow.ui" line="5046"/>
         <source>Issue message 1305 when a program tries to load a sandboxed dll</source>
         <translation>Bir program korumalı alandan bir DLL dosyası yüklemeye çalıştığında 1305 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4966"/>
+        <location filename="Forms/OptionsWindow.ui" line="5039"/>
         <source>Prevent sandboxed programs installed on the host from loading DLLs from the sandbox</source>
         <translation>Sistemde yüklü korumalı alanda çalışan işlemlerin alan içinden DLL yüklemesi önlensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4905"/>
+        <location filename="Forms/OptionsWindow.ui" line="4978"/>
         <source>Dlls &amp;&amp; Extensions</source>
         <translation>DLL&apos;ler &amp;&amp; Uzantılar</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4954"/>
+        <location filename="Forms/OptionsWindow.ui" line="5027"/>
         <source>Description</source>
         <translation>Açıklama</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4962"/>
+        <location filename="Forms/OptionsWindow.ui" line="5035"/>
         <source>Sandboxie&apos;s resource access rules often discriminate against program binaries located inside the sandbox. OpenFilePath and OpenKeyPath work only for application binaries located on the host natively. In order to define a rule without this restriction, OpenPipePath or OpenConfPath must be used. Likewise, all Closed(File|Key|Ipc)Path directives which are defined by negation e.g. &apos;ClosedFilePath=!iexplore.exe,C:Users*&apos; will be always closed for binaries located inside a sandbox. Both restriction policies can be disabled on the &quot;Access policies&quot; page.
 This is done to prevent rogue processes inside the sandbox from creating a renamed copy of themselves and accessing protected resources. Another exploit vector is the injection of a library into an authorized process to get access to everything it is allowed to access. Using Host Image Protection, this can be prevented by blocking applications (installed on the host) running inside a sandbox from loading libraries from the sandbox itself.</source>
         <translation>Sandboxie&apos;nin kaynak erişim kuralları, genellikle korumalı alan içinde bulunan program ikili dosyalarına göre ayrım yapar. OpenFilePath ve OpenKeyPath yalnızca ana sistemde yerel olarak bulunan uygulama ikili dosyaları için çalışır. 
@@ -11181,62 +12798,62 @@ Bu kısıtlama olmaksızın bir kural tanımlamak için OpenPipePath veya OpenCo
 Bu, korumalı alan içindeki haydut işlemlerin kendilerinin yeniden adlandırılmış bir kopyasını oluşturmasını ve korunan kaynaklara erişmesini önlemek için yapılır. Başka bir istismar vektörü de bir kütüphanenin yetkili bir işleme yerleşerek ona izin verilen her şeye erişim hakkı elde etmesidir. Ana Sistem Görüntü Koruması kullanılarak, bir korumalı alanda çalışan uygulamaların (ana sistemde yüklü) korumalı alanda bulunan kütüphaneleri yüklemesi engellenerek bu durum önlenebilir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4986"/>
+        <location filename="Forms/OptionsWindow.ui" line="5059"/>
         <source>Sandboxie&apos;s functionality can be enhanced by using optional DLLs which can be loaded into each sandboxed process on start by the SbieDll.dll file, the add-on manager in the global settings offers a couple of useful extensions, once installed they can be enabled here for the current box.</source>
         <translation>Sandboxie&apos;nin işlevselliği, korumalı alanda herhangi bir işlem başlatıldığında SbieDll.dll tarafından ona yüklenebilen, isteğe bağlı DLL&apos;ler kullanılarak genişletilebilir. Genel ayarlardaki Eklenti Yöneticisinde bazı yararlı uzantılar sunulmaktadır. Bunlar kurulduktan sonra geçerli korumalı alan için buradan etkinleştirilebilirler.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2433"/>
+        <location filename="Forms/OptionsWindow.ui" line="2506"/>
         <source>Advanced Security</source>
         <translation>Gelişmiş Güvenlik</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2347"/>
+        <location filename="Forms/OptionsWindow.ui" line="2326"/>
         <source>Other isolation</source>
         <translation>Diğer Yalıtım</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2493"/>
+        <location filename="Forms/OptionsWindow.ui" line="2566"/>
         <source>Privilege isolation</source>
         <translation>Ayrıcalık Yalıtımı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2463"/>
+        <location filename="Forms/OptionsWindow.ui" line="2536"/>
         <source>Sandboxie token</source>
         <translation>Sandboxie Belirteci</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2565"/>
+        <location filename="Forms/OptionsWindow.ui" line="2638"/>
         <source>Using a custom Sandboxie Token allows to isolate individual sandboxes from each other better, and it shows in the user column of task managers the name of the box a process belongs to. Some 3rd party security solutions may however have problems with custom tokens.</source>
         <translation>Özel bir Sandboxie belirteci kullanmak korumalı alanların daha iyi yalıtılmasını sağlar ve görev yöneticilerinin kullanıcı sütununda bir işlemin hangi alana ait olduğunu gösterir. Ancak bazı 3. parti güvenlik çözümleri özel belirteçlerle sorun yaşayabilir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2670"/>
+        <location filename="Forms/OptionsWindow.ui" line="2743"/>
         <source>Program Control</source>
         <translation>Program Denetimi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2692"/>
+        <location filename="Forms/OptionsWindow.ui" line="2765"/>
         <source>Force Programs</source>
         <translation>Zorunlu Programlar</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2772"/>
+        <location filename="Forms/OptionsWindow.ui" line="2845"/>
         <source>Disable forced Process and Folder for this sandbox</source>
         <translation>Bu korumalı alan için İşlem ve Klasör zorlama devre dışı bırakılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2833"/>
+        <location filename="Forms/OptionsWindow.ui" line="2906"/>
         <source>Breakout Programs</source>
         <translation>Çıkabilen Programlar</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2938"/>
+        <location filename="Forms/OptionsWindow.ui" line="3011"/>
         <source>Breakout Program</source>
         <translation>Çıkabilen Program</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2912"/>
+        <location filename="Forms/OptionsWindow.ui" line="2985"/>
         <source>Breakout Folder</source>
         <translation>Çıkabilen Klasör</translation>
     </message>
@@ -11246,17 +12863,17 @@ Bu, korumalı alan içindeki haydut işlemlerin kendilerinin yeniden adlandırı
         <translation>Disk bağlandığında kök korumaya zorlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2069"/>
+        <location filename="Forms/OptionsWindow.ui" line="2142"/>
         <source>Prevent processes from capturing window images from sandboxed windows</source>
         <translation>Korumalı alandaki pencerelerin görüntüsünün alınması önlensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2168"/>
+        <location filename="Forms/OptionsWindow.ui" line="2241"/>
         <source>Allow useful Windows processes access to protected processes</source>
         <translation>Yararlı Windows işlemlerinin korumalı işlemlere erişmesine izin verilsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2890"/>
+        <location filename="Forms/OptionsWindow.ui" line="2963"/>
         <source>Programs entered here will be allowed to break out of this sandbox when they start. It is also possible to capture them into another sandbox, for example to have your web browser always open in a dedicated box.</source>
         <translation>Buraya girilen programlar başlatıldıklarında bu korumalı alanın dışına çıkabilecektir. Bunları başka bir korumalı alana da aktarmak mümkündür. Örneğin web tarayıcınızın her zaman kendine adanmış bir alanda çalışması gibi.</translation>
     </message>
@@ -11281,7 +12898,7 @@ Bu, korumalı alan içindeki haydut işlemlerin kendilerinin yeniden adlandırı
         <translation type="vanished">Durma Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2984"/>
+        <location filename="Forms/OptionsWindow.ui" line="3057"/>
         <source>Stop Behaviour</source>
         <translation>Durma Davranışı</translation>
     </message>
@@ -11341,74 +12958,74 @@ Bu, korumalı alan içindeki haydut işlemlerin kendilerinin yeniden adlandırı
         <translation>Yalıtım</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1881"/>
+        <location filename="Forms/OptionsWindow.ui" line="2056"/>
         <source>Run Processes on an own Sandboxed Desktop</source>
         <translation>İşlemleri kendi Korumalı Alan Masaüstünde Çalıştır</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1983"/>
+        <location filename="Forms/OptionsWindow.ui" line="2042"/>
         <source>Desktop Isolation</source>
         <translation>Masaüstü Yalıtımı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1990"/>
+        <location filename="Forms/OptionsWindow.ui" line="1910"/>
         <source>Open Window Station (improves compatibility by reducing desktop isolation)</source>
         <translation>Açık Pencere İstasyonu (masaüstü yalıtımını azaltarak uyumluluğu artırır)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2090"/>
+        <location filename="Forms/OptionsWindow.ui" line="2163"/>
         <source>Only Administrator user accounts can make changes to this sandbox</source>
         <translation>Bu korumalı alanda yalnızca Yönetici yetkisine sahip kullanıcı hesapları değişiklik yapabilsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2185"/>
+        <location filename="Forms/OptionsWindow.ui" line="2258"/>
         <source>When box root is protected require SandMan to run as Administrator in order to access the files</source>
         <translation>SandMan, kök koruması etkinken yalnızca yönetici olarak çalışıyorsa bu alandaki dosyalara erişebilsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2193"/>
+        <location filename="Forms/OptionsWindow.ui" line="2266"/>
         <source>Job Object</source>
         <translation>İş Nesnesi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2239"/>
-        <location filename="Forms/OptionsWindow.ui" line="2284"/>
-        <location filename="Forms/OptionsWindow.ui" line="2310"/>
-        <location filename="Forms/OptionsWindow.ui" line="2393"/>
+        <location filename="Forms/OptionsWindow.ui" line="2283"/>
+        <location filename="Forms/OptionsWindow.ui" line="2342"/>
+        <location filename="Forms/OptionsWindow.ui" line="2358"/>
+        <location filename="Forms/OptionsWindow.ui" line="2459"/>
         <source>unlimited</source>
         <translation>sınırsız</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2291"/>
+        <location filename="Forms/OptionsWindow.ui" line="2466"/>
         <source>Total CPU Rate Limit (%):</source>
         <translation>Toplam CPU Hız Sınırı (%):</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2307"/>
+        <location filename="Forms/OptionsWindow.ui" line="2456"/>
         <source>Leave it blank to disable the setting (1-100)</source>
         <translation>Ayarı devre dışı bırakmak için boş bırakın (1-100)</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="602"/>
-        <location filename="Forms/OptionsWindow.ui" line="2317"/>
+        <location filename="Forms/OptionsWindow.ui" line="2490"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2377"/>
-        <location filename="Forms/OptionsWindow.ui" line="2410"/>
+        <location filename="Forms/OptionsWindow.ui" line="2476"/>
+        <location filename="Forms/OptionsWindow.ui" line="2483"/>
         <source>bytes</source>
         <translation>bayt</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2575"/>
+        <location filename="Forms/OptionsWindow.ui" line="2648"/>
         <source>Checked: A local group will also be added to the newly created sandboxed token, which allows addressing all sandboxes at once. Would be useful for auditing policies.
 Partially checked: No groups will be added to the newly created sandboxed token.</source>
         <translation>İşaretli: Yeni oluşturulan korumalı alan belirtecine yerel bir grup da eklenir, bu da tüm korumalı aların aynı anda adreslenmesine olanak tanır. Denetim ilkeleri için kullanılabilir.
 Kısmen işaretli: Yeni oluşturulan korumalı alan belirtecine hiçbir grup eklenmez.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2470"/>
+        <location filename="Forms/OptionsWindow.ui" line="2543"/>
         <source>Drop ConHost.exe Process Integrity Level</source>
         <translation>ConHost.exe işlem bütünlük düzeyi düşürülsün</translation>
     </message>
@@ -11498,14 +13115,14 @@ Kısmen işaretli: Yeni oluşturulan korumalı alan belirtecine hiçbir grup ekl
         <translation>Uygulamanın kendisini değil, kenarlığı ve etiketi ekran yakalamadan hariç tutun. Devralındığında ve başka türlü ayarlanmadığında varsayılanı CoverBoxedWindows belirler.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2520"/>
+        <location filename="Forms/OptionsWindow.ui" line="2593"/>
         <source>By default, Sandboxie runs processes with an UNTRUSTED integrity token for maximum isolation.
 Enabling this option uses a LOW integrity token instead, which may improve compatibility but reduces sandbox isolation and security.</source>
         <translation>Varsayılan olarak, Sandboxie en yüksek yalıtım için işlemleri GÜVENİLMEZ bütünlük belirteciyle çalıştırır.
 Bu seçeneği etkinleştirmek, bunun yerine DÜŞÜK bütünlük belirteci kullanır; bu ayar, uyumluluğu artırabilir ancak korumalı alan yalıtımını ve güvenliğini azaltır.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2524"/>
+        <location filename="Forms/OptionsWindow.ui" line="2597"/>
         <source>Use LOW integrity token instead of UNTRUSTED (reduces isolation)</source>
         <translation>GÜVENİLMEZ yerine DÜŞÜK bütünlük belirteci kullanılsın (yalıtımı azaltır)</translation>
     </message>
@@ -11518,128 +13135,128 @@ Bu seçeneği etkinleştirmek, bunun yerine DÜŞÜK bütünlük belirteci kulla
         <translation type="vanished">Pencereli işlemler sonlandırılmasın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3208"/>
+        <location filename="Forms/OptionsWindow.ui" line="3281"/>
         <source>This setting can be used to prevent programs from running in the sandbox without the user&apos;s knowledge or consent.</source>
         <translation>Bu ayar, kullanıcının bilgisi dışında programların korumalı alanda çalışmasını önlemek için kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3211"/>
+        <location filename="Forms/OptionsWindow.ui" line="3284"/>
         <source>Display a pop-up warning before starting a process in the sandbox from an external source</source>
         <translation>Harici bir kaynak tarafından korumalı alanda bir işlem başlatılmadan önce uyarı görüntülensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3243"/>
+        <location filename="Forms/OptionsWindow.ui" line="3316"/>
         <source>Files</source>
         <translation>Dosyalar</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3336"/>
+        <location filename="Forms/OptionsWindow.ui" line="3409"/>
         <source>Configure which processes can access Files, Folders and Pipes. 
 &apos;Open&apos; access only applies to program binaries located outside the sandbox, you can use &apos;Open for All&apos; instead to make it apply to all programs, or change this behavior in the Policies tab.</source>
         <translation>Hangi işlemlerin Dosyalara, Klasörlere ve Borulara erişebileceğini yapılandırın. 
 &apos;Açık&apos; erişimi yalnızca korumalı alanın dışında bulunan program dosyaları için geçerlidir, bunun tüm programlara uygulanmasını sağlamak için &apos;Hepsine Açık&apos; erişimi kullanabilir veya bu davranışı İlkeler sekmesinden değiştirebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3350"/>
+        <location filename="Forms/OptionsWindow.ui" line="3423"/>
         <source>Registry</source>
         <translation>Kayıt</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3443"/>
+        <location filename="Forms/OptionsWindow.ui" line="3516"/>
         <source>Configure which processes can access the Registry. 
 &apos;Open&apos; access only applies to program binaries located outside the sandbox, you can use &apos;Open for All&apos; instead to make it apply to all programs, or change this behavior in the Policies tab.</source>
         <translation>Hangi işlemlerin Kayıt Defterine erişebileceğini yapılandırın. 
 &apos;Açık&apos; erişimi yalnızca korumalı alanın dışında bulunan program dosyaları için geçerlidir, bunun yerine tüm programlara uygulanmasını sağlamak için &apos;Hepsine Açık&apos; kullanabilir veya bu davranışı İlkeler sekmesinden değiştirebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3457"/>
+        <location filename="Forms/OptionsWindow.ui" line="3530"/>
         <source>IPC</source>
         <translation>IPC</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3550"/>
+        <location filename="Forms/OptionsWindow.ui" line="3623"/>
         <source>Configure which processes can access NT IPC objects like ALPC ports and other processes memory and context.
 To specify a process use &apos;$:program.exe&apos; as path.</source>
         <translation>Hangi işlemlerin ALPC bağlantı noktaları ve diğer işlemlerin belleği ve bağlamı gibi NT IPC nesnelerine erişebileceğini yapılandırın.
 Bir işlemi belirtmek için yol olarak &apos;$:program.exe&apos; kullanın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3564"/>
+        <location filename="Forms/OptionsWindow.ui" line="3637"/>
         <source>Wnd</source>
         <translation>Wnd</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3649"/>
+        <location filename="Forms/OptionsWindow.ui" line="3722"/>
         <source>Wnd Class</source>
         <translation>Wnd Sınıfı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3677"/>
+        <location filename="Forms/OptionsWindow.ui" line="3750"/>
         <source>COM</source>
         <translation>COM</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3723"/>
+        <location filename="Forms/OptionsWindow.ui" line="3796"/>
         <source>Class Id</source>
         <translation>Sınıf Id</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3770"/>
+        <location filename="Forms/OptionsWindow.ui" line="3843"/>
         <source>Configure which processes can access COM objects.</source>
         <translation>Hangi işlemlerin COM nesnelerine erişebileceğini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3782"/>
+        <location filename="Forms/OptionsWindow.ui" line="3855"/>
         <source>Don&apos;t use virtualized COM, Open access to hosts COM infrastructure (not recommended)</source>
         <translation>Sanallaştırılmış COM kullanılmasın, ana sistem COM altyapısına açık erişime izin verilsin (Önerilmez)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3790"/>
+        <location filename="Forms/OptionsWindow.ui" line="3863"/>
         <source>Access Policies</source>
         <translation>Erişim İlkeleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3803"/>
+        <location filename="Forms/OptionsWindow.ui" line="3876"/>
         <source>Apply Close...=!&lt;program&gt;,... rules also to all binaries located in the sandbox.</source>
         <translation>Close...=!&lt;program&gt;,... kurallarını korumalı alanda bulunan tüm ikili dosyalara da uygulansın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3902"/>
+        <location filename="Forms/OptionsWindow.ui" line="3975"/>
         <source>Network Options</source>
         <translation>Ağ Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4182"/>
+        <location filename="Forms/OptionsWindow.ui" line="4255"/>
         <source>DNS Filter</source>
         <translation>DNS Filtresi</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4222"/>
+        <location filename="Forms/OptionsWindow.ui" line="4295"/>
         <source>Add Filter</source>
         <translation>Filtre Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4756"/>
+        <location filename="Forms/OptionsWindow.ui" line="4829"/>
         <source>Use the above exclusion list to hide matching files from the Quick Recovery window</source>
         <translation>Yukarıdaki hariç tutma listesini kullanarak eşleşen dosyaları Hızlı Kurtarma penceresinden gizleyebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4753"/>
+        <location filename="Forms/OptionsWindow.ui" line="4826"/>
         <source>Requires the &quot;Show All&quot; checkbox to be unchecked in the recovery window.</source>
         <translation>Kurtarma penceresinde &quot;Tüm Dosyaları Göster&quot; onay kutusunun işaretlenmemiş olması gerekir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4817"/>
+        <location filename="Forms/OptionsWindow.ui" line="4890"/>
         <source>Restart forced processes that were launched within a PCA (Program Compatibility Assistant) job object</source>
         <translation>PCA (Program Uyumluluk Yardımcısı) iş nesnesi içinde başlatılan zorunlu işlemler yeniden başlatılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4895"/>
+        <location filename="Forms/OptionsWindow.ui" line="4968"/>
         <source>Use heuristics to identify Electron/Chromium based processes</source>
         <translation>Electron/Chromium tabanlı işlemleri belirlemek için sezgisel yöntemleri kullanılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6560"/>
+        <location filename="Forms/OptionsWindow.ui" line="6633"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -11684,265 +13301,265 @@ Bir işlemi belirtmek için yol olarak &apos;$:program.exe&apos; kullanın.</tra
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6583"/>
+        <location filename="Forms/OptionsWindow.ui" line="6656"/>
         <source>Complete</source>
         <translation>Tamamla</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6636"/>
+        <location filename="Forms/OptionsWindow.ui" line="6709"/>
         <source>Editor settings</source>
         <translation>Düzenleyici ayarları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6639"/>
+        <location filename="Forms/OptionsWindow.ui" line="6712"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6510"/>
+        <location filename="Forms/OptionsWindow.ui" line="6583"/>
         <source>Tooltips</source>
         <translation>İpuçları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6610"/>
+        <location filename="Forms/OptionsWindow.ui" line="6683"/>
         <source>Validate</source>
         <translation>Doğrula</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4199"/>
+        <location filename="Forms/OptionsWindow.ui" line="4272"/>
         <source>With the DNS filter individual domains can be blocked, on a per process basis. Leave the IP column empty to block or enter an ip to redirect.</source>
         <translation>Alan adları DNS filtresiyle işlem bazında engellenebilir. Engellemek için IP sütununu boş bırakın veya yeniden yönlendirmek için bir IP girin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4238"/>
+        <location filename="Forms/OptionsWindow.ui" line="4311"/>
         <source>Domain</source>
         <translation>Alan Adı</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4261"/>
+        <location filename="Forms/OptionsWindow.ui" line="4334"/>
         <source>Internet Proxy</source>
         <translation>Ara Sunucu</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4351"/>
+        <location filename="Forms/OptionsWindow.ui" line="4424"/>
         <source>Add Proxy</source>
         <translation>Ara Sunucu Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4344"/>
+        <location filename="Forms/OptionsWindow.ui" line="4417"/>
         <source>Test Proxy</source>
         <translation>Sunucuyu Test Et</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4377"/>
+        <location filename="Forms/OptionsWindow.ui" line="4450"/>
         <source>Auth</source>
         <translation>Kimlik</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4382"/>
+        <location filename="Forms/OptionsWindow.ui" line="4455"/>
         <source>Login</source>
         <translation>Giriş</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4387"/>
+        <location filename="Forms/OptionsWindow.ui" line="4460"/>
         <source>Password</source>
         <translation>Parola</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4285"/>
+        <location filename="Forms/OptionsWindow.ui" line="4358"/>
         <source>Sandboxed programs can be forced to use a preset SOCKS5 proxy.</source>
         <translation>Korumalı alanda çalışan programlar, önceden ayarlanmış bir SOCKS5 ara sunucusunu kullanmaya zorlanabilir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4337"/>
+        <location filename="Forms/OptionsWindow.ui" line="4410"/>
         <source>Resolve hostnames via proxy</source>
         <translation>Alan adları sunucuda çözümlensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4423"/>
+        <location filename="Forms/OptionsWindow.ui" line="4496"/>
         <source>Other Options</source>
         <translation>Diğer Seçenekler</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4550"/>
+        <location filename="Forms/OptionsWindow.ui" line="4623"/>
         <source>Port Blocking</source>
         <translation>Bağlantı Noktası Engelleme</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4527"/>
+        <location filename="Forms/OptionsWindow.ui" line="4600"/>
         <source>Block common SAMBA ports</source>
         <translation>Yaygın SAMBA bağlantı noktaları engellensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4474"/>
+        <location filename="Forms/OptionsWindow.ui" line="4547"/>
         <source>Block DNS, UDP port 53</source>
         <translation>DNS, UDP bağlantı noktası 53 engellensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4584"/>
+        <location filename="Forms/OptionsWindow.ui" line="4657"/>
         <source>Quick Recovery</source>
         <translation>Hızlı Kurtarma</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4663"/>
+        <location filename="Forms/OptionsWindow.ui" line="4736"/>
         <source>Immediate Recovery</source>
         <translation>Anında Kurtarma</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4773"/>
+        <location filename="Forms/OptionsWindow.ui" line="4846"/>
         <source>Various Options</source>
         <translation>Çeşitli Seçenekler</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4868"/>
+        <location filename="Forms/OptionsWindow.ui" line="4941"/>
         <source>Apply ElevateCreateProcess Workaround (legacy behaviour)</source>
         <translation>ElevateCreateProcess geçici çözümü uygulansın (Eski davranış)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4861"/>
+        <location filename="Forms/OptionsWindow.ui" line="4934"/>
         <source>Use desktop object workaround for all processes</source>
         <translation>Masaüstü nesnesi geçici çözümü tüm işlemler için kullanılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2223"/>
+        <location filename="Forms/OptionsWindow.ui" line="2394"/>
         <source>Limit restrictions</source>
         <translation>Kısıtlama Sınırları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2236"/>
-        <location filename="Forms/OptionsWindow.ui" line="2281"/>
-        <location filename="Forms/OptionsWindow.ui" line="2390"/>
+        <location filename="Forms/OptionsWindow.ui" line="2280"/>
+        <location filename="Forms/OptionsWindow.ui" line="2339"/>
+        <location filename="Forms/OptionsWindow.ui" line="2355"/>
         <source>Leave it blank to disable the setting</source>
         <translation>Ayarı devre dışı bırakmak için boş bırakın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2265"/>
+        <location filename="Forms/OptionsWindow.ui" line="2414"/>
         <source>Total Processes Number Limit:</source>
         <translation>Toplam İşlem Sayısı Sınırı:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2400"/>
+        <location filename="Forms/OptionsWindow.ui" line="2297"/>
         <source>Total Processes Memory Limit:</source>
         <translation>Toplam İşlem Bellek Sınırı:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2354"/>
+        <location filename="Forms/OptionsWindow.ui" line="2307"/>
         <source>Single Process Memory Limit:</source>
         <translation>Tek İşlem Bellek Sınırı:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5276"/>
+        <location filename="Forms/OptionsWindow.ui" line="5349"/>
         <source>On Box Terminate</source>
         <translation>Alan Sonlandığında</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5343"/>
+        <location filename="Forms/OptionsWindow.ui" line="5416"/>
         <source>This command will be run before the box content will be deleted</source>
         <translation>Bu komut, alan içeriği silinmeden önce çalıştırılacaktır</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5183"/>
+        <location filename="Forms/OptionsWindow.ui" line="5256"/>
         <source>On File Recovery</source>
         <translation>Dosya Kurtarmada</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5308"/>
+        <location filename="Forms/OptionsWindow.ui" line="5381"/>
         <source>This command will be run before a file is being recovered and the file path will be passed as the first argument. If this command returns anything other than 0, the recovery will be blocked</source>
         <translation>Bu komut, bir dosya kurtarılmadan önce çalıştırılacak ve dosya yolu ilk bağımsız değişken olarak aktarılacaktır. Bu komut 0&apos;dan başka bir değer döndürürse, kurtarma işlemi engellenecektir</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5311"/>
+        <location filename="Forms/OptionsWindow.ui" line="5384"/>
         <source>Run File Checker</source>
         <translation>Dosya Denetleyicisini Gir</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5241"/>
+        <location filename="Forms/OptionsWindow.ui" line="5314"/>
         <source>On Delete Content</source>
         <translation>İçerik Silmede</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2175"/>
+        <location filename="Forms/OptionsWindow.ui" line="2248"/>
         <source>Protect processes in this box from being accessed by specified unsandboxed host processes.</source>
         <translation>Bu alandaki işlemlere korumalı alan dışındaki ana sistem işlemleri tarafından erişilmesini engeller.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2111"/>
-        <location filename="Forms/OptionsWindow.ui" line="5451"/>
+        <location filename="Forms/OptionsWindow.ui" line="2184"/>
+        <location filename="Forms/OptionsWindow.ui" line="5524"/>
         <source>Process</source>
         <translation>İşlem</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5077"/>
+        <location filename="Forms/OptionsWindow.ui" line="5150"/>
         <source>Add Option</source>
         <translation>Seçenek Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5091"/>
+        <location filename="Forms/OptionsWindow.ui" line="5164"/>
         <source>Here you can configure advanced per process options to improve compatibility and/or customize sandboxing behavior.</source>
         <translation>Uyumluluğu artırmak veya korumalı alan davranışını özelleştirmek için işlem başına gelişmiş seçenekleri buradan yapılandırabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5102"/>
+        <location filename="Forms/OptionsWindow.ui" line="5175"/>
         <source>Option</source>
         <translation>Seçenek</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5273"/>
+        <location filename="Forms/OptionsWindow.ui" line="5346"/>
         <source>These commands are run UNBOXED after all processes in the sandbox have finished.</source>
         <translation>Bu komutlar korumalı alandaki tüm işlemler sonlandıktan sonra ALAN DIŞINDAN çalıştırılır.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5545"/>
+        <location filename="Forms/OptionsWindow.ui" line="5618"/>
         <source>Privacy</source>
         <translation>Gizlilik</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5554"/>
+        <location filename="Forms/OptionsWindow.ui" line="5627"/>
         <source>Hide Firmware Information</source>
         <translation>Ürün Yazılımı Bilgisini Gizle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5431"/>
+        <location filename="Forms/OptionsWindow.ui" line="5504"/>
         <source>Some programs read system details through WMI (a Windows built-in database) instead of normal ways. For example, &quot;tasklist.exe&quot; could get full processes list through accessing WMI, even if &quot;HideOtherBoxes&quot; is used. Enable this option to stop this behaviour.</source>
         <translation>Bazı programlar, geleneksel yöntemleri kullanmak yerine, yerleşik bir Windows veritabanı olan WMI (Windows Yönetim Araçları) aracılığıyla sistem ayrıntılarına erişebilir. Örneğin, &quot;tasklist.exe&quot;, &quot;HideOtherBoxes&quot; etkin olsa bile işlemlerin tam listesine erişebilir. Bu tür davranışları önlemek için bu seçeneği etkinleştirin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5434"/>
+        <location filename="Forms/OptionsWindow.ui" line="5507"/>
         <source>Prevent sandboxed processes from accessing system details through WMI (see tooltip for more info)</source>
         <translation>Korumalı alandaki işlemlerin WMI aracılığıyla sistem ayrıntılarına erişmesi önlensin (daha fazla bilgi için ipucuna bakın)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5477"/>
+        <location filename="Forms/OptionsWindow.ui" line="5550"/>
         <source>Process Hiding</source>
         <translation>İşlem Gizleme</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5621"/>
+        <location filename="Forms/OptionsWindow.ui" line="5694"/>
         <source>Use a custom Locale/LangID</source>
         <translation>Özel bir Yerel/Dil Kimliği Kullan</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5614"/>
+        <location filename="Forms/OptionsWindow.ui" line="5687"/>
         <source>Data Protection</source>
         <translation>Veri Koruması</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5588"/>
+        <location filename="Forms/OptionsWindow.ui" line="5661"/>
         <source>Dump the current Firmware Tables to HKCU\System\SbieCustom</source>
         <translation>Mevcut Ürün Yazılımı Tablolarını HKCU\System\SbieCustom anahtarına döker</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5591"/>
+        <location filename="Forms/OptionsWindow.ui" line="5664"/>
         <source>Dump FW Tables</source>
         <translation>ÜY Tablolarını Dök</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5926"/>
+        <location filename="Forms/OptionsWindow.ui" line="5999"/>
         <source>API call Trace (traces all SBIE hooks)</source>
         <translation>API çağrısı İzleme (tüm SBIE kancalarını izler)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5912"/>
+        <location filename="Forms/OptionsWindow.ui" line="5985"/>
         <source>Log all SetError&apos;s to Trace log (creates a lot of output)</source>
         <translation>Tüm SetError Mesajlarını İzleme Günlüğüne Kaydet (Çok fazla çıktı oluşturur)</translation>
     </message>
@@ -11957,57 +13574,67 @@ Bir işlemi belirtmek için yol olarak &apos;$:program.exe&apos; kullanın.</tra
         <translation>Panoya okuma erişimi engellensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4854"/>
+        <location filename="Forms/OptionsWindow.ui" line="4927"/>
         <source>Restart force process before they begin to execute</source>
         <translation>Zorunlu işlemleri yürütülmeden önce yeniden başlatılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4824"/>
+        <location filename="Forms/OptionsWindow.ui" line="4897"/>
         <source>Emulate sandboxed window station for all processes</source>
         <translation>Tüm işlemler için korumalı alan pencere istasyonu taklit edilsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5561"/>
+        <location filename="Forms/OptionsWindow.ui" line="5634"/>
         <source>Hide Disk Serial Number</source>
         <translation>Disk seri numarası gizlensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5568"/>
+        <location filename="Forms/OptionsWindow.ui" line="5641"/>
         <source>Obfuscate known unique identifiers in the registry</source>
         <translation>Kayıt defterindeki bilinen benzersiz tanımlayıcılar karıştırılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5464"/>
+        <location filename="Forms/OptionsWindow.ui" line="5537"/>
         <source>Don&apos;t allow sandboxed processes to see processes running outside any boxes</source>
         <translation>Korumalı alandaki işlemlerin alan dışında çalışan işlemleri görmesine izin verilmesin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4513"/>
+        <location filename="Forms/OptionsWindow.ui" line="4586"/>
         <source>Bind to Adapter IP</source>
         <translation>Bağdaştırıcı IP&apos;sine Bağlama</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4451"/>
+        <location filename="Forms/OptionsWindow.ui" line="4524"/>
         <source>IPv6:</source>
         <translation>IPv6:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4534"/>
+        <location filename="Forms/OptionsWindow.ui" line="4607"/>
         <source>IPv4:</source>
         <translation>IPv4:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4444"/>
+        <location filename="Forms/OptionsWindow.ui" line="4517"/>
         <source>0000:0000:0000:0000:0000:0000:0000:0000</source>
         <translation>0000:0000:0000:0000:0000:0000:0000:0000</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2996"/>
+        <location filename="Forms/OptionsWindow.ui" line="1987"/>
+        <source>Block write access to the host clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="2063"/>
+        <source>Mirror sandboxed windows from the secure to the main desktop (seamless)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/OptionsWindow.ui" line="3069"/>
         <source>&lt;b&gt;Leader programs:&lt;/b&gt; Main programs that control when the other sandboxed programs are terminated.&lt;br/&gt;&lt;b&gt;Lingering programs:&lt;/b&gt; Programs that can be terminated automatically after the other programs exit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3004"/>
+        <location filename="Forms/OptionsWindow.ui" line="3077"/>
         <source>Leader programs:
 After Sandboxie detects a running leader, the last leader exiting terminates the remaining sandboxed programs.
 
@@ -12026,32 +13653,32 @@ Hiding template entries does not disable their rules.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3020"/>
+        <location filename="Forms/OptionsWindow.ui" line="3093"/>
         <source>About Leader and Lingering programs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3037"/>
+        <location filename="Forms/OptionsWindow.ui" line="3110"/>
         <source>Leader and Lingering programs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3056"/>
+        <location filename="Forms/OptionsWindow.ui" line="3129"/>
         <source>Show inherited Leader and Lingering entries. Hiding them does not disable their rules.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3069"/>
+        <location filename="Forms/OptionsWindow.ui" line="3142"/>
         <source>When the last running leader program exits, Sandboxie terminates all remaining programs in the sandbox.&lt;br/&gt;The lingering cleanup options below do not prevent this.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3078"/>
+        <location filename="Forms/OptionsWindow.ui" line="3151"/>
         <source>Lingering cleanup options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3084"/>
+        <location filename="Forms/OptionsWindow.ui" line="3157"/>
         <source>Use linger leniency:
 During ordinary lingering cleanup, leniency can hold off cleanup for programs already running when the sandbox&apos;s cleanup monitor initializes and for programs started explicitly through Sandboxie.
 Startup protection records only one process per configured lingering executable name; it does not guarantee protection for every already-running instance.
@@ -12065,112 +13692,112 @@ These protections do not prevent termination after the last leader exits.</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3095"/>
+        <location filename="Forms/OptionsWindow.ui" line="3168"/>
         <source>About lingering cleanup options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3109"/>
+        <location filename="Forms/OptionsWindow.ui" line="3182"/>
         <source>Use linger leniency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3114"/>
+        <location filename="Forms/OptionsWindow.ui" line="3187"/>
         <source>Delay cleanup while a sandboxed program has a visible window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4413"/>
+        <location filename="Forms/OptionsWindow.ui" line="4486"/>
         <source>Use in-process proxy relay threads instead of modifying the socket directly (resolves rare compatibility issues)</source>
         <translation>Yuvayı doğrudan değiştirmek yerine işlem içi ara sunucu aktarma iş parçacıkları kullanılsın (nadir uyumluluk sorunlarını çözer)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4520"/>
+        <location filename="Forms/OptionsWindow.ui" line="4593"/>
         <source>000.000.000.000</source>
         <translation>000.000.000.000</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5418"/>
+        <location filename="Forms/OptionsWindow.ui" line="5491"/>
         <source>Processes</source>
         <translation>İşlemler</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5528"/>
+        <location filename="Forms/OptionsWindow.ui" line="5601"/>
         <source>This option hides the registry path *\Software*\Microsoft\Windows\CurrentVersion\Uninstall\*, allowing software installed on the host to be reinstalled in the sandbox. However, it does not hide software-specific files and folders. If the installer still encounters issues, you will need to define custom WriteFilePath entries to hide the relevant files on disk.</source>
         <translation>Bu seçenek, *\Software*\Microsoft\Windows\CurrentVersion\Uninstall\* kayıt defteri yollarını gizleyerek ana bilgisayara yüklenmiş yazılımların korumalı alana yeniden yüklenmesine izin verir. Ancak, yazılıma özgü dosyaları ve klasörleri gizlemez. Yükleyici hala sorunlarla karşılaşırsa, diskteki ilgili dosyaları gizlemek için özel WriteFilePath girdileri tanımlamanız gerekir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5531"/>
+        <location filename="Forms/OptionsWindow.ui" line="5604"/>
         <source>Hide the host software&apos;s uninstall key (see tooltip)</source>
         <translation>Ana sistemdeki yazılım kaldırma anahtarları gizlensin (ipucuna bakın)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5601"/>
+        <location filename="Forms/OptionsWindow.ui" line="5674"/>
         <source>Hide Network Adapter MAC Address</source>
         <translation>Ağ bağdaştırıcı MAC adresi gizlensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5751"/>
+        <location filename="Forms/OptionsWindow.ui" line="5824"/>
         <source>DNS Request Logging</source>
         <translation>DNS İstek Günlüğü</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5771"/>
+        <location filename="Forms/OptionsWindow.ui" line="5844"/>
         <source>Trace function hooking by SbieDll</source>
         <translation>SbieDll tarafından kancalanan işlevler izlensin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5865"/>
+        <location filename="Forms/OptionsWindow.ui" line="5938"/>
         <source>Syscall Trace (creates a lot of output)</source>
         <translation>Syscall İzleme (Çok fazla çıktı oluşturur)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5967"/>
+        <location filename="Forms/OptionsWindow.ui" line="6040"/>
         <source>Debug Options</source>
         <translation>Hata Ayıklama Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6043"/>
+        <location filename="Forms/OptionsWindow.ui" line="6116"/>
         <source>Config Dump</source>
         <translation>Yapılandırma Dökümü</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6074"/>
+        <location filename="Forms/OptionsWindow.ui" line="6147"/>
         <source>No Templates</source>
         <translation>Şablon Yok</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6084"/>
+        <location filename="Forms/OptionsWindow.ui" line="6157"/>
         <source>No Global</source>
         <translation>Genel Yok</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6094"/>
+        <location filename="Forms/OptionsWindow.ui" line="6167"/>
         <source>No Expand</source>
         <translation>Genişletme Yok</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6104"/>
+        <location filename="Forms/OptionsWindow.ui" line="6177"/>
         <source>Refresh</source>
         <translation>Yenile</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6200"/>
+        <location filename="Forms/OptionsWindow.ui" line="6273"/>
         <source>Add Template</source>
         <translation>Şablon Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6285"/>
+        <location filename="Forms/OptionsWindow.ui" line="6358"/>
         <source>Open Template</source>
         <translation>Şablonu Aç</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6311"/>
+        <location filename="Forms/OptionsWindow.ui" line="6384"/>
         <source>Template Folders</source>
         <translation>Şablon Klasörleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6331"/>
+        <location filename="Forms/OptionsWindow.ui" line="6404"/>
         <source>Configure the folder locations used by your other applications.
 
 Please note that this values are currently user specific and saved globally for all boxes.</source>
@@ -12179,29 +13806,29 @@ Please note that this values are currently user specific and saved globally for 
 Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için global olarak kaydedildiğini unutmayın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5112"/>
-        <location filename="Forms/OptionsWindow.ui" line="6122"/>
-        <location filename="Forms/OptionsWindow.ui" line="6362"/>
+        <location filename="Forms/OptionsWindow.ui" line="5185"/>
+        <location filename="Forms/OptionsWindow.ui" line="6195"/>
+        <location filename="Forms/OptionsWindow.ui" line="6435"/>
         <source>Value</source>
         <translation>Değer</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6373"/>
+        <location filename="Forms/OptionsWindow.ui" line="6446"/>
         <source>Accessibility</source>
         <translation>Erişilebilirlik</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6469"/>
+        <location filename="Forms/OptionsWindow.ui" line="6542"/>
         <source>To compensate for the lost protection, please consult the Drop Rights settings page in the Restrictions settings group.</source>
         <translation>Kaybedilen korumayı telafi etmek için lütfen Güvenlik Seçenekleri &gt; Güvenlik Sıkılaştırması altındaki Yetkilendirme Kısıtlamaları bölümü Hak Bırakma ayarlarına bakın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6393"/>
+        <location filename="Forms/OptionsWindow.ui" line="6466"/>
         <source>Screen Readers: JAWS, NVDA, Window-Eyes, System Access</source>
         <translation>Ekran Okuyucuları: JAWS, NVDA, Window-Eyes, System Access</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="6433"/>
+        <location filename="Forms/OptionsWindow.ui" line="6506"/>
         <source>The following settings enable the use of Sandboxie in combination with accessibility software.  Please note that some measure of Sandboxie protection is necessarily lost when these settings are in effect.</source>
         <translation>Aşağıdaki ayarlar, Sandboxie&apos;nin erişilebilirlik yazılımıyla birlikte kullanılmasını sağlar. Lütfen bu ayarlar etkin olduğunda Sandboxie korumasının bir kısmının ister istemez kaybedildiğini unutmayın.</translation>
     </message>
@@ -12216,12 +13843,12 @@ Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için globa
         <translation>Windows Güvenlik Hesap Yöneticisine erişim açılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5737"/>
+        <location filename="Forms/OptionsWindow.ui" line="5810"/>
         <source>Disable Resource Access Monitor</source>
         <translation>Kaynak Erişim İzleyicisi devre dışı bırakılsın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5838"/>
+        <location filename="Forms/OptionsWindow.ui" line="5911"/>
         <source>Resource Access Monitor</source>
         <translation>Kaynak Erişim İzleyicisi</translation>
     </message>
@@ -12246,12 +13873,12 @@ Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için globa
         <translation>Not: Msi Yükleyici İstisnaları gerekli olmamalıdır, ancak güvendiğiniz bir msi paketini kurarken sorunlarla karşılaşırsanız, bu seçenek kurulumun başarıyla tamamlanmasına yardımcı olabilir. Yönetici haklarını bırakmayı devre dışı hale getirmeyi de deneyebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1856"/>
+        <location filename="Forms/OptionsWindow.ui" line="1859"/>
         <source>Security enhancements</source>
         <translation>Güvenlik Geliştirmeleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1840"/>
+        <location filename="Forms/OptionsWindow.ui" line="1843"/>
         <source>Use the original token only for approved NT system calls</source>
         <translation>Asıl belirteci yalnızca onaylı NT sistem çağrıları için kullan</translation>
     </message>
@@ -12266,98 +13893,98 @@ Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için globa
         <translation>Tüm güvenlik geliştirmeleri etkinleştirilsin (Güvenliği güçlendirilmiş alan yapar)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2579"/>
+        <location filename="Forms/OptionsWindow.ui" line="2652"/>
         <source>Create a new sandboxed token instead of stripping down the original token</source>
         <translation>Asıl belirteci soymak yerine yeni korumalı alan belirteci oluşturulsun</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2638"/>
+        <location filename="Forms/OptionsWindow.ui" line="2711"/>
         <source>You can group programs together and give them a group name.  Program groups can be used with some of the settings instead of program names. Groups defined for the box overwrite groups defined in templates.</source>
         <translation>Programları birlikte gruplayabilir ve onlara bir grup adı verebilirsiniz. Program grupları, program adları yerine bazı ayarlarla kullanılabilir. Alan için tanımlanan gruplar, şablonlarda tanımlanan grupların üzerine yazılır.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2823"/>
+        <location filename="Forms/OptionsWindow.ui" line="2896"/>
         <source>Force Children</source>
         <translation>Altları Zorla</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2957"/>
+        <location filename="Forms/OptionsWindow.ui" line="3030"/>
         <source>Breakout Document</source>
         <translation>Çıkabilen Belge</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2964"/>
+        <location filename="Forms/OptionsWindow.ui" line="3037"/>
         <source>&lt;b&gt;&lt;font color=&apos;red&apos;&gt;SECURITY ADVISORY&lt;/font&gt;:&lt;/b&gt; Using &lt;a href=&quot;sbie://docs/breakoutfolder&quot;&gt;BreakoutFolder&lt;/a&gt; and/or &lt;a href=&quot;sbie://docs/breakoutprocess&quot;&gt;BreakoutProcess&lt;/a&gt; in combination with Open[File/Pipe]Path directives can compromise security, as can the use of &lt;a href=&quot;sbie://docs/breakoutdocument&quot;&gt;BreakoutDocument&lt;/a&gt; allowing any * or insecure (*.exe;*.dll;*.ocx;*.cmd;*.bat;*.lnk;*.pif;*.url;*.ps1;etc...) extensions. Please review the security section for each option in the documentation before use.</source>
         <translation>&lt;b&gt;&lt;font color=&apos;red&apos;&gt;GÜVENLİK TAVSİYESİ&lt;/font&gt;:&lt;/b&gt; &lt;a href=&quot;sbie://docs/breakoutfolder&quot;&gt;BreakoutFolder&lt;/a&gt; ve/veya &lt;a href=&quot;sbie://docs/breakoutprocess&quot;&gt;BreakoutProcess&lt;/a&gt;&apos;in Open[File/Pipe]Path yönergeleriyle birlikte kullanımı sistem güvenliğini tehlikeye atabilir. Herhangi bir * veya güvenli olmayan uzantıya (*.exe;*.dll;*.ocx;*.cmd;*.bat;*.lnk;*.pif;*.url;*.ps1;vb...) izin veren &lt;a href=&quot;sbie://docs/breakoutdocument&quot;&gt;BreakoutDocument&lt;/a&gt; kullanımı da buna örnektir. Lütfen bunları kullanmadan önce her seçeneğin belgesindeki güvenlik bölümünü inceleyin.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3912"/>
+        <location filename="Forms/OptionsWindow.ui" line="3985"/>
         <source>Process Restrictions</source>
         <translation>İşlem Kısıtlamaları</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3999"/>
+        <location filename="Forms/OptionsWindow.ui" line="4055"/>
         <source>Set network/internet access for unlisted processes:</source>
         <translation>Listelenmemiş işlemler için ağ/internet erişimini ayarla:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4049"/>
+        <location filename="Forms/OptionsWindow.ui" line="4122"/>
         <source>Test Rules, Program:</source>
         <translation>Kuralları test et, Program:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4062"/>
+        <location filename="Forms/OptionsWindow.ui" line="4135"/>
         <source>Port:</source>
         <translation>Bağlantı Noktası:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4075"/>
+        <location filename="Forms/OptionsWindow.ui" line="4148"/>
         <source>IP:</source>
         <translation>IP:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4088"/>
+        <location filename="Forms/OptionsWindow.ui" line="4161"/>
         <source>Protocol:</source>
         <translation>Protokol:</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4101"/>
+        <location filename="Forms/OptionsWindow.ui" line="4174"/>
         <source>X</source>
         <translation>X</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4117"/>
+        <location filename="Forms/OptionsWindow.ui" line="4190"/>
         <source>Add Rule</source>
         <translation>Kural Ekle</translation>
     </message>
     <message>
         <location filename="Forms/OptionsWindow.ui" line="1180"/>
-        <location filename="Forms/OptionsWindow.ui" line="2116"/>
-        <location filename="Forms/OptionsWindow.ui" line="4133"/>
-        <location filename="Forms/OptionsWindow.ui" line="5260"/>
+        <location filename="Forms/OptionsWindow.ui" line="2189"/>
+        <location filename="Forms/OptionsWindow.ui" line="4206"/>
+        <location filename="Forms/OptionsWindow.ui" line="5333"/>
         <source>Action</source>
         <translation>Eylem</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4138"/>
-        <location filename="Forms/OptionsWindow.ui" line="4372"/>
+        <location filename="Forms/OptionsWindow.ui" line="4211"/>
+        <location filename="Forms/OptionsWindow.ui" line="4445"/>
         <source>Port</source>
         <translation>Bağlantı Noktası</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4143"/>
-        <location filename="Forms/OptionsWindow.ui" line="4243"/>
-        <location filename="Forms/OptionsWindow.ui" line="4367"/>
+        <location filename="Forms/OptionsWindow.ui" line="4216"/>
+        <location filename="Forms/OptionsWindow.ui" line="4316"/>
+        <location filename="Forms/OptionsWindow.ui" line="4440"/>
         <source>IP</source>
         <translation>IP</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4148"/>
+        <location filename="Forms/OptionsWindow.ui" line="4221"/>
         <source>Protocol</source>
         <translation>Protokol</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4169"/>
+        <location filename="Forms/OptionsWindow.ui" line="4242"/>
         <source>CAUTION: Windows Filtering Platform is not enabled with the driver, therefore these rules will be applied only in user mode and can not be enforced!!! This means that malicious applications may bypass them.</source>
         <translation>DİKKAT: Windows Filtreleme Platformu sürücü ile etkinleştirilmemiştir, bu nedenle bu kurallar yalnızca kullanıcı modunda uygulanacaktır ve zorlanmaz! Bu, kötü amaçlı uygulamaların bunları atlayabileceği anlamına gelir.</translation>
     </message>
@@ -12372,8 +13999,8 @@ Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için globa
         <translation>Windows Yerel Güvenlik Yetkilisine erişimi aç</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4017"/>
-        <location filename="Forms/OptionsWindow.ui" line="5798"/>
+        <location filename="Forms/OptionsWindow.ui" line="4090"/>
+        <location filename="Forms/OptionsWindow.ui" line="5871"/>
         <source>Network Firewall</source>
         <translation>Ağ Güvenlik Duvarı</translation>
     </message>
@@ -12403,77 +14030,77 @@ Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için globa
         <translation>Windows Kimlik Bilgileri Deposu açılsın (Kullanıcı modu)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4497"/>
+        <location filename="Forms/OptionsWindow.ui" line="4570"/>
         <source>Prevent change to network and firewall parameters (user mode)</source>
         <translation>Ağ ve güvenlik duvarı parametrelerinde değişiklik engellensin (Kullanıcı modu)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3820"/>
+        <location filename="Forms/OptionsWindow.ui" line="3893"/>
         <source>Prioritize rules based on their Specificity and Process Match Level</source>
         <translation>Özgüllüklerine ve İşlem Eşleştirme Düzeylerine göre kurallara öncelik verilsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3866"/>
+        <location filename="Forms/OptionsWindow.ui" line="3939"/>
         <source>Privacy Mode, block file and registry access to all locations except the generic system ones</source>
         <translation>Gizlilik Modu, genel sistem konumları dışındaki tüm konumlara yapılan dosya ve kayıt defteri erişimini engeller</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3846"/>
+        <location filename="Forms/OptionsWindow.ui" line="3919"/>
         <source>Access Mode</source>
         <translation>Erişim Modu</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3810"/>
+        <location filename="Forms/OptionsWindow.ui" line="3883"/>
         <source>When the Privacy Mode is enabled, sandboxed processes will be only able to read C:\Windows\*, C:\Program Files\*, and parts of the HKLM registry, all other locations will need explicit access to be readable and/or writable. In this mode, Rule Specificity is always enabled.</source>
         <translation>Gizlilik Modu etkinleştirildiğinde, korumalı alan işlemleri yalnızca C:\Windows\*, C:\Program Files\* ve HKLM kayıt defterinin bölümlerini okuyabilir, diğer tüm konumların okunabilir ve/veya yazılabilir olması için açık erişime ihtiyacı olacaktır. Bu modda, Kural Özgüllüğü her zaman etkindir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3879"/>
+        <location filename="Forms/OptionsWindow.ui" line="3952"/>
         <source>Rule Policies</source>
         <translation>Kural İlkeleri</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3796"/>
+        <location filename="Forms/OptionsWindow.ui" line="3869"/>
         <source>Apply File and Key Open directives only to binaries located outside the sandbox.</source>
         <translation>Dosya ve Anahtar Açma yönergelerini yalnızca korumalı alanın dışında bulunan ikili dosyalara uygulansın.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2544"/>
+        <location filename="Forms/OptionsWindow.ui" line="2617"/>
         <source>Start the sandboxed RpcSs as a SYSTEM process (not recommended)</source>
         <translation>Korumalı alandaki RpcSs&apos;i bir SİSTEM işlemi olarak başlat (Önerilmez)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2551"/>
+        <location filename="Forms/OptionsWindow.ui" line="2624"/>
         <source>Allow only privileged processes to access the Service Control Manager</source>
         <translation>Yalnızca ayrıcalıklı işlemlerin Hizmet Kontrol Yöneticisine erişmesine izin verilsin</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2477"/>
+        <location filename="Forms/OptionsWindow.ui" line="2550"/>
         <source>Drop critical privileges from processes running with a SYSTEM token</source>
         <translation>Bir SİSTEM belirteci ile çalışan işlemlerin kritik ayrıcalıkları düşürülsün</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2447"/>
+        <location filename="Forms/OptionsWindow.ui" line="2520"/>
         <source>(Security Critical)</source>
         <translation>(Güvenlik Açısından Kritik)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1917"/>
+        <location filename="Forms/OptionsWindow.ui" line="1954"/>
         <source>Security Isolation through the usage of a heavily restricted process token is Sandboxie&apos;s primary means of enforcing sandbox restrictions, when this is disabled the box is operated in the application compartment mode, i.e. it&apos;s no longer providing reliable security, just simple application compartmentalization.</source>
         <translation>Güvenlik Yalıtımı, Sandboxie&apos;nin çok kısıtlı işlem belirteci kullanımı yoluyla korumalı alan kısıtlamalarını uygulamasının birincil yoludur. Bu devre dışı bırakılırsa, alan, uygulama bölmesi modunda çalıştırılır, yani artık sağlıklı bir güvenlik sağlayamaz ve yalnızca basit uygulama bölümlemesi sağlar.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1910"/>
+        <location filename="Forms/OptionsWindow.ui" line="2003"/>
         <source>Security Isolation &amp; Filtering</source>
         <translation>Güvenlik Yalıtımı &amp; Filtreleme</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1927"/>
+        <location filename="Forms/OptionsWindow.ui" line="2049"/>
         <source>Disable Security Filtering (not recommended)</source>
         <translation>Güvenlik Filtreleme devre dışı bırakılsın (Önerilmez)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="1941"/>
+        <location filename="Forms/OptionsWindow.ui" line="2023"/>
         <source>Security Filtering used by Sandboxie to enforce filesystem and registry access restrictions, as well as to restrict process access.</source>
         <translation>Güvenlik Filtreme, Sandboxie tarafından dosya sistemi ve kayıt defteri erişim kısıtlamalarını yürütmek ve aynı zamanda işlem erişimini kısıtlamak için kullanılır.</translation>
     </message>
@@ -12488,68 +14115,68 @@ Lütfen bu değerlerin kullanıcıya özel olduğunu ve tüm alanlar için globa
         <translation>Bu korumalı alan her zaman sistem tepsisi listesinde gösterilsin (Sabitlenmiş)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="3886"/>
+        <location filename="Forms/OptionsWindow.ui" line="3959"/>
         <source>The rule specificity is a measure to how well a given rule matches a particular path, simply put the specificity is the length of characters from the begin of the path up to and including the last matching non-wildcard substring. A rule which matches only file types like &quot;*.tmp&quot; would have the highest specificity as it would always match the entire file path.
 The process match level has a higher priority than the specificity and describes how a rule applies to a given process. Rules applying by process name or group have the strongest match level, followed by the match by negation (i.e. rules applying to all processes but the given one), while the lowest match levels have global matches, i.e. rules that apply to any process.</source>
         <translation>Kural özgüllüğü, belirli bir kuralın belirli bir yolla ne kadar iyi eşleştiğinin bir ölçüsüdür. Basitçe söylemek gerekirse, özgüllük son eşleşen özel karakter olmayan alt dize dahil yolun başından sonuna kadar olan karakterlerin uzunluğudur. Yalnızca &quot;*.tmp&quot; gibi dosya türleriyle eşleşen bir kural, her zaman tüm dosya yolu ile eşleşeceği için en yüksek özgüllüğe sahip olacaktır.
 İşlem eşleştirme düzeyi, özgüllükten daha yüksek bir önceliğe sahiptir ve bir kuralın belirli bir işleme nasıl uygulanacağını tanımlar. İşlem adına veya grubuna göre uygulanan kurallar en güçlü eşleştirme düzeyine sahiptir. Ardından olumsuzlama ile eşleştirme gelir, yani belirtilen işlem dışındaki tüm işlemlere uygulanan kurallara aittir; en düşük eşleştirme düzeyleri ise genel eşleştirmelere, yani herhangi bir işleme uygulanan kurallara aittir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="4888"/>
+        <location filename="Forms/OptionsWindow.ui" line="4961"/>
         <source>Disable the use of RpcMgmtSetComTimeout by default (this may resolve compatibility issues)</source>
         <translation>RpcMgmtSetComTimeout varsayılan olarak devre dışı bırakılsın (Uyumluluk sorunlarını çözebilir)</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5143"/>
+        <location filename="Forms/OptionsWindow.ui" line="5216"/>
         <source>Triggers</source>
         <translation>Tetikleyiciler</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5255"/>
+        <location filename="Forms/OptionsWindow.ui" line="5328"/>
         <source>Event</source>
         <translation>Olay</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5205"/>
-        <location filename="Forms/OptionsWindow.ui" line="5346"/>
-        <location filename="Forms/OptionsWindow.ui" line="5391"/>
-        <location filename="Forms/OptionsWindow.ui" line="5410"/>
+        <location filename="Forms/OptionsWindow.ui" line="5278"/>
+        <location filename="Forms/OptionsWindow.ui" line="5419"/>
+        <location filename="Forms/OptionsWindow.ui" line="5464"/>
+        <location filename="Forms/OptionsWindow.ui" line="5483"/>
         <source>Run Command</source>
         <translation>Komut Gir</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5372"/>
+        <location filename="Forms/OptionsWindow.ui" line="5445"/>
         <source>Start Service</source>
         <translation>Hizmeti Gir</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5318"/>
+        <location filename="Forms/OptionsWindow.ui" line="5391"/>
         <source>These events are executed each time a box is started</source>
         <translation>Bu olaylar, bir alan her başlatıldığında yürütülür</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5321"/>
+        <location filename="Forms/OptionsWindow.ui" line="5394"/>
         <source>On Box Start</source>
         <translation>Alan Başlangıcında</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5180"/>
-        <location filename="Forms/OptionsWindow.ui" line="5238"/>
+        <location filename="Forms/OptionsWindow.ui" line="5253"/>
+        <location filename="Forms/OptionsWindow.ui" line="5311"/>
         <source>These commands are run UNBOXED just before the box content is deleted</source>
         <translation>Bu komutlar alan içeriği silinmeden hemen önce ALAN DIŞINDAN çalıştırılır</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5212"/>
+        <location filename="Forms/OptionsWindow.ui" line="5285"/>
         <source>These commands are executed only when a box is initialized. To make them run again, the box content must be deleted.</source>
         <translation>Bu komutlar yalnızca bir alan ilk kullanıma hazırlandığında yürütülür. Tekrar çalışması için alan içeriğinin silinmesi gerekir.</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5215"/>
+        <location filename="Forms/OptionsWindow.ui" line="5288"/>
         <source>On Box Init</source>
         <translation>Alan İlk Kullanımında</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="5286"/>
+        <location filename="Forms/OptionsWindow.ui" line="5359"/>
         <source>Here you can specify actions to be executed automatically on various box events.</source>
         <translation>Çeşitli alan olaylarında otomatik olarak yürütülecek eylemleri buradan belirleyebilirsiniz.</translation>
     </message>
@@ -12564,7 +14191,7 @@ The process match level has a higher priority than the specificity and describes
         <translation>Bir işlem erişimi reddedildiğinde 2111 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/OptionsWindow.ui" line="2324"/>
+        <location filename="Forms/OptionsWindow.ui" line="2424"/>
         <source>Allow use of nested job objects (works on Windows 8 and later)</source>
         <translation>İç içe iş nesnelerinin kullanımına izin verilsin (Windows 8 ve sonraki sürümlerde çalışır)</translation>
     </message>
@@ -12588,7 +14215,7 @@ The process match level has a higher priority than the specificity and describes
 <context>
     <name>QObject</name>
     <message>
-        <location filename="Views/SbieView.cpp" line="2186"/>
+        <location filename="Views/SbieView.cpp" line="2498"/>
         <source>Drive %1</source>
         <translation>Sürücü %1</translation>
     </message>
@@ -12598,134 +14225,139 @@ The process match level has a higher priority than the specificity and describes
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="89"/>
-        <location filename="Windows/SettingsWindow.cpp" line="91"/>
+        <location filename="Windows/SettingsWindow.cpp" line="96"/>
+        <location filename="Windows/SettingsWindow.cpp" line="98"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="89"/>
+        <location filename="Windows/SettingsWindow.cpp" line="96"/>
         <source>default</source>
         <translation>varsayılan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="91"/>
+        <location filename="Windows/SettingsWindow.cpp" line="98"/>
         <source>fallback</source>
         <translation>son çare</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="67"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="80"/>
         <source>Claude Desktop</source>
         <translation>Claude Desktop</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="79"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="92"/>
         <source>Claude Code</source>
         <translation>Claude Code</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="82"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="95"/>
         <source>Claude Code manages its own configuration; run this command instead.</source>
         <translation>Claude Code kendi yapılandırmasını yönetir; bunun yerine bu komutu çalıştırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="91"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="104"/>
         <source>Visual Studio Code</source>
         <translation>Visual Studio Code</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="93"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="106"/>
         <source>Add it per workspace or to your user settings - we do not write into a workspace, because that file lives in your repository.</source>
         <translation>Bunu çalışma alanı başına veya kullanıcı ayarlarınıza ekleyin - bu dosya deponuzda bulunduğu için çalışma alanına yazmıyoruz.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="101"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="114"/>
         <source>Another client</source>
         <translation>Başka bir istemci</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="103"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="116"/>
         <source>Most clients take a command to run. Use the path or the snippet below.</source>
         <translation>Çoğu istemci çalıştırılacak bir komut alır. Aşağıdaki yolu veya kod parçasını kullanın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="120"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="133"/>
         <source>%1 could not be opened for reading.</source>
         <translation>%1 okumak için açılamadı.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="137"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="150"/>
         <source>%1 is not valid JSON (%2), so it was left untouched. Add the configuration by hand instead.</source>
         <translation>%1 geçerli JSON değil (%2), bu yüzden değiştirilmedi. Bunun yerine yapılandırmayı elle ekleyin.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="169"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="182"/>
         <source>This client has to be configured by hand.</source>
         <translation>Bu istemcinin elle yapılandırılması gerekiyor.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="173"/>
-        <location filename="Mcp/McpClientSetup.cpp" line="247"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="186"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="260"/>
         <source>SbieMcp.exe was not found next to SandMan.</source>
         <translation>SbieMcp.exe, SandMan&apos;in yanında bulunamadı.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="187"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="200"/>
         <source>%1 could not be backed up, so it was left untouched.</source>
         <translation>%1 yedeklenemediği için değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="193"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="206"/>
         <source>%1 could not be created.</source>
         <translation>%1 oluşturulamadı.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="210"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="223"/>
         <source>%1 could not be written.</source>
         <translation>%1 yazılamadı.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="218"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="231"/>
         <source>%1 could not be replaced; the new configuration is in %2.</source>
         <translation>%1 değiştirilemedi; yeni yapılandırma %2 konumunda.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="252"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="265"/>
         <source>This folder could not be created:
 %1</source>
         <translation>Bu klasör oluşturulamadı:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="264"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="277"/>
         <source>This file could not be read:
 %1</source>
         <translation>Bu dosya okunamadı:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="275"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="288"/>
         <source>This file is not the JSON this expects, so it was left alone:
 %1</source>
         <translation>Bu dosya beklenen JSON biçiminde olmadığı için değiştirilmedi:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="293"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="306"/>
         <source>This file could not be written:
 %1</source>
         <translation>Bu dosya yazılamadı:
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="307"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="320"/>
         <source>Claude Code was not found. Install it, or open a terminal yourself and run the command shown above.</source>
         <translation>Claude Code bulunamadı. Yükleyin veya bir terminal açıp yukarıda gösterilen komutu kendiniz çalıştırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpClientSetup.cpp" line="342"/>
+        <location filename="Mcp/McpClientSetup.cpp" line="356"/>
         <source>Claude Code could not be started (error %1).</source>
         <translation>Claude Code başlatılamadı (hata %1).</translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpClientSetup.cpp" line="390"/>
+        <source>No terminal program was found to start Claude Code in. Open a terminal yourself, go to %1 and run: claude</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="Mcp/McpDocs.cpp" line="151"/>
@@ -13016,7 +14648,7 @@ The settings in effect are the sandbox&apos;s CURRENT ones. A change staged with
         <location filename="Mcp/McpOperate.cpp" line="911"/>
         <location filename="Mcp/McpReport.cpp" line="468"/>
         <location filename="Mcp/McpReport.cpp" line="619"/>
-        <location filename="Mcp/McpTools.cpp" line="1257"/>
+        <location filename="Mcp/McpTools.cpp" line="1262"/>
         <source>No sandbox called &apos;%1&apos;.</source>
         <translation>&apos;%1&apos; adında bir korumalı alan yok.</translation>
     </message>
@@ -13299,9 +14931,9 @@ Bu programlardaki kaydedilmemiş çalışmalar kaybolacak.</translation>
     </message>
     <message>
         <location filename="Mcp/McpOperate.cpp" line="836"/>
-        <location filename="Mcp/McpTools.cpp" line="607"/>
-        <location filename="Mcp/McpTools.cpp" line="843"/>
-        <location filename="Mcp/McpTools.cpp" line="906"/>
+        <location filename="Mcp/McpTools.cpp" line="612"/>
+        <location filename="Mcp/McpTools.cpp" line="848"/>
+        <location filename="Mcp/McpTools.cpp" line="911"/>
         <source>The &apos;box&apos; argument is required.</source>
         <translation>&apos;box&apos; bağımsız değişkeni gereklidir.</translation>
     </message>
@@ -13452,7 +15084,7 @@ Yönetici olarak değil, korumalı alanda ve normal ayrıcalıklarınızla çal�
     <message>
         <location filename="Mcp/McpOperate.cpp" line="1007"/>
         <location filename="Mcp/McpReport.cpp" line="685"/>
-        <location filename="Mcp/McpTools.cpp" line="1358"/>
+        <location filename="Mcp/McpTools.cpp" line="1363"/>
         <source>Tool &apos;%1&apos; is not implemented.</source>
         <translation>&apos;%1&apos; aracı uygulanmamış.</translation>
     </message>
@@ -13821,17 +15453,17 @@ Formu açmak hiçbir şey göndermez - sitedeki düğmeye yine de basmanız gere
         <translation>Sandboxie çalışmıyor.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="704"/>
+        <location filename="Mcp/McpServer.cpp" line="722"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
         <translation>Sandboxie-Plus&apos;ta gösterilen altı haneli kod. İlk çağrıda bunu atlayın; Sandboxie-Plus bir kod gösterir. Ardından kullanıcıdan bu kodu size okumasını isteyin.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="719"/>
+        <location filename="Mcp/McpServer.cpp" line="737"/>
         <source>Connect to Sandboxie-Plus</source>
         <translation>Sandboxie-Plus&apos;a bağlanın</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="720"/>
+        <location filename="Mcp/McpServer.cpp" line="738"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
@@ -14106,27 +15738,42 @@ No active supporter certificate. Settings whose Requirements name one will not t
 Etkin destekçi sertifikası yok. Requirements alanında böyle bir sertifika belirtilen ayarlar burada etkili olmaz - önermeden önce config_validate ile denetleyin.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="531"/>
+        <location filename="Mcp/McpTools.cpp" line="532"/>
         <source>isolated desktops</source>
         <translation>yalıtılmış masaüstleri</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="532"/>
+        <location filename="Mcp/McpTools.cpp" line="533"/>
         <source>advanced network features</source>
         <translation>gelişmiş ağ özellikleri</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="533"/>
+        <location filename="Mcp/McpTools.cpp" line="534"/>
         <source>box encryption and protection</source>
         <translation>alan şifreleme ve koruma</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="534"/>
+        <location filename="Mcp/McpTools.cpp" line="535"/>
         <source>enhanced security box types</source>
         <translation>gelişmiş güvenlikli alan türleri</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="536"/>
+        <location filename="Mcp/McpTools.cpp" line="538"/>
+        <source>isolated boxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpTools.cpp" line="538"/>
+        <source>a network of a box&apos;s own (firewall, filter on names, proxy, forwarded ports)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpTools.cpp" line="538"/>
+        <source>snapshots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Mcp/McpTools.cpp" line="541"/>
         <source>
 
 Supporter certificate: active</source>
@@ -14135,32 +15782,32 @@ Supporter certificate: active</source>
 Destekçi sertifikası: etkin</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="538"/>
+        <location filename="Mcp/McpTools.cpp" line="543"/>
         <source> but expired%1</source>
         <translation> ancak süresi dolmuş%1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="539"/>
+        <location filename="Mcp/McpTools.cpp" line="544"/>
         <source>, inside the renewal grace period</source>
         <translation>, yenileme için tanınan ek süre içinde</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="541"/>
+        <location filename="Mcp/McpTools.cpp" line="546"/>
         <source>, and no longer valid for this build</source>
         <translation>, ve artık bu derleme için geçerli değil</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="543"/>
+        <location filename="Mcp/McpTools.cpp" line="548"/>
         <source>. No optional features unlocked.</source>
         <translation>. İsteğe bağlı hiçbir özelliğin kilidi açılmadı.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="544"/>
+        <location filename="Mcp/McpTools.cpp" line="549"/>
         <source>. Unlocked: %1.</source>
         <translation>. Kilidi açılanlar: %1.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="595"/>
+        <location filename="Mcp/McpTools.cpp" line="600"/>
         <source>
 (%1 of %2 sandboxes listed; the rest were omitted)
 </source>
@@ -14169,17 +15816,17 @@ Destekçi sertifikası: etkin</translation>
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="598"/>
+        <location filename="Mcp/McpTools.cpp" line="603"/>
         <source>No sandboxes are configured.</source>
         <translation>Yapılandırılmış korumalı alan yok.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="611"/>
+        <location filename="Mcp/McpTools.cpp" line="616"/>
         <source>No sandbox called &apos;%1&apos;. Either its name or its alias works; call box_list for both.</source>
         <translation>&apos;%1&apos; adlı korumalı alan yok. Adı da takma adı da kullanılabilir; her ikisi için box_list aracını çağırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="642"/>
+        <location filename="Mcp/McpTools.cpp" line="647"/>
         <source>
 (%1 of %2 settings listed; the rest were omitted)
 </source>
@@ -14188,53 +15835,53 @@ Destekçi sertifikası: etkin</translation>
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="645"/>
+        <location filename="Mcp/McpTools.cpp" line="650"/>
         <source>Sandbox &apos;%1&apos; has no settings of its own; it runs on templates and global defaults.</source>
         <translation>&apos;%1&apos; korumalı alanının kendine ait ayarları yok; şablonlar ve genel varsayılanlarla çalışır.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="652"/>
+        <location filename="Mcp/McpTools.cpp" line="657"/>
         <source>The offline documentation pack is not installed, so documentation lookups are unavailable on this machine. The settings themselves can still be inspected with box_get_config, and the online documentation is at https://sandboxie-plus.com/docs/</source>
         <translation>Çevrimdışı belge paketi kurulu değil, bu yüzden bu makinede belge sorguları kullanılamıyor. Ayarlar yine de box_get_config ile incelenebilir ve çevrimiçi belgeler https://sandboxie-plus.com/docs/ adresindedir</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="665"/>
+        <location filename="Mcp/McpTools.cpp" line="670"/>
         <source>The &apos;query&apos; argument is required.</source>
         <translation>&apos;query&apos; bağımsız değişkeni gereklidir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="677"/>
+        <location filename="Mcp/McpTools.cpp" line="682"/>
         <source>   [reference page for %1]</source>
         <translation>   [%1 için başvuru sayfası]</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="681"/>
+        <location filename="Mcp/McpTools.cpp" line="686"/>
         <source>Nothing in the documentation matches &apos;%1&apos;. Note that only about two in five settings have a documentation page, so this is not evidence that a setting does not exist - check it with config_schema or box_get_config.</source>
         <translation>Belgelerde &apos;%1&apos; ile eşleşen bir şey yok. Yaklaşık beş ayardan yalnızca ikisinin bir belge sayfası olduğunu unutmayın; dolayısıyla bu, bir ayarın var olmadığına kanıt değildir - config_schema veya box_get_config ile denetleyin.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="699"/>
+        <location filename="Mcp/McpTools.cpp" line="704"/>
         <source>The &apos;path&apos; argument is required.</source>
         <translation>&apos;path&apos; bağımsız değişkeni gereklidir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="704"/>
+        <location filename="Mcp/McpTools.cpp" line="709"/>
         <source>%1. Use docs_search to find a valid page path.</source>
         <translation>%1. Geçerli bir sayfa yolu bulmak için docs_search kullanın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="719"/>
-        <location filename="Mcp/McpTools.cpp" line="771"/>
+        <location filename="Mcp/McpTools.cpp" line="724"/>
+        <location filename="Mcp/McpTools.cpp" line="776"/>
         <source>The &apos;setting&apos; argument is required.</source>
         <translation>&apos;setting&apos; bağımsız değişkeni gereklidir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="725"/>
+        <location filename="Mcp/McpTools.cpp" line="730"/>
         <source>%1 is documented on %2 (%3).</source>
         <translation>%1, %2 (%3) sayfasında belgelenmiştir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="730"/>
+        <location filename="Mcp/McpTools.cpp" line="735"/>
         <source>
 Also discussed on:
 </source>
@@ -14243,76 +15890,76 @@ Ayrıca şu sayfalarda ele alınır:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="736"/>
+        <location filename="Mcp/McpTools.cpp" line="741"/>
         <source>%1 has no page of its own, but is discussed on:
 </source>
         <translation>%1 için ayrı bir sayfa yok, ancak şu sayfalarda ele alınır:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="743"/>
+        <location filename="Mcp/McpTools.cpp" line="748"/>
         <source>&apos;%1&apos; has no documentation page. That does not mean it is not a real setting - most settings are undocumented. Verify it exists before telling the user it does not.</source>
         <translation>&apos;%1&apos; için bir belge sayfası yok. Bu, gerçek bir ayar olmadığı anlamına gelmez - ayarların çoğu belgelenmemiştir. Kullanıcıya var olmadığını söylemeden önce var olup olmadığını doğrulayın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="774"/>
+        <location filename="Mcp/McpTools.cpp" line="779"/>
         <source>The settings reference (SbieSettings.ini) could not be loaded, so settings cannot be verified on this installation.</source>
         <translation>Ayar başvurusu (SbieSettings.ini) yüklenemedi, bu yüzden bu kurulumda ayarlar doğrulanamıyor.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="784"/>
+        <location filename="Mcp/McpTools.cpp" line="789"/>
         <source>&apos;%1&apos; is not a known Sandboxie setting. Note that the driver ignores unknown settings silently instead of reporting an error, so a typo here would look like the setting simply had no effect.</source>
         <translation>&apos;%1&apos; bilinen bir Sandboxie ayarı değil. Sürücünün bilinmeyen ayarları hata bildirmek yerine sessizce yok saydığını unutmayın; dolayısıyla buradaki bir yazım hatası, ayarın hiçbir etkisi yokmuş gibi görünür.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="813"/>
+        <location filename="Mcp/McpTools.cpp" line="818"/>
         <source>%1 is a known setting.</source>
         <translation>%1 bilinen bir ayardır.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="814"/>
+        <location filename="Mcp/McpTools.cpp" line="819"/>
         <source>
 Category: %1</source>
         <translation>
 Kategori: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="815"/>
+        <location filename="Mcp/McpTools.cpp" line="820"/>
         <source>
 Syntax: %1</source>
         <translation>
 Sözdizimi: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="816"/>
+        <location filename="Mcp/McpTools.cpp" line="821"/>
         <source>
 Requires: %1</source>
         <translation>
 Gereksinimler: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="817"/>
+        <location filename="Mcp/McpTools.cpp" line="822"/>
         <source>
 Added in: %1</source>
         <translation>
 Eklendiği sürüm: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="818"/>
+        <location filename="Mcp/McpTools.cpp" line="823"/>
         <source>
 Removed in: %1</source>
         <translation>
 Kaldırıldığı sürüm: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="819"/>
+        <location filename="Mcp/McpTools.cpp" line="824"/>
         <source>
 Superseded by: %1</source>
         <translation>
 Yerini alan: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="820"/>
+        <location filename="Mcp/McpTools.cpp" line="825"/>
         <source>
 
 %1</source>
@@ -14321,7 +15968,7 @@ Yerini alan: %1</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="822"/>
+        <location filename="Mcp/McpTools.cpp" line="827"/>
         <source>
 
 Documentation: %1 (read it with docs_get)</source>
@@ -14330,7 +15977,7 @@ Documentation: %1 (read it with docs_get)</source>
 Belgeler: %1 (docs_get ile okuyun)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="824"/>
+        <location filename="Mcp/McpTools.cpp" line="829"/>
         <source>
 
 This setting has no documentation page; most do not.</source>
@@ -14339,40 +15986,40 @@ This setting has no documentation page; most do not.</source>
 Bu ayarın belge sayfası yok; çoğunun yoktur.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="847"/>
-        <location filename="Mcp/McpTools.cpp" line="910"/>
-        <location filename="Mcp/McpTools.cpp" line="987"/>
-        <location filename="Mcp/McpTools.cpp" line="1087"/>
+        <location filename="Mcp/McpTools.cpp" line="852"/>
+        <location filename="Mcp/McpTools.cpp" line="915"/>
+        <location filename="Mcp/McpTools.cpp" line="992"/>
+        <location filename="Mcp/McpTools.cpp" line="1092"/>
         <source>No sandbox called &apos;%1&apos;. Call box_list for names and aliases.</source>
         <translation>&apos;%1&apos; adlı korumalı alan yok. Adlar ve takma adlar için box_list aracını çağırın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="885"/>
+        <location filename="Mcp/McpTools.cpp" line="890"/>
         <source>Nothing is running in &apos;%1&apos; right now. If a program was expected, it started and exited - look at box_diagnostics and trace_query rather than at the process list.</source>
         <translation>Şu anda &apos;%1&apos; içinde hiçbir şey çalışmıyor. Bir programın çalışması bekleniyorsa başlamış ve kapanmıştır - işlem listesi yerine box_diagnostics ve trace_query araçlarına bakın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="889"/>
+        <location filename="Mcp/McpTools.cpp" line="894"/>
         <source>Nothing is running in &apos;%1&apos; right now. If a program was expected, it started and exited - look at log_query and trace_query rather than at the process list.</source>
         <translation>Şu anda &apos;%1&apos; içinde hiçbir şey çalışmıyor. Bir programın çalışması bekleniyorsa başlamış ve kapanmıştır - işlem listesi yerine log_query ve trace_query araçlarına bakın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="914"/>
+        <location filename="Mcp/McpTools.cpp" line="919"/>
         <source>Diagnostics are not available for &apos;%1&apos;.</source>
         <translation>&apos;%1&apos; için tanılama kullanılamıyor.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="954"/>
+        <location filename="Mcp/McpTools.cpp" line="959"/>
         <source>No diagnostic events have been recorded for &apos;%1&apos;. That is the normal state for a healthy sandbox, and it is not evidence that nothing went wrong - events are only recorded for the kinds of problem Sandboxie detects itself.</source>
         <translation>&apos;%1&apos; için tanılama olayı kaydedilmemiş. Bu, sağlıklı bir korumalı alan için normal durumdur ve hiçbir şeyin ters gitmediğinin kanıtı değildir - olaylar yalnızca Sandboxie&apos;nin kendisinin algıladığı sorun türleri için kaydedilir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="970"/>
+        <location filename="Mcp/McpTools.cpp" line="975"/>
         <source>Resource tracing is turned off, so there is no trace to search. Ask the user to enable it in SandMan and then reproduce the problem - the trace only records what happens while it is on. Do not draw conclusions from the absence of trace data.</source>
         <translation>Kaynak izleme kapalı olduğundan aranacak bir iz yok. Kullanıcıdan SandMan&apos;de bunu etkinleştirmesini ve ardından sorunu yeniden oluşturmasını isteyin - iz yalnızca açıkken olanları kaydeder. İz verilerinin yokluğundan sonuç çıkarmayın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1052"/>
+        <location filename="Mcp/McpTools.cpp" line="1057"/>
         <source>
 (%1 of %2 matching rows; call again with offset=%3 for the next page)
 </source>
@@ -14381,22 +16028,22 @@ Bu ayarın belge sayfası yok; çoğunun yoktur.</translation>
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1056"/>
+        <location filename="Mcp/McpTools.cpp" line="1061"/>
         <source>No trace rows match. The trace holds %1 entries in total - if that is 0, tracing has only just been enabled and the problem still has to be reproduced before there is anything to see.</source>
         <translation>Eşleşen iz satırı yok. İzde toplam %1 girdi var - bu sayı 0 ise izleme yeni etkinleştirilmiştir ve görülecek bir şey olması için sorunun yeniden oluşturulması gerekir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1075"/>
+        <location filename="Mcp/McpTools.cpp" line="1080"/>
         <source>The message log is not available.</source>
         <translation>İleti günlüğü kullanılamıyor.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1152"/>
+        <location filename="Mcp/McpTools.cpp" line="1157"/>
         <source>Nothing in the log matches. It holds %1 entries in total.</source>
         <translation>Günlükte eşleşen bir şey yok. Toplam %1 girdi içeriyor.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1155"/>
+        <location filename="Mcp/McpTools.cpp" line="1160"/>
         <source>
 (newest %1 of %2 matching entries)
 </source>
@@ -14405,39 +16052,39 @@ Bu ayarın belge sayfası yok; çoğunun yoktur.</translation>
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1167"/>
+        <location filename="Mcp/McpTools.cpp" line="1172"/>
         <source>There is no troubleshooting knowledge base on this installation, so nothing could be consulted. This is not the same as finding no match: treat it as the lookup being unavailable, and fall back to the documentation and the trace.</source>
         <translation>Bu kurulumda sorun giderme bilgi tabanı bulunmadığından hiçbir kaynağa başvurulamadı. Bu, eşleşme bulamamakla aynı şey değildir: sorgunun kullanılamaması olarak değerlendirin ve belgelere ve ize başvurun.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1180"/>
+        <location filename="Mcp/McpTools.cpp" line="1185"/>
         <source>&apos;query&apos; is required.</source>
         <translation>&apos;query&apos; gereklidir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1186"/>
+        <location filename="Mcp/McpTools.cpp" line="1191"/>
         <source>Nothing in the knowledge base matches &quot;%1&quot;. It holds %2 entries, so this is a real absence rather than an empty database - the problem may simply not be a known one.</source>
         <translation>Bilgi tabanında &quot;%1&quot; ile eşleşen bir şey yok. %2 girdi içeriyor, dolayısıyla bu, boş bir veritabanından değil gerçek bir yokluktan kaynaklanıyor - sorun bilinen bir sorun olmayabilir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1213"/>
+        <location filename="Mcp/McpTools.cpp" line="1218"/>
         <source>&apos;id&apos; is required.</source>
         <translation>&apos;id&apos; gereklidir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1217"/>
+        <location filename="Mcp/McpTools.cpp" line="1222"/>
         <source>There is no knowledge-base entry called &apos;%1&apos;. Use kb_search to find one.</source>
         <translation>&apos;%1&apos; adlı bir bilgi tabanı girdisi yok. Bulmak için kb_search kullanın.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1221"/>
+        <location filename="Mcp/McpTools.cpp" line="1226"/>
         <source>%1 - %2
 </source>
         <translation>%1 - %2
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1224"/>
+        <location filename="Mcp/McpTools.cpp" line="1229"/>
         <source>
 Why it happens:
   %1
@@ -14448,7 +16095,7 @@ Neden olur:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1228"/>
+        <location filename="Mcp/McpTools.cpp" line="1233"/>
         <source>
 The fix:
 </source>
@@ -14457,7 +16104,7 @@ Düzeltme:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1233"/>
+        <location filename="Mcp/McpTools.cpp" line="1238"/>
         <source>
 A troubleshooting script also applies this: %1
 </source>
@@ -14466,7 +16113,7 @@ Bir sorun giderme betiği de bunu uygular: %1
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1237"/>
+        <location filename="Mcp/McpTools.cpp" line="1242"/>
         <source>
 What it costs:
   %1
@@ -14477,7 +16124,7 @@ Bedeli:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1239"/>
+        <location filename="Mcp/McpTools.cpp" line="1244"/>
         <source>
 How to confirm it worked:
   %1
@@ -14488,7 +16135,7 @@ How to confirm it worked:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1241"/>
+        <location filename="Mcp/McpTools.cpp" line="1246"/>
         <source>
 %1
 </source>
@@ -14497,12 +16144,12 @@ How to confirm it worked:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1288"/>
+        <location filename="Mcp/McpTools.cpp" line="1293"/>
         <source>Nothing in the knowledge base explains what %1 has logged. %2 entries were checked against %3 message code(s) and %4 blocked resource(s). Either the problem is not a known one, or nothing has been logged yet - if you have not reproduced the fault since Sandboxie-Plus started, there may be nothing to match against.</source>
         <translation>Bilgi tabanında %1 tarafından günlüğe kaydedilenleri açıklayan bir şey yok. %2 girdi, %3 ileti kodu ve %4 engellenen kaynakla karşılaştırıldı. Ya sorun bilinen bir sorun değil ya da henüz hiçbir şey günlüğe kaydedilmedi - Sandboxie-Plus başladığından beri hatayı yeniden oluşturmadıysanız karşılaştırılacak hiçbir şey olmayabilir.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1295"/>
+        <location filename="Mcp/McpTools.cpp" line="1300"/>
         <source>Candidates for %1, best first. These explain some of what was logged; none of them is a verdict.
 
 </source>
@@ -14511,49 +16158,104 @@ How to confirm it worked:
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1299"/>
+        <location filename="Mcp/McpTools.cpp" line="1304"/>
         <source>%1  (score %2)
 </source>
         <translation>%1  (puan %2)
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1304"/>
+        <location filename="Mcp/McpTools.cpp" line="1309"/>
         <source>    matched: %1
 </source>
         <translation>    eşleşen: %1
 </translation>
     </message>
     <message>
-        <location filename="Mcp/McpTools.cpp" line="1335"/>
+        <location filename="Mcp/McpTools.cpp" line="1340"/>
         <source>Sandboxie is not running or SandMan is not connected to the driver.</source>
         <translation>Sandboxie çalışmıyor veya SandMan sürücüye bağlı değil.</translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/CredentialStore.cpp" line="137"/>
+        <source>no location for the key store was set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/Crypto.cpp" line="639"/>
+        <source>libsecret is not installed on this machine.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/Crypto.cpp" line="660"/>
+        <source>The libsecret on this machine is not the one this expects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/Crypto.cpp" line="703"/>
+        <source>The keyring did not answer. It is most likely waiting for a prompt that this session cannot show; saved connections still work and ask for the password each time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/Crypto.cpp" line="720"/>
+        <source>No keyring service is running, so there is nowhere to keep the key. Saved connections still work; they ask for the password each time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="225"/>
+        <source>No daemon answered as &quot;%1&quot; on this machine. (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="240"/>
+        <source>No transport key for this machine.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="247"/>
+        <source>This build has no TLS support.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="309"/>
+        <source>The machine did not accept this identity and key. (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="324"/>
+        <source>%1:%2 did not answer within %3 seconds. Either nothing is listening on that port, or a firewall is discarding the connection rather than refusing it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="331"/>
+        <source>Could not reach %1:%2: %3</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="SandMan.cpp" line="5804"/>
+        <location filename="SandMan.cpp" line="6659"/>
         <source>OK</source>
         <translation>TAMAM</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5805"/>
+        <location filename="SandMan.cpp" line="6660"/>
         <source>Apply</source>
         <translation>Uygula</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5806"/>
+        <location filename="SandMan.cpp" line="6661"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5807"/>
+        <location filename="SandMan.cpp" line="6662"/>
         <source>&amp;Yes</source>
         <translation>&amp;Evet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5808"/>
+        <location filename="SandMan.cpp" line="6663"/>
         <source>&amp;No</source>
         <translation>&amp;Hayır</translation>
     </message>
@@ -14727,24 +16429,24 @@ How to confirm it worked:
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1045"/>
         <location filename="Forms/SettingsWindow.ui" line="1875"/>
-        <location filename="Forms/SettingsWindow.ui" line="3065"/>
-        <location filename="Forms/SettingsWindow.ui" line="3278"/>
-        <location filename="Forms/SettingsWindow.ui" line="3448"/>
+        <location filename="Forms/SettingsWindow.ui" line="3186"/>
+        <location filename="Forms/SettingsWindow.ui" line="3399"/>
+        <location filename="Forms/SettingsWindow.ui" line="3569"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3070"/>
+        <location filename="Forms/SettingsWindow.ui" line="3191"/>
         <source>Path</source>
         <translation>Yol</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2811"/>
+        <location filename="Forms/SettingsWindow.ui" line="2932"/>
         <source>Change Password</source>
         <translation>Parolayı Değiştir</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2936"/>
+        <location filename="Forms/SettingsWindow.ui" line="3057"/>
         <source>Clear password when main window becomes hidden</source>
         <translation>Ana pencere gizlendiğinde parola temizlensin</translation>
     </message>
@@ -14754,7 +16456,7 @@ How to confirm it worked:
         <translation>SandboxiePlus Ayarları</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2838"/>
+        <location filename="Forms/SettingsWindow.ui" line="2959"/>
         <source>Password must be entered in order to make changes</source>
         <translation>Değişiklik yapmak için parola istensin</translation>
     </message>
@@ -14769,57 +16471,57 @@ How to confirm it worked:
         <translation>Koyu tema kullanılsın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3303"/>
+        <location filename="Forms/SettingsWindow.ui" line="3424"/>
         <source>Enable</source>
         <translation>Etkinleştir</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3043"/>
+        <location filename="Forms/SettingsWindow.ui" line="3164"/>
         <source>Add Folder</source>
         <translation>Klasör Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2818"/>
+        <location filename="Forms/SettingsWindow.ui" line="2939"/>
         <source>Only Administrator user accounts can make changes</source>
         <translation>Yalnızca Yönetici hesapları değişiklik yapabilsin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2969"/>
+        <location filename="Forms/SettingsWindow.ui" line="3090"/>
         <source>Config protection</source>
         <translation>Yapılandırma Koruması</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3050"/>
+        <location filename="Forms/SettingsWindow.ui" line="3171"/>
         <source>Add Program</source>
         <translation>Program Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3293"/>
+        <location filename="Forms/SettingsWindow.ui" line="3414"/>
         <source>Sandboxie has detected the following software applications in your system. Click OK to apply configuration settings, which will improve compatibility with these applications. These configuration settings will have effect in all existing sandboxes and in any new sandboxes.</source>
         <translation>Sandboxie, sisteminizde aşağıdaki yazılım uygulamalarını belirledi. Bu uygulamalarla uyumluluğu artıracak yapılandırma ayarlarını uygulamak için Tamam&apos;a tıklayın. Bu yapılandırmalar mevcut tüm korumalı alanlarda ve tüm yeni oluşturulacak alanlarda etkili olacaktır.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2943"/>
+        <location filename="Forms/SettingsWindow.ui" line="3064"/>
         <source>Watch Sandboxie.ini for changes</source>
         <translation>Değişiklikler için Sandboxie.ini dosyası izlensin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3333"/>
+        <location filename="Forms/SettingsWindow.ui" line="3454"/>
         <source>In the future, don&apos;t check software compatibility</source>
         <translation>Gelecekte, yazılım uyumluluğu denetlenmesin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3286"/>
+        <location filename="Forms/SettingsWindow.ui" line="3407"/>
         <source>Disable</source>
         <translation>Devre Dışı Bırak</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3019"/>
+        <location filename="Forms/SettingsWindow.ui" line="3140"/>
         <source>When any of the following programs is launched outside any sandbox, Sandboxie will issue message SBIE1301.</source>
         <translation>Aşağıdaki programlardan herhangi biri korumalı alanın dışında başlatıldığında, Sandboxie SBIE1301 mesajını yayınlayacaktır.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3029"/>
+        <location filename="Forms/SettingsWindow.ui" line="3150"/>
         <source>Remove Program</source>
         <translation>Programı Kaldır</translation>
     </message>
@@ -14829,17 +16531,17 @@ How to confirm it worked:
         <translation>Dosya gezgini bağlam menüsüne &apos;Korumalı Alanda Çalıştır&apos; seçeneği eklensin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3057"/>
+        <location filename="Forms/SettingsWindow.ui" line="3178"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>Bir program başlatılamadığında 1308 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2602"/>
+        <location filename="Forms/SettingsWindow.ui" line="2723"/>
         <source>Sandbox default</source>
         <translation>Korumalı Alan Varsayılanları</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2999"/>
+        <location filename="Forms/SettingsWindow.ui" line="3120"/>
         <source>Prevent the listed programs from starting on this system</source>
         <translation>Listelenen programların bu sistemde başlaması önlensin</translation>
     </message>
@@ -14849,22 +16551,22 @@ How to confirm it worked:
         <translation>Bu kullanıcı arayüzündeki bağlantılar korumalı alanda açılsın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2669"/>
+        <location filename="Forms/SettingsWindow.ui" line="2790"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;file system root&lt;/a&gt;: </source>
         <translation>Korumalı alan &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;dosya sistemi kökü&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2746"/>
+        <location filename="Forms/SettingsWindow.ui" line="2867"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc root&lt;/a&gt;: </source>
         <translation>Korumalı alan &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc kökü&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2547"/>
+        <location filename="Forms/SettingsWindow.ui" line="2668"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registry root&lt;/a&gt;: </source>
         <translation>Korumalı alan &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;kayıt kökü&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2685"/>
+        <location filename="Forms/SettingsWindow.ui" line="2806"/>
         <source>Portable root folder</source>
         <translation>Taşınabilir kök klasörü</translation>
     </message>
@@ -14884,7 +16586,7 @@ How to confirm it worked:
         <translation>Korumalı alanlar boşaltılırken kurtarma penceresi gösterilsin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2768"/>
+        <location filename="Forms/SettingsWindow.ui" line="2889"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -15096,22 +16798,22 @@ How to confirm it worked:
         <translation>Grafik Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2529"/>
+        <location filename="Forms/SettingsWindow.ui" line="2650"/>
         <source>Advanced Config</source>
         <translation>Gelişmiş Yapılandırma</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2739"/>
+        <location filename="Forms/SettingsWindow.ui" line="2860"/>
         <source>Sandboxing features</source>
         <translation>Korumalı Alan Özellikleri</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2981"/>
+        <location filename="Forms/SettingsWindow.ui" line="3102"/>
         <source>Program Control</source>
         <translation>Program Denetimi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2539"/>
+        <location filename="Forms/SettingsWindow.ui" line="2660"/>
         <source>Sandboxie Config</source>
         <translation>Sandboxie Yapılandırması</translation>
     </message>
@@ -15151,12 +16853,12 @@ How to confirm it worked:
         <translation>Simge sistem tepsisinde gösterilsin:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2712"/>
+        <location filename="Forms/SettingsWindow.ui" line="2833"/>
         <source>Use Windows Filtering Platform to restrict network access</source>
         <translation>Ağ erişimini kısıtlamak için Windows Filtreleme Platformu kullanılsın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2702"/>
+        <location filename="Forms/SettingsWindow.ui" line="2823"/>
         <source>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</source>
         <oldsource>Hook selected Win32k system calls to enable GPU acceleration (experimental)</oldsource>
         <translation>GPU hızlandırmayı etkinleştirmek için seçilmiş win32k sistem çağrıları kancalansın</translation>
@@ -15229,7 +16931,7 @@ How to confirm it worked:
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1150"/>
         <location filename="Forms/SettingsWindow.ui" line="1854"/>
-        <location filename="Forms/SettingsWindow.ui" line="3468"/>
+        <location filename="Forms/SettingsWindow.ui" line="3589"/>
         <source>Remove</source>
         <translation>Kaldır</translation>
     </message>
@@ -15254,12 +16956,12 @@ How to confirm it worked:
         <translation>Sandboxie&apos;yi sürekli güncellenen Windows ve web tarayıcıları ile uyumlu tutmak bitmeyen bir uğraştır. Geliştirme sürecine &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;doğrudan katkıda bulunarak&lt;/a&gt;, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;destekçi sertifikası satın alarak&lt;/a&gt;, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon&apos;da abone olarak&lt;/a&gt; veya &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal üzerinden bağış yaparak&lt;/a&gt; destek olabilirsiniz.&lt;br /&gt;Desteğiniz, Sandboxie&apos;nin geliştirilmesi ve bakımı için hayati önem taşımaktadır.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2649"/>
+        <location filename="Forms/SettingsWindow.ui" line="2770"/>
         <source>Activate Kernel Mode Object Filtering</source>
         <translation>Kernel modu nesne filtreleme etkinleştirilsin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2656"/>
+        <location filename="Forms/SettingsWindow.ui" line="2777"/>
         <source>Default sandbox:</source>
         <translation>Varsayılan korumalı alan:</translation>
     </message>
@@ -15582,23 +17284,23 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>Güncelleme Denetleme Aralığı</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2726"/>
+        <location filename="Forms/SettingsWindow.ui" line="2847"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Anonim kullanıcı yerine Sandboxie oturum açma belirteci kullanılsın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2563"/>
+        <location filename="Forms/SettingsWindow.ui" line="2684"/>
         <source>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token</source>
         <oldsource>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token (experimental)</oldsource>
         <translation>Korumalı alan belirtecine &quot;Sandboxie\All Sandboxes&quot; grubu eklensin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2692"/>
+        <location filename="Forms/SettingsWindow.ui" line="2813"/>
         <source>This feature protects the sandbox by restricting access, preventing other users from accessing the folder. Ensure the root folder path contains the %USER% macro so that each user gets a dedicated sandbox folder.</source>
         <translation>Bu özellik korumalı alan klasörüne erişimi kısıtlayarak diğer kullanıcıların bu klasöre erişimini önleyerek korumalı alanı korur. Her kullanıcının özel bir korumalı alan klasörü kullanması için kök klasör yolunun %USER% makrosunu içerdiğinden emin olun.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2695"/>
+        <location filename="Forms/SettingsWindow.ui" line="2816"/>
         <source>Restrict box root folder access to the the user whom created that sandbox</source>
         <translation>Korumalı alan kök klasörüne erişimi, o alanı oluşturan kullanıcıya sınırlansın</translation>
     </message>
@@ -15782,158 +17484,203 @@ Bir aracının okuduğu tanılama verileri, korumalı alandaki programlar taraf�
         <translation>Ana Pencere:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2788"/>
+        <location filename="Forms/SettingsWindow.ui" line="2525"/>
+        <source>Troubleshooting</source>
+        <translation type="unfinished">Sorun Giderme</translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2546"/>
+        <source>Record Diagnsotic Events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2566"/>
+        <source>Show Event Notification</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2573"/>
+        <source>Monitor diagnostic events for issues and offer known remediations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2576"/>
+        <source>Enable Automated Troubleshooting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2596"/>
+        <source>Submit with one click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2603"/>
+        <source>Diagnostic Report Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2610"/>
+        <source>Submit Reports Automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2623"/>
+        <source>Diagnostic Events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="2909"/>
         <source>Use Sandboxie&apos;s own enhanced UAC prompt (recommended)</source>
         <oldsource>Use Sandboxie&apos;s own enhanced UAC prompt (experimental)</oldsource>
         <translation>Sandboxie&apos;nin kendi gelişmiş UAC istemi kullanılsın (önerilir)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2798"/>
+        <location filename="Forms/SettingsWindow.ui" line="2919"/>
         <source>Sandboxie.ini</source>
         <translation>Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2831"/>
+        <location filename="Forms/SettingsWindow.ui" line="2952"/>
         <source>Add Portable Box</source>
         <translation>Taşınabilir Alan Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2861"/>
+        <location filename="Forms/SettingsWindow.ui" line="2982"/>
         <source>Remove Entry</source>
         <translation>Girişi Kaldır</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2869"/>
+        <location filename="Forms/SettingsWindow.ui" line="2990"/>
         <source>Import Path</source>
         <translation>İçe Aktarım Yolu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2956"/>
+        <location filename="Forms/SettingsWindow.ui" line="3077"/>
         <source>Sandbox Configuration</source>
         <translation>Korumalı Alan Yapılandırması</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2903"/>
+        <location filename="Forms/SettingsWindow.ui" line="3024"/>
         <source>Create Portable Box</source>
         <translation>Taşınabilir Alan Oluştur</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2845"/>
+        <location filename="Forms/SettingsWindow.ui" line="2966"/>
         <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Yapılandırma koruması yalnızca Sandboxie.ini yapılandırması için geçerlidir, taşınabilir alan yapılandırması aşağıdaki mekanizmalar tarafından korunmaz&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2804"/>
+        <location filename="Forms/SettingsWindow.ui" line="2925"/>
         <source>In the below list you can add paths to configuration inis of portable boxes</source>
         <translation>Aşağıdaki listeye taşınabilir alan yapılandırmaları için INI yolları ekleyebilirsiniz</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2929"/>
+        <location filename="Forms/SettingsWindow.ui" line="3050"/>
         <source>Add Portable Root</source>
         <translation>Taşınabilir Kök Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2991"/>
+        <location filename="Forms/SettingsWindow.ui" line="3112"/>
         <source>Program Alerts</source>
         <translation>Program Uyarıları</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3036"/>
+        <location filename="Forms/SettingsWindow.ui" line="3157"/>
         <source>Issue message 1301 when forced processes has been disabled</source>
         <translation>Zorunlu işlemler devre dışı bırakıldığında 1301 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3078"/>
+        <location filename="Forms/SettingsWindow.ui" line="3199"/>
         <source>Issue message 1321 when a process has been forced into a sandbox</source>
         <translation>Bir işlem korumalı alana zorlandığında 1321 mesajı yayınlansın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3088"/>
+        <location filename="Forms/SettingsWindow.ui" line="3209"/>
         <source>Force Process Options</source>
         <translation>Zorunlu İşlem Seçenekleri</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3116"/>
+        <location filename="Forms/SettingsWindow.ui" line="3237"/>
         <source>Force programs opening files from a sandbox to run in that sandbox.</source>
         <translation>Bir korumalı alan yolundan dosya açan programları o korumalı alanda çalışmaya zorlar.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3119"/>
+        <location filename="Forms/SettingsWindow.ui" line="3240"/>
         <source>Force programs opening boxed files into their sandbox</source>
         <translation>Programları korumalı alan yolunun ait olduğu alanda çalışmaya zorlansın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3126"/>
+        <location filename="Forms/SettingsWindow.ui" line="3247"/>
         <source>Force files with a Mark of The Web into a sandbox</source>
         <translation>Mark of The Web&apos;e sahip dosyalar bir korumalı alana zorlansın</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3146"/>
+        <location filename="Forms/SettingsWindow.ui" line="3267"/>
         <source>Sandbox for MoTW marked files</source>
         <translation>MoTW işaretli dosyalar için korumalı alan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3165"/>
+        <location filename="Forms/SettingsWindow.ui" line="3286"/>
         <source>USB Drive Sandboxing</source>
         <translation>USB Sürücü Korumalı Alanı</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3181"/>
+        <location filename="Forms/SettingsWindow.ui" line="3302"/>
         <source>Volume</source>
         <translation>Birim</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3186"/>
+        <location filename="Forms/SettingsWindow.ui" line="3307"/>
         <source>Information</source>
         <translation>Bilgi</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3194"/>
+        <location filename="Forms/SettingsWindow.ui" line="3315"/>
         <source>Sandbox for USB drives:</source>
         <translation>USB sürücüler için korumalı alan:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3210"/>
+        <location filename="Forms/SettingsWindow.ui" line="3331"/>
         <source>Automatically sandbox all attached USB drives</source>
         <translation>Bağlı tüm USB sürücülerini otomatik olarak korumalı alana al</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3237"/>
+        <location filename="Forms/SettingsWindow.ui" line="3358"/>
         <source>App Templates</source>
         <translation>Uygulama Şablonları</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3247"/>
+        <location filename="Forms/SettingsWindow.ui" line="3368"/>
         <source>App Compatibility</source>
         <translation>Uygulama Uyumluluğu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3267"/>
+        <location filename="Forms/SettingsWindow.ui" line="3388"/>
         <source>&lt;a href=&quot;sbie://templates&quot;&gt;update compatibility templates now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbi://templates&quot;&gt;uyumluluk şablonlarını şimdi güncelle&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3310"/>
+        <location filename="Forms/SettingsWindow.ui" line="3431"/>
         <source>Check software compatibility again.</source>
         <translation>Yazılım uyumluluğunu yeniden denetleyin.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3313"/>
+        <location filename="Forms/SettingsWindow.ui" line="3434"/>
         <source>Check</source>
         <translation>Denetle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3356"/>
+        <location filename="Forms/SettingsWindow.ui" line="3477"/>
         <source>Local Templates</source>
         <translation>Yerel Şablonlar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3424"/>
+        <location filename="Forms/SettingsWindow.ui" line="3545"/>
         <source>Add Template</source>
         <translation>Şablon Ekle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3508"/>
+        <location filename="Forms/SettingsWindow.ui" line="3629"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -15968,7 +17715,7 @@ Bir aracının okuduğu tanılama verileri, korumalı alandaki programlar taraf�
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3556"/>
+        <location filename="Forms/SettingsWindow.ui" line="3677"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -16013,32 +17760,32 @@ Bir aracının okuduğu tanılama verileri, korumalı alandaki programlar taraf�
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3579"/>
+        <location filename="Forms/SettingsWindow.ui" line="3700"/>
         <source>Complete</source>
         <translation>Tamamla</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3645"/>
+        <location filename="Forms/SettingsWindow.ui" line="3766"/>
         <source>Editor settings</source>
         <translation>Düzenleyici ayarları</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3648"/>
+        <location filename="Forms/SettingsWindow.ui" line="3769"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3526"/>
+        <location filename="Forms/SettingsWindow.ui" line="3647"/>
         <source>Tooltips</source>
         <translation>İpuçları</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3629"/>
+        <location filename="Forms/SettingsWindow.ui" line="3750"/>
         <source>Validate</source>
         <translation>Doğrula</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3392"/>
+        <location filename="Forms/SettingsWindow.ui" line="3513"/>
         <source>Text Filter</source>
         <translation>Metin Filtresi</translation>
     </message>
@@ -16048,22 +17795,22 @@ Bir aracının okuduğu tanılama verileri, korumalı alandaki programlar taraf�
         <translation>Deneme Sertifikası</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3402"/>
+        <location filename="Forms/SettingsWindow.ui" line="3523"/>
         <source>This list contains user created custom templates for sandbox options</source>
         <translation>Bu liste, korumalı alan seçenekleri için kullanıcı tarafından oluşturulan özel şablonları içerir</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3437"/>
+        <location filename="Forms/SettingsWindow.ui" line="3558"/>
         <source>Open Template</source>
         <translation>Şablonu Aç</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3495"/>
+        <location filename="Forms/SettingsWindow.ui" line="3616"/>
         <source>Edit ini Section</source>
         <translation>Ini Düzenleme Bölümü</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3612"/>
+        <location filename="Forms/SettingsWindow.ui" line="3733"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -16096,17 +17843,17 @@ Bir aracının okuduğu tanılama verileri, korumalı alandaki programlar taraf�
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3592"/>
+        <location filename="Forms/SettingsWindow.ui" line="3713"/>
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3546"/>
+        <location filename="Forms/SettingsWindow.ui" line="3667"/>
         <source>Edit ini</source>
         <translation>Ini Düzenle</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3539"/>
+        <location filename="Forms/SettingsWindow.ui" line="3660"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
@@ -16126,7 +17873,7 @@ Bir aracının okuduğu tanılama verileri, korumalı alandaki programlar taraf�
         <translation>Gelecekte, sertifika süresinin dolmasıyla ilgili bildirimde bulunma</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2877"/>
+        <location filename="Forms/SettingsWindow.ui" line="2998"/>
         <source>Only Administrator user accounts can use Pause Forcing Programs command</source>
         <translation>Yalnızca Yönetici hesapları Programları Zorlamayı Duraklat komutunu kullanabilsin</translation>
     </message>

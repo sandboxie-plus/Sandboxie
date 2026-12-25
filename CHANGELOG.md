@@ -8,6 +8,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.20.0 / 5.75.0] - 2027-??-??
 
 ### Added
+- added per-process `DropAdminRights` overrides in Sandbox Options > Advanced Options > Miscellaneous. The first exemption also exempts `start.exe` unless it already has a rule [#5637](https://github.com/sandboxie-plus/Sandboxie/pull/5637)
 - added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800) (thanks vrablikr-max)
 - added a compatibility rule to prevent migration of VMware virtual disk files when creating linked clones [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804) (thanks 0x391F)
 
@@ -22,8 +23,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
   - it has no known use in normal operation and widens the sandbox boundary; a box that needs it must set 'AllowCrossBoundaryHandleDuplication=y', and blocked attempts are logged as SBIE2340 (naming the program) so it can be allowed for a specific peer via OpenIpcPath=$:ProcessName.exe or AllowUnnamedSectionDuplication=y
 
 ### Fixed
+- fixed commands sent to SandMan during startup being lost before connection [#5808](https://github.com/sandboxie-plus/Sandboxie/pull/5808)
+- fixed add-on installation status, refresh and download error handling [#5596](https://github.com/sandboxie-plus/Sandboxie/pull/5596)
 - fixed incorrect SandMan security warnings for `StripSystemPrivileges` [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805) (thanks ilesssh)
 - fixed line numbers disappearing when returning to the global INI section editor
+- fixed SandMan opening windows on the wrong monitor after a display was disconnected, overwriting saved monitor preferences, and repositioning already visible windows
 - fixed SBIE log messages being randomly truncated when a log entry wrapped around the end of the driver's message ring buffer (API_GET_MESSAGE copied the payload with a non-wrap-aware memcpy)
 - fixed a possible out-of-bounds write and empty/garbage short-name copies when creating files in a sandbox whose root is on an SMB/network share: the short-name directory query result was used without verifying a record was actually returned (an SMB share can report success with no data) and without bounding the short-name length (thanks AcidGreg)
 - fixed a sandbox file copy being left locked (sharing violation for other processes until the owner exits) when file creation failed during post-processing: the copy handle is now released on every failure/exception path (thanks AcidGreg)
@@ -241,7 +245,6 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 - added Persian (Farsi) translations for SandMan, the Troubleshooting Wizard and the installer [#5633](https://github.com/sandboxie-plus/Sandboxie/pull/5633) (thanks imalyzer)
-- added `DropAdminRights` to the per-process options in Sandbox Options > Advanced Options > Miscellaneous, so selected programs (e.g. a trusted uninstaller) can be exempted from dropped admin rights without editing the ini by hand (`DropAdminRights=program.exe,n`); as a process can not regain admin rights dropped from its parent, `DropAdminRights=start.exe,n` is added automatically along with the first exemption
 
 ### Fixed
 - fixed corrupted SBIE message links in SandMan when URL-encoded characters were interpreted as message placeholders

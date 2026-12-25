@@ -247,8 +247,7 @@ private:
 
 	bool m_IniValidationEnabled = true;
 	bool m_AutoCompletionConsent;
-	QMap<QString, int> m_WindowMonitorRawSettings;
-	QMap<QString, int> m_WindowMonitorResolvedFallback;
+	QMap<QComboBox*, int> m_UnresolvedWindowMonitors;
 };
 
 QVariantMap GetRunEntry(const QString& sEntry);

@@ -385,6 +385,14 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 		CAddMonitorComboItem(pCombo, keepCurrentLabel, -1, true);
 		CAddMonitorComboItem(pCombo, activeMonitorLabel, -3);
 		CAddMonitorComboItem(pCombo, primaryMonitorLabel, 0);
+
+		// Activating the displayed fallback is also an explicit choice.
+		connect(pCombo, QOverload<int>::of(&QComboBox::activated), this, [this, pCombo](int) {
+			if (m_UnresolvedWindowMonitors.remove(pCombo)) {
+				CUpdateMonitorComboFallbackLabel(pCombo, -1, false);
+				OnOptChanged();
+			}
+		});
 	};
 
 	addWindowMonitorOptions(ui.cmbLaunchMonitor, false);
@@ -418,6 +426,9 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	for (int i = 0; i < screens.count(); i++) {
 		QScreen* screen = screens[i];
 		int displayId = CGetDisplayNumberForScreen(screen);
+		// Only use list indices when the entire desktop lacks display numbers.
+		if (displayId <= 0 && !windowsDisplayIds.isEmpty())
+			continue;
 
 		int displayLabelNumber = -1;
 		if (displayId > 0) {
@@ -1563,8 +1574,7 @@ void CSettingsWindow::LoadSettings()
 	ui.chkBoxOpsNotify->setChecked(theConf->GetBool("Options/AutoBoxOpsNotify", false));
 	ui.cmbOnClose->setCurrentIndex(ui.cmbOnClose->findData(theConf->GetString("Options/OnClose", "ToTray")));
 	ui.chkMinimize->setChecked(theConf->GetBool("Options/MinimizeToTray", false));
-	m_WindowMonitorRawSettings.clear();
-	m_WindowMonitorResolvedFallback.clear();
+	m_UnresolvedWindowMonitors.clear();
 
 	int mainMonitorSetting = theConf->GetInt("Options/WindowTargetMonitor", -1);
 	int nonMainMonitorSetting = theConf->GetInt("Options/NonMainWindowTargetMonitor", -1);
@@ -1577,15 +1587,9 @@ void CSettingsWindow::LoadSettings()
 	int mainFallbackSetting = (fallbackSetting == 0 || fallbackSetting == -3) ? fallbackSetting : -1;
 	int nonMainFallbackSetting = fallbackSetting == -4 ? -1 : fallbackSetting;
 
-	QList<QScreen*> screens = QGuiApplication::screens();
-	auto loadMonitorSetting = [&](QComboBox* pCombo, int rawSetting, int fallbackValue, const QString& settingName)
+	auto loadMonitorSetting = [&](QComboBox* pCombo, int rawSetting, int fallbackValue)
 	{
 		int monitorIndex = pCombo->findData(rawSetting);
-		if (monitorIndex < 0 && rawSetting > 0 && rawSetting <= screens.count()) {
-			int migratedDisplayNumber = CGetDisplayNumberForScreen(screens[rawSetting - 1]);
-			if (migratedDisplayNumber > 0)
-				monitorIndex = pCombo->findData(migratedDisplayNumber);
-		}
 
 		bool unresolvedSetting = monitorIndex < 0;
 		if (unresolvedSetting)
@@ -1596,18 +1600,15 @@ void CSettingsWindow::LoadSettings()
 		CUpdateMonitorComboFallbackLabel(pCombo, monitorIndex, unresolvedSetting);
 		pCombo->setCurrentIndex(monitorIndex);
 
-		m_WindowMonitorRawSettings.insert(settingName, rawSetting);
 		if (unresolvedSetting)
-			m_WindowMonitorResolvedFallback.insert(settingName, pCombo->itemData(monitorIndex).toInt());
-		else
-			m_WindowMonitorResolvedFallback.remove(settingName);
+			m_UnresolvedWindowMonitors.insert(pCombo, rawSetting);
 	};
 
-	loadMonitorSetting(ui.cmbLaunchMonitor, mainMonitorSetting, mainFallbackSetting, "Options/WindowTargetMonitor");
-	loadMonitorSetting(ui.cmbNonMainLaunchMonitor, nonMainMonitorSetting, nonMainFallbackSetting, "Options/NonMainWindowTargetMonitor");
-	loadMonitorSetting(ui.cmbRecoveryLaunchMonitor, recoveryMonitorSetting, nonMainFallbackSetting, "Options/RecoveryWindowTargetMonitor");
-	loadMonitorSetting(ui.cmbNotificationLaunchMonitor, notificationMonitorSetting, nonMainFallbackSetting, "Options/NotificationWindowTargetMonitor");
-	loadMonitorSetting(ui.cmbSupportDialogLaunchMonitor, supportDialogMonitorSetting, nonMainFallbackSetting, "Options/SupportDialogWindowTargetMonitor");
+	loadMonitorSetting(ui.cmbLaunchMonitor, mainMonitorSetting, mainFallbackSetting);
+	loadMonitorSetting(ui.cmbNonMainLaunchMonitor, nonMainMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbRecoveryLaunchMonitor, recoveryMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbNotificationLaunchMonitor, notificationMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbSupportDialogLaunchMonitor, supportDialogMonitorSetting, nonMainFallbackSetting);
 
 	int fallbackIndex = ui.cmbFallbackActiveMonitor->findData(fallbackSetting);
 	if (fallbackIndex < 0)
@@ -2262,22 +2263,16 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/AutoBoxOpsNotify", ui.chkBoxOpsNotify->isChecked());
 	theConf->SetValue("Options/OnClose", ui.cmbOnClose->currentData());
 	theConf->SetValue("Options/MinimizeToTray", ui.chkMinimize->isChecked());
-	auto getPersistedMonitorSetting = [&](QComboBox* pCombo, const QString& settingName)
+	auto getPersistedMonitorSetting = [&](QComboBox* pCombo)
 	{
-		int selectedValue = pCombo->currentData().toInt();
-		if (m_WindowMonitorResolvedFallback.contains(settingName) && m_WindowMonitorRawSettings.contains(settingName)) {
-			int autoResolvedFallbackValue = m_WindowMonitorResolvedFallback.value(settingName);
-			if (selectedValue == autoResolvedFallbackValue)
-				return m_WindowMonitorRawSettings.value(settingName);
-		}
-		return selectedValue;
+		return m_UnresolvedWindowMonitors.value(pCombo, pCombo->currentData().toInt());
 	};
 
-	int mainMonitorSetting = getPersistedMonitorSetting(ui.cmbLaunchMonitor, "Options/WindowTargetMonitor");
-	int nonMainMonitorSetting = getPersistedMonitorSetting(ui.cmbNonMainLaunchMonitor, "Options/NonMainWindowTargetMonitor");
-	int recoveryMonitorSetting = getPersistedMonitorSetting(ui.cmbRecoveryLaunchMonitor, "Options/RecoveryWindowTargetMonitor");
-	int notificationMonitorSetting = getPersistedMonitorSetting(ui.cmbNotificationLaunchMonitor, "Options/NotificationWindowTargetMonitor");
-	int supportDialogMonitorSetting = getPersistedMonitorSetting(ui.cmbSupportDialogLaunchMonitor, "Options/SupportDialogWindowTargetMonitor");
+	int mainMonitorSetting = getPersistedMonitorSetting(ui.cmbLaunchMonitor);
+	int nonMainMonitorSetting = getPersistedMonitorSetting(ui.cmbNonMainLaunchMonitor);
+	int recoveryMonitorSetting = getPersistedMonitorSetting(ui.cmbRecoveryLaunchMonitor);
+	int notificationMonitorSetting = getPersistedMonitorSetting(ui.cmbNotificationLaunchMonitor);
+	int supportDialogMonitorSetting = getPersistedMonitorSetting(ui.cmbSupportDialogLaunchMonitor);
 	theConf->SetValue("Options/WindowTargetMonitor", mainMonitorSetting);
 	theConf->SetValue("Options/NonMainWindowTargetMonitor", nonMainMonitorSetting);
 	theConf->SetValue("Options/RecoveryWindowTargetMonitor", recoveryMonitorSetting);

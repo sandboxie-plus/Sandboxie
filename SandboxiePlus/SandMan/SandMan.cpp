@@ -206,7 +206,7 @@ static int CGetWindowsMonitorNumber(const QString& screenName)
 	return ok ? number : -1;
 }
 
-static QScreen* CGetTargetMonitorBySetting(int monitorSetting);
+static QScreen* CGetTargetMonitorBySetting(int monitorSetting, bool fromSetting);
 
 static int CGetDisplayNumberForScreen(QScreen* pScreen)
 {
@@ -294,7 +294,7 @@ static QScreen* CGetScreenFromMonitorHandle(HMONITOR monitor)
 
 	int displayNumber = CGetWindowsMonitorNumber(QString::fromWCharArray(monitorInfo.szDevice));
 	if (displayNumber > 0)
-		return CGetTargetMonitorBySetting(displayNumber);
+		return CGetTargetMonitorBySetting(displayNumber, false);
 
 	QPoint center((monitorInfo.rcMonitor.left + monitorInfo.rcMonitor.right) / 2, (monitorInfo.rcMonitor.top + monitorInfo.rcMonitor.bottom) / 2);
 	QScreen* screen = QGuiApplication::screenAt(center);
@@ -332,7 +332,7 @@ static QScreen* CGetActiveScreen()
 #endif
 }
 
-static QScreen* CGetTargetMonitorBySetting(int monitorSetting)
+static QScreen* CGetTargetMonitorBySetting(int monitorSetting, bool fromSetting)
 {
 	if (monitorSetting < 0)
 		return NULL;
@@ -341,10 +341,19 @@ static QScreen* CGetTargetMonitorBySetting(int monitorSetting)
 		return QGuiApplication::primaryScreen();
 
 	QList<QScreen*> screens = QGuiApplication::screens();
+	bool hasDisplayNumbers = false;
 	for (int i = 0; i < screens.count(); i++) {
-		if (CGetDisplayNumberForScreen(screens[i]) == monitorSetting)
+		int number = CGetDisplayNumberForScreen(screens[i]);
+		if (number == monitorSetting)
 			return screens[i];
+		if (number > 0)
+			hasDisplayNumbers = true;
 	}
+
+	// Preserve legacy lookup when fallback is disabled. Otherwise only interpret
+	// stored values as indices on desktops without Windows display numbers.
+	if ((!fromSetting || hasDisplayNumbers) && CGetMonitorFallbackSetting() != -4)
+		return NULL;
 
 	int legacyIndex = monitorSetting - 1;
 	if (legacyIndex >= 0 && legacyIndex < screens.count())
@@ -367,33 +376,32 @@ static QScreen* CGetMainWindowScreen()
 	return pScreen;
 }
 
-static QScreen* CGetConfiguredFallbackScreen(QWidget* pWidget, QScreen* pSourceScreen)
+static QScreen* CGetConfiguredFallbackScreen(QWidget* pWidget, QScreen* pSourceScreen, QScreen* pFailedScreen)
 {
 	int fallbackSetting = CGetMonitorFallbackSetting();
-	if (fallbackSetting == -4) {
-		if (pSourceScreen && CIsScreenUsable(pSourceScreen))
-			return pSourceScreen;
-		return NULL;
+	if (fallbackSetting == -4)
+		return pSourceScreen != pFailedScreen && CIsScreenUsable(pSourceScreen) ? pSourceScreen : NULL;
+
+	QScreen* pFallbackScreen = NULL;
+	if (fallbackSetting == -2)
+		pFallbackScreen = pWidget == theGUI ? pSourceScreen : CGetMainWindowScreen();
+	else if (fallbackSetting == 0)
+		pFallbackScreen = QGuiApplication::primaryScreen();
+	else
+		pFallbackScreen = CGetActiveScreen();
+
+	if (pFallbackScreen != pFailedScreen && CIsScreenUsable(pFallbackScreen))
+		return pFallbackScreen;
+
+	// Prefer the original screen to moving the window to an arbitrary display.
+	if (pSourceScreen != pFailedScreen && pSourceScreen != pFallbackScreen && CIsScreenUsable(pSourceScreen))
+		return pSourceScreen;
+
+	for (QScreen* pScreen : QGuiApplication::screens()) {
+		if (pScreen != pFailedScreen && pScreen != pFallbackScreen && pScreen != pSourceScreen && CIsScreenUsable(pScreen))
+			return pScreen;
 	}
-
-	if (fallbackSetting == -2) {
-		if (pWidget != theGUI) {
-			QScreen* pMainScreen = CGetMainWindowScreen();
-			if (pMainScreen)
-				return pMainScreen;
-		}
-		if (pSourceScreen)
-			return pSourceScreen;
-		return CGetMainWindowScreen();
-	}
-
-	if (fallbackSetting == 0)
-		return QGuiApplication::primaryScreen();
-
-	if (fallbackSetting == -3)
-		return CGetActiveScreen();
-
-	return CGetActiveScreen();
+	return NULL;
 }
 
 static void CApplyConfiguredMonitorPlacement(QWidget* pWidget)
@@ -430,7 +438,7 @@ static void CApplyConfiguredMonitorPlacement(QWidget* pWidget)
 		if (currentScreen && CIsScreenUsable(currentScreen))
 			return;
 
-		QScreen* fallbackScreen = CGetConfiguredFallbackScreen(pWidget, pSourceScreen);
+		QScreen* fallbackScreen = CGetConfiguredFallbackScreen(pWidget, pSourceScreen, currentScreen);
 		if (!fallbackScreen)
 			return;
 
@@ -454,13 +462,10 @@ static void CApplyConfiguredMonitorPlacement(QWidget* pWidget)
 	else if (monitorSetting == -3)
 		pTargetScreen = CGetActiveScreen();
 	else
-		pTargetScreen = CGetTargetMonitorBySetting(monitorSetting);
+		pTargetScreen = CGetTargetMonitorBySetting(monitorSetting, true);
 
-	if (pTargetScreen && !CIsScreenUsable(pTargetScreen))
-		pTargetScreen = CGetConfiguredFallbackScreen(pWidget, pSourceScreen);
-
-	if (!pTargetScreen)
-		pTargetScreen = CGetConfiguredFallbackScreen(pWidget, pSourceScreen);
+	if (!CIsScreenUsable(pTargetScreen))
+		pTargetScreen = CGetConfiguredFallbackScreen(pWidget, pSourceScreen, pTargetScreen);
 	if (!pTargetScreen)
 		return;
 
@@ -2331,6 +2336,7 @@ void CSandMan::SafeShow(QWidget* pWidget)
 		ProtectWindow((HWND)pWidget->winId());
 #endif
 
+	const bool wasVisible = pWidget->isVisible();
 	static bool Lock = false;
 	pWidget->setProperty("windowOpacity", 0.0);
 	if (Lock == false) {
@@ -2341,7 +2347,8 @@ void CSandMan::SafeShow(QWidget* pWidget)
 	} else
 		pWidget->show();
 
-	CApplyConfiguredMonitorPlacement(pWidget);
+	if (!wasVisible)
+		CApplyConfiguredMonitorPlacement(pWidget);
 	pWidget->setProperty("windowOpacity", 1.0);
 }
 

@@ -35,6 +35,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Removed
 - removed support for building Sandboxie-Plus with Qt 5
 
+### Fixed
+- fixed missing RPC endpoints in the sandbox triggering host services and leaving the caller waiting [#5793](https://github.com/sandboxie-plus/Sandboxie/pull/5793)
+
 
 
 ## [1.19.2 / 5.74.2] - 2026-12-14

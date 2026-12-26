@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TraceView.h"
+#include "../Windows/DocumentationWindow.h"
 #include "LogAutoScroll.h"
 #include "../SandMan.h"
 #include "../AddonManager.h"
@@ -252,6 +253,14 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 	m_pMainLayout->setContentsMargins(0,0,0,0);
 	this->setLayout(m_pMainLayout);
 
+	const QString guide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/TraceLog/");
+	setProperty("documentationBackgroundGuide", guide);
+	auto* help = CControlHelp::ForWindow(window());
+	if (bStandAlone) {
+		window()->setProperty("documentationBackgroundGuide", guide);
+		help->SetF1Fallback([guide](QWidget*) { return guide; });
+	}
+
 	m_pTraceToolBar = new QToolBar();
 
 	m_pMonitorMode = m_pTraceToolBar->addAction(CSandMan::GetIcon("Monitor"), tr("Monitor mode"), this, SLOT(OnSetMode()));
@@ -315,6 +324,8 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 
 	m_pShowStack = m_pTraceToolBar->addAction(CSandMan::GetIcon("Stack"), tr("Show Stack Trace"), this, SLOT(OnShowStack()));
 	m_pShowStack->setCheckable(true);
+	if (auto* button = m_pTraceToolBar->widgetForAction(m_pShowStack))
+		help->BindTopics(button, { "MonitorStackTrace" }, 'g');
 
 	m_pTraceToolBar->addSeparator();
 
@@ -329,6 +340,7 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 	m_pLayout = new QStackedLayout(m_pView);
 	
 	m_pTrace = new CTraceTree(this);
+	CControlHelp::BindTreeBackground(m_pTrace->GetView(), guide);
 	m_pTrace->m_pTraceModel->SetTree(m_pTraceTree->isChecked());
 
 	m_pAutoScroll = new CLogAutoScroll(m_pTrace->GetView(), m_pTrace->GetMenu(),
@@ -347,6 +359,7 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 	QObject::connect(m_pTrace, SIGNAL(FilterChanged()), this, SLOT(OnFilterChanged()));
 
 	m_pMonitor = new CMonitorList(this);
+	CControlHelp::BindTreeBackground(m_pMonitor->GetView(), guide);
 	m_pMonitor->m_pMonitorModel->SetObjTree(m_pObjectTree->isChecked());
 	m_pLayout->addWidget(m_pMonitor);
 

@@ -2,6 +2,9 @@
 #include "../Brand.h"
 
 #include "TemplateWizard.h"
+#include "../Windows/DocumentationWindow.h"
+#include <QKeyEvent>
+#include <QMenu>
 #include "../MiscHelpers/Common/Common.h"
 #include "../Windows/SettingsWindow.h"
 #include "../SandMan.h"
@@ -12,15 +15,21 @@
 #include "../MiscHelpers/Common/CheckableMessageBox.h"
 
 
+static const QString TemplateGuide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/Content/TemplateArchitecture/");
+
 CTemplateWizard::CTemplateWizard(ETemplateType Type, QWidget *parent)
     : QWizard(parent)
 {
     BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
-    setPage(Page_TemplateType, new CTemplateTypePage);
+    m_pHelp = new CControlHelp(this, 't');
+    m_pHelp->EnableFollowing();
+    setPage(Page_TemplateType, new CTemplateTypePage(m_pHelp));
 
-    setPage(Page_BrowserType, new CBrowserTypePage);
-    setPage(Page_BrowserPaths, new CBrowserPathsPage);
-    setPage(Page_BrowserOptions, new CBrowserOptionsPage);
+    setPage(Page_BrowserType, new CBrowserTypePage(m_pHelp));
+    page(Page_TemplateType)->setProperty("documentationGuide", TemplateGuide);
+    page(Page_BrowserType)->setProperty("documentationGuide", TemplateGuide);
+    setPage(Page_BrowserPaths, new CBrowserPathsPage(m_pHelp));
+    setPage(Page_BrowserOptions, new CBrowserOptionsPage(m_pHelp));
 
     setPage(Page_FinishTemplate, new CFinishTemplatePage);
 
@@ -31,7 +40,7 @@ CTemplateWizard::CTemplateWizard(ETemplateType Type, QWidget *parent)
     }
 
     setWizardStyle(ModernStyle);
-    //setOption(HaveHelpButton, true);
+    setOption(HaveHelpButton, true);
     setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     connect(this, &QWizard::helpRequested, this, &CTemplateWizard::showHelp);
@@ -39,9 +48,58 @@ CTemplateWizard::CTemplateWizard(ETemplateType Type, QWidget *parent)
     setWindowTitle(tr("Compatibility Template Wizard"));
 }
 
+void CTemplateWizard::keyPressEvent(QKeyEvent* event)
+{
+    if (event->key() == Qt::Key_F1 && event->modifiers() == Qt::NoModifier) {
+        event->accept();
+        if (!event->isAutoRepeat())
+            showHelp();
+        return;
+    }
+    QWizard::keyPressEvent(event);
+}
+
 void CTemplateWizard::showHelp()
 {
-
+    auto* anchor = button(HelpButton);
+    const QPoint position = anchor->mapToGlobal(anchor->rect().bottomLeft());
+    QStringList topics;
+    switch (currentId()) {
+    case Page_TemplateType:
+    case Page_BrowserType: {
+        auto* menu = new QMenu(this);
+        menu->setAttribute(Qt::WA_DeleteOnClose);
+        connect(menu->addAction(tr("Template Architecture")), &QAction::triggered, this, []() {
+            theGUI->OpenUrl(QUrl(TemplateGuide));
+        });
+        topics << "Template" << "Tmpl.Class";
+        if (currentId() == Page_BrowserType)
+            topics << "Tmpl.Title" << "ForceProcess";
+        for (const QString& topic : topics) {
+            connect(menu->addAction(topic), &QAction::triggered, this, [topic]() {
+                theGUI->OpenSettingDocumentation(topic, 't', false);
+            });
+        }
+        menu->popup(position);
+        return;
+    }
+    case Page_BrowserPaths:
+        topics << "OpenFilePath";
+        break;
+    case Page_BrowserOptions:
+        topics << "ForceProcess";
+        if (!field("noProfile").toBool())
+            topics << "OpenFilePath";
+        break;
+    case Page_FinishTemplate:
+        topics << "Template";
+        if (field("forceBrowser").toBool())
+            topics << "ForceProcess";
+        if (!field("noProfile").toBool() && static_cast<CBrowserOptionsPage*>(page(Page_BrowserOptions))->hasProfileSelection())
+            topics << "OpenFilePath";
+        break;
+    }
+    m_pHelp->ShowTopics(topics, position);
 }
 
 QString CTemplateWizard::GetTemplateLabel(ETemplateType Type)
@@ -254,7 +312,7 @@ bool CTemplateWizard::CreateNewTemplate(CSandBox* pBox, ETemplateType Type, QWid
 // CTemplateTypePage
 // 
 
-CTemplateTypePage::CTemplateTypePage(QWidget *parent)
+CTemplateTypePage::CTemplateTypePage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create new Template"));
@@ -272,6 +330,8 @@ CTemplateTypePage::CTemplateTypePage(QWidget *parent)
     layout->addWidget(new QLabel(tr("Select template type:")), row++, 0);
 
     m_pTemplateType = new QComboBox();
+    m_pTemplateType->setProperty("documentationGuide", TemplateGuide);
+    help->BindCombo(m_pTemplateType, [](int) { return QStringList(); });
     for (int i = 0; i < CTemplateWizard::TmplMax; i++)
         m_pTemplateType->addItem(tr("%1 template").arg(CTemplateWizard::GetTemplateLabel((CTemplateWizard::ETemplateType)i)));
 
@@ -324,7 +384,7 @@ bool CTemplateTypePage::validatePage()
 // CBrowserTypePage
 // 
 
-CBrowserTypePage::CBrowserTypePage(QWidget *parent)
+CBrowserTypePage::CBrowserTypePage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create Web Browser Template"));
@@ -346,6 +406,7 @@ CBrowserTypePage::CBrowserTypePage(QWidget *parent)
     layout->addWidget(m_pName, row++, 0, 1, 1);
     connect(m_pName, SIGNAL(textChanged(const QString&)), this, SLOT(OnNameChanged()));
     registerField("templateName", m_pName);
+    help->Bind(m_pName, "Tmpl.Title");
 
     m_NameState = 0;
 
@@ -392,6 +453,8 @@ CBrowserTypePage::CBrowserTypePage(QWidget *parent)
     layout->addWidget(pImagePath, row++, 0, 1, 3);
     m_pBrowserPath = pImagePath->GetEdit();
     registerField("browserPath", m_pBrowserPath);
+    help->Bind(pImagePath, "ForceProcess");
+    help->BindCombo(pImagePath->GetCombo(), [](int) { return QStringList{ "ForceProcess" }; });
 
     m_pInfoLabel = new QLabel();
     m_pInfoLabel->setWordWrap(true);
@@ -516,7 +579,7 @@ bool CBrowserTypePage::validatePage()
 // CBrowserPathsPage
 // 
 
-CBrowserPathsPage::CBrowserPathsPage(QWidget *parent)
+CBrowserPathsPage::CBrowserPathsPage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create Web Browser Template"));
@@ -544,6 +607,8 @@ CBrowserPathsPage::CBrowserPathsPage(QWidget *parent)
     layout->addWidget(pImagePath, row++, 0, 1, 3);
     m_pProfilePath = pImagePath->GetCombo();
     registerField("profilePath", m_pProfilePath->lineEdit());
+    help->Bind(pImagePath, "OpenFilePath");
+    help->BindCombo(m_pProfilePath, [](int) { return QStringList{ "OpenFilePath" }; });
 
     m_pInfoLabel = new QLabel();
     m_pInfoLabel->setWordWrap(true);
@@ -843,7 +908,7 @@ bool CBrowserPathsPage::validatePage()
 // CBrowserOptionsPage
 // 
 
-CBrowserOptionsPage::CBrowserOptionsPage(QWidget *parent)
+CBrowserOptionsPage::CBrowserOptionsPage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create Web Browser Template"));
@@ -896,8 +961,27 @@ CBrowserOptionsPage::CBrowserOptionsPage(QWidget *parent)
     m_pHistory = new QCheckBox(tr("Allow direct access to Web Browser's bookmark and history database"));
     layout->addWidget(m_pHistory, row++, 0, 1, 3);
     registerField("history", m_pHistory);
+    help->Bind(m_pForce, "ForceProcess");
+    for (auto* option : profileOptions())
+        help->Bind(option, "OpenFilePath");
 
     setLayout(layout);
+}
+
+QList<QCheckBox*> CBrowserOptionsPage::profileOptions() const
+{
+    return { m_pProfile, m_pPhishingDb, m_pSessions, m_pSyncData, m_pPreferences,
+             m_pPasswords, m_pCookies, m_pBookmarks, m_pHistory };
+}
+
+bool CBrowserOptionsPage::hasProfileSelection() const
+{
+    // The page itself is hidden on Finish; ignore only explicitly hidden browser-specific options.
+    for (auto* option : profileOptions()) {
+        if (!option->isHidden() && option->isChecked())
+            return true;
+    }
+    return false;
 }
 
 int CBrowserOptionsPage::nextId() const

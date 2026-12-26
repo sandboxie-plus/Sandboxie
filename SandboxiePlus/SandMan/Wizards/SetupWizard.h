@@ -29,6 +29,9 @@ public:
 
 private slots:
     void showHelp();
+
+protected:
+    void keyPressEvent(QKeyEvent* event) override;
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -138,7 +141,7 @@ class CShellPage : public QWizardPage
     Q_OBJECT
 
 public:
-	CShellPage(QWidget *parent = nullptr);
+	CShellPage(class CControlHelp* help, QWidget *parent = nullptr);
 
     int nextId() const override;
 

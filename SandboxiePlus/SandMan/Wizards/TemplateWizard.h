@@ -11,6 +11,8 @@ class QLineEdit;
 class QRadioButton;
 QT_END_NAMESPACE
 
+class CControlHelp;
+
 class CTemplateWizard : public QWizard
 {
     Q_OBJECT
@@ -37,6 +39,8 @@ private slots:
     void showHelp();
 
 protected:
+    void keyPressEvent(QKeyEvent* event) override;
+    CControlHelp* m_pHelp;
     friend class CTemplateTypePage;
     ETemplateType m_Type;
     bool m_Hold;
@@ -51,7 +55,7 @@ class CTemplateTypePage : public QWizardPage
     Q_OBJECT
 
 public:
-    CTemplateTypePage(QWidget *parent = nullptr);
+    CTemplateTypePage(CControlHelp* help, QWidget *parent = nullptr);
 
     void initializePage() override;
     int nextId() const override;
@@ -74,7 +78,7 @@ class CBrowserTypePage : public QWizardPage
     Q_OBJECT
 
 public:
-    CBrowserTypePage(QWidget *parent = nullptr);
+    CBrowserTypePage(CControlHelp* help, QWidget *parent = nullptr);
 
     void initializePage() override;
     int nextId() const override;
@@ -124,7 +128,7 @@ class CBrowserPathsPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CBrowserPathsPage(QWidget* parent = nullptr);
+    CBrowserPathsPage(CControlHelp* help, QWidget* parent = nullptr);
     
     void initializePage() override;
     int nextId() const override;
@@ -178,13 +182,15 @@ class CBrowserOptionsPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CBrowserOptionsPage(QWidget *parent = nullptr);
+    CBrowserOptionsPage(CControlHelp* help, QWidget *parent = nullptr);
+    bool hasProfileSelection() const;
 
     int nextId() const override;
     void initializePage() override;
     bool validatePage() override;
 
 private:
+    QList<QCheckBox*> profileOptions() const;
     QCheckBox* m_pForce;
     QCheckBox* m_pProfile;
     QCheckBox* m_pPhishingDb;

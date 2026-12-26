@@ -2832,6 +2832,12 @@ void CSbieView::ProcessSelection(const QItemSelection& selected, const QItemSele
 	selectionModel->select(invalid, QItemSelectionModel::Deselect);
 }
 
+bool CSbieView::IsCurrentBoxOrGroup() const
+{
+	const auto type = m_pSbieModel->GetType(m_pSortProxy->mapToSource(m_pSbieTree->currentIndex()));
+	return type == CSbieModel::eBox || type == CSbieModel::eGroup;
+}
+
 QList<CSandBoxPtr> CSbieView::GetSelectedBoxes()
 {
 	QList<CSandBoxPtr> List;

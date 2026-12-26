@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "RecoveryWindow.h"
+#include "DocumentationWindow.h"
 #include "../Views/LogAutoScroll.h"
 #include "SandMan.h"
 #include "../MiscHelpers/Common/Settings.h"
@@ -492,6 +493,18 @@ CRecoveryWindow::CRecoveryWindow(const CSandBoxPtr& pBox, bool bImmediate, QWidg
 #endif
 
 	ui.setupUi(this);
+
+	auto* help = new CControlHelp(this, 's');
+	help->EnableFollowing();
+	auto* recovery = help->CreateGuide(tr("File Recovery"), "PlusContent/FileRecovery");
+	setProperty("documentationWindowGuide", recovery->data());
+	auto* files = bImmediate ? help->CreateGuide(tr("Immediate Recovery"), "Content/ImmediateRecovery")
+		: help->CreateGuide(tr("Quick Recovery"), "Content/QuickRecovery");
+	help->BindTopics(ui.treeFiles, {}, 0, files);
+	help->BindTopics(ui.btnRecover, {}, 0, recovery);
+	help->BindTopics(ui.cmbRecover, {}, 0, recovery);
+	help->BindCombo(ui.cmbRecover, [](int) { return QStringList(); });
+
 	this->setWindowTitle(tr("%1 - File Recovery").arg(CSandMan::GetBoxDisplayName(pBox)));
 
 	FixTriStateBoxPallete(this);

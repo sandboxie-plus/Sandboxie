@@ -65,6 +65,7 @@ private:
 	QCheckBox* chkEnableFuzzyMatching;
 	QCheckBox* chkShowFutureSettings;
 	QCheckBox* chkShowIniLineNumbers;
+	QCheckBox* chkHideIniTooltipsOnFollow;
 	
 	// Store original values for restore on cancel
 	int m_originalEnableIniTooltips;
@@ -73,6 +74,7 @@ private:
 	bool m_originalEnableFuzzyMatching;
 	bool m_originalShowFutureSettings;
 	bool m_originalShowIniLineNumbers;
+	bool m_originalHideIniTooltipsOnFollow;
 	bool m_originalValidateIniKeys;
 	int m_originalEnablePopupTooltips;
 	
@@ -85,6 +87,7 @@ private:
 	bool m_resetEnableFuzzyMatching;
 	bool m_resetShowFutureSettings;
 	bool m_resetShowIniLineNumbers;
+	bool m_resetHideIniTooltipsOnFollow;
 	
 	// Persistent flags to track which settings were reset (not cleared by SaveSettings)
 	// These are used by OptionsWindow after dialog closes

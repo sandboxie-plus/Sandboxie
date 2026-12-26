@@ -16,7 +16,7 @@
 // isError marks a tool that ran and failed, which is not the same as a
 // protocol-level error.
 //
-class CMcpDocs;
+class CDocumentation;
 class CMcpKnowledge;
 
 namespace McpTools
@@ -25,7 +25,7 @@ namespace McpTools
 	// mounts it once and hands it over. NULL means the pack is unavailable, and
 	// the docs tools then say so rather than disappearing - a tool that vanishes
 	// looks like a protocol fault, while one that explains itself does not.
-	void			SetDocs(CMcpDocs* pDocs);
+	void			SetDocs(CDocumentation* pDocs);
 	void			SetKnowledge(CMcpKnowledge* pKnowledge);
 
 	// The tools/list payload: an array of {name, title, description, inputSchema}.

@@ -222,6 +222,23 @@ bool CArchive::Extract(QMap<int, QIODevice*> *FileList, bool bDelete)
 	return true;
 }
 
+bool CArchive::ExtractFile(int archiveIndex, QIODevice* output)
+{
+	if (!m_Archive || !output || output->isOpen() || archiveIndex < 0)
+		return false;
+
+	UInt32 count = 0;
+	if (m_Archive->In->GetNumberOfItems(&count) != S_OK || UInt32(archiveIndex) >= count)
+		return false;
+
+	const UInt32 index = UInt32(archiveIndex);
+	QMap<int, CArchiveIO*> files;
+	files.insert(archiveIndex, new CArchiveIO(output, QIODevice::NotOpen, false));
+	auto* extractor = new CArchiveExtractor(this, files, archiveIndex);
+	CMyComPtr<IArchiveExtractCallback> callback(extractor);
+	return m_Archive->In->Extract(&index, 1, false, callback) == S_OK && extractor->Extracted();
+}
+
 bool CArchive::Close()
 {
 	m_Files.clear();

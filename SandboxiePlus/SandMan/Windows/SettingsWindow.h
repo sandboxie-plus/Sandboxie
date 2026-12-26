@@ -99,6 +99,8 @@ private slots:
 	void OnRunChanged() { m_RunChanged = true; OnOptChanged(); }
 
 	void OnOptChanged();
+	void RefreshDocumentationLanguages(bool preserveSelection = true);
+	void RefreshDocumentationPackages();
 
 	void OnSkipUAC() { m_SkipUACChanged = true; OnOptChanged(); }
 
@@ -240,6 +242,15 @@ private:
 	void WriteText(const QString& Name, const QString& Value);
 	void WriteTextList(const QString& Setting, const QStringList& List);
 
+	void BindSettingHelp();
+	class CControlHelp* m_pControlHelp = nullptr;
+	bool HasPendingSettings() const { return m_SettingsHelpPending || m_DocumentationLanguagePending || m_DocumentationSourcePending; }
+	bool m_SettingsHelpPending = false;
+	bool m_DocumentationSourcePending = false;
+	bool m_IniEditing = false;
+	bool m_DocumentationLanguagePending = false;
+	bool m_IniHelpPending = false;
+	int m_AutoPackageWidth = -1;
 	Ui::SettingsWindow ui;
 
 	class CCodeEdit* m_pCodeEdit = nullptr;

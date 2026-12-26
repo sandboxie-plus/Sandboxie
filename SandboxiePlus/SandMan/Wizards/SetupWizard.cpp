@@ -2,6 +2,9 @@
 #include "../Brand.h"
 
 #include "SetupWizard.h"
+#include "../Windows/DocumentationWindow.h"
+#include <QKeyEvent>
+#include <QMenu>
 #include "../MiscHelpers/Common/Common.h"
 #include "../Windows/SettingsWindow.h"
 #include "../SandMan.h"
@@ -13,9 +16,16 @@
 #include "../Windows/WineRunnersPage.h"
 #endif
 
+static QString SetupGuide(const QString& article)
+{
+    return "sbie://docs/PlusContent/" + article + "/";
+}
+
 CSetupWizard::CSetupWizard(int iOldLevel, QWidget *parent)
     : QWizard(parent)
 {
+    auto* help = new CControlHelp(this, 'g');
+    help->EnableFollowing();
     BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
     if (iOldLevel < SETUP_LVL_1)
         setPage(Page_Intro, new CIntroPage);
@@ -29,7 +39,7 @@ CSetupWizard::CSetupWizard(int iOldLevel, QWidget *parent)
 #endif
     if (iOldLevel < SETUP_LVL_1) {
         setPage(Page_UI, new CUIPage);
-        setPage(Page_Shell, new CShellPage);
+        setPage(Page_Shell, new CShellPage(help));
         //setPage(Page_WFP, new CWFPPage);
     }
 #ifdef _WIN32 // the updater is Windows' so far: nothing is asked about it where it does nothing
@@ -38,12 +48,23 @@ CSetupWizard::CSetupWizard(int iOldLevel, QWidget *parent)
 #endif
     setPage(Page_Finish, new CFinishPage);
 
+    auto bindGuide = [this](int id, const QString& article) {
+        if (auto* target = page(id))
+            target->setProperty("documentationGuide", SetupGuide(article));
+    };
+    bindGuide(Page_Intro, "setup-wizard");
+    bindGuide(Page_Finish, "setup-wizard");
+    bindGuide(Page_UI, "setup-user-interface");
+    bindGuide(Page_Update, "setup-update-settings");
+    bindGuide(Page_Certificate, "supporter-certificate");
+    bindGuide(Page_Shell, "setup-shell-integration");
+
     setWizardStyle(ModernStyle);
 #ifndef _WIN32
     // wide enough for the pages' text to need no more height than the picture at the side has
     setMinimumWidth(fontMetrics().averageCharWidth() * 85);
 #endif
-    //setOption(HaveHelpButton, true);
+    setOption(HaveHelpButton, true);
     setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     connect(this, &QWizard::helpRequested, this, &CSetupWizard::showHelp);
@@ -51,26 +72,51 @@ CSetupWizard::CSetupWizard(int iOldLevel, QWidget *parent)
     setWindowTitle(tr("Setup Wizard"));
 }
 
+void CSetupWizard::keyPressEvent(QKeyEvent* event)
+{
+    if (event->key() == Qt::Key_F1 && event->modifiers() == Qt::NoModifier) {
+        event->accept();
+        if (!event->isAutoRepeat())
+            showHelp();
+        return;
+    }
+    QWizard::keyPressEvent(event);
+}
+
 void CSetupWizard::showHelp()
 {
-    static QString lastHelpMessage;
-
-    QString message;
-
+    auto openGuide = [](const QString& article) {
+        theGUI->OpenUrl(QUrl(SetupGuide(article)));
+    };
     switch (currentId()) {
     case Page_Intro:
-        message = tr("The decision you make here will affect which page you get to see next.");
-        break;
-    default:
-        message = tr("This help is likely not to be of any help.");
+    case Page_Finish: return openGuide("setup-wizard");
+    case Page_UI: return openGuide("setup-user-interface");
+    case Page_Update: return openGuide("setup-update-settings");
+    case Page_Certificate:
+    case Page_Shell: break;
+    default: return;
     }
 
-    if (lastHelpMessage == message)
-        message = tr("Sorry, I already gave all the help I could.");
-
-    QMessageBox::information(this, tr("Setup Wizard Help"), message);
-
-    lastHelpMessage = message;
+    auto* menu = new QMenu(this);
+    menu->setAttribute(Qt::WA_DeleteOnClose);
+    if (currentId() == Page_Certificate) {
+        connect(menu->addAction(tr("Supporter Certificate")), &QAction::triggered, this, [openGuide]() {
+            openGuide("supporter-certificate");
+        });
+        connect(menu->addAction(tr("Applying a Supporter Certificate")), &QAction::triggered, this, [openGuide]() {
+            openGuide("applying-supporter-certificate");
+        });
+    } else {
+        connect(menu->addAction(tr("Shell Integration")), &QAction::triggered, this, [openGuide]() {
+            openGuide("setup-shell-integration");
+        });
+        connect(menu->addAction(tr("Restrict Configuration Changes to Administrators")), &QAction::triggered, this, []() {
+            theGUI->OpenSettingDocumentation("EditAdminOnly", 'g', false);
+        });
+    }
+    auto* anchor = button(HelpButton);
+    menu->popup(anchor->mapToGlobal(anchor->rect().bottomLeft()));
 }
 
 bool CSetupWizard::ShowWizard(int iOldLevel)
@@ -230,11 +276,13 @@ CIntroPage::CIntroPage(QWidget *parent)
     layout->addWidget(m_pLabel);
 
     m_pPersonal = new QRadioButton(tr("&Personally, for private non-commercial use"));
+    m_pPersonal->setProperty("documentationGuide", SetupGuide("setup-wizard"));
     layout->addWidget(m_pPersonal);
     connect(m_pPersonal, SIGNAL(toggled(bool)), this, SIGNAL(completeChanged()));
     registerField("usePersonal", m_pPersonal);
 
     m_pBusiness = new QRadioButton(tr("&Commercially, for business or enterprise use"));
+    m_pBusiness->setProperty("documentationGuide", SetupGuide("setup-wizard"));
     layout->addWidget(m_pBusiness);
     connect(m_pBusiness, SIGNAL(toggled(bool)), this, SIGNAL(completeChanged()));
     registerField("useBusiness", m_pBusiness);
@@ -365,6 +413,7 @@ CCertificatePage::CCertificatePage(int iOldLevel, QWidget *parent)
     layout->addWidget(m_pTopLabel);
 
     m_pCertificate = new QPlainTextEdit();
+    m_pCertificate->setProperty("documentationGuide", SetupGuide("applying-supporter-certificate"));
     m_pCertificate->setMaximumSize(QSize(16777215, 73));
     m_pCertificate->setPlaceholderText(
 		"NAME: User Name\n"
@@ -380,10 +429,12 @@ CCertificatePage::CCertificatePage(int iOldLevel, QWidget *parent)
     layout->addWidget(new QLabel(tr("Retrieve certificate using Serial Number:")));
 
     m_pSerial = new QLineEdit();
+    m_pSerial->setProperty("documentationGuide", SetupGuide("applying-supporter-certificate"));
     m_pSerial->setPlaceholderText("SBIE_-_____-_____-_____-_____");
     layout->addWidget(m_pSerial);
 
     m_pEvaluate = new QCheckBox(tr("Start evaluation without a certificate for a limited period of time."));
+    m_pEvaluate->setProperty("documentationGuide", SetupGuide("supporter-certificate"));
     if (CERT_IS_TYPE(g_CertInfo, eCertEvaluation)) {
         m_pEvaluate->setEnabled(false);
         m_pEvaluate->setChecked(true);
@@ -525,16 +576,19 @@ CUIPage::CUIPage(QWidget* parent)
     QGridLayout* layout = new QGridLayout;
 
     m_pAdvanced = new QRadioButton(tr("&Advanced UI for experts"));
+    m_pAdvanced->setProperty("documentationGuide", SetupGuide("setup-user-interface"));
     m_pAdvanced->setChecked(theConf->GetInt("Options/ViewMode", 1) == 1);
     layout->addWidget(m_pAdvanced, 0, 0);
     registerField("useAdvanced", m_pAdvanced);
 
     m_pSimple = new QRadioButton(tr("&Simple UI for beginners"));
+    m_pSimple->setProperty("documentationGuide", SetupGuide("setup-user-interface"));
     m_pSimple->setChecked(theConf->GetInt("Options/ViewMode", 1) == 0);
     layout->addWidget(m_pSimple, 1, 0);
     registerField("useSimple", m_pSimple);
 
     m_pClassic = new QRadioButton(tr("&Vintage SbieCtrl.exe UI"));
+    m_pClassic->setProperty("documentationGuide", SetupGuide("setup-user-interface"));
     m_pClassic->setChecked(theConf->GetInt("Options/ViewMode", 1) == 2);
     layout->addWidget(m_pClassic, 2, 0);
     registerField("useClassic", m_pClassic);
@@ -562,10 +616,12 @@ CUIPage::CUIPage(QWidget* parent)
     layout->addWidget(pSpacer, 3, 0);
 
     m_pBrightMode = new QRadioButton(tr("Use Bright Mode"));
+    m_pBrightMode->setProperty("documentationGuide", SetupGuide("setup-user-interface"));
     layout->addWidget(m_pBrightMode, 4, 0);
     registerField("useBrightMode", m_pBrightMode);
 
     m_pDarkMode = new QRadioButton(tr("Use Dark Mode"));
+    m_pDarkMode->setProperty("documentationGuide", SetupGuide("setup-user-interface"));
     layout->addWidget(m_pDarkMode, 5, 0);
     registerField("useDarkMode", m_pDarkMode);
 
@@ -633,7 +689,7 @@ int CUIPage::nextId() const
 // CShellPage
 // 
 
-CShellPage::CShellPage(QWidget *parent)
+CShellPage::CShellPage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Configure <b>Sandboxie-Plus</b> shell integration"));
@@ -642,16 +698,19 @@ CShellPage::CShellPage(QWidget *parent)
     QVBoxLayout *layout = new QVBoxLayout;
 
     m_pAutoStart = new QCheckBox(tr("Start UI with Windows"));
+    m_pAutoStart->setProperty("documentationGuide", SetupGuide("setup-shell-integration"));
     m_pAutoStart->setChecked(true);
     layout->addWidget(m_pAutoStart);
     registerField("isAutoStart", m_pAutoStart);
 
     m_pContecxtMenu = new QCheckBox(tr("Add 'Run Sandboxed' to the explorer context menu"));
+    m_pContecxtMenu->setProperty("documentationGuide", SetupGuide("setup-shell-integration"));
     m_pContecxtMenu->setChecked(true);
     layout->addWidget(m_pContecxtMenu);
     registerField("useContecxtMenu", m_pContecxtMenu);
 
     m_pBrowserIcon = new QCheckBox(tr("Add desktop shortcut for starting Web browser under Sandboxie"));
+    m_pBrowserIcon->setProperty("documentationGuide", SetupGuide("setup-shell-integration"));
     m_pBrowserIcon->setChecked(true);
     layout->addWidget(m_pBrowserIcon);
     registerField("useBrowserIcon", m_pBrowserIcon);
@@ -661,6 +720,7 @@ CShellPage::CShellPage(QWidget *parent)
 	connect(m_pEditOnlyAdmin,SIGNAL(clicked(bool)), this, SLOT(OnEditOnlyAdmin()));
 	layout->addWidget(m_pEditOnlyAdmin);
 	registerField("editAdminOnly", m_pEditOnlyAdmin);
+    help->Bind(m_pEditOnlyAdmin, "EditAdminOnly");
 
 #ifdef PRODUCT_WINEBOXIE
     m_pAutoStart->setText(tr("Start Wineboxie when you log in"));
@@ -746,6 +806,7 @@ CSBUpdate::CSBUpdate(QWidget *parent)
     int rows = 4;
 
     m_pUpdate = new QCheckBox(tr("Regularly check for all updates to Sandboxie-Plus and optional components"));
+    m_pUpdate->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pUpdate->setToolTip(tr("Let Sandboxie regularly check for latest updates."));
     layout->addWidget(m_pUpdate, row++, 0, 1, rows);
     connect(m_pUpdate, &QCheckBox::toggled, this, &CSBUpdate::UpdateOptions);
@@ -757,6 +818,7 @@ CSBUpdate::CSBUpdate(QWidget *parent)
     layout->addWidget(pSpacer, row+5, 0, 1, 1);
 
     m_pVersion = new QCheckBox(tr("Check for new Sandboxie-Plus versions:"));
+    m_pVersion->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pVersion->setToolTip(tr("Check for new Sandboxie-Plus builds."));
     layout->addWidget(m_pVersion, row++, 1, 1, rows-2);
     //layout->addWidget(new QComboBox(), row-1, 3, 1, 1);
@@ -773,16 +835,19 @@ CSBUpdate::CSBUpdate(QWidget *parent)
     layout->addWidget(pSpacer, row, 1, 1, 1);
 
     m_pStable = new QRadioButton(tr("In the Stable Channel"));
+    m_pStable->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pStable->setToolTip(tr("The stable channel contains the latest stable GitHub releases."));
     layout->addWidget(m_pStable, row++, 2, 1, rows-2);
     registerField("channelStable", m_pStable);
 
     m_pPreview = new QRadioButton(tr("In the Preview Channel - with newest experimental changes"));
+    m_pPreview->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pPreview->setToolTip(tr("The preview channel contains the latest GitHub pre-releases."));
     layout->addWidget(m_pPreview, row++, 2, 1, rows-2);
     registerField("channelPreview", m_pPreview);
 
     m_pInsider = new QRadioButton(tr("In the Insider Channel - exclusive features"));
+    m_pInsider->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pInsider->setToolTip(tr("The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, "
         "as well as all relevant improvements from the stable channel. \nUnlike the preview channel, it does not include untested, potentially breaking, "
         "or experimental changes that may not be ready for wider use."));
@@ -798,16 +863,19 @@ CSBUpdate::CSBUpdate(QWidget *parent)
     //registerField("updateCompat", m_pTemplates);
 
     m_pHotfixes = new QCheckBox(tr("Keep Compatibility Templates up to date and apply hotfixes"));
+    m_pHotfixes->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pHotfixes->setToolTip(tr("Check for latest compatibility templates and hotfixes."));
     layout->addWidget(m_pHotfixes, row++, 1, 1, rows-1);
     registerField("applyHotfixes", m_pHotfixes);
 
     m_pIssues = new QCheckBox(tr("Get the latest Scripts for the Troubleshooting Wizard"));
+    m_pIssues->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pIssues->setToolTip(tr("Check for latest troubleshooting scripts for the troubleshooting wizard."));
     layout->addWidget(m_pIssues, row++, 1, 1, rows-1);
     registerField("updateIssues", m_pIssues);
 
     m_pAddons = new QCheckBox(tr("Keep the list of optional Add-on components up to date"));
+    m_pAddons->setProperty("documentationGuide", SetupGuide("setup-update-settings"));
     m_pAddons->setToolTip(tr("Check for latest available add-ons."));
     layout->addWidget(m_pAddons, row++, 1, 1, rows-1);
     registerField("updateAddons", m_pAddons);

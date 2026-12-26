@@ -1,7 +1,10 @@
 #include "stdafx.h"
 #include "IniHighlighter.h"
+#include "IniValueTokenizer.h"
 #include <QMessageBox>
+#include <QTranslator>
 #include "../MiscHelpers/Common/Settings.h"
+#include "../SandMan.h"
 #include "../version.h"
 
 
@@ -132,7 +135,6 @@ namespace {
         static const QRegularExpression COMMENT_REGEX(R"(^\s*(?:#.*|;.*=.*))");
         static const QRegularExpression CLEAN_NAME_REGEX("[^a-zA-Z0-9_.]");
 		static const QRegularExpression SETTING_NAME_REGEX("^[a-zA-Z0-9_. ()-]+$");
-		static const QRegularExpression JSON_KEY_REGEX(R"("(?:(?:\\.)|[^"\\])*"(?=\s*:))");
     }
 
 	static QString findCaseInsensitiveSettingKey(const QString& keyName, const QHash<QString, SettingInfo>& settings)
@@ -727,9 +729,9 @@ CIniHighlighter::CIniHighlighter(bool bDarkMode, QTextDocument* parent, bool ena
     rule.format = valueFormat;
     highlightRules.append(rule);
 
-    // Initialize formats for value prefix and first comma
+    // Initialize formats for selectors and value delimiters
     valuePrefixFormat.setForeground(blue);
-    firstCommaFormat.setForeground(red);
+    separatorFormat.setForeground(red);
 	
 	// Future key format
 	futureKeyFormat.setForeground(QColor("darkCyan"));
@@ -749,52 +751,11 @@ CIniHighlighter::CIniHighlighter(bool bDarkMode, QTextDocument* parent, bool ena
 	unknownKeyFormat.setUnderlineStyle(QTextCharFormat::SpellCheckUnderline);
 	unknownKeyFormat.setUnderlineColor(red);
 
-#ifdef INI_WITH_JSON
-    // Initialize JSON formats
-    jsonKeyFormat.setForeground(brown);
-    jsonStringFormat.setForeground(black);
-    jsonNumberFormat.setForeground(blue);
-    jsonBoolNullFormat.setForeground(purple);
-    jsonBracesFormat.setForeground(gray);
-    jsonColonFormat.setForeground(red);
-    jsonCommaFormat.setForeground(red);
-
-    // 1. JSON Colon: Match colons not preceded by backslash
-    HighlightRule jsonRule;
-    jsonRule.pattern = QRegularExpression(R"((?<!\\):)");
-    jsonRule.format = jsonColonFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 2. JSON Comma: Match commas not preceded by backslash
-    jsonRule.pattern = QRegularExpression(R"((?<!\\),)");
-    jsonRule.format = jsonCommaFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 3. JSON Keys: "key":
-    jsonRule.pattern = QRegularExpression(R"("(?:(?:\\.)|[^"\\])*"(?=\s*:))");
-    jsonRule.format = jsonKeyFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 4. JSON Strings: "value" (excluding keys)
-    jsonRule.pattern = QRegularExpression(R"("(?:(?:\\.)|[^"\\])*"(?!\s*:))");
-    jsonRule.format = jsonStringFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 5. JSON Numbers: 123, 45.67
-    jsonRule.pattern = QRegularExpression(R"(\b-?\d+(\.\d+)?\b)");
-    jsonRule.format = jsonNumberFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 6. JSON Booleans and Null: true, false, null
-    jsonRule.pattern = QRegularExpression(R"(\b(true|false|null)\b)", QRegularExpression::CaseInsensitiveOption);
-    jsonRule.format = jsonBoolNullFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 7. JSON Braces and Brackets: { }, [ ]
-    jsonRule.pattern = QRegularExpression(R"([\{\}\[\]])");
-    jsonRule.format = jsonBracesFormat;
-    jsonHighlightRules.append(jsonRule);
-#endif
+    valueFieldFormat.setForeground(brown);
+    valueActionFormat = valueFieldFormat;
+    valueActionFormat.setFontWeight(QFont::Bold);
+    valueLiteralFormat.setForeground(purple);
+    valueBracketFormat.setForeground(gray);
 
 	// Check if we need to load the settings file - with mutex protection
 	QString settingsPath = QCoreApplication::applicationDirPath() % "/" % DEFAULT_SETTINGS_FILE % ".ini";
@@ -1091,6 +1052,25 @@ bool CIniHighlighter::GetSettingInfo(const QString& settingName, SettingInfo* pI
 	return true;
 }
 
+QString CIniHighlighter::DocumentationKey(const QString& settingName, const QString& value)
+{
+	QMutexLocker locker(&settingsMutex);
+	const QString key = findCaseInsensitiveSettingKey(resolveSettingLookupKey(settingName, validSettings), validSettings);
+	if (key.isEmpty())
+		return findCaseInsensitiveSettingKey(settingName, templateMetadata);
+
+	// Only canonical metadata identities may reach history, never arbitrary INI values.
+	if ((key == "Template" || key == "TemplateReject") && !value.isEmpty()) {
+		const QString specific = findCaseInsensitiveSettingKey(QStringLiteral("Template_") % value.trimmed(), templateMetadata);
+		if (!specific.isEmpty()) {
+			if (key == "TemplateReject")
+				return key + "=" + specific.mid(9);
+			return specific;
+		}
+	}
+	return validSettings.value(key).name;
+}
+
 // Load settings from SbieSettings.ini
 void CIniHighlighter::loadSettingsIni(const QString& filePath)
 {
@@ -1192,7 +1172,8 @@ void CIniHighlighter::loadSettingsIni(const QString& filePath)
 			currentSection = section;
 			inConfigSection = (currentSection == "___SbieSettingsConfig_");
 			inTemplateMetadataSection = currentSection.startsWith("Template_", Qt::CaseInsensitive);
-			inSection = !inConfigSection;
+			// The authoring example in SbieSettings.ini is not a setting.
+			inSection = !inConfigSection && currentSection.compare("_SettingTemplate_", Qt::CaseInsensitive) != 0;
 			if (inSection)
 				currentInfo = SettingInfo();
 		}
@@ -1491,13 +1472,21 @@ CIniHighlighter::TooltipCellStyles CIniHighlighter::parseStyleConfig(const QStri
     return cellStyles;
 }
 
-void CIniHighlighter::addVersionRows(QString& tooltip, const SettingInfo& info, const QString& labelStyle)
+static QString TooltipLabel(const QTranslator* labels, const char* source)
 {
-    const QString addedVersionLabel = tr("Added in version");
-    const QString removedVersionLabel = tr("Removed in version");
-    const QString readdedVersionLabel = tr("Re-added in version");
-    const QString renamedVersionLabel = tr("Renamed in version");
-    const QString supersededByLabel = tr("Superseded by");
+	if (!labels)
+		return CIniHighlighter::tr(source);
+	const QString translated = labels->translate("CIniHighlighter", source);
+	return translated.isEmpty() ? QString::fromUtf8(source) : translated;
+}
+
+void CIniHighlighter::addVersionRows(QString& tooltip, const SettingInfo& info, const QString& labelStyle, const QTranslator* labels)
+{
+    const QString addedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Added in version"));
+    const QString removedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Removed in version"));
+    const QString readdedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Re-added in version"));
+    const QString renamedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Renamed in version"));
+    const QString supersededByLabel = TooltipLabel(labels, QT_TR_NOOP("Superseded by"));
 
     struct RowInfo { QString label; QString value; QString styleKey; };
     QList<RowInfo> rows = {
@@ -1924,126 +1913,44 @@ void CIniHighlighter::highlightBlock(const QString &text)
 		}
 	}
 
-	// 4. Process the value part for value prefixes and first comma
-    // Find the position of '=' to identify the start of the value
-    int equalsIndex = text.indexOf('=');
-    if (equalsIndex != -1) {
-        // Start position of the value (after '=')
-        int valueStart = equalsIndex + 1;
-        QString valueText = text.mid(valueStart).trimmed();
+    // 4. Apply setting-specific value tokens without changing document text.
+    const int equalsIndex = text.indexOf('=');
+    if (equalsIndex < 0)
+        return;
 
-        // Iterate through the value to find the first comma outside of {}
-        int braceLevel = 0;
-        int firstRelevantCommaIndex = -1;
-        for (int i = 0; i < valueText.length(); ++i) {
-            QChar currentChar = valueText[i];
-            if (currentChar == '{') {
-                braceLevel++;
-            } else if (currentChar == '}') {
-                if (braceLevel > 0)
-                    braceLevel--;
-            } else if (currentChar == ',' && braceLevel == 0) {
-                firstRelevantCommaIndex = i;
-                break;
-            }
+    const QString keyName = text.left(equalsIndex).trimmed();
+    QString grammarKey = keyName;
+    DisabledSettingRule disabledRule;
+    if (findDisabledSettingRule(keyName, disabledRule))
+        grammarKey = disabledRule.enabledKey;
+
+    const QString lookupKey = findCaseInsensitiveSettingKey(resolveSettingLookupKey(grammarKey, validSettings), validSettings);
+    const auto tokens = IniValueTokenizer::Tokenize(grammarKey, text, equalsIndex + 1, !lookupKey.isEmpty());
+    for (const auto& token : tokens) {
+        switch (token.kind) {
+        case IniValueTokenizer::Selector:
+        case IniValueTokenizer::Number:
+            setFormat(token.start, token.length, valuePrefixFormat);
+            break;
+        case IniValueTokenizer::Field:
+            setFormat(token.start, token.length, valueFieldFormat);
+            break;
+        case IniValueTokenizer::Action:
+            setFormat(token.start, token.length, valueActionFormat);
+            break;
+        case IniValueTokenizer::String:
+            setFormat(token.start, token.length, valueFormat);
+            break;
+        case IniValueTokenizer::Literal:
+            setFormat(token.start, token.length, valueLiteralFormat);
+            break;
+        case IniValueTokenizer::Bracket:
+            setFormat(token.start, token.length, valueBracketFormat);
+            break;
+        case IniValueTokenizer::Separator:
+            setFormat(token.start, token.length, separatorFormat);
+            break;
         }
-
-        if (firstRelevantCommaIndex != -1) {
-            // Position of the first comma relative to the entire line
-            int commaPos = valueStart + firstRelevantCommaIndex;
-
-            // Highlight text before the first comma in blue
-            if (firstRelevantCommaIndex > 0) {
-                setFormat(valueStart, firstRelevantCommaIndex, valuePrefixFormat);
-            }
-
-            // Highlight the first comma in red
-            setFormat(commaPos, 1, firstCommaFormat);
-        }
-
-#ifdef INI_WITH_JSON
-        bool inString = false;
-        int stringStart = -1;
-
-        for (int i = firstRelevantCommaIndex != -1 ? firstRelevantCommaIndex + 1 : 0; i < valueText.length(); ++i) {
-            QChar currentChar = valueText[i];
-
-            if (currentChar == '\"') {
-                // Check if the quote is escaped
-                bool escaped = false;
-                int backslashCount = 0;
-                int j = i - 1;
-                while (j >= 0 && valueText[j] == '\\') {
-                    backslashCount++;
-                    j--;
-                }
-                if (backslashCount % 2 == 1)
-                    escaped = true;
-
-                if (!escaped) {
-                    if (!inString) {
-                        inString = true;
-                        stringStart = valueStart + i;
-                    }
-                   	else {
-                        inString = false;
-                        // Apply string formatting from stringStart to current position
-                        int length = (valueStart + i + 1) - stringStart;
-                        setFormat(stringStart, length, jsonStringFormat);
-                    }
-                }
-            }
-
-            // Apply colon and comma formatting only if not inside a string
-            if (!inString) {
-                if (currentChar == ':') {
-                    setFormat(valueStart + i, 1, jsonColonFormat);
-                }
-                else if (currentChar == ',') {
-                    setFormat(valueStart + i, 1, jsonCommaFormat);
-                }
-            }
-        }
-
-        // If still inside a string (unclosed), format till end
-        if (inString && stringStart != -1) {
-            int length = text.length() - stringStart;
-            setFormat(stringStart, length, jsonStringFormat);
-        }
-
-        // 4. Apply JSON Key Formatting within JSON Substrings
-        // Find all JSON substrings and apply key formatting
-        int current = 0;
-        while (current < valueText.length()) {
-            int startBrace = valueText.indexOf('{', current);
-            if (startBrace == -1)
-                break;
-            int braceCounter = 1;
-            int endBrace = startBrace + 1;
-            while (endBrace < valueText.length() && braceCounter > 0) {
-                if (valueText[endBrace] == '{')
-                    braceCounter++;
-                else if (valueText[endBrace] == '}')
-                    braceCounter--;
-                endBrace++;
-            }
-            if (braceCounter == 0) {
-                // Found a JSON substring from startBrace to endBrace-1
-                QString jsonString = valueText.mid(startBrace, endBrace - startBrace);
-                QRegularExpressionMatchIterator keyMatches = CompiledRegex::JSON_KEY_REGEX.globalMatch(jsonString);
-                while (keyMatches.hasNext()) {
-                    QRegularExpressionMatch keyMatch = keyMatches.next();
-                    int keyStart = valueStart + startBrace + keyMatch.capturedStart();
-                    int keyLength = keyMatch.capturedLength();
-                    setFormat(keyStart, keyLength, jsonKeyFormat);
-                }
-                current = endBrace;
-            }
-            else {
-                break;
-            }
-        }
-#endif
     }
 }
 
@@ -2127,11 +2034,11 @@ QStringList getVisibleLabelsWithActionHiding(
 }
 
 void CIniHighlighter::processMappingsOptimized(QString& tooltip, const SettingInfo& info,
-	const QString& currentLang, const QString& labelStyle)
+	const QString& currentLang, const QString& labelStyle, const QTranslator* labels)
 {
-	const QString categoryLabel = tr("Category");
-	const QString contextLabel = tr("Context");
-	const QString requirementsLabel = tr("Requirements");
+	const QString categoryLabel = TooltipLabel(labels, QT_TR_NOOP("Category"));
+	const QString contextLabel = TooltipLabel(labels, QT_TR_NOOP("Context"));
+	const QString requirementsLabel = TooltipLabel(labels, QT_TR_NOOP("Requirements"));
 
 	// Process category mappings with action fallback
 	if (!info.category.isEmpty()) {
@@ -2339,10 +2246,10 @@ QTextCharFormat CIniHighlighter::determineKeyFormat(const SettingInfo& info, con
 
 void CIniHighlighter::processContentOptimized(QString& tooltip, const SettingInfo& info,
 	const QString& currentLang, const QString& settingName,
-	const QString& labelStyle)
+	const QString& labelStyle, bool softWrapDescription, const QTranslator* labels)
 {
-	const QString syntaxLabel = tr("Syntax");
-	const QString descriptionLabel = tr("Description");
+	const QString syntaxLabel = TooltipLabel(labels, QT_TR_NOOP("Syntax"));
+	const QString descriptionLabel = TooltipLabel(labels, QT_TR_NOOP("Description"));
 
 	// Process syntax
 	QString syntax = selectLocalizedContentOptimized(info.syntax, info.localizedSyntax, currentLang);
@@ -2350,6 +2257,12 @@ void CIniHighlighter::processContentOptimized(QString& tooltip, const SettingInf
 
 	// Process description
 	QString description = selectLocalizedContentOptimized(info.description, info.localizedDescriptions, currentLang);
+	if (softWrapDescription) {
+		// Join prose only. Indentation and explicit spacing may already be HTML entities.
+		static const QRegularExpression proseBreak(
+			QStringLiteral(R"((?<=\S)(?<!&nbsp;)(?<!:)\n(?=\S)(?!&nbsp;|[-*•] |\d+[.)] |\w+: ))"));
+		description.replace(proseBreak, QStringLiteral(" "));
+	}
 	appendTableRowForContent(tooltip, descriptionLabel, description, labelStyle, HtmlTags::VALUE_PREFIX, settingName, false);
 }
 
@@ -2786,15 +2699,15 @@ QString CIniHighlighter::GetSettingTooltipForPopup(const QString& settingName, c
 		});
 }
 
-QString CIniHighlighter::BuildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext)
+QString CIniHighlighter::BuildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext, bool softWrapDescription, const QString& language, const QTranslator* labels)
 {
 	if (!isValidForTooltip(settingName))
 		return QString();
 
-	return buildTooltipCore(settingName, includeMappings, includeContent, reserveSize, preferDescriptionFirst, settingValue, currentContext);
+	return buildTooltipCore(settingName, includeMappings, includeContent, reserveSize, preferDescriptionFirst, settingValue, currentContext, softWrapDescription, language, labels);
 }
 
-QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext)
+QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext, bool softWrapDescription, const QString& language, const QTranslator* labels)
 {
 	const QString normalizedSettingName = settingName.trimmed();
 	const TooltipThemeCache& themeCache = getTooltipThemeCache();
@@ -2808,7 +2721,7 @@ QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool inclu
 	const SettingInfo info = resolveSettingInfo(normalizedSettingName, settingValue);
 	if (info.name.isEmpty())
 		return QString();
-	const QString currentLang = getCurrentLanguage();
+	const QString currentLang = language.isEmpty() ? getCurrentLanguage() : normalizeLanguage(language);
 	QString contentSettingName = normalizedSettingName;
 	QString customBaseKey;
 	if (resolveCustomCompletionValue(normalizedSettingName, customCompletionRules, validSettings,
@@ -2822,7 +2735,10 @@ QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool inclu
 		headerName = info.name;
 
 	// Header
-	tooltip = HtmlTags::HTML_START % HtmlTags::TABLE_START % themeCache.tableStyle % HtmlTags::TAG_CLOSE;
+	QString tableStyle = themeCache.tableStyle;
+	if (softWrapDescription)
+		tableStyle.replace(QStringLiteral("white-space:nowrap"), QStringLiteral("white-space:pre-wrap"));
+	tooltip = HtmlTags::HTML_START % HtmlTags::TABLE_START % tableStyle % HtmlTags::TAG_CLOSE;
 	TooltipCellStyles headerStyles = getGenericStyles("Header");
 	QString headerStyleStr = headerStyles.left.toHtmlStyle();
 	tooltip += HtmlTags::TABLE_HEADER_START % headerStyleStr % HtmlTags::TAG_CLOSE
@@ -2872,15 +2788,15 @@ QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool inclu
 	}
 	else {
 		// Full tooltip: include all version rows + mappings + content (existing behavior)
-		addVersionRows(tooltip, info, themeCache.labelStyle);
+		addVersionRows(tooltip, info, themeCache.labelStyle, labels);
 		if (includeMappings)
-			processMappingsOptimized(tooltip, info, currentLang, themeCache.labelStyle);
-		processContentOptimized(tooltip, info, currentLang, contentSettingName, themeCache.labelStyle);
+			processMappingsOptimized(tooltip, info, currentLang, themeCache.labelStyle, labels);
+		processContentOptimized(tooltip, info, currentLang, contentSettingName, themeCache.labelStyle, softWrapDescription, labels);
 	}
 
 	const QString contextWarning = buildContextWarning(info, currentContext, currentLang);
 	if (!contextWarning.isEmpty())
-		appendTableRowForContent(tooltip, tr("Attention"), contextWarning, themeCache.labelStyle, HtmlTags::VALUE_PREFIX, contentSettingName, false, QStringLiteral("ContextAttention"));
+		appendTableRowForContent(tooltip, TooltipLabel(labels, QT_TR_NOOP("Attention")), contextWarning, themeCache.labelStyle, HtmlTags::VALUE_PREFIX, contentSettingName, false, QStringLiteral("ContextAttention"));
 
 	tooltip += HtmlTags::TABLE_END % HtmlTags::HTML_END;
 	return tooltip;
@@ -3482,6 +3398,9 @@ QString CIniHighlighter::TooltipStyle::toHtmlStyle() const {
 
 bool CIniHighlighter::IsValidTooltipContext(const QString& hoveredText)
 {
+	if (theGUI && theGUI->IsFollowingDocumentation() && theConf->GetBool("Options/HideIniTooltipsOnFollow", true))
+		return false;
+
 	const QString normalizedText = hoveredText.trimmed();
 	if (normalizedText.isEmpty())
 		return false;

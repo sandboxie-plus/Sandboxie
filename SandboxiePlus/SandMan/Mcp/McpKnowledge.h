@@ -4,7 +4,7 @@
 #include <QString>
 #include <QVector>
 
-class CMcpDocs;
+class CDocumentation;
 
 //
 // CMcpKnowledge - the observation-to-cause mapping.
@@ -46,7 +46,7 @@ public:
 	// Reads kb/ from the mounted pack, plus any loose kb/ directory, which
 	// wins on a clash by id. Safe to call with a NULL or unopened pack: the
 	// knowledge base is then simply empty, which the tools report plainly.
-	void			Load(CMcpDocs* pDocs);
+	void			Load(CDocumentation* pDocs);
 	int				GetCount() const		{ return m_Entries.count(); }
 	QStringList		GetSources() const		{ return m_Sources; }
 

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "OptionsWindow.h"
+#include "DocumentationWindow.h"
 #include "SandMan.h"
 #include "SettingsWindow.h"
 #include "../MiscHelpers/Common/Settings.h"
@@ -8,6 +9,27 @@
 #include "../MiscHelpers/Common/SettingsWidgets.h"
 #include "Helpers/WinAdmin.h"
 
+static constexpr int RuleHelpTypeRole = Qt::UserRole + 104;
+
+void COptionsWindow::BindRuleHelp()
+{
+	m_pControlHelp->BindTree(ui.treeForced, [](QTreeWidgetItem* item) -> QString {
+		switch (item->data(0, RuleHelpTypeRole).toInt()) {
+		case eProcess: return "ForceProcess";
+		case ePath: return "ForceFolder";
+		case eParent: return "ForceChildren";
+		default: return QString();
+		}
+	});
+	m_pControlHelp->BindTree(ui.treeBreakout, [](QTreeWidgetItem* item) -> QString {
+		switch (item->data(0, RuleHelpTypeRole).toInt()) {
+		case eProcess: return "BreakoutProcess";
+		case ePath: return "BreakoutFolder";
+		case eText: return "BreakoutDocument";
+		default: return QString();
+		}
+	});
+}
 
 void COptionsWindow::LoadForced()
 {
@@ -135,6 +157,7 @@ void COptionsWindow::AddForcedEntry(const QString& Name, int type, bool disabled
 	case eParent: Type = tr("Children"); break;
 	}
 	pItem->setText(0, Type + (Template.isEmpty() ? "" : (" (" + Template + ")")));
+	pItem->setData(0, RuleHelpTypeRole, type);
 	pItem->setData(0, Qt::UserRole, Template.isEmpty() ? type : (int)eTemplate);
 	SetProgramItem(Name, pItem, 1);
 	pItem->setFlags(pItem->flags() | Qt::ItemIsEditable);
@@ -156,6 +179,7 @@ void COptionsWindow::AddBreakoutEntry(const QString& Name, int type, bool disabl
 	}
 	pItem->setText(0, Type + (Template.isEmpty() ? "" : (" (" + Template + ")")));
 
+	pItem->setData(0, RuleHelpTypeRole, type);
 	pItem->setData(0, Qt::UserRole, Template.isEmpty() ? type : (int)eTemplate);
 	SetProgramItem(Name, pItem, 1, QString(), type == eProcess);
 	pItem->setFlags(pItem->flags() | Qt::ItemIsEditable);

@@ -420,6 +420,13 @@ void COptionsWindow::OnINetItemDoubleClicked(QTreeWidgetItem* pItem, int Column)
 	}
 	pMode->setCurrentIndex(pMode->findData(pItem->data(1, Qt::UserRole)));
 	ui.treeINet->setItemWidget(pItem, 1, pMode);
+	m_pControlHelp->BindCombo(pMode, [this, pMode](int row) {
+		QStringList names = InternetHelpTopics(pMode->itemData(row).toInt(), true);
+		// Preview the mechanism, retaining ProcessGroup as an F1 choice.
+		if (names.size() > 1)
+			names.move(1, 0);
+		return names;
+	});
 }
 
 void COptionsWindow::OnINetChanged(QTreeWidgetItem* pItem, int Column)

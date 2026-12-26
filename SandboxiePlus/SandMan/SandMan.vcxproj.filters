@@ -249,8 +249,14 @@
     <ClCompile Include="Mcp\McpOperate.cpp">
       <Filter>Mcp</Filter>
     </ClCompile>
-    <ClCompile Include="Mcp\McpDocs.cpp">
-      <Filter>Mcp</Filter>
+    <ClCompile Include="Helpers\Documentation.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="Helpers\DocumentationSearch.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="Windows\DocumentationWindow.cpp">
+      <Filter>Windows</Filter>
     </ClCompile>
     <ClCompile Include="Mcp\McpSession.cpp">
       <Filter>Mcp</Filter>
@@ -422,8 +428,17 @@
     <QtMoc Include="Mcp\McpConsent.h">
       <Filter>Mcp</Filter>
     </QtMoc>
-    <ClInclude Include="Mcp\McpDocs.h">
-      <Filter>Mcp</Filter>
+    <ClInclude Include="Helpers\Documentation.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Helpers\DocumentationSearch.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
+    <QtMoc Include="Windows\DocumentationWindow.h">
+      <Filter>Windows</Filter>
+    </QtMoc>
+    <ClInclude Include="Helpers\IniValueTokenizer.h">
+      <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="Mcp\McpRedact.h">
       <Filter>Mcp</Filter>

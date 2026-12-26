@@ -1,5 +1,5 @@
 @echo off
-REM Builds docs.7z - the offline documentation the MCP server serves to an agent.
+REM Builds docs.7z - the offline documentation shared by SandMan and the MCP server.
 REM
 REM Resolution order, so a local build stays cheap and CI stays current:
 REM
@@ -11,16 +11,18 @@ REM Pass --force to skip step 1 and always rebuild from source. That is what CI
 REM should do: a pack committed months ago would quietly ship stale settings
 REM documentation, and the agent has no way to tell.
 REM
-REM English only, and that is deliberate rather than a limitation: the pack
-REM exists for an agent, while people are sent to the online docs, so shipping
-REM every translation would roughly triple it for nobody's benefit.
-REM
 REM Non-solid (-ms=off) is also deliberate. A solid archive must be decoded from
 REM the start of the stream to reach any one member, and the access pattern here
 REM is "read two pages out of six hundred". Non-solid costs about twice the size
 REM and makes that read O(1).
 REM
 REM   build_docs_pack.cmd [--force] [--no-clone] [--repo <dir>] [--out <file>]
+REM                       [--media] [--localizations]
+REM Optional flags rebuild from source, including the English pages and index.
+REM --media adds docs-media.7z. --localizations adds docs-<locale>.7z for enabled
+REM languages. Together they also build docs-media-<locale>.7z for unique images.
+REM Sidecars use the --out stem. Use a clean output directory for distribution:
+REM unrequested packages and disabled languages are not touched.
 
 setlocal EnableDelayedExpansion
 
@@ -34,9 +36,18 @@ set "docsRepo="
 set "outFile=%scriptDir%docs.7z"
 set "force="
 set "noClone="
+set "options="
 
 :parseArgs
 if "%~1" == "" goto argsDone
+for %%A in (--media --localizations) do (
+	if /I "%~1" == "%%A" (
+		set "options=!options! %%A"
+		set "force=1"
+		shift /1
+		goto parseArgs
+	)
+)
 if /I "%~1" == "--force"    ( set "force=1"   & shift /1 & goto parseArgs )
 if /I "%~1" == "--no-clone" ( set "noClone=1" & shift /1 & goto parseArgs )
 if /I "%~1" == "--repo"     ( set "docsRepo=%~2" & shift /1 & shift /1 & goto parseArgs )
@@ -53,7 +64,7 @@ if exist "%outFile%" (
 		echo Pass --force to rebuild it from source.
 		exit /b 0
 	)
-	echo --force given, rebuilding "%outFile%" from source.
+	echo Rebuilding "%outFile%" from source.
 )
 
 set "sevenZip=C:\Program Files\7-Zip\7z.exe"
@@ -80,7 +91,6 @@ if not exist "%docsRepo%\docs\Content" (
 			exit /b 1
 		)
 		echo Cloning sandboxie-docs into "!clonedInto!" ...
-		rmdir /S /Q "!clonedInto!" >nul 2>&1
 		git clone --depth 1 https://github.com/sandboxie-plus/sandboxie-docs.git "!clonedInto!"
 		if errorlevel 1 (
 			echo ERROR: the clone failed.
@@ -104,62 +114,12 @@ if not exist "%settingsIni%" (
 	exit /b 1
 )
 
-set "listFile=%TEMP%\sbie_docs_%RANDOM%.lst"
-set "relFile=%TEMP%\sbie_docs_rel_%RANDOM%.lst"
-set "indexFile=%docsDir%\index.json"
-
-REM Content and PlusContent are the English pages; every other directory under
-REM docs\ is a translation.
-pushd "%docsDir%"
-dir /b /s /a-d Content\*.md PlusContent\*.md > "%listFile%" 2>nul
-popd
-if not exist "%listFile%" (
-	echo ERROR: could not enumerate the documentation
-	exit /b 1
-)
-
-REM dir /s writes absolute paths; make them relative to docsDir so the archive
-REM mirrors the layout of the site.
-break > "%relFile%"
-for /f "usebackq delims=" %%F in ("%listFile%") do (
-	set "line=%%F"
-	set "line=!line:%docsDir%\=!"
-	echo !line!>> "%relFile%"
-)
-del "%listFile%" >nul 2>&1
-
 REM python is on PATH on a developer machine and on a GitHub runner; the
 REM launcher is the fallback for a machine where only "py" is registered.
 set "pythonCmd=python"
 python -c "" >nul 2>&1
 if errorlevel 1 set "pythonCmd=py -3"
 
-echo Building the agent index...
-%pythonCmd% "%scriptDir%build_docs_index.py" "%docsDir%" "%settingsIni%" "%indexFile%" "@%relFile%"
-if errorlevel 1 (
-	echo ERROR: the index could not be built. Python 3 is required - the docs
-	echo repository needs it for mkdocs anyway.
-	del "%relFile%" >nul 2>&1
-	exit /b 1
-)
-echo index.json>> "%relFile%"
-
-echo Packing...
-if exist "%outFile%" del "%outFile%" >nul 2>&1
-pushd "%docsDir%"
-"%sevenZip%" a -t7z -ms=off -mx=9 "%outFile%" "@%relFile%"
-set "packResult=%ERRORLEVEL%"
-popd
-
-del "%relFile%" >nul 2>&1
-del "%indexFile%" >nul 2>&1
-
-if not "%packResult%" == "0" (
-	echo ERROR: packing failed
-	exit /b 1
-)
-
-echo.
-echo Wrote "%outFile%"
-for %%S in ("%outFile%") do echo Size: %%~zS bytes
-endlocal
+REM End the quoted directory with a dot so a trailing backslash cannot escape the quote.
+%pythonCmd% -B "%scriptDir%build_docs_pack.py" "%docsRepo%\." "%settingsIni%" "%sevenZip%" "%outFile%" %options%
+exit /b %errorlevel%

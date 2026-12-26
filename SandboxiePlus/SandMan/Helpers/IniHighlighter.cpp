@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "IniHighlighter.h"
+#include "IniValueTokenizer.h"
 #include <QMessageBox>
 #include "../MiscHelpers/Common/Settings.h"
 #include "../version.h"
@@ -132,7 +133,6 @@ namespace {
         static const QRegularExpression COMMENT_REGEX(R"(^\s*(?:#.*|;.*=.*))");
         static const QRegularExpression CLEAN_NAME_REGEX("[^a-zA-Z0-9_.]");
 		static const QRegularExpression SETTING_NAME_REGEX("^[a-zA-Z0-9_. ()-]+$");
-		static const QRegularExpression JSON_KEY_REGEX(R"("(?:(?:\\.)|[^"\\])*"(?=\s*:))");
     }
 
 	static QString findCaseInsensitiveSettingKey(const QString& keyName, const QHash<QString, SettingInfo>& settings)
@@ -727,9 +727,9 @@ CIniHighlighter::CIniHighlighter(bool bDarkMode, QTextDocument* parent, bool ena
     rule.format = valueFormat;
     highlightRules.append(rule);
 
-    // Initialize formats for value prefix and first comma
+    // Initialize formats for selectors and value delimiters
     valuePrefixFormat.setForeground(blue);
-    firstCommaFormat.setForeground(red);
+    separatorFormat.setForeground(red);
 	
 	// Future key format
 	futureKeyFormat.setForeground(QColor("darkCyan"));
@@ -749,52 +749,11 @@ CIniHighlighter::CIniHighlighter(bool bDarkMode, QTextDocument* parent, bool ena
 	unknownKeyFormat.setUnderlineStyle(QTextCharFormat::SpellCheckUnderline);
 	unknownKeyFormat.setUnderlineColor(red);
 
-#ifdef INI_WITH_JSON
-    // Initialize JSON formats
-    jsonKeyFormat.setForeground(brown);
-    jsonStringFormat.setForeground(black);
-    jsonNumberFormat.setForeground(blue);
-    jsonBoolNullFormat.setForeground(purple);
-    jsonBracesFormat.setForeground(gray);
-    jsonColonFormat.setForeground(red);
-    jsonCommaFormat.setForeground(red);
-
-    // 1. JSON Colon: Match colons not preceded by backslash
-    HighlightRule jsonRule;
-    jsonRule.pattern = QRegularExpression(R"((?<!\\):)");
-    jsonRule.format = jsonColonFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 2. JSON Comma: Match commas not preceded by backslash
-    jsonRule.pattern = QRegularExpression(R"((?<!\\),)");
-    jsonRule.format = jsonCommaFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 3. JSON Keys: "key":
-    jsonRule.pattern = QRegularExpression(R"("(?:(?:\\.)|[^"\\])*"(?=\s*:))");
-    jsonRule.format = jsonKeyFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 4. JSON Strings: "value" (excluding keys)
-    jsonRule.pattern = QRegularExpression(R"("(?:(?:\\.)|[^"\\])*"(?!\s*:))");
-    jsonRule.format = jsonStringFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 5. JSON Numbers: 123, 45.67
-    jsonRule.pattern = QRegularExpression(R"(\b-?\d+(\.\d+)?\b)");
-    jsonRule.format = jsonNumberFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 6. JSON Booleans and Null: true, false, null
-    jsonRule.pattern = QRegularExpression(R"(\b(true|false|null)\b)", QRegularExpression::CaseInsensitiveOption);
-    jsonRule.format = jsonBoolNullFormat;
-    jsonHighlightRules.append(jsonRule);
-
-    // 7. JSON Braces and Brackets: { }, [ ]
-    jsonRule.pattern = QRegularExpression(R"([\{\}\[\]])");
-    jsonRule.format = jsonBracesFormat;
-    jsonHighlightRules.append(jsonRule);
-#endif
+    valueFieldFormat.setForeground(brown);
+    valueActionFormat = valueFieldFormat;
+    valueActionFormat.setFontWeight(QFont::Bold);
+    valueLiteralFormat.setForeground(purple);
+    valueBracketFormat.setForeground(gray);
 
 	// Check if we need to load the settings file - with mutex protection
 	QString settingsPath = QCoreApplication::applicationDirPath() % "/" % DEFAULT_SETTINGS_FILE % ".ini";
@@ -1924,126 +1883,44 @@ void CIniHighlighter::highlightBlock(const QString &text)
 		}
 	}
 
-	// 4. Process the value part for value prefixes and first comma
-    // Find the position of '=' to identify the start of the value
-    int equalsIndex = text.indexOf('=');
-    if (equalsIndex != -1) {
-        // Start position of the value (after '=')
-        int valueStart = equalsIndex + 1;
-        QString valueText = text.mid(valueStart).trimmed();
+    // 4. Apply setting-specific value tokens without changing document text.
+    const int equalsIndex = text.indexOf('=');
+    if (equalsIndex < 0)
+        return;
 
-        // Iterate through the value to find the first comma outside of {}
-        int braceLevel = 0;
-        int firstRelevantCommaIndex = -1;
-        for (int i = 0; i < valueText.length(); ++i) {
-            QChar currentChar = valueText[i];
-            if (currentChar == '{') {
-                braceLevel++;
-            } else if (currentChar == '}') {
-                if (braceLevel > 0)
-                    braceLevel--;
-            } else if (currentChar == ',' && braceLevel == 0) {
-                firstRelevantCommaIndex = i;
-                break;
-            }
+    const QString keyName = text.left(equalsIndex).trimmed();
+    QString grammarKey = keyName;
+    DisabledSettingRule disabledRule;
+    if (findDisabledSettingRule(keyName, disabledRule))
+        grammarKey = disabledRule.enabledKey;
+
+    const QString lookupKey = findCaseInsensitiveSettingKey(resolveSettingLookupKey(grammarKey, validSettings), validSettings);
+    const auto tokens = IniValueTokenizer::Tokenize(grammarKey, text, equalsIndex + 1, !lookupKey.isEmpty());
+    for (const auto& token : tokens) {
+        switch (token.kind) {
+        case IniValueTokenizer::Selector:
+        case IniValueTokenizer::Number:
+            setFormat(token.start, token.length, valuePrefixFormat);
+            break;
+        case IniValueTokenizer::Field:
+            setFormat(token.start, token.length, valueFieldFormat);
+            break;
+        case IniValueTokenizer::Action:
+            setFormat(token.start, token.length, valueActionFormat);
+            break;
+        case IniValueTokenizer::String:
+            setFormat(token.start, token.length, valueFormat);
+            break;
+        case IniValueTokenizer::Literal:
+            setFormat(token.start, token.length, valueLiteralFormat);
+            break;
+        case IniValueTokenizer::Bracket:
+            setFormat(token.start, token.length, valueBracketFormat);
+            break;
+        case IniValueTokenizer::Separator:
+            setFormat(token.start, token.length, separatorFormat);
+            break;
         }
-
-        if (firstRelevantCommaIndex != -1) {
-            // Position of the first comma relative to the entire line
-            int commaPos = valueStart + firstRelevantCommaIndex;
-
-            // Highlight text before the first comma in blue
-            if (firstRelevantCommaIndex > 0) {
-                setFormat(valueStart, firstRelevantCommaIndex, valuePrefixFormat);
-            }
-
-            // Highlight the first comma in red
-            setFormat(commaPos, 1, firstCommaFormat);
-        }
-
-#ifdef INI_WITH_JSON
-        bool inString = false;
-        int stringStart = -1;
-
-        for (int i = firstRelevantCommaIndex != -1 ? firstRelevantCommaIndex + 1 : 0; i < valueText.length(); ++i) {
-            QChar currentChar = valueText[i];
-
-            if (currentChar == '\"') {
-                // Check if the quote is escaped
-                bool escaped = false;
-                int backslashCount = 0;
-                int j = i - 1;
-                while (j >= 0 && valueText[j] == '\\') {
-                    backslashCount++;
-                    j--;
-                }
-                if (backslashCount % 2 == 1)
-                    escaped = true;
-
-                if (!escaped) {
-                    if (!inString) {
-                        inString = true;
-                        stringStart = valueStart + i;
-                    }
-                   	else {
-                        inString = false;
-                        // Apply string formatting from stringStart to current position
-                        int length = (valueStart + i + 1) - stringStart;
-                        setFormat(stringStart, length, jsonStringFormat);
-                    }
-                }
-            }
-
-            // Apply colon and comma formatting only if not inside a string
-            if (!inString) {
-                if (currentChar == ':') {
-                    setFormat(valueStart + i, 1, jsonColonFormat);
-                }
-                else if (currentChar == ',') {
-                    setFormat(valueStart + i, 1, jsonCommaFormat);
-                }
-            }
-        }
-
-        // If still inside a string (unclosed), format till end
-        if (inString && stringStart != -1) {
-            int length = text.length() - stringStart;
-            setFormat(stringStart, length, jsonStringFormat);
-        }
-
-        // 4. Apply JSON Key Formatting within JSON Substrings
-        // Find all JSON substrings and apply key formatting
-        int current = 0;
-        while (current < valueText.length()) {
-            int startBrace = valueText.indexOf('{', current);
-            if (startBrace == -1)
-                break;
-            int braceCounter = 1;
-            int endBrace = startBrace + 1;
-            while (endBrace < valueText.length() && braceCounter > 0) {
-                if (valueText[endBrace] == '{')
-                    braceCounter++;
-                else if (valueText[endBrace] == '}')
-                    braceCounter--;
-                endBrace++;
-            }
-            if (braceCounter == 0) {
-                // Found a JSON substring from startBrace to endBrace-1
-                QString jsonString = valueText.mid(startBrace, endBrace - startBrace);
-                QRegularExpressionMatchIterator keyMatches = CompiledRegex::JSON_KEY_REGEX.globalMatch(jsonString);
-                while (keyMatches.hasNext()) {
-                    QRegularExpressionMatch keyMatch = keyMatches.next();
-                    int keyStart = valueStart + startBrace + keyMatch.capturedStart();
-                    int keyLength = keyMatch.capturedLength();
-                    setFormat(keyStart, keyLength, jsonKeyFormat);
-                }
-                current = endBrace;
-            }
-            else {
-                break;
-            }
-        }
-#endif
     }
 }
 

@@ -6,8 +6,6 @@
 #include <QHash>
 #include <QStringListModel>
 
-#define INI_WITH_JSON
-
 struct HighlightRule {
 	QRegularExpression pattern;
 	QTextCharFormat format;
@@ -130,26 +128,17 @@ private:
     QTextCharFormat valueFormat;
     QTextCharFormat commentFormat;
     QTextCharFormat equalsFormat; // New format for '=' character
-    QTextCharFormat valuePrefixFormat; // Format for text before first comma in value
-    QTextCharFormat firstCommaFormat;  // Format for the first comma in value
+    QTextCharFormat valuePrefixFormat; // Process selectors and numeric values
+    QTextCharFormat separatorFormat;   // Value grammar delimiters
 	QTextCharFormat futureKeyFormat;   // Format for future keys
 	QTextCharFormat removedKeyFormat;  // Format for removed keys
 	QTextCharFormat renamedKeyFormat;  // Format for renamed keys
 	QTextCharFormat unknownKeyFormat;  // Format for unknown keys
 
-#ifdef INI_WITH_JSON
-    // JSON-specific formats
-    QTextCharFormat jsonKeyFormat;
-    QTextCharFormat jsonStringFormat;
-    QTextCharFormat jsonNumberFormat;
-    QTextCharFormat jsonBoolNullFormat;
-    QTextCharFormat jsonBracesFormat;
-    QTextCharFormat jsonColonFormat;
-    QTextCharFormat jsonCommaFormat;
-
-    // JSON highlighting rules
-    QVector<HighlightRule> jsonHighlightRules;
-#endif
+    QTextCharFormat valueFieldFormat;
+    QTextCharFormat valueActionFormat;
+    QTextCharFormat valueLiteralFormat;
+    QTextCharFormat valueBracketFormat;
 
 	// Settings validation, tooltip handling and auto completion
 	QVersionNumber m_currentVersion;

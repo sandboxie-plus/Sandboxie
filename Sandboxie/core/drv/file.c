@@ -990,7 +990,7 @@ _FX BOOLEAN File_InitPaths(PROCESS *proc,
 //---------------------------------------------------------------------------
 
 
-_FX BOOLEAN File_InitProcess(PROCESS *proc)
+_FX BOOLEAN File_InitProcess(PROCESS *proc, NTSTATUS *fail_status)
 {
     BOOLEAN ok;
 
@@ -1009,8 +1009,12 @@ _FX BOOLEAN File_InitProcess(PROCESS *proc)
                                         &proc->read_file_paths,
                                         &proc->write_file_paths);
 
-    if (ok)
+    if (ok) {
         ok = WFP_UpdateProcess(proc);
+        if (! ok)
+            *fail_status = STATUS_NOT_FOUND; // No WFP entry for this process.
+    } else
+        *fail_status = STATUS_UNSUCCESSFUL;
 
     //
     // should we warn on access to internet resources
@@ -1046,6 +1050,8 @@ _FX BOOLEAN File_InitProcess(PROCESS *proc)
         if (is_closed)
             ok = FALSE;
 #endif
+        if (! ok)
+            *fail_status = STATUS_ACCESS_DENIED;
     }
 
     return ok;

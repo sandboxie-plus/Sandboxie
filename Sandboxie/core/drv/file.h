@@ -43,7 +43,7 @@ WCHAR *File_TranslateReparsePoints(const WCHAR *path, POOL *pool);
 
 BOOLEAN File_CreateBoxPath(PROCESS *proc);
 
-BOOLEAN File_InitProcess(PROCESS *proc);
+BOOLEAN File_InitProcess(PROCESS *proc, NTSTATUS *fail_status);
 
 
 //---------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "OptionsWindow.h"
+#include "DocumentationWindow.h"
 #include "SandMan.h"
 #include "SettingsWindow.h"
 #include "../MiscHelpers/Common/Settings.h"
@@ -13,6 +14,17 @@
 void COptionsWindow::CreateAccess()
 {
 	// Resource Access
+	for (EAccessType type : { eFile, eKey, eIPC, eWnd, eCOM }) {
+		QTreeWidget* tree = GetAccessTree(type);
+		m_pControlHelp->BindTree(tree, [this, tree, type](QTreeWidgetItem* item) {
+			// Read an in-progress mode without committing the editor.
+			auto* combo = qobject_cast<QComboBox*>(tree->itemWidget(item, 2));
+			bool ok;
+			int mode = (combo ? combo->currentData() : item->data(2, Qt::UserRole)).toInt(&ok);
+			return ok ? AccessHelpSetting(type, mode) : QString();
+		});
+	}
+
 	connect(ui.chkPrivacy, SIGNAL(clicked(bool)), this, SLOT(OnAccessChangedEx()));
 	connect(ui.chkUseSpecificity, SIGNAL(clicked(bool)), this, SLOT(OnAccessChangedEx()));
 	connect(ui.chkBlockWMI, SIGNAL(clicked(bool)), this, SLOT(OnAccessChangedEx()));
@@ -685,6 +697,9 @@ void COptionsWindow::OnAccessItemDoubleClicked(QTreeWidgetItem* pItem, int Colum
 	}
 	pMode->setCurrentIndex(pMode->findData(pItem->data(2, Qt::UserRole)));
 	pTree->setItemWidget(pItem, 2, pMode);
+	m_pControlHelp->BindCombo(pMode, [this, pMode, Type](int row) {
+		return QStringList{ AccessHelpSetting((EAccessType)Type, pMode->itemData(row).toInt()) };
+	});
 
 	QLineEdit* pPath = new QLineEdit();
 	pPath->setText(pItem->data(3, Qt::UserRole).toString());

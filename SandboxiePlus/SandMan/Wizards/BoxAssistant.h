@@ -5,6 +5,7 @@
 
 QT_BEGIN_NAMESPACE
 class QCheckBox;
+class QToolButton;
 class QLabel;
 class QLineEdit;
 class QRadioButton;
@@ -25,6 +26,7 @@ public:
     CBoxAssistant(QWidget *parent = nullptr);
     ~CBoxAssistant();
 
+    static QVariantMap FindMessageIssue(quint32 MsgCode);
     void TryFix(quint32 MsgCode, const QStringList& MsgData, const QString& ProcessName, const QString& BoxName);
 
     void FixKnownIssue(const QString& BoxName, const QString& KnownFix);
@@ -182,6 +184,11 @@ private slots:
 private:
     QGridLayout* m_pLayout;
     QLabel* m_pTopLabel;
+    QToolButton* m_pDocumentation;
+    void SetDocumentation(quint32 code, const QString& link);
+    quint32 m_DocumentationCode = 0;
+    QString m_DocumentationLink;
+    bool m_ManualMessage = false;
     QWidget* m_pForm;
     QMultiMap<QString, QWidget*> m_pWidgets;
 };

@@ -2,7 +2,9 @@
 #include "IniHighlighter.h"
 #include "IniValueTokenizer.h"
 #include <QMessageBox>
+#include <QTranslator>
 #include "../MiscHelpers/Common/Settings.h"
+#include "../SandMan.h"
 #include "../version.h"
 
 
@@ -1050,6 +1052,25 @@ bool CIniHighlighter::GetSettingInfo(const QString& settingName, SettingInfo* pI
 	return true;
 }
 
+QString CIniHighlighter::DocumentationKey(const QString& settingName, const QString& value)
+{
+	QMutexLocker locker(&settingsMutex);
+	const QString key = findCaseInsensitiveSettingKey(resolveSettingLookupKey(settingName, validSettings), validSettings);
+	if (key.isEmpty())
+		return findCaseInsensitiveSettingKey(settingName, templateMetadata);
+
+	// Only canonical metadata identities may reach history, never arbitrary INI values.
+	if ((key == "Template" || key == "TemplateReject") && !value.isEmpty()) {
+		const QString specific = findCaseInsensitiveSettingKey(QStringLiteral("Template_") % value.trimmed(), templateMetadata);
+		if (!specific.isEmpty()) {
+			if (key == "TemplateReject")
+				return key + "=" + specific.mid(9);
+			return specific;
+		}
+	}
+	return validSettings.value(key).name;
+}
+
 // Load settings from SbieSettings.ini
 void CIniHighlighter::loadSettingsIni(const QString& filePath)
 {
@@ -1151,7 +1172,8 @@ void CIniHighlighter::loadSettingsIni(const QString& filePath)
 			currentSection = section;
 			inConfigSection = (currentSection == "___SbieSettingsConfig_");
 			inTemplateMetadataSection = currentSection.startsWith("Template_", Qt::CaseInsensitive);
-			inSection = !inConfigSection;
+			// The authoring example in SbieSettings.ini is not a setting.
+			inSection = !inConfigSection && currentSection.compare("_SettingTemplate_", Qt::CaseInsensitive) != 0;
 			if (inSection)
 				currentInfo = SettingInfo();
 		}
@@ -1450,13 +1472,21 @@ CIniHighlighter::TooltipCellStyles CIniHighlighter::parseStyleConfig(const QStri
     return cellStyles;
 }
 
-void CIniHighlighter::addVersionRows(QString& tooltip, const SettingInfo& info, const QString& labelStyle)
+static QString TooltipLabel(const QTranslator* labels, const char* source)
 {
-    const QString addedVersionLabel = tr("Added in version");
-    const QString removedVersionLabel = tr("Removed in version");
-    const QString readdedVersionLabel = tr("Re-added in version");
-    const QString renamedVersionLabel = tr("Renamed in version");
-    const QString supersededByLabel = tr("Superseded by");
+	if (!labels)
+		return CIniHighlighter::tr(source);
+	const QString translated = labels->translate("CIniHighlighter", source);
+	return translated.isEmpty() ? QString::fromUtf8(source) : translated;
+}
+
+void CIniHighlighter::addVersionRows(QString& tooltip, const SettingInfo& info, const QString& labelStyle, const QTranslator* labels)
+{
+    const QString addedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Added in version"));
+    const QString removedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Removed in version"));
+    const QString readdedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Re-added in version"));
+    const QString renamedVersionLabel = TooltipLabel(labels, QT_TR_NOOP("Renamed in version"));
+    const QString supersededByLabel = TooltipLabel(labels, QT_TR_NOOP("Superseded by"));
 
     struct RowInfo { QString label; QString value; QString styleKey; };
     QList<RowInfo> rows = {
@@ -2004,11 +2034,11 @@ QStringList getVisibleLabelsWithActionHiding(
 }
 
 void CIniHighlighter::processMappingsOptimized(QString& tooltip, const SettingInfo& info,
-	const QString& currentLang, const QString& labelStyle)
+	const QString& currentLang, const QString& labelStyle, const QTranslator* labels)
 {
-	const QString categoryLabel = tr("Category");
-	const QString contextLabel = tr("Context");
-	const QString requirementsLabel = tr("Requirements");
+	const QString categoryLabel = TooltipLabel(labels, QT_TR_NOOP("Category"));
+	const QString contextLabel = TooltipLabel(labels, QT_TR_NOOP("Context"));
+	const QString requirementsLabel = TooltipLabel(labels, QT_TR_NOOP("Requirements"));
 
 	// Process category mappings with action fallback
 	if (!info.category.isEmpty()) {
@@ -2216,10 +2246,10 @@ QTextCharFormat CIniHighlighter::determineKeyFormat(const SettingInfo& info, con
 
 void CIniHighlighter::processContentOptimized(QString& tooltip, const SettingInfo& info,
 	const QString& currentLang, const QString& settingName,
-	const QString& labelStyle)
+	const QString& labelStyle, bool softWrapDescription, const QTranslator* labels)
 {
-	const QString syntaxLabel = tr("Syntax");
-	const QString descriptionLabel = tr("Description");
+	const QString syntaxLabel = TooltipLabel(labels, QT_TR_NOOP("Syntax"));
+	const QString descriptionLabel = TooltipLabel(labels, QT_TR_NOOP("Description"));
 
 	// Process syntax
 	QString syntax = selectLocalizedContentOptimized(info.syntax, info.localizedSyntax, currentLang);
@@ -2227,6 +2257,12 @@ void CIniHighlighter::processContentOptimized(QString& tooltip, const SettingInf
 
 	// Process description
 	QString description = selectLocalizedContentOptimized(info.description, info.localizedDescriptions, currentLang);
+	if (softWrapDescription) {
+		// Join prose only. Indentation and explicit spacing may already be HTML entities.
+		static const QRegularExpression proseBreak(
+			QStringLiteral(R"((?<=\S)(?<!&nbsp;)(?<!:)\n(?=\S)(?!&nbsp;|[-*•] |\d+[.)] |\w+: ))"));
+		description.replace(proseBreak, QStringLiteral(" "));
+	}
 	appendTableRowForContent(tooltip, descriptionLabel, description, labelStyle, HtmlTags::VALUE_PREFIX, settingName, false);
 }
 
@@ -2663,15 +2699,15 @@ QString CIniHighlighter::GetSettingTooltipForPopup(const QString& settingName, c
 		});
 }
 
-QString CIniHighlighter::BuildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext)
+QString CIniHighlighter::BuildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext, bool softWrapDescription, const QString& language, const QTranslator* labels)
 {
 	if (!isValidForTooltip(settingName))
 		return QString();
 
-	return buildTooltipCore(settingName, includeMappings, includeContent, reserveSize, preferDescriptionFirst, settingValue, currentContext);
+	return buildTooltipCore(settingName, includeMappings, includeContent, reserveSize, preferDescriptionFirst, settingValue, currentContext, softWrapDescription, language, labels);
 }
 
-QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext)
+QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext, bool softWrapDescription, const QString& language, const QTranslator* labels)
 {
 	const QString normalizedSettingName = settingName.trimmed();
 	const TooltipThemeCache& themeCache = getTooltipThemeCache();
@@ -2685,7 +2721,7 @@ QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool inclu
 	const SettingInfo info = resolveSettingInfo(normalizedSettingName, settingValue);
 	if (info.name.isEmpty())
 		return QString();
-	const QString currentLang = getCurrentLanguage();
+	const QString currentLang = language.isEmpty() ? getCurrentLanguage() : normalizeLanguage(language);
 	QString contentSettingName = normalizedSettingName;
 	QString customBaseKey;
 	if (resolveCustomCompletionValue(normalizedSettingName, customCompletionRules, validSettings,
@@ -2699,7 +2735,10 @@ QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool inclu
 		headerName = info.name;
 
 	// Header
-	tooltip = HtmlTags::HTML_START % HtmlTags::TABLE_START % themeCache.tableStyle % HtmlTags::TAG_CLOSE;
+	QString tableStyle = themeCache.tableStyle;
+	if (softWrapDescription)
+		tableStyle.replace(QStringLiteral("white-space:nowrap"), QStringLiteral("white-space:pre-wrap"));
+	tooltip = HtmlTags::HTML_START % HtmlTags::TABLE_START % tableStyle % HtmlTags::TAG_CLOSE;
 	TooltipCellStyles headerStyles = getGenericStyles("Header");
 	QString headerStyleStr = headerStyles.left.toHtmlStyle();
 	tooltip += HtmlTags::TABLE_HEADER_START % headerStyleStr % HtmlTags::TAG_CLOSE
@@ -2749,15 +2788,15 @@ QString CIniHighlighter::buildTooltipCore(const QString& settingName, bool inclu
 	}
 	else {
 		// Full tooltip: include all version rows + mappings + content (existing behavior)
-		addVersionRows(tooltip, info, themeCache.labelStyle);
+		addVersionRows(tooltip, info, themeCache.labelStyle, labels);
 		if (includeMappings)
-			processMappingsOptimized(tooltip, info, currentLang, themeCache.labelStyle);
-		processContentOptimized(tooltip, info, currentLang, contentSettingName, themeCache.labelStyle);
+			processMappingsOptimized(tooltip, info, currentLang, themeCache.labelStyle, labels);
+		processContentOptimized(tooltip, info, currentLang, contentSettingName, themeCache.labelStyle, softWrapDescription, labels);
 	}
 
 	const QString contextWarning = buildContextWarning(info, currentContext, currentLang);
 	if (!contextWarning.isEmpty())
-		appendTableRowForContent(tooltip, tr("Attention"), contextWarning, themeCache.labelStyle, HtmlTags::VALUE_PREFIX, contentSettingName, false, QStringLiteral("ContextAttention"));
+		appendTableRowForContent(tooltip, TooltipLabel(labels, QT_TR_NOOP("Attention")), contextWarning, themeCache.labelStyle, HtmlTags::VALUE_PREFIX, contentSettingName, false, QStringLiteral("ContextAttention"));
 
 	tooltip += HtmlTags::TABLE_END % HtmlTags::HTML_END;
 	return tooltip;
@@ -3359,6 +3398,9 @@ QString CIniHighlighter::TooltipStyle::toHtmlStyle() const {
 
 bool CIniHighlighter::IsValidTooltipContext(const QString& hoveredText)
 {
+	if (theGUI && theGUI->IsFollowingDocumentation() && theConf->GetBool("Options/HideIniTooltipsOnFollow", true))
+		return false;
+
 	const QString normalizedText = hoveredText.trimmed();
 	if (normalizedText.isEmpty())
 		return false;

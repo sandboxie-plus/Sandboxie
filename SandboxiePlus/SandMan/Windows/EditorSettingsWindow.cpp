@@ -17,7 +17,7 @@ struct EditorSettingInfo {
 };
 
 // Define all settings in one place - this is the single source of truth
-#define SETTING_COUNT 8
+#define SETTING_COUNT 9
 
 // Get setting metadata - single source of truth for all settings
 // This is a file-scope function with internal linkage
@@ -47,7 +47,10 @@ static EditorSettingInfo GetSettingInfo(int index)
 		 QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Hidden"), "-", QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Shown (default)")},
 		// ShowIniLineNumbers
 		{"Options/ShowIniLineNumbers", QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Show INI Line Numbers"), false, 1,
-		 QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Hidden"), "-", QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Shown (default)")}
+		 QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Hidden"), "-", QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Shown (default)")},
+		// HideIniTooltipsOnFollow
+		{"Options/HideIniTooltipsOnFollow", QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Hide INI Tooltips While Following Documentation"), false, 1,
+		 QT_TRANSLATE_NOOP("CEditorSettingsWindow", "Off"), "-", QT_TRANSLATE_NOOP("CEditorSettingsWindow", "On (default)")}
 	};
 	
 	return (index >= 0 && index < SETTING_COUNT) ? settings[index] : settings[0];
@@ -122,6 +125,7 @@ QCheckBox* CEditorSettingsWindow::GetCheckBoxByIndex(int index)
 		case 5: return chkEnableFuzzyMatching;
 		case 6: return chkShowFutureSettings;
 		case 7: return chkShowIniLineNumbers;
+		case 8: return chkHideIniTooltipsOnFollow;
 		default: return nullptr;
 	}
 }
@@ -138,6 +142,7 @@ bool* CEditorSettingsWindow::GetResetFlagByIndex(int index)
 		case 5: return &m_resetEnableFuzzyMatching;
 		case 6: return &m_resetShowFutureSettings;
 		case 7: return &m_resetShowIniLineNumbers;
+		case 8: return &m_resetHideIniTooltipsOnFollow;
 		default: return nullptr;
 	}
 }
@@ -191,6 +196,8 @@ void CEditorSettingsWindow::InitializeTable()
 	checkboxes[5] = chkEnableFuzzyMatching = new QCheckBox(this);
 	checkboxes[6] = chkShowFutureSettings = new QCheckBox(this);
 	checkboxes[7] = chkShowIniLineNumbers = new QCheckBox(this);
+	checkboxes[8] = chkHideIniTooltipsOnFollow = new QCheckBox(this);
+	chkHideIniTooltipsOnFollow->setToolTip(tr("Hide INI hover tooltips when Follow Documentation is enabled and the documentation window is visible."));
 	
 	// Configure checkboxes and populate table using metadata
 	for (int i = 0; i < SETTING_COUNT; ++i) {
@@ -424,6 +431,7 @@ int CEditorSettingsWindow::GetOriginalValue(int index) const
 		case 5: return m_originalEnableFuzzyMatching ? 1 : 0;
 		case 6: return m_originalShowFutureSettings ? 1 : 0;
 		case 7: return m_originalShowIniLineNumbers ? 1 : 0;
+		case 8: return m_originalHideIniTooltipsOnFollow ? 1 : 0;
 		default: return 0;
 	}
 }
@@ -492,6 +500,7 @@ void CEditorSettingsWindow::StoreOriginalValues()
 	m_originalEnableFuzzyMatching = chkEnableFuzzyMatching->isChecked();
 	m_originalShowFutureSettings = chkShowFutureSettings->isChecked();
 	m_originalShowIniLineNumbers = chkShowIniLineNumbers->isChecked();
+	m_originalHideIniTooltipsOnFollow = chkHideIniTooltipsOnFollow->isChecked();
 }
 
 void CEditorSettingsWindow::RestoreOriginalValues()

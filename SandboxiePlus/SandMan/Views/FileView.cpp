@@ -14,6 +14,7 @@
 #include "../MiscHelpers/Common/OtherFunctions.h"
 #include "../QSbieAPI/SbieUtils.h"
 #include "../Windows/SettingsWindow.h"
+#include "../Windows/DocumentationWindow.h"
 #include <QKeyEvent>
 #include <QDir>
 #include <QDirIterator>
@@ -329,6 +330,11 @@ bool CFileFilterProxyModel::lessThan(const QModelIndex &source_left, const QMode
 
 QSet<CFileView*> CFileView::s_Instances;
 
+QString CFileView::DocumentationUrl()
+{
+	return QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/FileBrowser/");
+}
+
 CFileView::CFileView(QWidget *parent)
 	: QWidget(parent)
 {
@@ -337,6 +343,8 @@ CFileView::CFileView(QWidget *parent)
 	this->setLayout(m_pMainLayout);
 
     m_pTreeView = new QTreeViewEx();
+	setProperty("documentationBackgroundGuide", DocumentationUrl());
+	CControlHelp::BindTreeBackground(m_pTreeView, DocumentationUrl());
     m_pTreeView->setColumnFixed(0, true);
     m_pTreeView->setAlternatingRowColors(theConf->GetBool("Options/AltRowColors", false));
     m_pMainLayout->addWidget(m_pTreeView, 0, 0);
@@ -1594,6 +1602,10 @@ CFileBrowserWindow::CFileBrowserWindow(const CSandBoxPtr& pBox, QWidget *parent)
     m_FileView = new CFileView();
     m_FileView->SetBox(pBox);
     m_pMainLayout->addWidget(m_FileView, 0, 0);
+
+	setProperty("documentationBackgroundGuide", CFileView::DocumentationUrl());
+	auto* help = CControlHelp::ForWindow(this);
+	help->SetF1Fallback([](QWidget*) { return CFileView::DocumentationUrl(); });
 
 	this->setWindowTitle(tr("%1 - Files").arg(CSandMan::GetBoxDisplayName(pBox)));
 

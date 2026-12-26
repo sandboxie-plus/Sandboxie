@@ -573,6 +573,183 @@ Diagnostic data an agent reads can contain text written by programs inside a san
              </item>
             </layout>
            </widget>
+           <widget class="QWidget" name="tabDocumentation">
+            <attribute name="title">
+             <string>Documentation</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="layoutDocumentationScroll">
+             <property name="leftMargin"><number>9</number></property>
+             <property name="topMargin"><number>9</number></property>
+             <property name="rightMargin"><number>9</number></property>
+             <property name="bottomMargin"><number>9</number></property>
+             <item>
+              <widget class="QScrollArea" name="scrollDocumentation">
+               <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+               <property name="widgetResizable"><bool>true</bool></property>
+               <widget class="QWidget" name="documentationContents">
+            <layout class="QVBoxLayout" name="layoutDocumentationTab">
+             <property name="leftMargin"><number>0</number></property>
+             <property name="topMargin"><number>0</number></property>
+             <property name="rightMargin"><number>0</number></property>
+             <property name="bottomMargin"><number>0</number></property>
+             <item>
+              <widget class="QLabel" name="lblDocumentationHeader">
+               <property name="font">
+                <font>
+                 <bold>true</bold>
+                 <kerning>true</kerning>
+                </font>
+               </property>
+               <property name="text">
+                <string>Documentation Options</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="gridDocumentationOptions" columnstretch="0,2,1">
+               <item row="0" column="2">
+                <spacer name="spacerDocumentationOptions">
+                 <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                 <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+                </spacer>
+               </item>
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblDocumentation">
+                 <property name="text">
+                  <string>Open documentation using:</string>
+                 </property>
+                 <property name="buddy">
+                  <cstring>cmbDocumentationMode</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="cmbDocumentationMode">
+                 <item>
+                  <property name="text">
+                   <string>Online documentation</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Built-in documentation browser</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Ask every time</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="1" column="0" colspan="3">
+                <widget class="QCheckBox" name="chkDocumentationFallback">
+                 <property name="text">
+                  <string>Open online documentation when unavailable locally</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lblDocumentationSource">
+                 <property name="text">
+                  <string>Documentation source:</string>
+                 </property>
+                 <property name="buddy">
+                  <cstring>cmbDocumentationSource</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QComboBox" name="cmbDocumentationSource">
+                 <property name="toolTip">
+                  <string>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</string>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Documentation and metadata</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Documentation only</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Metadata only</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="lblDocumentationLanguage">
+                 <property name="text"><string>Documentation language:</string></property>
+                 <property name="buddy"><cstring>cmbDocumentationLanguage</cstring></property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QComboBox" name="cmbDocumentationLanguage">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="toolTip"><string>Automatic follows the interface language. Missing translations fall back to English.</string></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QTreeWidget" name="treeDocumentationPackages">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Ignored" vsizetype="Expanding">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="rootIsDecorated"><bool>false</bool></property>
+               <column><property name="text"><string>Package</string></property></column>
+               <column><property name="text"><string>Location</string></property></column>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnReloadDocumentation">
+               <property name="text"><string>Reload Documentation Packages</string></property>
+               <property name="toolTip"><string>Reopen local documentation archives and refresh the browser without restarting SandMan.</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="chkDocumentationIndex">
+               <property name="text"><string>Build search index in background</string></property>
+               <property name="toolTip"><string>Prepare searchable document text when the offline browser opens. Existing search remains available.</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="chkDocumentationCache">
+               <property name="text"><string>Save search index between sessions</string></property>
+               <property name="toolTip"><string>Store extracted documentation text under Documentation/SearchCache in the configuration directory. Turning this off does not delete existing files.</string></property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="spacerDocumentation">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>40</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+               </widget>
+              </widget>
+             </item>
+            </layout>
+           </widget>
           </widget>
          </item>
         </layout>
@@ -1697,7 +1874,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                  </property>
                 </widget>
                </item>
-               <item row="8" column="0">
+               <item row="9" column="0">
                 <widget class="QLabel" name="label_35">
                  <property name="text">
                   <string>Fallback:</string>
@@ -1707,7 +1884,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                  </property>
                 </widget>
                </item>
-               <item row="10" column="1">
+               <item row="11" column="1">
                 <spacer name="verticalSpacer_149">
                  <property name="orientation">
                   <enum>Qt::Orientation::Vertical</enum>
@@ -1720,13 +1897,29 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                  </property>
                 </spacer>
                </item>
-               <item row="8" column="1">
+               <item row="9" column="1">
                 <widget class="QComboBox" name="cmbFallbackActiveMonitor"/>
                </item>
                <item row="5" column="1">
                 <widget class="QComboBox" name="cmbNotificationLaunchMonitor"/>
                </item>
+               <item row="7" column="0">
+                <widget class="QLabel" name="lblDocumentationLaunchMonitor">
+                 <property name="text">
+                  <string>Documentation Browser:</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                 </property>
+                 <property name="buddy">
+                  <cstring>cmbDocumentationLaunchMonitor</cstring>
+                 </property>
+                </widget>
+               </item>
                <item row="7" column="1">
+                <widget class="QComboBox" name="cmbDocumentationLaunchMonitor"/>
+               </item>
+               <item row="8" column="1">
                 <spacer name="verticalSpacer_18">
                  <property name="orientation">
                   <enum>Qt::Orientation::Vertical</enum>
@@ -1758,7 +1951,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                <item row="3" column="1">
                 <widget class="QComboBox" name="cmbNonMainLaunchMonitor"/>
                </item>
-               <item row="9" column="1" colspan="2">
+               <item row="10" column="1" colspan="2">
                 <widget class="QLabel" name="lblWindowLocationHint">
                  <property name="text">
                   <string>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</string>
@@ -3815,6 +4008,14 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
   <tabstop>treeMessages</tabstop>
   <tabstop>btnAddMessage</tabstop>
   <tabstop>btnDelMessage</tabstop>
+  <tabstop>cmbDocumentationMode</tabstop>
+  <tabstop>chkDocumentationFallback</tabstop>
+  <tabstop>cmbDocumentationSource</tabstop>
+  <tabstop>cmbDocumentationLanguage</tabstop>
+  <tabstop>treeDocumentationPackages</tabstop>
+  <tabstop>btnReloadDocumentation</tabstop>
+  <tabstop>chkDocumentationIndex</tabstop>
+  <tabstop>chkDocumentationCache</tabstop>
   <tabstop>tabsShell</tabstop>
   <tabstop>chkAutoStart</tabstop>
   <tabstop>chkSvcStart</tabstop>

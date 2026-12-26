@@ -222,6 +222,15 @@ public:
 		pSpinBox->setProperty(ValueBaselineProperty, SpinBoxValue(pSpinBox));
 	}
 
+	void CaptureValueBaseline(QComboBox* pCombo, int savedIndex)
+	{
+		if (!pCombo || pCombo->isEditable() || IsValueExcluded(pCombo)) return;
+		SetValueHighlight(pCombo, false);
+		pCombo->setProperty(ValueBaselineProperty, QString::number(savedIndex));
+		if (m_bEnabled)
+			UpdateValueHighlight(pCombo);
+	}
+
 	void CaptureValueBaselines()
 	{
 		foreach(QComboBox* pCombo, m_pRoot->findChildren<QComboBox*>()) {

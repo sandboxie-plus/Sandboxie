@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "McpServer.h"
 #include "McpTools.h"
-#include "McpDocs.h"
+#include "../Helpers/Documentation.h"
 #include "McpKnowledge.h"
 #include "McpSession.h"
 #include "McpStream.h"
@@ -68,7 +68,6 @@ CMcpServer::CMcpServer(QObject* parent)
  : QObject(parent)
 {
 	m_pHttp = NULL;
-	m_pDocs = NULL;
 	m_pKnowledge = NULL;
 	m_pSessions = new CMcpSessionManager(this);
 	m_pAudit = new CMcpAudit();
@@ -157,15 +156,13 @@ bool CMcpServer::Start(const QString& Endpoint)
 
 	// The documentation is the one capability that works with Sandboxie stopped,
 	// so it is mounted regardless of driver state.
-	if (!m_pDocs) {
-		m_pDocs = new CMcpDocs();
-		if (m_pDocs->Open())
-			Log(CHttpServer::eLogDebug, tr("documentation pack mounted: %1 pages from %2")
-				.arg(m_pDocs->GetPageCount()).arg(m_pDocs->GetPackPath()));
-		else
-			Log(CHttpServer::eLogWarning, tr("no documentation pack found - docs lookups will be unavailable"));
-	}
-	McpTools::SetDocs(m_pDocs);
+	CDocumentation* pDocs = theGUI->GetDocumentation(true);
+	if (pDocs->IsOpen())
+		Log(CHttpServer::eLogDebug, tr("documentation pack mounted: %1 pages from %2")
+			.arg(pDocs->GetPageCount()).arg(pDocs->GetPackPath()));
+	else
+		Log(CHttpServer::eLogWarning, tr("no documentation pack found - docs lookups will be unavailable"));
+	McpTools::SetDocs(pDocs);
 
 	// The knowledge base rides along with the pack, and like the pack it does
 	// not need the driver: knowing what a problem usually is does not require
@@ -174,7 +171,7 @@ bool CMcpServer::Start(const QString& Endpoint)
 	// of the loose directory.
 	if (!m_pKnowledge)
 		m_pKnowledge = new CMcpKnowledge();
-	m_pKnowledge->Load(m_pDocs);
+	m_pKnowledge->Load(pDocs);
 	McpTools::SetKnowledge(m_pKnowledge);
 	if (m_pKnowledge->GetCount())
 		Log(CHttpServer::eLogDebug, tr("knowledge base: %1 entries from %2")
@@ -226,10 +223,6 @@ void CMcpServer::Stop()
 	McpTools::SetDocs(NULL);
 	McpOperate::SetConsent(NULL);
 	McpReport::SetConsent(NULL);
-	if (m_pDocs) {
-		delete m_pDocs;
-		m_pDocs = NULL;
-	}
 	if (m_pHttp) {
 		m_pHttp->deleteLater();
 		m_pHttp = NULL;

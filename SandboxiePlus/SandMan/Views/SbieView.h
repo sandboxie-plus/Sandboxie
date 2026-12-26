@@ -46,6 +46,7 @@ public:
 
 	virtual QTreeViewEx*		GetTree() { return m_pSbieTree; }
 	CSbieModel*					GetSbieModel() { return m_pSbieModel; }
+	bool						IsCurrentBoxOrGroup() const;
 	bool						IsRecentlyScrolled(quint64 now, int graceMs) const;
 	void						SetAutoExpand(bool bExpand, bool bLegacy);
 

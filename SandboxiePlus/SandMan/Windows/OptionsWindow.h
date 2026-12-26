@@ -406,6 +406,7 @@ protected:
 
 	QString GetActionFile();
 
+	static constexpr int CopyHelpActionRole = Qt::UserRole + 104;
 	QString GetCopyActionStr(ECopyAction Action);
 	void ParseAndAddCopyRule(const QString& Value, ECopyAction Action, bool disabled = false, const QString& Template = QString());
 	void CloseCopyEdit(bool bSave = true);
@@ -546,6 +547,9 @@ protected:
 	QString ExpandPath(EAccessType Type, const QString& Path);
 	void AddAccessEntry(EAccessType Type, EAccessMode Mode, QString Program, const QString& Path, bool disabled = false, const QString& Template = QString());
 	QString MakeAccessStr(EAccessType Type, EAccessMode Mode);
+	QString AccessHelpSetting(EAccessType type, int mode);
+	static QString CopyHelpSetting(int action);
+	QStringList InternetHelpTopics(int mode, bool exception) const;
 	void SaveAccessList();
 	QList<EAccessMode> GetAccessModes(EAccessType Type);
 	void DeleteAccessEntry(QTreeWidgetItem* pItem, int Column = 0);
@@ -619,6 +623,9 @@ protected:
 	bool m_SkipSaveOnToggle; // Skip saving to config when applying reset settings
 
 	bool m_ConfigDirty;
+	bool m_SettingsHelpPending = false;
+	bool m_IniHelpPending = false;
+	bool m_IniEditing = false;
 	bool m_StartRadioBaselineLoaded;
 	CPendingChanges m_PendingChanges{this, &m_HoldChange, PendingItemTemplateRole, false};
 	QColor m_BorderColor;
@@ -712,6 +719,9 @@ private:
 	void WriteTextSafe(const QString& Name, const QString& Value);
 	QString ReadTextSafe(const QString& Name, const QString& Default);
 
+	void BindSettingHelp();
+	void BindRuleHelp();
+	class CControlHelp* m_pControlHelp = nullptr;
 	Ui::OptionsWindow ui;
 	QCheckBox* m_pUseIcon;
 	QToolButton* m_pPickIcon;

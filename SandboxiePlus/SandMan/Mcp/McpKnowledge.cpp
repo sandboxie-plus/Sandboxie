@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "McpKnowledge.h"
-#include "McpDocs.h"
+#include "../Helpers/Documentation.h"
 // theConf, for the configuration directory
 #include "../../MiscHelpers/Common/Settings.h"
 #include <QDir>
@@ -149,7 +149,7 @@ bool CMcpKnowledge::Parse(const QString& Text, const QString& Source, SEntry* pO
 	return !pOut->Id.isEmpty();
 }
 
-void CMcpKnowledge::Load(CMcpDocs* pDocs)
+void CMcpKnowledge::Load(CDocumentation* pDocs)
 {
 	m_Entries.clear();
 	m_Sources.clear();

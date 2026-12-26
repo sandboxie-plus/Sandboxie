@@ -267,7 +267,7 @@ CControlHelp* CControlHelp::ForWindow(QWidget* window)
 QAction* CControlHelp::CreateGuide(const QString& title, const QString& path)
 {
 	auto* guide = new QAction(title, this);
-	guide->setData(QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/%1/").arg(path));
+	guide->setData(QStringLiteral("sbie://docs/%1/").arg(path));
 	connect(guide, &QAction::triggered, this, [guide]() { theGUI->OpenUrl(guide->data().toUrl()); });
 	return guide;
 }

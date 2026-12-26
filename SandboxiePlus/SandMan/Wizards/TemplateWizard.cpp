@@ -15,7 +15,7 @@
 #include "../MiscHelpers/Common/CheckableMessageBox.h"
 
 
-static const QString TemplateGuide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/Content/TemplateArchitecture/");
+static const QString TemplateGuide = QStringLiteral("sbie://docs/Content/TemplateArchitecture/");
 
 CTemplateWizard::CTemplateWizard(ETemplateType Type, QWidget *parent)
     : QWizard(parent)

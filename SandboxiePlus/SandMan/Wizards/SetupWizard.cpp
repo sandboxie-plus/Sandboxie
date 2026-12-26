@@ -18,7 +18,7 @@
 
 static QString SetupGuide(const QString& article)
 {
-    return "https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/" + article + "/";
+    return "sbie://docs/PlusContent/" + article + "/";
 }
 
 CSetupWizard::CSetupWizard(int iOldLevel, QWidget *parent)

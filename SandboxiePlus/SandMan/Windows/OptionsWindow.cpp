@@ -1010,7 +1010,7 @@ void COptionsWindow::BindSettingHelp()
 	for (auto* button : { ui.radStartAll, ui.radStartSelected, ui.radStartExcept })
 		help->BindTopics(button, { "ClosedIpcPath", "ProcessGroup" });
 	auto setGuide = [](const QString& path, std::initializer_list<QWidget*> widgets) {
-		const QString url = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/") + path;
+		const QString url = QStringLiteral("sbie://docs/") + path;
 		for (QWidget* widget : widgets)
 			widget->setProperty("documentationGuide", url);
 	};

@@ -32,7 +32,7 @@ CSnapshotsWindow::CSnapshotsWindow(const CSandBoxPtr& pBox, QWidget *parent)
 	auto* help = new CControlHelp(this, 's');
 	help->EnableFollowing();
 	help->SetPendingCheck([this]() { return m_SaveInfoPending != 0; });
-	const QString guide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/BoxSnapshots/");
+	const QString guide = QStringLiteral("sbie://docs/PlusContent/BoxSnapshots/");
 	setProperty("documentationWindowGuide", guide);
 	ui.groupBox->setProperty("documentationGuide", guide);
 	ui.groupBox_2->setProperty("documentationGuide", guide);

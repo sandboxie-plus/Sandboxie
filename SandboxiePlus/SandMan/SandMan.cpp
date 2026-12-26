@@ -1890,9 +1890,9 @@ void CSandMan::CreateView(int iViewMode)
 	});
 	m_pFileView = new CFileView();
 
-	const QString mainGuide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/SandMan/");
-	const QString boxGuide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/SandboxManagement/");
-	const QString recoveryGuide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/FileRecovery/#recovery-log");
+	const QString mainGuide = QStringLiteral("sbie://docs/PlusContent/SandMan/");
+	const QString boxGuide = QStringLiteral("sbie://docs/PlusContent/SandboxManagement/");
+	const QString recoveryGuide = QStringLiteral("sbie://docs/PlusContent/FileRecovery/#recovery-log");
 	setProperty("documentationBackgroundGuide", mainGuide);
 	m_pMainWidget->setProperty("documentationBackgroundGuide", mainGuide);
 	statusBar()->setProperty("documentationBackgroundGuide", mainGuide);
@@ -2011,7 +2011,7 @@ void CSandMan::CreateView(int iViewMode)
 		connect(m_pMessageLog->GetTree(), SIGNAL(itemDoubleClicked(QTreeWidgetItem*, int)), this, SLOT(OnMessageLogDblClick(QTreeWidgetItem*, int)));
 
 		SetupMessageActions();
-		const QString messageGuide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/Content/SBIEMessages/");
+		const QString messageGuide = QStringLiteral("sbie://docs/Content/SBIEMessages/");
 		m_pMessageLog->setProperty("documentationBackgroundGuide", messageGuide);
 		CControlHelp::BindTreeBackground(m_pMessageLog->GetView(), messageGuide);
 		m_pLogTabs->addTab(m_pMessageLog, tr("Sbie Messages"));
@@ -6510,15 +6510,34 @@ CDocumentationWindow* CSandMan::GetDocumentationWindow()
 	return m_pDocumentationWindow.data();
 }
 
-static const QString DocumentationRoot = "/sandboxie-docs/";
+#ifndef DEFAULT_DOCUMENTATION_SOURCE
+// Build default: 0 for GitHub Pages, 1 for the Sandboxie-Plus website.
+#define DEFAULT_DOCUMENTATION_SOURCE 0
+#endif
+
+static const QUrl GitHubDocumentation("https://sandboxie-plus.github.io/sandboxie-docs/");
+static const QUrl WebsiteDocumentation("https://sandboxie-plus.com/sandboxie/");
+
+static bool UseDocumentationWebsite()
+{
+	const int source = theConf->GetInt("Options/DocumentationOnlineSource", 0);
+	return source == 1 || (source != 2 && DEFAULT_DOCUMENTATION_SOURCE == 1);
+}
 
 QUrl CSandMan::OnlineDocumentationUrl(const QString& path, const QString& fragment, const QString& setting)
 {
-	QUrl url("https://sandboxie-plus.github.io");
-	url.setPath(DocumentationRoot + (path.isEmpty() ? QString() : path.chopped(3) + "/"));
-	if (path.isEmpty() && !setting.isEmpty()) {
+	const bool website = UseDocumentationWebsite();
+	QUrl url = website ? WebsiteDocumentation : GitHubDocumentation;
+	QString article = path;
+	if (article.endsWith(".md", Qt::CaseInsensitive))
+		article.chop(3);
+	if (website)
+		article = article.section('/', -1).toLower();
+	if (!article.isEmpty())
+		url.setPath(url.path() + article + "/");
+	else if (!setting.isEmpty()) {
 		QUrlQuery query;
-		query.addQueryItem("q", setting.startsWith("Template_") ? QString("Template") : setting);
+		query.addQueryItem(website ? "s" : "q", setting.startsWith("Template_") ? QString("Template") : setting);
 		url.setQuery(query);
 	}
 	url.setFragment(fragment);
@@ -6529,8 +6548,16 @@ void CSandMan::OpenOnlineDocumentation(const QString& path, const QString& fragm
 {
 	// Explicit online navigation must not re-enter the documentation preference.
 	const QUrl url = OnlineDocumentationUrl(path, fragment, setting);
-	if (!url.isEmpty())
-		OpenBrowser(url, nullptr);
+	if (url.isEmpty())
+		return;
+#ifndef _WIN32
+	// QDesktopServices calls our HTTPS handler synchronously before opening the system browser.
+	m_OnlineDocumentationTarget = url;
+#endif
+	OpenBrowser(url, nullptr);
+#ifndef _WIN32
+	m_OnlineDocumentationTarget.clear();
+#endif
 }
 
 bool CSandMan::DocumentationName(const QUrl& url, QString& name)
@@ -6544,25 +6571,33 @@ bool CSandMan::DocumentationName(const QUrl& url, QString& name)
 		if (url != QUrl("https://sandboxie-plus.com/go.php?to=sbie-delete-v2"))
 			return false;
 		name = "Content/Delete-V2";
-	} else if (url.scheme() == "sbie" && url.host() == "docs") {
-		if (name == "/check" || name == "/installer" || name == "/apply" || name.count('/') != 1)
+	} else {
+		const bool internal = url.scheme() == "sbie" && url.host() == "docs";
+		const bool web = url.scheme() == "https" || url.scheme() == "http";
+		const bool github = web && url.host() == GitHubDocumentation.host() && name.startsWith(GitHubDocumentation.path());
+		const bool website = web && url.host() == WebsiteDocumentation.host() && name.startsWith(WebsiteDocumentation.path());
+		if (internal) {
+			if (name == "/check" || name == "/installer" || name == "/apply")
+				return false;
+			name.remove(0, 1);
+		} else if (github || website)
+			name.remove(0, (github ? GitHubDocumentation : WebsiteDocumentation).path().size());
+		else
 			return false;
-		name.remove(0, 1);
-	} else if ((url.scheme() == "https" || url.scheme() == "http")
-		&& url.host() == "sandboxie-plus.github.io" && name.startsWith(DocumentationRoot)) {
-		name.remove(0, DocumentationRoot.size());
-		if (!name.isEmpty()) {
-			if (!name.startsWith("Content/") && !name.startsWith("PlusContent/"))
-				return false;
-			if (name.endsWith('/'))
-				name.chop(1);
-			else if (name.endsWith(".html"))
-				name.chop(5);
-			else if (name.section('/', -1).contains('.'))
-				return false;
-		}
-	} else
-		return false;
+
+		if (name.endsWith('/'))
+			name.chop(1);
+		if (name.endsWith(".html"))
+			name.chop(5);
+		if (name.isEmpty())
+			return true;
+		const bool qualified = name.startsWith("Content/") || name.startsWith("PlusContent/");
+		if ((github && !qualified) || (website && qualified) || name.count('/') != (qualified ? 1 : 0))
+			return false;
+		const QString stem = name.section('/', -1);
+		if (stem.isEmpty() || stem.contains('.') || stem.contains('\\'))
+			return false;
+	}
 
 	return true;
 }
@@ -6572,8 +6607,17 @@ bool CSandMan::RouteDocumentation(const QUrl& url)
 	QString name;
 	if (!DocumentationName(url, name))
 		return false;
+
+	auto openOnline = [&]() {
+		// A flat legacy link needs the archive to recover its directory and original case.
+		QString path = name;
+		if (!name.isEmpty() && !name.contains('/') && !UseDocumentationWebsite())
+			path = GetDocumentation()->ResolvePage(name);
+		OpenOnlineDocumentation(path, url.fragment(), name);
+		return true;
+	};
 	switch (ChooseDocumentationTarget()) {
-	case DocumentationTarget::Online: return false;
+	case DocumentationTarget::Online: return openOnline();
 	case DocumentationTarget::Cancel: return true;
 	case DocumentationTarget::Offline: break;
 	}
@@ -6597,7 +6641,7 @@ bool CSandMan::RouteDocumentation(const QUrl& url)
 	if (!path.isEmpty() && GetDocumentationWindow()->ShowPage(path, url.fragment()))
 		return true;
 	if (theConf->GetBool("Options/DocumentationOnlineFallback", true))
-		return false;
+		return openOnline();
 	QMessageBox::information(QApplication::activeWindow(), tr("Documentation"),
 		tr("This documentation is not available offline."));
 	return true;
@@ -6666,7 +6710,7 @@ void CSandMan::OpenSettingDocumentation(const QString& name, char context, bool 
 
 void CSandMan::OpenUrl(QUrl url)
 {
-	if (RouteDocumentation(url))
+	if (url != m_OnlineDocumentationTarget && RouteDocumentation(url))
 		return;
 	QString scheme = url.scheme();
 	QString host = url.host();
@@ -6697,7 +6741,8 @@ void CSandMan::OpenUrl(QUrl url)
 		else if (path == "/apply")
 			m_pUpdater->ApplyUpdate(COnlineUpdater::eFull, false);
 		else {
-			QUrl online("https://sandboxie-plus.com/sandboxie" + path);
+			QUrl online = WebsiteDocumentation;
+			online.setPath(online.path().chopped(1) + path);
 			if (host == "docs" && url.hasFragment())
 				online.setFragment(url.fragment());
 			OpenUrl(online);
@@ -7041,7 +7086,7 @@ void CSandMan::OnHelp()
 	if (sender() == m_pContribution)
 		Open(QUrl("https://sandboxie-plus.com/go.php?to=sbie-contribute"));
 	else if (sender() == m_pManual)
-		Open(QUrl("https://sandboxie-plus.com/go.php?to=sbie-docs"));
+		OpenOnlineDocumentation(QString(), QString());
 	else if (sender() == m_pForum)
 		Open(QUrl("https://sandboxie-plus.com/go.php?to=sbie-forum"));
 	else

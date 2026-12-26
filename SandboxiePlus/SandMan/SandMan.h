@@ -7,6 +7,7 @@
 #include "../MiscHelpers/Common/PanelView.h"
 #include "../MiscHelpers/Common/ProgressDialog.h"
 #include <QTranslator>
+#include <QUrl>
 
 #include "../version.h"
 
@@ -285,6 +286,7 @@ protected:
 	int					m_CompatChecks = 0;
 	QScopedPointer<CDocumentation> m_Documentation;
 	QPointer<CDocumentationWindow> m_pDocumentationWindow;
+	QUrl				m_OnlineDocumentationTarget;
 	CMcpServer*         m_pMcpServerImpl;
 	// Rate limiting for the doorbell: a client that retries in a loop must not
 	// be able to put a prompt on screen repeatedly, and a declined prompt is a

@@ -253,7 +253,7 @@ CTraceView::CTraceView(bool bStandAlone, QWidget* parent) : QWidget(parent)
 	m_pMainLayout->setContentsMargins(0,0,0,0);
 	this->setLayout(m_pMainLayout);
 
-	const QString guide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/TraceLog/");
+	const QString guide = QStringLiteral("sbie://docs/PlusContent/TraceLog/");
 	setProperty("documentationBackgroundGuide", guide);
 	auto* help = CControlHelp::ForWindow(window());
 	if (bStandAlone) {

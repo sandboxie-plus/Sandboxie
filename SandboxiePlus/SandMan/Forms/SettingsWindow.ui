@@ -642,14 +642,46 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                  </item>
                 </widget>
                </item>
-               <item row="1" column="0" colspan="3">
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblDocumentationOnlineSource">
+                 <property name="text">
+                  <string>Online documentation source:</string>
+                 </property>
+                 <property name="buddy">
+                  <cstring>cmbDocumentationOnlineSource</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QComboBox" name="cmbDocumentationOnlineSource">
+                 <property name="toolTip">
+                  <string>Default uses the website selected for this build. Article availability and section links may differ between websites.</string>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Default</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Sandboxie-Plus Website</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>GitHub Pages</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="2" column="0" colspan="3">
                 <widget class="QCheckBox" name="chkDocumentationFallback">
                  <property name="text">
                   <string>Open online documentation when unavailable locally</string>
                  </property>
                 </widget>
                </item>
-               <item row="2" column="0">
+               <item row="3" column="0">
                 <widget class="QLabel" name="lblDocumentationSource">
                  <property name="text">
                   <string>Documentation source:</string>
@@ -659,7 +691,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                  </property>
                 </widget>
                </item>
-               <item row="2" column="1">
+               <item row="3" column="1">
                 <widget class="QComboBox" name="cmbDocumentationSource">
                  <property name="toolTip">
                   <string>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</string>
@@ -681,13 +713,13 @@ Diagnostic data an agent reads can contain text written by programs inside a san
                  </item>
                 </widget>
                </item>
-               <item row="3" column="0">
+               <item row="4" column="0">
                 <widget class="QLabel" name="lblDocumentationLanguage">
                  <property name="text"><string>Documentation language:</string></property>
                  <property name="buddy"><cstring>cmbDocumentationLanguage</cstring></property>
                 </widget>
                </item>
-               <item row="3" column="1">
+               <item row="4" column="1">
                 <widget class="QComboBox" name="cmbDocumentationLanguage">
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
@@ -4009,6 +4041,7 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
   <tabstop>btnAddMessage</tabstop>
   <tabstop>btnDelMessage</tabstop>
   <tabstop>cmbDocumentationMode</tabstop>
+  <tabstop>cmbDocumentationOnlineSource</tabstop>
   <tabstop>chkDocumentationFallback</tabstop>
   <tabstop>cmbDocumentationSource</tabstop>
   <tabstop>cmbDocumentationLanguage</tabstop>

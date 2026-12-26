@@ -547,6 +547,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.uiLang, SIGNAL(currentIndexChanged(int)), this, SLOT(OnChangeGUI()));
 
 	connect(ui.chkSandboxUrls, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationOnlineSource, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbDocumentationMode, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbDocumentationMode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int mode) {
 		ui.chkDocumentationFallback->setEnabled(mode > 0);
@@ -1219,7 +1220,7 @@ void CSettingsWindow::BindSettingHelp()
 	help->SetPendingCheck([this]() { return HasPendingSettings() || m_IniHelpPending; });
 
 	auto setGuide = [](const QString& path, std::initializer_list<QWidget*> widgets) {
-		const QString url = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/") + path;
+		const QString url = QStringLiteral("sbie://docs/") + path;
 		for (QWidget* widget : widgets)
 			widget->setProperty("documentationGuide", url);
 	};
@@ -1259,7 +1260,8 @@ void CSettingsWindow::BindSettingHelp()
 		{ ui.lblDocumentationLaunchMonitor, ui.cmbDocumentationLaunchMonitor });
 	monitorGuide->setData(ui.tabWindowLocation->property("documentationGuide"));
 	bindGuide(tr("Documentation"), "PlusContent/OfflineDocumentation", { ui.lblDocumentationHeader,
-		ui.cmbDocumentationMode, ui.chkDocumentationFallback, ui.cmbDocumentationSource,
+		ui.cmbDocumentationMode, ui.lblDocumentationOnlineSource, ui.cmbDocumentationOnlineSource,
+		ui.chkDocumentationFallback, ui.cmbDocumentationSource,
 		ui.cmbDocumentationLanguage, ui.treeDocumentationPackages, ui.btnReloadDocumentation,
 		ui.chkDocumentationIndex, ui.chkDocumentationCache });
 	auto* shellGuide = bindGuide(tr("Shell Integration"), "PlusContent/ShellIntegration",
@@ -1749,6 +1751,8 @@ void CSettingsWindow::LoadSettings()
 	ui.chkNoMessages->setChecked(!theConf->GetBool("Options/ShowNotifications", true));
 
 	ui.chkSandboxUrls->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/OpenUrlsSandboxed", 2)));
+	const int onlineSource = theConf->GetInt("Options/DocumentationOnlineSource", 0);
+	ui.cmbDocumentationOnlineSource->setCurrentIndex(onlineSource == 1 || onlineSource == 2 ? onlineSource : 0);
 	const int documentationMode = theConf->GetInt("Options/DocumentationMode", 0);
 	ui.cmbDocumentationMode->setCurrentIndex(documentationMode == 1 || documentationMode == 2 ? documentationMode : 0);
 	ui.chkDocumentationFallback->setEnabled(ui.cmbDocumentationMode->currentIndex() > 0);
@@ -2467,6 +2471,7 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/ShowNotifications", !ui.chkNoMessages->isChecked());
 
 	theConf->SetValue("Options/OpenUrlsSandboxed", CSettingsWindow__Chk2Int(ui.chkSandboxUrls->checkState()));
+	theConf->SetValue("Options/DocumentationOnlineSource", ui.cmbDocumentationOnlineSource->currentIndex());
 	theConf->SetValue("Options/DocumentationMode", ui.cmbDocumentationMode->currentIndex());
 	theConf->SetValue("Options/DocumentationOnlineFallback", ui.chkDocumentationFallback->isChecked());
 	theGUI->SetDocumentationSource(ui.cmbDocumentationSource->currentIndex());

@@ -332,7 +332,7 @@ QSet<CFileView*> CFileView::s_Instances;
 
 QString CFileView::DocumentationUrl()
 {
-	return QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/FileBrowser/");
+	return QStringLiteral("sbie://docs/PlusContent/FileBrowser/");
 }
 
 CFileView::CFileView(QWidget *parent)

@@ -28,7 +28,7 @@ CNewBoxWizard::CNewBoxWizard(bool bAlowTemp, QWidget *parent)
     m_pHelp = new CControlHelp(this, 's');
     m_pHelp->EnableFollowing();
     m_pSharedTemplateHelp = new QAction(tr("Shared Templates"), this);
-    m_pSharedTemplateHelp->setData(QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/shared-templates/"));
+    m_pSharedTemplateHelp->setData(QStringLiteral("sbie://docs/PlusContent/shared-templates/"));
     connect(m_pSharedTemplateHelp, &QAction::triggered, this, [this]() {
         theGUI->OpenUrl(m_pSharedTemplateHelp->data().toUrl());
     });
@@ -491,7 +491,7 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, CControlHelp* help, QWidget *parent)
         "hence there will be a different level of isolation depending on the selected Box Type. "
         "Sandboxie can also protect your personal data from being accessed by processes running under its supervision."));
 #endif
-    const QString guide = QStringLiteral("https://sandboxie-plus.github.io/sandboxie-docs/PlusContent/SandboxManagement/");
+    const QString guide = QStringLiteral("sbie://docs/PlusContent/SandboxManagement/");
     setProperty("documentationGuide", guide);
     pTopLabel->setProperty("documentationGuide", guide);
 #ifdef PRODUCT_WINEBOXIE

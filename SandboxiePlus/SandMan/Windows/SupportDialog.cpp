@@ -3,8 +3,14 @@
 #include "SandMan.h"
 #include "../MiscHelpers/Common/Common.h"
 #include "SettingsWindow.h"
+#ifdef _WIN32
 #include <Windows.h>
+#endif
 #include "OnlineUpdater.h"
+
+#ifdef _DEBUG
+#undef INSIDER_BUILD
+#endif
 
 bool CSupportDialog::m_ReminderShown = false;
 
@@ -33,6 +39,7 @@ bool CSupportDialog::IsBusinessUse()
 
 bool CSupportDialog::CheckSupport(bool bOnRun)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
 	bool NoGo = false;
 
 #ifdef INSIDER_BUILD
@@ -42,7 +49,7 @@ bool CSupportDialog::CheckSupport(bool bOnRun)
 			if (args.value("TYPE").contains("PATREON")) {
 				if (QMessageBox::question(NULL, "Sandboxie-Plus", tr("This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.\n"
 					"If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate."), QMessageBox::Ok, QMessageBox::Cancel) == QMessageBox::Ok) {
-					theGUI->m_pUpdater->UpdateCert(true);
+					//theGUI->m_pUpdater->UpdateCert(true);
 					if (CERT_IS_INSIDER(g_CertInfo))
 						return false;
 				}
@@ -60,12 +67,12 @@ bool CSupportDialog::CheckSupport(bool bOnRun)
 		return false;
 
 	QDateTime InstallDate = GetSbieInstallationDate();
-	bool bOnARM64 = (g_FeatureFlags & CSbieAPI::eSbieFeatureARM64) != 0;
+	bool bOnARM64 = (g_FeatureFlags & CBoxAPI::eSbieFeatureARM64) != 0;
 
 	QDateTime CurretnDate = QDateTime::currentDateTimeUtc();
 	int Days = InstallDate.daysTo(CurretnDate);
 
-	BYTE CertBlocked = 0;
+	quint8 CertBlocked = 0;
 	theAPI->GetSecureParam("CertBlocked", &CertBlocked, sizeof(CertBlocked));
 	if (CertBlocked)
 	{
@@ -75,7 +82,7 @@ bool CSupportDialog::CheckSupport(bool bOnRun)
 		CSupportDialog dialog(Message, true);
 		int ret = theGUI ? theGUI->SafeExec(&dialog) : dialog.exec();
 		if(ret == QDialog::Rejected)
-			PostQuitMessage(0);
+			CSandMan::RequestQuit();
 		return true;
 	}
 
@@ -134,16 +141,21 @@ bool CSupportDialog::CheckSupport(bool bOnRun)
 		//ULONG ReminderConfig = 0;
 		//theAPI->GetSecureParam("ReminderConfig", &ReminderConfig, sizeof(ReminderConfig));
 
+#ifndef _DEBUG
 		if ((rand() % 5) != 0)
 			return false;
+#endif
 	}
 	m_ReminderShown = true;
 #endif
 
 	if (!ShowDialog(NoGo))
-		PostQuitMessage(0);
+		CSandMan::RequestQuit();
 
 	return true;
+#else
+	return {};
+#endif
 }
 
 extern int g_CertAmount;
@@ -183,7 +195,7 @@ bool CSupportDialog::ShowDialog(bool NoGo, int Wait)
 	}
 	else
 	{
-		bool bOnARM64 = (g_FeatureFlags & CSbieAPI::eSbieFeatureARM64) != 0;
+		bool bOnARM64 = (g_FeatureFlags & CBoxAPI::eSbieFeatureARM64) != 0;
 
 		if (g_CertInfo.outdated)
 			Message = tr("The installed supporter certificate is <b>outdated</b> and it is <u>not valid for<b> this version</b></u> of Sandboxie-Plus.<br /><br />");
@@ -228,7 +240,12 @@ CSupportDialog::CSupportDialog(const QString& Message, bool NoGo, int Wait, QWid
 	setWindowFlags(flags);
 
 	//setWindowState(Qt::WindowActive);
+#ifdef _WIN32
 	SetForegroundWindow((HWND)QWidget::winId());
+#else
+	activateWindow();
+	raise();
+#endif
 
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, theGUI->IsAlwaysOnTop());
 
@@ -335,7 +352,7 @@ void CSupportDialog::OnButton()
 			if (g_CertInfo.active && !CERT_IS_INSIDER(g_CertInfo)) {
 				TArguments args = GetArguments(g_Certificate, L'\n', L':');
 				if (args.value("TYPE").contains("PATREON")) {
-					theGUI->m_pUpdater->UpdateCert(true);
+					//theGUI->m_pUpdater->UpdateCert(true);
 					if (CERT_IS_INSIDER(g_CertInfo)) {
 						accept();
 						return;

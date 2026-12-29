@@ -1,0 +1,10 @@
+{
+    "description": "@APPINFO_DESCRIPTION@",
+    "fileVersion": "@SBIE_VERSION@",
+    "productName": "@SBIE_PRODUCT@",
+    "productVersion": "@SBIE_VERSION@",
+    "publisher": "xanasoft.com",
+    "copyright": "Copyright © 2020-2026 David Xanatos (xanasoft.com)",
+    "originalFilename": "@APPINFO_FILENAME@",
+    "homepage": "https://xanasoft.com"
+}

@@ -4310,3 +4310,7 @@ Sandboxie 控制程序正在运行。
 通过点击⌈确定⌋来关闭这些程序并继续安装，点击⌈取消⌋中止安装。
 .
 
+2340;pop;err;01
+SBIE2340 已阻止跨边界句柄复制 (%2)；该功能默认禁用 - 可设置 'AllowCrossBoundaryHandleDuplication=y' 重新启用，然后通过 'OpenIpcPath=$:ProcessName.exe'（只读访问用 'ReadIpcPath=$:ProcessName.exe'）放行特定对端进程，或设置 'AllowUnnamedSectionDuplication=y'
+.
+

@@ -4,11 +4,41 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 
 
-## [1.19.3 / 5.74.3] - 2026-12-??
+
+## [1.20.0 / 5.75.0] - 2027-??-??
 
 ### Added
 - added `RpcPortBindingOnDemand` to let a configured process resolve a local RPC interface on the host [#5792](https://github.com/sandboxie-plus/Sandboxie/pull/5792)
+- added per-process `DropAdminRights` overrides in Sandbox Options > Advanced Options > Miscellaneous. The first exemption also exempts `start.exe` unless it already has a rule [#5637](https://github.com/sandboxie-plus/Sandboxie/pull/5637)
 - added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800) (thanks vrablikr-max)
+- added a compatibility rule to prevent migration of VMware virtual disk files when creating linked clones [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804) (thanks 0x391F)
+
+- added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
+  - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
+- added an offline documentation browser with search, bookmarks, localized help and contextual F1 and hover previews
+
+### Changed
+- reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
+- Sandboxie-Plus can now also be built with CMake
+- MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll, and the code shared by both products was moved out of QSbieAPI.dll into QBoxAPI.dll
+- cross-boundary handle-duplication broker (API_DUPLICATE_OBJECT) is now disabled by default 
+  - it has no known use in normal operation and widens the sandbox boundary; a box that needs it must set 'AllowCrossBoundaryHandleDuplication=y', and blocked attempts are logged as SBIE2340 (naming the program) so it can be allowed for a specific peer via OpenIpcPath=$:ProcessName.exe or AllowUnnamedSectionDuplication=y
+- improved INI syntax highlighting and added an option to hide INI tooltips while following documentation
+
+### Fixed
+- fixed commands sent to SandMan during startup being lost before connection [#5808](https://github.com/sandboxie-plus/Sandboxie/pull/5808)
+- fixed add-on installation status, refresh and download error handling [#5596](https://github.com/sandboxie-plus/Sandboxie/pull/5596)
+- fixed incorrect SandMan security warnings for `StripSystemPrivileges` [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805) (thanks ilesssh)
+- fixed line numbers disappearing when returning to the global INI section editor
+- fixed SandMan opening windows on the wrong monitor after a display was disconnected, overwriting saved monitor preferences, and repositioning already visible windows
+- fixed SBIE log messages being randomly truncated when a log entry wrapped around the end of the driver's message ring buffer (API_GET_MESSAGE copied the payload with a non-wrap-aware memcpy)
+- fixed a possible out-of-bounds write and empty/garbage short-name copies when creating files in a sandbox whose root is on an SMB/network share: the short-name directory query result was used without verifying a record was actually returned (an SMB share can report success with no data) and without bounding the short-name length (thanks AcidGreg)
+- fixed a sandbox file copy being left locked (sharing violation for other processes until the owner exits) when file creation failed during post-processing: the copy handle is now released on every failure/exception path (thanks AcidGreg)
+- fixed INI saves silently discarding pending form edits and Sandbox Options accepting failed INI writes
+- fixed separated user folders missing from directory listings in privacy mode or with write-only access rules
+
+### Removed
+- removed support for building Sandboxie-Plus with Qt 5
 
 
 

@@ -144,4 +144,4 @@ bool CCheckableComboBox::eventFilter(QObject* object, QEvent* event)
         }
     }
     return QComboBox::eventFilter(object, event);
-}
+}

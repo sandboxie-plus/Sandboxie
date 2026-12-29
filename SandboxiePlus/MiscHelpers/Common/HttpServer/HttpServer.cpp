@@ -191,7 +191,24 @@ bool CHttpServer::ListenLocal(const QString& Name)
 	QLocalServer* pListener = new QLocalServer(this);
 	// The caller owns the access decision: set SocketOptions before calling if
 	// the socket must be restricted to one user.
+#ifndef Q_OS_WIN
+	// A socket here is a file, and it stays when the program that made it was
+	// ended without a chance to tidy up. Where the name is taken and nobody
+	// answers on it, it is such a leftover: removed, and tried again. One that
+	// answers is someone's, and is left alone.
+	if(!pListener->listen(Name) && pListener->serverError() == QAbstractSocket::AddressInUseError)
+	{
+		QLocalSocket Probe;
+		Probe.connectToServer(Name);
+		if(!Probe.waitForConnected(500))
+			QLocalServer::removeServer(Name);
+		else
+			Probe.disconnectFromServer();
+	}
+	if(!pListener->isListening() && !pListener->listen(Name))
+#else
 	if(!pListener->listen(Name))
+#endif
 	{
 		LogLine(eLogError, tr("Failed to listen on local socket %1: %2").arg(Name).arg(pListener->errorString()));
 		delete pListener;

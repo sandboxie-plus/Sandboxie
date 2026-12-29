@@ -25,7 +25,7 @@
 typedef long NTSTATUS;
 
 #include <windows.h>
-#include "SbieDefs.h"
+#include "../../QBoxBase/SbieDefs.h"
 #include "..\..\Sandboxie\common\win32_ntddk.h"
 #include "..\..\Sandboxie\core\drv\api_flags.h"
 

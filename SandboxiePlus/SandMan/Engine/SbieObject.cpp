@@ -49,6 +49,32 @@ QStringList CSbieObject::ListBoxes()
 	return List;
 }
 
+QVariantList CSbieObject::ListWines()
+{
+	QVariantList List;
+#ifdef PRODUCT_WINEBOXIE
+	QString Default = theAPI->GetBoxRunner("GlobalSettings").Wine;
+	foreach(const CWineAPI::SWineRunner& Runner, theAPI->FindRunners()) {
+		QVariantMap Entry;
+		Entry["name"] = Runner.Name;
+		Entry["path"] = Runner.Path;
+		Entry["version"] = theAPI->GetRunnerVersion(Runner);
+		switch (Runner.Kind) {
+		case CWineAPI::eKindWow64:	Entry["kind"] = "wow64"; break;
+		case CWineAPI::eKindBoth:	Entry["kind"] = "both"; break;
+		case CWineAPI::eKind64Only:	Entry["kind"] = "64"; break;
+		case CWineAPI::eKind32Only:	Entry["kind"] = "32"; break;
+		default:					Entry["kind"] = ""; break;
+		}
+		Entry["origin"] = Runner.Origin;
+		Entry["proton"] = Runner.bProton;
+		Entry["isDefault"] = Runner.Wine == Default;
+		List.append(Entry);
+	}
+#endif
+	return List;
+}
+
 CBoxObject* CSbieObject::NewBox(const QString& Name)
 {
 	if (!theAPI->IsConnected())

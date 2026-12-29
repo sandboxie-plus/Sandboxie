@@ -7,12 +7,15 @@
 #include <QUrlQuery>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSettings>
 #include "../QSbieAPI/Sandboxie/SbieTemplates.h"
 #include <QtConcurrent>
 #include "../../SandboxieTools/UpdUtil/UpdUtil.h"
 
 
+#ifdef _WIN32
 #include <Windows.h>
+#endif
 
 CAddonManager::CAddonManager(QObject* parent)
  : QObject(parent)
@@ -58,6 +61,7 @@ void CAddonManager::OnUpdateData(const QVariantMap& Data, const QVariantMap& Par
 
 QList<CAddonInfoPtr> CAddonManager::GetAddons() 
 {
+#ifdef _WIN32 // Windows only: add-ons are drivers and tools for Windows (the tab is hidden here)
 	if (m_KnownAddons.isEmpty()) {
 		if (!LoadAddons())
 			UpdateAddons();
@@ -81,8 +85,9 @@ QList<CAddonInfoPtr> CAddonManager::GetAddons()
 			bool Installed = false;
 			
 			QString Key = pAddon->GetSpecificEntry("uninstallKey").toString();
-			if (!Key.isEmpty()) {
-				if(theGUI->GetCompat()->CheckRegistryKey(Key)) {
+			if (!Key.isEmpty() && theGUI->GetCompat()->CheckRegistryKey(Key)) {
+				QSettings reg(Key, QSettings::NativeFormat);
+				if (!reg.value("UninstallString").toString().isEmpty()) {
 					Installed = true;
 					m_Installed.append(CAddonPtr(new CAddon(pAddon->Data)));
 				}
@@ -95,6 +100,9 @@ QList<CAddonInfoPtr> CAddonManager::GetAddons()
 	}
 
 	return Addons.values(); 
+#else
+	return {};
+#endif
 }
 
 bool CAddonManager::LoadAddons()
@@ -201,6 +209,8 @@ SB_PROGRESS CAddonManager::InstallAddon(const QString& Id)
 	Params.append("/temp:" + theGUI->m_pUpdater->GetUpdateDir().replace("/", "\\"));
 
 	pAddon->pProgress = CSbieProgressPtr(new CSbieProgress());
+	// Connect before starting the worker so a quick completion cannot be missed.
+	connect(pAddon->pProgress.data(), &CSbieProgress::Finished, this, [this]() { emit DataUpdated(); });
 	QtConcurrent::run(CAddonManager::RunUpdaterAsync, pAddon, Params);
 	//QTimer::singleShot(10, this, [=]() { CAddonManager::RunUpdaterAsync(pAddon, Params); });
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);
@@ -219,6 +229,8 @@ SB_PROGRESS CAddonManager::RemoveAddon(const QString& Id)
 	Params.append("/embedded");
 
 	pAddon->pProgress = CSbieProgressPtr(new CSbieProgress());
+	// Connect before starting the worker so a quick completion cannot be missed.
+	connect(pAddon->pProgress.data(), &CSbieProgress::Finished, this, [this]() { emit DataUpdated(); });
 	QtConcurrent::run(CAddonManager::RunUpdaterAsync, pAddon, Params);
 	//QTimer::singleShot(10, this, [=]() { CAddonManager::RunUpdaterAsync(pAddon, Params); });
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);
@@ -269,6 +281,7 @@ QString CAddonManager::GetAppArch()
 
 QString CAddonManager::GetSysArch()
 {
+#ifdef _WIN32
     SYSTEM_INFO systemInfo;
     GetSystemInfo(&systemInfo);
     switch (systemInfo.wProcessorArchitecture)
@@ -278,6 +291,14 @@ QString CAddonManager::GetSysArch()
 	case PROCESSOR_ARCHITECTURE_ARM64: return "a64";
     }
 	return GetAppArch(); // fallback
+#else
+	// in the words used for Windows: x64, a64, x86
+	QString Arch = QSysInfo::currentCpuArchitecture();
+	if (Arch == "x86_64") return "x64";
+	if (Arch == "arm64") return "a64";
+	if (Arch == "i386") return "x86";
+	return Arch;
+#endif
 }
 
 QString CAddonManager::GetFramework()

@@ -5,6 +5,7 @@
 #include "ui_SettingsWindow.h"
 #include "PendingChanges.h"
 #include "../../MiscHelpers/Common/SettingsWidgets.h"
+#include "SbiePlusAPI.h" // SBIE_HAS_DIAG_EVENTS
 
 void FixTriStateBoxPallete(QWidget* pWidget);
 
@@ -98,6 +99,8 @@ private slots:
 	void OnRunChanged() { m_RunChanged = true; OnOptChanged(); }
 
 	void OnOptChanged();
+	void RefreshDocumentationLanguages(bool preserveSelection = true);
+	void RefreshDocumentationPackages();
 
 	void OnSkipUAC() { m_SkipUACChanged = true; OnOptChanged(); }
 
@@ -170,6 +173,10 @@ private slots:
 	void OnUpdateData(const QVariantMap& Data, const QVariantMap& Params);
 	void OnUpdate(const QString& Channel);
 
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void OnDiagChanged();
+#endif
+
 	void OnSetTree();
 
 	void OnSelectIniEditFont();
@@ -188,6 +195,8 @@ protected:
 	void	AddMessageItem(const QString& ID, const QString& Text = QString());
 
 	void	AddWarnEntry(const QString& Name, int type);
+
+	void	ApplyPlatform(); // SettingsPlatform.cpp
 
 	void	LoadSettings();
 	void	SaveSettings();
@@ -233,6 +242,15 @@ private:
 	void WriteText(const QString& Name, const QString& Value);
 	void WriteTextList(const QString& Setting, const QStringList& List);
 
+	void BindSettingHelp();
+	class CControlHelp* m_pControlHelp = nullptr;
+	bool HasPendingSettings() const { return m_SettingsHelpPending || m_DocumentationLanguagePending || m_DocumentationSourcePending; }
+	bool m_SettingsHelpPending = false;
+	bool m_DocumentationSourcePending = false;
+	bool m_IniEditing = false;
+	bool m_DocumentationLanguagePending = false;
+	bool m_IniHelpPending = false;
+	int m_AutoPackageWidth = -1;
 	Ui::SettingsWindow ui;
 
 	class CCodeEdit* m_pCodeEdit = nullptr;
@@ -240,8 +258,7 @@ private:
 
 	bool m_IniValidationEnabled = true;
 	bool m_AutoCompletionConsent;
-	QMap<QString, int> m_WindowMonitorRawSettings;
-	QMap<QString, int> m_WindowMonitorResolvedFallback;
+	QMap<QComboBox*, int> m_UnresolvedWindowMonitors;
 };
 
 QVariantMap GetRunEntry(const QString& sEntry);
@@ -255,7 +272,11 @@ extern quint32 g_FeatureFlags;
 
 extern QByteArray g_Certificate;
 
-#include "..\..\Sandboxie\core\drv\verify.h"
+#ifdef _WIN32
+#include "../../Sandboxie/core/drv/verify.h"
+#else
+#include "../../QBoxBase/BoxCert.h" // the same, for the other backends
+#endif
 
 extern SCertInfo g_CertInfo;
 

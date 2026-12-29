@@ -1,7 +1,8 @@
 #include "stdafx.h"
+#include "../Brand.h"
 #include "BoxReport.h"
 #include "../SandMan.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../Views/TraceView.h"
 #include "../OnlineUpdater.h"
 #include "../../MiscHelpers/Archive/Archive.h"
@@ -58,8 +59,14 @@ QString CBoxReport::AssembleDiagInfo()
 {
     QString Report;
     Report += "\n\nFurther information:\n";
+#ifdef _WIN32
     Report += "Sandboxie-Plus Version: " + theGUI->GetVersion() + "\n";
     Report += "Operating System Version: " + QSysInfo::kernelVersion() + "-" + QSysInfo::currentCpuArchitecture() + "\n";
+#else
+    // which of the programs, and what it runs on: the tracker is one for both
+    Report += QString(Brand().Name) + " Version: " + theGUI->GetVersion() + "\n";
+    Report += "Operating System: " + QSysInfo::prettyProductName() + ", " + QSysInfo::kernelType() + " " + QSysInfo::kernelVersion() + "-" + QSysInfo::currentCpuArchitecture() + "\n";
+#endif
     return Report;
 }
 
@@ -92,7 +99,7 @@ QNetworkReply* CBoxReport::SubmitReport(const QString& ReportText, int AttachLog
 
             QHttpPart SbieIni;
             SbieIni.setHeader(QNetworkRequest::ContentTypeHeader, QVariant("text/plain"));
-            SbieIni.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"sbieIni\"; filename=\"Sandboxie.ini\""));
+            SbieIni.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"sbieIni\"; filename=\"" + QFileInfo(theAPI->GetIniPath()).fileName() + "\""));
 
             SbieIni.setBodyDevice(pSbieIni);
             pMultiPart->append(SbieIni);
@@ -175,6 +182,14 @@ QNetworkReply* CBoxReport::SubmitReport(const QString& ReportText, int AttachLog
     randId.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"randId\""));
     randId.setBody(QString::number(RandID, 16).rightJustified(16, '0').toUpper().toUtf8());
     pMultiPart->append(randId);
+
+#ifndef _WIN32
+    // which of the programs the report is about: they share the tracker
+    QHttpPart Software;
+    Software.setHeader(QNetworkRequest::ContentDispositionHeader, QVariant("form-data; name=\"software\""));
+    Software.setBody(QByteArray(MY_UPDATE_SOFTWARE));
+    pMultiPart->append(Software);
+#endif
 
     QUrl Url("https://sandboxie-plus.com/issues/submit.php");
     QNetworkRequest Request(Url);

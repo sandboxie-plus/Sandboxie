@@ -6,6 +6,9 @@
 HEADERS += ./stdafx.h \
     ./SandMan.h \
     ./SbiePlusAPI.h \
+    ./BoxBackend.h \
+    ./BoxPlusHost.h \
+    ./Brand.h \
     ./SbieProcess.h \
     ./BoxJob.h \
     ./BoxMonitor.h \
@@ -86,6 +89,8 @@ SOURCES += ./main.cpp \
     ./stdafx.cpp \
     ./SandMan.cpp \
     ./SbiePlusAPI.cpp \
+    ./SbiePlusAPI_win.cpp \
+    ./Brand.cpp \
     ./SbieProcess.cpp \
     ./BoxJob.cpp \
     ./BoxMonitor.cpp \
@@ -111,10 +116,12 @@ SOURCES += ./main.cpp \
     ./Helpers/MiniDumpFilter.cpp \
     ./Windows/BorderFontDialog.cpp \
     ./Windows/OptionsWindow.cpp \
+    ./Windows/OptionsPlatform.cpp \
     ./Windows/EditorSettingsWindow.cpp \
     ./Windows/PopUpWindow.cpp \
     ./Windows/RecoveryWindow.cpp \
     ./Windows/SettingsWindow.cpp \
+    ./Windows/SettingsPlatform.cpp \
     ./Windows/SnapshotsWindow.cpp \
     ./Windows/SelectBoxWindow.cpp \
     ./Windows/ShellBoxSelector.cpp \
@@ -199,3 +206,11 @@ TRANSLATIONS += sandman_ar.ts \
 
 
 RESOURCES += Resources/SandMan.qrc
+
+
+exists($$PWD/Helpers/DesktopViewer.cpp) {
+    SOURCES += ./Helpers/DesktopViewer.cpp \
+               ./Helpers/ProxyDesktop.cpp
+    HEADERS += ./Helpers/DesktopViewer.h
+    DEFINES += SANDBOXIE_DESKTOP
+}

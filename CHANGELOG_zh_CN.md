@@ -2,6 +2,34 @@
 本项目的所有重要更改均将记录在此文件中。
 本项目遵循 [语义化版本控制](http://semver.org/)。
 
+## [1.20.0 / 5.75.0] - 2027-??-??
+
+### 新增
+- 在 沙盒选项 > 高级选项 > 杂项 中新增按进程覆盖的 `DropAdminRights` 设置；添加第一条豁免时会自动豁免 `start.exe`（若其尚未配置规则）[#5637](https://github.com/sandboxie-plus/Sandboxie/pull/5637)
+- 为 SandMan 和 Sandboxie-Plus 安装程序新增捷克语翻译 [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800)（感谢 vrablikr-max）
+- 新增兼容性规则，防止 VMware 创建链接克隆时迁移虚拟磁盘文件 [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804)（感谢 0x391F）
+- 将 Linux 平台 Wine 前缀管理工具 Wineboxie 的源码纳入代码库
+  - 注意：Linux 产品拥有独立的版本号和更新日志，请参阅 `SandboxieLinux/CHANGELOG.md`
+
+### 变更
+- 将 SandMan 重构为后端无关架构，以便未来 Linux 版本复用逻辑：共享代码从 `QSbieAPI.dll` 移至新的 `QBoxAPI.dll`，并将 `MiscHelpers.dll` 拆分为 `CoreHelpers.dll` 和 `GuiHelpers.dll`
+- Sandboxie-Plus 现已支持使用 CMake 构建
+- 跨边界句柄复制代理（`API_DUPLICATE_OBJECT`）现默认禁用
+  - 该机制在常规运行中无已知用途且会放宽沙盒边界；确有需要的沙盒必须显式设置 `AllowCrossBoundaryHandleDuplication=y`，被阻止的尝试会记为 `SBIE2340`（附带程序名），随后可通过 `OpenIpcPath=$:ProcessName.exe` 放行特定对端进程，或对整个沙盒设置 `AllowUnnamedSectionDuplication=y`
+
+### 修复
+- 修复了 SandMan 启动期间收到的单实例命令在连接就绪前丢失的问题 [#5808](https://github.com/sandboxie-plus/Sandboxie/pull/5808)
+- 修复了加载项安装状态、刷新及下载错误处理问题 [#5596](https://github.com/sandboxie-plus/Sandboxie/pull/5596)
+- 修复了 SandMan 中针对 `StripSystemPrivileges` 的错误安全警告 [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805)（感谢 ilesssh）
+- 修复了切回全局 INI 节编辑器时行号消失的问题
+- 修复了断开显示器后 SandMan 在错误显示器上打开窗口、覆盖已保存的显示器偏好设置以及错误重定位已显示窗口的问题
+- 修复了日志条目跨越驱动消息环形缓冲区末尾时 SBIE 日志消息随机截断的问题（`API_GET_MESSAGE` 先前使用未处理回绕的 `memcpy` 复制数据）
+- 修复了在根目录位于 SMB/网络共享的沙盒中创建文件时可能发生越界写入以及复制出空/乱码短文件名的问题：先前未检查短文件名目录查询是否实际返回了记录（SMB 共享可能返回成功但不带数据）且未限制短文件名长度（感谢 AcidGreg）
+- 修复了文件创建在后处理阶段失败时导致沙盒文件副本持续被锁定的问题（其他进程在持有者退出前会遭遇共享冲突）：现已在所有失败与异常路径上释放副本句柄（感谢 AcidGreg）
+
+### 移除
+- 移除对使用 Qt 5 构建 Sandboxie-Plus 的支持
+
 ## [1.19.2 / 5.74.2] - 2026-12-14
 
 ### 新增

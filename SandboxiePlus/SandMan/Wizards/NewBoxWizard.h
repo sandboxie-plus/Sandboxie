@@ -1,7 +1,7 @@
 #pragma once
 
 #include <QWizard>
-#include "../../QSbieAPI/SbieStatus.h"
+#include "../../QBoxBase/SbieStatus.h"
 
 QT_BEGIN_NAMESPACE
 class QCheckBox;
@@ -12,18 +12,23 @@ QT_END_NAMESPACE
 
 //#define USE_COMBO
 
+class CControlHelp;
+
 class CNewBoxWizard : public QWizard
 {
     Q_OBJECT
 
 public:
-    enum { Page_Type, Page_Files, Page_Isolation, Page_Advanced, Page_Summary };
+    enum { Page_Type, Page_Files, Page_Isolation, Page_Advanced, Page_Summary, Page_Wine, Page_Components };
 
     CNewBoxWizard(bool bAlowTemp, QWidget *parent = nullptr);
 
     static QString CreateNewBox(bool bAlowTemp, QWidget* pParent = NULL);
 
     QString GetDefaultLocation();
+
+    bool IsAdvanced() const { return m_bAdvanced; }
+    bool IsInstant() const { return false; } // not for a Wine box: its pages are shown for every box
 
 private slots:
     void showHelp();
@@ -33,6 +38,9 @@ protected:
     friend class CSummaryPage;
 
     SB_STATUS TryToCreateBox();
+    void keyPressEvent(QKeyEvent* event) override;
+    CControlHelp* m_pHelp;
+    QAction* m_pSharedTemplateHelp;
 
     bool m_bAdvanced;
 };
@@ -51,7 +59,7 @@ class CBoxTypePage : public QWizardPage
     Q_PROPERTY(int currentType READ currentType WRITE setCurrentType NOTIFY typeChanged USER true)
 
 public:
-    CBoxTypePage(bool bAlowTemp, QWidget *parent = nullptr);
+    CBoxTypePage(bool bAlowTemp, CControlHelp* help, QWidget *parent = nullptr);
 
     void initializePage() override;
 
@@ -96,7 +104,7 @@ class CFilesPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CFilesPage(QWidget *parent = nullptr);
+    CFilesPage(CControlHelp* help, QWidget *parent = nullptr);
 
     int nextId() const override;
     void initializePage() override;
@@ -116,7 +124,7 @@ class CIsolationPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CIsolationPage(QWidget *parent = nullptr);
+    CIsolationPage(CControlHelp* help, QWidget *parent = nullptr);
 
     int nextId() const override;
     void initializePage() override;
@@ -144,7 +152,7 @@ class CAdvancedPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CAdvancedPage(QWidget *parent = nullptr);
+    CAdvancedPage(CControlHelp* help, QAction* guide, QWidget *parent = nullptr);
 
     int nextId() const override;
     void initializePage() override;

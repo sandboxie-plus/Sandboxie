@@ -15,8 +15,9 @@
 
 class CStopTypeDelegate : public QStyledItemDelegate
 {
+	CControlHelp* m_Help;
 public:
-	CStopTypeDelegate(QObject* parent) : QStyledItemDelegate(parent) {}
+	CStopTypeDelegate(QObject* parent, CControlHelp* help) : QStyledItemDelegate(parent), m_Help(help) {}
 
 	QWidget* createEditor(QWidget* parent, const QStyleOptionViewItem&, const QModelIndex& index) const override
 	{
@@ -25,6 +26,9 @@ public:
 		QComboBox* pBox = new QComboBox(parent);
 		pBox->addItem(COptionsWindow::tr("Leader"), true);
 		pBox->addItem(COptionsWindow::tr("Lingering"), false);
+		m_Help->BindCombo(pBox, [pBox](int row) {
+			return QStringList{ pBox->itemData(row).toBool() ? "LeaderProcess" : "LingerProcess" };
+		});
 		pBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
 		pBox->view()->setMinimumWidth(pBox->sizeHint().width());
 		pBox->view()->setTextElideMode(Qt::ElideNone);
@@ -89,7 +93,7 @@ void COptionsWindow::InitStop()
 	ui.btnAddStopProg->setMenu(pMenu);
 	connect(ui.btnDelStopProg, SIGNAL(clicked(bool)), this, SLOT(OnDelStopProg()));
 	connect(ui.chkShowStopTmpl, SIGNAL(clicked(bool)), this, SLOT(OnShowStopTmpl()));
-	ui.treeStop->setItemDelegateForColumn(0, new CStopTypeDelegate(this));
+	ui.treeStop->setItemDelegateForColumn(0, new CStopTypeDelegate(this, m_pControlHelp));
 	ui.treeStop->header()->setStretchLastSection(false);
 	ui.treeStop->header()->setSectionResizeMode(0, QHeaderView::Interactive);
 	ui.treeStop->header()->setSectionResizeMode(1, QHeaderView::Stretch);

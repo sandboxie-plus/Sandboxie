@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "BoxJob.h"
 #include "SbiePlusAPI.h"
-#include "../QSbieAPI/SbieUtils.h"
+#include "BoxPlusHost.h"
 
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -40,7 +40,7 @@ void CCleanUpJob::Finished()
 
 SB_PROGRESS COnDeleteJob::Start()
 {
-	m_pProgress = CSbieUtils::RunCommand(m_Command, true);
+	m_pProgress = theAPI->RunCommand(m_Command, true);
 	if (m_pProgress.isNull())
 		return SB_ERR();
 	return SB_PROGRESS(OP_ASYNC, m_pProgress);

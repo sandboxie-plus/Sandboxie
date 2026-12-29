@@ -10,6 +10,7 @@ bool CTreeItemModel::m_DarkMode = false;
 CTreeItemModel::CTreeItemModel(QObject *parent)
 : QAbstractItemModelEx(parent)
 {
+	m_bTree = true;
 	m_bUseIcons = false;
 	m_Root = NULL;
 }
@@ -22,7 +23,6 @@ CTreeItemModel::~CTreeItemModel()
 CSimpleTreeModel::CSimpleTreeModel(QObject *parent) 
  : CTreeItemModel(parent) 
 {
-	m_bTree = true;
 	m_Root = MkNode(QVariant());
 }
 
@@ -64,7 +64,10 @@ bool CSimpleTreeModel::TestPath(const QList<QVariant>& Path, const QVariantMap& 
 
 void CSimpleTreeModel::Sync(const QMap<QVariant, QVariantMap>& List)
 {
+#pragma warning(push)
+#pragma warning(disable : 4996)
 	QMap<QList<QVariant>, QList<STreeNode*> > New;
+#pragma warning(pop)
 	QHash<QVariant, STreeNode*> Old = m_Map;
 
 	foreach (const QVariantMap& Cur, List)
@@ -174,6 +177,7 @@ int CTreeItemModel::CountItems(STreeNode* pRoot)
 
 CTreeItemModel::STreeNode* CTreeItemModel::MkVirtualNode(const QVariant& Id, STreeNode* pParent)
 {
+	Q_ASSERT(Id.isValid());
 	STreeNode* pNode = MkNode(Id);
 	pNode->Parent = pParent;
 	pNode->Virtual = true;
@@ -183,8 +187,6 @@ CTreeItemModel::STreeNode* CTreeItemModel::MkVirtualNode(const QVariant& Id, STr
 
 void CTreeItemModel::Purge(STreeNode* pParent, const QModelIndex &parent, QHash<QVariant, STreeNode*> &Old)
 {
-	int Removed = 0;
-
 	int Begin = -1;
 	int End = -1;
 	for(int i = pParent->Children.count()-1; i >= -1; i--) 
@@ -194,7 +196,8 @@ void CTreeItemModel::Purge(STreeNode* pParent, const QModelIndex &parent, QHash<
 			Purge(pNode, index(i, 0, parent), Old);
 
 		bool bRemove = false;
-		if(pNode && (pNode->Virtual || pNode->ID.isNull() || (bRemove = Old.value(pNode->ID) != NULL)) && pNode->Children.isEmpty()) // remove it
+		if(pNode && (pNode->Virtual || pNode->ID.isNull() || (bRemove = Old.value(pNode->ID) != NULL)) && pNode->Children.isEmpty()
+			&& !IsBranchPinned(pNode->ID)) // remove it
 		{
 			//m_Map.remove(pNode->ID, pNode);
 			m_Map.remove(pNode->ID);
@@ -208,7 +211,7 @@ void CTreeItemModel::Purge(STreeNode* pParent, const QModelIndex &parent, QHash<
 				ASSERT(!pNode->Children.isEmpty()); // we wanted to remove it but we have to keep it
 				//m_Map.remove(pNode->ID, pNode);
 				m_Map.remove(pNode->ID);
-				pNode->ID = QVariant();
+				//pNode->ID = QVariant();
 				pNode->Icon.clear();
 			}
 
@@ -221,9 +224,19 @@ void CTreeItemModel::Purge(STreeNode* pParent, const QModelIndex &parent, QHash<
 				for(int j = End; j >= Begin; j--)
 				{
 					pNode = pParent->Children.takeAt(j);
+					pParent->ChildrenChanged = true;
 					FreeNode(pNode);
-					Removed++;
 				}
+
+				// CAUTION: all row indexes must be up to date bevore endRemoveRows
+
+				//pParent->Aux.clear();
+				for (int i = pParent->Children.count() - 1; i >= 0; i--)
+				{
+					pParent->Children[i]->Row = i;
+					//pParent->Aux.insert(pParent->Children[i]->ID, i);
+				}
+
 				endRemoveRows();
 
 				End = -1;
@@ -231,16 +244,6 @@ void CTreeItemModel::Purge(STreeNode* pParent, const QModelIndex &parent, QHash<
 			}
 		}
     }
-
-	if(Removed > 0)
-	{
-		//pParent->Aux.clear();
-		for (int i = pParent->Children.count() - 1; i >= 0; i--)
-		{
-			pParent->Children[i]->Row = i;
-			//pParent->Aux.insert(pParent->Children[i]->ID, i);
-		}
-	}
 }
 
 void CTreeItemModel::Fill(STreeNode* pParent, /*const QModelIndex &parent,*/ const QList<QVariant>& Paths, int PathsIndex, const QList<STreeNode*>& New, QList<QModelIndex>* pNewBranches)
@@ -253,6 +256,13 @@ void CTreeItemModel::Fill(STreeNode* pParent, /*const QModelIndex &parent,*/ con
 		//if(i != -1)
 		//	pNode = pParent->Children[i];
 		//else
+		//
+		// Looked up in the model-wide map, not among this parent's children -
+		// so a branch id has to be unique across the whole tree and not merely
+		// among its siblings. A caller whose ids repeat from one subtree to the
+		// next gets the *first* subtree's node handed back here, and everything
+		// meant for the second is quietly filed under the first.
+		//
 		STreeNode* &pNode = m_Map[CurPath];
 		if(!pNode)
 		{
@@ -267,6 +277,7 @@ void CTreeItemModel::Fill(STreeNode* pParent, /*const QModelIndex &parent,*/ con
 			//pParent->Aux.insert(pNode->ID, pParent->Children.size());
 			pNode->Row = pParent->Children.size();
 			pParent->Children.append(pNode);
+			pParent->ChildrenChanged = true;
 			//endInsertRows();
 		}
 		Fill(pNode, /*index(i, 0, parent),*/ Paths, PathsIndex + 1, New, pNewBranches);
@@ -290,6 +301,7 @@ void CTreeItemModel::Fill(STreeNode* pParent, /*const QModelIndex &parent,*/ con
 			//	pParent->Aux.insert(pNode->ID, pParent->Children.size());
 			pNode->Row = pParent->Children.size();
 			pParent->Children.append(pNode);
+			pParent->ChildrenChanged = true;
 			//endInsertRows();
 		}
 	}
@@ -307,6 +319,7 @@ QModelIndex CTreeItemModel::Find(STreeNode* pParent, STreeNode* pNode) const
 	// ''find''
 	ASSERT(pNode->Parent->Children[pNode->Row] == pNode);
 	return createIndex(pNode->Row, FIRST_COLUMN, pNode);
+	//return createIndex(pNode->Parent->Children.indexOf(pNode), FIRST_COLUMN, pNode);
 	/*
 	int count = pParent->Children.count();
 	for(int i=0; i < count; i++)
@@ -331,7 +344,7 @@ void CTreeItemModel::Clear()
 	//beginResetModel();
 	Purge(m_Root, QModelIndex(), Old);
 	//endResetModel();
-	ASSERT(m_Map.isEmpty());
+	//ASSERT(m_Map.isEmpty());
 }
 
 void CTreeItemModel::RemoveIndex(const QModelIndex &index)
@@ -340,7 +353,7 @@ void CTreeItemModel::RemoveIndex(const QModelIndex &index)
         return;
 
 	STreeNode* pNode = static_cast<STreeNode*>(index.internalPointer());
-	if (!m_Nodes.contains(pNode))
+	if (!IsKnownNode(pNode))
 		return;
 
 	QHash<QVariant, STreeNode*> Old;
@@ -358,10 +371,7 @@ bool CTreeItemModel::setData(const QModelIndex &index, const QVariant &value, in
 {
 	if(index.column() == FIRST_COLUMN && role == Qt::CheckStateRole)
 	{
-		STreeNode* pNode = static_cast<STreeNode*>(index.internalPointer());
-		if (!m_Nodes.contains(pNode))
-			return false;
-		emit CheckChanged(pNode->ID, value.toInt() != Qt::Unchecked);
+		emit CheckChanged(index, value.toInt() != Qt::Unchecked);
 		return true;
 	}
 	return false;
@@ -373,7 +383,7 @@ QVariant CTreeItemModel::GetItemID(const QModelIndex& index) const
 		return QVariant();
 
 	STreeNode* pNode = static_cast<STreeNode*>(index.internalPointer());
-	if (!m_Nodes.contains(pNode))
+	if (!IsKnownNode(pNode))
 		return QVariant();
 	return pNode->ID;
 }
@@ -384,13 +394,25 @@ QVariant CTreeItemModel::Data(const QModelIndex &index, int role, int section) c
 		return QVariant();
 
 	//if(role == Qt::SizeHintRole)
-	//    return QSize(64,16); // for fixing height
+	//    return QSize(16,16); // for fixing height
 
 	STreeNode* pNode = static_cast<STreeNode*>(index.internalPointer());
-	if (!m_Nodes.contains(pNode))
+	if (!IsKnownNode(pNode))
 		return QVariant();
 
 	return NodeData(pNode, role, section);
+}
+
+//
+// Line breaks shown as a single space each (CRLF counting as one), so the text
+// keeps its words apart but fits on one line.
+//
+static QString FlattenLines(QString Text)
+{
+	Text.replace(QLatin1String("\r\n"), QLatin1String(" "));
+	Text.replace(QLatin1Char('\n'), QLatin1Char(' '));
+	Text.replace(QLatin1Char('\r'), QLatin1Char(' '));
+	return Text;
 }
 
 QVariant CTreeItemModel::NodeData(STreeNode* pNode, int role, int section) const
@@ -403,7 +425,22 @@ QVariant CTreeItemModel::NodeData(STreeNode* pNode, int role, int section) const
 		case Qt::DisplayRole:
 		{
 			STreeNode::SValue& Value = pNode->Values[section];
-			return Value.Formatted.isValid() ? Value.Formatted : Value.Raw;
+			const QVariant& Display = Value.Formatted.isValid() ? Value.Formatted : Value.Raw;
+
+			//
+			// A cell is always one line. A value with line breaks in it (a command
+			// line, a window title, a description) would make its row taller; with
+			// uniform row heights that height is taken for every row of the view,
+			// and in a split tree the two halves then no longer line up. The
+			// tooltip still shows the value as it is.
+			//
+			if (Display.userType() == QMetaType::QString)
+			{
+				const QString Text = Display.toString();
+				if (Text.contains(QLatin1Char('\n')) || Text.contains(QLatin1Char('\r')))
+					return FlattenLines(Text);
+			}
+			return Display;
 		}
 		case Qt::EditRole: // sort role
 		{
@@ -412,10 +449,20 @@ QVariant CTreeItemModel::NodeData(STreeNode* pNode, int role, int section) const
 		}
 		case Qt::ToolTipRole:
 		{
+			STreeNode::SValue& value = pNode->Values[section];
+			if (value.ToolTip.isValid())
+				return value.ToolTip;
+
 			QString ToolTip;
 			emit ToolTipCallback(pNode->ID, ToolTip);
 			if(!ToolTip.isNull())
 				return ToolTip;
+#ifdef _DEBUG
+			if (value.Raw.type() == QVariant::Int || value.Raw.type() == QVariant::UInt 
+				|| value.Raw.type() == QVariant::LongLong || value.Raw.type() == QVariant::ULongLong)
+				return "0x" + QString::number(value.Raw.toULongLong(), 16);
+			return value.Raw;
+#endif
 			break;
 		}
 		case Qt::DecorationRole:
@@ -426,28 +473,54 @@ QVariant CTreeItemModel::NodeData(STreeNode* pNode, int role, int section) const
 		}
 		case Qt::FontRole:
 		{
-			if (section == FIRST_COLUMN && pNode->IsBold)
+			if ((section == FIRST_COLUMN && pNode->IsBold) || pNode->IsItalic)
 			{
 				QFont fnt;
-				fnt.setBold(true);
+				if (section == FIRST_COLUMN && pNode->IsBold)
+					fnt.setBold(true);
+				if (pNode->IsItalic)
+					fnt.setItalic(true);
 				return fnt;
 			}
 			break;
 		}
 		case Qt::BackgroundRole:
 		{
-			if(!m_DarkMode)
-				return pNode->Color.isValid() ? pNode->Color : QVariant();
+			if (!m_DarkMode) {
+				STreeNode::SValue& Value = pNode->Values[section];
+
+				//
+				// The colour has to be asked, not the variant.
+				//
+				// A QVariant holding an invalid QColor is itself perfectly
+				// valid - it holds a QColor - so the test below used to pass one
+				// of those straight to the view, and a brush made from a colour
+				// with no value in it paints black. That is where the
+				// unreadable rows came from: a row matching none of the
+				// colouring rules is given CTaskExplorer::eNone, which is not in
+				// the colour table, and a lookup that misses returns exactly
+				// such a QColor.
+				//
+				// Nothing rather than a colour of our own, so the row is drawn
+				// the way the style draws an ordinary one - including the
+				// alternating shades and the selection.
+				//
+				if (Value.Color.userType() == QMetaType::QColor)
+					return Value.Color.value<QColor>().isValid() ? Value.Color : QVariant();
+
+				return Value.Color.isValid() ? Value.Color : QVariant();
+			}
 			break;
 		}
 		case Qt::ForegroundRole:
 		{
-			if(m_DarkMode)
-				return pNode->Color.isValid() ? pNode->Color : QVariant();
-			else if (pNode->IsGray)
-			{
+			if (pNode->IsGray) {
 				QColor Color = Qt::darkGray;
 				return QBrush(Color);
+			}
+			if (m_DarkMode) {
+				STreeNode::SValue& Value = pNode->Values[section];
+				return Value.Color.isValid() ? Value.Color : QVariant();
 			}
 			break;
 		}
@@ -493,7 +566,7 @@ QModelIndex CTreeItemModel::index(int row, int column, const QModelIndex &parent
         pParent = m_Root;
 	else {
 		pParent = static_cast<STreeNode*>(parent.internalPointer());
-		if (!m_Nodes.contains(pParent))
+		if (!IsKnownNode(pParent))
 			return QModelIndex();
 	}
 
@@ -508,7 +581,7 @@ QModelIndex CTreeItemModel::parent(const QModelIndex &index) const
         return QModelIndex();
 
     STreeNode* pNode = static_cast<STreeNode*>(index.internalPointer());
-	if (!m_Nodes.contains(pNode))
+	if (!IsKnownNode(pNode))
 		return QModelIndex();
 	ASSERT(pNode->Parent);
 	STreeNode* pParent = pNode->Parent;
@@ -516,8 +589,9 @@ QModelIndex CTreeItemModel::parent(const QModelIndex &index) const
         return QModelIndex();
 
 	int row = 0;
-	if(pParent->Parent)
-		row = pParent->Parent->Children.indexOf(pParent);
+	if (pParent->Parent)
+		row = pParent->Row;
+		//row = pParent->Parent->Children.indexOf(pParent);
     return createIndex(row, 0, pParent);
 }
 
@@ -531,7 +605,7 @@ int CTreeItemModel::rowCount(const QModelIndex &parent) const
         pNode = m_Root;
 	else {
 		pNode = static_cast<STreeNode*>(parent.internalPointer());
-		if (!m_Nodes.contains(pNode))
+		if (!IsKnownNode(pNode))
 			return 0;
 	}
 	return pNode->Children.count();

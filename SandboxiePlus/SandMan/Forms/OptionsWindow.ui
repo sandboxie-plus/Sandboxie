@@ -45,7 +45,7 @@
         <enum>QTabWidget::TabPosition::North</enum>
        </property>
        <property name="currentIndex">
-        <number>0</number>
+        <number>1</number>
        </property>
        <widget class="QWidget" name="tabGeneral">
         <attribute name="title">
@@ -1658,7 +1658,7 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
          <item row="0" column="0">
           <widget class="QTabWidget" name="tabsSecurity">
            <property name="currentIndex">
-            <number>0</number>
+            <number>1</number>
            </property>
            <widget class="QWidget" name="tabHarden">
             <attribute name="title">
@@ -1777,6 +1777,9 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                </item>
                <item row="6" column="1" colspan="3">
                 <widget class="QCheckBox" name="chkDropRights">
+                 <property name="toolTip">
+                  <string>Per-process exceptions can be added under Advanced Options &gt; Miscellaneous using the DropAdminRights option. A process can only keep admin rights if the process starting it has them too, so start.exe is exempted automatically along with it.</string>
+                 </property>
                  <property name="text">
                   <string>Drop rights from Administrators and Power Users groups</string>
                  </property>
@@ -1875,14 +1878,87 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
             <layout class="QGridLayout" name="gridLayout_39">
              <item row="0" column="0">
               <layout class="QGridLayout" name="gridLayout_38">
-               <item row="7" column="1" colspan="2">
-                <widget class="QCheckBox" name="chkSbieDesktop">
+               <item row="13" column="1">
+                <spacer name="verticalSpacer_25">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>5</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item row="13" column="3">
+                <spacer name="horizontalSpacer_27">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>40</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item row="9" column="1" colspan="4">
+                <widget class="QCheckBox" name="chkOpenWndStation">
                  <property name="text">
-                  <string>Run Processes on an own Sandboxed Desktop</string>
+                  <string>Open Window Station (improves compatibility by reducing desktop isolation)</string>
                  </property>
                 </widget>
                </item>
-               <item row="9" column="2">
+               <item row="11" column="1" colspan="2">
+                <widget class="QCheckBox" name="chkClipboardNoRead">
+                 <property name="text">
+                  <string>Block read access to the host clipboard</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1" colspan="4">
+                <widget class="QCheckBox" name="chkNoSecurityIsolation">
+                 <property name="text">
+                  <string>Disable Security Isolation</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="10" column="0" colspan="2">
+                <widget class="QLabel" name="lblClipboard">
+                 <property name="font">
+                  <font>
+                   <bold>true</bold>
+                   <kerning>true</kerning>
+                  </font>
+                 </property>
+                 <property name="toolTip">
+                  <string>Protect the system from sandboxed processes</string>
+                 </property>
+                 <property name="text">
+                  <string>Clipboard Isoaltion</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="12" column="1" colspan="4">
+                <widget class="QCheckBox" name="chkClipboardPrivate">
+                 <property name="text">
+                  <string>Enable private clipboard (Allows to use the clipboard functionality without access to the hosts data)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="2" colspan="3">
+                <widget class="QLabel" name="label_60">
+                 <property name="text">
+                  <string>Security Isolation through the usage of a heavily restricted process token is Sandboxie's primary means of enforcing sandbox restrictions, when this is disabled the box is operated in the application compartment mode, i.e. it's no longer providing reliable security, just simple application compartmentalization.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="13" column="4">
                 <spacer name="horizontalSpacer_8">
                  <property name="orientation">
                   <enum>Qt::Orientation::Horizontal</enum>
@@ -1895,7 +1971,24 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                  </property>
                 </spacer>
                </item>
-               <item row="1" column="0" colspan="2">
+               <item row="0" column="0" colspan="5">
+                <widget class="QLabel" name="label_42">
+                 <property name="text">
+                  <string>Various isolation features can break compatibility with some applications. If you are using this sandbox &lt;b&gt;NOT for Security&lt;/b&gt; but for application portability, by changing these options you can restore compatibility by sacrificing some security.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="11" column="3">
+                <widget class="QCheckBox" name="chkClipboardNoWrite">
+                 <property name="text">
+                  <string>Block write access to the host clipboard</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0" colspan="3">
                 <widget class="QLabel" name="lblIsolation">
                  <property name="font">
                   <font>
@@ -1911,57 +2004,23 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                  </property>
                 </widget>
                </item>
-               <item row="3" column="2">
-                <widget class="QLabel" name="label_60">
-                 <property name="text">
-                  <string>Security Isolation through the usage of a heavily restricted process token is Sandboxie's primary means of enforcing sandbox restrictions, when this is disabled the box is operated in the application compartment mode, i.e. it's no longer providing reliable security, just simple application compartmentalization.</string>
-                 </property>
-                 <property name="wordWrap">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="1" colspan="2">
-                <widget class="QCheckBox" name="chkNoSecurityFiltering">
-                 <property name="text">
-                  <string>Disable Security Filtering (not recommended)</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1" colspan="2">
-                <widget class="QCheckBox" name="chkNoSecurityIsolation">
-                 <property name="text">
-                  <string>Disable Security Isolation</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="5" column="2">
-                <widget class="QLabel" name="label_61">
-                 <property name="text">
-                  <string>Security Filtering used by Sandboxie to enforce filesystem and registry access restrictions, as well as to restrict process access.</string>
-                 </property>
-                 <property name="wordWrap">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item row="9" column="1">
-                <spacer name="verticalSpacer_25">
+               <item row="13" column="2">
+                <spacer name="horizontalSpacer_26">
                  <property name="orientation">
-                  <enum>Qt::Orientation::Vertical</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                  <property name="sizeHint" stdset="0">
                   <size>
-                   <width>20</width>
-                   <height>5</height>
+                   <width>40</width>
+                   <height>20</height>
                   </size>
                  </property>
                 </spacer>
                </item>
-               <item row="0" column="0" colspan="3">
-                <widget class="QLabel" name="label_42">
+               <item row="5" column="2" colspan="3">
+                <widget class="QLabel" name="label_61">
                  <property name="text">
-                  <string>Various isolation features can break compatibility with some applications. If you are using this sandbox &lt;b&gt;NOT for Security&lt;/b&gt; but for application portability, by changing these options you can restore compatibility by sacrificing some security.</string>
+                  <string>Security Filtering used by Sandboxie to enforce filesystem and registry access restrictions, as well as to restrict process access.</string>
                  </property>
                  <property name="wordWrap">
                   <bool>true</bool>
@@ -1984,10 +2043,24 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                  </property>
                 </widget>
                </item>
-               <item row="8" column="1" colspan="2">
-                <widget class="QCheckBox" name="chkOpenWndStation">
+               <item row="4" column="1" colspan="4">
+                <widget class="QCheckBox" name="chkNoSecurityFiltering">
                  <property name="text">
-                  <string>Open Window Station (improves compatibility by reducing desktop isolation)</string>
+                  <string>Disable Security Filtering (not recommended)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="1" colspan="4">
+                <widget class="QCheckBox" name="chkSbieDesktop">
+                 <property name="text">
+                  <string>Run Processes on an own Sandboxed Desktop</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="8" column="2" colspan="3">
+                <widget class="QCheckBox" name="chkSeamlessDesktop">
+                 <property name="text">
+                  <string>Mirror sandboxed windows from the secure to the main desktop (seamless)</string>
                  </property>
                 </widget>
                </item>
@@ -2195,6 +2268,104 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
             <layout class="QGridLayout" name="gridLayout_51">
              <item row="0" column="0">
               <layout class="QGridLayout" name="gridLayout_50">
+               <item row="5" column="3">
+                <widget class="QLineEdit" name="txtTotalMemory">
+                 <property name="maximumSize">
+                  <size>
+                   <width>125</width>
+                   <height>16777215</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Leave it blank to disable the setting</string>
+                 </property>
+                 <property name="placeholderText">
+                  <string>unlimited</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="5">
+                <widget class="QLabel" name="lblTotalNumber">
+                 <property name="text">
+                  <string/>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1" colspan="2">
+                <widget class="QLabel" name="label_56">
+                 <property name="text">
+                  <string>Total Processes Memory Limit:</string>
+                 </property>
+                 <property name="buddy">
+                  <cstring>txtTotalMemory</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1" colspan="2">
+                <widget class="QLabel" name="label_53">
+                 <property name="text">
+                  <string>Single Process Memory Limit:</string>
+                 </property>
+                 <property name="buddy">
+                  <cstring>txtSingleMemory</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblJob">
+                 <property name="font">
+                  <font>
+                   <bold>true</bold>
+                   <kerning>true</kerning>
+                  </font>
+                 </property>
+                 <property name="toolTip">
+                  <string>Protect the sandbox integrity itself</string>
+                 </property>
+                 <property name="text">
+                  <string>Other isolation</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="3">
+                <widget class="QLineEdit" name="txtSingleMemory">
+                 <property name="maximumSize">
+                  <size>
+                   <width>125</width>
+                   <height>16777215</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Leave it blank to disable the setting</string>
+                 </property>
+                 <property name="placeholderText">
+                  <string>unlimited</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="3">
+                <widget class="QLineEdit" name="txtTotalNumber">
+                 <property name="maximumSize">
+                  <size>
+                   <width>125</width>
+                   <height>16777215</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Leave it blank to disable the setting</string>
+                 </property>
+                 <property name="placeholderText">
+                  <string>unlimited</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1" colspan="5">
+                <widget class="QCheckBox" name="chkAddToJob">
+                 <property name="text">
+                  <string>Add sandboxed processes to job objects (recommended)</string>
+                 </property>
+                </widget>
+               </item>
                <item row="8" column="0">
                 <spacer name="verticalSpacer_45">
                  <property name="orientation">
@@ -2224,19 +2395,33 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                  </property>
                 </widget>
                </item>
-               <item row="5" column="3">
-                <widget class="QLineEdit" name="txtTotalMemory">
-                 <property name="maximumSize">
+               <item row="8" column="5">
+                <spacer name="horizontalSpacer_23">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
                   <size>
-                   <width>125</width>
-                   <height>16777215</height>
+                   <width>40</width>
+                   <height>20</height>
                   </size>
                  </property>
-                 <property name="toolTip">
-                  <string>Leave it blank to disable the setting</string>
+                </spacer>
+               </item>
+               <item row="6" column="1" colspan="2">
+                <widget class="QLabel" name="label_86">
+                 <property name="text">
+                  <string>Total Processes Number Limit:</string>
                  </property>
-                 <property name="placeholderText">
-                  <string>unlimited</string>
+                 <property name="buddy">
+                  <cstring>txtTotalNumber</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="2" colspan="4">
+                <widget class="QCheckBox" name="chkNestedJobs">
+                 <property name="text">
+                  <string>Allow use of nested job objects (works on Windows 8 and later)</string>
                  </property>
                 </widget>
                </item>
@@ -2259,42 +2444,6 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                  </property>
                 </widget>
                </item>
-               <item row="6" column="1" colspan="2">
-                <widget class="QLabel" name="label_86">
-                 <property name="text">
-                  <string>Total Processes Number Limit:</string>
-                 </property>
-                 <property name="buddy">
-                  <cstring>txtTotalNumber</cstring>
-                 </property>
-                </widget>
-               </item>
-               <item row="6" column="3">
-                <widget class="QLineEdit" name="txtTotalNumber">
-                 <property name="maximumSize">
-                  <size>
-                   <width>125</width>
-                   <height>16777215</height>
-                  </size>
-                 </property>
-                 <property name="toolTip">
-                  <string>Leave it blank to disable the setting</string>
-                 </property>
-                 <property name="placeholderText">
-                  <string>unlimited</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="7" column="1" colspan="2">
-                <widget class="QLabel" name="label_cpu_limit">
-                 <property name="text">
-                  <string>Total CPU Rate Limit (%):</string>
-                 </property>
-                 <property name="buddy">
-                  <cstring>txtCpuRateLimit</cstring>
-                 </property>
-                </widget>
-               </item>
                <item row="7" column="3">
                 <widget class="QLineEdit" name="txtCpuRateLimit">
                  <property name="maximumSize">
@@ -2311,110 +2460,34 @@ Adaptive modes respect taskbar exclusion. Maximized/snapped behavior stays separ
                  </property>
                 </widget>
                </item>
-               <item row="7" column="5">
-                <widget class="QLabel" name="lblCpuRateLimit">
+               <item row="7" column="1" colspan="2">
+                <widget class="QLabel" name="label_cpu_limit">
                  <property name="text">
-                  <string>%</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="2" colspan="4">
-                <widget class="QCheckBox" name="chkNestedJobs">
-                 <property name="text">
-                  <string>Allow use of nested job objects (works on Windows 8 and later)</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1" colspan="5">
-                <widget class="QCheckBox" name="chkAddToJob">
-                 <property name="text">
-                  <string>Add sandboxed processes to job objects (recommended)</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="0">
-                <widget class="QLabel" name="lblJob">
-                 <property name="font">
-                  <font>
-                   <bold>true</bold>
-                   <kerning>true</kerning>
-                  </font>
-                 </property>
-                 <property name="toolTip">
-                  <string>Protect the sandbox integrity itself</string>
-                 </property>
-                 <property name="text">
-                  <string>Other isolation</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="1" colspan="2">
-                <widget class="QLabel" name="label_53">
-                 <property name="text">
-                  <string>Single Process Memory Limit:</string>
+                  <string>Total CPU Rate Limit (%):</string>
                  </property>
                  <property name="buddy">
-                  <cstring>txtSingleMemory</cstring>
+                  <cstring>txtCpuRateLimit</cstring>
                  </property>
                 </widget>
                </item>
-               <item row="8" column="5">
-                <spacer name="horizontalSpacer_23">
-                 <property name="orientation">
-                  <enum>Qt::Orientation::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
-               </item>
-               <item row="5" column="5">
-                <widget class="QLabel" name="lblTotalMemory">
-                 <property name="text">
-                  <string>bytes</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="3">
-                <widget class="QLineEdit" name="txtSingleMemory">
-                 <property name="maximumSize">
-                  <size>
-                   <width>125</width>
-                   <height>16777215</height>
-                  </size>
-                 </property>
-                 <property name="toolTip">
-                  <string>Leave it blank to disable the setting</string>
-                 </property>
-                 <property name="placeholderText">
-                  <string>unlimited</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="5" column="1" colspan="2">
-                <widget class="QLabel" name="label_56">
-                 <property name="text">
-                  <string>Total Processes Memory Limit:</string>
-                 </property>
-                 <property name="buddy">
-                  <cstring>txtTotalMemory</cstring>
-                 </property>
-                </widget>
-               </item>
-               <item row="4" column="5">
+               <item row="4" column="4">
                 <widget class="QLabel" name="lblSingleMemory">
                  <property name="text">
                   <string>bytes</string>
                  </property>
                 </widget>
                </item>
-               <item row="6" column="5">
-                <widget class="QLabel" name="lblTotalNumber">
+               <item row="5" column="4">
+                <widget class="QLabel" name="lblTotalMemory">
                  <property name="text">
-                  <string/>
+                  <string>bytes</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="4">
+                <widget class="QLabel" name="lblCpuRateLimit">
+                 <property name="text">
+                  <string>%</string>
                  </property>
                 </widget>
                </item>
@@ -2685,7 +2758,7 @@ Partially checked: No groups will be added to the newly created sandboxed token.
          <item row="0" column="1">
           <widget class="QTabWidget" name="tabsForce">
            <property name="currentIndex">
-            <number>0</number>
+            <number>1</number>
            </property>
            <widget class="QWidget" name="tabForceProgs">
             <attribute name="title">
@@ -3236,7 +3309,7 @@ These protections do not prevent termination after the last leader exits.</strin
          <item row="0" column="0">
           <widget class="QTabWidget" name="tabsAccess">
            <property name="currentIndex">
-            <number>3</number>
+            <number>5</number>
            </property>
            <widget class="QWidget" name="tabFiles">
             <attribute name="title">
@@ -3974,23 +4047,6 @@ The process match level has a higher priority than the specificity and describes
                  </property>
                 </spacer>
                </item>
-               <item row="3" column="0" rowspan="3">
-                <widget class="QTreeWidget" name="treeINet">
-                 <property name="sortingEnabled">
-                  <bool>true</bool>
-                 </property>
-                 <column>
-                  <property name="text">
-                   <string>Name</string>
-                  </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Access</string>
-                  </property>
-                 </column>
-                </widget>
-               </item>
                <item row="0" column="0">
                 <layout class="QHBoxLayout" name="horizontalLayout_2">
                  <item>
@@ -4007,6 +4063,23 @@ The process match level has a higher priority than the specificity and describes
                   <widget class="QComboBox" name="cmbBlockINet"/>
                  </item>
                 </layout>
+               </item>
+               <item row="3" column="0" rowspan="3">
+                <widget class="QTreeWidget" name="treeINet">
+                 <property name="sortingEnabled">
+                  <bool>true</bool>
+                 </property>
+                 <column>
+                  <property name="text">
+                   <string>Name</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Access</string>
+                  </property>
+                 </column>
+                </widget>
                </item>
               </layout>
              </item>
@@ -5440,7 +5513,7 @@ This is done to prevent rogue processes inside the sandbox from creating a renam
                <property name="minimumSize">
                 <size>
                  <width>258</width>
-                 <height>258</height>
+                 <height>200</height>
                 </size>
                </property>
                <property name="sortingEnabled">
@@ -6015,7 +6088,7 @@ instead of &quot;*&quot;.</string>
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>78</width>
+                      <width>80</width>
                       <height>16</height>
                      </rect>
                     </property>
@@ -6662,30 +6735,13 @@ Please note that this values are currently user specific and saved globally for 
  <tabstops>
   <tabstop>tabs</tabstop>
   <tabstop>tabsGeneral</tabstop>
-  <tabstop>cmbBoxType</tabstop>
   <tabstop>cmbBoxIndicator</tabstop>
-  <tabstop>btnBoxIcon</tabstop>
-  <tabstop>cmbDblClick</tabstop>
+  <tabstop>chkBorderInsideMaximized</tabstop>
+  <tabstop>cmbBoxBorder</tabstop>
   <tabstop>chkShowForRun</tabstop>
   <tabstop>chkPinToTray</tabstop>
-  <tabstop>txtNotes</tabstop>
-  <tabstop>cmbBoxBorder</tabstop>
-  <tabstop>btnBorderColor</tabstop>
-  <tabstop>spinBorderWidth</tabstop>
-  <tabstop>spinBorderAlpha</tabstop>
-  <tabstop>chkBorderInsideMaximized</tabstop>
-  <tabstop>cmbBoxBorderText</tabstop>
-  <tabstop>chkBorderLabelOnly</tabstop>
-  <tabstop>spinLabelWidth</tabstop>
-  <tabstop>btnBorderLabelFont</tabstop>
-  <tabstop>btnResetBorderLabelFont</tabstop>
-  <tabstop>cmbBorderLabelPlacement</tabstop>
-  <tabstop>spinBorderLabelPercent</tabstop>
-  <tabstop>cmbBorderLabelText</tabstop>
-  <tabstop>btnBorderLabelHelp</tabstop>
-  <tabstop>cmbBorderMovement</tabstop>
-  <tabstop>cmbBorderTaskbar</tabstop>
-  <tabstop>cmbBorderCapture</tabstop>
+  <tabstop>cmbDblClick</tabstop>
+  <tabstop>cmbBoxType</tabstop>
   <tabstop>cmbVersion</tabstop>
   <tabstop>chkSeparateUserFolders</tabstop>
   <tabstop>chkUseVolumeSerialNumbers</tabstop>
@@ -6828,7 +6884,6 @@ Please note that this values are currently user specific and saved globally for 
   <tabstop>tabsInternet</tabstop>
   <tabstop>cmbBlockINet</tabstop>
   <tabstop>chkINetBlockPrompt</tabstop>
-  <tabstop>treeINet</tabstop>
   <tabstop>btnAddINetProg</tabstop>
   <tabstop>btnDelINetProg</tabstop>
   <tabstop>chkINetBlockMsg</tabstop>

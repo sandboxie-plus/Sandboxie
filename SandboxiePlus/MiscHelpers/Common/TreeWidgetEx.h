@@ -1,9 +1,9 @@
 #pragma once
 
-#include "../mischelpers_global.h"
+#include "../guihelpers_global.h"
 #include "TreeViewEx.h"
 
-class MISCHELPERS_EXPORT QTreeWidgetEx: public QTreeWidget
+class GUIHELPERS_EXPORT QTreeWidgetEx: public QTreeWidget
 {
 	Q_OBJECT
 public:
@@ -59,7 +59,13 @@ public:
 	}
 
     QSize sizeHint() const {return m_AutoFitMax ? MySize() : QTreeWidget::sizeHint(); };
-    QSize minimumSizeHint() const { return m_AutoFitMax ? MySize() : QTreeWidget::sizeHint(); };
+    //
+    // Qt's own minimum unless the tree fits itself to its contents: reporting
+    // the preferred size (about 256 x 192) as the minimum made every tree in a
+    // splitter refuse to get smaller than that, and a panel full of them held
+    // the main window's splitter wide open.
+    //
+    QSize minimumSizeHint() const { return m_AutoFitMax ? MySize() : QTreeWidget::minimumSizeHint(); };
 
 signals:
 	void ResetColumns();

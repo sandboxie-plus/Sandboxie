@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../mischelpers_global.h"
+#include "../guihelpers_global.h"
 
 #include <QGraphicsColorizeEffect>
 #include <QGraphicsPixmapItem>
@@ -8,7 +8,7 @@
 #include <QPainter>
 #include "Common.h"
 
-class MISCHELPERS_EXPORT CNeonEffect : public QGraphicsColorizeEffect
+class GUIHELPERS_EXPORT CNeonEffect : public QGraphicsColorizeEffect
 {
 	Q_OBJECT
 public:

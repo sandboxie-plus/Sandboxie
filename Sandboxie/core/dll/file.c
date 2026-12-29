@@ -3317,6 +3317,15 @@ _FX NTSTATUS File_NtCreateFileImpl(
 
     Dll_PushTlsNameBuffer(TlsData);
 
+    //
+    // own the output handle from here on: keep it NULL until a create
+    // actually succeeds, so every failure/exception path below can release
+    // it (an abandoned copy handle keeps the sandbox file locked until the
+    // process exits)
+    //
+
+    *FileHandle = NULL;
+
     AlreadyReparsed = FALSE;
 
     if (Dll_OsBuild >= 8400 && Dll_ImageType == DLL_IMAGE_TRUSTED_INSTALLER)
@@ -4565,6 +4574,20 @@ ReparseLoop:
 
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         status = GetExceptionCode();
+
+        //
+        // if we faulted after the copy file was already opened (e.g. in the
+        // short-name post-processing), the caller is about to receive a
+        // failure - release the handle we own here instead of leaking it,
+        // otherwise the sandbox copy stays locked (sharing violation for
+        // other openers) until this process exits
+        //
+
+        if (*FileHandle) {
+            NtClose(*FileHandle);
+            *FileHandle = NULL;
+        }
+        IoStatusBlock->Information = 0;
     }
 
     //
@@ -5513,32 +5536,44 @@ _FX NTSTATUS File_CopyShortName(
         &info.dir, sizeof(info), FileBothDirectoryInformation,
         TRUE, &objname, FALSE);
 
-    if (status == STATUS_BUFFER_OVERFLOW) {
-        status = STATUS_SUCCESS;
+    //
+    // the exact-name query can return without a usable record: it reports
+    // STATUS_BUFFER_OVERFLOW when the entry did not fit, but it can also
+    // report STATUS_SUCCESS while leaving the buffer untouched - some faulty
+    // drivers (e.g. avast! pro) do this, and an SMB/Samba share returns a
+    // zero-length result this way.  the sentinel left in NextEntryOffset
+    // detects an untouched buffer; retry once with a larger buffer in that
+    // case and do not trust the record (short name, attributes, times) until
+    // one was really returned, or we would use uninitialized stack data
+    //
 
-        //
-        // although STATUS_BUFFER_OVERFLOW should fill as much of the buffer
-        // as we gave it, some faulty drivers (e.g. avast! pro) may return
-        // this status without touching the buffer at all, in this case retry
-        // with a larger buffer
-        //
+    if (info.dir.NextEntryOffset == tzuk &&
+            (status == STATUS_BUFFER_OVERFLOW || NT_SUCCESS(status))) {
 
-        if (info.dir.NextEntryOffset == tzuk) {
+        FILE_BOTH_DIRECTORY_INFORMATION *dir2 = Dll_AllocTemp(1024);
 
-            FILE_BOTH_DIRECTORY_INFORMATION *dir2 = Dll_AllocTemp(1024);
+        dir2->NextEntryOffset = tzuk;
 
-            status = __sys_NtQueryDirectoryFile(
-                handle, NULL, NULL, NULL, &IoStatusBlock,
-                dir2, 1024, FileBothDirectoryInformation,
-                TRUE, &objname, FALSE);
+        status = __sys_NtQueryDirectoryFile(
+            handle, NULL, NULL, NULL, &IoStatusBlock,
+            dir2, 1024, FileBothDirectoryInformation,
+            TRUE, &objname, FALSE);
 
+        if (NT_SUCCESS(status) && dir2->NextEntryOffset != tzuk)
             memcpy(&info.dir, dir2, sizeof(info));
+        else
+            status = STATUS_UNSUCCESSFUL;
 
-            Dll_Free(dir2);
+        Dll_Free(dir2);
 
-            if (status != STATUS_SUCCESS)
-                return FALSE;
-        }
+    } else if (status == STATUS_BUFFER_OVERFLOW) {
+
+        //
+        // a record (including the fixed short-name fields) is present; only
+        // the trailing long name did not fit
+        //
+
+        status = STATUS_SUCCESS;
     }
 
     NtClose(handle);
@@ -5690,32 +5725,44 @@ _FX BOOLEAN File_AdjustShortName(
         &info.dir, sizeof(info), FileBothDirectoryInformation,
         TRUE, &objname, FALSE);
 
-    if (status == STATUS_BUFFER_OVERFLOW) {
-        status = STATUS_SUCCESS;
+    //
+    // the exact-name query can return without a usable record: it reports
+    // STATUS_BUFFER_OVERFLOW when the entry did not fit, but it can also
+    // report STATUS_SUCCESS while leaving the buffer untouched - some faulty
+    // drivers (e.g. avast! pro) do this, and an SMB/Samba share returns a
+    // zero-length result this way.  the sentinel left in NextEntryOffset
+    // detects an untouched buffer; retry once with a larger buffer in that
+    // case and do not trust ShortName/ShortNameLength until
+    // one was really returned, or we would use uninitialized stack data
+    //
 
-        //
-        // although STATUS_BUFFER_OVERFLOW should fill as much of the buffer
-        // as we gave it, some faulty drivers (e.g. avast! pro) may return
-        // this status without touching the buffer at all, in this case retry
-        // with a larger buffer
-        //
+    if (info.dir.NextEntryOffset == tzuk &&
+            (status == STATUS_BUFFER_OVERFLOW || NT_SUCCESS(status))) {
 
-        if (info.dir.NextEntryOffset == tzuk) {
+        FILE_BOTH_DIRECTORY_INFORMATION *dir2 = Dll_AllocTemp(1024);
 
-            FILE_BOTH_DIRECTORY_INFORMATION *dir2 = Dll_AllocTemp(1024);
+        dir2->NextEntryOffset = tzuk;
 
-            status = __sys_NtQueryDirectoryFile(
-                handle, NULL, NULL, NULL, &IoStatusBlock,
-                dir2, 1024, FileBothDirectoryInformation,
-                TRUE, &objname, FALSE);
+        status = __sys_NtQueryDirectoryFile(
+            handle, NULL, NULL, NULL, &IoStatusBlock,
+            dir2, 1024, FileBothDirectoryInformation,
+            TRUE, &objname, FALSE);
 
+        if (NT_SUCCESS(status) && dir2->NextEntryOffset != tzuk)
             memcpy(&info.dir, dir2, sizeof(info));
+        else
+            status = STATUS_UNSUCCESSFUL;
 
-            Dll_Free(dir2);
+        Dll_Free(dir2);
 
-            if (status != STATUS_SUCCESS)
-                return FALSE;
-        }
+    } else if (status == STATUS_BUFFER_OVERFLOW) {
+
+        //
+        // a record (including the fixed short-name fields) is present; only
+        // the trailing long name did not fit
+        //
+
+        status = STATUS_SUCCESS;
     }
 
     NtClose(handle);
@@ -5723,7 +5770,14 @@ _FX BOOLEAN File_AdjustShortName(
     if (! NT_SUCCESS(status))
         return FALSE;
 
-    if (! info.dir.ShortNameLength)
+    //
+    // reject a missing or out-of-range short name length before using it:
+    // ShortName holds at most an 8.3 name (12 WCHARs), and an unchecked
+    // length would overflow the TruePath buffer in the memcpy below
+    //
+
+    if ((! info.dir.ShortNameLength) ||
+            info.dir.ShortNameLength > 12 * sizeof(WCHAR))
         return FALSE;
 
     //

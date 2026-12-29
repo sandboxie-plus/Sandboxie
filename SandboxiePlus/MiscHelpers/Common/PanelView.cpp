@@ -243,4 +243,4 @@ void CPanelView::FormatAndCopy(QList<QStringList> Rows, bool Header)
 		}
 	}
 	QApplication::clipboard()->setText(TextRows.join("\n"));
-}
+}

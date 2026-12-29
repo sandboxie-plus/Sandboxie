@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "BoxShadows.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 
 CBoxShadows::~CBoxShadows()
 {

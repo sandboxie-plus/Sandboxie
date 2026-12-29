@@ -75,14 +75,25 @@ void CScriptManager::LoadIssues()
     }
 }
 
-void CScriptManager::LoadIssues(const QString& IssueDir)
+void CScriptManager::PrepareMessageIssues()
+{
+    // Selecting a log row must not start an update check or show a modal dialog.
+    if (m_MessageIssuesChecked || !m_GroupedIssues.isEmpty())
+        return;
+    m_MessageIssuesChecked = true;
+    C7zFileEngineHandler IssueFS("issue");
+    LoadIssues(GetIssueDir(IssueFS), true);
+}
+
+void CScriptManager::LoadIssues(const QString& IssueDir, bool silent)
 {
     QVariantMap Issues = QJsonDocument::fromJson(ReadFileAsString(IssueDir + "layout.json").toUtf8()).toVariant().toMap();
 
     QVariantList Entries = Issues.value("entries").toList();
 
     if (Entries.isEmpty()) {
-        QMessageBox::critical(theGUI, "Sandboxie-Plus", tr("Fatal error, failed to load troubleshooting instructions!"));
+        if (!silent)
+            QMessageBox::critical(theGUI, "Sandboxie-Plus", tr("Fatal error, failed to load troubleshooting instructions!"));
         return;
     }
 
@@ -155,7 +166,7 @@ void CScriptManager::LoadIssues(const QString& IssueDir)
         if (I == Group.end())
             Group.append(Issue);
         else {
-            if (I->contains("script")) {
+            if (!silent && I->contains("script")) {
                 QMessageBox::warning(theGUI, "Sandboxie-Plus", tr("Error, troubleshooting instructions duplicated %1 (%2 <-> %3)!")
                     .arg(ID).arg(I->value("id").toString()).arg(Issue.value("id").toString()));
             }

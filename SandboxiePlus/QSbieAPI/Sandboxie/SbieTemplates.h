@@ -3,7 +3,7 @@
 
 #include "../qsbieapi_global.h"
 
-#include "../SbieStatus.h"
+#include "../../QBoxBase/SbieStatus.h"
 
 class QSBIEAPI_EXPORT CSbieTemplates : public QObject
 {

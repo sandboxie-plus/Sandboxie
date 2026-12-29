@@ -24,12 +24,9 @@ CExtractDialog::CExtractDialog(const QString& Name, QWidget *parent)
 
 	ui.txtName->setText(Name);
 
-	QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%");
+	QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", theAPI->GetStdBoxLocations().first());
     ui.cmbRoot->addItem(Location/*.replace("%SANDBOX%", field("boxName").toString())*/);
-    QStringList StdLocations = QStringList() 
-        << "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%" 
-        << "\\??\\%SystemDrive%\\Sandbox\\%SANDBOX%" 
-        << "\\??\\%SystemDrive%\\Users\\%USER%\\Sandbox\\%SANDBOX%";
+    QStringList StdLocations = theAPI->GetStdBoxLocations();
     foreach(auto StdLocation, StdLocations) {
         if (StdLocation != Location)
             ui.cmbRoot->addItem(StdLocation);
@@ -67,7 +64,7 @@ void CExtractDialog::OnAccept()
 
 QString CExtractDialog::GetRoot() const
 {
-	QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%");
+	QString Location = theAPI->GetGlobalSettings()->GetText("FileRootPath", theAPI->GetStdBoxLocations().first());
 	if (Location == ui.cmbRoot->currentText())
 		return "";
 	return ui.cmbRoot->currentText();

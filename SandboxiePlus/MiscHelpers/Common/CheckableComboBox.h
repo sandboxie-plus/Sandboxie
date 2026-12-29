@@ -6,9 +6,9 @@
 #include <QListView>
 #include <QMouseEvent>
 #include <QLineEdit>
-#include "../mischelpers_global.h"
+#include "../guihelpers_global.h"
 
-class MISCHELPERS_EXPORT CCheckableComboBox : public QComboBox
+class GUIHELPERS_EXPORT CCheckableComboBox : public QComboBox
 {
     Q_OBJECT
 
@@ -32,4 +32,4 @@ public:
     QString m_SelectItems;
 };
 
-#endif // CCheckableComboBox_H
+#endif // CCheckableComboBox_H

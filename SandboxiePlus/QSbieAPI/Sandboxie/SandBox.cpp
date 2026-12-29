@@ -17,7 +17,6 @@
  */
 #include "stdafx.h"
 #include <QtConcurrent>
-#include "SandBox.h"
 #include "../SbieAPI.h"
 
 #include <ntstatus.h>
@@ -32,194 +31,122 @@ typedef long NTSTATUS;
 
 #include "../Helpers/NtIO.h"
 
-//struct SSandBox
-//{
-//};
+static void CSandBox__CleanBoxAsync(const CSbieProgressPtr& pProgress, const QStringList& BoxFolders);
+static void CSandBox__DeleteSnapshotAsync(const CSbieProgressPtr& pProgress, const QString& BoxPath, const QString& ID);
+static void CSandBox__MergeSnapshotAsync(const CSbieProgressPtr& pProgress, const QString& BoxPath, const QString& TargetID, const QString& SourceID, const QPair<const QString, class CSbieAPI*>& params);
 
-CSandBox::CSandBox(const QString& BoxName, class CSbieAPI* pAPI) : CSbieIni(BoxName, pAPI)
+//
+// Sandboxie's side of a box: what CSandBox hands to its API object. The rest
+// of the class, the same for every backend, is in QBoxBase.
+//
+
+void CSbieAPI::BoxInitConfig(CSandBox* pBox)
 {
-	//m = new SSandBox;
-
-	m_IsEnabled = true;
-
-	m_PortablePath = GetText("IniLocation", "", false, true, false, true);
-	m_pIniFile = NULL;
-
-	m_ActiveProcessCount = 0;
-	m_ActiveProcessDirty = false;
-
 	// when loading a sandbox that is not initialized, initialize it
-	int cfglvl = GetNum("ConfigLevel");
+	int cfglvl = pBox->GetNum("ConfigLevel");
 	if (cfglvl >= 10)
 		return;
 
 	if (cfglvl == 0)
 	{
-		SetBool("BlockNetworkFiles", true);
+		pBox->SetBool("BlockNetworkFiles", true);
 
 		// recovery
-		AppendText("RecoverFolder", "%Desktop%");
-		//AppendText("RecoverFolder", "%Favorites%"); // obsolete
-		AppendText("RecoverFolder", "%Personal%");
-		AppendText("RecoverFolder", "%{374DE290-123F-4565-9164-39C4925E467B}%"); // %USERPROFILE%\Downloads
+		pBox->AppendText("RecoverFolder", "%Desktop%");
+		//pBox->AppendText("RecoverFolder", "%Favorites%"); // obsolete
+		pBox->AppendText("RecoverFolder", "%Personal%");
+		pBox->AppendText("RecoverFolder", "%{374DE290-123F-4565-9164-39C4925E467B}%"); // %USERPROFILE%\Downloads
 
-		SetText("BorderColor", "#00FFFF,ttl"); // "#00FFFF,off"
+		pBox->SetText("BorderColor", "#00FFFF,ttl"); // "#00FFFF,off"
 	}
 
 	if (cfglvl < 6)
 	{
 		// templates L6
-		AppendText("Template", "AutoRecoverIgnore");
-		//AppendText("Template", "Firefox_Phishing_DirectAccess");
-		//AppendText("Template", "Chrome_Phishing_DirectAccess");
-		AppendText("Template", "LingerPrograms");
+		pBox->AppendText("Template", "AutoRecoverIgnore");
+		//pBox->AppendText("Template", "Firefox_Phishing_DirectAccess");
+		//pBox->AppendText("Template", "Chrome_Phishing_DirectAccess");
+		pBox->AppendText("Template", "LingerPrograms");
 	}
 
 	if (cfglvl < 7)
 	{
 		// templates L7
-		AppendText("Template", "BlockPorts");
-		//AppendText("Template", "WindowsFontCache"); // since 5.46.3 open by driver
-		AppendText("Template", "qWave");
+		pBox->AppendText("Template", "BlockPorts");
+		//pBox->AppendText("Template", "WindowsFontCache"); // since 5.46.3 open by driver
+		pBox->AppendText("Template", "qWave");
 	}
 
 	if (cfglvl < 8)
 	{
 		// templates L8
-		AppendText("Template", "FileCopy");
-		AppendText("Template", "SkipHook");
+		pBox->AppendText("Template", "FileCopy");
+		pBox->AppendText("Template", "SkipHook");
 	}
 	
 	if (cfglvl < 9)
 	{
 		// fix the unfortunate typo
-		if (GetTextList("Template", false).contains("FileCppy"))
+		if (pBox->GetTextList("Template", false).contains("FileCppy"))
 		{
-			AppendText("Template", "FileCopy");
-			DelValue("Template", "FileCppy");
+			pBox->AppendText("Template", "FileCopy");
+			pBox->DelValue("Template", "FileCppy");
 		}
 
-		DelValue("Template", "WindowsFontCache");
+		pBox->DelValue("Template", "WindowsFontCache");
 
 		// templates L9
-		if (GetBool("DropAdminRights", false) == false) 
+		if (pBox->GetBool("DropAdminRights", false) == false) 
 		{
 			// enable those templates only for non hardened boxes
-			AppendText("Template", "OpenBluetooth");
+			pBox->AppendText("Template", "OpenBluetooth");
 		}
 	}
 
 	if (cfglvl < 10)
 	{
 		// starting with 5.62.3 OpenProtectedStorage is a template
-		if (GetBool("OpenProtectedStorage")) {
-			DelValue("OpenProtectedStorage");
-			AppendText("Template", "OpenProtectedStorage");
+		if (pBox->GetBool("OpenProtectedStorage")) {
+			pBox->DelValue("OpenProtectedStorage");
+			pBox->AppendText("Template", "OpenProtectedStorage");
 		}
 	}
 
-	SetNum("ConfigLevel", 10);
+	pBox->SetNum("ConfigLevel", 10);
 }
 
-CSandBox::~CSandBox()
+void CSbieAPI::BoxUpdateDetails(CSandBox* pBox)
 {
-	delete m_pIniFile;
-
-	//delete m;
-}
-
-void CSandBox::UpdateDetails()
-{
-	if (GetBool("UseRamDisk") || GetBool("UseFileImage"))
+	if (pBox->GetBool("UseRamDisk") || pBox->GetBool("UseFileImage"))
 	{
-		auto res = m_pAPI->ImBoxQuery(m_RegPath);
+		auto res = ImBoxQuery(pBox->m_RegPath);
 		if (res.IsError()) {
-			m_Mount.clear();
+			pBox->m_Mount.clear();
 			return;
 		}
 		QVariantMap Info = res.GetValue();
-		m_Mount = Info["DiskRoot"].toString();
+		pBox->m_Mount = Info["DiskRoot"].toString();
 	}
-	else if(!m_Mount.isEmpty())
-		m_Mount.clear();
+	else if(!pBox->m_Mount.isEmpty())
+		pBox->m_Mount.clear();
 }
 
-void CSandBox::SetBoxPaths(const QString& FilePath, const QString& RegPath, const QString& IpcPath)
+void CSbieAPI::BoxOpenBox(CSandBox* pBox)
 {
-	//m_FileNtPath = FilePath;
-	//m_FilePath = FilePath.isEmpty() ? QString() : m_pAPI->Nt2DosPath(FilePath);
-	m_FilePath = FilePath;
-	m_RegPath = RegPath;
-	m_IpcPath = IpcPath;
-}
-
-void CSandBox::SetFileRoot(const QString& FilePath)
-{
-	SetText("FileRootPath", FilePath);
-	m_pAPI->UpdateBoxPaths(this);
-}
-
-SB_STATUS CSandBox::RunStart(const QString& Command, bool Elevated)
-{
-/*#ifdef _DEBUG
-	if ((QGuiApplication::queryKeyboardModifiers() & Qt::ControlModifier) != 0)
-		return RunSandboxed(Command);
-#endif*/
-	return m_pAPI->RunStart(m_Name, Command, Elevated ? CSbieAPI::eStartElevated : CSbieAPI::eStartDefault);
-}
-
-SB_STATUS CSandBox::RunSandboxed(const QString& Command)
-{
-	return m_pAPI->RunSandboxed(m_Name, Command);
-}
-
-SB_STATUS CSandBox::TerminateAll()
-{
-	return m_pAPI->TerminateAll(m_Name);
-}
-
-SB_STATUS CSandBox::SetSuspendedAll(bool bSuspended)
-{
-	return m_pAPI->SetSuspendedAll(m_Name, bSuspended);
-}
-
-void CSandBox::OpenBox()
-{
-	HANDLE hFile = CreateFileW((LPCWSTR)m_FilePath.utf16(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+	HANDLE hFile = CreateFileW((LPCWSTR)pBox->m_FilePath.utf16(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
 	if (hFile != INVALID_HANDLE_VALUE) 
 	{
 		WCHAR targetPath[MAX_PATH];
 		if(GetFinalPathNameByHandleW(hFile, targetPath, MAX_PATH, FILE_NAME_NORMALIZED | VOLUME_NAME_NT))
-			m_FileRePath = QString::fromWCharArray(targetPath);
+			pBox->m_FileRePath = QString::fromWCharArray(targetPath);
 		CloseHandle(hFile);
 	}
 }
 
-void CSandBox::CloseBox() 
-{
-	m_FileRePath.clear();
-}
-
-bool CSandBox::IsEmpty() const
-{
-	return !QFile::exists(m_FilePath);
-}
-
-SB_PROGRESS CSandBox::CleanBox()
-{
-	if (GetBool("NeverDelete", false))
-		return SB_ERR(SB_DeleteProtect);
-
-	if (GetActiveProcessCount() > 0)
-		return SB_ERR(SB_DeleteNotEmpty);
-
-	return CleanBoxFolders(QStringList(m_FilePath));
-}
-
-SB_PROGRESS CSandBox::CleanBoxFolders(const QStringList& BoxFolders)
+SB_PROGRESS CSbieAPI::BoxCleanBoxFolders(CSandBox* pBox, const QStringList& BoxFolders)
 {
 	CSbieProgressPtr pProgress = CSbieProgressPtr(new CSbieProgress());
-	QtConcurrent::run(CSandBox::CleanBoxAsync, pProgress, BoxFolders);
+	QtConcurrent::run(CSandBox__CleanBoxAsync, pProgress, BoxFolders);
 	return SB_PROGRESS(OP_ASYNC, pProgress);
 }
 
@@ -252,7 +179,7 @@ SB_STATUS CSandBox__DeleteFolder(const CSbieProgressPtr& pProgress, const QStrin
 	return SB_OK;
 }
 
-void CSandBox::CleanBoxAsync(const CSbieProgressPtr& pProgress, const QStringList& BoxFolders)
+static void CSandBox__CleanBoxAsync(const CSbieProgressPtr& pProgress, const QStringList& BoxFolders)
 {
 	SB_STATUS Status;
 
@@ -273,90 +200,12 @@ void CSandBox::CleanBoxAsync(const CSbieProgressPtr& pProgress, const QStringLis
 	pProgress->Finish(Status);
 }
 
-SB_STATUS CSandBox__MoveFolder(const QString& SourcePath, const QString& ParentFolder, const QString& TargetName);
-
-SB_STATUS CSandBox::RenameBox(const QString& NewName)
+QMap<QString, SBoxSnapshot> CSbieAPI::BoxGetSnapshots(CSandBox* pBox, QString* pCurrent, QString* pDefault)
 {
-	if (GetActiveProcessCount() > 0)
-		return SB_ERR(SB_RemNotStopped);
-
-	if (NewName.compare(m_Name, Qt::CaseInsensitive) == 0)
-		return SB_OK;
-
-	SB_STATUS Status = CSbieAPI::ValidateName(NewName);
-	if (Status.IsError())
-		return Status;
-
-	if (QDir(m_FilePath).exists()) 
-	{	
-		QStringList FilePath = m_FilePath.split("\\");
-		if (FilePath.last().isEmpty()) FilePath.removeLast();
-		QString Name = FilePath.takeLast();
-		if (Name.compare(m_Name, Qt::CaseInsensitive) == 0) 
-		{
-			//Status = CSandBox__MoveFolder(m_FilePath, FilePath.join("\\"), NewName);
-			//if (Status.IsError())
-			//	return Status;
-			if(!QDir().rename(m_FilePath, FilePath.join("\\") + "\\" + NewName))
-				return SB_ERR(SB_FailedMoveDir, QVariantList() << m_FilePath << (FilePath.join("\\") + "\\" + NewName), 0xC0000001 /*STATUS_UNSUCCESSFUL*/);
-
-			QString FileRootPath = GetText("FileRootPath");
-			if (!FileRootPath.isEmpty())
-				SetText("FileRootPath", FilePath.join("\\") + "\\%SANDBOX%");
-		}
-	}
-
-	QString OldName = m_Name;
-	Status = RenameSection(NewName);
-	if (!Status.IsError()) {
-		QWriteLocker Lock(&m_pAPI->m_BoxesLock);
-		CSandBoxPtr pBox = m_pAPI->m_SandBoxes.take(OldName.toLower());
-		if (pBox)m_pAPI->m_SandBoxes.insert(NewName.toLower(), pBox);
-	}
-	return Status;
+	return GetSnapshots(pBox->m_FilePath, pCurrent, pDefault);
 }
 
-SB_STATUS CSandBox::RemoveBox()
-{
-	if (!IsEmpty())
-		return SB_ERR(SB_DelNotEmpty);
-
-	return RemoveSection();
-}
-
-QString CSandBox::Expand(const QString& Value)
-{
-	QString Value2 = Value;
-
-	QRegularExpression rx("%([\\{\\}\\-a-zA-Z0-9 ]+)%");
-	for (int pos = 0; ; ) {
-		auto result = rx.match(Value, pos);
-		if (!result.hasMatch())
-			break;
-		pos = result.capturedStart();
-		QString var = result.captured(1);
-		QString val;
-		if (var.compare("SbieHome", Qt::CaseInsensitive) == 0)
-			val = this->m_pAPI->GetSbiePath();
-		else if (var.compare("BoxPath", Qt::CaseInsensitive) == 0)
-			val = this->GetFileRoot();
-		else if (var.compare("BoxName", Qt::CaseInsensitive) == 0)
-			val = this->GetName();
-		else
-			val = m_pAPI->SbieIniGet(this->GetName(), "%" + var + "%", CONF_JUST_EXPAND);
-		Value2.replace("%" + var + "%", val);
-		pos += result.capturedLength();
-	}
-
-	return Value2;
-}
-
-QMap<QString, SBoxSnapshot> CSandBox::GetSnapshots(QString* pCurrent, QString* pDefault) const
-{
-	return GetSnapshots(m_FilePath, pCurrent, pDefault);
-}
-
-QMap<QString, SBoxSnapshot> CSandBox::GetSnapshots(const QString& FileRoot, QString* pCurrent, QString* pDefault)
+QMap<QString, SBoxSnapshot> CSbieAPI::GetSnapshots(const QString& FileRoot, QString* pCurrent, QString* pDefault)
 {
 	QSettings ini(FileRoot + "\\Snapshots.ini", QSettings::IniFormat);
 
@@ -386,17 +235,17 @@ QMap<QString, SBoxSnapshot> CSandBox::GetSnapshots(const QString& FileRoot, QStr
 	return Snapshots;
 }
 
-void CSandBox::SetDefaultSnapshot(QString Default)
+void CSbieAPI::BoxSetDefaultSnapshot(CSandBox* pBox, QString Default)
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	QSettings ini(pBox->m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
 
 	ini.setValue("Current/Default", Default);
 	ini.sync();
 }
 
-QString CSandBox::GetDefaultSnapshot(QString* pCurrent) const
+QString CSbieAPI::BoxGetDefaultSnapshot(CSandBox* pBox, QString* pCurrent)
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	QSettings ini(pBox->m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
 
 	if(pCurrent)
 		*pCurrent = ini.value("Current/Snapshot").toString();
@@ -420,25 +269,25 @@ QList<SBoxDataFile> CSandBox__BoxDataFiles = QList<SBoxDataFile>()
 	<< SBoxDataFile("FilePaths.dat", false, true)
 ;
 
-bool CSandBox::IsInitialized() const
+bool CSbieAPI::BoxIsInitialized(CSandBox* pBox)
 {
-	if (IsEmpty())
+	if (pBox->IsEmpty())
 		return false;
 
 	foreach(const QString & BoxSubFolder, CSandBox__BoxSubFolders) {
-		if (QDir(m_FilePath + "\\" + BoxSubFolder).exists())
+		if (QDir(pBox->m_FilePath + "\\" + BoxSubFolder).exists())
 			return true;
 	}
 	foreach(const SBoxDataFile& BoxDataFile, CSandBox__BoxDataFiles) {
-		if (BoxDataFile.Required && QFile::exists(m_FilePath + "\\" + BoxDataFile.Name))
+		if (BoxDataFile.Required && QFile::exists(pBox->m_FilePath + "\\" + BoxDataFile.Name))
 			return true;
 	}
 	return false;
 }
 
-bool CSandBox::HasSnapshots() const
+bool CSbieAPI::BoxHasSnapshots(CSandBox* pBox)
 {
-	return QFile::exists(m_FilePath + "\\Snapshots.ini");
+	return QFile::exists(pBox->m_FilePath + "\\Snapshots.ini");
 }
 
 SB_STATUS CSandBox__MoveFolder(const QString& SourcePath, const QString& ParentFolder, const QString& TargetName)
@@ -451,14 +300,14 @@ SB_STATUS CSandBox__MoveFolder(const QString& SourcePath, const QString& ParentF
 	return SB_OK;
 }
 
-SB_PROGRESS CSandBox::TakeSnapshot(const QString& Name)
+SB_PROGRESS CSbieAPI::BoxTakeSnapshot(CSandBox* pBox, const QString& Name)
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	QSettings ini(pBox->m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
 
-	if (m_pAPI->HasProcesses(m_Name))
+	if (HasProcesses(pBox->m_Name))
 		return SB_ERR(SB_SnapIsRunning);
 
-	if (!IsInitialized())
+	if (!pBox->IsInitialized())
 		return SB_ERR(SB_SnapIsEmpty);
 
 	QStringList Snapshots = ini.childGroups();
@@ -471,17 +320,17 @@ SB_PROGRESS CSandBox::TakeSnapshot(const QString& Name)
 			break;
 	}
 
-	if (!QDir().mkpath(m_FilePath + "\\snapshot-" + ID))
+	if (!QDir().mkpath(pBox->m_FilePath + "\\snapshot-" + ID))
 		return SB_ERR(SB_SnapMkDirFail);
 
 	foreach(const SBoxDataFile& BoxDataFile, CSandBox__BoxDataFiles) 
 	{
-		if (!QFile::copy(m_FilePath + "\\" + BoxDataFile.Name, m_FilePath + "\\snapshot-" + ID + "\\" + BoxDataFile.Name)) {
+		if (!QFile::copy(pBox->m_FilePath + "\\" + BoxDataFile.Name, pBox->m_FilePath + "\\snapshot-" + ID + "\\" + BoxDataFile.Name)) {
 			if (BoxDataFile.Required)
 				return SB_ERR(SB_SnapCopyDatFail);
 		}
 		else if (BoxDataFile.Recursive) // this one is incremental, hence delete it from the copy root, after it was copied to the snapshot
-			QFile::remove(m_FilePath + "\\" + BoxDataFile.Name);
+			QFile::remove(pBox->m_FilePath + "\\" + BoxDataFile.Name);
 	}
 
 	ini.setValue("Snapshot_" + ID + "/Name", Name);
@@ -495,21 +344,21 @@ SB_PROGRESS CSandBox::TakeSnapshot(const QString& Name)
 
 	foreach(const QString& BoxSubFolder, CSandBox__BoxSubFolders) 
 	{
-		SB_STATUS Status = CSandBox__MoveFolder(m_FilePath + "\\" + BoxSubFolder, m_FilePath + "\\snapshot-" + ID, BoxSubFolder);
+		SB_STATUS Status = CSandBox__MoveFolder(pBox->m_FilePath + "\\" + BoxSubFolder, pBox->m_FilePath + "\\snapshot-" + ID, BoxSubFolder);
 		if (Status.IsError())
 			return Status;
 	}
 	return SB_OK;
 }
 
-SB_PROGRESS CSandBox::RemoveSnapshot(const QString& ID)
+SB_PROGRESS CSbieAPI::BoxRemoveSnapshot(CSandBox* pBox, const QString& ID)
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	QSettings ini(pBox->m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
 
 	if (!ini.childGroups().contains("Snapshot_" + ID))
 		return SB_ERR(SB_SnapNotFound);
 
-	if (m_pAPI->HasProcesses(m_Name))
+	if (HasProcesses(pBox->m_Name))
 		return SB_ERR(SB_SnapIsRunning);
 	
 	QStringList ChildIDs;
@@ -530,13 +379,13 @@ SB_PROGRESS CSandBox::RemoveSnapshot(const QString& ID)
 
 	CSbieProgressPtr pProgress = CSbieProgressPtr(new CSbieProgress());
 	if (ChildIDs.count() == 1 || IsCurrent)
-		QtConcurrent::run(CSandBox::MergeSnapshotAsync, pProgress, m_FilePath, ID, IsCurrent ? QString() : ChildIDs.first(), qMakePair(m_Name, m_pAPI));
+		QtConcurrent::run(CSandBox__MergeSnapshotAsync, pProgress, pBox->m_FilePath, ID, IsCurrent ? QString() : ChildIDs.first(), qMakePair(pBox->m_Name, this));
 	else
-		QtConcurrent::run(CSandBox::DeleteSnapshotAsync, pProgress, m_FilePath, ID);
+		QtConcurrent::run(CSandBox__DeleteSnapshotAsync, pProgress, pBox->m_FilePath, ID);
 	return SB_PROGRESS(OP_ASYNC, pProgress);
 }
 
-void CSandBox::DeleteSnapshotAsync(const CSbieProgressPtr& pProgress, const QString& BoxPath, const QString& ID)
+static void CSandBox__DeleteSnapshotAsync(const CSbieProgressPtr& pProgress, const QString& BoxPath, const QString& ID)
 {
 	SB_STATUS Status = CSandBox__DeleteFolder(pProgress, BoxPath + "\\snapshot-" + ID);
 
@@ -622,7 +471,7 @@ void CSandBox__MoveDataFilesSafe(const QString& SourceFolder, const QString& Tar
 #define FILE_DELETED_FLAG       0x0001
 #define FILE_RELOCATION_FLAG    0x0002
 
-void CSandBox::MergeSnapshotAsync(const CSbieProgressPtr& pProgress, const QString& BoxPath, const QString& TargetID, const QString& SourceID, const QPair<const QString, class CSbieAPI*>& params)
+static void CSandBox__MergeSnapshotAsync(const CSbieProgressPtr& pProgress, const QString& BoxPath, const QString& TargetID, const QString& SourceID, const QPair<const QString, class CSbieAPI*>& params)
 {
 	//
 	// Targe is to be removed;
@@ -787,24 +636,24 @@ void CSandBox::MergeSnapshotAsync(const CSbieProgressPtr& pProgress, const QStri
 	pProgress->Finish(Status);
 }
 
-SB_PROGRESS CSandBox::SelectSnapshot(const QString& ID)
+SB_PROGRESS CSbieAPI::BoxSelectSnapshot(CSandBox* pBox, const QString& ID)
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	QSettings ini(pBox->m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
 
 	if (!ID.isEmpty() && !ini.childGroups().contains("Snapshot_" + ID))
 		return SB_ERR(SB_SnapNotFound);
 
-	if (m_pAPI->HasProcesses(m_Name))
+	if (HasProcesses(pBox->m_Name))
 		return SB_ERR(SB_SnapIsRunning);
 
 	foreach(const SBoxDataFile& BoxDataFile, CSandBox__BoxDataFiles)
 	{
-		QFile::remove(m_FilePath + "\\" + BoxDataFile.Name);
+		QFile::remove(pBox->m_FilePath + "\\" + BoxDataFile.Name);
 
 		if (ID.isEmpty() || BoxDataFile.Recursive)
 			continue; // this one is incremental, don't restore it
 
-		if (!QFile::copy(m_FilePath + "\\snapshot-" + ID + "\\" + BoxDataFile.Name, m_FilePath + "\\" + BoxDataFile.Name)) {
+		if (!QFile::copy(pBox->m_FilePath + "\\snapshot-" + ID + "\\" + BoxDataFile.Name, pBox->m_FilePath + "\\" + BoxDataFile.Name)) {
 			if (BoxDataFile.Required)
 				return SB_ERR(SB_SnapCopyDatFail);
 		}
@@ -815,13 +664,13 @@ SB_PROGRESS CSandBox::SelectSnapshot(const QString& ID)
 
 	QStringList BoxFolders;
 	foreach(const QString& BoxSubFolder, CSandBox__BoxSubFolders)
-		BoxFolders.append(m_FilePath + "\\" + BoxSubFolder);
-	return CleanBoxFolders(BoxFolders);
+		BoxFolders.append(pBox->m_FilePath + "\\" + BoxSubFolder);
+	return BoxCleanBoxFolders(pBox, BoxFolders);
 }
 
-SB_STATUS CSandBox::SetSnapshotInfo(const QString& ID, const QString& Name, const QString& Description)
+SB_STATUS CSbieAPI::BoxSetSnapshotInfo(CSandBox* pBox, const QString& ID, const QString& Name, const QString& Description)
 {
-	QSettings ini(m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
+	QSettings ini(pBox->m_FilePath + "\\Snapshots.ini", QSettings::IniFormat);
 
 	if (!ini.childGroups().contains("Snapshot_" + ID))
 		return SB_ERR(SB_SnapNotFound);
@@ -834,114 +683,72 @@ SB_STATUS CSandBox::SetSnapshotInfo(const QString& ID, const QString& Name, cons
 	return SB_OK;
 }
 
-SB_STATUS CSandBox::ImBoxCreate(quint64 uSizeKb, const QString& Password)
+void CSbieAPI::BoxCommitIniChanges(CSandBox* pBox)
 {
-	return m_pAPI->ImBoxCreate(this, uSizeKb, Password);
-}
-
-SB_STATUS CSandBox::ImBoxMount(const QString& Password, int iProtect, bool bAutoUnmount)
-{
-	return m_pAPI->ImBoxMount(this, Password, iProtect, bAutoUnmount);
-}
-
-SB_STATUS CSandBox::ImBoxUnmount()
-{
-	return m_pAPI->ImBoxUnmount(this);
-}
-
-SB_STATUS CSandBox::RenameSection(const QString& NewName, bool deleteOld)
-{
-	if (!m_IsVirtual && !m_PortablePath.isEmpty())
+	if (pBox->m_pIniFile)
 	{
-		return SB_ERR(STATUS_NOT_SUPPORTED);
-	}
-	return CSbieIni::RenameSection(NewName, deleteOld);
-}
-
-SB_STATUS CSandBox::RemoveSection()
-{
-	if (!m_IsVirtual && !m_PortablePath.isEmpty())
-	{
-		m_pAPI->GetGlobalSettings()->DelValue("ImportBox", m_PortablePath);
-		if(!QFile::remove(m_PortablePath))
-			return SB_ERR(STATUS_UNSUCCESSFUL);
-		return SB_OK;
-	}
-	return CSbieIni::RemoveSection();
-}
-
-void CSandBox::CommitIniChanges()
-{
-	if (m_pIniFile)
-	{
-		m_pIniFile->SaveIni((WCHAR*)m_PortablePath.utf16());
-		delete m_pIniFile;
-		m_pIniFile = NULL;
-		m_pAPI->ReloadConfig();
+		pBox->m_pIniFile->SaveIni((WCHAR*)pBox->m_PortablePath.utf16());
+		pBox->m_pIniFile.reset();
+		ReloadConfig();
 		return;
 	}
-	CSbieIni::CommitIniChanges();
+	pBox->CSbieIni::CommitIniChanges();
 }
 
-SB_STATUS CSandBox::SbieIniSet(const QString& Section, const QString& Setting, const QString& Value, ESetMode Mode, bool bRefresh)
+SB_STATUS CSbieAPI::BoxSbieIniSet(CSandBox* pBox, const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode, bool bRefresh)
 {
-	if (!m_IsVirtual && !m_PortablePath.isEmpty())
+	if (!pBox->m_IsVirtual && !pBox->m_PortablePath.isEmpty())
 	{
 		NTSTATUS status = STATUS_SUCCESS;
 
-		if (!m_pIniFile) {
-			m_pIniFile = new CIniFile();
-			status = m_pIniFile->LoadIni((WCHAR*)m_PortablePath.utf16());
+		if (!pBox->m_pIniFile) {
+			pBox->m_pIniFile = std::make_shared<CIniFile>();
+			status = pBox->m_pIniFile->LoadIni((WCHAR*)pBox->m_PortablePath.utf16());
 		}
 
 		if(NT_SUCCESS(status)) {
-			if(Mode == eIniUpdate && Setting == "*" && Value.isEmpty())
-				status = m_pIniFile->RemoveSection((WCHAR*)Section.utf16());
-			else if(Mode == eIniAppend || Mode == eIniInsert)
-				status = m_pIniFile->AddValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), (WCHAR*)Value.utf16(), Mode == eIniInsert);
-			else if(Mode == eIniDelete)
-				status = m_pIniFile->RemoveValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), (WCHAR*)Value.utf16());
+			if(Mode == CSbieIni::eIniUpdate && Setting == "*" && Value.isEmpty())
+				status = pBox->m_pIniFile->RemoveSection((WCHAR*)Section.utf16());
+			else if(Mode == CSbieIni::eIniAppend || Mode == CSbieIni::eIniInsert)
+				status = pBox->m_pIniFile->AddValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), (WCHAR*)Value.utf16(), Mode == CSbieIni::eIniInsert);
+			else if(Mode == CSbieIni::eIniDelete)
+				status = pBox->m_pIniFile->RemoveValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), (WCHAR*)Value.utf16());
 			else
-				status = m_pIniFile->SetValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), (WCHAR*)Value.utf16(), Value.length());
+				status = pBox->m_pIniFile->SetValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), (WCHAR*)Value.utf16(), Value.length());
 		}
 
 		if(!NT_SUCCESS(status))
 			return SB_ERR(status);
 
 		if (bRefresh) {
-			status = m_pIniFile->SaveIni((WCHAR*)m_PortablePath.utf16());
+			status = pBox->m_pIniFile->SaveIni((WCHAR*)pBox->m_PortablePath.utf16());
 			if (!NT_SUCCESS(status)) return SB_ERR(status);
-			return m_pAPI->ReloadConfig();
+			return ReloadConfig();
 		}
 
 		return SB_OK;
 	}
-	return CSbieIni::SbieIniSet(Section, Setting, Value, Mode, bRefresh);
+	return pBox->CSbieIni::SbieIniSet(Section, Setting, Value, Mode, bRefresh);
 }
 
-QString CSandBox::SbieIniGet(const QString& Section, const QString& Setting, quint32 Index, qint32* ErrCode, quint32* pType) const
+QString CSbieAPI::BoxSbieIniGetEx(CSandBox* pBox, const QString& Section, const QString& Setting)
 {
-	return CSbieIni::SbieIniGet(Section, Setting, Index, ErrCode, pType);
-}
-
-QString CSandBox::SbieIniGetEx(const QString& Section, const QString& Setting) const
-{
-	if (!m_IsVirtual && !m_PortablePath.isEmpty())
+	if (!pBox->m_IsVirtual && !pBox->m_PortablePath.isEmpty())
 	{
 		NTSTATUS status = STATUS_SUCCESS;
 
-		if (!m_pIniFile) {
-			((CSandBox*)this)->m_pIniFile = new CIniFile();
-			status = m_pIniFile->LoadIni((WCHAR*)m_PortablePath.utf16());
+		if (!pBox->m_pIniFile) {
+			pBox->m_pIniFile = std::make_shared<CIniFile>();
+			status = pBox->m_pIniFile->LoadIni((WCHAR*)pBox->m_PortablePath.utf16());
 		}
 
 		std::wstring iniData;
 		if (NT_SUCCESS(status)) {
-			status = m_pIniFile->GetValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), iniData);
+			status = pBox->m_pIniFile->GetValue((WCHAR*)Section.utf16(), (WCHAR*)Setting.utf16(), iniData);
 			if (NT_SUCCESS(status))
 				return QString::fromStdWString(iniData);
 		}
 		return QString();
 	}
-	return CSbieIni::SbieIniGetEx(Section, Setting);
+	return pBox->CSbieIni::SbieIniGetEx(Section, Setting);
 }

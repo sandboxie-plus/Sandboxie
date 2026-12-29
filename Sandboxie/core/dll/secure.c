@@ -605,6 +605,7 @@ _FX NTSTATUS Secure_NtOpenProcess(
     CLIENT_ID *ClientId)
 {
     NTSTATUS status;
+    HANDLE TargetPid = NULL;
 
     //
     // reduce desired access if trying to open a process outside the sandbox
@@ -613,10 +614,16 @@ _FX NTSTATUS Secure_NtOpenProcess(
 
     if (ClientId) {
 
-        ULONG64 OtherProcessFlags =
-                        SbieApi_QueryProcessInfo(ClientId->UniqueProcess, 0);
-        if (OtherProcessFlags) {
-            if (! Secure_IsSameBox(ClientId->UniqueProcess))
+        ULONG_PTR pid = (ULONG_PTR)ClientId->UniqueProcess;
+        ULONG64 OtherProcessFlags = 0;
+
+        // Ignore PID tag bits for Sandboxie only.  Zero and -1 mean self.
+        if (pid > 3 && pid < MAXDWORD) {
+            TargetPid = (HANDLE)(pid & ~(ULONG_PTR)3);
+            OtherProcessFlags = SbieApi_QueryProcessInfo(TargetPid, 0);
+            if (pid & 3)  // don't extend this to host-injected processes
+                OtherProcessFlags &= SBIE_FLAG_VALID_PROCESS;
+            if (OtherProcessFlags && ! Secure_IsSameBox(TargetPid))
                 OtherProcessFlags = 0;
         }
 
@@ -653,8 +660,9 @@ _FX NTSTATUS Secure_NtOpenProcess(
             // debug privileges
             //
 
-            return SbieApi_OpenProcess(
-                        ProcessHandle, ClientId->UniqueProcess);
+            if (! TargetPid)
+                return status;
+            return SbieApi_OpenProcess(ProcessHandle, TargetPid);
         }
 
         //

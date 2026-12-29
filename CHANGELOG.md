@@ -34,6 +34,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed a possible out-of-bounds write and empty/garbage short-name copies when creating files in a sandbox whose root is on an SMB/network share: the short-name directory query result was used without verifying a record was actually returned (an SMB share can report success with no data) and without bounding the short-name length (thanks AcidGreg)
 - fixed a sandbox file copy being left locked (sharing violation for other processes until the owner exits) when file creation failed during post-processing: the copy handle is now released on every failure/exception path (thanks AcidGreg)
 - fixed INI saves silently discarding pending form edits and Sandbox Options accepting failed INI writes
+- fixed separated user folders missing from directory listings in privacy mode or with write-only access rules
 
 ### Removed
 - removed support for building Sandboxie-Plus with Qt 5

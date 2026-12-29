@@ -11,7 +11,7 @@
 #include "Helpers/WinAdmin.h"
 #include <QButtonGroup>
 #include "../QSbieAPI/SbieUtils.h"
-#include "../OnlineUpdater.h"
+#include "../SbieSupport.h"
 #ifdef PRODUCT_WINEBOXIE
 #include "../Windows/WineRunnersPage.h"
 #endif
@@ -447,7 +447,7 @@ CCertificatePage::CCertificatePage(int iOldLevel, QWidget *parent)
     pGetEvalCert->setToolTip(tr("You can request a free %1-day evaluation certificate up to %2 times per hardware ID.").arg(EVAL_DAYS).arg(EVAL_MAX));
     layout->addWidget(pGetEvalCert);
     connect(pGetEvalCert, &QLabel::linkActivated, this, [=]() {
-        CSettingsWindow::StartEval(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
+        CSupportCert::StartEval(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
 	});
 
     layout->addWidget(new QWidget());
@@ -538,23 +538,20 @@ bool CCertificatePage::validatePage()
         QVariantMap Params;
 	    if(!Certificate.isEmpty())
 		    Params["key"] = GetArguments(Certificate, u'\n', u':').value("UPDATEKEY");
-        SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert(Serial, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)), Params);
-	    if (Status.GetStatus() == OP_ASYNC) {
-		    theGUI->AddAsyncOp(Status.GetValue());
-            Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	    }
+        CUpdaterProgressPtr pProgress = theGUI->m_pUpdater->GetSupportCert(Serial, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)), Params);
+        theGUI->m_pUpdater->ShowProgress(pProgress, tr("Retrieving certificate..."));
         return false;
     }
 
     if (!Certificate.isEmpty()) {
         if (Certificate != g_Certificate) {
-            if (CSettingsWindow::ApplyCertificate(Certificate, this))
+            if (CSupportCert::ApplyCertificate(Certificate, this))
                 return false;
         }
-        if (CSettingsWindow::CertRefreshRequired()) {
-            if (!CSettingsWindow::TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)))) {
+        if (CSupportCert::CertRefreshRequired()) {
+            if (!CSupportCert::TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)))) {
                 m_pCertificate->clear();
-                theGUI->SetCertificate("");
+                CSupportCert::SetCertificate("");
             }
             return false;
         }

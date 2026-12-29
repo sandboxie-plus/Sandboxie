@@ -1,69 +1,125 @@
-#include "stdafx.h"
-#include "Brand.h"
+// (no precompiled header here: each product's project force-includes its own)
 #include "OnlineUpdater.h"
+#include "SupportCert.h"
 #include "../MiscHelpers/Common/Common.h"
 #include "../MiscHelpers/Common/OtherFunctions.h"
-#include "SandMan.h"
-#include "Windows/SettingsWindow.h"
+#include "../MiscHelpers/Common/Settings.h"
+#include "../MiscHelpers/Common/CheckableMessageBox.h"
+#include "../MiscHelpers/Common/NetworkAccessManager.h"
+#include <QApplication>
+#include <QMessageBox>
+#include <QDesktopServices>
+#include <QStandardPaths>
+#include <QDir>
+#include <QFile>
+#include <QTimer>
 #include <QUrlQuery>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include "../MiscHelpers/Common/CheckableMessageBox.h"
-#include <QMessageBox>
-#include "../../SandboxieTools/UpdUtil/UpdUtil.h"
 #include <QCryptographicHash>
-#include "Helpers/WinAdmin.h"
+#include <QRegularExpression>
+#include <QRandomGenerator>
+#include <QNetworkRequest>
+#include <QProcess>
+#include <QFileInfo>
 #ifdef _WIN32
 #include <windows.h>
+#include <shellapi.h>
 #endif
-#include <QRandomGenerator>
 
 #ifdef QT_NO_SSL
 #error Qt requires Open SSL support for the updater to work
 #endif
 
-#ifdef _DEBUG
+// UpdUtil's files and exit codes (UpdUtil\UpdUtil.h, UpdDefines.h)
+#define UPDATE_FILE			"update.json"
+enum {
+	UPD_ERROR_INVALID	= -1,	// invalid parameter
+	UPD_ERROR_GET		= -2,	// failed to download update information
+	UPD_ERROR_LOAD		= -3,	// failed to load update json file
+	UPD_ERROR_DOWNLOAD	= -4,	// failed to download a particular file
+	UPD_ERROR_SCAN		= -5,	// failed to scan existing installation
+	UPD_ERROR_SIGN		= -6,	// update signature is invalid !!!
+	UPD_ERROR_HASH		= -7,	// downloaded file is corrupted
+	UPD_ERROR_INTERNAL	= -10,	// internal error, should not happen
+};
 
-// mess with a dummy installation when debugging
-
-#undef VERSION_MJR
-#define VERSION_MJR		1
-#undef VERSION_MIN
-#define VERSION_MIN 	18
-#undef VERSION_REV
-#define VERSION_REV 	0
-#undef VERSION_UPD
-#define VERSION_UPD 	0
-
-//#define DUMMY_PATH "C:\\Projects\\Sandboxie\\SandboxieTools\\x64\\Debug\\Test"
-#define DUMMY_PATH "C:\\Projects\\Sandboxie\\SandboxiePlus\\x64\\Test"
-
-#undef INSIDER_BUILD
-
-#endif
-
-#ifdef _WIN32 // LINUX-TODO: Windows only so far
-DWORD GetIdleTime() // in seconds
+#ifdef _WIN32
+static DWORD GetIdleTime() // in seconds
 {
 	LASTINPUTINFO lastInPut;
+	lastInPut.cbSize = sizeof(lastInPut);
 	GetLastInputInfo(&lastInPut);
-    return (GetTickCount() - lastInPut.dwTime) / 1000;
+	return (GetTickCount() - lastInPut.dwTime) / 1000;
+}
+#else
+// Not known here: the user is never taken to be away, so nothing is installed
+// unattended - a ready installer is offered (the status label) instead.
+static quint32 GetIdleTime() { return 0; }
+#endif
+
+#ifdef _WIN32
+
+//
+// A program with administrator rights (the UAC prompt): false if it did not
+// start, its exit code when waited for.
+//
+static bool RunAsAdmin(const std::wstring& File, const std::wstring& Params, quint32 uTimeOut = 0, int* pExitCode = nullptr)
+{
+	SHELLEXECUTEINFOW shex;
+	memset(&shex, 0, sizeof(SHELLEXECUTEINFOW));
+	shex.cbSize = sizeof(SHELLEXECUTEINFO);
+	shex.fMask = SEE_MASK_FLAG_NO_UI | SEE_MASK_NOCLOSEPROCESS;
+	shex.hwnd = NULL;
+	shex.lpFile = File.c_str();
+	shex.lpParameters = Params.c_str();
+	shex.nShow = SW_SHOWNORMAL;
+	shex.lpVerb = L"runas";
+
+	if (!ShellExecuteExW(&shex))
+		return false;
+
+	DWORD ExitCode = 0;
+	if (uTimeOut) {
+		WaitForSingleObject(shex.hProcess, uTimeOut);
+		GetExitCodeProcess(shex.hProcess, &ExitCode);
+		if (ExitCode == STILL_ACTIVE)
+			ExitCode = 0;
+	}
+	CloseHandle(shex.hProcess);
+	if (pExitCode)
+		*pExitCode = (int)ExitCode;
+	return true;
 }
 #endif
 
+COnlineUpdater* COnlineUpdater::m_pInstance = nullptr;
+
 COnlineUpdater::COnlineUpdater(QObject* parent) : QObject(parent)
 {
+	m_pInstance = this;
+
 	m_IgnoredUpdates = theConf->GetStringList("Options/IgnoredUpdates");
 
 	m_RequestManager = NULL;
 	m_pUpdaterUtil = NULL;
+	m_CheckMode = eInit;
+}
 
+COnlineUpdater::~COnlineUpdater()
+{
+	if (m_pInstance == this)
+		m_pInstance = nullptr;
+}
+
+void COnlineUpdater::Init()
+{
 	LoadState();
 }
 
 void COnlineUpdater::StartJob(CUpdatesJob* pJob, const QUrl& Url)
 {
-	if (m_RequestManager == NULL) 
+	if (m_RequestManager == NULL)
 		m_RequestManager = new CNetworkAccessManager(30 * 1000, this);
 
 	QNetworkRequest Request = QNetworkRequest(Url);
@@ -74,7 +130,7 @@ void COnlineUpdater::StartJob(CUpdatesJob* pJob, const QUrl& Url)
 	connect(pReply, SIGNAL(finished()), this, SLOT(OnRequestFinished()));
 	connect(pReply, SIGNAL(downloadProgress(qint64, qint64)), pJob, SLOT(OnDownloadProgress(qint64, qint64)));
 
-	connect(pJob->m_pProgress.data(), &CSbieProgress::Canceled, pReply, &QNetworkReply::abort);
+	connect(pJob->m_pProgress.data(), &CUpdaterProgress::Canceled, pReply, &QNetworkReply::abort);
 	m_JobQueue.insert(pReply, pJob);
 }
 
@@ -89,32 +145,52 @@ void COnlineUpdater::OnRequestFinished()
 	pReply->deleteLater();
 }
 
+bool COnlineUpdater::GetSecureValue(const QString& Name, void* pData, int Size) const
+{
+	QByteArray Value = QByteArray::fromHex(theConf->GetString("Updater/" + Name).toLatin1());
+	if (Value.size() != Size)
+		return false;
+	memcpy(pData, Value.constData(), Size);
+	return true;
+}
+
+void COnlineUpdater::SetSecureValue(const QString& Name, const void* pData, int Size)
+{
+	theConf->SetValue("Updater/" + Name, QString::fromLatin1(QByteArray((const char*)pData, Size).toHex()));
+}
+
 quint64 COnlineUpdater::GetRandID()
 {
 	quint64 RandID = 0;
-	theAPI->GetSecureParam("RandID", &RandID, sizeof(RandID));
+	m_pInstance->GetSecureValue("RandID", &RandID, sizeof(RandID));
 	if (!RandID) {
 		RandID = QRandomGenerator64::global()->generate();
-		theAPI->SetSecureParam("RandID", &RandID, sizeof(RandID));
+		m_pInstance->SetSecureValue("RandID", &RandID, sizeof(RandID));
 	}
 	return RandID;
 }
 
-SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, const QVariantMap& Params)
+QString COnlineUpdater::GetHashKey()
 {
+	quint64 RandID = COnlineUpdater::GetRandID();
+	quint32 Hash = m_pInstance->UserHash();
+	return QString::number(Hash, 16).rightJustified(8, '0').toUpper() + "-" + QString::number(RandID, 16).rightJustified(16, '0').toUpper();
+}
+
+QUrl COnlineUpdater::MakeUpdateUrl(const QVariantMap& Params)
+{
+	COnlineUpdater* pThis = m_pInstance;
+
 	QUrlQuery Query;
 	Query.addQueryItem("action", "update");
-	Query.addQueryItem("software", MY_UPDATE_SOFTWARE);
+	Query.addQueryItem("software", pThis->Software());
 	//QString Branch = theConf->GetString("Options/ReleaseBranch");
 	//if (!Branch.isEmpty())
 	//	Query.addQueryItem("branch", Branch);
-	//Query.addQueryItem("version", theGUI->GetVersion());
-	//Query.addQueryItem("version", QString::number(VERSION_MJR) + "." + QString::number(VERSION_MIN) + "." + QString::number(VERSION_REV) + "." + QString::number(VERSION_UPD));
-#ifdef INSIDER_BUILD
-	Query.addQueryItem("version", QString(__DATE__));
-#else
-	Query.addQueryItem("version", QString::number(VERSION_MJR) + "." + QString::number(VERSION_MIN) + "." + QString::number(VERSION_REV));
-#endif
+	if (!pThis->InsiderDate().isEmpty())
+		Query.addQueryItem("version", pThis->InsiderDate());
+	else
+		Query.addQueryItem("version", pThis->Version());
 #ifdef _WIN32
 	Query.addQueryItem("system", "windows-" + QSysInfo::kernelVersion() + "-" + QSysInfo::currentCpuArchitecture());
 #else
@@ -122,23 +198,15 @@ SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, co
 #endif
 	Query.addQueryItem("language", QLocale::system().name());
 #ifdef _DEBUG
-	Query.addQueryItem("language", "zh_CN");
 	Query.addQueryItem("debug", "1");
 #endif
 
 	QString UpdateKey = GetArguments(g_Certificate, u'\n', u':').value("UPDATEKEY");
-	//if (UpdateKey.isEmpty())
-	//	UpdateKey = theAPI->GetGlobalSettings()->GetText("UpdateKey"); // theConf->GetString("Options/UpdateKey");
-	//if (UpdateKey.isEmpty())
-	//	UpdateKey = "00000000000000000000000000000000";
 	Query.addQueryItem("update_key", UpdateKey);
-	
-	quint64 RandID = COnlineUpdater::GetRandID();
-	quint32 Hash = theAPI->GetUserSettings()->GetName().mid(13).toInt(NULL, 16);
-	QString HashKey = QString::number(Hash, 16).rightJustified(8, '0').toUpper() + "-" + QString::number(RandID, 16).rightJustified(16, '0').toUpper();
-	Query.addQueryItem("hash_key", HashKey);
 
-	if (Params.contains("channel")) 
+	Query.addQueryItem("hash_key", GetHashKey());
+
+	if (Params.contains("channel"))
 		Query.addQueryItem("channel", Params["channel"].toString());
 	else {
 		QString ReleaseChannel = theConf->GetString("Options/ReleaseChannel", "stable");
@@ -156,24 +224,28 @@ SB_PROGRESS COnlineUpdater::GetUpdates(QObject* receiver, const char* member, co
 	QString Test = Query.toString();
 #endif
 
-	QUrl Url("https://" MY_UPDATE_DOMAIN "/update.php");
+	QUrl Url(pThis->ServiceUrl() + "/update.php");
 	Url.setQuery(Query);
+	return Url;
+}
+
+CUpdaterProgressPtr COnlineUpdater::GetUpdates(QObject* receiver, const char* member, const QVariantMap& Params)
+{
+	QUrl Url = MakeUpdateUrl(Params);
 
 	CUpdatesJob* pJob = new CGetUpdatesJob(Params, this);
 	StartJob(pJob, Url);
 	QObject::connect(pJob, SIGNAL(UpdateData(const QVariantMap&, const QVariantMap&)), receiver, member, Qt::QueuedConnection);
-	return SB_PROGRESS(OP_ASYNC, pJob->m_pProgress);
+	return pJob->m_pProgress;
 }
 
 void CGetUpdatesJob::Finish(QNetworkReply* pReply)
 {
-#ifdef _WIN32 // LINUX-TODO: not ported
 	QVariantMap Data;
 
 	auto err = pReply->error();
-	if (err != QNetworkReply::NoError) 
+	if (err != QNetworkReply::NoError)
 	{
-		//m_pProgress->Finish(SB_ERR(SB_OtherError, QVariantList() << tr("Updater Error: %1").arg(err), err));
 		Data["error"] = true;
 		Data["errorMsg"] = tr("%1").arg(err);
 	}
@@ -183,73 +255,41 @@ void CGetUpdatesJob::Finish(QNetworkReply* pReply)
 
 		Data = QJsonDocument::fromJson(Reply).toVariant().toMap();
 
-		if (Data.contains("cbl"))
-		{
-			QVariantMap CertBL = Data["cbl"].toMap();
-			QByteArray BlockList0 = CertBL["list"].toByteArray();
-			QByteArray BlockListSig0 = QByteArray::fromHex(CertBL["sig"].toByteArray());
-
-			if (theAPI->TestSignature(BlockList0, BlockListSig0))
-			{
-				std::string BlockList;
-				BlockList.resize(qMax(0x10000, BlockList0.size()), 0); // 64 kb should be enough
-				static quint32 BlockListLen = 0;
-				if (BlockListLen == 0) {
-					SB_STATUS Status = theAPI->GetSecureParam("CertBlockList", (void*)BlockList.c_str(), BlockList.size(), &BlockListLen, true);
-					//BlockList.resize(BlockListLen);
-					if (Status.IsError()) // error
-						BlockListLen = 0;
-				}
-
-				if (BlockListLen < BlockList0.size())
-				{
-					theAPI->SetSecureParam("CertBlockList", BlockList0, BlockList0.size());
-					theAPI->SetSecureParam("CertBlockListSig", BlockListSig0, BlockListSig0.size());
-					BlockListLen = BlockList0.size();
-					//BlockList = BlockList0;
-
-					theGUI->ReloadCert();
-				}
-			}
-			else
-			{
-				Q_ASSERT(0);
-			}
-		}
+		COnlineUpdater* pUpdater = (COnlineUpdater*)parent();
+		pUpdater->HandleReply(Data);
 
 		time_t CurrentDate = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
-		theAPI->SetSecureParam("LastUpdate", &CurrentDate, sizeof(CurrentDate));
+		pUpdater->SetSecureValue("LastUpdate", &CurrentDate, sizeof(CurrentDate));
 
 		QString LabelMsg = Data["labelMsg"].toString();
 		theConf->SetValue("Updater/LabelMessage", LabelMsg);
 	}
 
-	m_pProgress->Finish(SB_OK);
+	m_pProgress->Finish();
 
 	emit UpdateData(Data, m_Params);
-#endif
 }
 
 QDateTime COnlineUpdater::GetLastUpdateDate()
 {
 	time_t UpdateDate = 0;
-	theAPI->GetSecureParam("LastUpdate", &UpdateDate, sizeof(UpdateDate));
+	m_pInstance->GetSecureValue("LastUpdate", &UpdateDate, sizeof(UpdateDate));
 
 	time_t CurrentDate = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
 	if (UpdateDate > CurrentDate) { // can't be in the future
 		UpdateDate = 0;
-		theAPI->SetSecureParam("LastUpdate", &UpdateDate, sizeof(UpdateDate));
+		m_pInstance->SetSecureValue("LastUpdate", &UpdateDate, sizeof(UpdateDate));
 	}
 
 	return QDateTime::fromSecsSinceEpoch(UpdateDate);
 }
 
-SB_PROGRESS COnlineUpdater::DownloadFile(const QString& Url, QObject* receiver, const char* member, const QVariantMap& Params)
+CUpdaterProgressPtr COnlineUpdater::DownloadFile(const QString& Url, QObject* receiver, const char* member, const QVariantMap& Params)
 {
 	CUpdatesJob* pJob = new CGetFileJob(Params, this);
 	StartJob(pJob, Url);
 	QObject::connect(pJob, SIGNAL(Download(const QString&, const QVariantMap&)), receiver, member, Qt::QueuedConnection);
-	return SB_PROGRESS(OP_ASYNC, pJob->m_pProgress);
+	return pJob->m_pProgress;
 }
 
 void CGetFileJob::Finish(QNetworkReply* pReply)
@@ -257,7 +297,7 @@ void CGetFileJob::Finish(QNetworkReply* pReply)
 	m_pProgress->SetProgress(-1);
 
 	if (m_pProgress->IsCanceled()) {
-		m_pProgress->Finish(SB_OK);
+		m_pProgress->Finish();
 		return;
 	}
 
@@ -266,7 +306,7 @@ void CGetFileJob::Finish(QNetworkReply* pReply)
 		QString ErrorMessage = tr("Failed to download file from: %1").arg(Url);
 		if (!pReply->errorString().isEmpty())
 			ErrorMessage += "\n" + pReply->errorString();
-		m_pProgress->Finish(SB_ERR(SB_OtherError, QVariantList() << ErrorMessage));
+		m_pProgress->Finish(ErrorMessage);
 		return;
 	}
 
@@ -284,7 +324,7 @@ void CGetFileJob::Finish(QNetworkReply* pReply)
 	if (!File.open(QFile::WriteOnly)) {
 		const QString ErrorMessage = tr("Failed to download file from: %1").arg(Url)
 			+ "\n" + File.errorString();
-		m_pProgress->Finish(SB_ERR(SB_OtherError, QVariantList() << ErrorMessage));
+		m_pProgress->Finish(ErrorMessage);
 		return;
 	}
 
@@ -316,16 +356,15 @@ void CGetFileJob::Finish(QNetworkReply* pReply)
 
 	if (!WriteOk || Written != Size || FileSize != Size) {
 		QFile::remove(FilePath);
-		m_pProgress->Finish(SB_ERR(SB_OtherError,
-			QVariantList() << tr("Failed to download file from: %1").arg(Url)));
+		m_pProgress->Finish(tr("Failed to download file from: %1").arg(Url));
 		return;
 	}
 
-	m_pProgress->Finish(SB_OK);
+	m_pProgress->Finish();
 	emit Download(FilePath, m_Params);
 }
 
-SB_PROGRESS COnlineUpdater::GetSupportCert(const QString& Serial, QObject* receiver, const char* member, const QVariantMap& Params)
+CUpdaterProgressPtr COnlineUpdater::GetSupportCert(const QString& Serial, QObject* receiver, const char* member, const QVariantMap& Params)
 {
 	QString UpdateKey = Params["key"].toString();
 
@@ -341,10 +380,7 @@ SB_PROGRESS COnlineUpdater::GetSupportCert(const QString& Serial, QObject* recei
 	if(!UpdateKey.isEmpty())
 		Query.addQueryItem("UpdateKey", UpdateKey);
 
-	quint64 RandID = COnlineUpdater::GetRandID();
-	quint32 Hash = theAPI->GetUserSettings()->GetName().mid(13).toInt(NULL, 16);
-	QString HashKey = QString::number(Hash, 16).rightJustified(8, '0').toUpper() + "-" + QString::number(RandID, 16).rightJustified(16, '0').toUpper();
-	Query.addQueryItem("HashKey", HashKey);
+	Query.addQueryItem("HashKey", GetHashKey());
 
 	if (Serial.isEmpty() && Params.contains("Name")) { // Request eval Key
 		Query.addQueryItem("Name", Params["Name"].toString()); // for cert
@@ -357,30 +393,23 @@ SB_PROGRESS COnlineUpdater::GetSupportCert(const QString& Serial, QObject* recei
 		bHwId = true;
 	}
 
-	if (bHwId) {
-		wchar_t uuid_str[40];
-		theAPI->GetDriverInfo(-2, uuid_str, sizeof(uuid_str));
-		Query.addQueryItem("HwId", QString::fromWCharArray(uuid_str));
-	}
+	if (bHwId && CSupportCert::Instance())
+		Query.addQueryItem("HwId", CSupportCert::Instance()->GetHwId());
 
 #ifdef _DEBUG
 	QString Test = Query.toString();
 #endif
 
-	QUrl Url("https://" MY_UPDATE_DOMAIN "/get_cert.php?");
+	QUrl Url(ServiceUrl() + "/get_cert.php?");
 	Url.setQuery(Query);
 
 	CUpdatesJob* pJob = new CGetCertJob(Params, this);
 	StartJob(pJob, Url);
 	QObject::connect(pJob, SIGNAL(Certificate(const QByteArray&, const QVariantMap&)), receiver, member, Qt::QueuedConnection);
-	return SB_PROGRESS(OP_ASYNC, pJob->m_pProgress);
+	return pJob->m_pProgress;
 }
 
-#ifdef _WIN32
-extern "C" NTSTATUS NTAPI NtQueryInstallUILanguage(LANGID* LanguageId);
-#endif
-
-bool COnlineUpdater::IsLockRequired()
+bool COnlineUpdater::IsLockRequired() const
 {
 #ifdef _WIN32 // LINUX-TODO: not ported
 	if (theConf->GetBool("Debug/LockedRegion", false))
@@ -389,11 +418,14 @@ bool COnlineUpdater::IsLockRequired()
 	if (g_CertInfo.lock_req)
 		return true;
 
+	// the language Windows was installed in (looked up: the products declare ntdll differently)
+	typedef LONG(NTAPI* P_NtQueryInstallUILanguage)(LANGID* LanguageId);
+	static P_NtQueryInstallUILanguage pNtQueryInstallUILanguage = (P_NtQueryInstallUILanguage)GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "NtQueryInstallUILanguage");
 	LANGID LangID = 0;
-	if ((NtQueryInstallUILanguage(&LangID) == 0) && (LangID == 0x0804))
+	if (pNtQueryInstallUILanguage && (pNtQueryInstallUILanguage(&LangID) == 0) && (LangID == 0x0804))
 		return true;
 
-	if (theGUI->m_LanguageId == 0x0804)
+	if (UiLanguageId() == 0x0804)
 		return true;
 
 	return false;
@@ -406,7 +438,7 @@ void CGetCertJob::Finish(QNetworkReply* pReply)
 {
 	QByteArray Reply = pReply->readAll();
 
-	m_pProgress->Finish(SB_OK);
+	m_pProgress->Finish();
 
 	if (Reply.left(1) == "{") { // error
 
@@ -415,7 +447,7 @@ void CGetCertJob::Finish(QNetworkReply* pReply)
 
 		m_Params["error"] = Data["errorMsg"].toString();
 	}
-	
+
 	emit Certificate(Reply, m_Params);
 }
 
@@ -444,15 +476,17 @@ void COnlineUpdater::LoadState()
 	bool bCanRunInstaller = OnNewRelease == "install";
 
 	bool bIsUpdateReady = false;
-	QVariantMap Update = QJsonDocument::fromJson(ReadFileAsString(GetUpdateDir() + "/" UPDATE_FILE).toUtf8()).toVariant().toMap();
-	if (!Update.isEmpty()) {
-		int iUpdate = 0;
-		QString UpdateStr = ParseVersionStr(theConf->GetString("Updater/UpdateVersion"), &iUpdate);
-		if (IsVersionNewer(UpdateStr) || (UpdateStr == GetCurrentVersion() && iUpdate > GetCurrentUpdate())) {
-			if (ScanUpdateFiles(Update) == eNone) // check if this update has already been applied
-				theConf->SetValue("Updater/CurrentUpdate", MakeVersionStr(Update)); // cache result
-			else
-				bIsUpdateReady = true;
+	if (HasIncrementalUpdates()) {
+		QVariantMap Update = QJsonDocument::fromJson(ReadFileAsString(GetUpdateDir() + "/" UPDATE_FILE).toUtf8()).toVariant().toMap();
+		if (!Update.isEmpty()) {
+			int iUpdate = 0;
+			QString UpdateStr = ParseVersionStr(theConf->GetString("Updater/UpdateVersion"), &iUpdate);
+			if (IsVersionNewer(UpdateStr) || (UpdateStr == GetCurrentVersion() && iUpdate > GetCurrentUpdate())) {
+				if (ScanUpdateFiles(Update) == eNone) // check if this update has already been applied
+					theConf->SetValue("Updater/CurrentUpdate", MakeVersionStr(Update)); // cache result
+				else
+					bIsUpdateReady = true;
+			}
 		}
 	}
 	QString OnNewUpdate = GetOnNewUpdateOption();
@@ -466,6 +500,9 @@ void COnlineUpdater::LoadState()
 
 QString COnlineUpdater::GetOnNewUpdateOption() const
 {
+	if (!HasIncrementalUpdates())
+		return "ignore";
+
 	QString OnNewUpdate = theConf->GetString("Options/OnNewUpdate", "ignore");
 
 	QString ReleaseChannel = theConf->GetString("Options/ReleaseChannel", "stable");
@@ -478,6 +515,9 @@ QString COnlineUpdater::GetOnNewUpdateOption() const
 QString COnlineUpdater::GetOnNewReleaseOption() const
 {
 	QString OnNewRelease = theConf->GetString("Options/OnNewRelease", "download");
+
+	if (!AllowAutoInstall())
+		return OnNewRelease == "ignore" ? "ignore" : "notify"; // it is the user who starts an update
 
 	if (OnNewRelease == "install" || OnNewRelease == "download") {
 		QString ReleaseChannel = theConf->GetString("Options/ReleaseChannel", "stable");
@@ -495,29 +535,27 @@ bool COnlineUpdater::ShowCertWarningIfNeeded()
 	//
 	// This function checks if this installation uses a expired personal
 	// certificate which is active for the current build
-	// in which case it shows a warning that updating to the latest build 
+	// in which case it shows a warning that updating to the latest build
 	// will deactivate the certificate
 	//
 
 	if (!(g_CertInfo.active && g_CertInfo.expired))
 		return true;
 
-	QString Message = tr("Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.\n\n"
-		"Do you still want to update?");
-	int Ret = QMessageBox("Sandboxie-Plus", Message, QMessageBox::Warning, QMessageBox::Yes, QMessageBox::No | QMessageBox::Escape | QMessageBox::Default, QMessageBox::Cancel, theGUI).exec();
+	QString Message = Text(eCertExpiredUpdate);
+	int Ret = QMessageBox(AppName(), Message, QMessageBox::Warning, QMessageBox::Yes, QMessageBox::No | QMessageBox::Escape | QMessageBox::Default, QMessageBox::Cancel, MainWindow()).exec();
 	if (Ret == QMessageBox::Cancel) {
 		QTimer::singleShot(10, this, [=] {
 			theConf->DelValue("Updater/InstallerPath");
 			theConf->DelValue("Updater/UpdateVersion");
-			theGUI->UpdateLabel();
+			emit StateChanged();
 		});
 	}
 	return Ret == QMessageBox::Yes;
 }
 
-void COnlineUpdater::Process() 
+void COnlineUpdater::Process()
 {
-#ifdef _WIN32 // LINUX-TODO: not ported
 	int UpdateInterval = theConf->GetInt("Options/UpdateInterval", UPDATE_INTERVAL); // in seconds
 	QDateTime CurretnDate = QDateTime::currentDateTime();
 	time_t NextUpdateCheck = theConf->GetUInt64("Options/NextCheckForUpdates", 0);
@@ -534,7 +572,7 @@ void COnlineUpdater::Process()
 			if (iCheckUpdates == 2)
 			{
 				bool bCheck = false;
-				iCheckUpdates = CCheckableMessageBox::question(theGUI, "Sandboxie-Plus", tr("Do you want to check if there is a new version of Sandboxie-Plus?")
+				iCheckUpdates = CCheckableMessageBox::question(MainWindow(), AppName(), Text(eAskCheck)
 					, tr("Don't show this message again."), &bCheck, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes, QMessageBox::Information) == QDialogButtonBox::Ok ? 1 : 0;
 
 				if (bCheck)
@@ -547,30 +585,9 @@ void COnlineUpdater::Process()
 			{
 				// schedule next check in 12 h in case this one fails
 				theConf->SetValue("Options/NextCheckForUpdates", CurretnDate.addSecs(12 * 60 * 60).toSecsSinceEpoch());
-				
+
 				CheckForUpdates(false);
 			}
-		}
-	}
-	else if (g_CertInfo.active)
-	{
-		QDateTime LastUpdateDate = COnlineUpdater::GetLastUpdateDate();
-		int DaysSinceUpdate = LastUpdateDate.daysTo(CurretnDate);
-		if (DaysSinceUpdate > 90 && CurretnDate.toSecsSinceEpoch() >= NextUpdateCheck && m_JobQueue.isEmpty())
-		{
-			bool bCheck = true;
-			if (theConf->GetInt("Options/AutoUpdateTemplates", -1) != 1)
-			{
-				bool State = false;
-				if (CCheckableMessageBox::question(theGUI, "Sandboxie-Plus", tr("To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?")
-					, tr("Enable auto template updates"), &State, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes, QMessageBox::Information) == QDialogButtonBox::No)
-					bCheck = false;
-				if (State)
-					theConf->SetValue("Options/AutoUpdateTemplates", 1);
-			}
-			theConf->SetValue("Options/NextCheckForUpdates", CurretnDate.addSecs(UpdateInterval).toSecsSinceEpoch());
-			if (bCheck)
-				UpdateTemplates();
 		}
 	}
 
@@ -580,8 +597,8 @@ void COnlineUpdater::Process()
 #ifndef _DEBUG
 		if(GetIdleTime() > theConf->GetInt("Options/UpdateIdleTime", 30*60)) // default 30 minutes
 #endif
-		// and wait for no processes running in the boxes
-		if (theAPI->IsConnected() && theAPI->GetAllProcesses().isEmpty())
+		// and for the product to be ready for it
+		if (CanInstallNow())
 		{
 			if (m_CheckMode == ePendingUpdate)
 				ApplyUpdate(eFull, true);
@@ -590,7 +607,6 @@ void COnlineUpdater::Process()
 			m_CheckMode = eInit;
 		}
 	}
-#endif
 }
 
 void COnlineUpdater::CheckForUpdates(bool bManual)
@@ -609,20 +625,18 @@ void COnlineUpdater::CheckForUpdates(bool bManual)
 	m_CheckMode = bManual ? eManual : eAuto;
 
 	QVariantMap Params;
-    SB_PROGRESS Status = GetUpdates(this, SLOT(OnUpdateData(const QVariantMap&, const QVariantMap&)), Params);
-	if (bManual && Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Checking for updates..."));
-	}
+	CUpdaterProgressPtr pProgress = GetUpdates(this, SLOT(OnUpdateData(const QVariantMap&, const QVariantMap&)), Params);
+	if (bManual)
+		ShowProgress(pProgress, tr("Checking for updates..."));
 }
 
 void COnlineUpdater::OnUpdateData(const QVariantMap& Data, const QVariantMap& Params)
 {
 	if (Data.isEmpty() || Data["error"].toBool()) {
 		QString Error = Data.isEmpty() ? tr("server not reachable") : Data["errorMsg"].toString();
-		theGUI->OnLogMessage(tr("Failed to check for updates, error: %1").arg(Error), m_CheckMode != eManual);
+		Log(tr("Failed to check for updates, error: %1").arg(Error), m_CheckMode != eManual);
 		if (m_CheckMode == eManual)
-			QMessageBox::critical(theGUI, "Sandboxie-Plus", tr("Failed to check for updates, error: %1").arg(Error));
+			QMessageBox::critical(MainWindow(), AppName(), tr("Failed to check for updates, error: %1").arg(Error));
 		m_CheckMode = eInit;
 		return;
 	}
@@ -635,24 +649,26 @@ void COnlineUpdater::OnUpdateData(const QVariantMap& Data, const QVariantMap& Pa
 
 	m_UpdateData = Data;
 	m_LastUpdate = QDateTime::currentDateTime();
-	
+
 	bool PendingUpdate = HandleUpdate();
-	theGUI->UpdateLabel();
+	emit StateChanged();
 
 	if (PendingUpdate) {
 		bNothing = false;
 	}
 
+	if (HandleExtras(Data, !bAuto))
+		bNothing = false;
+
 	if (bAuto) {
 		int UpdateInterval = theConf->GetInt("Options/UpdateInterval", UPDATE_INTERVAL); // in seconds
 		theConf->SetValue("Options/NextCheckForUpdates", QDateTime::currentDateTime().addSecs(UpdateInterval).toSecsSinceEpoch());
 #ifdef _DEBUG
-		theGUI->AddLogMessage(tr("Update Check completed, no new updates"));
+		Log(tr("Update Check completed, no new updates"));
 #endif
 	}
 	else if (bNothing)  {
-		QMessageBox::information(theGUI, "Sandboxie-Plus", tr("No new updates found, your Sandboxie-Plus is up-to-date.\n"
-			"\nNote: The update check is often behind the latest GitHub release to ensure that only tested updates are offered."));
+		QMessageBox::information(MainWindow(), AppName(), Text(eUpToDate));
 	}
 }
 
@@ -665,7 +681,7 @@ bool COnlineUpdater::HandleUpdate()
 	QVariantMap Release = m_UpdateData["release"].toMap();
 	QString ReleaseStr = Release["version"].toString();
 	if (IsVersionNewer(ReleaseStr)) {
-		if (m_CheckMode == eManual || !m_IgnoredUpdates.contains(ReleaseStr)) {
+		if (m_CheckMode == eManual || (OnNewRelease != "ignore" && !m_IgnoredUpdates.contains(ReleaseStr))) {
 			PendingUpdate = ReleaseStr;
 			bNewRelease = true;
 		}
@@ -674,20 +690,23 @@ bool COnlineUpdater::HandleUpdate()
 	QString OnNewUpdate = GetOnNewUpdateOption();
 	bool bNewUpdate = false;
 	QVariantMap Update = m_UpdateData["update"].toMap();
-	QString UpdateStr = Update["version"].toString();
-	bool bNewer;
-	if ((bNewer = IsVersionNewer(UpdateStr)) || UpdateStr == GetCurrentVersion()) {
-		int iUpdate = Update["update"].toInt();
-		if (iUpdate) UpdateStr += QChar('a' + (iUpdate - 1));
-		if (bNewer || iUpdate > GetCurrentUpdate()) {
-			if (ScanUpdateFiles(Update) == eNone) // check if this update has already been applied
-				theConf->SetValue("Updater/CurrentUpdate", MakeVersionStr(Update)); // cache result
-			else if (OnNewUpdate != "ignore")
-			{
-				if(PendingUpdate.isEmpty())
-					PendingUpdate = UpdateStr;
-				if (m_CheckMode == eManual || !m_IgnoredUpdates.contains(UpdateStr)) {
-					bNewUpdate = true;
+	if (HasIncrementalUpdates())
+	{
+		QString UpdateStr = Update["version"].toString();
+		bool bNewer;
+		if ((bNewer = IsVersionNewer(UpdateStr)) || UpdateStr == GetCurrentVersion()) {
+			int iUpdate = Update["update"].toInt();
+			if (iUpdate) UpdateStr += QChar('a' + (iUpdate - 1));
+			if (bNewer || iUpdate > GetCurrentUpdate()) {
+				if (ScanUpdateFiles(Update) == eNone) // check if this update has already been applied
+					theConf->SetValue("Updater/CurrentUpdate", MakeVersionStr(Update)); // cache result
+				else if (OnNewUpdate != "ignore")
+				{
+					if(PendingUpdate.isEmpty())
+						PendingUpdate = UpdateStr;
+					if (m_CheckMode == eManual || !m_IgnoredUpdates.contains(UpdateStr)) {
+						bNewUpdate = true;
+					}
 				}
 			}
 		}
@@ -701,10 +720,12 @@ bool COnlineUpdater::HandleUpdate()
 	//
 
 	bool bAllowAuto = g_CertInfo.active && !g_CertInfo.expired; // To use automatic updates a valid certificate is required
+	if (!AllowAutoInstall())
+		bAllowAuto = true; // the user decides, in AskDownload
 
 	bool bCanRunInstaller = (m_CheckMode == eAuto && OnNewRelease == "install");
 	bool bIsInstallerReady = false;
-	if (bNewRelease) 
+	if (bNewRelease)
 	{
 		if (theConf->GetString("Updater/InstallerVersion") == MakeVersionStr(Release))
 		{
@@ -776,9 +797,8 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 
 	QString UpdateMsg = Data["infoMsg"].toString();
 	QString UpdateUrl = Data["infoUrl"].toString();
-	
-	QString FullMessage = !UpdateMsg.isEmpty() ? UpdateMsg : 
-		tr("<p>There is a new version of Sandboxie-Plus available.<br /><font color='red'><b>New version:</b></font> <b>%1</b></p>").arg(VersionStr);
+
+	QString FullMessage = !UpdateMsg.isEmpty() ? UpdateMsg : Text(eNewVersion).arg(VersionStr);
 
 	QVariantMap Installer = Data["installer"].toMap();
 	QString DownloadUrl = Installer["downloadUrl"].toString();
@@ -803,9 +823,9 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 		FullMessage += tr("<p>Do you want to go to the <a href=\"%1\">download page</a>?</p>").arg(UpdateUrl);
 	}
 
-	CCheckableMessageBox mb(theGUI);
-	mb.setWindowTitle("Sandboxie-Plus");
-	QIcon ico(BrandAppIcon());
+	CCheckableMessageBox mb(MainWindow());
+	mb.setWindowTitle(AppName());
+	QIcon ico(AppIcon());
 	mb.setIconPixmap(ico.pixmap(64, 64));
 	//mb.setTextFormat(Qt::RichText);
 	mb.setText(FullMessage);
@@ -822,7 +842,7 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 
 	if (mb.clickedStandardButton() == QDialogButtonBox::Yes)
 	{
-		if (Action == eDownload) 
+		if (Action == eDownload)
 		{
 			m_CheckMode = eManual;
 			return true;
@@ -830,12 +850,12 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 		else
 			QDesktopServices::openUrl(UpdateUrl);
 	}
-	else 
+	else
 	{
-		if (mb.clickedStandardButton() == QDialogButtonBox::Cancel) 
+		if (mb.clickedStandardButton() == QDialogButtonBox::Cancel)
 		{
-			theConf->SetValue("Updater/PendingUpdate", ""); 
-			theGUI->UpdateLabel();
+			theConf->SetValue("Updater/PendingUpdate", "");
+			emit StateChanged();
 		}
 
 		if (mb.isChecked())
@@ -844,40 +864,9 @@ bool COnlineUpdater::AskDownload(const QVariantMap& Data, bool bAuto)
 	return false;
 }
 
-COnlineUpdater::EUpdateScope COnlineUpdater::GetFileScope(const QString& Path)
-{
-#ifdef _WIN32 // LINUX-TODO: not ported
-	static const WCHAR CoreFiles[] = SCOPE_CORE_FILES;
-	static const WCHAR LangFiles[] = SCOPE_LANG_FILES;
-	static const WCHAR TmplFiles[] = SCOPE_TMPL_FILES;
-
-	auto WildMatch = [Path](const WCHAR* pFiles) {
-		for (const WCHAR* pFile = pFiles; *pFile; pFile += wcslen(pFile) + 1) {
-			QString WC = QRegularExpression::wildcardToRegularExpression(QString::fromWCharArray(pFile));
-			QRegularExpression RegExp(WC, QRegularExpression::CaseInsensitiveOption);
-			if (RegExp.match(Path).hasMatch())
-				return true;
-		}
-		return false;
-	};
-
-	if (WildMatch(CoreFiles))
-		return eCore;
-	if (WildMatch(TmplFiles) || WildMatch(LangFiles))
-		return eMeta;
-	// unknown files are handled the same as known Plus files
-	return eFull;
-#else
-	return {};
-#endif
-}
-
 COnlineUpdater::EUpdateScope COnlineUpdater::ScanUpdateFiles(const QVariantMap& Update)
 {
 	QString AppDir = QApplication::applicationDirPath();
-#ifdef DUMMY_PATH
-	AppDir = DUMMY_PATH;
-#endif
 
 	EUpdateScope Scope = eNone;
 
@@ -891,7 +880,7 @@ COnlineUpdater::EUpdateScope COnlineUpdater::ScanUpdateFiles(const QVariantMap& 
 		}
 		if (qHash.result() == QByteArray::fromHex(File["hash"].toByteArray()))
 			continue; // file did not change
-		
+
 		EUpdateScope CurScope = GetFileScope(File["path"].toString());
 		if (Scope < CurScope)
 			Scope = CurScope;
@@ -902,14 +891,14 @@ COnlineUpdater::EUpdateScope COnlineUpdater::ScanUpdateFiles(const QVariantMap& 
 
 bool COnlineUpdater::DownloadUpdate(const QVariantMap& Update, EUpdateScope Scope, bool bAndApply)
 {
-	QJsonDocument doc(QJsonValue::fromVariant(Update).toObject());			
+	QJsonDocument doc(QJsonValue::fromVariant(Update).toObject());
 	WriteStringToFile(GetUpdateDir(true) + "/" UPDATE_FILE, doc.toJson());
-	
+
 	theConf->DelValue("Updater/UpdateVersion");
 
 	QStringList Params;
 	Params.append("update");
-	Params.append("sandboxie-plus");
+	Params.append(Software());
 	Params.append("/step:prepare");
 	if(Scope == eTmpl)
 		Params.append("/scope:tmpl");
@@ -917,9 +906,6 @@ bool COnlineUpdater::DownloadUpdate(const QVariantMap& Update, EUpdateScope Scop
 		Params.append("/scope:meta");
 	Params.append("/embedded");
 	Params.append("/temp:" + GetUpdateDir().replace("/", "\\"));
-#ifdef DUMMY_PATH
-	Params.append("/path:" DUMMY_PATH);
-#endif
 
 	m_pUpdaterUtil = new QProcess(this);
 	m_pUpdaterUtil->setProperty("apply", bAndApply);
@@ -935,13 +921,12 @@ bool COnlineUpdater::DownloadUpdate(const QVariantMap& Update, EUpdateScope Scop
 	if (m_pUpdaterUtil->state() != QProcess::Running)
 		return false;
 
-	m_pUpdateProgress = CSbieProgressPtr(new CSbieProgress());
-	connect(m_pUpdateProgress.data(), &CSbieProgress::Canceled, this, [&]() {
+	m_pUpdateProgress = CUpdaterProgressPtr(new CUpdaterProgress());
+	connect(m_pUpdateProgress.data(), &CUpdaterProgress::Canceled, this, [&]() {
 		if (m_pUpdaterUtil && m_pUpdaterUtil->state() == QProcess::Running)
 				m_pUpdaterUtil->terminate();
 	});
-	theGUI->AddAsyncOp(m_pUpdateProgress);
-	m_pUpdateProgress->ShowMessage(tr("Downloading updates..."));
+	ShowProgress(m_pUpdateProgress, tr("Downloading updates..."));
 
 	return true;
 }
@@ -953,7 +938,7 @@ void COnlineUpdater::OnPrepareOutput()
 	qDebug() << "UPD-OUT:\t" << Text;
 
 	if (!m_pUpdateProgress.isNull())
-		m_pUpdateProgress->ShowMessage(Text.trimmed());
+		m_pUpdateProgress->SetMessage(Text.trimmed());
 }
 
 void COnlineUpdater::OnPrepareError()
@@ -963,18 +948,18 @@ void COnlineUpdater::OnPrepareError()
 	qDebug() << "UPD-ERR:\t" << Text;
 }
 
-QString GetUpdErrorStr(int exitCode)
+QString COnlineUpdater::GetUpdErrorStr(int exitCode)
 {
 	switch (exitCode)
 	{
-	case ERROR_INVALID: return COnlineUpdater::tr("invalid parameter");
-	case ERROR_GET: return COnlineUpdater::tr("failed to download updated information");
-	case ERROR_LOAD: return COnlineUpdater::tr("failed to load updated json file");
-	case ERROR_DOWNLOAD: return COnlineUpdater::tr("failed to download a particular file");
-	case ERROR_SCAN: return COnlineUpdater::tr("failed to scan existing installation");
-	case ERROR_SIGN: return COnlineUpdater::tr("updated signature is invalid !!!");
-	case ERROR_HASH: return COnlineUpdater::tr("downloaded file is corrupted");
-	case ERROR_INTERNAL: return COnlineUpdater::tr("internal error");
+	case UPD_ERROR_INVALID: return COnlineUpdater::tr("invalid parameter");
+	case UPD_ERROR_GET: return COnlineUpdater::tr("failed to download updated information");
+	case UPD_ERROR_LOAD: return COnlineUpdater::tr("failed to load updated json file");
+	case UPD_ERROR_DOWNLOAD: return COnlineUpdater::tr("failed to download a particular file");
+	case UPD_ERROR_SCAN: return COnlineUpdater::tr("failed to scan existing installation");
+	case UPD_ERROR_SIGN: return COnlineUpdater::tr("updated signature is invalid !!!");
+	case UPD_ERROR_HASH: return COnlineUpdater::tr("downloaded file is corrupted");
+	case UPD_ERROR_INTERNAL: return COnlineUpdater::tr("internal error");
 	default: return COnlineUpdater::tr("unknown error");
 	}
 }
@@ -996,11 +981,11 @@ void COnlineUpdater::OnPrepareFinished(int exitCode, QProcess::ExitStatus exitSt
 	if (m_pUpdateProgress.isNull())
 		return; // canceled
 
-	m_pUpdateProgress->Finish(SB_OK);
+	m_pUpdateProgress->Finish();
 	m_pUpdateProgress.clear();
 
 	if (exitCode < 0) {
-		QMessageBox::critical(theGUI, "Sandboxie-Plus", tr("Failed to download updates from server, error %1").arg(GetUpdErrorStr(exitCode)));
+		QMessageBox::critical(MainWindow(), AppName(), tr("Failed to download updates from server, error %1").arg(GetUpdErrorStr(exitCode)));
 		return; // failed
 	}
 
@@ -1008,10 +993,10 @@ void COnlineUpdater::OnPrepareFinished(int exitCode, QProcess::ExitStatus exitSt
 
 	if (bAndApply)
 		ApplyUpdate(bTmplOnly ? eTmpl : eFull, false);
-	else 
+	else
 	{
 		HandleUpdate();
-		theGUI->UpdateLabel();
+		emit StateChanged();
 	}
 }
 
@@ -1024,11 +1009,11 @@ bool COnlineUpdater::ApplyUpdate(EUpdateScope Scope, bool bSilent)
 
 		if (!bSilent)
 		{
-			QString Message = tr("<p>Updates for Sandboxie-Plus have been downloaded.</p><p>Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.</p>");
-			int Ret = QMessageBox("Sandboxie-Plus", Message, QMessageBox::Information, QMessageBox::Yes | QMessageBox::Default, QMessageBox::No | QMessageBox::Escape, QMessageBox::Cancel, theGUI).exec();
+			QString Message = Text(eUpdatesReady);
+			int Ret = QMessageBox(AppName(), Message, QMessageBox::Information, QMessageBox::Yes | QMessageBox::Default, QMessageBox::No | QMessageBox::Escape, QMessageBox::Cancel, MainWindow()).exec();
 			if (Ret == QMessageBox::Cancel) {
 				theConf->DelValue("Updater/UpdateVersion");
-				theGUI->UpdateLabel();
+				emit StateChanged();
 			}
 			if (Ret != QMessageBox::Yes)
 				return false;
@@ -1040,12 +1025,11 @@ bool COnlineUpdater::ApplyUpdate(EUpdateScope Scope, bool bSilent)
 			return true; // nothing to do
 	}
 
-	if(Scope != eMeta)
-		theAPI->TerminateAll();
+	BeforeInstall(Scope);
 
 	QStringList Params;
 	Params.append("update");
-	Params.append("sandboxie-plus");
+	Params.append(Software());
 	Params.append("/step:apply");
 	if(Scope == eTmpl)
 		Params.append("/scope:tmpl");
@@ -1059,37 +1043,36 @@ bool COnlineUpdater::ApplyUpdate(EUpdateScope Scope, bool bSilent)
 	Params.append("/pause");
 #endif
 	Params.append("/temp:" + GetUpdateDir().replace("/", "\\"));
-#ifdef DUMMY_PATH
-	Params.append("/path:" DUMMY_PATH);
-#endif
-	if (Scope == eFull)
-		Params.append("/open:sandman.exe");
+	if (Scope == eFull && !RestartProgram().isEmpty())
+		Params.append("/open:" + RestartProgram());
 
-	SB_RESULT(int) status = RunUpdater(Params, true, Scope != eFull);
-	if (!status.IsError()) {
+	if (RunUpdater(Params, true, Scope != eFull)) {
 		if(bSilent)
 			theConf->DelValue("Updater/UpdateVersion");
-		if (Scope == eTmpl || Scope == eMeta)
-			theAPI->ReloadConfig();
-		else if (Scope == eFull)
-			QApplication::quit();
-		else
-			theGUI->ConnectSbie();
+		AfterUpdate(Scope);
 		return true;
 	}
 	return false;
 }
 
-SB_RESULT(int) COnlineUpdater::RunUpdater(const QStringList& Params, bool bSilent, bool Wait)
+void COnlineUpdater::AfterUpdate(EUpdateScope Scope)
 {
+	if (Scope == eFull)
+		QApplication::quit();
+}
+
+bool COnlineUpdater::RunUpdater(const QStringList& Params, bool bSilent, bool Wait, int* pExitCode)
+{
+	int ExitCode = 0;
+	if (!pExitCode)
+		pExitCode = &ExitCode;
 #ifdef _WIN32 // LINUX-TODO: not ported
 	if (bSilent) {
-		SB_RESULT(int) Result = theAPI->RunUpdateUtility(Params, 2, Wait);
-		if (!Result.IsError())
-			return Result;
+		if (m_pInstance->RunUpdUtil(Params, 2, Wait, pExitCode))
+			return true;
 		// else fallback to ShellExecuteEx
 		if (theConf->GetBool("Options/UpdateNoFallback", false))
-			return Result;
+			return false;
 	}
 
 	std::wstring wFile = QString(QApplication::applicationDirPath() + "/UpdUtil.exe").replace("/", "\\").toStdWString();
@@ -1099,18 +1082,17 @@ SB_RESULT(int) COnlineUpdater::RunUpdater(const QStringList& Params, bool bSilen
 		wParams += L"\"" + Param.toStdWString() + L"\"";
 	}
 
-	int ExitCode = RunElevated(wFile, wParams, Wait ? INFINITE : 0);
-	if (ExitCode == STATUS_PENDING && !Wait)
-		ExitCode = 0;
-	return CSbieResult<int>(ExitCode);
+	if (!RunAsAdmin(wFile, wParams, Wait ? INFINITE : 0, pExitCode))
+		return false;
+	return true;
 #else
-	return {};
+	return false;
 #endif
 }
 
 bool COnlineUpdater::DownloadInstaller(const QVariantMap& Release, bool bAndRun)
 {
-	if (m_RequestManager == NULL) 
+	if (m_RequestManager == NULL)
 		m_RequestManager = new CNetworkAccessManager(30 * 1000, this);
 
 	QVariantMap Installer = Release["installer"].toMap();
@@ -1130,19 +1112,15 @@ bool COnlineUpdater::DownloadInstaller(const QVariantMap& Release, bool bAndRun)
 	Params["run"] = bAndRun;
 	Params["version"] = MakeVersionStr(Release);
 	Params["signature"] = Installer["signature"];
-    SB_PROGRESS Status = DownloadFile(DownloadUrl, this, SLOT(OnInstallerDownload(const QString&, const QVariantMap&)), Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		CSbieProgress* pProgress = Status.GetValue().data();
-		connect(pProgress, &CSbieProgress::Finished, this, [this, pProgress]() {
-			if (pProgress->GetStatus().IsError()) {
-				m_CheckMode = eInit;
-				theGUI->UpdateLabel();
-			}
-		});
-
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Downloading installer..."));
-	}
+	CUpdaterProgressPtr pProgress = DownloadFile(DownloadUrl, this, SLOT(OnInstallerDownload(const QString&, const QVariantMap&)), Params);
+	CUpdaterProgress* pRaw = pProgress.data();
+	connect(pRaw, &CUpdaterProgress::Finished, this, [this, pRaw]() {
+		if (!pRaw->GetError().isEmpty()) {
+			m_CheckMode = eInit;
+			emit StateChanged();
+		}
+	});
+	ShowProgress(pProgress, tr("Downloading installer..."));
 
 	return true;
 }
@@ -1165,13 +1143,13 @@ void COnlineUpdater::OnInstallerDownload(const QString& Path, const QVariantMap&
 	if (bAndRun) {
 		if (!RunInstaller(false)) {
 			m_CheckMode = eInit;
-			theGUI->UpdateLabel();
+			emit StateChanged();
 		}
 	}
-	else 
+	else
 	{
 		HandleUpdate();
-		theGUI->UpdateLabel();
+		emit StateChanged();
 	}
 }
 
@@ -1188,22 +1166,22 @@ bool COnlineUpdater::RunInstaller(bool bSilent)
 	}
 
 	if (!bSilent) {
-		QString Message = tr("<p>A new Sandboxie-Plus installer has been downloaded to the following location:</p><p><a href=\"%2\">%1</a></p><p>Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.</p>")
-			.arg(FilePath).arg("File:///" + Split2(FilePath, "/", true).first);
-		int Ret = QMessageBox("Sandboxie-Plus", Message, QMessageBox::Information, QMessageBox::Yes | QMessageBox::Default, QMessageBox::No | QMessageBox::Escape, QMessageBox::Cancel, theGUI).exec();
+		QString Message = Text(eInstallerReady).arg(FilePath).arg("File:///" + Split2(FilePath, "/", true).first);
+		int Ret = QMessageBox(AppName(), Message, QMessageBox::Information, QMessageBox::Yes | QMessageBox::Default, QMessageBox::No | QMessageBox::Escape, QMessageBox::Cancel, MainWindow()).exec();
 		if (Ret == QMessageBox::Cancel) {
 			QFile::remove(FilePath);
 			QFile::remove(FilePath + ".sig");
 			theConf->DelValue("Updater/InstallerPath");
 			theConf->DelValue("Updater/InstallerVersion");
-			theGUI->UpdateLabel();
+			emit StateChanged();
 		}
 		if (Ret != QMessageBox::Yes)
 			return false;
 	}
 
-	theAPI->TerminateAll();
+	BeforeInstall(eFull);
 
+#ifdef _WIN32
 	if (RunInstaller2(FilePath, true)) {
 		if (bSilent)
 			theConf->DelValue("Updater/InstallerVersion");
@@ -1211,55 +1189,87 @@ bool COnlineUpdater::RunInstaller(bool bSilent)
 		return true;
 	}
 	return false;
-}
-
-void COnlineUpdater::UpdateTemplates()
-{
-	QVariantMap Params;
-    SB_PROGRESS Status = GetUpdates(this, SLOT(OnUpdateDataTmpl(const QVariantMap&, const QVariantMap&)), Params);
-	//if (Status.GetStatus() == OP_ASYNC) {
-	//	theGUI->AddAsyncOp(Status.GetValue());
-	//	Status.GetValue()->ShowMessage(tr("Checking for updates..."));
-	//}
-}
-
-void COnlineUpdater::OnUpdateDataTmpl(const QVariantMap& Data, const QVariantMap& Params)
-{
-	QVariantMap Release = Data["release"].toMap();
-
-	QByteArray TemplatesHash;
-	foreach(const QVariant vFile, Release["files"].toList()) {
-		QVariantMap File = vFile.toMap();
-		if (File["path"].toString() == "Templates.ini")
-			TemplatesHash = QByteArray::fromHex(File["hash"].toByteArray());
-	}
-	if (TemplatesHash.isEmpty())
-		return; // fine not found
-
-	QString AppDir = QApplication::applicationDirPath();
-#ifdef DUMMY_PATH
-	AppDir = DUMMY_PATH;
+#else
+	return RunSetup(FilePath, bSilent);
 #endif
-
-	QCryptographicHash qHash(QCryptographicHash::Sha256);
-	QFile qFile(QApplication::applicationDirPath() + "\\Templates.ini");
-	if (qFile.open(QFile::ReadOnly)) {
-		qHash.addData(&qFile);
-		qFile.close();
-	}
-	if (qHash.result() == TemplatesHash)
-		return; // no update
-
-	if (QMessageBox::question(theGUI, "Sandboxie-Plus", tr("There is a new Templates.ini available, do you want to download it?"), QMessageBox::Yes, QMessageBox::No) != QMessageBox::Yes)
-		return;
-
-	DownloadUpdate(Release, eTmpl, true);
 }
+
+#ifndef _WIN32
+//
+// Linux: the downloaded installer (a .run) is handed to the setup.sh in the
+// program's folder, which the installer put there (InstallDir). The script
+// knows the product, gets root (pkexec, run0) and runs the Xanasoft setup
+// program as UpdUtil's run_setup does on Windows: copy the file where only
+// root can write, check its signature (<file>.sig) there, run it silently.
+// It waits for the installer, so its exit code is the outcome; the running
+// program's files may be replaced meanwhile, and once done the new version is
+// started (as this user, never by the root side) and this one quits.
+//
+// setup.sh --run-setup <file>   exit codes: 0 done, 2 bad arguments, 3 file
+// not readable or not copied, 4 signature invalid, 5 the installer failed,
+// 126/127 root was refused (pkexec: dismissed/not authorized).
+//
+bool COnlineUpdater::RunSetup(const QString& FilePath, bool bSilent)
+{
+	QString Script = InstallDir() + "/setup.sh";
+	if (!QFileInfo(Script).isExecutable()) {
+		QMessageBox::warning(MainWindow(), AppName(), tr("This copy of %1 was not installed with its installer, so it cannot install the update itself.\n\n"
+			"The new installer is here:\n%2\n\nRun it as root, for example:\nsudo sh \"%2\" -- --silent").arg(AppName()).arg(FilePath));
+		return false;
+	}
+
+	QProcess* pProcess = new QProcess(this);
+	pProcess->setProgram(Script);
+	pProcess->setArguments(QStringList() << "--run-setup" << FilePath);
+	pProcess->setProcessChannelMode(QProcess::ForwardedChannels);
+
+	CUpdaterProgressPtr pProgress = CUpdaterProgressPtr(new CUpdaterProgress());
+	connect(pProcess, &QProcess::errorOccurred, this, [this, pProcess, pProgress](QProcess::ProcessError Error) {
+		if (Error != QProcess::FailedToStart)
+			return;
+		pProgress->Finish(pProcess->errorString());
+		QMessageBox::critical(MainWindow(), AppName(), tr("Failed to start the installer: %1").arg(pProcess->errorString()));
+		pProcess->deleteLater();
+		m_CheckMode = eInit;
+		emit StateChanged();
+	});
+	connect(pProcess, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this, [this, pProcess, pProgress, FilePath, bSilent](int ExitCode, QProcess::ExitStatus Status) {
+		pProcess->deleteLater();
+		if (Status == QProcess::NormalExit && ExitCode == 0) {
+			pProgress->Finish();
+			QFile::remove(FilePath);
+			QFile::remove(FilePath + ".sig");
+			theConf->DelValue("Updater/InstallerPath");
+			theConf->DelValue("Updater/InstallerVersion");
+			QProcess::startDetached(QApplication::applicationFilePath(), QStringList());
+			QApplication::quit();
+			return;
+		}
+
+		QString Error;
+		if (Status != QProcess::NormalExit)	Error = tr("the setup ended unexpectedly");
+		else if (ExitCode == 126 || ExitCode == 127) Error = tr("administrator rights were not granted");
+		else if (ExitCode == 4)				Error = tr("the installer's signature is not valid");
+		else if (ExitCode == 3)				Error = tr("the installer file could not be read");
+		else if (ExitCode == 5)				Error = tr("the installer failed");
+		else								Error = tr("error %1").arg(ExitCode);
+		pProgress->Finish(Error);
+		if (!bSilent || ExitCode == 4)
+			QMessageBox::critical(MainWindow(), AppName(), tr("The update was not installed: %1").arg(Error));
+		m_CheckMode = eInit;
+		emit StateChanged();
+	});
+
+	ShowProgress(pProgress, tr("Installing the update..."));
+	pProcess->start();
+	return true;
+}
+#endif
 
 bool COnlineUpdater::RunInstaller2(const QString& FilePath, bool bSilent)
 {
-#ifdef _WIN32 // LINUX-TODO: not ported
-	if (bSilent && !theGUI->IsFullyPortable()) 
+#ifdef _WIN32 // Linux: RunSetup
+	if (bSilent && !m_pInstance->IsPortable())
 	{
 		QStringList Params;
 		Params.append("run_setup");
@@ -1270,8 +1280,8 @@ bool COnlineUpdater::RunInstaller2(const QString& FilePath, bool bSilent)
 		Params.append("/pause");
 #endif
 
-		SB_RESULT(int) Result = theAPI->RunUpdateUtility(Params, 1);
-		if (!Result.IsError())
+		int ExitCode = 0;
+		if (m_pInstance->RunUpdUtil(Params, 1, false, &ExitCode))
 			return true;
 		// else fallback to ShellExecuteEx
 		if (theConf->GetBool("Options/UpdateNoFallback", false))
@@ -1280,14 +1290,14 @@ bool COnlineUpdater::RunInstaller2(const QString& FilePath, bool bSilent)
 
 	std::wstring wFile = QString(FilePath).replace("/", "\\").toStdWString();
 	std::wstring wParams;
-	if(theGUI->IsFullyPortable())
+	if(m_pInstance->IsPortable())
 		wParams = L"/PORTABLE=1";
 #ifndef _DEBUG
 	else
 		wParams = L"/SILENT";
 #endif
 
-	return RunElevated(wFile, wParams) == 0;
+	return RunAsAdmin(wFile, wParams);
 #else
 	return {};
 #endif
@@ -1306,9 +1316,9 @@ bool COnlineUpdater::HandleUserMessage(const QVariantMap& Data)
 			if (!InfoUrl.isEmpty())
 				FullMessage += tr("<p>Do you want to go to the <a href=\"%1\">info page</a>?</p>").arg(InfoUrl);
 
-			CCheckableMessageBox mb(theGUI);
-			mb.setWindowTitle("Sandboxie-Plus");
-			
+			CCheckableMessageBox mb(MainWindow());
+			mb.setWindowTitle(AppName());
+
 			QByteArray MsgIcon = QByteArray::fromBase64(Data["msgIcon"].toByteArray());
 			if (!MsgIcon.isEmpty())
 			{
@@ -1318,14 +1328,14 @@ bool COnlineUpdater::HandleUserMessage(const QVariantMap& Data)
 			}
 			else
 			{
-				QIcon ico(BrandAppIcon());
+				QIcon ico(AppIcon());
 				mb.setIconPixmap(ico.pixmap(64, 64));
 			}
-			
+
 			//mb.setTextFormat(Qt::RichText);
 			mb.setText(UserMsg);
 			mb.setCheckBoxText(tr("Don't show this announcement in the future."));
-			
+
 			if (!InfoUrl.isEmpty()) {
 				mb.setStandardButtons(QDialogButtonBox::Yes | QDialogButtonBox::No);
 				mb.setDefaultButton(QDialogButtonBox::Yes);
@@ -1349,12 +1359,38 @@ bool COnlineUpdater::HandleUserMessage(const QVariantMap& Data)
 	return false;
 }
 
+QString COnlineUpdater::PendingUpdate()
+{
+	return theConf->GetString("Updater/PendingUpdate");
+}
+
+bool COnlineUpdater::IsInstallerReady()
+{
+	QString FilePath = theConf->GetString("Updater/InstallerPath");
+	return !FilePath.isEmpty() && QFile::exists(FilePath);
+}
+
+QString COnlineUpdater::InstallerVersion()
+{
+	return theConf->GetString("Updater/InstallerVersion");
+}
+
+QString COnlineUpdater::UpdateVersion()
+{
+	return theConf->GetString("Updater/UpdateVersion");
+}
+
+QString COnlineUpdater::InstallDir() const
+{
+	return QApplication::applicationDirPath();
+}
+
 QString COnlineUpdater::GetUpdateDir(bool bCreate)
 {
 	QString TempDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
 	if (TempDir.right(1) != "/")
 		TempDir += "/";
-	TempDir += "sandboxie-updater";
+	TempDir += m_pInstance->UpdateDirName();
 	// Note: must not end with a /
 	if(bCreate)
 		QDir().mkpath(TempDir);
@@ -1384,24 +1420,22 @@ QString COnlineUpdater::ParseVersionStr(const QString& Str, int* pUpdate)
 
 QString COnlineUpdater::GetCurrentVersion()
 {
-	return QString::number(VERSION_MJR) + "." + QString::number(VERSION_MIN) + "." + QString::number(VERSION_REV);
+	return m_pInstance->Version();
 }
 
 int COnlineUpdater::GetCurrentUpdate()
 {
 	int iUpdate = 0;
 	QString Version = ParseVersionStr(theConf->GetString("Updater/CurrentUpdate", 0), &iUpdate);
-	if(Version != GetCurrentVersion() || iUpdate < VERSION_UPD)
-		iUpdate = VERSION_UPD;
+	int iBuild = m_pInstance->VersionUpdate();
+	if(Version != GetCurrentVersion() || iUpdate < iBuild)
+		iUpdate = iBuild;
 	return iUpdate;
 }
 
 quint32 COnlineUpdater::CurrentVersion()
 {
-	//quint8 myVersion[4] = { VERSION_UPD, VERSION_REV, VERSION_MIN, VERSION_MJR }; // ntohl
-	quint8 myVersion[4] = { 0, VERSION_REV, VERSION_MIN, VERSION_MJR }; // ntohl
-	quint32 MyVersion = *(quint32*)&myVersion;
-	return MyVersion;
+	return VersionToInt(GetCurrentVersion());
 }
 
 quint32 COnlineUpdater::VersionToInt(const QString& VersionStr)
@@ -1418,17 +1452,19 @@ bool COnlineUpdater::IsVersionNewer(const QString& VersionStr)
 	if (VersionStr.isEmpty())
 		return false;
 
-#ifdef INSIDER_BUILD
-	QString sVersion = VersionStr;
-	if (sVersion[4] == ' ') sVersion[4] = '0';
-	QDateTime VersionDate = QDateTime::fromString(sVersion, "MMM dd yyyy");
-	
-	sVersion = QString(__DATE__);
-	if (sVersion[4] == ' ') sVersion[4] = '0';
-	QDateTime BuildDate = QDateTime::fromString(sVersion, "MMM dd yyyy");
+	QString InsiderDate = m_pInstance->InsiderDate();
+	if (!InsiderDate.isEmpty())
+	{
+		QString sVersion = VersionStr;
+		if (sVersion.length() > 4 && sVersion[4] == ' ') sVersion[4] = '0';
+		QDateTime VersionDate = QDateTime::fromString(sVersion, "MMM dd yyyy");
 
-	return (VersionDate > BuildDate);
-#else
+		sVersion = InsiderDate;
+		if (sVersion.length() > 4 && sVersion[4] == ' ') sVersion[4] = '0';
+		QDateTime BuildDate = QDateTime::fromString(sVersion, "MMM dd yyyy");
+
+		return (VersionDate > BuildDate);
+	}
+
 	return VersionToInt(VersionStr) > CurrentVersion();
-#endif
 }

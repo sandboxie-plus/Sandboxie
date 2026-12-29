@@ -78,29 +78,29 @@
         <translation>Tillägget hittades inte, vänligen försök uppdatera tilläggslistan i Globala inställningar!</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="245"/>
+        <location filename="AddonManager.cpp" line="244"/>
         <source>Add-on Not Found</source>
         <translation>Tillägget hittades inte</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="246"/>
+        <location filename="AddonManager.cpp" line="245"/>
         <source>Add-on is not available for this platform</source>
         <oldsource>Addon is not available for this paltform</oldsource>
         <translation>Tillägg är inte tillgängligt för denna plattform</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="247"/>
+        <location filename="AddonManager.cpp" line="246"/>
         <source>Missing installation instructions</source>
         <oldsource>Missing installation instructions</oldsource>
         <translation>Saknade installationsinstruktioner</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="248"/>
+        <location filename="AddonManager.cpp" line="247"/>
         <source>Executing add-on setup failed</source>
         <translation>Verkställande av tilläggsinstallation misslyckades</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="249"/>
+        <location filename="AddonManager.cpp" line="248"/>
         <source>Failed to delete a file during add-on removal</source>
         <translation>Lyckades inte radera en fil vid tilläggsborttagande</translation>
     </message>
@@ -191,12 +191,12 @@
 <context>
     <name>CAdvancedPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1097"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1213"/>
         <source>Advanced Sandbox options</source>
         <translation>Avancerade sandlådealternativ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1098"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1214"/>
         <source>On this page advanced sandbox options can be configured.</source>
         <translation>På denna sida kan avancerade sandlådealternativ konfigureras.</translation>
     </message>
@@ -247,43 +247,43 @@
         <translation type="vanished">Använd en Sandboxie-inloggning istället för ett anonymt tecken</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1103"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1219"/>
         <source>Advanced Options</source>
         <translation>Avancerade alternativ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1110"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1226"/>
         <source>Prevent sandboxed programs on the host from loading sandboxed DLLs</source>
         <oldsource>Prevent sandboxed programs installed on the host from loading DLLs from the sandbox</oldsource>
         <translation>Förhindra sandlådade program installerade på värden från att ladda sandlådade DLL:s</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1111"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1227"/>
         <source>This feature may reduce compatibility as it also prevents box located processes from writing to host located ones and even starting them.</source>
         <translation>Denna egenskap kan reducera kompatibilitet då den även förhindrar lådlokaliserade processer från att skriva till värdlokaliserade sådana och även starta dem.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1117"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1234"/>
         <source>Prevent sandboxed windows from being captured</source>
         <translation>Förhindra sandlådade fönster från att bli fångade</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1235"/>
         <source>This feature can cause a decline in the user experience because it also prevents normal screenshots.</source>
         <translation>Denna egenskap kan orsaka en minskning av användarupplevelsen då den också förhindrar normala skärmbilder.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1123"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1241"/>
         <source>Shared Template</source>
         <translation>Delad mall</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1124"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1242"/>
         <source>Shared template mode</source>
         <translation>Delat mallläge</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1125"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
         <source>This setting adds a local template or its settings to the sandbox configuration so that the settings in that template are shared between sandboxes.
 However, if &apos;use as a template&apos; option is selected as the sharing mode, some settings may not be reflected in the user interface.
 To change the template&apos;s settings, simply locate the &apos;%1&apos; template in the App Templates list under Sandbox Options, then double-click on it to edit it.
@@ -294,37 +294,37 @@ För att ändra mallens inställningar, lokalisera helt enkelt &apos;%1&apos; -m
 För att inaktivera denna mall för en sandlåda, avbocka den helt enkelt i mall listan.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1131"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1249"/>
         <source>This option does not add any settings to the box configuration and does not remove the default box settings based on the removal settings within the template.</source>
         <translation>Detta alternativ adderar inga inställningar till lådkonfigurationen och tar inte bort de förvalda lådinställningarna baserade på borttagningsinställningarna inom mallen.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1132"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1250"/>
         <source>This option adds the shared template to the box configuration as a local template and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>Detta alternativ adderar den delade mallen till lådkonfigurationen som en lokal mall och kanske också tar bort de förvalda lådinställningarna baserade på borttagningsinställningarna inom mallen.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1133"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1251"/>
         <source>This option adds the settings from the shared template to the box configuration and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>Detta alternativ adderar inställningarna från den delade mallen till lådkonfigurationen och kanske också tar bort de förvalda lådinställningarna baserat på borttagningsinställningarna inom mallen.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1134"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
         <source>This option does not add any settings to the box configuration, but may remove the default box settings based on the removal settings within the template.</source>
         <translation>Detta alternativ adderar inte några inställningar till lådkonfigurationen, men kanske tar bort de förvalda lådinställningarna baserat på borttagningsinställningarna inom mallen.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1142"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1260"/>
         <source>Remove defaults if set</source>
         <translation>Ta bort förvalda om angivet</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1149"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1270"/>
         <source>Shared template selection</source>
         <translation>Valet Delad mall</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1171"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1292"/>
         <source>This option specifies the template to be used in shared template mode. (%1)</source>
         <translation>Detta alternativ specificerar mallen att användas i läget Delad mall. (%1)</translation>
     </message>
@@ -339,17 +339,17 @@ För att ändra mallinställningarna, lokalisera helt enkelt &quot;DeladMall&quo
 För att inaktivera denna mall för en sandlåda, avbocka den helt enkelt i malllistan.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1254"/>
         <source>Disabled</source>
         <translation>Inaktiverad</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1138"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1256"/>
         <source>Use as a template</source>
         <translation>Använd som en mall</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1140"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1258"/>
         <source>Append to the configuration</source>
         <translation>Bifoga till konfigurationen</translation>
     </message>
@@ -365,23 +365,23 @@ För att inaktivera denna mall för en sandlåda, avbocka den helt enkelt i mall
 <context>
     <name>CBeginPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="261"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
         <source>Troubleshooting Wizard</source>
         <translation>Felsökningsguide</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="277"/>
         <source>Welcome to the Troubleshooting Wizard for Sandboxie-Plus. This interactive assistant is designed to help you in resolving sandboxing issues.</source>
         <translation>Välkommen till felsökningsguiden för Sandboxie-Plus. Denna interaktiva assistent är designad för att hjälpa dig att lösa sandlådningsproblem.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="312"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="320"/>
         <source>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerful. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retrieve the latest troubleshooting instructions.</source>
         <oldsource>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerfull. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retriev the latest troubleshooting instructions.</oldsource>
         <translation>Med ett giltigt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; skulle guiden vara än mer hjälpfull. Guiden kunde inte tillgå den &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;nätbaserade lösningsdatabasen&lt;/a&gt; för att hämta de senaste felsökningsinstruktionerna.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="354"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="362"/>
         <source>Another issue</source>
         <translation>Ett annat problem</translation>
     </message>
@@ -389,22 +389,22 @@ För att inaktivera denna mall för en sandlåda, avbocka den helt enkelt i mall
 <context>
     <name>CBoxAssistant</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="34"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="36"/>
         <source>Troubleshooting Wizard</source>
         <translation>Felsökningsguide</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="40"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="42"/>
         <source>Toggle Debugger</source>
         <translation>Växla felsökare</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="134"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="142"/>
         <source>To debug troubleshooting scripts you need the V4 Script Debugger add-on, do you want to download and install it?</source>
         <translation>För att felsöka felsökningsscript behöver du V4 Script Debugger-tillägget. Vill du nedladda och installera det?</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="138"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="146"/>
         <source>Debugger Enabled</source>
         <translation>Felsökaren aktiverad</translation>
     </message>
@@ -422,19 +422,19 @@ För att inaktivera denna mall för en sandlåda, avbocka den helt enkelt i mall
         <translation type="vanished">Fel. Felsökningsinstruktionerna kopierade %1 (%2 &lt;-&gt; %3)!</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="193"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="201"/>
         <source>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debugger could not be opened.</source>
         <oldsource>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debuger could not be opened.</oldsource>
         <translation>V4 Script Debugger Backend kunde inte initieras, troligt att V4 Script Debugger dll och eller dess beroenden saknas. Script debugger kunde inte öppnas.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="243"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="251"/>
         <source>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an inconsistent state.</source>
         <oldsource>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an incosistent state.</oldsource>
         <translation>En felsökningsprocedur pågår, avbryta guiden avslutar den, det kan lämna sandlådan i ett inkonsekvent skick.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="244"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="252"/>
         <source>Don&apos;t ask in future</source>
         <translation>Fråga inte i framtiden</translation>
     </message>
@@ -854,43 +854,43 @@ Try submitting without the log attached.</source>
 <context>
     <name>CBoxTypePage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="389"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="473"/>
         <source>Create new Sandbox</source>
         <translation>Skapa ny sandlåda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="401"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="485"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. </source>
         <translation>En sandlåda isolerar ditt värdsystem från processer körandes i lådan, den förhindrar dem från att göra permanenta ändringar till andra program och data i din dator. </translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="404"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="488"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. The level of isolation impacts your security as well as the compatibility with applications, hence there will be a different level of isolation depending on the selected Box Type. Sandboxie can also protect your personal data from being accessed by processes running under its supervision.</source>
         <translation>En sandlåda isolerar ditt värdsystem från processer körandes i lådan, den förhindrar dem från att göra permanenta ändringar i andra program och i data i din dator. Nivån av isolering påverkar din säkerhet såväl som kompatibiliteten med applikationer, därav kommer det vara olika nivåer av isolering beroende på den valda lådtypen. Sandboxie kan också skydda dina personliga data från tillgång av processer körandes under dess övervakning.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="413"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="500"/>
         <source>A box is a Wine prefix: a Windows installation of its own for the programs you put into it. The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="435"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="522"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Use a random GUID as sandbox name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="436"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="523"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="440"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="527"/>
         <source>Alias:</source>
         <translation>Alias:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="426"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="513"/>
         <source>Enter box name:</source>
         <translation>För in lådnamn:</translation>
     </message>
@@ -899,29 +899,29 @@ Try submitting without the log attached.</source>
         <translation type="vanished">Ny låda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="478"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="566"/>
         <source>Select box type:</source>
         <oldsource>Sellect box type:</oldsource>
         <translation>Välj lådtyp:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="530"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="621"/>
         <source>Open Box (a Wine prefix, no isolation)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="531"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="622"/>
         <source>A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. 
 This is what other prefix managers make. It needs no certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="535"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="626"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Säkerhetshärdad&lt;/a&gt; sandlåda med &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;dataskydd&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="536"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="627"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes. 
 It strictly limits access to user data, allowing processes within this box to only access C:\Windows and C:\Program Files directories. 
 The entire user profile remains hidden, ensuring maximum security.</source>
@@ -930,59 +930,59 @@ Den begränsar strikt tillgång till användardata, tillåter processer i denna 
 Hela användarprofilen förblir dold, säkerställande maximal säkerhet.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="539"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="630"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox</source>
         <translation>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Säkerhetshärdad&lt;/a&gt; sandlåda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="540"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="631"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes.</source>
         <translation>Denna lådtyp erbjuder den högsta nivån av skydd via signifikant reducering av utsatt attackyta hos sandlådade processer.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="541"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="632"/>
         <source>Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>Sandlåda med &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;dataskydd&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="542"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="633"/>
         <source>In this box type, sandboxed processes are prevented from accessing any personal user files or data. The focus is on protecting user data, and as such, 
 only C:\Windows and C:\Program Files directories are accessible to processes running within this sandbox. This ensures that personal files remain secure.</source>
         <translation>I denna lådtyp, är sandlådade processer förhindrade från att tillgå några personliga användarfiler eller data. Fokuset är på att skydda användardata, och då är, 
 endast C:\Windows och C:\Program Files kataloger tillgängliga till processer körandes i denna sandlåda. Detta säkerställer att personliga filer förblir säkra.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="544"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="635"/>
         <source>Standard Sandbox</source>
         <translation>Standardsandlåda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="545"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="636"/>
         <source>This box type offers the default behavior of Sandboxie classic. It provides users with a familiar and reliable sandboxing scheme. 
 Applications can be run within this sandbox, ensuring they operate within a controlled and isolated space.</source>
         <translation>Denna lådtyp erbjuder standardbeteendet hos Sandboxie classic. Det tillhandahåller användare med ett familjärt och pålitligt sandboxningsarrangemang.
 Applikationer kan köras i denna sandlåda, säkerställandes att de opererar inom ett kontrollerat och isolerat utrymme.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="547"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="638"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Applikationutrymmeslåda&lt;/a&gt; med &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;dataskydd&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="548"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="551"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="639"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="642"/>
         <source>This box type prioritizes compatibility while still providing a good level of isolation. It is designed for running trusted applications within separate compartments. 
 While the level of isolation is reduced compared to other box types, it offers improved compatibility with a wide range of applications, ensuring smooth operation within the sandboxed environment.</source>
         <translation>Denna lådtyp prioriterar kompatibilitet medans fortfarande tillhandahålla en god nivå av isolering. Den är designad för att köra pålitliga applikationer i separata utrymmen.
 Emedan nivån av isolering är reducerad jämfört med andra lådtyper, erbjuder den förbättrad kompatibilitet med ett brett omfång av applikationer, säkerställandes smidigt opererande inom den sandlådade miljön.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="550"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="641"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box</source>
         <translation>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Applikationutrymmeslåda&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="559"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="650"/>
         <source>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Encrypt&lt;/a&gt; Box content and set &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Confidential&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Kryptera&lt;/a&gt; lådinnehåll och ange &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Konfidentiellt&lt;/a&gt;</translation>
     </message>
@@ -991,7 +991,7 @@ Emedan nivån av isolering är reducerad jämfört med andra lådtyper, erbjuder
         <translation type="vanished">&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Krypterad&lt;/a&gt; &lt;a href=&quot;sbie://docs/black-box&quot;&gt;konfidentiell&lt;/a&gt; låda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="560"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="651"/>
         <source>In this box type the sandbox uses an encrypted disk image as its root folder. This provides an additional layer of privacy and security. 
 Access to the virtual disk when mounted is restricted to programs running within the sandbox. Sandboxie prevents other processes on the host system from accessing the sandboxed processes. 
 This ensures the utmost level of privacy and data protection within the confidential sandbox environment.</source>
@@ -1000,57 +1000,57 @@ Tillgång till den virtuella disken vid montering är begränsad till program k�
 Detta säkerställer den yttersta nivån av integritets- och dataskydd inom den konfidentiella sandlådemiljön.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="586"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="677"/>
         <source>Hardened Sandbox with Data Protection</source>
         <translation>Härdad sandlåda med dataskydd</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="587"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="678"/>
         <source>Security Hardened Sandbox</source>
         <translation>Säkerhetshärdad sandlåda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="588"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="679"/>
         <source>Sandbox with Data Protection</source>
         <translation>Sandlåda med dataskydd</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="589"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
         <source>Standard Isolation Sandbox (Default)</source>
         <translation>Standardisolerad sandlåda (standard)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="591"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="682"/>
         <source>Application Compartment with Data Protection</source>
         <translation>Applikationsutrymme med dataskydd</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="592"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="683"/>
         <source>Application Compartment Box</source>
         <translation>Applikationutrymmeslåda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="593"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="684"/>
         <source>Confidential Encrypted Box</source>
         <translation>Konfidentiell krypterad låda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Generate a new GUID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="776"/>
         <source>Replace alias?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="681"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="753"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="849"/>
         <source>To use encrypted boxes you need to install the ImDisk driver, do you want to download and install it?</source>
         <oldsource>To use ancrypted boxes you need to install the ImDisk driver, do you want to download and install it?</oldsource>
         <translation>För att använda krypterade lådor behöver du installera ImDisk:s drivrutin, vill du nerladda och installera den?</translation>
@@ -1060,17 +1060,17 @@ Detta säkerställer den yttersta nivån av integritets- och dataskydd inom den 
         <translation type="vanished">Applikationsutrymme (INGEN isolering)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="611"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="706"/>
         <source>Remove after use</source>
         <translation>Ta bort efter användande</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="612"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="707"/>
         <source>After the last process in the box terminates, all data in the box will be deleted and the box itself will be removed.</source>
         <translation>Efter att den sista processen i lådan avslutats, kommer alla data i lådan raderas och själva lådan tas bort.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="617"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="713"/>
         <source>Configure advanced options</source>
         <translation>Konfigurera avancerade alternativ</translation>
     </message>
@@ -1078,62 +1078,62 @@ Detta säkerställer den yttersta nivån av integritets- och dataskydd inom den 
 <context>
     <name>CBrowserOptionsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="849"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="914"/>
         <source>Create Web Browser Template</source>
         <translation>Skapa webbläsarmall</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="850"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="915"/>
         <source>Configure web browser template options.</source>
         <translation>Konfigurera webbläsarens mallalternativ.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="860"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="925"/>
         <source>Force the Web Browser to run in this sandbox</source>
         <translation>Tvinga webbläsaren att köra i denna sandlåda</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="864"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="929"/>
         <source>Allow direct access to the entire Web Browser profile folder</source>
         <translation>Tillåt direkt tillgång till webbläsarens hela profilmapp</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="868"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="933"/>
         <source>Allow direct access to Web Browser&apos;s phishing database</source>
         <translation>Tillåt direkt tillgång till webbläsarens nätfiskedatabas</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="872"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="937"/>
         <source>Allow direct access to Web Browser&apos;s session management</source>
         <translation>Tillåt direkt tillgång till webbläsarens sessionshantering</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="876"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
         <source>Allow direct access to Web Browser&apos;s sync data</source>
         <translation>Tillåt direkt tillgång till webbläsarens datasynkning</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="945"/>
         <source>Allow direct access to Web Browser&apos;s preferences</source>
         <translation>Tillåt direkt tillgång till webbläsarpreferenserna</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="884"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="949"/>
         <source>Allow direct access to Web Browser&apos;s passwords</source>
         <translation>Tillåt direkt tillgång till webbläsarens lösenord</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="888"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="953"/>
         <source>Allow direct access to Web Browser&apos;s cookies</source>
         <translation>Tillåt direkt tillgång till webbläsarens kakor</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="892"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="957"/>
         <source>Allow direct access to Web Browser&apos;s bookmarks</source>
         <translation>Tillåt direkt tillgång till webbläsarens bokmärken</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="896"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="961"/>
         <source>Allow direct access to Web Browser&apos;s bookmark and history database</source>
         <translation>Tillåt direkt tillgång till webbläsarens bokmärkes- och historikdatabas</translation>
     </message>
@@ -1141,48 +1141,48 @@ Detta säkerställer den yttersta nivån av integritets- och dataskydd inom den 
 <context>
     <name>CBrowserPathsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="585"/>
         <source>Create Web Browser Template</source>
         <translation>Skapa webbläsarmall</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="523"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="586"/>
         <source>Configure your Web Browser&apos;s profile directories.</source>
         <oldsource>Configure your Web Browsers profile directories.</oldsource>
         <translation>Konfigurera din webbläsares profilkataloger.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="531"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="594"/>
         <source>User profile(s) directory:</source>
         <translation>Katalog för användarprofil(er):</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="533"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="596"/>
         <source>Show also imperfect matches</source>
         <translation>Visa även ofullkomliga matchningar</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="539"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="602"/>
         <source>Browser Executable (*.exe)</source>
         <translation>Webbläsarverkställare (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="556"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="621"/>
         <source>Continue without browser profile</source>
         <translation>Fortsätt utan webbläsarprofil</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="717"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="782"/>
         <source>Configure your Gecko based Browsers profile directories.</source>
         <translation>Konfigurera din Gecko-baserade webbläsares profilkataloger.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="721"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="786"/>
         <source>Configure your Chromium based Browsers profile directories.</source>
         <translation>Konfigurera din Chromium-baserade webbläsares profilkataloger.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="801"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="866"/>
         <source>No suitable folders have been found.
 Note: you need to run the browser unsandboxed for them to get created.
 Please browse to the correct user profile directory.</source>
@@ -1194,22 +1194,22 @@ Notera:du behöver köra webbläsaren osandlådad för att de ska bli skapade.
 Vänligen gå till korrekt användarprofilskatalog.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="806"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="871"/>
         <source>Please choose the correct user profile directory, if it is not listed you may need to browse to it.</source>
         <translation>Vänligen välj korrekt användarprofilkatalog, om den inte är listad kan du behöva gå till den.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="812"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="877"/>
         <source>Please ensure the selected directory is correct, the wizard is not confident in all the presented options.</source>
         <translation>Vänligen säkerställ att den valda katalogen är korrekt, guiden är inte säker på alla de presenterade alternativen.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="815"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
         <source>Please ensure the selected directory is correct.</source>
         <translation>Vänligen säkerställ att vald katalog är korrekt.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="820"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="885"/>
         <source>This path does not look like a valid profile directory.</source>
         <translation>Denna sökväg verkar inte vara en giltig profilkatalog.</translation>
     </message>
@@ -1217,50 +1217,50 @@ Vänligen gå till korrekt användarprofilskatalog.</translation>
 <context>
     <name>CBrowserTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="390"/>
         <source>Create Web Browser Template</source>
         <translation>Skapa webbläsarmall</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="331"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="391"/>
         <source>Select your Web Browsers main executable, this will allow Sandboxie to identify the browser.</source>
         <oldsource>Select your Web Browsers main executable, this will allow sandboxie to identify the browser.</oldsource>
         <translation>Välj din webbläsares huvudsakliga verkställare, detta tillåter Sandboxie att identifiera webbläsaren.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="341"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="401"/>
         <source>Enter browser name:</source>
         <translation>För in webbläsarnamn:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="352"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="413"/>
         <source>Main executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</source>
         <oldsource>Mein executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</oldsource>
         <translation>Huvudsaklig verkställare (ex. Firefox.exe, Chrome.exe, MsEdge.exe, etc.):</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="356"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="417"/>
         <source>Browser executable (*.exe)</source>
         <oldsource>Browser Executable (*.exe)</oldsource>
         <translation>Webbläsarverkställare (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="456"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="519"/>
         <source>The browser appears to be Gecko based, like Mozilla Firefox and its derivatives.</source>
         <translation>Webbläsaren verkar vara Gecko-baserad, likt Mozilla Firefox och dess förgreningar.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="459"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
         <source>The browser appears to be Chromium based, like Microsoft Edge or Google Chrome and its derivatives.</source>
         <translation>Webbläsaren verkar vara Chromium-baserad, likt Microsoft Edge, Google Chrome och dess förgreningar.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="462"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="525"/>
         <source>Browser could not be recognized, template cannot be created.</source>
         <translation>Webbläsaren kändes inte igen, mall kan inte skapas.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="509"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="572"/>
         <source>This browser name is already in use, please choose an other one.</source>
         <oldsource>This browser name is already in use, please chooe an other one.</oldsource>
         <translation>Detta webbläsarnamn används redan, vänligen välj ett annat.</translation>
@@ -1269,61 +1269,61 @@ Vänligen gå till korrekt användarprofilskatalog.</translation>
 <context>
     <name>CCertificatePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="352"/>
+        <location filename="Wizards/SetupWizard.cpp" line="400"/>
         <source>Install your &lt;b&gt;Sandboxie-Plus&lt;/b&gt; support certificate</source>
         <translation>Installera ditt &lt;b&gt;Sandboxie-Plus&lt;/b&gt; supportcertifikat</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="353"/>
+        <location filename="Wizards/SetupWizard.cpp" line="401"/>
         <source>If you have a supporter certificate, please fill it into the field below.</source>
         <translation>Om du har ett supportercertifikat, vänligen fyll i det i fältet nedan.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="380"/>
+        <location filename="Wizards/SetupWizard.cpp" line="429"/>
         <source>Retrieve certificate using Serial Number:</source>
         <translation>Hämta certifikat användandes serienummer:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="386"/>
+        <location filename="Wizards/SetupWizard.cpp" line="436"/>
         <source>Start evaluation without a certificate for a limited period of time.</source>
         <translation>Starta en evaluering utan ett certifikat för en begränsad tidsperiod.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="395"/>
+        <location filename="Wizards/SetupWizard.cpp" line="446"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Get a free evaluation certificate&lt;/font&gt;&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Få ett gratis evalueringscertificat&lt;/font&gt;&lt;/a&gt; och njut av alla premiumegenskaper i %1 dagar.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="396"/>
+        <location filename="Wizards/SetupWizard.cpp" line="447"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <oldsource>You can request a free %1-day evaluation certificate up to %2 times for any one Hardware ID</oldsource>
         <translation>Du kan begära ett gratis %1 dagars evalueringscertificat upp till %2 gånger per hårdvaru-ID.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="421"/>
+        <location filename="Wizards/SetupWizard.cpp" line="472"/>
         <source>To use &lt;b&gt;Sandboxie-Plus&lt;/b&gt; in a business setting, an appropriate &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt; for business use is required. If you do not yet have the required certificate(s), you can get those from the &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com web shop&lt;/a&gt;.</source>
         <translation>För att använda &lt;b&gt;Sandboxie-Plus&lt;/b&gt; i en företagsmiljö, krävs ett lämpligt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supportcertifikat&lt;/a&gt; för företagsanvändande. Om du ännu inte har det krävda certifikatet kan du skaffa det eller dessa från &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com webbshop&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="435"/>
+        <location filename="Wizards/SetupWizard.cpp" line="486"/>
         <source>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; provides additional features and box types exclusively to &lt;u&gt;project supporters&lt;/u&gt;. Boxes like the Privacy Enhanced boxes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;protect user data from illicit access&lt;/font&gt;&lt;/b&gt; by the sandboxed programs. If you are not yet a supporter, then please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to ensure further development of Sandboxie and to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; ger ytterligare funktioner och lådtyper exklusivt till &lt;u&gt;projektsupportrar&lt;/u&gt;. Lådor likt de integritetsutökade lådorna &lt;b&gt;&lt;font color=&apos;red&apos;&gt;skyddar användardata från olaglig tillgång&lt;/font&gt;&lt;/b&gt; av de sandlådade programmen. Om du ännu inte är en supporter, vänligen överväg då att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporta projektet&lt;/a&gt; för att säkerställa fortsatt utveckling av Sandboxie och för att få ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="472"/>
+        <location filename="Wizards/SetupWizard.cpp" line="523"/>
         <source>Failed to retrieve the certificate.</source>
         <oldsource>Failed to retrive the certificate.</oldsource>
         <translation>Lyckades inte hämta certifikatet.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="473"/>
+        <location filename="Wizards/SetupWizard.cpp" line="524"/>
         <source>
 Error: %1</source>
         <translation>
 Fel: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="493"/>
+        <location filename="Wizards/SetupWizard.cpp" line="542"/>
         <source>Retrieving certificate...</source>
         <oldsource>Retreiving certificate...</oldsource>
         <translation>Hämtar certifikat...</translation>
@@ -1332,17 +1332,15 @@ Fel: %1</translation>
 <context>
     <name>CCheckableComboBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableComboBox.cpp" line="12"/>
         <source>Select Items...</source>
-        <translation>Välj poster...</translation>
+        <translation type="vanished">Välj poster...</translation>
     </message>
 </context>
 <context>
     <name>CCheckableMessageBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableMessageBox.cpp" line="52"/>
         <source>Do not ask again</source>
-        <translation>Fråga inte igen</translation>
+        <translation type="vanished">Fråga inte igen</translation>
     </message>
 </context>
 <context>
@@ -1356,35 +1354,29 @@ Fel: %1</translation>
 <context>
     <name>CCodeEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1422"/>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>Find</source>
-        <translation>Hitta</translation>
+        <translation type="vanished">Hitta</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1427"/>
         <source>FindNext</source>
-        <translation>Hitta nästa</translation>
+        <translation type="vanished">Hitta nästa</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1437"/>
         <source>GoTo</source>
-        <translation>Gå till</translation>
+        <translation type="vanished">Gå till</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1855"/>
         <source>Did you mean: %1? (Press Ctrl+R to replace)</source>
-        <translation>Menade du: %1? (Tryck Ctrl+R för att ersätta)</translation>
+        <translation type="vanished">Menade du: %1? (Tryck Ctrl+R för att ersätta)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>F3: Find Next
 + Shift: Backward
 + Ctrl: Case Sensitively
 + Alt: Whole Words
 
 Find String:</source>
-        <translation>F3: Hitta nästa
+        <translation type="vanished">F3: Hitta nästa
 +Shift: Gå bakåt
 +Ctrl: Skiftlägeskänsligt
 +Alt: Hela ord
@@ -1392,25 +1384,24 @@ Find String:</source>
 Hitta sträng:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
         <source>Go to Line:</source>
-        <translation>Gå till rad:</translation>
+        <translation type="vanished">Gå till rad:</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
         <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
 </context>
 <context>
     <name>CCompletePage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1009"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1059"/>
         <source>Troubleshooting Completed</source>
         <translation>Felsökning avslutad</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1019"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1069"/>
         <source>Thank you for using the Troubleshooting Wizard for Sandboxie-Plus. We apologize for any inconvenience you experienced during the process. If you have any additional questions or need further assistance, please don&apos;t hesitate to reach out. We&apos;re here to help. Thank you for your understanding and cooperation. 
 
 You can click Finish to close this wizard.</source>
@@ -1487,6 +1478,1002 @@ Du kan klicka på Avsluta för att stänga denna guide.</translation>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="45"/>
         <source>The copies of Wine&apos;s DLLs and programs in the prefix carry Wine&apos;s mark; the programs installed in it and their files are kept. The archive is smaller, and the box gets the files of the Wine it runs with after the import.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationSearch</name>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="319"/>
+        <source>Search language: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="321"/>
+        <source>Disk cache disabled. Indexing in memory only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="325"/>
+        <source>Documentation packages changed during indexing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="353"/>
+        <source>Loaded from disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="360"/>
+        <location filename="Helpers/DocumentationSearch.cpp" line="368"/>
+        <source>Cannot open package: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="412"/>
+        <source>Cannot read page: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="429"/>
+        <source>Index size limit reached at: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="455"/>
+        <source>Not saved. First extraction failure: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="463"/>
+        <source>Cannot serialize the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="465"/>
+        <source>Cache size limit exceeded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="467"/>
+        <source>Cannot create the cache directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="469"/>
+        <source>Cannot write cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="471"/>
+        <source>Cache write interrupted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="473"/>
+        <source>Cannot commit cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="475"/>
+        <source>Saved to disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationWindow</name>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="132"/>
+        <source>Footnotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="211"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="278"/>
+        <source>Box Preset Comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="285"/>
+        <source>Virtualization Scheme V1 and V2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="955"/>
+        <source>Image Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="961"/>
+        <source>Zoom Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="962"/>
+        <source>Zoom In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="963"/>
+        <source>Actual Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="964"/>
+        <source>Fit to Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="965"/>
+        <source>Resize Window to Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1115"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1139"/>
+        <source>Copy code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1118"/>
+        <source>Copy this code block to the clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1364"/>
+        <source>[Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1365"/>
+        <source>[%1: Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1409"/>
+        <source>1 missing image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1410"/>
+        <source>%1 missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1541"/>
+        <source>Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1681"/>
+        <source>Automatic (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1682"/>
+        <source>English</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1688"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1322"/>
+        <source>%1 (unavailable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1714"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Sandboxie-Plus Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1717"/>
+        <source>Navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1732"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2338"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1735"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2339"/>
+        <source>Forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1752"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2132"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2494"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3721"/>
+        <source>Home</source>
+        <translation type="unfinished">Hem</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1754"/>
+        <source>SBIE Messages</source>
+        <translation type="unfinished">SBIE-meddelanden</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1756"/>
+        <source>The SBIE message index is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1760"/>
+        <source>Search documentation (Ctrl+K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1763"/>
+        <source>Recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1764"/>
+        <source>Recent searches (Down Arrow)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1766"/>
+        <source>Search by page title, path, heading, setting, description or syntax. Once indexed, page content is also searched and all words must match.
+
+Whole word or phrase: &quot;Port&quot; or &quot;Block Port&quot;
+Include the quotation marks: &quot;&quot;Program Files&quot;&quot;
+Exclude a word or phrase: Internet -Firewall or Internet -&quot;Block Port&quot;
+Literal command-line switch: &quot;-autorun&quot;
+
+Enter a message code such as SBIE1321 to open its offline page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1774"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1800"/>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1775"/>
+        <source>Search scope and index management</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1801"/>
+        <source>Titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1802"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1803"/>
+        <source>Content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1809"/>
+        <source>Rebuild search index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1810"/>
+        <source>Clear disk cache...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Index disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Indexing...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Index unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Indexed pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache off: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1835"/>
+        <source>Clear search cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1836"/>
+        <source>Remove cached documentation indexes for all languages? The current in-memory index will remain available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1847"/>
+        <source>Could not remove %1 cache files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1848"/>
+        <source>Documentation disk cache cleared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1868"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1885"/>
+        <source>Clear recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1905"/>
+        <source>Documentation source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Combined</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1939"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1943"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4510"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4515"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4557"/>
+        <source>Documentation language. Automatic follows the SandMan interface language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1948"/>
+        <source>English fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1949"/>
+        <source>This page has no usable translation in the requested language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1967"/>
+        <source>Contents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1968"/>
+        <source>Jump to a heading on the current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1973"/>
+        <source>Show Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1978"/>
+        <source>Show Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1987"/>
+        <source>Collapse All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1988"/>
+        <source>Expand All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1995"/>
+        <source>Top of Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2014"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3694"/>
+        <source>No headings on this page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2017"/>
+        <source>Bookmarks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2022"/>
+        <source>Bookmarks and recently visited pages. Ctrl+D toggles the current bookmark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2027"/>
+        <source>Recently Visited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2028"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Remove Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2033"/>
+        <source>Follow Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2035"/>
+        <source>Preview settings, wizard guides and documentation links offline after a short pause. Press F1 for help.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2043"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3427"/>
+        <source>Open Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2044"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3435"/>
+        <source>Copy Online Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2060"/>
+        <source>Missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2061"/>
+        <source>Some images are unavailable offline. Click to open this article online.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2079"/>
+        <source>Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2091"/>
+        <source>Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2138"/>
+        <source>New tab (Ctrl+T). You can also double-click empty space on the tab bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2139"/>
+        <source>New tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2159"/>
+        <source>Ctrl+1 to Ctrl+8: select tab. Ctrl+9: last tab. Ctrl+W: close tab or return to Home on the last tab. Ctrl+Shift+T: reopen closed tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2243"/>
+        <source>Zoom (%1%):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2248"/>
+        <source>Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2254"/>
+        <source>In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2260"/>
+        <source>Reset</source>
+        <translation type="unfinished">Återställ</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2277"/>
+        <source>Find in page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2281"/>
+        <source>Find in current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2282"/>
+        <source>Enter or F3: next match. Shift+Enter or Shift+F3: previous match. Esc: close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2295"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2296"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2297"/>
+        <source>Close</source>
+        <translation type="unfinished">Stäng</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2312"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2345"/>
+        <source>Find in Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2318"/>
+        <source>Customize Navigation Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2319"/>
+        <source>Customize View Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2342"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2343"/>
+        <source>Documentation Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2347"/>
+        <source>Documentation Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2350"/>
+        <source>Zoom Controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2356"/>
+        <source>Comfortable Reading Width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2358"/>
+        <source>Center the article and limit its width on wide windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2365"/>
+        <source>Remember Reading Positions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2367"/>
+        <source>Resume up to 50 recent pages. Turning this off clears saved page positions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2378"/>
+        <source>Restore Tabs on Startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2381"/>
+        <source>Remember open documentation pages, searches and reading positions between sessions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2387"/>
+        <source>Load Offline Images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2390"/>
+        <source>Display images included in the offline documentation pack.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2399"/>
+        <source>Show Missing Image Placeholders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2407"/>
+        <source>Restore Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2492"/>
+        <source>Search: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <source>Remove Current Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark This Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Move Bookmark to Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Bookmark in Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2564"/>
+        <source>Bookmark Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2565"/>
+        <source>Select or type a folder name. Leave blank for the top level:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2593"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3460"/>
+        <source>This page is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2607"/>
+        <source>Clear Recent Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2752"/>
+        <source>No matches on this page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3148"/>
+        <source>New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3156"/>
+        <source>Duplicate Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3170"/>
+        <source>Close Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3171"/>
+        <source>Close Other Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3178"/>
+        <source>Close Tabs to the Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3185"/>
+        <source>Reopen Closed Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3189"/>
+        <source>Recently Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3203"/>
+        <source>Clear Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <source>Open Current Page Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3340"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3432"/>
+        <source>Copy Online URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3343"/>
+        <source>Copy Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3346"/>
+        <source>Copy Link to Current Section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3361"/>
+        <source>Markdown link copied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3426"/>
+        <source>Open in New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3431"/>
+        <source>Open in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Expand section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Collapse section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3678"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Setting metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3907"/>
+        <source>Section: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3914"/>
+        <source>Setting: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4034"/>
+        <source>Offline documentation is unavailable. Place a valid docs.7z next to SandMan.exe or in the configuration directory, then reopen Offline Documentation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Search results for “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4090"/>
+        <source>Browse the index or press Ctrl+K to search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4092"/>
+        <source>The documentation package is unavailable. Showing setting metadata.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4094"/>
+        <source>Select Combined or Documentation only to search pages.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4097"/>
+        <source>Enable background indexing in Documentation settings to search page content.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4098"/>
+        <source>Content results will appear when indexing finishes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4099"/>
+        <source>The content index is unavailable. Check the documentation packages or rebuild the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4105"/>
+        <source>Matching pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie Plus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4155"/>
+        <source>%1 is not available offline. Showing the SBIE message index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4272"/>
+        <source>Setting metadata is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Matching settings: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4388"/>
+        <source>No metadata is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4425"/>
+        <source>Related documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4427"/>
+        <source>No documentation is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4516"/>
+        <source>Search index ready in memory. Disk cache disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4536"/>
+        <source>Indexing documentation...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4540"/>
+        <source>Indexing documentation: %1 / %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4556"/>
+        <source>The search index is out of date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4562"/>
+        <source>Documentation indexing stopped. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4570"/>
+        <source>Search index ready in memory. Cache not saved. Hover over the language selector for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4571"/>
+        <source>Search index ready: %1 pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4716"/>
+        <source>Press F1 on the control for all related topics.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4763"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4764"/>
+        <source>Tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4765"/>
+        <source>Important</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4766"/>
+        <source>Warning</source>
+        <translation type="unfinished">Varning</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4767"/>
+        <source>Caution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4768"/>
+        <source>Danger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4959"/>
+        <source>Open in web browser: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4969"/>
+        <source>Go to footnote %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4971"/>
+        <source>Return to reference %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1604,63 +2591,75 @@ Du kan klicka på Avsluta för att stänga denna guide.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="61"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="52"/>
+        <source>Hide INI Tooltips While Following Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>On (default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="64"/>
         <source>Editor Settings</source>
         <translation>Redigerarinställningar</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="81"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="84"/>
         <source>Reset All to Defaults</source>
         <translation>Återställ alla till standard</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="82"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="85"/>
         <source>Reset all settings to their default values and remove custom config entries.</source>
         <translation>Återställ alla inställningar till deras standardvärden och ta bort anpassade konfigurationsentrèer.</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Setting</source>
         <translation>Inställning</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>State</source>
         <translation>Skick</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Unchecked</source>
         <translation>Okontrollerad</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Partial</source>
         <translation>Delvis</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Checked</source>
         <translation>Kontrollerad</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="215"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="222"/>
         <source>Reset</source>
         <translation>Återställ</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="216"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="200"/>
+        <source>Hide INI hover tooltips when Follow Documentation is enabled and the documentation window is visible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="223"/>
         <source>Reset this setting to default value</source>
         <translation>Återställ denna inställning till standardvärdet</translation>
-    </message>
-</context>
-<context>
-    <name>CExitDialog</name>
-    <message>
-        <location filename="../MiscHelpers/Common/ExitDialog.h" line="55"/>
-        <source>Yes (%1)</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1684,7 +2683,7 @@ Du kan klicka på Avsluta för att stänga denna guide.</translation>
 <context>
     <name>CFileBrowserWindow</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1598"/>
+        <location filename="Views/FileView.cpp" line="1610"/>
         <source>%1 - Files</source>
         <translation>%1 - Filer</translation>
     </message>
@@ -1712,27 +2711,27 @@ Du kan klicka på Avsluta för att stänga denna guide.</translation>
 <context>
     <name>CFileFilterProxyModel</name>
     <message>
-        <location filename="Views/FileView.cpp" line="224"/>
+        <location filename="Views/FileView.cpp" line="225"/>
         <source>%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="228"/>
+        <location filename="Views/FileView.cpp" line="229"/>
         <source>Deleted in this box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="231"/>
+        <location filename="Views/FileView.cpp" line="232"/>
         <source>%1 was deleted and made again by a program of this box: what it held before is hidden.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="233"/>
+        <location filename="Views/FileView.cpp" line="234"/>
         <source>Folder (replaces the one before)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="240"/>
+        <location filename="Views/FileView.cpp" line="241"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1740,129 +2739,129 @@ Du kan klicka på Avsluta för att stänga denna guide.</translation>
 <context>
     <name>CFileView</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1019"/>
-        <location filename="Views/FileView.cpp" line="1432"/>
+        <location filename="Views/FileView.cpp" line="1027"/>
+        <location filename="Views/FileView.cpp" line="1440"/>
         <source>Create Shortcut</source>
         <translation>Skapa genväg</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1042"/>
-        <location filename="Views/FileView.cpp" line="1429"/>
+        <location filename="Views/FileView.cpp" line="1050"/>
+        <location filename="Views/FileView.cpp" line="1437"/>
         <source>Pin to Box Run Menu</source>
         <translation>Fäst i lådkörningsmenyn</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1049"/>
-        <location filename="Views/FileView.cpp" line="1417"/>
+        <location filename="Views/FileView.cpp" line="1057"/>
+        <location filename="Views/FileView.cpp" line="1425"/>
         <source>Recover to Any Folder</source>
         <translation>Återställ till valfri mapp</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1051"/>
-        <location filename="Views/FileView.cpp" line="1416"/>
+        <location filename="Views/FileView.cpp" line="1059"/>
+        <location filename="Views/FileView.cpp" line="1424"/>
         <source>Recover to Same Folder</source>
         <translation>Återställ till samma mapp</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1055"/>
-        <location filename="Views/FileView.cpp" line="1422"/>
+        <location filename="Views/FileView.cpp" line="1063"/>
+        <location filename="Views/FileView.cpp" line="1430"/>
         <source>Run Recovery Checks</source>
         <translation>Kör återställandekontroller</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1187"/>
-        <location filename="Views/FileView.cpp" line="1462"/>
+        <location filename="Views/FileView.cpp" line="1195"/>
+        <location filename="Views/FileView.cpp" line="1470"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1275"/>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1283"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>Delete Failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1276"/>
+        <location filename="Views/FileView.cpp" line="1284"/>
         <source>The selected files could not be deleted.
 
 Error: 0x%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1305"/>
+        <location filename="Views/FileView.cpp" line="1313"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>Skapa genväg till sandlåda %1</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore (Take the Deletion Back)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore %1 Items (Take the Deletions Back)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1364"/>
+        <location filename="Views/FileView.cpp" line="1372"/>
         <source>Deleted before the snapshot was taken: a snapshot is not changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1366"/>
-        <location filename="Views/FileView.cpp" line="1435"/>
+        <location filename="Views/FileView.cpp" line="1374"/>
+        <location filename="Views/FileView.cpp" line="1443"/>
         <source>Copy Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1373"/>
+        <location filename="Views/FileView.cpp" line="1381"/>
         <source>A deletion cannot be taken back while programs of the box run. End them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1383"/>
+        <location filename="Views/FileView.cpp" line="1391"/>
         <source>These could not be restored:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1412"/>
+        <location filename="Views/FileView.cpp" line="1420"/>
         <source>Run in Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1413"/>
+        <location filename="Views/FileView.cpp" line="1421"/>
         <source>Open with the System&apos;s Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1414"/>
+        <location filename="Views/FileView.cpp" line="1422"/>
         <source>Show in File Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1436"/>
+        <location filename="Views/FileView.cpp" line="1444"/>
         <source>Move to Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1518"/>
+        <location filename="Views/FileView.cpp" line="1526"/>
         <source>Files of a box cannot be deleted from here while its programs run. End them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1522"/>
+        <location filename="Views/FileView.cpp" line="1530"/>
         <source>Move &quot;%1&quot; to the trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1523"/>
+        <location filename="Views/FileView.cpp" line="1531"/>
         <source>Move the %1 selected items to the trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>The selected files could not be deleted.
 
 %1</source>
@@ -1872,13 +2871,13 @@ Error: 0x%1</source>
 <context>
     <name>CFilesPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="771"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="867"/>
         <source>Sandbox location and behavior</source>
         <oldsource>Sandbox location and behavioure</oldsource>
         <translation>Sandlådeplats och beteende</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="772"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="868"/>
         <source>On this page the sandbox location and its behavior can be customized.
 You can use %USER% to save each users sandbox to an own folder.</source>
         <oldsource>On this page the sandbox location and its behaviorue can be customized.
@@ -1887,81 +2886,81 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en egen mapp.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="873"/>
         <source>Sandboxed Files</source>
         <translation>Sandlådade filer</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="800"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="899"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="808"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
         <source>Virtualization scheme</source>
         <translation>Virtualiseringsschema</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="812"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
         <source>Version 1</source>
         <translation>Version 1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="813"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="912"/>
         <source>Version 2</source>
         <translation>Version 2</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="819"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="919"/>
         <source>Separate user folders</source>
         <translation>Separata användarmappar</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="824"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="925"/>
         <source>Use volume serial numbers for drives</source>
         <translation>Använd volymserienummer för enheter</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="829"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="931"/>
         <source>Auto delete content when last process terminates</source>
         <translation>Autoradera innehåll när sista processen avslutar</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="836"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="939"/>
         <source>Enable Immediate Recovery of files from recovery locations</source>
         <translation>Aktivera Omedelbart återställande av filer från återställningsplatser</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="845"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="949"/>
         <source>Where the box&apos;s Wine prefix is kept, and whether what its programs write is deleted when they end.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="903"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1007"/>
         <source>A sandbox cannot be located at the root of a partition, please select a folder.</source>
         <translation>En sandlåda kan inte vara lokaliserad vid en partitions rot, vänligen välj en mapp.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1011"/>
         <source>A sandbox cannot be located on a network share, please select a local folder.</source>
         <translation>En sandlåda kan inte vara lokaliserad på en nätverksdelning, vänligen välj en lokal mapp.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="889"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1015"/>
         <source>The selected box location is not a valid path.</source>
         <oldsource>The sellected box location is not a valid path.</oldsource>
         <translation>Den valda lådplatsen är inte en giltig sökväg.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="894"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="916"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="998"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1020"/>
         <source>The selected box location exists and is not empty, it is recommended to pick a new or empty folder. Are you sure you want to use an existing folder?</source>
         <oldsource>The sellected box location exists and is not empty, it is recomended to pick a new or empty folder. Are you sure you want to use an existing folder?</oldsource>
         <translation>Den valda lådplatsen existerar och är inte tom, det rekommenderas att välja en ny eller tom mapp. Säkert att du vill använda en existerande mapp?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="921"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1025"/>
         <source>The selected box location is not placed on a currently available drive.</source>
         <oldsource>The selected box location not placed on a currently available drive.</oldsource>
         <translation>Den valda lådplatsen är inte placerad på en nuvarande tillgänglig enhet.</translation>
@@ -1970,30 +2969,23 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CFinder</name>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="52"/>
-        <source>Clear search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="127"/>
         <source>Expand all</source>
-        <translation>Expandera alla</translation>
+        <translation type="vanished">Expandera alla</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="133"/>
         <source>Collapse all</source>
-        <translation>Dra samman alla</translation>
+        <translation type="vanished">Dra samman alla</translation>
     </message>
 </context>
 <context>
     <name>CFinishPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="880"/>
+        <location filename="Wizards/SetupWizard.cpp" line="945"/>
         <source>Complete your configuration</source>
         <translation>Färdigställ din konfiguration</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="890"/>
+        <location filename="Wizards/SetupWizard.cpp" line="955"/>
         <source>Almost complete, click Finish to apply all selected options and conclude the wizard.</source>
         <translation>Nästan färdigt, klicka på Avsluta för att tillämpa alla valda alternativ och färdigställ guiden.</translation>
     </message>
@@ -2005,24 +2997,24 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CFinishTemplatePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1025"/>
         <source>Create Web Browser Template</source>
         <translation>Skapa webbläsarmall</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="952"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1036"/>
         <source>Almost complete, click Finish to create a new  Web Browser Template and conclude the wizard.</source>
         <translation>Nästan avklarat, klicka på Avsluta för att skapa en ny webbläsarmall och färdigställ guiden.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="970"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1054"/>
         <source>Browser name: %1
 </source>
         <translation>Webbläsarnamn: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="974"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1058"/>
         <source>Browser Type: Gecko (Mozilla Firefox)
 </source>
         <oldsource>Browser Type: Gecko (Mozilla firefox)
@@ -2031,28 +3023,28 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="975"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1059"/>
         <source>Browser Type: Chromium (Google Chrome)
 </source>
         <translation>Webbläsartyp: Chromium (Google Chrome)
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="977"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1061"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="978"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1062"/>
         <source>Browser executable path: %1
 </source>
         <translation>Webbläsarverkställarens sökväg: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="988"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1072"/>
         <source>Browser profile path: %1
 </source>
         <translation>Webbläsarprofilens sökväg: %1
@@ -2062,9 +3054,9 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CGetFileJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="266"/>
-        <location filename="OnlineUpdater.cpp" line="285"/>
-        <location filename="OnlineUpdater.cpp" line="320"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="306"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="325"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="359"/>
         <source>Failed to download file from: %1</source>
         <translation>Lyckades inte nerladda fil från: %1</translation>
     </message>
@@ -2072,7 +3064,7 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CGetUpdatesJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="178"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="250"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -2080,174 +3072,63 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CGroupPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="367"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="375"/>
         <source>Select issue from group</source>
         <translation>Välj problem från grupp</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="376"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="384"/>
         <source>Please specify the exact issue:</source>
         <translation>Vänligen specificera det exakta problemet:</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="429"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="437"/>
         <source>Another issue</source>
         <translation>Ett annat problem</translation>
     </message>
 </context>
 <context>
-    <name>CHttpServer</name>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="25"/>
-        <source>empty endpoint name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="37"/>
-        <source>&apos;%1&apos; looks like a bracketed IPv6 endpoint but is not one</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="66"/>
-        <source>&apos;%1&apos; is not a valid port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="73"/>
-        <source>&apos;%1&apos; is not a valid IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="92"/>
-        <source>empty local socket name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="100"/>
-        <source>local socket name is too long (%1 characters, 247 max)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="105"/>
-        <source>local socket name must not contain a path separator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="110"/>
-        <source>&apos;%1&apos; is not a usable local socket name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="117"/>
-        <source>local socket name must not contain control characters</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="135"/>
-        <source>Failed to listen on %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="143"/>
-        <source>Invalid local socket name &apos;%1&apos;: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="150"/>
-        <source>Invalid endpoint &apos;%1&apos;: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="213"/>
-        <source>Failed to listen on local socket %1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="342"/>
-        <source>received new request, before the previous response was completely sent</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>CHttpSocket</name>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="78"/>
-        <source>received invalid HTTP request</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="99"/>
-        <source>received unsupported HTTP request %1 from %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="127"/>
-        <source>received invalid POST request %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="146"/>
-        <source>received POST/PUT request without Content-Length !!!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="176"/>
-        <source>received GET request with attached data ?!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="292"/>
-        <source>received a POST payload before any part header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="429"/>
-        <source>Error While Sending response</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>CIniHighlighter</name>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1123"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1103"/>
         <source>Validate (Failed)</source>
         <translation>Validera (Misslyckades)</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1496"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1485"/>
         <source>Added in version</source>
         <translation>Adderad i version</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1497"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2842"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1486"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2758"/>
         <source>Removed in version</source>
         <translation>Borttagen i version</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1498"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1487"/>
         <source>Re-added in version</source>
         <translation>Återadderad i version</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1499"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2841"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1488"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2757"/>
         <source>Renamed in version</source>
         <translation>Namnbytt i version</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1500"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2843"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1489"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2759"/>
         <source>Superseded by</source>
         <translation>Ersatt av</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2654"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2567"/>
         <source>Line %1: Semicolons (;) are not supported as comment markers. Use # instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2883"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2799"/>
         <source>Attention</source>
         <translation>Uppmärksamhet</translation>
     </message>
@@ -2276,7 +3157,7 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
         <translation type="obsolete">Mall</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2132"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2039"/>
         <source>Category</source>
         <translation>Kategori</translation>
     </message>
@@ -2285,24 +3166,24 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
         <translation type="obsolete">Global</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2133"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2040"/>
         <source>Context</source>
         <translation>Kontext</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2134"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2041"/>
         <source>Requirements</source>
         <translation>Krav</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2344"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2868"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2251"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2784"/>
         <source>Syntax</source>
         <translation>Syntax</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2345"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2863"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2252"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2779"/>
         <source>Description</source>
         <translation>Beskrivning</translation>
     </message>
@@ -2310,52 +3191,52 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CIntroPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="188"/>
+        <location filename="Wizards/SetupWizard.cpp" line="234"/>
         <source>Introduction</source>
         <translation>Introduktion</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="200"/>
+        <location filename="Wizards/SetupWizard.cpp" line="246"/>
         <source>Welcome to &lt;b&gt;Wineboxie&lt;/b&gt;, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="205"/>
+        <location filename="Wizards/SetupWizard.cpp" line="251"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. A plain prefix - an &lt;b&gt;open box&lt;/b&gt; - only keeps programs apart from each other.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="210"/>
+        <location filename="Wizards/SetupWizard.cpp" line="256"/>
         <source>For programs you trust less, Wineboxie offers &lt;b&gt;box types with isolation&lt;/b&gt;: no changes to your files, an empty home folder, no network or only what firewall rules allow.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="215"/>
+        <location filename="Wizards/SetupWizard.cpp" line="261"/>
         <source>You can start this wizard again from Winebox → Maintenance.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="220"/>
+        <location filename="Wizards/SetupWizard.cpp" line="266"/>
         <source>Welcome to the Setup Wizard. This wizard will help you to configure your copy of &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. You can start this wizard at any time from the Sandbox-&gt;Maintenance menu if you do not wish to complete it now.</source>
         <translation>Välkommen till installationsguiden. Denna guide hjälper dig att konfigurera din kopia av &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. Du kan starta denna guide närsomhelst från menyn Sandlåda-&gt;Underhåll, om du inte vill fullfölja den nu.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="229"/>
+        <location filename="Wizards/SetupWizard.cpp" line="275"/>
         <source>Select how you would like to use Sandboxie-Plus</source>
         <translation>Välj hur du skulle vilja använda Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="232"/>
+        <location filename="Wizards/SetupWizard.cpp" line="278"/>
         <source>&amp;Personally, for private non-commercial use</source>
         <translation>&amp;Personligen, för privat icke-kommersiell användning</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="237"/>
+        <location filename="Wizards/SetupWizard.cpp" line="284"/>
         <source>&amp;Commercially, for business or enterprise use</source>
         <translation>&amp;Kommersiellt, för företags- eller näringslivsanvändande</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="242"/>
+        <location filename="Wizards/SetupWizard.cpp" line="290"/>
         <source>Note: this option is persistent</source>
         <translation>Notera: detta alternativ är bestående</translation>
     </message>
@@ -2367,93 +3248,93 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CIsolationPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="937"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1041"/>
         <source>Sandbox Isolation options</source>
         <translation>Sandlådeisoleringsalternativ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="938"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1042"/>
         <source>On this page sandbox isolation options can be configured.</source>
         <translation>På denna sida kan sandlådeisoleringsalterntiv konfigureras.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="943"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1047"/>
         <source>Network Access</source>
         <translation>Nätverkstillgång</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="952"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1056"/>
         <source>Allow network/internet access</source>
         <translation>Tillåt nätverks-/internettillgång</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1058"/>
         <source>Block network/internet access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="956"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1060"/>
         <source>Block network/internet by denying access to Network devices</source>
         <translation>Blockera nätverk/internet via nekande av tillgång till Nätverksenheter</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="958"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1062"/>
         <source>Block network/internet using Windows Filtering Platform</source>
         <translation>Blockera nätverk/internet som använder Windows Filtering Platform</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="965"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1075"/>
         <source>Allow access to network files and folders</source>
         <translation>Tillåt tillgång till nätverksfiler och -mappar</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="966"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1076"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1107"/>
         <source>This option is not recommended for Hardened boxes</source>
         <translation>Detta alternativ rekommenderas inte för härdade lådor</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="971"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1082"/>
         <source>Prompt user whether to allow an exemption from the blockade</source>
         <translation>Meddela användaren för att tillåta ett undantag från blockeringen</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="977"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1089"/>
         <source>Admin Options</source>
         <translation>Adminalternativ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="981"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1093"/>
         <source>Drop rights from Administrators and Power Users groups</source>
         <translation>Skippa rättigheter från Administratörs- och Power Users grupper</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="987"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1100"/>
         <source>Make applications think they are running elevated</source>
         <translation>Få applikationer att tro att de körs upphöjda</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="992"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1106"/>
         <source>Allow MSIServer to run with a sandboxed system token</source>
         <translation>Tillåt MSIServer att köra med ett sandlådat systemtecken</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="999"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1114"/>
         <source>Box Options</source>
         <translation>Lådalternativ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1003"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Använd en Sandboxie-inloggning istället för ett anonymt tecken</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1004"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1119"/>
         <source>Using a custom Sandboxie Token allows to isolate individual sandboxes from each other better, and it shows in the user column of task managers the name of the box a process belongs to. Some 3rd party security solutions may however have problems with custom tokens.</source>
         <translation>Använda ett anpassat Sandboxie-tecken tillåter att bättre isolera individuella sandlådor från varandra, och det visar i användarkolumnen hos aktivitetshanterare namnet på lådan en process tillhör. Vissa 3:dje parts säkerhetslösningar kan dock ha problem med anpassade tecken.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1014"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1130"/>
         <source>Rules for single addresses, ports and host names are in the box&apos;s options, under Network Options, once it is created.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2461,58 +3342,44 @@ Du kan använda %ANVÄNDARE% för att spara varje användares sandlåda till en 
 <context>
     <name>CItemChooser</name>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="7"/>
         <source>Item Chooser</source>
-        <translation>Postväljare</translation>
+        <translation type="vanished">Postväljare</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="12"/>
         <source>Select items that will be used.</source>
-        <translation>Välj poster som kommer att användas.</translation>
+        <translation type="vanished">Välj poster som kommer att användas.</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="29"/>
         <source>Add &gt;</source>
-        <translation>Addera &gt;</translation>
+        <translation type="vanished">Addera &gt;</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="33"/>
         <source>&lt; Remove</source>
-        <translation>&lt; Ta bort</translation>
+        <translation type="vanished">&lt; Ta bort</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="47"/>
         <source>Move Up</source>
-        <translation>Flytta upp</translation>
+        <translation type="vanished">Flytta upp</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="51"/>
         <source>Move Down</source>
-        <translation>Flytta ner</translation>
-    </message>
-</context>
-<context>
-    <name>CKbpsEdit</name>
-    <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.h" line="49"/>
-        <source>Unlimited</source>
-        <translation type="unfinished"></translation>
+        <translation type="vanished">Flytta ner</translation>
     </message>
 </context>
 <context>
     <name>CListPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="490"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="498"/>
         <source>Select issue from full list</source>
         <translation>Välj problem från den fulla listan</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="504"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="512"/>
         <source>Search filter</source>
         <translation>Sökfilter</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="562"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="570"/>
         <source>None of the above</source>
         <translation>Inget av ovanstående</translation>
     </message>
@@ -2835,158 +3702,158 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
 <context>
     <name>CMcpServer</name>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="94"/>
+        <location filename="Mcp/McpServer.cpp" line="93"/>
         <source>released a session whose client exited, discarding its test copies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="98"/>
+        <location filename="Mcp/McpServer.cpp" line="97"/>
         <source>the agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="100"/>
+        <location filename="Mcp/McpServer.cpp" line="99"/>
         <source>disconnected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="103"/>
+        <location filename="Mcp/McpServer.cpp" line="102"/>
         <source>%1 exited; its test copies were discarded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="104"/>
+        <location filename="Mcp/McpServer.cpp" line="103"/>
         <source>%1 exited</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="142"/>
+        <location filename="Mcp/McpServer.cpp" line="141"/>
         <source>refusing to listen on &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="153"/>
+        <location filename="Mcp/McpServer.cpp" line="152"/>
         <source>MCP server could not listen on &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="163"/>
+        <location filename="Mcp/McpServer.cpp" line="161"/>
         <source>documentation pack mounted: %1 pages from %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="166"/>
+        <location filename="Mcp/McpServer.cpp" line="164"/>
         <source>no documentation pack found - docs lookups will be unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="180"/>
+        <location filename="Mcp/McpServer.cpp" line="177"/>
         <source>knowledge base: %1 entries from %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="183"/>
+        <location filename="Mcp/McpServer.cpp" line="180"/>
         <source>no troubleshooting knowledge base found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="192"/>
+        <location filename="Mcp/McpServer.cpp" line="189"/>
         <source>audit log: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="203"/>
+        <location filename="Mcp/McpServer.cpp" line="200"/>
         <source>MCP server listening on &apos;%1%2&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="272"/>
+        <location filename="Mcp/McpServer.cpp" line="265"/>
         <source>the connecting process could not be identified</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="301"/>
+        <location filename="Mcp/McpServer.cpp" line="294"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="285"/>
-        <location filename="Mcp/McpServer.cpp" line="306"/>
+        <location filename="Mcp/McpServer.cpp" line="278"/>
+        <location filename="Mcp/McpServer.cpp" line="299"/>
         <source>box membership of process %1 could not be established</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="289"/>
+        <location filename="Mcp/McpServer.cpp" line="282"/>
         <source>process %1 runs isolated from this system, as the programs of a box do</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="315"/>
+        <location filename="Mcp/McpServer.cpp" line="308"/>
         <source>refused an MCP connection: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="317"/>
+        <location filename="Mcp/McpServer.cpp" line="310"/>
         <source>Refused: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="325"/>
+        <location filename="Mcp/McpServer.cpp" line="318"/>
         <source>refused an MCP connection from origin &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="326"/>
+        <location filename="Mcp/McpServer.cpp" line="319"/>
         <source>Origin not allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="333"/>
+        <location filename="Mcp/McpServer.cpp" line="326"/>
         <source>The MCP endpoint accepts POST only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="362"/>
+        <location filename="Mcp/McpServer.cpp" line="355"/>
         <source>rejected an MCP message: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="432"/>
+        <location filename="Mcp/McpServer.cpp" line="425"/>
         <source>authorised without a code, because asking for one is turned off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="466"/>
+        <location filename="Mcp/McpServer.cpp" line="459"/>
         <source>asked for %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="485"/>
+        <location filename="Mcp/McpServer.cpp" line="478"/>
         <source>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="487"/>
+        <location filename="Mcp/McpServer.cpp" line="480"/>
         <source>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="510"/>
+        <location filename="Mcp/McpServer.cpp" line="503"/>
         <source>Method not found: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="548"/>
+        <location filename="Mcp/McpServer.cpp" line="541"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="556"/>
+        <location filename="Mcp/McpServer.cpp" line="549"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="565"/>
+        <location filename="Mcp/McpServer.cpp" line="558"/>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
 You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
@@ -3035,67 +3902,67 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="813"/>
+        <location filename="Mcp/McpServer.cpp" line="806"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="832"/>
+        <location filename="Mcp/McpServer.cpp" line="825"/>
         <source>Unknown tool: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="842"/>
+        <location filename="Mcp/McpServer.cpp" line="835"/>
         <source>This connection is already authorised.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="850"/>
+        <location filename="Mcp/McpServer.cpp" line="843"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="860"/>
+        <location filename="Mcp/McpServer.cpp" line="853"/>
         <source>an agent was authorised: %1 (process %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="861"/>
+        <location filename="Mcp/McpServer.cpp" line="854"/>
         <source>unidentified client</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="868"/>
+        <location filename="Mcp/McpServer.cpp" line="861"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="873"/>
+        <location filename="Mcp/McpServer.cpp" line="866"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="877"/>
+        <location filename="Mcp/McpServer.cpp" line="870"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="881"/>
+        <location filename="Mcp/McpServer.cpp" line="874"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="886"/>
+        <location filename="Mcp/McpServer.cpp" line="879"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="931"/>
+        <location filename="Mcp/McpServer.cpp" line="924"/>
         <source>the user allowed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="932"/>
+        <location filename="Mcp/McpServer.cpp" line="925"/>
         <source>the user refused: %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3540,41 +4407,46 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
 <context>
     <name>CNewBoxWizard</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="47"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="30"/>
+        <source>Shared Templates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="56"/>
         <source>New Box Wizard</source>
         <translation>Ny låda guide</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="90"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="174"/>
         <source>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently inaccessible. Corruption can occur as a result of a BSOD, a storage hardware failure, or a malicious application overwriting random files. This feature is provided under a strict &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</source>
         <oldsource>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently innaccessible. Corruption can occur as a result of a BSOD, a storage hadrware failure, or a maliciouse application overwriting random files. This feature is provided under a strickt &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</oldsource>
         <translation>Detta sandlådeinnehåll kommer att placeras i en krypterad containerfil, vänligen notera att varje korruption av containerns header kommer att göra allt dess innehåll permanent otillgängligt. Korruption kan uppstå som ett resultat av en BSOD, lagringshårdvarufel, eller en skadlig applikations överskrivande av filer slumpmässigt. Denna egenskap tillhandahålls under strikt &lt;b&gt;Ingen BACKUP Ingen NÅD&lt;b&gt; policy, DU som användare är ansvarig för de data du för in i en krypterad låda. &lt;br /&gt;&lt;br /&gt;OM DU GODTAR ATT TA FULLT ANSVAR FÖR DINA DATA - TRYCK [JA], ANNARS - TRYCK [NEJ].</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="119"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="203"/>
         <source>The new box &apos;%1&apos; could not be found after creation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="220"/>
         <source>Add your settings after this line.</source>
         <translation>Addera dina inställningar efter denna rad.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="138"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="139"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="222"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="223"/>
         <source>Shared Template</source>
         <translation>Delad mall</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="354"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="438"/>
         <source>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you experience any unexpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure group.</source>
         <oldsource>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you expirience any unecpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure groupe.</oldsource>
         <translation>Den nya sandlådan har skapats användandes det nya &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;virtualiseringsschemat Version 2&lt;/a&gt;, om du erfar några oväntade problem med denna låda, vänligen byt till virtualiseringsschemat Version 1 och rapportera problemet. Alternativet att ändra denna förinställning kan hittas i Filalternativ &gt; Lådstruktur.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="96"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="357"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="180"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="441"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Visa inte detta meddelande igen.</translation>
     </message>
@@ -3616,62 +4488,58 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
 <context>
     <name>COnlineUpdater</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="505"/>
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
-        <translation>Ditt Sandboxie-Plus supportercertifikat är utgånget, hursom så är det fortfarande giltigt för nuvarande bygge som du använder, när du uppdaterar till ett nyare bygge kommer exklusiva supporteregenskaper att inaktiveras.
+        <translation type="vanished">Ditt Sandboxie-Plus supportercertifikat är utgånget, hursom så är det fortfarande giltigt för nuvarande bygge som du använder, när du uppdaterar till ett nyare bygge kommer exklusiva supporteregenskaper att inaktiveras.
 
 Vill du fortfarande uppdatera?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="537"/>
         <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
-        <translation>Vill du kontrollera om det finns en ny version av Sandboxie-Plus?</translation>
+        <translation type="vanished">Vill du kontrollera om det finns en ny version av Sandboxie-Plus?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="538"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Visa inte detta meddelande igen.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="565"/>
         <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
-        <translation>För att säkerställa optimal kompatibilitet med dina program, behöver Sandboxie uppdatera sina kompatibilitetsmallar. Vill du fortsätta?</translation>
+        <translation type="vanished">För att säkerställa optimal kompatibilitet med dina program, behöver Sandboxie uppdatera sina kompatibilitetsmallar. Vill du fortsätta?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="566"/>
         <source>Enable auto template updates</source>
-        <translation>Aktivera automatiska malluppdateringar</translation>
+        <translation type="vanished">Aktivera automatiska malluppdateringar</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="615"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
         <source>Checking for updates...</source>
         <translation>Söker efter uppdateringar...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="622"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
         <source>server not reachable</source>
         <translation>onåbar server</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="623"/>
-        <location filename="OnlineUpdater.cpp" line="625"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="639"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>Lyckades inte söka uppdateringar, fel: %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="650"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
         <source>Update Check completed, no new updates</source>
         <translation>Uppdateringskontroll avklarad, inga nya uppdateringar</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="795"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vill du nerladda installeraren?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="799"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vill du nerladda uppdateringarna?&lt;/p&gt;</translation>
     </message>
@@ -3680,79 +4548,134 @@ Vill du fortfarande uppdatera?</translation>
         <translation type="vanished">&lt;p&gt;Vill du gå till&lt;a href=&quot;%1&quot;&gt;uppdateringssidan&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="812"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>Visa inte denna uppdatering något mer.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="944"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
         <source>Downloading updates...</source>
         <translation>Nerladdar uppdateringar...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="970"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
         <source>invalid parameter</source>
         <translation>ogiltig parameter</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="971"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
         <source>failed to download updated information</source>
         <oldsource>failed to download update informations</oldsource>
         <translation>lyckades inte nerladda uppdaterad information</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="972"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>failed to load updated json file</source>
         <oldsource>failed to load update json file</oldsource>
         <translation>lyckades inte ladda uppdaterad json-fil</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="973"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download a particular file</source>
         <translation>lyckades inte nerladda en särskild fil</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="974"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to scan existing installation</source>
         <translation>lyckades inte skanna existerande installation</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="975"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>updated signature is invalid !!!</source>
         <oldsource>update signature is invalid !!!</oldsource>
         <translation>uppdateringssignatur är ogiltig!!!</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="976"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>downloaded file is corrupted</source>
         <translation>nerladdad fil är korrupt</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="977"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>internal error</source>
         <translation>internt fel</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="978"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>unknown error</source>
         <translation>okänt fel</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1003"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>Lyckades inte nerladda uppdateringar från servern, fel %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1027"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
+
+The new installer is here:
+%2
+
+Run it as root, for example:
+sudo sh &quot;%2&quot; -- --silent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <source>Failed to start the installer: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <source>the setup ended unexpectedly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <source>administrator rights were not granted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <source>the installer&apos;s signature is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <source>the installer file could not be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <source>the installer failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <source>error %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <source>The update was not installed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <source>Installing the update...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Uppdateringar för Sandboxie-Plus har nerladdats.&lt;/p&gt;&lt;p&gt;Vill du tillämpa dessa uppdateringar? Om några program körs sandlådade, kommer de att avslutas.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;Uppdateringar för Sandboxie-Plus har nerladdats.&lt;/p&gt;&lt;p&gt;Vill du tillämpa dessa uppdateringar? Om några program körs sandlådade, kommer de att avslutas.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Failed to download file from: %1</source>
         <translation type="vanished">Misslyckades att nedladda fil från: %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1144"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
         <source>Downloading installer...</source>
         <translation>Nerladdar installeraren...</translation>
     </message>
@@ -3761,22 +4684,20 @@ Vill du fortfarande uppdatera?</translation>
         <translation type="vanished">Misslyckades att nerladda installeraren från: %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1191"/>
         <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;En ny Sandboxie-Plus installerare har nerladdats till följande plats:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Vill du påbörja installationen? Om några program körs sandlådade, kommer de att avslutas.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;En ny Sandboxie-Plus installerare har nerladdats till följande plats:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Vill du påbörja installationen? Om några program körs sandlådade, kommer de att avslutas.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1253"/>
         <source>There is a new Templates.ini available, do you want to download it?</source>
-        <translation>Det finns en ny Mallar.ini tillgänglig, vill du nedladda den?</translation>
+        <translation type="vanished">Det finns en ny Mallar.ini tillgänglig, vill du nedladda den?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1307"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vill du gå till &lt;a href=&quot;%1&quot;&gt;infosidan&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1327"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>Visa inte detta besked i framtiden.</translation>
     </message>
@@ -3785,16 +4706,15 @@ Vill du fortfarande uppdatera?</translation>
         <translation type="vanished">&lt;p&gt;Det finns en ny version av Sandboxie-Plus tillgänglig.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Ny version:&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="781"/>
         <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Det finns en ny version av Sandboxie-Plus tillgänglig.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Ny version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;Det finns en ny version av Sandboxie-Plus tillgänglig.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Ny version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;Do you want to download the latest version?&lt;/p&gt;</source>
         <translation type="vanished">&lt;p&gt;Vill du ladda ner den senaste versionen?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="803"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vill du gå till &lt;a href=&quot;%1&quot;&gt;nerladdningssidan&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
@@ -3803,11 +4723,10 @@ Vill du fortfarande uppdatera?</translation>
         <translation type="vanished">Visa inte detta meddelande något mer.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="654"/>
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
-        <translation>Inga nya uppdateringar funna, din Sandboxie-Plus är den senaste
+        <translation type="vanished">Inga nya uppdateringar funna, din Sandboxie-Plus är den senaste
 
 Notera: Uppdateringskontrollen är ofta bakom senaste GitHub-utgivningen för att säkerställa att endast testade uppdateringar erbjuds.</translation>
     </message>
@@ -3839,117 +4758,127 @@ Notera: Uppdateringskontrollen är ofta bakom senaste GitHub-utgivningen för at
 <context>
     <name>COptionsWindow</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="191"/>
+        <location filename="Windows/OptionsWindow.cpp" line="194"/>
         <source>Sandboxie Plus - &apos;%1&apos; Options</source>
         <oldsource>Sandboxie-Plus - &apos;%1&apos; Options</oldsource>
         <translation>Sandboxie-Plus - &apos;%1&apos; Alternativ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="298"/>
+        <location filename="Windows/OptionsWindow.cpp" line="302"/>
         <source>File Options</source>
         <translation>Filalternativ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="320"/>
+        <location filename="Windows/OptionsWindow.cpp" line="324"/>
         <source>Grouping</source>
         <translation>Grupperar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="536"/>
-        <location filename="Windows/OptionsWindow.cpp" line="542"/>
-        <location filename="Windows/OptionsWindow.cpp" line="557"/>
-        <location filename="Windows/OptionsAccess.cpp" line="26"/>
+        <location filename="Windows/OptionsWindow.cpp" line="541"/>
+        <location filename="Windows/OptionsWindow.cpp" line="547"/>
+        <location filename="Windows/OptionsWindow.cpp" line="562"/>
+        <location filename="Windows/OptionsAccess.cpp" line="38"/>
         <source>Browse for File</source>
         <translation>Bläddra efter fil</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="616"/>
+        <location filename="Windows/OptionsWindow.cpp" line="621"/>
         <source>Add %1 Template</source>
         <translation>Addera %1 mall</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="747"/>
+        <location filename="Windows/OptionsWindow.cpp" line="758"/>
         <source>Search for options</source>
         <oldsource>Search for Options</oldsource>
         <translation>Sök efter alternativ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1072"/>
+        <location filename="Windows/OptionsWindow.cpp" line="896"/>
+        <source>Open Documentation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1448"/>
         <source>Box: %1</source>
         <translation>Låda: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1073"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
         <source>Template: %1</source>
         <translation>Mall: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1074"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1450"/>
         <source>Global: %1</source>
         <translation>Global: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1075"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
         <source>Default: %1</source>
         <translation>Standard: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1333"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1709"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>Denna sandlåda har blivit raderad därför kan konfigurationen inte sparas.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1398"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1787"/>
         <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
 
 End the programs of the box now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1399"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1788"/>
         <source>End Them Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1789"/>
         <source>Later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1439"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1829"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>Vissa ändringar har inte sparats ännu, vill du verkligen stänga detta alternativsfönster?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1477"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1495"/>
-        <location filename="Windows/OptionsAccess.cpp" line="432"/>
-        <location filename="Windows/OptionsAccess.cpp" line="666"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1241"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1343"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1867"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1885"/>
+        <location filename="Windows/OptionsAccess.cpp" line="444"/>
+        <location filename="Windows/OptionsAccess.cpp" line="678"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1243"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1348"/>
         <location filename="Windows/OptionsNetwork.cpp" line="400"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="688"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="794"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="695"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="801"/>
         <source>Group: %1</source>
         <translation>Grupp: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1488"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1878"/>
         <source>Enter program:</source>
         <translation>För in program:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1942"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2257"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="2358"/>
         <source>Autocomplete Consent Required</source>
         <translation>Autoavslutningsmedgivande krävs</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1944"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2360"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Autoavslutningsegenskapen kräver ditt medgivande för att fortsätta.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1946"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2362"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -3962,32 +4891,32 @@ Välj autoavslutningsläge:
 %1 Medans skrivande: Autoavslutningsförslag medans skrivande.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1954"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2370"/>
         <source>Manual</source>
         <translation>Manuellt</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1955"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2371"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Utlöser autoavslutningsförslag med %1.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1957"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2373"/>
         <source>While Typing</source>
         <translation>Medans skrivande</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1958"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2374"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Utlöser autoavslutningsförslag medans skrivande.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1960"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2376"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1961"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2377"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Håll autoavslutningsförslag inaktiverat.</translation>
     </message>
@@ -4000,235 +4929,235 @@ Do you wish to enable autocomplete?</source>
 Vill du aktivera autoavsluta?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="27"/>
+        <location filename="Windows/OptionsAccess.cpp" line="39"/>
         <source>Browse for Folder</source>
         <translation>Bläddra efter mapp</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="326"/>
+        <location filename="Windows/OptionsAccess.cpp" line="338"/>
         <source>Normal</source>
         <translation>Vanlig</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="327"/>
+        <location filename="Windows/OptionsAccess.cpp" line="339"/>
         <source>Open</source>
         <translation>Öppen</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="328"/>
+        <location filename="Windows/OptionsAccess.cpp" line="340"/>
         <source>Open for All</source>
         <translation>Öppen för alla</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="329"/>
+        <location filename="Windows/OptionsAccess.cpp" line="341"/>
         <source>No Rename</source>
         <translation>Inget namnbyte</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="330"/>
+        <location filename="Windows/OptionsAccess.cpp" line="342"/>
         <source>Closed</source>
         <translation>Stängd</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="331"/>
+        <location filename="Windows/OptionsAccess.cpp" line="343"/>
         <source>Closed RT</source>
         <translation>Stängd RT</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="332"/>
+        <location filename="Windows/OptionsAccess.cpp" line="344"/>
         <source>Open RT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="333"/>
+        <location filename="Windows/OptionsAccess.cpp" line="345"/>
         <source>Read Only</source>
         <translation>Skrivskyddad</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only (Write Only)</source>
         <translation>Låda endast (Lässkyddad)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="335"/>
+        <location filename="Windows/OptionsAccess.cpp" line="347"/>
         <source>Ignore UIPI</source>
         <translation>Ignorera UIPI</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="337"/>
-        <location filename="Windows/OptionsAccess.cpp" line="355"/>
-        <location filename="Windows/OptionsAccess.cpp" line="368"/>
+        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="367"/>
+        <location filename="Windows/OptionsAccess.cpp" line="380"/>
         <source>Unknown</source>
         <translation>Okänd</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="344"/>
+        <location filename="Windows/OptionsAccess.cpp" line="356"/>
         <source>Regular Sandboxie behavior - allow read and also copy on write.</source>
         <translation>Vanligt Sandboxie beteende - tillåt läs och även kopiera vid skrivande.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="345"/>
+        <location filename="Windows/OptionsAccess.cpp" line="357"/>
         <source>Allow write-access outside the sandbox.</source>
         <translation>Tillåt skrivtillgång utanför sandlådan.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="346"/>
+        <location filename="Windows/OptionsAccess.cpp" line="358"/>
         <source>Allow write-access outside the sandbox, also for applications installed inside the sandbox.</source>
         <translation>Tillåt skrivtillgång utanför sandlådan, även för applikationer installerade inuti sandlådan.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="347"/>
+        <location filename="Windows/OptionsAccess.cpp" line="359"/>
         <source>Don&apos;t rename window classes.</source>
         <translation>Nämnändra inte fönsterklasser.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="348"/>
+        <location filename="Windows/OptionsAccess.cpp" line="360"/>
         <source>Deny access to host location and prevent creation of sandboxed copies.</source>
         <translation>Neka tillgång till värdplats och förhindra skapande av sandlådade kopior.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="361"/>
         <source>Block access to WinRT class.</source>
         <translation>Blockera tillgång till WinRT-class.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="350"/>
+        <location filename="Windows/OptionsAccess.cpp" line="362"/>
         <source>Allow access to a WinRT class through an unsandboxed host process.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="351"/>
+        <location filename="Windows/OptionsAccess.cpp" line="363"/>
         <source>Allow read-only access only.</source>
         <translation>Tillåt endast skrivskyddad tillgång.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="352"/>
+        <location filename="Windows/OptionsAccess.cpp" line="364"/>
         <source>Hide host files, folders or registry keys from sandboxed processes.</source>
         <translation>Dölj värdfiler, mappar eller registernycklar från sandlådade processer.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="353"/>
+        <location filename="Windows/OptionsAccess.cpp" line="365"/>
         <source>Ignore UIPI restrictions for processes.</source>
         <translation>Ignorera UIPI-restriktioner för processer.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="362"/>
+        <location filename="Windows/OptionsAccess.cpp" line="374"/>
         <source>File/Folder</source>
         <translation>Fil/Mapp</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="363"/>
+        <location filename="Windows/OptionsAccess.cpp" line="375"/>
         <source>Registry</source>
         <translation>Registret</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="364"/>
+        <location filename="Windows/OptionsAccess.cpp" line="376"/>
         <source>IPC Path</source>
         <translation>IPC-sökväg</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="365"/>
+        <location filename="Windows/OptionsAccess.cpp" line="377"/>
         <source>Wnd Class</source>
         <translation>Wnd Class</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="366"/>
+        <location filename="Windows/OptionsAccess.cpp" line="378"/>
         <source>COM Object</source>
         <translation>COM-objekt</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>Select File</source>
         <translation>Välj fil</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>All Files (*.*)</source>
         <translation>Alla filer (*.*)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="386"/>
-        <location filename="Windows/OptionsForce.cpp" line="311"/>
-        <location filename="Windows/OptionsForce.cpp" line="322"/>
+        <location filename="Windows/OptionsAccess.cpp" line="398"/>
+        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="346"/>
         <location filename="Windows/OptionsRecovery.cpp" line="130"/>
         <location filename="Windows/OptionsRecovery.cpp" line="144"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1479"/>
-        <location filename="Windows/OptionsAccess.cpp" line="427"/>
-        <location filename="Windows/OptionsAccess.cpp" line="662"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1081"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1156"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1236"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1339"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="683"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="790"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="912"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1118"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1869"/>
+        <location filename="Windows/OptionsAccess.cpp" line="439"/>
+        <location filename="Windows/OptionsAccess.cpp" line="674"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1117"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1192"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1238"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1344"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="690"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="797"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="919"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1125"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1407"/>
         <source>All Programs</source>
         <translation>Alla program</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="566"/>
+        <location filename="Windows/OptionsAccess.cpp" line="578"/>
         <source>COM objects must be specified by their GUID, like: {00000000-0000-0000-0000-000000000000}</source>
         <translation>COM-objekt måste specificeras efter deras GUID, likt: {00000000-0000-0000-0000-000000000000}</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="573"/>
+        <location filename="Windows/OptionsAccess.cpp" line="585"/>
         <source>RT interfaces must be specified by their name.</source>
         <translation>RT-gränssnitt måste specificeras efter deras namn.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="587"/>
+        <location filename="Windows/OptionsAccess.cpp" line="599"/>
         <source>Opening all IPC access also opens COM access, do you still want to restrict COM to the sandbox?</source>
         <translation>Öppna all IPC-tillgång öppnar även COM-tillgång, vill du fortfarande begränsa COM till sandlådan?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="588"/>
+        <location filename="Windows/OptionsAccess.cpp" line="600"/>
         <source>Don&apos;t ask in future</source>
         <translation>Fråga inte i framtiden</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="597"/>
+        <location filename="Windows/OptionsAccess.cpp" line="609"/>
         <source>&apos;OpenWinClass=program.exe,#&apos; is not supported, use &apos;NoRenameWinClass=program.exe,*&apos; instead</source>
         <translation>ÖppenWinClass=program.exe,#&apos; stöds inte, använd &apos;NoRenameWinClass=program.exe,*&apos; istället</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="641"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1132"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1309"/>
+        <location filename="Windows/OptionsAccess.cpp" line="653"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1168"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1311"/>
         <location filename="Windows/OptionsGrouping.cpp" line="236"/>
         <location filename="Windows/OptionsGrouping.cpp" line="260"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="763"/>
-        <location filename="Windows/OptionsStop.cpp" line="102"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="770"/>
+        <location filename="Windows/OptionsStop.cpp" line="106"/>
         <source>Template values can not be edited.</source>
         <translation>Mallvärden kan inte redigeras.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="708"/>
+        <location filename="Windows/OptionsAccess.cpp" line="723"/>
         <source>Template values can not be removed.</source>
         <translation>Mallvärden kan inte tas bort.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="96"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
         <source>Enable the use of win32 hooks for selected processes. Note: You need to enable win32k syscall hook support globally first.</source>
         <translation>Aktivera användandet av win32 hooks för valda processer. Notera: Du behöver aktivera win32 syscall hook-support globalt först.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="97"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
         <source>Enable crash dump creation in the sandbox folder</source>
         <translation>Aktivera skapande av kraschdumpar i sandlådemappen</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="98"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
         <source>Always use ElevateCreateProcess fix, as sometimes applied by the Program Compatibility Assistant.</source>
         <translation>Använd alltid ElevateCreateProcess fixen, som då och då tillämpas av assistenten för programkompatibilitet.</translation>
     </message>
@@ -4239,155 +5168,155 @@ Vill du aktivera autoavsluta?</translation>
         <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
         <location filename="Windows/OptionsNetwork.cpp" line="382"/>
         <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="100"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="112"/>
         <source>Enable special inconsistent PreferExternalManifest behaviour, as needed for some Edge fixes</source>
         <oldsource>Enable special inconsistent PreferExternalManifest behavioure, as neede for some edge fixes</oldsource>
         <translation>Aktivera särskilt inkonsekventa PreferExternalManifest behaviour, som behövs för vissa Edge-fixar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="101"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="113"/>
         <source>Set RpcMgmtSetComTimeout usage for specific processes</source>
         <translation>Ange RpcMgmtSetComTimeout användande för specifika processer</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="114"/>
         <source>Makes a write open call to a file that won&apos;t be copied fail instead of turning it read-only.</source>
         <translation>Gör ett skriv öppna anrop till en fil som inte blir kopierad misslyckas istället för att bli skrivskyddad.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="105"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="117"/>
         <source>Override &apos;Drop rights from Administrators and Power Users groups&apos; for specified processes. A process can only keep admin rights if the process starting it has them too, hence when a program is set to &apos;n&apos;, start.exe is set to &apos;n&apos; as well, as it starts programs launched from SandMan or the context menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="106"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="118"/>
         <source>Make specified processes think they have admin permissions.</source>
         <oldsource>Make specified processes think thay have admin permissions.</oldsource>
         <translation>Gör att specificerade processer tror att de har adminrättigheter.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="107"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="119"/>
         <source>Force specified processes to wait for a debugger to attach.</source>
         <translation>Tvinga specificerade processer att vänta på att en felsökare bifogas.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="121"/>
         <source>Sandbox file system root</source>
         <translation>Sandlåda filsystemets rot</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="122"/>
         <source>Sandbox registry root</source>
         <translation>Sandlåda registrets rot</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="111"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="123"/>
         <source>Sandbox ipc root</source>
         <translation>Sandlåda IPC-roten</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="197"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="218"/>
         <source>Name|Type|Value</source>
         <translation>Namn|Typ|Värde</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="877"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="888"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="911"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="922"/>
         <source>bytes (unlimited)</source>
         <translation>bytes (obegränsat)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="880"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="891"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="914"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="925"/>
         <source>bytes (%1)</source>
         <translation>bytes (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="897"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="906"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="931"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="940"/>
         <source>unlimited</source>
         <translation>obegränsad</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="909"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="943"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1138"/>
         <source>Add special option:</source>
         <translation>Addera speciellt alternativ:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1251"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1255"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1288"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1293"/>
         <source>On Start</source>
         <translation>Vid start</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1252"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1260"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1264"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1268"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1272"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1289"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1299"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1304"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1309"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1314"/>
         <source>Run Command</source>
         <translation>Kör kommandot</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1256"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1294"/>
         <source>Start Service</source>
         <translation>Starta tjänst</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1259"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1298"/>
         <source>On Init</source>
         <translation>Vid start</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1263"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1303"/>
         <source>On File Recovery</source>
         <translation>Vid filåterställande</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1267"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1308"/>
         <source>On Delete Content</source>
         <translation>Vid radering av innehåll</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1271"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1313"/>
         <source>On Terminate</source>
         <translation>Vid terminering</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1411"/>
         <source>Please enter a program file name to allow access to this sandbox</source>
         <translation>Vänligen för in ett programfilsnamn för att tillåta tillgång till denna sandlåda</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1380"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1422"/>
         <source>Please enter a program file name to deny access to this sandbox</source>
         <translation>Vänligen för in ett programfilsnamn för att neka tillgång till denna sandlåda</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1628"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1673"/>
         <source>Global</source>
         <translation>Global</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1629"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1674"/>
         <source>Template</source>
         <translation>Mall</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1685"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1730"/>
         <source>Failed to retrieve firmware table information.</source>
         <translation>Lyckades inte skaffa mjukvarutabellinformation.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1693"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1738"/>
         <source>Firmware table saved successfully to host registry: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;you can copy it to the sandboxed registry to have a different value for each box.</source>
         <translation>Mjukvarutabell sparad framgångsrikt till värdregister: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;du kan kopiera det till det sandlådade registret för att ha olika värden för varje låda.</translation>
     </message>
@@ -4396,16 +5325,16 @@ Vill du aktivera autoavsluta?</translation>
         <translation type="vanished">Vid raderande</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1285"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1305"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1315"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1325"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1335"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1327"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1347"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1357"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1367"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1377"/>
         <source>Please enter the command line to be executed</source>
         <translation>Vänligen för in  kommandoraden som ska verkställas</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1295"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1337"/>
         <source>Please enter a service identifier</source>
         <translation>Vänligen för in en tjänstidentifierare</translation>
     </message>
@@ -4414,74 +5343,74 @@ Vill du aktivera autoavsluta?</translation>
         <translation type="vanished">Vänligen ange ett programfilsnamn</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <source>Deny</source>
         <translation>Neka</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1573"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1615"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="133"/>
-        <location filename="Windows/OptionsForce.cpp" line="153"/>
+        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="176"/>
         <source>Process</source>
         <translation>Process</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="134"/>
-        <location filename="Windows/OptionsForce.cpp" line="154"/>
+        <location filename="Windows/OptionsForce.cpp" line="156"/>
+        <location filename="Windows/OptionsForce.cpp" line="177"/>
         <source>Folder</source>
         <translation>Mapp</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="135"/>
+        <location filename="Windows/OptionsForce.cpp" line="157"/>
         <source>Children</source>
         <translation>Avkomlingar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="178"/>
         <source>Document</source>
         <translation>Dokument</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Select Executable File</source>
         <translation>Välj verkställande fil</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Executable Files (*.exe)</source>
         <translation>Verkställande filer (*.exe)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="331"/>
+        <location filename="Windows/OptionsForce.cpp" line="355"/>
         <source>Select Document Directory</source>
         <translation>Välj dokumentkatalog</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="359"/>
         <source>Please enter Document File Extension.</source>
         <translation>Vänligen för in dokumentfilstillägg.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="345"/>
+        <location filename="Windows/OptionsForce.cpp" line="369"/>
         <source>For security reasons it is not permitted to create entirely wildcard BreakoutDocument presets.</source>
         <oldsource>For security reasons it it not permitted to create entirely wildcard BreakoutDocument presets.</oldsource>
         <translation>För säkerhetsskäl är det inte tillåtet att skapa helt, jokerteckens &quot;BreakoutDocument&quot; förinställningar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="355"/>
+        <location filename="Windows/OptionsForce.cpp" line="379"/>
         <source>For security reasons the specified extension %1 should not be broken out.</source>
         <translation>För säkerhetsskäl bör inte det specificerade tillägget %1 brytas ut.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="412"/>
+        <location filename="Windows/OptionsForce.cpp" line="436"/>
         <source>Forcing the specified entry will most likely break Windows, are you sure you want to proceed?</source>
         <oldsource>Forcing the specified folder will most likely break Windows, are you sure you want to proceed?</oldsource>
         <translation>Tvinga den specificerade entrèn kommer högst sannolikt ha sönder Windows, är det säkert att du vill fortsätta?</translation>
@@ -4983,116 +5912,116 @@ Vill du aktivera autoavsluta?</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1207"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1314"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
         <source>Always copy</source>
         <translation>Kopiera alltid</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1208"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1315"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
         <source>Don&apos;t copy</source>
         <translation>Kopiera inte</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1209"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1318"/>
         <source>Copy empty</source>
         <translation>Kopiera tomt</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1210"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1319"/>
         <source>Copy newer</source>
         <translation>Kopiera aldrig</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1456"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1461"/>
         <source>Select the font, native style, writing system and point size.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1457"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1462"/>
         <source>Default: Segoe UI Bold; legacy sizing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1544"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1549"/>
         <source>kilobytes (%1)</source>
         <translation>kilobytes (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1661"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1666"/>
         <source>Select color</source>
         <translation>Välj färg</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Select Program</source>
         <translation>Välj program</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Verkställare (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1759"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1802"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1764"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1807"/>
         <source>Please enter a menu title</source>
         <translation>Vänligen för in en menytitel</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1798"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1803"/>
         <source>Please enter a command</source>
         <translation>Vänligen för in ett kommando</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1987"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1992"/>
         <source>The image file does not exist</source>
         <translation>Avbildsfilen existerar inte</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1988"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1993"/>
         <source>The password is wrong</source>
         <translation>Lösenordet är fel</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1989"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1994"/>
         <source>Unexpected error: %1</source>
         <translation>Oväntat fel: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2021"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2026"/>
         <source>Image Password Changed</source>
         <translation>Avbildslösenord ändrades</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2023"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2028"/>
         <source>Failed to Change Password</source>
         <translation>Misslyckades att ändra lösenord</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2033"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2038"/>
         <source>Backup Image Header for %1</source>
         <translation>Backa upp avbildsrubrik för %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2041"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2046"/>
         <source>Image Header Backuped</source>
         <translation>Avbildsrubrik uppbackad</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2048"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2053"/>
         <source>Restore Image Header for %1</source>
         <translation>Återställ avbildsrubrik för %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2056"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2061"/>
         <source>Image Header Restored</source>
         <translation>Avbildsrubrik återställd</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2123"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2128"/>
         <source>Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine&apos;s menu builder runs in every box.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5108,14 +6037,14 @@ Vill du aktivera autoavsluta?</translation>
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="120"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1501"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1506"/>
         <source>Border label font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="125"/>
         <location filename="Windows/OptionsNetwork.cpp" line="66"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="825"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="832"/>
         <source>Any</source>
         <translation>Varje</translation>
     </message>
@@ -5196,19 +6125,19 @@ Vill du aktivera autoavsluta?</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="67"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="826"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="833"/>
         <source>TCP</source>
         <translation>TCP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="68"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="827"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="834"/>
         <source>UDP</source>
         <translation>UDP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="69"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="828"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="835"/>
         <source>ICMP</source>
         <translation>ICMP</translation>
     </message>
@@ -5238,43 +6167,43 @@ Vill du aktivera autoavsluta?</translation>
         <translation>Blockera genom att neka tillgång till nätverksenheter</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="697"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="704"/>
         <source>This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>Please enter a domain to be filtered</source>
         <translation>Vänligen för in en domän för filterering</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>The host name to block or to answer differently (* for any run of characters):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1037"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1044"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1038"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1045"/>
         <source>No</source>
         <translation>Nej</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1062"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1069"/>
         <source>Please enter IP and Port.</source>
         <translation>Vänligen för in IP och port.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1264"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1271"/>
         <source>Entry %1 : IP or Port cannot be empty</source>
         <oldsource> entry: IP or Port cannot be empty</oldsource>
         <translation>Entrè %1 : IP eller port kan inte vara tomt</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1298"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1305"/>
         <source>A box has one proxy. Entry %1 is kept, switched off.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5283,9 +6212,9 @@ Vill du aktivera autoavsluta?</translation>
         <translation type="vanished"> entrè: Adressen måste vara IP, inte värdnamn</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <location filename="Windows/OptionsNetwork.cpp" line="378"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="811"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="818"/>
         <source>Allow</source>
         <translation>Tillåt</translation>
     </message>
@@ -5300,12 +6229,12 @@ Vill du aktivera autoavsluta?</translation>
         <translation>Blockera (NDev)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="488"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="495"/>
         <source>A non empty program name is required.</source>
         <translation>Ett icke tomt programnamn krävs.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="812"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="819"/>
         <source>Block</source>
         <translation>Blockera</translation>
     </message>
@@ -5323,40 +6252,40 @@ Vill du aktivera autoavsluta?</translation>
         <translation type="vanished">Kvardröjare</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="26"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="27"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Leader</source>
         <translation>Ledare</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="27"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="28"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Lingering</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="66"/>
+        <location filename="Windows/OptionsStop.cpp" line="70"/>
         <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="87"/>
+        <location filename="Windows/OptionsStop.cpp" line="91"/>
         <source>Leader Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="88"/>
+        <location filename="Windows/OptionsStop.cpp" line="92"/>
         <source>Lingering Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="246"/>
-        <location filename="Windows/OptionsStop.cpp" line="309"/>
+        <location filename="Windows/OptionsStop.cpp" line="250"/>
+        <location filename="Windows/OptionsStop.cpp" line="313"/>
         <source>Could not read %1 from %2 (error 0x%3).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="341"/>
+        <location filename="Windows/OptionsStop.cpp" line="345"/>
         <source>The following programs are enabled as both Leader and Lingering:
 
 %1
@@ -5365,34 +6294,34 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="345"/>
+        <location filename="Windows/OptionsStop.cpp" line="349"/>
         <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="350"/>
+        <location filename="Windows/OptionsStop.cpp" line="354"/>
         <source>Unable to check all Stop Behaviour rules:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="353"/>
+        <location filename="Windows/OptionsStop.cpp" line="357"/>
         <source>This check covers this template only, not other rules in sandboxes that use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="355"/>
+        <location filename="Windows/OptionsStop.cpp" line="359"/>
         <source>Stop Behaviour</source>
         <translation type="unfinished">Stoppa beteendet</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="357"/>
+        <location filename="Windows/OptionsStop.cpp" line="361"/>
         <source>Review entries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="358"/>
+        <location filename="Windows/OptionsStop.cpp" line="362"/>
         <source>Save anyway</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6039,70 +6968,67 @@ Vänligen välj en mapp som innehåller denna fil.</translation>
 <context>
     <name>CPathEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="31"/>
         <source>Any File (*.*)</source>
-        <translation>Alla filer (*.*)</translation>
+        <translation type="vanished">Alla filer (*.*)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="37"/>
         <source>Select Directory</source>
-        <translation>Välj katalog</translation>
+        <translation type="vanished">Välj katalog</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="38"/>
         <source>Browse</source>
-        <translation>Bläddra</translation>
+        <translation type="vanished">Bläddra</translation>
     </message>
 </context>
 <context>
     <name>CPopUpDiagPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="461"/>
+        <location filename="Windows/PopUpWindow.h" line="455"/>
         <source>Submit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="463"/>
+        <location filename="Windows/PopUpWindow.h" line="457"/>
         <source>Review and Submit an issue report with diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="466"/>
+        <location filename="Windows/PopUpWindow.h" line="460"/>
         <source>Submit an issue report without review.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="470"/>
+        <location filename="Windows/PopUpWindow.h" line="464"/>
         <source>Submit an issue report with diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="473"/>
+        <location filename="Windows/PopUpWindow.h" line="467"/>
         <source>Review and Submit an issue report using the wizard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="480"/>
+        <location filename="Windows/PopUpWindow.h" line="474"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="481"/>
+        <location filename="Windows/PopUpWindow.h" line="475"/>
         <source>Discard the collected diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="486"/>
+        <location filename="Windows/PopUpWindow.h" line="480"/>
         <source>Dismiss</source>
         <translation type="unfinished">Avvisa</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="487"/>
+        <location filename="Windows/PopUpWindow.h" line="481"/>
         <source>Dismiss this notification, you will be prompted again later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="490"/>
+        <location filename="Windows/PopUpWindow.h" line="484"/>
         <source>Disable collection of diagnostic data (not recomended)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6110,42 +7036,46 @@ Vänligen välj en mapp som innehåller denna fil.</translation>
 <context>
     <name>CPopUpMessage</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="53"/>
+        <location filename="Windows/PopUpWindow.h" line="49"/>
         <source>?</source>
         <translation>?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="54"/>
         <source>Visit %1 for a detailed explanation.</source>
-        <translation>Besök %1 för en detaljerad förklaring.</translation>
+        <translation type="vanished">Besök %1 för en detaljerad förklaring.</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="65"/>
+        <location filename="Windows/PopUpWindow.h" line="50"/>
+        <source>Open Documentation (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="60"/>
         <source>Troubleshooting</source>
         <translation>Felsökning</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="66"/>
+        <location filename="Windows/PopUpWindow.h" line="61"/>
         <source>Start troubleshooting wizard</source>
         <translation>Starta felsökningsguiden</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="71"/>
+        <location filename="Windows/PopUpWindow.h" line="66"/>
         <source>Dismiss</source>
         <translation>Avvisa</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="72"/>
+        <location filename="Windows/PopUpWindow.h" line="67"/>
         <source>Remove this message from the list</source>
         <translation>Ta bort detta meddelande från listan</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="75"/>
+        <location filename="Windows/PopUpWindow.h" line="70"/>
         <source>Hide all such messages</source>
         <translation>Dölj alla sådana meddelanden</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="89"/>
+        <location filename="Windows/PopUpWindow.h" line="88"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
@@ -6153,12 +7083,12 @@ Vänligen välj en mapp som innehåller denna fil.</translation>
 <context>
     <name>CPopUpProgress</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="387"/>
+        <location filename="Windows/PopUpWindow.h" line="381"/>
         <source>Dismiss</source>
         <translation>Avvisa</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="388"/>
+        <location filename="Windows/PopUpWindow.h" line="382"/>
         <source>Remove this progress indicator from the list</source>
         <translation>Ta bort denna framstegsindikator från listan</translation>
     </message>
@@ -6166,42 +7096,42 @@ Vänligen välj en mapp som innehåller denna fil.</translation>
 <context>
     <name>CPopUpPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="129"/>
+        <location filename="Windows/PopUpWindow.h" line="123"/>
         <source>Remember for this process</source>
         <translation>Kom ihåg för denna process</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="139"/>
+        <location filename="Windows/PopUpWindow.h" line="133"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="144"/>
+        <location filename="Windows/PopUpWindow.h" line="138"/>
         <source>No</source>
         <translation>Nej</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="149"/>
+        <location filename="Windows/PopUpWindow.h" line="143"/>
         <source>Terminate</source>
         <translation>Avsluta</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="170"/>
+        <location filename="Windows/PopUpWindow.h" line="164"/>
         <source>Yes and add to allowed programs</source>
         <translation>Ja och addera till tillåtna program</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="205"/>
+        <location filename="Windows/PopUpWindow.h" line="199"/>
         <source>Requesting process terminated</source>
         <translation>Begärande process avslutad</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="210"/>
+        <location filename="Windows/PopUpWindow.h" line="204"/>
         <source>Request will time out in %1 sec</source>
         <translation>Begäran tar paus om %1 sek</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="212"/>
+        <location filename="Windows/PopUpWindow.h" line="206"/>
         <source>Request timed out</source>
         <translation>Begäran pausad</translation>
     </message>
@@ -6209,67 +7139,67 @@ Vänligen välj en mapp som innehåller denna fil.</translation>
 <context>
     <name>CPopUpRecovery</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="266"/>
+        <location filename="Windows/PopUpWindow.h" line="260"/>
         <source>Recover to:</source>
         <translation>Återställ till:</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="271"/>
+        <location filename="Windows/PopUpWindow.h" line="265"/>
         <source>Browse</source>
         <translation>Bläddra</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="272"/>
+        <location filename="Windows/PopUpWindow.h" line="266"/>
         <source>Clear folder list</source>
         <translation>Rensa mapplistan</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="280"/>
+        <location filename="Windows/PopUpWindow.h" line="274"/>
         <source>Recover</source>
         <translation>Återställ</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="281"/>
+        <location filename="Windows/PopUpWindow.h" line="275"/>
         <source>Recover the file to original location</source>
         <translation>Återställ filen till ursprunglig plats</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="284"/>
+        <location filename="Windows/PopUpWindow.h" line="278"/>
         <source>Recover &amp;&amp; Explore</source>
         <translation>Återställ &amp;&amp; Utforska</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="285"/>
+        <location filename="Windows/PopUpWindow.h" line="279"/>
         <source>Recover &amp;&amp; Open/Run</source>
         <translation>Återställ &amp;&amp; Öppna/Kör</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="287"/>
+        <location filename="Windows/PopUpWindow.h" line="281"/>
         <source>Open file recovery for this box</source>
         <translation>Öppna filåterställande för denna låda</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="295"/>
+        <location filename="Windows/PopUpWindow.h" line="289"/>
         <source>Dismiss</source>
         <translation>Avvisa</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="296"/>
+        <location filename="Windows/PopUpWindow.h" line="290"/>
         <source>Don&apos;t recover this file right now</source>
         <translation>Återställ inte denna fil just nu</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="299"/>
+        <location filename="Windows/PopUpWindow.h" line="293"/>
         <source>Dismiss all from this box</source>
         <translation>Avvisa allt från denna låda</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="300"/>
+        <location filename="Windows/PopUpWindow.h" line="294"/>
         <source>Disable quick recovery until the box restarts</source>
         <translation>Inaktivera omedelbart återställande tills lådan startar om</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="324"/>
+        <location filename="Windows/PopUpWindow.h" line="318"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
@@ -6286,72 +7216,64 @@ Vänligen välj en mapp som innehåller denna fil.</translation>
         <translation type="vanished">PID %1</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="340"/>
+        <location filename="Windows/PopUpWindow.cpp" line="348"/>
         <source>Do you want to allow the print spooler to write outside the sandbox for %1 (%2)?</source>
         <translation>Vill du tillåta Print Spooler att skriva utanför lådan för %1 (%2)?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="523"/>
+        <location filename="Windows/PopUpWindow.cpp" line="531"/>
         <source>Do you want to allow %4 (%5) to copy a %1 large file into sandbox: %2?
 File name: %3</source>
         <translation>Vill du tillåta %4 (%5) att kopiera en %1 stor fil in i sandlåda: %2? 
 Filnamn: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="529"/>
+        <location filename="Windows/PopUpWindow.cpp" line="537"/>
         <source>Do you want to allow %1 (%2) access to the internet?
 Full path: %3</source>
         <translation>Vill du tillåta %1 (%2) tillgång till internet?
 Full sökväg: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="596"/>
+        <location filename="Windows/PopUpWindow.cpp" line="604"/>
         <source>%1 is eligible for quick recovery from %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="598"/>
-        <location filename="Windows/PopUpWindow.cpp" line="600"/>
+        <location filename="Windows/PopUpWindow.cpp" line="606"/>
+        <location filename="Windows/PopUpWindow.cpp" line="608"/>
         <source>%1 is eligible for quick recovery from %2.
 The file was written by: %3</source>
         <translation>%1 är berättigat för omedelbart återställande från %2.
 Filen skrevs av: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>an UNKNOWN process.</source>
         <translation>en OKÄND process.</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="693"/>
-        <location filename="Windows/PopUpWindow.cpp" line="695"/>
+        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="703"/>
         <source>UNKNOWN</source>
         <translation>OKÄND</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="709"/>
         <source>Migrating a large file %1 into the sandbox %2, %3 left.
 Full path: %4</source>
         <translation>Flytta en stor fil %1 in i sandlåda %2, %3 kvar.
 Full sökväg: %4</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="749"/>
+        <location filename="Windows/PopUpWindow.cpp" line="757"/>
         <source>%1 recorded %2 relevant diagnostic events.
 This data can help improving sandboxie and aid in its developement.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>CProgressDialog</name>
-    <message>
-        <location filename="../MiscHelpers/Common/ProgressDialog.h" line="136"/>
-        <source>Close (%1)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6382,94 +7304,109 @@ This data can help improving sandboxie and aid in its developement.</source>
 <context>
     <name>CRecoveryWindow</name>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="495"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="499"/>
+        <source>File Recovery</source>
+        <translation type="unfinished">Filåterställning</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="501"/>
+        <source>Immediate Recovery</source>
+        <translation type="unfinished">Omedelbart återställande</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="502"/>
+        <source>Quick Recovery</source>
+        <translation type="unfinished">Omedelbart återställande</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="508"/>
         <source>%1 - File Recovery</source>
         <translation>%1 - Filåterställande</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="528"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="541"/>
         <source>File Name</source>
         <translation>Filnamn</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="529"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="542"/>
         <source>File Size</source>
         <translation>Filstorlek</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="530"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="543"/>
         <source>Full Path</source>
         <translation>Full sökväg</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="576"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="589"/>
         <source>Remember target selection</source>
         <translation>Kom ihåg målvalet</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="582"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="595"/>
         <source>Delete everything, including all snapshots</source>
         <translation>Radera allt, inklusive alla ögonblicksbilder</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="627"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="640"/>
         <source>Original location</source>
         <translation>Ursprunglig plats</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="628"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="641"/>
         <source>Browse for location</source>
         <translation>Bläddra efter plats</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="629"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="642"/>
         <source>Clear folder list</source>
         <translation>Rensa mapplistan</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="669"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="698"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="1361"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="682"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="711"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1374"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="743"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="756"/>
         <source>No Files selected!</source>
         <translation>Inga filer valda!</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="747"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="760"/>
         <source>Do you really want to delete %1 selected files?</source>
         <translation>Vill du verkligen radera %1 valda filer?</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="804"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="817"/>
         <source>Close until all programs stop in this box</source>
         <translation>Stäng tills alla program stoppar i denna låda</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="805"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="818"/>
         <source>Close and Disable Immediate Recovery for this box</source>
         <translation>Stäng och inaktivera Omedelbart återställande för denna låda</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="861"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="874"/>
         <source>There are %1 new files available to recover.</source>
         <translation>Det finns %1 nya filer tillgängliga att återställa.</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1035"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1048"/>
         <source>%1 file(s) hidden by AutoRecoverIgnore</source>
         <translation>%1 fil(er) dolda av AutoRecoverIgnore</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1391"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1404"/>
         <source>Recovering File(s)...</source>
         <translation>Återställer fil(er)...</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1397"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1410"/>
         <source>There are %1 files and %2 folders in the sandbox, occupying %3 of disk space.</source>
         <translation>Det finns %1 filer och %2 mappar i sandlådan, som upptar %3 av diskutrymmet.</translation>
     </message>
@@ -6541,28 +7478,33 @@ Changes already saved with OK will be kept.</source>
 <context>
     <name>CRunPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="628"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="636"/>
         <source>Troubleshooting ...</source>
         <translation>Felsökning ...</translation>
     </message>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="629"/>
         <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="Wizards/BoxAssistant.cpp" line="668"/>
+        <source>SBIE%1 Documentation (F1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="651"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="687"/>
         <source>This troubleshooting procedure could not be initialized. You can click on next to submit an issue report.</source>
         <translation>Denna felsökningsprocedur kunde inte startas. Du kan klicka på Nästa för att skicka en problemrapport.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="764"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="814"/>
         <source>Something failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</source>
         <oldsource>Somethign failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</oldsource>
         <translation>Någonting misslyckades internt, denna felsökningsprocedur kan inte fortsätta. Du kan klicka på Nästa för att skicka en problemrapport.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="765"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="815"/>
         <source>
 
 Error: </source>
@@ -6574,122 +7516,122 @@ Fel: </translation>
 <context>
     <name>CSBUpdate</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="739"/>
+        <location filename="Wizards/SetupWizard.cpp" line="796"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; updater</source>
         <translation>Konfigurera &lt;b&gt;Sandboxie-Plus&lt;/b&gt; uppdaterare</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="740"/>
+        <location filename="Wizards/SetupWizard.cpp" line="797"/>
         <source>Like with any other security product, it&apos;s important to keep your Sandboxie-Plus up to date.</source>
         <oldsource>Like with any other security product it&apos;s important to keep your Sandboxie-Plus up to date.</oldsource>
         <translation>Likt med andra säkerhetsprodukter, så är det viktigt att hålla ditt Sandboxie-Plus uppdaterat.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="748"/>
+        <location filename="Wizards/SetupWizard.cpp" line="805"/>
         <source>Regularly check for all updates to Sandboxie-Plus and optional components</source>
         <oldsource>Regularly Check for all updates to Sandboxie-Plus and optional components</oldsource>
         <translation>Sök regelbundet efter alla uppdateringar till Sandboxie-Plus och valfria komponenter</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="749"/>
+        <location filename="Wizards/SetupWizard.cpp" line="807"/>
         <source>Let Sandboxie regularly check for latest updates.</source>
         <oldsource>Let sandboxie regularly check for latest updates.</oldsource>
         <translation>Låt Sandboxie regelbundet söka efter senaste uppdateringarna.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="759"/>
+        <location filename="Wizards/SetupWizard.cpp" line="817"/>
         <source>Check for new Sandboxie-Plus versions:</source>
         <translation>Sök efter nya Sandboxie-Plus versioner:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="760"/>
+        <location filename="Wizards/SetupWizard.cpp" line="819"/>
         <source>Check for new Sandboxie-Plus builds.</source>
         <translation>Sök efter nya Sandboxie-Plus byggen.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="766"/>
+        <location filename="Wizards/SetupWizard.cpp" line="825"/>
         <source>Select in which update channel to look for new Sandboxie-Plus builds:</source>
         <oldsource>Sellect in which update channel to look for new Sandboxie-Plus builds:</oldsource>
         <translation>Välj vilken uppdateringskanal att titta i efter nya Sandboxie-Plus byggen:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="775"/>
+        <location filename="Wizards/SetupWizard.cpp" line="834"/>
         <source>In the Stable Channel</source>
         <translation>I Stable-kanalen</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="776"/>
+        <location filename="Wizards/SetupWizard.cpp" line="836"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
         <translation>Stable-kanalen innehåller de senaste stabila GitHub-utgivningarna.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="780"/>
+        <location filename="Wizards/SetupWizard.cpp" line="840"/>
         <source>In the Preview Channel - with newest experimental changes</source>
         <translation>I Preview-kanalen - med nyaste experimentella ändringarna</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="781"/>
+        <location filename="Wizards/SetupWizard.cpp" line="842"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
         <translation>Preview-kanalen innehåller de senaste GitHub förutgivningarna.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="785"/>
+        <location filename="Wizards/SetupWizard.cpp" line="846"/>
         <source>In the Insider Channel - exclusive features</source>
         <translation>I Insider-kanalen - exklusiva egenskaper</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="786"/>
+        <location filename="Wizards/SetupWizard.cpp" line="848"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <translation>Insider-kanalen erbjuder tidig tillgång till nya egenskaper och buggfixar som slutligen släpps allmänt, samt alla relevanta förbättringar från stable-kanalen.
 Till skillnad från preview-kanalen, inkluderar den inte otestade eller experimentella ändringar som kanske inte är redo för bredare användning.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="791"/>
+        <location filename="Wizards/SetupWizard.cpp" line="853"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
         <translation>Mer om &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider-kanalen&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="800"/>
+        <location filename="Wizards/SetupWizard.cpp" line="862"/>
         <source>Keep Compatibility Templates up to date and apply hotfixes</source>
         <oldsource>Keep Compatybility Templates up to date and apply hotfixes</oldsource>
         <translation>Håll kompatibilitetsmallar uppdaterade och tillämpa snabbfixar</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="801"/>
+        <location filename="Wizards/SetupWizard.cpp" line="864"/>
         <source>Check for latest compatibility templates and hotfixes.</source>
         <oldsource>Check for latest compatybility tempaltes and hotfixes.</oldsource>
         <translation>Sök efter de senaste kompatibilitetsmallarna och snabbfixarna.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="805"/>
+        <location filename="Wizards/SetupWizard.cpp" line="868"/>
         <source>Get the latest Scripts for the Troubleshooting Wizard</source>
         <translation>Skaffa de senaste scripten för felsökningsguiden</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="806"/>
+        <location filename="Wizards/SetupWizard.cpp" line="870"/>
         <source>Check for latest troubleshooting scripts for the troubleshooting wizard.</source>
         <oldsource>Check for latest troubleshooting scripts for the troubleshooting wizars.</oldsource>
         <translation>Sök efter de senaste felsökningsscripten för felsökningsguiden.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="810"/>
+        <location filename="Wizards/SetupWizard.cpp" line="874"/>
         <source>Keep the list of optional Add-on components up to date</source>
         <translation>Håll listan av valfria tilläggskomponenter uppdaterad</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="811"/>
+        <location filename="Wizards/SetupWizard.cpp" line="876"/>
         <source>Check for latest available add-ons.</source>
         <oldsource>Check for latest avaialble addons.</oldsource>
         <translation>Sök efter senaste tillgängliga tillägg.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="820"/>
+        <location filename="Wizards/SetupWizard.cpp" line="885"/>
         <source>Sandboxie-Plus applies strict application restrictions, which can lead to compatibility issues. Stay updated with Sandboxie-Plus, including compatibility templates and troubleshooting, to ensure smooth operation amid Windows updates and application changes.</source>
         <translation>Sandboxie-Plus tillämpar strikta applikationsbegränsningar, vilket kan leda till kompatibilitetsproblem. Var uppdaterad med Sandboxie-Plus, inklusive kompatibilitetsmallar och felsökning, för att säkerställa smidig funktion mitt ibland Windows uppdateringar och applikationers ändringar.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="826"/>
+        <location filename="Wizards/SetupWizard.cpp" line="891"/>
         <source>Access to the latest compatibility templates and the online troubleshooting database requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>Tillgång till de senaste kompatibilitetsmallarna och den nätbaserade felsökningsdatabasen kräver ett giltigt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;.</translation>
     </message>
@@ -6697,22 +7639,22 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
 <context>
     <name>CSandBox</name>
     <message>
-        <location filename="SandMan.cpp" line="6676"/>
+        <location filename="SandMan.cpp" line="7049"/>
         <source>Waiting for folder: %1</source>
         <translation>Väntar på mapp: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6677"/>
+        <location filename="SandMan.cpp" line="7050"/>
         <source>Deleting folder: %1</source>
         <translation>Raderar mapp: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6678"/>
+        <location filename="SandMan.cpp" line="7051"/>
         <source>Merging folders: %1 &amp;gt;&amp;gt; %2</source>
         <translation>Sammanför mappar: %1 &amp;gt;&amp;gt; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6679"/>
+        <location filename="SandMan.cpp" line="7052"/>
         <source>Finishing Snapshot Merge...</source>
         <translation>Slutför sammanförande av ögonblicksbilder...</translation>
     </message>
@@ -6822,85 +7764,84 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation>Sandboxies hanterare kan inte köras sandlådad!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="564"/>
+        <location filename="SandMan.cpp" line="654"/>
         <source>WARNING: Sandboxie-Plus.ini in %1 cannot be written to, settings will not be saved.</source>
         <translation>VARNING: Sandboxie-Plus.ini i %1 kan inte skrivas till, inställningarna kommer inte sparas.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="616"/>
-        <location filename="SandMan.cpp" line="3558"/>
+        <location filename="SandMan.cpp" line="706"/>
+        <location filename="SandMan.cpp" line="3684"/>
         <source>Sandboxie-Plus v%1</source>
         <translation>Sandboxie-Plus v%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1699"/>
+        <location filename="SandMan.cpp" line="1804"/>
         <source>Click to download update</source>
         <translation>Klicka för att nerladda uppdateringen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2554"/>
+        <location filename="SandMan.cpp" line="2680"/>
         <source>MCP: %1 requested via command line, now %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>Desktop test command &apos;%1&apos; %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>ok</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>FAILED</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2617"/>
+        <location filename="SandMan.cpp" line="2743"/>
         <source>Run in box %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2618"/>
+        <location filename="SandMan.cpp" line="2744"/>
         <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2835"/>
+        <location filename="SandMan.cpp" line="2961"/>
         <source>No Force Process</source>
         <translation>Inget Tvinga process</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>%1 Directory: %2</source>
         <translation>%1 Katalog: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Application</source>
         <translation>Applikation</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Installation</source>
         <translation>Installation</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5146"/>
         <source>The evaluation period has expired!!!</source>
-        <translation>Utvärderingsperioden har utgått!</translation>
+        <translation type="vanished">Utvärderingsperioden har utgått!</translation>
     </message>
     <message>
         <source>This name is already in use, please select an alternative box name</source>
@@ -6912,76 +7853,76 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Importerar :%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5416"/>
         <source>No Recovery</source>
         <translation>Inget återställande</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5344"/>
+        <location filename="SandMan.cpp" line="5422"/>
         <source>No Messages</source>
         <translation>Inga meddelanden</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5520"/>
+        <location filename="SandMan.cpp" line="5598"/>
         <source>Maintenance operation completed</source>
         <translation>Underhållsoperation avklarad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6181"/>
+        <location filename="SandMan.cpp" line="6259"/>
         <source>Failed to create the box archive</source>
         <translation>Lyckades inte skapa lådarkivet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6183"/>
+        <location filename="SandMan.cpp" line="6261"/>
         <source>Failed to unpack the box archive</source>
         <translation>Lyckades inte packa upp lådarkivet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6184"/>
+        <location filename="SandMan.cpp" line="6262"/>
         <source>The selected 7z file is NOT a box archive</source>
         <translation>Den valda 7z-filen är INTE ett lådarkiv</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6494"/>
+        <location filename="SandMan.cpp" line="6860"/>
         <source>Reset Columns</source>
         <translation>Återställ kolumner</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6495"/>
+        <location filename="SandMan.cpp" line="6861"/>
         <source>Copy Cell</source>
         <translation>Kopiera cellen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6496"/>
+        <location filename="SandMan.cpp" line="6862"/>
         <source>Copy Row</source>
         <translation>Kopiera raden</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6497"/>
+        <location filename="SandMan.cpp" line="6863"/>
         <source>Copy Panel</source>
         <translation>Kopiera panelen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1014"/>
-        <location filename="SandMan.cpp" line="1303"/>
+        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1408"/>
         <source>&amp;Sandbox</source>
         <translation>&amp;Sandlåda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1018"/>
-        <location filename="SandMan.cpp" line="1618"/>
-        <location filename="SandMan.cpp" line="1619"/>
+        <location filename="SandMan.cpp" line="1123"/>
+        <location filename="SandMan.cpp" line="1723"/>
+        <location filename="SandMan.cpp" line="1724"/>
         <source>Create New Box</source>
         <translation>Skapa ny låda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1019"/>
+        <location filename="SandMan.cpp" line="1124"/>
         <source>Create Box Group</source>
         <translation>Skapa lådgrupp</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1031"/>
-        <location filename="SandMan.cpp" line="1210"/>
+        <location filename="SandMan.cpp" line="1136"/>
+        <location filename="SandMan.cpp" line="1315"/>
         <source>Terminate All Processes</source>
         <translation>Avsluta alla processer</translation>
     </message>
@@ -6990,118 +7931,118 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Fönsterfinnare</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1145"/>
-        <location filename="SandMan.cpp" line="1147"/>
-        <location filename="SandMan.cpp" line="1215"/>
-        <location filename="SandMan.cpp" line="1217"/>
+        <location filename="SandMan.cpp" line="1250"/>
+        <location filename="SandMan.cpp" line="1252"/>
+        <location filename="SandMan.cpp" line="1320"/>
+        <location filename="SandMan.cpp" line="1322"/>
         <source>Pause Forcing Programs</source>
         <translation>Pausa programtvingande</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1156"/>
+        <location filename="SandMan.cpp" line="1261"/>
         <source>Disable File Recovery</source>
         <translation>Inaktivera filåterställande</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1159"/>
+        <location filename="SandMan.cpp" line="1264"/>
         <source>Disable Message Popup</source>
         <oldsource>Disable Message PopUp</oldsource>
         <translation>Inaktivera meddelande-popup</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="921"/>
+        <location filename="SandMan.cpp" line="1023"/>
         <source>&amp;Maintenance</source>
         <translation>&amp;Underhåll</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="922"/>
+        <location filename="SandMan.cpp" line="1024"/>
         <source>Connect</source>
         <translation>Anslut</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="923"/>
+        <location filename="SandMan.cpp" line="1025"/>
         <source>Disconnect</source>
         <translation>Koppla ifrån</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="925"/>
+        <location filename="SandMan.cpp" line="1027"/>
         <source>Stop All</source>
         <translation>Stoppa alla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="926"/>
+        <location filename="SandMan.cpp" line="1028"/>
         <source>&amp;Advanced</source>
         <translation>&amp;Avancerad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="927"/>
+        <location filename="SandMan.cpp" line="1029"/>
         <source>Install Driver</source>
         <translation>Installera drivrutinen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="928"/>
+        <location filename="SandMan.cpp" line="1030"/>
         <source>Start Driver</source>
         <translation>Starta drivrutinen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="929"/>
+        <location filename="SandMan.cpp" line="1031"/>
         <source>Stop Driver</source>
         <translation>Stoppa drivrutinen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="930"/>
+        <location filename="SandMan.cpp" line="1032"/>
         <source>Uninstall Driver</source>
         <translation>Avinstallera drivrutinen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="932"/>
+        <location filename="SandMan.cpp" line="1034"/>
         <source>Install Service</source>
         <translation>Installera tjänst</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="933"/>
+        <location filename="SandMan.cpp" line="1035"/>
         <source>Start Service</source>
         <translation>Starta tjänst</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="934"/>
+        <location filename="SandMan.cpp" line="1036"/>
         <source>Stop Service</source>
         <translation>Stoppa tjänst</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="935"/>
+        <location filename="SandMan.cpp" line="1037"/>
         <source>Uninstall Service</source>
         <translation>Avinstallera tjänst</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="966"/>
+        <location filename="SandMan.cpp" line="1068"/>
         <source>Setup Wizard</source>
         <translation>Installationsguide</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="969"/>
+        <location filename="SandMan.cpp" line="1071"/>
         <source>Uninstall All</source>
         <translation>Avinstallera alla</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1074"/>
-        <location filename="SandMan.cpp" line="1271"/>
+        <location filename="SandMan.cpp" line="1179"/>
+        <location filename="SandMan.cpp" line="1376"/>
         <source>Exit</source>
         <translation>Avsluta</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1077"/>
-        <location filename="SandMan.cpp" line="1273"/>
+        <location filename="SandMan.cpp" line="1182"/>
+        <location filename="SandMan.cpp" line="1378"/>
         <source>&amp;View</source>
         <translation>&amp;Översikt</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="975"/>
+        <location filename="SandMan.cpp" line="1077"/>
         <source>Simple View</source>
         <translation>Enkel översikt</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="976"/>
+        <location filename="SandMan.cpp" line="1078"/>
         <source>Advanced View</source>
         <translation>Avancerad översikt</translation>
     </message>
@@ -7110,7 +8051,7 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Classic:s vy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="981"/>
+        <location filename="SandMan.cpp" line="1083"/>
         <source>Always on Top</source>
         <translation>Alltid överst</translation>
     </message>
@@ -7119,77 +8060,77 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Importera låda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1037"/>
-        <location filename="SandMan.cpp" line="1232"/>
+        <location filename="SandMan.cpp" line="1142"/>
+        <location filename="SandMan.cpp" line="1337"/>
         <source>Is Window Sandboxed?</source>
         <oldsource>Is Window Sandboxed</oldsource>
         <translation>Är fönstret sandlådat?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1084"/>
+        <location filename="SandMan.cpp" line="1189"/>
         <source>Show Hidden Boxes</source>
         <translation>Visa dolda lådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1086"/>
+        <location filename="SandMan.cpp" line="1191"/>
         <source>Show All Sessions</source>
         <translation>Visa alla sessioner</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1103"/>
+        <location filename="SandMan.cpp" line="1208"/>
         <source>Refresh View</source>
         <translation>Uppdatera översikten</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1109"/>
+        <location filename="SandMan.cpp" line="1214"/>
         <source>Clean Up</source>
         <translation>Rensa</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1110"/>
+        <location filename="SandMan.cpp" line="1215"/>
         <source>Cleanup Processes</source>
         <translation>Rensa processer</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1112"/>
+        <location filename="SandMan.cpp" line="1217"/>
         <source>Cleanup Message Log</source>
         <translation>Rensa meddelandeloggen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1113"/>
+        <location filename="SandMan.cpp" line="1218"/>
         <source>Cleanup Trace Log</source>
         <translation>Rensa spårloggen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1114"/>
+        <location filename="SandMan.cpp" line="1219"/>
         <source>Cleanup Recovery Log</source>
         <translation>Rensa återställningsloggen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1116"/>
+        <location filename="SandMan.cpp" line="1221"/>
         <source>Keep terminated</source>
         <translation>Behåll avslutad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1141"/>
+        <location filename="SandMan.cpp" line="1246"/>
         <source>&amp;Options</source>
         <translation>&amp;Alternativ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1142"/>
-        <location filename="SandMan.cpp" line="1334"/>
+        <location filename="SandMan.cpp" line="1247"/>
+        <location filename="SandMan.cpp" line="1439"/>
         <source>Global Settings</source>
         <translation>Globala inställningar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1190"/>
-        <location filename="SandMan.cpp" line="1344"/>
+        <location filename="SandMan.cpp" line="1295"/>
+        <location filename="SandMan.cpp" line="1449"/>
         <source>Reset all hidden messages</source>
         <translation>Återställ alla dolda meddelanden</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1191"/>
-        <location filename="SandMan.cpp" line="1345"/>
+        <location filename="SandMan.cpp" line="1296"/>
+        <location filename="SandMan.cpp" line="1450"/>
         <source>Reset all GUI options</source>
         <translation>Återställ alla grafiska programpanelalternativ</translation>
     </message>
@@ -7202,17 +8143,17 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Ladda om ini-filen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1239"/>
         <source>Trace Logging</source>
         <translation>Spårloggning</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="977"/>
+        <location filename="SandMan.cpp" line="1079"/>
         <source>Vintage View (like SbieCtrl)</source>
         <translation>Äldre översikt (likt SbieCtrl)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="987"/>
+        <location filename="SandMan.cpp" line="1089"/>
         <source>&amp;Help</source>
         <translation>&amp;Hjälp</translation>
     </message>
@@ -7222,69 +8163,69 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Stöd Sandboxie-Plus med en donation</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1001"/>
+        <location filename="SandMan.cpp" line="1106"/>
         <source>Visit Support Forum</source>
         <translation>Besök supportforumet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1000"/>
+        <location filename="SandMan.cpp" line="1105"/>
         <source>Online Documentation</source>
         <translation>Dokumentation på nätet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1003"/>
+        <location filename="SandMan.cpp" line="1108"/>
         <source>Check for Updates</source>
         <translation>Sök efter uppdateringar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1005"/>
+        <location filename="SandMan.cpp" line="1110"/>
         <source>About the Qt Framework</source>
         <translation>Om Qt-ramverket</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1006"/>
-        <location filename="SandMan.cpp" line="6614"/>
+        <location filename="SandMan.cpp" line="1111"/>
+        <location filename="SandMan.cpp" line="6987"/>
         <source>About Sandboxie-Plus</source>
         <translation>Om Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1029"/>
-        <location filename="SandMan.cpp" line="1208"/>
+        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1313"/>
         <source>Run Sandboxed</source>
         <translation>Kör sandlådad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1095"/>
+        <location filename="SandMan.cpp" line="1200"/>
         <source>Show File Panel</source>
         <translation>Visa filpanelen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1207"/>
+        <location filename="SandMan.cpp" line="1312"/>
         <source>&amp;File</source>
         <translation>&amp;Fil</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1236"/>
+        <location filename="SandMan.cpp" line="1341"/>
         <source>Resource Access Monitor</source>
         <translation>Resurstillgångsövervakare</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1279"/>
+        <location filename="SandMan.cpp" line="1384"/>
         <source>Programs</source>
         <translation>Program</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1280"/>
+        <location filename="SandMan.cpp" line="1385"/>
         <source>Files and Folders</source>
         <translation>Filer och mappar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1311"/>
+        <location filename="SandMan.cpp" line="1416"/>
         <source>Create New Sandbox</source>
         <translation>Skapa ny sandlåda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1312"/>
+        <location filename="SandMan.cpp" line="1417"/>
         <source>Create New Group</source>
         <translation>Skapa ny grupp</translation>
     </message>
@@ -7293,54 +8234,54 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Importera sandlåda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1322"/>
+        <location filename="SandMan.cpp" line="1427"/>
         <source>Set Container Folder</source>
         <translation>Ange containermapp</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1325"/>
+        <location filename="SandMan.cpp" line="1430"/>
         <source>Set Layout and Groups</source>
         <translation>Ange layout och grupper</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1327"/>
+        <location filename="SandMan.cpp" line="1432"/>
         <source>Reveal Hidden Boxes</source>
         <translation>Avslöja dolda lådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1333"/>
+        <location filename="SandMan.cpp" line="1438"/>
         <source>&amp;Configure</source>
         <translation>&amp;Konfigurera</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1337"/>
+        <location filename="SandMan.cpp" line="1442"/>
         <source>Program Alerts</source>
         <translation>Programalarm</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1339"/>
+        <location filename="SandMan.cpp" line="1444"/>
         <source>Windows Shell Integration</source>
         <translation>Windows skalintegrering</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1341"/>
+        <location filename="SandMan.cpp" line="1446"/>
         <source>Software Compatibility</source>
         <translation>Programkompatibilitet</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1350"/>
+        <location filename="SandMan.cpp" line="1455"/>
         <source>Lock Configuration</source>
         <translation>Lås konfigurationen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1369"/>
+        <location filename="SandMan.cpp" line="1474"/>
         <source>Sandbox %1</source>
         <translation>Sandlåda %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1423"/>
-        <location filename="SandMan.cpp" line="1606"/>
-        <location filename="SandMan.cpp" line="1607"/>
+        <location filename="SandMan.cpp" line="1528"/>
+        <location filename="SandMan.cpp" line="1711"/>
+        <location filename="SandMan.cpp" line="1712"/>
         <source>Cleanup</source>
         <translation>Rensa</translation>
     </message>
@@ -7353,39 +8294,39 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation type="vanished">Klicka för att installera uppdateringen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1709"/>
+        <location filename="SandMan.cpp" line="1814"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Support Sandboxie-Plus on Patreon&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Stöd Sandboxie-Plus på Patreon&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1710"/>
+        <location filename="SandMan.cpp" line="1815"/>
         <source>Click to open web browser</source>
         <translation>Klicka för att öppna webbläsaren</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1872"/>
+        <location filename="SandMan.cpp" line="2004"/>
         <source>Time|Message</source>
         <translation>Tid|Meddelande</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1889"/>
+        <location filename="SandMan.cpp" line="2025"/>
         <source>Sbie Messages</source>
         <translation>Sbie-meddelanden</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1914"/>
+        <location filename="SandMan.cpp" line="2040"/>
         <source>Trace Log</source>
         <translation>Spårlogg</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1924"/>
+        <location filename="SandMan.cpp" line="2050"/>
         <source>Time|Box Name|File Path</source>
         <translation>Tid|Lådnamn|Filsökväg</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1138"/>
-        <location filename="SandMan.cpp" line="1284"/>
-        <location filename="SandMan.cpp" line="1940"/>
+        <location filename="SandMan.cpp" line="1243"/>
+        <location filename="SandMan.cpp" line="1389"/>
+        <location filename="SandMan.cpp" line="2068"/>
         <source>Recovery Log</source>
         <translation>Återställningslogg</translation>
     </message>
@@ -7395,12 +8336,12 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade eller experime
         <translation>Visa/Dölj</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2031"/>
+        <location filename="SandMan.cpp" line="2157"/>
         <source>Do you want to close Sandboxie Manager?</source>
         <translation>Vill du stänga Sandboxies hanterare?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2047"/>
+        <location filename="SandMan.cpp" line="2173"/>
         <source>Sandboxie-Plus was running in portable mode, now it has to clean up the created services. This will prompt for administrative privileges.
 
 Do you want to do the clean up?</source>
@@ -7409,12 +8350,12 @@ Do you want to do the clean up?</source>
 Vill du göra rensningen?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2048"/>
-        <location filename="SandMan.cpp" line="2911"/>
-        <location filename="SandMan.cpp" line="3602"/>
-        <location filename="SandMan.cpp" line="5363"/>
-        <location filename="SandMan.cpp" line="5857"/>
-        <location filename="SandMan.cpp" line="5873"/>
+        <location filename="SandMan.cpp" line="2174"/>
+        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3728"/>
+        <location filename="SandMan.cpp" line="5441"/>
+        <location filename="SandMan.cpp" line="5935"/>
+        <location filename="SandMan.cpp" line="5951"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Visa inte detta meddelande igen.</translation>
     </message>
@@ -7423,7 +8364,7 @@ Vill du göra rensningen?</translation>
         <translation type="vanished">Denna låda ger utökad säkerhetsisolering, den är lämplig för att testa obetrodd programvara.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2292"/>
+        <location filename="SandMan.cpp" line="2418"/>
         <source>This box provides standard isolation, it is suitable to run your software to enhance security.</source>
         <translation>Denna låda ger standardisolering, den är lämplig för att köra din programvara för att utöka säkerheten.</translation>
     </message>
@@ -7440,7 +8381,7 @@ This box prevents access to all user data locations, except explicitly granted i
 Denna låda förhindrar tillgång till alla användardataplatser, förutom de uttryckligt tillåtna i resurstillgångsalternativen.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2570"/>
+        <location filename="SandMan.cpp" line="2696"/>
         <source>Unknown operation &apos;%1&apos; requested via command line</source>
         <translation>Okänd operation &apos;%1&apos; begärd via kommandorad</translation>
     </message>
@@ -7530,32 +8471,32 @@ Denna låda förhindrar tillgång till alla användardataplatser, förutom de ut
         <translation type="vanished">Några kompatibilitetsmallar (%1) saknas, troligen raderade, vill du ta bort dem från alla lådor?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2939"/>
+        <location filename="SandMan.cpp" line="3065"/>
         <source>Cleaned up removed templates...</source>
         <translation>Rensade borttagna mallar...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3205"/>
+        <location filename="SandMan.cpp" line="3331"/>
         <source>Executing OnBoxDelete: %1</source>
         <translation>Verkställer &quot;Vidlådraderande&quot;: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3248"/>
+        <location filename="SandMan.cpp" line="3374"/>
         <source>Auto Deleting %1 Content</source>
         <translation>Autoraderar %1 innehåll</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3333"/>
+        <location filename="SandMan.cpp" line="3459"/>
         <source>Removed Shortcut: %1</source>
         <translation>Tog bort genväg: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3430"/>
+        <location filename="SandMan.cpp" line="3556"/>
         <source>Added Shortcut to: %1</source>
         <translation>Adderade genväg till: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3532"/>
+        <location filename="SandMan.cpp" line="3658"/>
         <source>Auto deleting content of %1</source>
         <translation>Autoraderar innehåll i %1</translation>
     </message>
@@ -7564,18 +8505,18 @@ Denna låda förhindrar tillgång till alla användardataplatser, förutom de ut
         <translation type="vanished">Installationskatalog: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3571"/>
+        <location filename="SandMan.cpp" line="3697"/>
         <source>Sandboxie-Plus Version: %1 (%2)</source>
         <translation>Sandboxie-Plus version: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3572"/>
+        <location filename="SandMan.cpp" line="3698"/>
         <source>Current Config: %1</source>
         <translation>Nuvarande konfiguration: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3574"/>
-        <location filename="SandMan.cpp" line="3576"/>
+        <location filename="SandMan.cpp" line="3700"/>
+        <location filename="SandMan.cpp" line="3702"/>
         <source>Data Directory: %1</source>
         <translation>Datakatalog: %1</translation>
     </message>
@@ -7584,7 +8525,7 @@ Denna låda förhindrar tillgång till alla användardataplatser, förutom de ut
         <translation type="vanished">   -   Portabel</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3599"/>
+        <location filename="SandMan.cpp" line="3725"/>
         <source>Sandboxie-Plus was started in portable mode, do you want to put the Sandbox folder into its parent directory?
 Yes will choose: %1
 No will choose: %2</source>
@@ -7593,45 +8534,44 @@ Ja väljer: %1
 Nej väljer: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3645"/>
+        <location filename="SandMan.cpp" line="3771"/>
         <source> for Personal use</source>
         <translation> för personlig användning</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3647"/>
+        <location filename="SandMan.cpp" line="3773"/>
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   -   för icke-kommersiell användning ENDAST</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3702"/>
+        <location filename="SandMan.cpp" line="3828"/>
         <source>Default sandbox not found; creating: %1</source>
         <translation>Standardsandlåda hittades inte; skapar: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3781"/>
+        <location filename="SandMan.cpp" line="3907"/>
         <source>Do you want the setup wizard to be omitted?</source>
         <translation>Vill du att installationsguiden blir utelämnad?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3798"/>
+        <location filename="SandMan.cpp" line="3924"/>
         <source>   -   NOT connected</source>
         <translation>   -   INTE ansluten</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4793"/>
+        <location filename="SandMan.cpp" line="5046"/>
         <source>The program %1 started in box %2 will be terminated in 5 minutes because the box was configured to use features exclusively available to project supporters.</source>
         <translation>Programmet %1 startad i låda %2 kommer att avslutas om 5 minuter för att lådan konfigurerades att använda funktioner exklusivt tillgängliga för projektsupportrar.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4795"/>
+        <location filename="SandMan.cpp" line="5048"/>
         <source>The box %1 is configured to use features exclusively available to project supporters, these presets will be ignored.</source>
         <translation>Låda %1 är konfigurerad att använda funktioner exklusivt tillgängliga för projektsupportrar, dessa inställningar kommer ignoreras.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4776"/>
-        <location filename="SandMan.cpp" line="4784"/>
-        <location filename="SandMan.cpp" line="4796"/>
-        <location filename="SandMan.cpp" line="5010"/>
+        <location filename="SandMan.cpp" line="5029"/>
+        <location filename="SandMan.cpp" line="5037"/>
+        <location filename="SandMan.cpp" line="5049"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Bli en projektsupporter&lt;/a&gt;, och få ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
     </message>
@@ -7644,33 +8584,28 @@ Nej väljer: %2</translation>
         <translation type="vanished">%1 (%2): </translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5021"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>Den valda funktionsuppsättningen är endast tillgänglig för projektsupportrar. Processer startade i en låda med denna funktionsuppsättning aktiverad utan ett supportercertifikat kommer att avslutas efter 5 minuter.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Bli en projektsupporter&lt;/a&gt;, och få ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
+        <translation type="vanished">Den valda funktionsuppsättningen är endast tillgänglig för projektsupportrar. Processer startade i en låda med denna funktionsuppsättning aktiverad utan ett supportercertifikat kommer att avslutas efter 5 minuter.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Bli en projektsupporter&lt;/a&gt;, och få ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
     </message>
     <message>
         <source>The evaluation periode has expired!!!</source>
         <translation type="vanished">Evalueringsperioden har utgått!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5151"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
-        <translation>Supportercertifikatet är inte giltigt för detta bygge, vänligen skaffa ett uppdaterat certifikat</translation>
+        <translation type="vanished">Supportercertifikatet är inte giltigt för detta bygge, vänligen skaffa ett uppdaterat certifikat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5154"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
-        <translation>Supportercertifikatet har utgått%1, vänligen skaffa ett uppdaterat certifikat</translation>
+        <translation type="vanished">Supportercertifikatet har utgått%1, vänligen skaffa ett uppdaterat certifikat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5155"/>
         <source>, but it remains valid for the current build</source>
-        <translation>, men det förblir giltigt för nuvarande bygge</translation>
+        <translation type="vanished">, men det förblir giltigt för nuvarande bygge</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5157"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
-        <translation>Supportercertifikatet utgår om %1 dagar, vänligen skaffa ett uppdaterat certifikat</translation>
+        <translation type="vanished">Supportercertifikatet utgår om %1 dagar, vänligen skaffa ett uppdaterat certifikat</translation>
     </message>
     <message>
         <location filename="SandManRecovery.cpp" line="250"/>
@@ -7733,17 +8668,17 @@ Nej väljer: %2</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5202"/>
+        <location filename="SandMan.cpp" line="5280"/>
         <source>Only Administrators can change the config.</source>
         <translation>Endast administratörer kan ändra konfigurationen.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5212"/>
+        <location filename="SandMan.cpp" line="5290"/>
         <source>Please enter the configuration password.</source>
         <translation>Vänligen för in konfigurationslösenordet.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5220"/>
+        <location filename="SandMan.cpp" line="5298"/>
         <source>Login Failed: %1</source>
         <translation>Inloggning misslyckades: %1</translation>
     </message>
@@ -7756,7 +8691,7 @@ Nej väljer: %2</translation>
         <translation type="vanished">7-zip arkiv (*.7z)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5259"/>
+        <location filename="SandMan.cpp" line="5337"/>
         <source>Do you want to terminate all processes in all sandboxes?</source>
         <translation>Vill du avsluta alla processer i alla sandlådor?</translation>
     </message>
@@ -7765,39 +8700,39 @@ Nej väljer: %2</translation>
         <translation type="vanished">Avsluta alla utan att fråga</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5317"/>
+        <location filename="SandMan.cpp" line="5395"/>
         <source>Please enter the duration, in seconds, for disabling Forced Programs rules.</source>
         <translation>Vänligen för in varaktigheten, i sekunder, för inaktivering av tvingade programs regler.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5362"/>
+        <location filename="SandMan.cpp" line="5440"/>
         <source>Sandboxie-Plus was started in portable mode and it needs to create necessary services. This will prompt for administrative privileges.</source>
         <translation>Sandboxie-Plus startades i portabelt läge och det behöver skapa nödvändiga tjänster. Detta ger förfrågan om administrativa rättigheter.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5400"/>
+        <location filename="SandMan.cpp" line="5478"/>
         <source>CAUTION: Another agent (probably SbieCtrl.exe) is already managing this Sandboxie session, please close it first and reconnect to take over.</source>
         <translation>FÖRSIKTIG: En annan agent (troligen SbieCtrl.exe) hanterar redan denna Sandboxie-session, vänligen stäng den först och återanslut för att ta över.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
-        <location filename="SandMan.cpp" line="5511"/>
-        <location filename="SandMan.cpp" line="6215"/>
+        <location filename="SandMan.cpp" line="5587"/>
+        <location filename="SandMan.cpp" line="5589"/>
+        <location filename="SandMan.cpp" line="6293"/>
         <source>Sandboxie-Plus - Error</source>
         <translation>Sandboxie-Plus - Fel</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
+        <location filename="SandMan.cpp" line="5587"/>
         <source>Failed to stop all Sandboxie components</source>
         <translation>Lyckades inte stoppa alla Sandboxie-komponenter</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5511"/>
+        <location filename="SandMan.cpp" line="5589"/>
         <source>Failed to start required Sandboxie components</source>
         <translation>Lyckades inte starta krävda Sandboxie-komponenter</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5513"/>
+        <location filename="SandMan.cpp" line="5591"/>
         <source>Maintenance operation failed (%1)</source>
         <translation>Underhållsoperationen misslyckades (%1)</translation>
     </message>
@@ -7806,297 +8741,302 @@ Nej väljer: %2</translation>
         <translation type="vanished">Underhållsoperationen lyckades</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1691"/>
+        <location filename="SandMan.cpp" line="1796"/>
         <source>Click to run installer</source>
         <translation>Klicka för att köra installeraren</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1690"/>
+        <location filename="SandMan.cpp" line="1795"/>
         <source>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus release %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;Det finns en ny Sandboxie-Plus utgivning %1 redo&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="593"/>
+        <location filename="SandMan.cpp" line="683"/>
         <source>Something is about to be installed into box %1. Take a snapshot of the box first, so that the installation can be gone back on (Snapshots Manager)?
 
 Yes turns this on for all boxes; it can be turned off again in the global settings, on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="595"/>
+        <location filename="SandMan.cpp" line="685"/>
         <source>Don&apos;t ask again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="614"/>
-        <location filename="SandMan.cpp" line="3556"/>
+        <location filename="SandMan.cpp" line="704"/>
+        <location filename="SandMan.cpp" line="3682"/>
         <source>Sandboxie-Plus Insider [%1]</source>
         <translation>Sandboxie-Plus Insider [%1]</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="619"/>
+        <location filename="SandMan.cpp" line="709"/>
         <source> (Administrator)</source>
         <translation> (Administratör)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="723"/>
+        <location filename="SandMan.cpp" line="822"/>
         <source>%1: setup: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="736"/>
+        <location filename="SandMan.cpp" line="835"/>
         <source>%1: templates suggested for what is in this box: %2. They can be turned on in the box&apos;s options under App Templates.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="738"/>
+        <location filename="SandMan.cpp" line="837"/>
         <source>%1: templates of this box that are not meant for its version of Wine: %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="749"/>
+        <location filename="SandMan.cpp" line="848"/>
         <source>%1: setup finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="751"/>
+        <location filename="SandMan.cpp" line="850"/>
         <source>%1: setup incomplete, the program was not started; it is tried again with the next start. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="946"/>
+        <location filename="SandMan.cpp" line="1048"/>
         <source>Start the Wineboxie service so that it stays until it is stopped. Without this it is started when it is needed and leaves when no box is running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="953"/>
+        <location filename="SandMan.cpp" line="1055"/>
         <source>Virtual Disks</source>
         <translation>Virtuella diskar</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="994"/>
+        <location filename="SandMan.cpp" line="1096"/>
         <source>Contribute to Sandboxie-Plus</source>
         <translation>Bidra till Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="995"/>
+        <location filename="SandMan.cpp" line="1097"/>
         <source>Troubleshooting Wizard</source>
         <translation>Felsökningsguide</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="997"/>
+        <location filename="SandMan.cpp" line="1099"/>
         <source>Troubleshoot with an AI Agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="998"/>
+        <location filename="SandMan.cpp" line="1100"/>
         <source>Set up an AI agent to look at a sandbox with you - which clients are supported, and the exact configuration each one needs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1016"/>
-        <location filename="SandMan.cpp" line="1305"/>
+        <location filename="SandMan.cpp" line="1102"/>
+        <source>Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1121"/>
+        <location filename="SandMan.cpp" line="1410"/>
         <source>&amp;Winebox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1021"/>
-        <location filename="SandMan.cpp" line="1314"/>
+        <location filename="SandMan.cpp" line="1126"/>
+        <location filename="SandMan.cpp" line="1419"/>
         <source>Import Wine Prefixes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1022"/>
-        <location filename="SandMan.cpp" line="1315"/>
+        <location filename="SandMan.cpp" line="1127"/>
+        <location filename="SandMan.cpp" line="1420"/>
         <source>Install a Program...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1024"/>
+        <location filename="SandMan.cpp" line="1129"/>
         <source>Import Boxes</source>
         <translation>Importera lådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1026"/>
+        <location filename="SandMan.cpp" line="1131"/>
         <source>Export Boxes</source>
         <translation>Exportera lådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1030"/>
-        <location filename="SandMan.cpp" line="1209"/>
+        <location filename="SandMan.cpp" line="1135"/>
+        <location filename="SandMan.cpp" line="1314"/>
         <source>Suspend All Processes</source>
         <translation>Upphäv alla processer</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1032"/>
-        <location filename="SandMan.cpp" line="1211"/>
+        <location filename="SandMan.cpp" line="1137"/>
+        <location filename="SandMan.cpp" line="1316"/>
         <source>Lock All Encrypted Boxes</source>
         <translation>Lås alla krypterade lådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1063"/>
-        <location filename="SandMan.cpp" line="1261"/>
+        <location filename="SandMan.cpp" line="1168"/>
+        <location filename="SandMan.cpp" line="1366"/>
         <source>Return to Default Desktop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1069"/>
-        <location filename="SandMan.cpp" line="1266"/>
+        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1371"/>
         <source>Restart As Admin</source>
         <translation>Starta om som Admin</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1224"/>
         <source>Auto Expand Tree</source>
         <translation>Autoexpandera träd</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1170"/>
+        <location filename="SandMan.cpp" line="1275"/>
         <source>AI Agent Connection (MCP)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1172"/>
-        <location filename="SandMan.cpp" line="4196"/>
+        <location filename="SandMan.cpp" line="1277"/>
+        <location filename="SandMan.cpp" line="4337"/>
         <source>Let a local AI agent inspect this Sandboxie installation. Off until you turn it on, and unreachable from inside a sandbox.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1279"/>
         <source>AI Agent Session Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1175"/>
+        <location filename="SandMan.cpp" line="1280"/>
         <source>Everything the agent has asked for and what you answered. Opens on its own when an agent connects.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1178"/>
-        <location filename="SandMan.cpp" line="1352"/>
-        <location filename="SandMan.cpp" line="1634"/>
-        <location filename="SandMan.cpp" line="1635"/>
+        <location filename="SandMan.cpp" line="1283"/>
+        <location filename="SandMan.cpp" line="1457"/>
+        <location filename="SandMan.cpp" line="1739"/>
+        <location filename="SandMan.cpp" line="1740"/>
         <source>Edit Sandboxie.ini</source>
         <translation>Redigera Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1181"/>
+        <location filename="SandMan.cpp" line="1286"/>
         <source>Edit Templates.ini</source>
         <translation>Redigera mallar.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1183"/>
+        <location filename="SandMan.cpp" line="1288"/>
         <source>Edit Sandboxie-Plus.ini</source>
         <translation>Redigera Sandboxie-Plus.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1187"/>
-        <location filename="SandMan.cpp" line="1355"/>
+        <location filename="SandMan.cpp" line="1292"/>
+        <location filename="SandMan.cpp" line="1460"/>
         <source>Reload configuration</source>
         <translation>Ladda om konfigurationen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1317"/>
+        <location filename="SandMan.cpp" line="1422"/>
         <source>Import Sandboxes</source>
         <translation>Importera sandlådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1319"/>
+        <location filename="SandMan.cpp" line="1424"/>
         <source>Export Sandboxes</source>
         <translation>Exportera sandlådor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1412"/>
+        <location filename="SandMan.cpp" line="1517"/>
         <source>New-Box Menu</source>
         <translation>Ny lådas meny</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1432"/>
+        <location filename="SandMan.cpp" line="1537"/>
         <source>Edit-ini Menu</source>
         <translation>Redigera ini-menyn</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1450"/>
+        <location filename="SandMan.cpp" line="1555"/>
         <source>AI Agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1481"/>
+        <location filename="SandMan.cpp" line="1586"/>
         <source>Toolbar Items</source>
         <translation>Verktygsfältposter</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1483"/>
+        <location filename="SandMan.cpp" line="1588"/>
         <source>Reset Toolbar</source>
         <translation>Återställ verktygsrad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1694"/>
+        <location filename="SandMan.cpp" line="1799"/>
         <source>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;Det finns en ny Sandboxie-Plus uppdatering %1 redo&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1695"/>
+        <location filename="SandMan.cpp" line="1800"/>
         <source>Click to apply update</source>
         <translation>Klicka för att tillämpa uppdateringen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1698"/>
+        <location filename="SandMan.cpp" line="1803"/>
         <source>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update v%1 available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;Det finns en ny Sandboxie-Plus uppdatering v%1 tillgänglig&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1791"/>
+        <location filename="SandMan.cpp" line="1896"/>
         <source>Boxes: %1 (%2 active)  |  Processes: %3  |  Memory: %4</source>
         <translation>Lådor: %1 (%2 aktiv)  |  Processer: %3  |  Minne: %4</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2248"/>
+        <location filename="SandMan.cpp" line="2374"/>
         <source>&lt;b&gt;Open box.&lt;/b&gt; A Wine prefix and nothing more: a Windows installation of its own for its programs, apart from the other boxes but not from your system. Its programs can read and change every file you can (the whole system is their drive Z:), use the network, and see your other programs. For software you trust and that needs no confinement. It is the one type that needs no certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2253"/>
+        <location filename="SandMan.cpp" line="2379"/>
         <source>&lt;b&gt;Application compartment.&lt;/b&gt; It keeps a program&apos;s changes together without confining the program. The box&apos;s programs see your files, but what they change or create in your home folder is written into the box and not into the real files; there it can be looked at, recovered, or deleted with the box. Processes, devices, the network and your session are shared with the system, so this is no protection from a program that means harm. For software you trust but do not want writing into your home folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2260"/>
+        <location filename="SandMan.cpp" line="2386"/>
         <source>&lt;b&gt;Standard isolated box.&lt;/b&gt; For software you want to keep at a distance. Its programs see your files but cannot change them: what they write to your home folder stays in the box. They run apart from your other programs and can neither see nor signal them, reach only the graphics and sound devices, have no access to your session&apos;s services (D-Bus), and are refused what a program has no business asking of the system, such as mounting or loading kernel modules. The network is there unless you block it or give the box firewall rules.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2268"/>
+        <location filename="SandMan.cpp" line="2394"/>
         <source>&lt;b&gt;Security hardened box.&lt;/b&gt; For software you do not trust. All that a standard isolated box does, and stricter: no network unless you allow it, more requests to the system refused, and no access to the X11 display where your session offers Wayland, so that its programs cannot watch your other windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2276"/>
+        <location filename="SandMan.cpp" line="2402"/>
         <source>&lt;b&gt;With data protection&lt;/b&gt; your files are not shown to the box at all: not your home folder, not the folders of other users, and not the drives mounted under /media, /mnt and /run/media. Its programs see the Wine prefix, a home folder of the box&apos;s own, and the folders you give the box on the Resource Access page. For software that should not be able to read your documents.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2279"/>
+        <location filename="SandMan.cpp" line="2405"/>
         <source>A box&apos;s rules are put in place when it starts and hold until it stops. Under X11 a program in any box can see your other windows and what is typed into them. A Windows program under Wine can also act as a Linux program, so no box here is as tight as a driver-based sandbox on Windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2288"/>
+        <location filename="SandMan.cpp" line="2414"/>
         <source>This box provides &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enhanced security isolation&lt;/a&gt;, it is suitable to test untrusted software.</source>
         <translation>Denna låda tillhandahåller &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;utökad säkerhetsisolering&lt;/a&gt;, den är lämplig för att prova obetrodda program.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2296"/>
+        <location filename="SandMan.cpp" line="2422"/>
         <source>This box does not enforce isolation, it is intended to be used as an &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;application compartment&lt;/a&gt; for software virtualization only.</source>
         <translation>Denna låda påtvingar inte isolering, den är menad att användas som en &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;applikationsbehållare&lt;/a&gt; endast för programvirtualisering.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2299"/>
+        <location filename="SandMan.cpp" line="2425"/>
         <source>This box will be &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; and &lt;a href=&quot;sbie://docs/black-box&quot;&gt;access to sandboxed processes will be guarded&lt;/a&gt;.</source>
         <translation>Denna låda kommer bli &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;krypterad&lt;/a&gt; och &lt;a href=&quot;sbie://docs/black-box&quot;&gt;tillgång till sandlådade processer kommer bevakas&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2304"/>
+        <location filename="SandMan.cpp" line="2430"/>
         <source>&lt;br /&gt;&lt;br /&gt;This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to all user data&lt;/a&gt; locations, except explicitly granted in the Resource Access options.</source>
         <translation>&lt;br /&gt;&lt;br /&gt;Denna låda &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;förhindrar tillgång till alla användardataplatser&lt;/a&gt; , förutom de uttryckligen tillåtna alternativen i Resurstillgång.</translation>
     </message>
@@ -8120,7 +9060,7 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
         <translation type="vanished">Skriv lådnamnet vilken du ska ange:</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="52"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="89"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
@@ -8129,7 +9069,7 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
         <translation>Sandboxie-Plus varning</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <source>The value is not an existing directory or executable.</source>
         <translation>Värdet är inte en existerande katalog eller verkställare.</translation>
     </message>
@@ -8144,78 +9084,78 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
         <translation>Användaren avbröt denna operation.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2909"/>
+        <location filename="SandMan.cpp" line="3035"/>
         <source>Some compatibility templates are missing:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Probably deleted, do you want to remove them from all boxes?</source>
         <translation>Några kompatibilitetsmallar saknas:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Troligen raderade, vill du ta bort dem från alla lådor?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3024"/>
+        <location filename="SandMan.cpp" line="3150"/>
         <source>The box %1 is for %2, not for Wine&apos;s default prefix %3, and could not be renamed: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3028"/>
+        <location filename="SandMan.cpp" line="3154"/>
         <source>The box %1 was for %2; it is %3 now, as %1 is Wine&apos;s default prefix %4.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3163"/>
         <source>The box %1 is Wine&apos;s default prefix %2 as well, as the box %3 is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3043"/>
+        <location filename="SandMan.cpp" line="3169"/>
         <source>The box %1, Wine&apos;s default prefix %2, was added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3050"/>
+        <location filename="SandMan.cpp" line="3176"/>
         <source>The box %1 runs with the system&apos;s Wine again: it is Wine&apos;s default prefix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3054"/>
+        <location filename="SandMan.cpp" line="3180"/>
         <source>The box %1 is an open box again: it is Wine&apos;s default prefix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3058"/>
+        <location filename="SandMan.cpp" line="3184"/>
         <source>The box %1 is no portable box: it is Wine&apos;s default prefix, Wineboxie&apos;s settings are not kept in it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3073"/>
+        <location filename="SandMan.cpp" line="3199"/>
         <source>USB sandbox not found; creating: %1</source>
         <translation>USB-sandlåda hittades inte; skapar: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3428"/>
+        <location filename="SandMan.cpp" line="3554"/>
         <source>Updated Shortcut to: %1</source>
         <translation>Uppdaterade genväg till :%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3486"/>
-        <location filename="SandMan.cpp" line="3494"/>
+        <location filename="SandMan.cpp" line="3612"/>
+        <location filename="SandMan.cpp" line="3620"/>
         <source>Executing OnBoxTerminate: %1</source>
         <translation>Verkställer VidLådTerminering:%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3536"/>
+        <location filename="SandMan.cpp" line="3662"/>
         <source>The content of %1 could not be deleted: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3546"/>
+        <location filename="SandMan.cpp" line="3672"/>
         <source>Auto removing sandbox %1</source>
         <translation>Autoborttager sandlåda %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3683"/>
+        <location filename="SandMan.cpp" line="3809"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3741"/>
+        <location filename="SandMan.cpp" line="3867"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
         <oldsource>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
@@ -8224,17 +9164,17 @@ Please check if there is an update for sandboxie.</oldsource>
 Vänligen kontrollera om det finns en uppdatering för Sandboxie.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3750"/>
+        <location filename="SandMan.cpp" line="3876"/>
         <source>Don&apos;t show this message again for the current build.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3757"/>
+        <location filename="SandMan.cpp" line="3883"/>
         <source>Your Windows build %1 exceeds the current known support capabilities of your Sandboxie version, Sandboxie will attempt to use the last-known offsets which may cause system instability.</source>
         <translation>Ditt windows-bygge %1 överstiger de nuvarande kända supportförmågorna av din Sandboxie-version, Sandboxie kommer försöka använda de senast-kända kompensationerna vilket kan orsaka systeminstabilitet.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3788"/>
+        <location filename="SandMan.cpp" line="3914"/>
         <source>Sandman did not finish enumerating installed windows updates last time, it probably hangs.
 Do you want to disable Windows Updates scanning from the software compatibility detection?</source>
         <oldsource>Sandman die not finish enumerating installed windows updates last time, it probably hang.
@@ -8243,99 +9183,99 @@ Do you want to disable Windows Updates scanning from the the software compatibil
 Vill du inaktivera Windows updates-skanning hos Software compatibility detection?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4015"/>
+        <location filename="SandMan.cpp" line="4141"/>
         <source>Failed to configure hotkey %1, error: %2</source>
         <translation>Lyckades inte konfigurera snabbkommando %1, fel:%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4102"/>
+        <location filename="SandMan.cpp" line="4243"/>
         <source>The AI agent connection is turned off in the settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4114"/>
+        <location filename="SandMan.cpp" line="4255"/>
         <source>The AI agent connection is disabled by AllowAiAgent=n in Sandboxie.ini</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4135"/>
+        <location filename="SandMan.cpp" line="4276"/>
         <source>An AI agent can now connect to Sandboxie on %1%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4146"/>
+        <location filename="SandMan.cpp" line="4287"/>
         <source>The AI agent connection is closed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4190"/>
-        <location filename="SandMan.cpp" line="4224"/>
+        <location filename="SandMan.cpp" line="4331"/>
+        <location filename="SandMan.cpp" line="4365"/>
         <source>Turned off for this machine by AllowAiAgent=n in Sandboxie.ini.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4192"/>
+        <location filename="SandMan.cpp" line="4333"/>
         <source>Turned off in Settings, under General Config, AI Agent.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4194"/>
+        <location filename="SandMan.cpp" line="4335"/>
         <source>An AI agent can connect. Click to close the connection.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4233"/>
-        <location filename="SandMan.cpp" line="4332"/>
+        <location filename="SandMan.cpp" line="4374"/>
+        <location filename="SandMan.cpp" line="4473"/>
         <source>The AI agent connection could not be opened. The message log has the reason.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4256"/>
+        <location filename="SandMan.cpp" line="4397"/>
         <source>An unidentified program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4263"/>
+        <location filename="SandMan.cpp" line="4404"/>
         <source>connected, waiting to be authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4264"/>
+        <location filename="SandMan.cpp" line="4405"/>
         <source>%1 connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4285"/>
+        <location filename="SandMan.cpp" line="4426"/>
         <source>MCP: ignored a connection request from %1 (asked too recently)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4286"/>
+        <location filename="SandMan.cpp" line="4427"/>
         <source>an unidentified application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4290"/>
+        <location filename="SandMan.cpp" line="4431"/>
         <source>An application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4293"/>
+        <location filename="SandMan.cpp" line="4434"/>
         <source>asking to connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4294"/>
+        <location filename="SandMan.cpp" line="4435"/>
         <source>%1 is asking to connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4298"/>
+        <location filename="SandMan.cpp" line="4439"/>
         <source>%1 is asking to connect an AI agent to Sandboxie-Plus.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4299"/>
+        <location filename="SandMan.cpp" line="4440"/>
         <source>Allowing this lets the agent read Sandboxie&apos;s own documentation straight away.
 
 To look at YOUR sandboxes - what exists, what is running, what was blocked - it then has to ask you for a code, which this window will show you. To change anything, start anything or stop anything, it has to ask you again, every time.
@@ -8346,221 +9286,291 @@ If you did not just ask an AI assistant to look at Sandboxie, refuse this.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4305"/>
+        <location filename="SandMan.cpp" line="4446"/>
         <source>Allow the Connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4315"/>
+        <location filename="SandMan.cpp" line="4456"/>
         <source>the connection was refused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4316"/>
+        <location filename="SandMan.cpp" line="4457"/>
         <source>not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4319"/>
+        <location filename="SandMan.cpp" line="4460"/>
         <source>MCP: declined a connection request from %1 (%2 in a row - further requests ignored for a minute)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4323"/>
+        <location filename="SandMan.cpp" line="4464"/>
         <source>MCP: declined a connection request from %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4329"/>
+        <location filename="SandMan.cpp" line="4470"/>
         <source>the connection was allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4358"/>
+        <location filename="SandMan.cpp" line="4499"/>
         <source>An AI agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4360"/>
+        <location filename="SandMan.cpp" line="4501"/>
         <source>waiting for the code below to be read to it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4361"/>
+        <location filename="SandMan.cpp" line="4502"/>
         <source>%1 asked to be authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4366"/>
+        <location filename="SandMan.cpp" line="4507"/>
         <source>MCP: %1 is asking to connect; a pairing code is displayed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4371"/>
-        <location filename="SandMan.cpp" line="4392"/>
-        <location filename="SandMan.cpp" line="4400"/>
+        <location filename="SandMan.cpp" line="4512"/>
+        <location filename="SandMan.cpp" line="4533"/>
+        <location filename="SandMan.cpp" line="4541"/>
         <source>an AI agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4378"/>
+        <location filename="SandMan.cpp" line="4519"/>
         <source>this program will be authorised without asking from now on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4379"/>
+        <location filename="SandMan.cpp" line="4520"/>
         <source>MCP: %1 will be authorised without asking from now on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4385"/>
+        <location filename="SandMan.cpp" line="4526"/>
         <source>authorised - it can read freely, and must ask for anything else</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4386"/>
+        <location filename="SandMan.cpp" line="4527"/>
         <source>%1 is now authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4387"/>
+        <location filename="SandMan.cpp" line="4528"/>
         <source>MCP: %1 is now authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4394"/>
+        <location filename="SandMan.cpp" line="4535"/>
         <source>%1 failed to authorise (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4395"/>
+        <location filename="SandMan.cpp" line="4536"/>
         <source>MCP: %1 failed to authorise (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4402"/>
+        <location filename="SandMan.cpp" line="4543"/>
         <source>suspended after an hour idle - it must be authorised again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4403"/>
+        <location filename="SandMan.cpp" line="4544"/>
         <source>the session for %1 was suspended after an hour idle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4404"/>
+        <location filename="SandMan.cpp" line="4545"/>
         <source>MCP: the session for %1 was suspended after an hour idle; it can be resumed by authorising again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4412"/>
+        <location filename="SandMan.cpp" line="4553"/>
         <source>MCP: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4558"/>
-        <location filename="SandMan.cpp" line="4562"/>
-        <location filename="SandMan.cpp" line="4568"/>
-        <location filename="SandMan.cpp" line="4570"/>
+        <location filename="SandMan.cpp" line="4702"/>
+        <location filename="SandMan.cpp" line="4712"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4775"/>
+        <location filename="SandMan.cpp" line="4745"/>
+        <location filename="SandMan.cpp" line="4826"/>
+        <location filename="SandMan.cpp" line="6670"/>
+        <source>Troubleshoot...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4746"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4751"/>
+        <source>Message Details...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4752"/>
+        <source>Copy Full Message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4768"/>
+        <source>Select a message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4769"/>
+        <source>Select a single message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4770"/>
+        <location filename="SandMan.cpp" line="4830"/>
+        <source>No troubleshooting procedure is available for this message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4771"/>
+        <source>Troubleshoot the selected message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4802"/>
+        <source>Message Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4805"/>
+        <source>Time: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4807"/>
+        <source>Message: SBIE%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4809"/>
+        <source>Sandbox: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4811"/>
+        <source>Process: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4822"/>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4824"/>
+        <location filename="SandMan.cpp" line="6482"/>
+        <location filename="SandMan.cpp" line="6491"/>
+        <location filename="SandMan.cpp" line="6614"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="5028"/>
         <source>The box %1 is configured to use features exclusively available to project supporters.</source>
         <translation>Lådan %1 är konfigurerad att använda egenskaper exklusivt tillgängliga till projektsupportrar.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4780"/>
+        <location filename="SandMan.cpp" line="5033"/>
         <source>The box %1 is configured to use features which require an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>Lådan %1 är konfigurerad att använda egenskaper som kräver ett &lt;b&gt;avancerat&lt;b&gt; supportercertifikat.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4782"/>
-        <location filename="SandMan.cpp" line="5008"/>
+        <location filename="SandMan.cpp" line="5035"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Uppgradera ditt certifikat&lt;/a&gt; för att låsa upp avancerade egenskaper.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5004"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
-        <translation>Den valda egenskapen kräver ett &lt;b&gt;avancerat&lt;b&gt; supportercertifikat.</translation>
+        <translation type="vanished">Den valda egenskapen kräver ett &lt;b&gt;avancerat&lt;b&gt; supportercertifikat.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5006"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
-        <translation>&lt;br /&gt;du behöver vara på nivån Great Patreon eller högre för att låsa upp denna egenskap.</translation>
+        <translation type="vanished">&lt;br /&gt;du behöver vara på nivån Great Patreon eller högre för att låsa upp denna egenskap.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5018"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>De valda egenskaperna är endast tillgängliga för projektsupportrar.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;bli en projektsupporter&lt;/a&gt;, och mottag ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
+        <translation type="vanished">De valda egenskaperna är endast tillgängliga för projektsupportrar.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;bli en projektsupporter&lt;/a&gt;, och mottag ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5064"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
-        <translation>Certifikatet du försöker använda har blockerats, vilket menas att det har blivit ogiltigt av en orsak. Varje försök att använda det innebär ett brytande av dess användarvillkor!</translation>
+        <translation type="vanished">Certifikatet du försöker använda har blockerats, vilket menas att det har blivit ogiltigt av en orsak. Varje försök att använda det innebär ett brytande av dess användarvillkor!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5076"/>
         <source>The Certificate Signature is invalid!</source>
-        <translation>Certifikatssignaturen är ogiltig!</translation>
+        <translation type="vanished">Certifikatssignaturen är ogiltig!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5077"/>
         <source>The Certificate is not suitable for this product.</source>
-        <translation>Certifikatet är inte tillämpligt för denna produkt.</translation>
+        <translation type="vanished">Certifikatet är inte tillämpligt för denna produkt.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5078"/>
         <source>The Certificate is node locked.</source>
-        <translation>Certifikatet är nod-låst.</translation>
+        <translation type="vanished">Certifikatet är nod-låst.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5082"/>
         <source>The support certificate is not valid.
 Error: %1</source>
-        <translation>Supportcertifikatet är inte giltigt.
+        <translation type="vanished">Supportcertifikatet är inte giltigt.
 Fel: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5260"/>
-        <location filename="SandMan.cpp" line="5291"/>
+        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5369"/>
         <source>Don&apos;t ask in future</source>
         <translation>Fråga inte i framtiden</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5290"/>
+        <location filename="SandMan.cpp" line="5368"/>
         <source>Do you want to terminate all processes in encrypted sandboxes, and unmount them?</source>
         <translation>Vill du avsluta alla processer i krypterade sandlådor, och avmontera dem?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5404"/>
+        <location filename="SandMan.cpp" line="5482"/>
         <source>&lt;b&gt;ERROR:&lt;/b&gt; The Sandboxie-Plus Manager (SandMan.exe) does not have a valid signature (SandMan.exe.sig). Please download a trusted release from the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;official Download page&lt;/a&gt;.</source>
         <translation>&lt;b&gt;FEL:&lt;/b&gt; Sandboxie-Plus hanterare (SandMan.exe) har inte en giltig signatur (SandMan.exe.sig). Vänligen nedladda en betrodd utgåva från den &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;officiella nedladdningssidan&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5541"/>
+        <location filename="SandMan.cpp" line="5619"/>
         <source>Executing maintenance operation, please wait...</source>
         <translation>Verkställer underhållsoperationen, vänligen vänta...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5685"/>
+        <location filename="SandMan.cpp" line="5763"/>
         <source>In the Plus UI, this functionality has been integrated into the main sandbox list view.</source>
         <translation>I användargränssnittet i Plus, har denna funktion integrerats in i huvudsandlådans listöversikt.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5686"/>
+        <location filename="SandMan.cpp" line="5764"/>
         <source>Using the box/group context menu, you can move boxes and groups to other groups. You can also use drag and drop to move the items around. Alternatively, you can also use the arrow keys while holding ALT down to move items up and down within their group.&lt;br /&gt;You can create new boxes and groups from the Sandbox menu.</source>
         <translation>Vid användning av låd-/gruppsnabbmenyn, kan du flytta lådor och grupper till andra grupper. Du kan också dra och släppa för att flytta omkring poster. Alternativt, du kan också använda piltangenterna medans du håller ner ALT för flytta poster upp och ner inom dess grupp.&lt;br /&gt;Du kan skapa nya lådor och grupper från menyn Sandlåda.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5754"/>
+        <location filename="SandMan.cpp" line="5832"/>
         <source>Do you also want to reset hidden message boxes (yes), or only all log messages (no)?</source>
         <translation>Vill du också återställa dolda meddelandelådor (Ja), eller bara alla loggmeddelanden (Nej)?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5855"/>
+        <location filename="SandMan.cpp" line="5933"/>
         <source>You are about to edit the Templates.ini, this is generally not recommended.
 This file is part of Sandboxie and all change done to it will be reverted next time Sandboxie is updated.</source>
         <oldsource>You are about to edit the Templates.ini, thsi is generally not recommeded.
@@ -8569,294 +9579,324 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 Denna fil är en del av Sandboxie och alla ändringar gjorda i den återställs nästa gång Sandboxie uppdateras.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5871"/>
+        <location filename="SandMan.cpp" line="5949"/>
         <source>The changes will be applied automatically whenever the file gets saved.</source>
         <translation>Ändringarna tillämpas automatiskt närhelst filen sparas.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5872"/>
+        <location filename="SandMan.cpp" line="5950"/>
         <source>The changes will be applied automatically as soon as the editor is closed.</source>
         <translation>Ändringarna tillämpas automatiskt så fort som redigeraren stängs.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5941"/>
+        <location filename="SandMan.cpp" line="6019"/>
         <source>No editor could be started for %1. Set one in the settings, under General Config.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5983"/>
+        <location filename="SandMan.cpp" line="6061"/>
         <source>Sandboxie config has been reloaded</source>
         <translation>Sandboxie-konfigurationen har laddats om</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6138"/>
+        <location filename="SandMan.cpp" line="6216"/>
         <source>Error Status: 0x%1 (%2)</source>
         <translation>Felstatus: 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6139"/>
+        <location filename="SandMan.cpp" line="6217"/>
         <source>Unknown</source>
         <translation>Okänd</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6141"/>
+        <location filename="SandMan.cpp" line="6219"/>
         <source>Administrator rights are required for this operation.</source>
         <translation>Administratörsrättigheter krävs för denna operation.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6142"/>
+        <location filename="SandMan.cpp" line="6220"/>
         <source>Failed to execute: %1</source>
         <translation>Lyckades inte verkställa: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6143"/>
+        <location filename="SandMan.cpp" line="6221"/>
         <source>Failed to connect to the driver</source>
         <translation>Lyckades inte ansluta till drivrutinen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6144"/>
+        <location filename="SandMan.cpp" line="6222"/>
         <source>Failed to communicate with Sandboxie Service: %1</source>
         <translation>Lyckades inte kommunicera med Sandboxies tjänst: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6145"/>
+        <location filename="SandMan.cpp" line="6223"/>
         <source>An incompatible Sandboxie %1 was found. Compatible versions: %2</source>
         <translation>En inkompatibel Sandboxie %1 hittades. Kompatibla versioner: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6146"/>
+        <location filename="SandMan.cpp" line="6224"/>
         <source>Can&apos;t find Sandboxie installation path.</source>
         <translation>Kan inte finna Sandboxies installationssökväg.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6147"/>
+        <location filename="SandMan.cpp" line="6225"/>
         <source>Failed to copy configuration from sandbox %1: %2</source>
         <translation>Lyckades inte kopiera konfigurationen från sandlåda %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6148"/>
+        <location filename="SandMan.cpp" line="6226"/>
         <source>A sandbox of the name %1 already exists</source>
         <translation>En sandlåda med namnet %1 existerar redan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6149"/>
+        <location filename="SandMan.cpp" line="6227"/>
         <source>Failed to delete sandbox %1: %2</source>
         <translation>Lyckades inte radera sandlåda %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6150"/>
+        <location filename="SandMan.cpp" line="6228"/>
         <source>The sandbox name can not be longer than 32 characters.</source>
         <translation>Sandlådenamnet kan inte vara längre än 32 tecken.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6151"/>
+        <location filename="SandMan.cpp" line="6229"/>
         <source>The sandbox name can not be a device name.</source>
         <translation>Sandlådenamnet kan inte vara ett enhetsnamn.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6152"/>
+        <location filename="SandMan.cpp" line="6230"/>
         <source>The sandbox name can contain only letters, digits and underscores which are displayed as spaces.</source>
         <translation>Sandlådenamnet kan bara innehålla bokstäver, siffror och understrykningar vilka visas som utrymmen.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6153"/>
+        <location filename="SandMan.cpp" line="6231"/>
         <source>Failed to terminate all processes</source>
         <translation>Lyckades inte avsluta alla processer</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6154"/>
+        <location filename="SandMan.cpp" line="6232"/>
         <source>Delete protection is enabled for the sandbox</source>
         <translation>Raderingsskydd är aktiverat för sandlådan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6155"/>
+        <location filename="SandMan.cpp" line="6233"/>
         <source>All sandbox processes must be stopped before the box content can be deleted</source>
         <translation>Alla sandlådeprocesser måste stoppas innan lådinnehållet kan raderas</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6156"/>
+        <location filename="SandMan.cpp" line="6234"/>
         <source>Error deleting sandbox folder: %1</source>
         <translation>Fel vid radering av sandlådemapp: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6157"/>
+        <location filename="SandMan.cpp" line="6235"/>
         <source>All processes in a sandbox must be stopped before it can be renamed.</source>
         <oldsource>A all processes in a sandbox must be stopped before it can be renamed.</oldsource>
         <translation>Alla processer i en sandlåda behöver stoppas innan den kan namnändras.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6159"/>
+        <location filename="SandMan.cpp" line="6237"/>
         <source>A sandbox must be emptied before it can be deleted.</source>
         <translation>En sandlåda måste tömmas innan den kan raderas.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6160"/>
+        <location filename="SandMan.cpp" line="6238"/>
         <source>Failed to move directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Lyckades inte flytta katalog &apos;%1&apos; till &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6161"/>
+        <location filename="SandMan.cpp" line="6239"/>
         <source>Failed to move box image &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Lyckades inte flytta lådavbild %1 till %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6162"/>
+        <location filename="SandMan.cpp" line="6240"/>
         <source>This Snapshot operation can not be performed while processes are still running in the box.</source>
         <translation>Denna ögonblicksbildoperation kan inte utföras medan processer fortfarande kör i lådan.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6163"/>
+        <location filename="SandMan.cpp" line="6241"/>
         <source>Failed to create directory for new snapshot</source>
         <translation>Lyckades inte skapa katalog för ny ögonblicksbild</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6164"/>
+        <location filename="SandMan.cpp" line="6242"/>
         <source>Failed to copy box data files</source>
         <translation>Lyckades inte kopiera låddatafiler</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6165"/>
+        <location filename="SandMan.cpp" line="6243"/>
         <source>Snapshot not found</source>
         <translation>Ögonblicksbild hittades inte</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6166"/>
+        <location filename="SandMan.cpp" line="6244"/>
         <source>Error merging snapshot directories &apos;%1&apos; with &apos;%2&apos;, the snapshot has not been fully merged.</source>
         <translation>Fel vid sammanförande av ögonblicksbildkataloger &apos;%1&apos; med &apos;%2&apos;. Ögonblicksbilden har inte blivit helt sammanförd.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6167"/>
+        <location filename="SandMan.cpp" line="6245"/>
         <source>Failed to remove old snapshot directory &apos;%1&apos;</source>
         <translation>Lyckades inte ta bort gammal ögonblicksbildkatalog &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6168"/>
+        <location filename="SandMan.cpp" line="6246"/>
         <source>Can&apos;t remove a snapshot that is shared by multiple later snapshots</source>
         <translation>Kan inte ta bort en ögonblicksbild som delas av flera senare ögonblicksbilder</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6169"/>
+        <location filename="SandMan.cpp" line="6247"/>
         <source>Failed to remove old box data files</source>
         <translation>Lyckades inte ta bort gamla låddatafiler</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6170"/>
+        <location filename="SandMan.cpp" line="6248"/>
         <source>You are not authorized to update configuration in section &apos;%1&apos;</source>
         <translation>Du är inte berättigad att uppdatera konfigurationen i sektion &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6171"/>
+        <location filename="SandMan.cpp" line="6249"/>
         <source>Failed to set configuration setting %1 in section %2: %3</source>
         <translation>Lyckades inte ange konfigurationsinställning %1 i sektion %2: %3</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6172"/>
+        <location filename="SandMan.cpp" line="6250"/>
         <source>Can not create snapshot of an empty sandbox</source>
         <translation>Kan inte skapa ögonblicksbild av en tom sandlåda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6173"/>
+        <location filename="SandMan.cpp" line="6251"/>
         <source>A sandbox with that name already exists</source>
         <translation>En sandlåda med det namnet existerar redan</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6174"/>
+        <location filename="SandMan.cpp" line="6252"/>
         <source>The config password must not be longer than 64 characters</source>
         <translation>Konfigurationslösenordet får inte vara längre än 64 tecken</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6175"/>
+        <location filename="SandMan.cpp" line="6253"/>
         <source>The operation was canceled by the user</source>
         <translation>Operationen avbröts av användaren</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6176"/>
+        <location filename="SandMan.cpp" line="6254"/>
         <source>The content of an unmounted sandbox can not be deleted</source>
         <oldsource>The content of an un mounted sandbox can not be deleted</oldsource>
         <translation>Innehållet i en omonterad sandlåda kan inte raderas</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6178"/>
+        <location filename="SandMan.cpp" line="6256"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6180"/>
+        <location filename="SandMan.cpp" line="6258"/>
         <source>Import/Export not available, 7z.dll could not be loaded</source>
         <translation>Importera/Exportera ej tillgängligt, 7z.dll kunde ej laddas</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6185"/>
+        <location filename="SandMan.cpp" line="6263"/>
         <source>Failed to copy directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Misslyckades att kopiera katalog &apos;%1&apos; till &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6306"/>
+        <location filename="SandMan.cpp" line="6483"/>
+        <source>This documentation is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6491"/>
+        <source>Where do you want to open this documentation?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6493"/>
+        <source>Built-in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6494"/>
+        <source>Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6615"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6616"/>
+        <source>The offline documentation package is unavailable. Cannot open %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6662"/>
         <source>Do you want to open %1 in a sandboxed or unsandboxed Web browser?</source>
         <translation>Vill du öppna %1 i en sandlådad eller osandlådad webbläsare?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6310"/>
+        <location filename="SandMan.cpp" line="6666"/>
         <source>Sandboxed</source>
         <translation>Sandlådad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6311"/>
+        <location filename="SandMan.cpp" line="6667"/>
         <source>Unsandboxed</source>
         <translation>Osandlådad</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6498"/>
+        <location filename="SandMan.cpp" line="6864"/>
         <source>Case Sensitive</source>
         <translation>Skiftlägeskänslig</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6499"/>
+        <location filename="SandMan.cpp" line="6865"/>
         <source>RegExp</source>
         <translation>RegExp</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6500"/>
+        <location filename="SandMan.cpp" line="6866"/>
         <source>Highlight</source>
         <translation>Markera</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6501"/>
+        <location filename="SandMan.cpp" line="6867"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6502"/>
+        <location filename="SandMan.cpp" line="6868"/>
         <source>&amp;Find ...</source>
         <translation>&amp;Hitta ...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6503"/>
+        <location filename="SandMan.cpp" line="6869"/>
         <source>All columns</source>
         <translation>Alla kolumner</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6569"/>
+        <location filename="SandMan.cpp" line="6942"/>
         <source>&lt;h3&gt;About Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</source>
         <translation>&lt;h3&gt;Om Sandboxie Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6577"/>
+        <location filename="SandMan.cpp" line="6950"/>
         <source>This copy of Sandboxie-Plus is certified for: %1</source>
         <translation>Denna kopia av Sandboxie Plus är certifierad för: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6579"/>
+        <location filename="SandMan.cpp" line="6952"/>
         <source>Sandboxie-Plus is free for personal and non-commercial use.</source>
         <translation>Sandboxie Plus är gratis för personlig och icke-kommersiell användnng.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6585"/>
+        <location filename="SandMan.cpp" line="6958"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6596"/>
+        <location filename="SandMan.cpp" line="6969"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Features: %3&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>Sandboxie-Plus är en fortsättning av Sandboxie som öppen källa.&lt;br /&gt;Besök &lt;a href=&quot;https;//sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; för mer information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Egenskaper:%3&lt;br /&gt;&lt;br /&gt;Installation:%1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt;SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Ikoner från&lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
@@ -8865,7 +9905,7 @@ Denna fil är en del av Sandboxie och alla ändringar gjorda i den återställs 
         <translation type="vanished">Misslyckades att skapa lådarkiv</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6182"/>
+        <location filename="SandMan.cpp" line="6260"/>
         <source>Failed to open the 7z archive</source>
         <translation>Lyckades inte öppna 7z-arkivet</translation>
     </message>
@@ -8878,12 +9918,12 @@ Denna fil är en del av Sandboxie och alla ändringar gjorda i den återställs 
         <translation type="vanished">Den valda 7z-filen är INTE ett lådarkiv</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6187"/>
+        <location filename="SandMan.cpp" line="6265"/>
         <source>Unknown Error Status: 0x%1</source>
         <translation>Okänd felstatus: 0x%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6217"/>
+        <location filename="SandMan.cpp" line="6295"/>
         <source>Operation failed for %1 item(s).</source>
         <translation>Operationen misslyckades för %1 post(er).</translation>
     </message>
@@ -8892,7 +9932,7 @@ Denna fil är en del av Sandboxie och alla ändringar gjorda i den återställs 
         <translation type="vanished">Vill du öppna %1 i en sandlådad (Ja) eller osandlådad (Nej) webbläsare?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6307"/>
+        <location filename="SandMan.cpp" line="6663"/>
         <source>Remember choice for later.</source>
         <translation>Kom ihåg valet till senare.</translation>
     </message>
@@ -9003,6 +10043,357 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
     </message>
 </context>
 <context>
+    <name>CSbieCert</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="315"/>
+        <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
+        <translation type="unfinished">Detta ser inte ut som ett certifikat. Vänligen för in hela certifikatet, inte bara en del av det.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="316"/>
+        <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
+        <translation type="unfinished">Detta certifikat är tyvärr inte giltigt för nuvarande bygge, du behöver skaffa ett nytt certifikat eller nedgradera till ett tidigare bygge.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="317"/>
+        <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">Även fast detta certifikat har utgått, för nuvarande installerad version förblir Plus-egenskaperna aktiverade. Däremot, kommer du inte längre ha tillgång till Sandboxie-Live tjänsterna, inklusive kompatibilitetsuppdateringar och felsökningsdatabasen på nätet.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="318"/>
+        <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
+        <translation type="unfinished">Detta certifikat har tyvärr utgått, du behöver skaffa ett nytt certifikat.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="319"/>
+        <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
+        <translation type="unfinished">Evalueringscertifikatet har framgångsrikt tillämpats. Njut av ditt gratisprovande!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="320"/>
+        <source>Thank you for supporting the development of Sandboxie-Plus.</source>
+        <translation type="unfinished">Tack för att du stöder utvecklingen av Sandboxie-Plus.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="321"/>
+        <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
+        <translation type="unfinished">En obligatoriskt säkerhetsuppdatering för ditt Sandboxie-Plus certifikat krävs. Vill du nedladda det uppdaterade certifikatet nu?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="322"/>
+        <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
+        <translation type="unfinished">Sandboxie-Plus - Få EVALUERINGScertifikat</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="323"/>
+        <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
+You can request up to %3 evaluation certificates for each unique hardware ID.</source>
+        <translation type="unfinished">Vänligen för in din e-postadress för att motta ett gratis %1 dags evalueringscertifikat, vilket utfärdas till %2 och låst till nuvarande hårdvara.
+Du kan begära upp till %3 evalueringscertifikat för varje unikt hårdvaru-ID.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="325"/>
+        <source>The support certificate is not valid.
+Error: %1</source>
+        <translation type="unfinished">Supportcertifikatet är inte giltigt.
+Fel: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="326"/>
+        <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
+        <translation type="unfinished">Certifikatet du försöker använda har blockerats, vilket menas att det har blivit ogiltigt av en orsak. Varje försök att använda det innebär ett brytande av dess användarvillkor!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="328"/>
+        <source>The evaluation period has expired!!!</source>
+        <translation type="unfinished">Utvärderingsperioden har utgått!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="329"/>
+        <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
+        <translation type="unfinished">Supportercertifikatet är inte giltigt för detta bygge, vänligen skaffa ett uppdaterat certifikat</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="330"/>
+        <source>The supporter certificate has expired%1, please get an updated certificate</source>
+        <translation type="unfinished">Supportercertifikatet har utgått%1, vänligen skaffa ett uppdaterat certifikat</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="331"/>
+        <source>, but it remains valid for the current build</source>
+        <translation type="unfinished">, men det förblir giltigt för nuvarande bygge</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="332"/>
+        <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
+        <translation type="unfinished">Supportercertifikatet utgår om %1 dagar, vänligen skaffa ett uppdaterat certifikat</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="334"/>
+        <source>Sandboxie Support</source>
+        <translation type="unfinished">Sandboxie support</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="335"/>
+        <source>Sandboxie-Plus Version: %1</source>
+        <translation type="unfinished">Sandboxie-Plus version: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="336"/>
+        <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
+        <translation type="unfinished">Detta ser inte ut som ett Sandboxie-Plus serienummer.&lt;br /&gt;Om du har försökt föra in Uppdateringsnyckeln eller Signaturen från ett certifikat som inte är korrekt, vänligen för in hela certifikatet in i textområdet ovan istället.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="339"/>
+        <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
+        <translation type="unfinished">Du försöker att använda en uppgraderingsnyckel för egenskaper utan att ha fört in ett förexisterande supportercertifikat. Vänligen notera att denna typ av nyckel (&lt;b&gt;som det tydligt är uppgivet i fet text på webbsidan&lt;/b) kräver att du har ett förexisterande giltigt supportercertifikat; det är oanvändbart utan ett.&lt;br /&gt;Om du vill använda de avancerade egenskaperna, behöver du skaffa både ett standardcertifikat och uppgraderingsnyckeln för egenskaper för att låsa upp avancerad funktionalitet.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="342"/>
+        <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
+        <translation type="unfinished">Du försöker att använda en Förnyelsenyckel utan att ha fört in ett förexisterande supportercertifikat. Vänligen notera att denna typ av nyckel (&lt;b&gt;som är tydligt uppgivet i fet text på hemsidan&lt;/b) kräver att du har ett förexisterande giltigt supportercertifikat; det är oanvändbart utan ett.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="344"/>
+        <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">Detta suppotercertifikat har utgått, vänligen &lt;a href=&quot;%1&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="345"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;För det nuvarande bygget, förblir Plus-egenskaperna faktiverade&lt;/font&gt;, men du har inte längre tillgång till Sandboxie Live services, inkluderandes kompatibilitetsuppdateringar och problemlösardatabasen på nätet.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="346"/>
+        <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">Detta supportercertifikat kommer att&lt;font color=&apos;red&apos;&gt;utgå om %1 dag(ar)&lt;/font&gt;, vänligen &lt;a href=&quot;%2&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="347"/>
+        <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Du har använt %1/%2 evalueringscertificat. Inga fler gratis certifikat kan genereras.&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="348"/>
+        <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Få ett gratis evalueringscertifikat&lt;/a&gt; och njut av alla premiumegenskaper i %1 dagar.&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="349"/>
+        <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="350"/>
+        <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
+        <translation type="unfinished">Hålla Sandboxie uppdaterat med de rullande utgivningarna av Windows och kompatibelt med alla webbläsare är en aldrig upphörande ansträngning. Du kan stöda utvecklingen genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;direkt bidra till projektet&lt;/a&gt;, visa ditt stöd genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;köpa ett supportercertifikat&lt;/a&gt;, bli en patron genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;prenumerera på Patreon&lt;/a&gt;, eller genom en &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Ditt stöd spelar en vital roll i förbättrandet och underhållet av Sandboxie.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="351"/>
+        <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
+        <translation type="unfinished">Supportrar av Sandboxie-Plus projektet kan erhålla ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;. Det är som en licens men för fantastiska personer som använder öppen källa program. :-)</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="352"/>
+        <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;https://sandboxie plus.com/go.php?to=sbie use cert&quot;&gt;Certifikatsanvändarguide&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="353"/>
+        <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
+        <translation type="unfinished">Hämta/Uppgradera/Förnya certifikat användandes serienummer</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="354"/>
+        <source>In the future, don&apos;t notify about certificate expiration</source>
+        <translation type="unfinished">Meddela inte om certifikatsutgång i framtiden</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="356"/>
+        <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="358"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">Sandboxie uppdaterare</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="359"/>
+        <source>Check periodically for new Sandboxie-Plus versions</source>
+        <translation type="unfinished">Sök periodvis efter nya Sandboxie-Plus versioner</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="360"/>
+        <source>Supporter certificate required for access</source>
+        <translation type="unfinished">Supportercertifikat krävs för tillgång</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="361"/>
+        <source>Supporter certificate required for automation</source>
+        <translation type="unfinished">Supportercertifikat krävs för automatisering</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="364"/>
+        <source>Sandboxie-Plus - Support Reminder</source>
+        <translation type="unfinished">Sandboxie-Plus - Supportpåminnare</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
+        <translation type="unfinished">Säkerhets-/Integritetsutökad &amp; Applådor (SLåda): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Enabled</source>
+        <translation type="unfinished">Aktiverad</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Disabled</source>
+        <translation type="unfinished">Inaktiverad</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <source>Encrypted Sandboxes (EBox): %1</source>
+        <translation type="unfinished">Krypterade Sandlådor (KLåda):%1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <source>Network Interception (NetI): %1</source>
+        <translation type="unfinished">Nätverksingripande (NätI): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Sandboxie Desktop (Desk): %1</source>
+        <translation type="unfinished">Sandboxie-skrivbord (Bord): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="462"/>
+        <source>Options: %1</source>
+        <translation type="unfinished">Alternativ: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="490"/>
+        <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
+        <translation type="unfinished">Den valda egenskapen kräver ett &lt;b&gt;avancerat&lt;b&gt; supportercertifikat.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="492"/>
+        <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
+        <translation type="unfinished">&lt;br /&gt;du behöver vara på nivån Great Patreon eller högre för att låsa upp denna egenskap.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="494"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Uppgradera ditt certifikat&lt;/a&gt; för att låsa upp avancerade egenskaper.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="496"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Bli en projektsupporter&lt;/a&gt;, och få ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="504"/>
+        <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">De valda egenskaperna är endast tillgängliga för projektsupportrar.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;bli en projektsupporter&lt;/a&gt;, och mottag ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="507"/>
+        <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">Den valda funktionsuppsättningen är endast tillgänglig för projektsupportrar. Processer startade i en låda med denna funktionsuppsättning aktiverad utan ett supportercertifikat kommer att avslutas efter 5 minuter.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Bli en projektsupporter&lt;/a&gt;, och få ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="744"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
+If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
+        <translation type="unfinished">Detta Insider-bygge kräver ett speciellt certifikat av typen GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
+Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet för en uppdatering av ditt certifikat.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="752"/>
+        <location filename="SbieSupport.cpp" line="946"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
+        <translation type="unfinished">Detta Insider-bygge kräver ett speciellt certifikat av typen GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="773"/>
+        <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
+        <translation type="unfinished">Ett försök gjordes att använda ett blockerat certifikat på detta system. Detta agerande strider mot användarvillkoren för supportercertifikatet. Du måste nu köpa ett giltigt certifikat, då användandet av gratisversionen har begränsats.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="861"/>
+        <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
+        <translation type="unfinished">Detta är ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exklusivt Insider-bygge&lt;/a&gt; av Sandboxie-Plus, det är endast tillgängligt för &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon supportrar&lt;/a&gt; på högre nivåer samt projektbidragare och ägare av supportercertifikatet HUGE.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="867"/>
+        <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Det installerade supportercertifikatet tillåter att &lt;b&gt;%1 platser&lt;/b&gt; är aktiva.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="869"/>
+        <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Det verkar ändå vara %1 Sandboxie-Plus instanser på ditt nätverk, &lt;font color=&apos;red&apos;&gt;du behöver skaffa ytterligare &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;supportercertifikat&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="876"/>
+        <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Det installerade supportercertifikatet &lt;b&gt;har utgått %1 dagar sedan&lt;/b&gt; och &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;måste förnyas&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="878"/>
+        <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Du installerade Sandboxie-Plus mer än %1 dagar sedan.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="880"/>
+        <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">&lt;u&gt;Kommersiell användning av Sandboxie utöver evalueringsperioden&lt;/u&gt;, kräver ett giltigt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supportercertifikat&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="887"/>
+        <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Det installerade supportercertifikatet är &lt;b&gt;utgånget&lt;/b&gt; och det är &lt;u&gt;inte giltigt för&lt;b&gt; denna version&lt;/b&gt;&lt;/u&gt; av Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="889"/>
+        <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Det installerade supportercertifikatet är &lt;b&gt;utgånget&lt;/b&gt; och &lt;u&gt;borde förnyas&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="891"/>
+        <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Du har använt Sandboxie-Plus i mer än %1 dagar nu.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="894"/>
+        <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Sandboxie för ARM64 kräver ett giltigt supportercertifikat för fortsatt användning.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="896"/>
+        <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Personlig användning av Sandboxie är gratis för x86/x64, men vissa funktioner är endast tillgängliga för projektsupportrar.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="899"/>
+        <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
+        <translation type="unfinished">Vänligen fortsätt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporta projektet&lt;/a&gt; genom att förnya ditt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; och fortsätta använda den &lt;b&gt;utökade funktionaliteten&lt;/b&gt; i nya byggen.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="902"/>
+        <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
+        <translation type="unfinished">Sandboxie &lt;u&gt;utan&lt;/u&gt; ett giltigt supportercertifikat kommer ibland &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pausa i några sekunder&lt;/font&gt;&lt;/b&gt;. Denna paus tillåter dig att överväga &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;ett köp av ett supportercertifikat&lt;/a&gt; eller &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;tjäna ett genom att bidraga&lt;/a&gt; till projektet. &lt;br /&gt;&lt;br /&gt;Ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; tar inte bara bort påminnaren, utan aktiverar även &lt;b&gt;exklusiv utökad funktionalitet&lt;/b&gt; tillhandahållandes bättre säkerhet och kompatibilitet.</translation>
+    </message>
+</context>
+<context>
     <name>CSbieModel</name>
     <message>
         <location filename="Models/SbieModel.cpp" line="379"/>
@@ -9078,7 +10469,7 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <location filename="SbieProcess.cpp" line="61"/>
         <location filename="SbieProcess.cpp" line="93"/>
         <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="SbieProcess.cpp" line="62"/>
@@ -9319,6 +10710,70 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <location filename="SbiePlusAPI_win.cpp" line="322"/>
         <source>Failed to get update count</source>
         <translation>Misslyckades få uppdateringsräkning</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieUpdater</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="38"/>
+        <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
+        <translation type="unfinished">Vill du kontrollera om det finns en ny version av Sandboxie-Plus?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="39"/>
+        <source>No new updates found, your Sandboxie-Plus is up-to-date.
+
+Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="41"/>
+        <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Det finns en ny version av Sandboxie-Plus tillgänglig.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Ny version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="42"/>
+        <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;En ny Sandboxie-Plus installerare har nerladdats till följande plats:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Vill du påbörja installationen? Om några program körs sandlådade, kommer de att avslutas.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="43"/>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Uppdateringar för Sandboxie-Plus har nerladdats.&lt;/p&gt;&lt;p&gt;Vill du tillämpa dessa uppdateringar? Om några program körs sandlådade, kommer de att avslutas.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="44"/>
+        <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
+
+Do you still want to update?</source>
+        <translation type="unfinished">Ditt Sandboxie-Plus supportercertifikat är utgånget, hursom så är det fortfarande giltigt för nuvarande bygge som du använder, när du uppdaterar till ett nyare bygge kommer exklusiva supporteregenskaper att inaktiveras.
+
+Vill du fortfarande uppdatera?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="211"/>
+        <source>Keep Troubleshooting scripts up to date</source>
+        <translation type="unfinished">Håll felsökningsscript uppdaterade</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="212"/>
+        <source>Keep add-on list up to date</source>
+        <translation type="unfinished">Håll tilläggslistan uppdaterad</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="257"/>
+        <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
+        <translation type="unfinished">För att säkerställa optimal kompatibilitet med dina program, behöver Sandboxie uppdatera sina kompatibilitetsmallar. Vill du fortsätta?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="258"/>
+        <source>Enable auto template updates</source>
+        <translation type="unfinished">Aktivera automatiska malluppdateringar</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="299"/>
+        <source>There is a new Templates.ini available, do you want to download it?</source>
+        <translation type="unfinished">Det finns en ny Mallar.ini tillgänglig, vill du nedladda den?</translation>
     </message>
 </context>
 <context>
@@ -10037,33 +11492,33 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2936"/>
+        <location filename="Views/SbieView.cpp" line="2942"/>
         <source>Starts the program stopped, with Wine&apos;s debugger waiting for gdb or an IDE.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2937"/>
+        <location filename="Views/SbieView.cpp" line="2943"/>
         <source>The box has a network of its own (blocked, or with firewall rules): the port Wine&apos;s debugger waits on cannot be reached from here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2982"/>
+        <location filename="Views/SbieView.cpp" line="2988"/>
         <source>No free port was found for the debugger.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3084"/>
-        <location filename="Views/SbieView.cpp" line="3158"/>
+        <location filename="Views/SbieView.cpp" line="3090"/>
+        <location filename="Views/SbieView.cpp" line="3164"/>
         <source>Unable to refresh Start Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3114"/>
+        <location filename="Views/SbieView.cpp" line="3120"/>
         <source>Refreshing…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3162"/>
+        <location filename="Views/SbieView.cpp" line="3168"/>
         <source>No sandbox Start Menu entries</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10274,17 +11729,17 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
 <context>
     <name>CScriptManager</name>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="85"/>
+        <location filename="Engine/ScriptManager.cpp" line="96"/>
         <source>Fatal error, failed to load troubleshooting instructions!</source>
         <translation>Fatalt fel, lyckades inte ladda felsökningsinstruktionerna!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="159"/>
+        <location filename="Engine/ScriptManager.cpp" line="170"/>
         <source>Error, troubleshooting instructions duplicated %1 (%2 &lt;-&gt; %3)!</source>
         <translation>Fel. Felsökningsinstruktionerna kopierade %1 (%2 &lt;-&gt; %3)!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="245"/>
+        <location filename="Engine/ScriptManager.cpp" line="256"/>
         <source>Downloaded troubleshooting instructions are corrupted!</source>
         <translation>Nerladdade felsökningsinstruktioner är skadade!</translation>
     </message>
@@ -10310,13 +11765,13 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="214"/>
+        <location filename="Windows/SettingsWindow.cpp" line="229"/>
         <source>Sandboxie Plus - Global Settings</source>
         <oldsource>Sandboxie Plus - Settings</oldsource>
         <translation>Sandboxie-Plus - Globala inställningar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="328"/>
+        <location filename="Windows/SettingsWindow.cpp" line="343"/>
         <source>Auto Detection</source>
         <translation>Autoupptäckt</translation>
     </message>
@@ -10325,14 +11780,14 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">Ingen översättning</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="357"/>
+        <location filename="Windows/SettingsWindow.cpp" line="372"/>
         <source>Don&apos;t show any icon</source>
         <oldsource>Don&apos;t integrate links</oldsource>
         <translation>Visa ingen ikon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="350"/>
-        <location filename="Windows/SettingsWindow.cpp" line="354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="369"/>
         <source>As sub group</source>
         <translation>Som undergrupp</translation>
     </message>
@@ -10345,169 +11800,154 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">Konfigurera skydd</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="349"/>
-        <location filename="Windows/SettingsWindow.cpp" line="353"/>
+        <location filename="Windows/SettingsWindow.cpp" line="364"/>
+        <location filename="Windows/SettingsWindow.cpp" line="368"/>
         <source>Don&apos;t integrate links</source>
         <translation>Integrera inte länkar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="351"/>
-        <location filename="Windows/SettingsWindow.cpp" line="355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="366"/>
+        <location filename="Windows/SettingsWindow.cpp" line="370"/>
         <source>Fully integrate</source>
         <translation>Full integrering</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="358"/>
+        <location filename="Windows/SettingsWindow.cpp" line="373"/>
         <source>Show Plus icon</source>
         <translation>Visa Plus-ikon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="359"/>
+        <location filename="Windows/SettingsWindow.cpp" line="374"/>
         <source>Show Classic icon</source>
         <translation>Visa Classics ikon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="361"/>
+        <location filename="Windows/SettingsWindow.cpp" line="376"/>
         <source>All Boxes</source>
         <translation>Alla lådor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="362"/>
+        <location filename="Windows/SettingsWindow.cpp" line="377"/>
         <source>Active + Pinned</source>
         <translation>Aktiv + Fästad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="363"/>
+        <location filename="Windows/SettingsWindow.cpp" line="378"/>
         <source>Pinned Only</source>
         <translation>Endast fästad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="367"/>
+        <location filename="Windows/SettingsWindow.cpp" line="382"/>
         <source>Close to Tray</source>
         <translation>Stäng till systemfält</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="368"/>
+        <location filename="Windows/SettingsWindow.cpp" line="383"/>
         <source>Prompt before Close</source>
         <translation>Fråga före stängande</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="369"/>
+        <location filename="Windows/SettingsWindow.cpp" line="384"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="474"/>
+        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>None</source>
         <translation>Ingen</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="475"/>
+        <location filename="Windows/SettingsWindow.cpp" line="492"/>
         <source>Native</source>
         <translation>Ursprunglig</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="476"/>
+        <location filename="Windows/SettingsWindow.cpp" line="493"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="495"/>
+        <location filename="Windows/SettingsWindow.cpp" line="497"/>
         <source>%1</source>
         <oldsource>%1 %</oldsource>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3462"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3471"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
-        <translation>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+        <translation type="vanished">HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3467"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
-        <translation>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</translation>
+        <translation type="vanished">HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3480"/>
         <source>Sandboxie-Plus Version: %1</source>
-        <translation>Sandboxie-Plus version: %1</translation>
+        <translation type="vanished">Sandboxie-Plus version: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="996"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1017"/>
         <source>Search for settings</source>
         <oldsource>Search for Settings</oldsource>
         <translation>Sök efter inställningar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1400"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1407"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1408"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1418"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1571"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1578"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1579"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1589"/>
         <source>Run &amp;Sandboxed</source>
         <translation>Kör &amp;sandlådad</translation>
     </message>
     <message>
         <location filename="Engine/BoxObject.cpp" line="110"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1443"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1614"/>
         <source>Sandboxed Web Browser</source>
         <translation>Sandlådad webbläsare</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="484"/>
-        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Notify</source>
-        <translation>Meddela</translation>
+        <translation type="vanished">Meddela</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="483"/>
         <source>Ignore</source>
-        <translation>Ignorera</translation>
+        <translation type="vanished">Ignorera</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="370"/>
+        <location filename="Windows/SettingsWindow.cpp" line="385"/>
         <source>Hide (Run invisible in Background)</source>
         <translation>Dölj (Kör osynlig i bakgrunden)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="478"/>
         <source>Every Day</source>
-        <translation>Varje dag</translation>
+        <translation type="vanished">Varje dag</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="479"/>
         <source>Every Week</source>
-        <translation>Varje vecka</translation>
+        <translation type="vanished">Varje vecka</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="480"/>
         <source>Every 2 Weeks</source>
-        <translation>Varje 2 veckor</translation>
+        <translation type="vanished">Varje 2 veckor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="481"/>
         <source>Every 30 days</source>
-        <translation>Varje 30 dagar</translation>
+        <translation type="vanished">Varje 30 dagar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="485"/>
-        <location filename="Windows/SettingsWindow.cpp" line="490"/>
         <source>Download &amp; Notify</source>
-        <translation>Nerladda &amp; meddela</translation>
+        <translation type="vanished">Nerladda &amp; meddela</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="486"/>
-        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>Download &amp; Install</source>
-        <translation>Nerladda &amp; installera</translation>
+        <translation type="vanished">Nerladda &amp; installera</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="677"/>
+        <location filename="Windows/SettingsWindow.cpp" line="710"/>
         <source>Browse for Program</source>
         <translation>Bläddra efter program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="807"/>
+        <location filename="Windows/SettingsWindow.cpp" line="840"/>
         <source>Add %1 Template</source>
         <translation>Addera %1 mall</translation>
     </message>
@@ -10516,45 +11956,45 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">HwId: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="662"/>
-        <location filename="Windows/SettingsWindow.cpp" line="865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="695"/>
+        <location filename="Windows/SettingsWindow.cpp" line="879"/>
         <source>Select font</source>
         <translation>Välj typsnitt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="664"/>
-        <location filename="Windows/SettingsWindow.cpp" line="867"/>
+        <location filename="Windows/SettingsWindow.cpp" line="697"/>
+        <location filename="Windows/SettingsWindow.cpp" line="881"/>
         <source>Reset font</source>
         <translation>Återställ typsnitt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1014"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1035"/>
         <source>%0, %1 pt</source>
         <translation>%0, %1 pt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1281"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1452"/>
         <source>Please enter message</source>
         <translation>Vänligen för in meddelande</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Select Program</source>
         <translation>Välj program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Verkställare (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1317"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1333"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1488"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1504"/>
         <source>Please enter a menu title</source>
         <translation>Vänligen för in en menytitel</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1329"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1500"/>
         <source>Please enter a command</source>
         <translation>Vänligen för in ett kommando</translation>
     </message>
@@ -10563,9 +12003,8 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">Detta supportercertifikat har utgått, vänligen &lt;a href=&quot;sbie://update/cert&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3558"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus-egenskaper kommer inaktiveras om %1 dagar.&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus-egenskaper kommer inaktiveras om %1 dagar.&lt;/font&gt;</translation>
     </message>
     <message>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the troubleshooting database.</source>
@@ -10576,9 +12015,8 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;För detta bygge  kvarstår Plus-egenskaperna aktiverade.&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
-        <translation>&lt;br /&gt;Plus-egenskaperna är inte längre aktiverade.</translation>
+        <translation type="vanished">&lt;br /&gt;Plus-egenskaperna är inte längre aktiverade.</translation>
     </message>
     <message>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;sbie://update/cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
@@ -10590,39 +12028,35 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">Supportercertifikat krävs</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2180"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2296"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>Kör &amp;osandlådad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2188"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2304"/>
         <source>Set Force in Sandbox</source>
         <translation>Ange tvinga i sandlåda</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2197"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2313"/>
         <source>Set Open Path in Sandbox</source>
         <translation>Ange Öppen sökväg i sandlådan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3868"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
-        <translation>Detta ser inte ut som ett certifikat. Vänligen för in hela certifikatet, inte bara en del av det.</translation>
+        <translation type="vanished">Detta ser inte ut som ett certifikat. Vänligen för in hela certifikatet, inte bara en del av det.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3885"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
-        <translation>Detta certifikat är tyvärr inte giltigt för nuvarande bygge, du behöver skaffa ett nytt certifikat eller nedgradera till ett tidigare bygge.</translation>
+        <translation type="vanished">Detta certifikat är tyvärr inte giltigt för nuvarande bygge, du behöver skaffa ett nytt certifikat eller nedgradera till ett tidigare bygge.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3887"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>Även fast detta certifikat har utgått, för nuvarande installerad version förblir Plus-egenskaperna aktiverade. Däremot, kommer du inte längre ha tillgång till Sandboxie-Live tjänsterna, inklusive kompatibilitetsuppdateringar och felsökningsdatabasen på nätet.</translation>
+        <translation type="vanished">Även fast detta certifikat har utgått, för nuvarande installerad version förblir Plus-egenskaperna aktiverade. Däremot, kommer du inte längre ha tillgång till Sandboxie-Live tjänsterna, inklusive kompatibilitetsuppdateringar och felsökningsdatabasen på nätet.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3889"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
-        <translation>Detta certifikat har tyvärr utgått, du behöver skaffa ett nytt certifikat.</translation>
+        <translation type="vanished">Detta certifikat har tyvärr utgått, du behöver skaffa ett nytt certifikat.</translation>
     </message>
     <message>
         <source>This support certificate is not valid.</source>
@@ -10634,30 +12068,27 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">Detta certifikat är tyvärr föråldrat.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1921"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2085"/>
         <source>kilobytes (%1)</source>
         <translation>kilobytes (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2010"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2174"/>
         <source>Volume not attached</source>
         <translation>Volymen är inte ansluten</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3635"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Du har använt %1/%2 evalueringscertificat. Inga fler gratis certifikat kan genereras.&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Du har använt %1/%2 evalueringscertificat. Inga fler gratis certifikat kan genereras.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Få ett gratis evalueringscertifikat&lt;/a&gt; och njut av alla premiumegenskaper i %1 dagar.&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Få ett gratis evalueringscertifikat&lt;/a&gt; och njut av alla premiumegenskaper i %1 dagar.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3568"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <oldsource>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</oldsource>
-        <translation>Detta supportercertifikat kommer att&lt;font color=&apos;red&apos;&gt;utgå om %1 dag(ar)&lt;/font&gt;, vänligen &lt;a href=&quot;%2&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
+        <translation type="vanished">Detta supportercertifikat kommer att&lt;font color=&apos;red&apos;&gt;utgå om %1 dag(ar)&lt;/font&gt;, vänligen &lt;a href=&quot;%2&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
@@ -10668,71 +12099,60 @@ Notera: Uppdateringskollen är ofta bakom senaste GitHub-utgivningen för att s�
         <translation type="vanished">Hämtar certifikat...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3788"/>
         <source>Contributor</source>
-        <translation>Bidragsgivare</translation>
+        <translation type="vanished">Bidragsgivare</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3790"/>
         <source>Eternal</source>
-        <translation>Evig</translation>
+        <translation type="vanished">Evig</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3794"/>
         <source>Business</source>
-        <translation>Företag</translation>
+        <translation type="vanished">Företag</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3796"/>
         <source>Personal</source>
-        <translation>Personlig</translation>
+        <translation type="vanished">Personlig</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3798"/>
         <source>Great Patreon</source>
-        <translation>Stor patreon</translation>
+        <translation type="vanished">Stor patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3800"/>
         <source>Patreon</source>
-        <translation>Patreon</translation>
+        <translation type="vanished">Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3802"/>
         <source>Family</source>
-        <translation>Familj</translation>
+        <translation type="vanished">Familj</translation>
     </message>
     <message>
         <source>Subscription</source>
         <translation type="vanished">Abonnemang</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3806"/>
         <source>Evaluation</source>
-        <translation>Utvärdering</translation>
+        <translation type="vanished">Utvärdering</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3808"/>
         <source>Type %1</source>
-        <translation>Typ %1</translation>
+        <translation type="vanished">Typ %1</translation>
     </message>
     <message>
         <source>Standard</source>
         <translation type="vanished">Standard</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3638"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
-        <translation>Du kan begära ett gratis %1 dags evalueringscertifikat upp till %2 gånger per hårdvaru-ID.</translation>
+        <translation type="vanished">Du kan begära ett gratis %1 dags evalueringscertifikat upp till %2 gånger per hårdvaru-ID.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3603"/>
         <source>Expires in: %1 days</source>
         <oldsource>Expires: %1 Days ago</oldsource>
-        <translation>Utgår om: %1 dagar</translation>
+        <translation type="vanished">Utgår om: %1 dagar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4003"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3541"/>
         <source>Autocomplete Consent Required</source>
         <translation>Autoavslutsmedgivande krävs</translation>
     </message>
@@ -10745,167 +12165,241 @@ Do you wish to enable autocomplete?</source>
 Vill du aktivera autoavsluta?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3459"/>
         <source>Click to reveal</source>
-        <translation>Klicka för att avslöja</translation>
+        <translation type="vanished">Klicka för att avslöja</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3460"/>
         <source>Click to hide</source>
         <oldsource>Click to hide
 Right-click to copy</oldsource>
-        <translation>Klicka för att dölja</translation>
+        <translation type="vanished">Klicka för att dölja</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3555"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>Detta suppotercertifikat har utgått, vänligen &lt;a href=&quot;%1&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
+        <translation type="vanished">Detta suppotercertifikat har utgått, vänligen &lt;a href=&quot;%1&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;För det nuvarande bygget, förblir Plus-egenskaperna faktiverade&lt;/font&gt;, men du har inte längre tillgång till Sandboxie Live services, inkluderandes kompatibilitetsuppdateringar och problemlösardatabasen på nätet.</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;För det nuvarande bygget, förblir Plus-egenskaperna faktiverade&lt;/font&gt;, men du har inte längre tillgång till Sandboxie Live services, inkluderandes kompatibilitetsuppdateringar och problemlösardatabasen på nätet.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3605"/>
         <source>Expired: %1 days ago</source>
-        <translation>Utgick:%1 dagar sedan</translation>
+        <translation type="vanished">Utgick:%1 dagar sedan</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3607"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
-        <translation>; berättigade Patreons kan alltid &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;erhålla ett uppdaterat certifikat&lt;/a&gt; från xanasoft.com</translation>
+        <translation type="vanished">; berättigade Patreons kan alltid &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;erhålla ett uppdaterat certifikat&lt;/a&gt; från xanasoft.com</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3619"/>
         <source>Options: %1</source>
-        <translation>Alternativ: %1</translation>
+        <translation type="vanished">Alternativ: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
-        <translation>Säkerhets-/Integritetsutökad &amp; Applådor (SLåda): %1</translation>
+        <translation type="vanished">Säkerhets-/Integritetsutökad &amp; Applådor (SLåda): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Enabled</source>
-        <translation>Aktiverad</translation>
+        <translation type="vanished">Aktiverad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="404"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
+        <location filename="Windows/SettingsWindow.cpp" line="420"/>
         <source>Disabled</source>
         <translation>Inaktiverad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="345"/>
+        <location filename="Windows/SettingsWindow.cpp" line="360"/>
         <source>Arabic (Morocco) - LTR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="364"/>
-        <location filename="Windows/SettingsWindow.cpp" line="619"/>
+        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="651"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="380"/>
         <source>Shift</source>
         <translation>Shift</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="371"/>
+        <location filename="Windows/SettingsWindow.cpp" line="386"/>
         <source>Sandbox name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="372"/>
+        <location filename="Windows/SettingsWindow.cpp" line="387"/>
         <source>Sandbox alias</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="373"/>
+        <location filename="Windows/SettingsWindow.cpp" line="388"/>
         <source>Sandbox alias and name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="376"/>
+        <location filename="Windows/SettingsWindow.cpp" line="391"/>
         <source>Same as main</source>
         <translation>Samma som huvudsakliga</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="377"/>
+        <location filename="Windows/SettingsWindow.cpp" line="392"/>
         <source>Keep current monitor</source>
         <translation>Behåll nuvarande monitor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="378"/>
+        <location filename="Windows/SettingsWindow.cpp" line="393"/>
         <source>Active monitor</source>
         <translation>Aktiv monitor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="394"/>
         <source>Primary monitor</source>
         <translation>Primär monitor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="446"/>
+        <location filename="Windows/SettingsWindow.cpp" line="462"/>
         <source>Unknown Display</source>
         <translation>Okänd display</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="448"/>
+        <location filename="Windows/SettingsWindow.cpp" line="464"/>
         <source>Display %1: %2</source>
         <translation>Display %1: %2</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="450"/>
+        <location filename="Windows/SettingsWindow.cpp" line="466"/>
         <source> (Primary)</source>
         <translation> (Primär)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="620"/>
+        <location filename="Windows/SettingsWindow.cpp" line="652"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while %1 is held (default), checked = always.</source>
         <translation>Tri-skicks beteende: okontrollerad = aldrig, delvis kontrollerad = endast medans %1 är hållen (standard), kontrollerad = alltid.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1508"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1227"/>
+        <source>Global Settings</source>
+        <translation type="unfinished">Globala inställningar</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1231"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1236"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">Skalintegrering</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1238"/>
+        <source>User Interface</source>
+        <translation type="unfinished">Användargränssnitt</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1240"/>
+        <source>Sandbox Storage Locations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1241"/>
+        <source>Software Compatibility</source>
+        <translation type="unfinished">Programkompatibilitet</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1243"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">Sandboxie uppdaterare</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1245"/>
+        <source>Add-Ons Manager</source>
+        <translation type="unfinished">Tilläggshanterare</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1257"/>
+        <source>Configuration Protection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Unreadable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1344"/>
+        <source>Status: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1346"/>
+        <source>Location: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
+        <source>Size: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1348"/>
+        <source>Modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Not specified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1679"/>
         <source>The desktop&apos;s text editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1880"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2035"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1885"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2040"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2045"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2536"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2642"/>
         <source>This change may affect multiple existing sandboxes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2537"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2643"/>
         <source>This change affects an existing sandbox.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2538"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2644"/>
         <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
 
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
@@ -10914,115 +12408,100 @@ Continue changing FileRootPath?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2864"/>
         <source>Checking software compatibility...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3404"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Encrypted Sandboxes (EBox): %1</source>
-        <translation>Krypterade Sandlådor (KLåda):%1</translation>
+        <translation type="vanished">Krypterade Sandlådor (KLåda):%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
         <source>Network Interception (NetI): %1</source>
-        <translation>Nätverksingripande (NätI): %1</translation>
+        <translation type="vanished">Nätverksingripande (NätI): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Sandboxie Desktop (Desk): %1</source>
-        <translation>Sandboxie-skrivbord (Bord): %1</translation>
+        <translation type="vanished">Sandboxie-skrivbord (Bord): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3657"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
-        <translation>Detta ser inte ut som ett Sandboxie-Plus serienummer.&lt;br /&gt;Om du har försökt föra in Uppdateringsnyckeln eller Signaturen från ett certifikat som inte är korrekt, vänligen för in hela certifikatet in i textområdet ovan istället.</translation>
+        <translation type="vanished">Detta ser inte ut som ett Sandboxie-Plus serienummer.&lt;br /&gt;Om du har försökt föra in Uppdateringsnyckeln eller Signaturen från ett certifikat som inte är korrekt, vänligen för in hela certifikatet in i textområdet ovan istället.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3664"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
-        <translation type="unfinished">Du försöker att använda en uppgraderingsnyckel för egenskaper utan att ha fört in ett förexisterande supportercertifikat. Vänligen notera att denna typ av nyckel (&lt;b&gt;som det tydligt är uppgivet i fet text på webbsidan&lt;/b) kräver att du har ett förexisterande giltigt supportercertifikat; det är oanvändbart utan ett.&lt;br /&gt;Om du vill använda de avancerade egenskaperna, behöver du skaffa både ett standardcertifikat och uppgraderingsnyckeln för egenskaper för att låsa upp avancerad funktionalitet.</translation>
+        <translation type="obsolete">Du försöker att använda en uppgraderingsnyckel för egenskaper utan att ha fört in ett förexisterande supportercertifikat. Vänligen notera att denna typ av nyckel (&lt;b&gt;som det tydligt är uppgivet i fet text på webbsidan&lt;/b) kräver att du har ett förexisterande giltigt supportercertifikat; det är oanvändbart utan ett.&lt;br /&gt;Om du vill använda de avancerade egenskaperna, behöver du skaffa både ett standardcertifikat och uppgraderingsnyckeln för egenskaper för att låsa upp avancerad funktionalitet.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3670"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</oldsource>
-        <translation type="unfinished">Du försöker att använda en Förnyelsenyckel utan att ha fört in ett förexisterande supportercertifikat. Vänligen notera att denna typ av nyckel (&lt;b&gt;som är tydligt uppgivet i fet text på hemsidan&lt;/b) kräver att du har ett förexisterande giltigt supportercertifikat; det är oanvändbart utan ett.</translation>
+        <translation type="obsolete">Du försöker att använda en Förnyelsenyckel utan att ha fört in ett förexisterande supportercertifikat. Vänligen notera att denna typ av nyckel (&lt;b&gt;som är tydligt uppgivet i fet text på hemsidan&lt;/b) kräver att du har ett förexisterande giltigt supportercertifikat; det är oanvändbart utan ett.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3675"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <oldsource>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and got this key by mistake, please contact us by email (provided on our website) to resolve this issue.&lt;/u&gt;</oldsource>
-        <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Om du inte har läst produktbeskrivningen och har erhållit denna nyckel av misstag; vänligen kontakta oss via e-post (tillgänglig på vår webbsida) för att lösa denna fråga.&lt;/u&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Om du inte har läst produktbeskrivningen och har erhållit denna nyckel av misstag; vänligen kontakta oss via e-post (tillgänglig på vår webbsida) för att lösa denna fråga.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3690"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3719"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3951"/>
         <source>Retrieving certificate...</source>
-        <translation>Hämtar certifikat...</translation>
+        <translation type="vanished">Hämtar certifikat...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
-        <translation>Sandboxie-Plus - Få EVALUERINGScertifikat</translation>
+        <translation type="vanished">Sandboxie-Plus - Få EVALUERINGScertifikat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
-        <translation>Vänligen för in din e-postadress för att motta ett gratis %1 dags evalueringscertifikat, vilket utfärdas till %2 och låst till nuvarande hårdvara.
+        <translation type="vanished">Vänligen för in din e-postadress för att motta ett gratis %1 dags evalueringscertifikat, vilket utfärdas till %2 och låst till nuvarande hårdvara.
 Du kan begära upp till %3 evalueringscertifikat för varje unikt hårdvaru-ID.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Error retrieving certificate: %1</source>
         <oldsource>Error retriving certificate: %1</oldsource>
-        <translation>Fel vid hämtande av certifikat:%1</translation>
+        <translation type="vanished">Fel vid hämtande av certifikat:%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Unknown Error (probably a network issue)</source>
-        <translation>Okänt fel (troligen ett nätverksfel)</translation>
+        <translation type="vanished">Okänt fel (troligen ett nätverksfel)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3792"/>
         <source>Developer</source>
-        <translation>Utvecklare</translation>
+        <translation type="vanished">Utvecklare</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3804"/>
         <source>Home</source>
-        <translation>Hem</translation>
+        <translation type="vanished">Hem</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3838"/>
         <source>Advanced</source>
-        <translation>Avancerad</translation>
+        <translation type="vanished">Avancerad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3840"/>
         <source>Advanced (L)</source>
-        <translation>Avancerad (L)</translation>
+        <translation type="vanished">Avancerad (L)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3842"/>
         <source>Max Level</source>
-        <translation>Maxnivå</translation>
+        <translation type="vanished">Maxnivå</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3844"/>
         <source>Level %1</source>
-        <translation>Nivå %1</translation>
+        <translation type="vanished">Nivå %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4005"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3543"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Autoavslutningsegenskapen kräver ditt medgivande för att fortsätta.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4007"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3545"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -11035,205 +12514,196 @@ Välj autoavslutningsläge:
 %1 Medans skrivande: Autoavslutningsförslag medans skrivande.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4015"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3553"/>
         <source>Manual</source>
         <translation>Manuellt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4016"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3554"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Utlöser autoavslutningsförslag med %1.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4018"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3556"/>
         <source>While Typing</source>
         <translation>Medansss skrivande</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4019"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3557"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Utlöser autoavslutningsförslag medans skrivande.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4021"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3559"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4022"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Håll autoavslutningsförslag inaktiverat.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2039"/>
         <source>Supporter certificate required for access</source>
-        <translation>Supportercertifikat krävs för tillgång</translation>
+        <translation type="vanished">Supportercertifikat krävs för tillgång</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2056"/>
         <source>Supporter certificate required for automation</source>
-        <translation>Supportercertifikat krävs för automatisering</translation>
+        <translation type="vanished">Supportercertifikat krävs för automatisering</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3893"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
-        <translation>Evalueringscertifikatet har framgångsrikt tillämpats. Njut av ditt gratisprovande!</translation>
+        <translation type="vanished">Evalueringscertifikatet har framgångsrikt tillämpats. Njut av ditt gratisprovande!</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3896"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
-        <translation>Tack för att du stöder utvecklingen av Sandboxie-Plus.</translation>
+        <translation type="vanished">Tack för att du stöder utvecklingen av Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3898"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
-        <translation>
+        <translation type="vanished">
 Detta är ett tillfälligt Patreon certifikat, giltigt för 3 månader. När det väl  närmar sig utgående, kan du erhålla ett nytt certifikat på nätet som kommer att vara giltigt för hela perioden.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3937"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
-        <translation>En obligatoriskt säkerhetsuppdatering för ditt Sandboxie-Plus certifikat krävs. Vill du nedladda det uppdaterade certifikatet nu?</translation>
+        <translation type="vanished">En obligatoriskt säkerhetsuppdatering för ditt Sandboxie-Plus certifikat krävs. Vill du nedladda det uppdaterade certifikatet nu?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3938"/>
         <source>Auto update in future</source>
-        <translation>Autouppdatera i framtiden</translation>
+        <translation type="vanished">Autouppdatera i framtiden</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2616"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2736"/>
         <source>Update Available</source>
         <translation>Uppdatering tillgänglig</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="470"/>
+        <location filename="Windows/SettingsWindow.cpp" line="487"/>
         <source>Remember previous state</source>
         <oldsource>Remember previouse state</oldsource>
         <translation>Kom ihåg tidigare skick</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="471"/>
+        <location filename="Windows/SettingsWindow.cpp" line="488"/>
         <source>Expand all groups</source>
         <translation>Expandera alla grupper</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="472"/>
+        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Collapse all groups</source>
         <translation>Dra ihop alla grupper</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2618"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2738"/>
         <source>Installed</source>
         <translation>Installlerad</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2623"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2743"/>
         <source>by %1</source>
         <translation>av %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2631"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
         <source>(info website)</source>
         <translation>(infowebbsida)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2658"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2778"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>Detta tillägg är obligatoriskt och kan inte tas bort.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2667"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2673"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2958"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2787"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2793"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3071"/>
         <source>Select Directory</source>
         <translation>Välj katalog</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2706"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;check&quot;&gt;Kontrollera nu&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;check&quot;&gt;Kontrollera nu&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
         <source>Select Portable Box ini</source>
         <translation>Välj Portabel låda ini</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Ini Files (*.ini)</source>
         <translation>Ini filer (*.ini)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Save new Portable Box ini</source>
         <translation>Spara ny Portabel låda ini</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2863"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2976"/>
         <source>File already exists, please select a different file name.</source>
         <translation>Filen existerar redan, vänligen välj ett annat filnamn.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2869"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2982"/>
         <source>Invalid box name</source>
         <translation>Ogiltigt lådnamn</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3003"/>
         <source>Select Root Folder</source>
         <translation>Välj rotmapp</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2918"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3031"/>
         <source>Please enter the new configuration password.</source>
         <translation>Vänligen för in det nya konfigurationslösenordet.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2922"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3035"/>
         <source>Please re-enter the new configuration password.</source>
         <translation>Vänligen återinför det nya konfigurationslösenordet.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2927"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3040"/>
         <source>Passwords did not match, please retry.</source>
         <translation>Lösenorden stämde inte, vänligen försök igen.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Process</source>
         <translation>Process</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Folder</source>
         <translation>Mapp</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2949"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
         <source>Please enter a program file name</source>
         <translation>Vänligen för in ett programfilsnamn</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3017"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3130"/>
         <source>Please enter the template identifier</source>
         <translation>Vänligen för in mallidentifieraren</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3025"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3138"/>
         <source>Error: %1</source>
         <translation>Fel: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3057"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3170"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>Vill du verkligen radera de(n) valda lokala mall(arna)(en)?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3373"/>
         <source>%1 (Current)</source>
-        <translation>%1 (Nuvarande)</translation>
+        <translation type="vanished">%1 (Nuvarande)</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="114"/>
@@ -11279,81 +12749,97 @@ Detta är ett tillfälligt Patreon certifikat, giltigt för 3 månader. När det
 <context>
     <name>CSetupWizard</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="51"/>
+        <location filename="Wizards/SetupWizard.cpp" line="72"/>
         <source>Setup Wizard</source>
         <translation>Inställningsguide</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="62"/>
+        <location filename="Wizards/SetupWizard.cpp" line="104"/>
+        <source>Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="107"/>
+        <source>Applying a Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="111"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">Skalintegrering</translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="114"/>
+        <source>Restrict Configuration Changes to Administrators</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The decision you make here will affect which page you get to see next.</source>
-        <translation>Beslutet du gör här påverkar vilken sida du får se härnäst.</translation>
+        <translation type="vanished">Beslutet du gör här påverkar vilken sida du får se härnäst.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="65"/>
         <source>This help is likely not to be of any help.</source>
-        <translation>Denna hjälp är troligen inte till någon hjälp.</translation>
+        <translation type="vanished">Denna hjälp är troligen inte till någon hjälp.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="69"/>
         <source>Sorry, I already gave all the help I could.</source>
-        <translation>Tyvärr, jag har redan givit all hjälp jag kunde.</translation>
+        <translation type="vanished">Tyvärr, jag har redan givit all hjälp jag kunde.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="71"/>
         <source>Setup Wizard Help</source>
-        <translation>Installationsguidehjälp</translation>
+        <translation type="vanished">Installationsguidehjälp</translation>
     </message>
 </context>
 <context>
     <name>CShellPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="639"/>
+        <location filename="Wizards/SetupWizard.cpp" line="692"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; shell integration</source>
         <translation>Konfigurera &lt;b&gt;Sandboxie-Plus&lt;/b&gt; skalintegration</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="640"/>
+        <location filename="Wizards/SetupWizard.cpp" line="693"/>
         <source>Configure how Sandboxie-Plus should integrate with your system.</source>
         <translation>Konfigurera hur Sandboxie-Plus ska integrera med ditt system.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="644"/>
+        <location filename="Wizards/SetupWizard.cpp" line="697"/>
         <source>Start UI with Windows</source>
         <translation>Starta programpanelen med Windows</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="649"/>
+        <location filename="Wizards/SetupWizard.cpp" line="703"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>Addera Kör sandlådad till utforskarens snabbmeny</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="654"/>
+        <location filename="Wizards/SetupWizard.cpp" line="709"/>
         <source>Add desktop shortcut for starting Web browser under Sandboxie</source>
         <translation>Addera skrivbordsgenväg för start av webbläsare under Sandboxie</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="659"/>
+        <location filename="Wizards/SetupWizard.cpp" line="715"/>
         <source>Only applications with admin rights can change configuration</source>
         <oldsource>Only applications with administrator token can change ini setting.</oldsource>
         <translation>Endast applikationer med admin-rättigheter kan ändra konfigurationen</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="666"/>
+        <location filename="Wizards/SetupWizard.cpp" line="723"/>
         <source>Start Wineboxie when you log in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="667"/>
+        <location filename="Wizards/SetupWizard.cpp" line="724"/>
         <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Warning</source>
         <translation>Varning</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Enabling this option prevents changes to the Sandboxie.ini configuration from the user interface without admin rights. Be careful, as using Sandboxie Manager with normal user rights may result in a lockout. To make changes to the configuration, you must restart Sandboxie Manager as an admin by clicking &apos;Restart as Admin&apos; in the &apos;Sandbox&apos; menu in the main window.</source>
         <translation>Aktivering av detta alternativ förhindrar ändringar till Sandboxie.ini-konfigurationen från användargränssnittet utan admin-rättigheter. Var försiktig, då användning av Sandboxie Hanterare med normala användarrättigheter kan resultera i en utelåsning. För att göra ändringar till konfigurationen, behöver du starta om Sandboxie Hanterare som admin genom att klicka på &quot;Starta om som admin&quot; i sandlådemenyn i huvudfönstret.</translation>
     </message>
@@ -11361,53 +12847,53 @@ Detta är ett tillfälligt Patreon certifikat, giltigt för 3 månader. När det
 <context>
     <name>CSnapshotsWindow</name>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="23"/>
-        <location filename="Windows/SnapshotsWindow.cpp" line="97"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="24"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="106"/>
         <source>%1 - Snapshots</source>
         <translation>%1 - ögonblicksbilder</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="37"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="46"/>
         <source>Snapshot</source>
         <translation>Ögonblicksbild</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="38"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="47"/>
         <source>Creation Time</source>
         <translation>Skapelsetidpunkt</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="57"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="66"/>
         <source>Revert to empty box</source>
         <translation>Återgå till tom låda</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="112"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="121"/>
         <source> (default)</source>
         <translation> (standard)</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>Please enter a name for the new Snapshot.</source>
         <translation>Vänligen för in ett namn för den nya ögonblicksbilden.</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>New Snapshot</source>
         <translation>Ny ögonblicksbild</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="231"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="240"/>
         <source>Do you really want to switch the active snapshot? Doing so will delete the current state!</source>
         <translation>Vill du verkligen byta den aktiva ögonblicksbilden? Göra så kommer radera nuvarande tillstånd!</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="265"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="274"/>
         <source>Do you really want to delete the selected snapshot?</source>
         <translation>Vill du verkligen radera den valda ögonblicksbilden?</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="280"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="289"/>
         <source>Performing Snapshot operation...</source>
         <translation>Utför ögonblicksbildoperation...</translation>
     </message>
@@ -11423,17 +12909,17 @@ Detta är ett tillfälligt Patreon certifikat, giltigt för 3 månader. När det
 <context>
     <name>CSubmitPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="849"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
         <source>Submit Issue Report</source>
         <translation>Skicka problemrapport</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="863"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="913"/>
         <source>Detailed issue description</source>
         <translation>Detaljerad problembeskrivning</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="867"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="917"/>
         <source>Attach Sandboxie.ini</source>
         <translation>Bifoga Sandboxie.ini</translation>
     </message>
@@ -11443,17 +12929,17 @@ Detta är ett tillfälligt Patreon certifikat, giltigt för 3 månader. När det
         <translation type="vanished">Sandlådningskompatibilitet är beroende av konfigurationen, därav hjälper bifogning av Sandboxie.ini mycket för att finna problemet.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="868"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="918"/>
         <source>Sandboxing compatibility is reliant on the configuration, hence attaching the Sandboxie.ini file helps a lot with finding the issue.</source>
         <translation>Sandlådningskompatibilitet är beroende av konfigurationen, därav hjälper det mycket att bifoga Sandboxie.ini-filen för att hitta problemet.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="871"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="921"/>
         <source>Attach Logs</source>
         <translation>Bifoga loggar</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="873"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
         <source>Selecting partially checked state sends only the message log, but not the trace log.
 Before sending, you can review the logs in the main window.</source>
         <oldsource>Select partially checked state to sends only message log but no trace log.
@@ -11462,53 +12948,53 @@ Before sending you can review the logs in the main window.</oldsource>
 Före skickandet kan du granska loggarna i huvudfönstret.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="876"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="926"/>
         <source>Attach Crash Dumps</source>
         <translation>Bifoga kraschdumpar</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="877"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="927"/>
         <source>An application crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</source>
         <oldsource>An applicatin crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</oldsource>
         <translation>En applikation kraschade under felsökningsproceduren, bifogande av kraschdumpen kan hjälpa med felsökning.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="882"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="932"/>
         <source>Email address</source>
         <translation>E-postadress</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="883"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="933"/>
         <source>You have the option to provide an email address to receive a notification once a solution for your issue has been identified.</source>
         <translation>Du har alternativet att bistå med en e-postadress för att mottaga ett meddelande när väl en lösning för ditt problem har identifierats.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="896"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="946"/>
         <source>Submit Diagnostic Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="897"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="947"/>
         <source>%1 has collected some valuable diagnostic data. Thank you for taking the time to review and submit this information, as it helps improve Sandboxie for everyone! :-) </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="949"/>
         <source>We apologize for the inconvenience you are currently facing with Sandboxie-Plus. </source>
         <translation>Ursäkta oss för besväret som du för närvarande upplever med Sandboxie-Plus. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="906"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="956"/>
         <source>Unfortunately, the automated troubleshooting procedure failed. </source>
         <translation>Tyvärr, den automatiserade felsökningsproceduren misslyckades. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="915"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="965"/>
         <source>Regrettably, there is no automated troubleshooting procedure available for the specific issue you have described. </source>
         <translation>Tyvärr, det finns ingen automatiserad felsökningsprocedur tillgänglig för det specifika problem du beskrivit. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="973"/>
         <source>If you wish to submit an issue report, please review the report below and click &apos;Finish&apos;.</source>
         <translation>Om du vill skicka en problemrapport, vänligen granska rapporten nedan och klicka Avsluta .</translation>
     </message>
@@ -11539,42 +13025,42 @@ Försök skicka utan bifogad logg.</translation>
 <context>
     <name>CSummaryPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1232"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1356"/>
         <source>Create the new Sandbox</source>
         <translation>Skapa den nya sandlådan</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1367"/>
         <source>Almost complete, click Finish to create a new sandbox and conclude the wizard.</source>
         <translation>Nästan avklarat, klicka på Avsluta för att skapa en ny sandlåda och avsluta guiden.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1376"/>
         <source>Save options as new defaults</source>
         <translation>Spara alternativen som ny standard</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1263"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1387"/>
         <source>Skip this summary page when advanced options are not set</source>
         <oldsource>Don&apos;t show the summary page in future (unless advanced options were set)</oldsource>
         <translation>Skippa denna summeringssida när avancerade alternativ inte är angivna</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1280"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1404"/>
         <source>
 The actual sandbox name is: %1</source>
         <translation>
 Det faktiska sandlådenamnet är: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1285"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1409"/>
         <source>
 This Sandbox will be saved to: %1</source>
         <translation>
 Denna sandlåda kommer sparas till: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1288"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1412"/>
         <source>
 This box&apos;s content will be DISCARDED when it&apos;s closed, and the box will be removed.</source>
         <oldsource>
@@ -11583,7 +13069,7 @@ This box&apos;s content will be DISCARDED when its closed, and the box will be r
 Denna lådas innehåll kommer KASSERAS när den stängs, och lådan tas bort.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1290"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1414"/>
         <source>
 This box will DISCARD its content when it&apos;s closed, it&apos;s suitable only for temporary data.</source>
         <oldsource>
@@ -11592,70 +13078,70 @@ This box will DISCARD its content when its closed, its suitable only for tempora
 Denna låda kommer KASSERA dess innehåll när den stängs, den är endast lämplig för temporära data.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1302"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1426"/>
         <source>
 No Wine was found to run its programs with: install one in the global settings on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>
 Its programs run with the Wine %1%2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>of this system</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>, in a %1 prefix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>32-bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>64-bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1308"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1432"/>
         <source>
 Its programs are told they run on %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1313"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1437"/>
         <source>
 Before its first program starts, these are installed into it: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1315"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1439"/>
         <source>
 Programs in this box will not be able to access the internet or the local network.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1317"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1441"/>
         <source>
 Next: to install a program, right-click the box and choose Run &gt; Run Program, then pick its setup file. Installed programs are then in Run &gt; Run from Start Menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1325"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1449"/>
         <source>
 Processes in this box will not be able to access the internet or the local network, this ensures all accessed data to stay confidential.</source>
         <translation>
 Processer i denna låda kommer inte kunna tillgå internet eller det lokala nätverket, detta säkerställer att tillgången data förblir konfidentiell.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1327"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1451"/>
         <source>
 This box will run the MSIServer (*.msi installer service) with a system token, this improves the compatibility but reduces the security isolation.</source>
         <oldsource>
@@ -11664,14 +13150,14 @@ This box will run the MSIServer (*.msi installer service) with a system token, t
 Denna låda kommer köra MSIServer (*.msi installer service) med ett systemtecken, detta förbättrar kompatibilitet men reducerar säkerhetsisoleringen.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1329"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1453"/>
         <source>
 Processes in this box will think they are run with administrative privileges, without actually having them, hence installers can be used even in a security hardened box.</source>
         <translation>
 Processer i denna låda kommer tro att de körs med adminprivilegier, utan att faktiskt ha dem, därmed kan installerare användas även i en säkerhetshärdad låda.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1331"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1455"/>
         <source>
 Processes in this box will be running with a custom process token indicating the sandbox they belong to.</source>
         <oldsource>
@@ -11680,149 +13166,311 @@ Processes in this box will be running with a custom process token indicating the
 Processer i denna låda kommer att köra med ett anpassat processtecken indikerandes sandlådan de tillhör.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1375"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1499"/>
         <source>Failed to create new box: %1</source>
         <translation>Lyckades inte skapa ny låda: %1</translation>
     </message>
 </context>
 <context>
+    <name>CSupportCert</name>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="66"/>
+        <source>The Certificate Signature is invalid!</source>
+        <translation type="unfinished">Certifikatssignaturen är ogiltig!</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="67"/>
+        <source>The Certificate is not suitable for this product.</source>
+        <translation type="unfinished">Certifikatet är inte tillämpligt för denna produkt.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="68"/>
+        <source>The Certificate is node locked.</source>
+        <translation type="unfinished">Certifikatet är nod-låst.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="205"/>
+        <location filename="../Support/SupportCert.cpp" line="374"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">Hämtar certifikat...</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="212"/>
+        <source>Contributor</source>
+        <translation type="unfinished">Bidragsgivare</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="214"/>
+        <source>Eternal</source>
+        <translation type="unfinished">Evig</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="216"/>
+        <source>Developer</source>
+        <translation type="unfinished">Utvecklare</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="218"/>
+        <source>Business</source>
+        <translation type="unfinished">Företag</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="220"/>
+        <source>Personal</source>
+        <translation type="unfinished">Personlig</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="222"/>
+        <source>Great Patreon</source>
+        <translation type="unfinished">Stor patreon</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="224"/>
+        <source>Patreon</source>
+        <translation type="unfinished">Patreon</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="226"/>
+        <source>Family</source>
+        <translation type="unfinished">Familj</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="228"/>
+        <source>Home</source>
+        <translation type="unfinished">Hem</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="230"/>
+        <source>Evaluation</source>
+        <translation type="unfinished">Utvärdering</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="232"/>
+        <source>Type %1</source>
+        <translation type="unfinished">Typ %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="262"/>
+        <source>Advanced</source>
+        <translation type="unfinished">Avancerad</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="264"/>
+        <source>Advanced (L)</source>
+        <translation type="unfinished">Avancerad (L)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="266"/>
+        <source>Max Level</source>
+        <translation type="unfinished">Maxnivå</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="268"/>
+        <source>Level %1</source>
+        <translation type="unfinished">Nivå %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="323"/>
+        <source>
+This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
+        <translation type="unfinished">
+Detta är ett tillfälligt Patreon certifikat, giltigt för 3 månader. När det väl  närmar sig utgående, kan du erhålla ett nytt certifikat på nätet som kommer att vara giltigt för hela perioden.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="362"/>
+        <source>Auto update in future</source>
+        <translation type="unfinished">Autouppdatera i framtiden</translation>
+    </message>
+</context>
+<context>
     <name>CSupportDialog</name>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="50"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <oldsource>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a great patreaon supporter already, sandboxie can check online for an update of your certificate.</oldsource>
-        <translation>Detta Insider-bygge kräver ett speciellt certifikat av typen GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
+        <translation type="vanished">Detta Insider-bygge kräver ett speciellt certifikat av typen GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet för en uppdatering av ditt certifikat.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="58"/>
-        <location filename="Windows/SupportDialog.cpp" line="362"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
-        <translation>Detta Insider-bygge kräver ett speciellt certifikat av typen GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</translation>
+        <translation type="vanished">Detta Insider-bygge kräver ett speciellt certifikat av typen GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="79"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
-        <translation>Ett försök gjordes att använda ett blockerat certifikat på detta system. Detta agerande strider mot användarvillkoren för supportercertifikatet. Du måste nu köpa ett giltigt certifikat, då användandet av gratisversionen har begränsats.</translation>
+        <translation type="vanished">Ett försök gjordes att använda ett blockerat certifikat på detta system. Detta agerande strider mot användarvillkoren för supportercertifikatet. Du måste nu köpa ett giltigt certifikat, då användandet av gratisversionen har begränsats.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="175"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
-        <translation>Detta är ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exklusivt Insider-bygge&lt;/a&gt; av Sandboxie-Plus, det är endast tillgängligt för &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon supportrar&lt;/a&gt; på högre nivåer samt projektbidragare och ägare av supportercertifikatet HUGE.</translation>
+        <translation type="vanished">Detta är ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exklusivt Insider-bygge&lt;/a&gt; av Sandboxie-Plus, det är endast tillgängligt för &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon supportrar&lt;/a&gt; på högre nivåer samt projektbidragare och ägare av supportercertifikatet HUGE.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="181"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Det installerade supportercertifikatet tillåter att &lt;b&gt;%1 platser&lt;/b&gt; är aktiva.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Det installerade supportercertifikatet tillåter att &lt;b&gt;%1 platser&lt;/b&gt; är aktiva.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="183"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>&lt;b&gt;There seams to be howeever %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>&lt;b&gt;Det verkar ändå vara %1 Sandboxie-Plus instanser på ditt nätverk, &lt;font color=&apos;red&apos;&gt;du behöver skaffa ytterligare &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;supportercertifikat&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Det verkar ändå vara %1 Sandboxie-Plus instanser på ditt nätverk, &lt;font color=&apos;red&apos;&gt;du behöver skaffa ytterligare &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;supportercertifikat&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="190"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>Det installerade supportercertifikatet &lt;b&gt;har utgått %1 dagar sedan&lt;/b&gt; och &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;måste förnyas&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Det installerade supportercertifikatet &lt;b&gt;har utgått %1 dagar sedan&lt;/b&gt; och &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;måste förnyas&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="192"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;Du installerade Sandboxie-Plus mer än %1 dagar sedan.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Du installerade Sandboxie-Plus mer än %1 dagar sedan.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="194"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <oldsource>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt;.</oldsource>
-        <translation>&lt;u&gt;Kommersiell användning av Sandboxie utöver evalueringsperioden&lt;/u&gt;, kräver ett giltigt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supportercertifikat&lt;/a&gt;.</translation>
+        <translation type="vanished">&lt;u&gt;Kommersiell användning av Sandboxie utöver evalueringsperioden&lt;/u&gt;, kräver ett giltigt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supportercertifikat&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="201"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Det installerade supportercertifikatet är &lt;b&gt;utgånget&lt;/b&gt; och det är &lt;u&gt;inte giltigt för&lt;b&gt; denna version&lt;/b&gt;&lt;/u&gt; av Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Det installerade supportercertifikatet är &lt;b&gt;utgånget&lt;/b&gt; och det är &lt;u&gt;inte giltigt för&lt;b&gt; denna version&lt;/b&gt;&lt;/u&gt; av Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="203"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should to be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>Det installerade supportercertifikatet är &lt;b&gt;utgånget&lt;/b&gt; och &lt;u&gt;borde förnyas&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Det installerade supportercertifikatet är &lt;b&gt;utgånget&lt;/b&gt; och &lt;u&gt;borde förnyas&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="205"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;Du har använt Sandboxie-Plus i mer än %1 dagar nu.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Du har använt Sandboxie-Plus i mer än %1 dagar nu.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="208"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Sandboxie för ARM64 kräver ett giltigt supportercertifikat för fortsatt användning.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Sandboxie för ARM64 kräver ett giltigt supportercertifikat för fortsatt användning.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="210"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Personlig användning av Sandboxie är gratis för x86/x64, men vissa funktioner är endast tillgängliga för projektsupportrar.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Personlig användning av Sandboxie är gratis för x86/x64, men vissa funktioner är endast tillgängliga för projektsupportrar.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="213"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <oldsource>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</oldsource>
-        <translation>Vänligen fortsätt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporta projektet&lt;/a&gt; genom att förnya ditt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; och fortsätta använda den &lt;b&gt;utökade funktionaliteten&lt;/b&gt; i nya byggen.</translation>
+        <translation type="vanished">Vänligen fortsätt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporta projektet&lt;/a&gt; genom att förnya ditt &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; och fortsätta använda den &lt;b&gt;utökade funktionaliteten&lt;/b&gt; i nya byggen.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="216"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <oldsource>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;, to give you time to contemplate the option of &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</oldsource>
-        <translation>Sandboxie &lt;u&gt;utan&lt;/u&gt; ett giltigt supportercertifikat kommer ibland &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pausa i några sekunder&lt;/font&gt;&lt;/b&gt;. Denna paus tillåter dig att överväga &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;ett köp av ett supportercertifikat&lt;/a&gt; eller &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;tjäna ett genom att bidraga&lt;/a&gt; till projektet. &lt;br /&gt;&lt;br /&gt;Ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; tar inte bara bort påminnaren, utan aktiverar även &lt;b&gt;exklusiv utökad funktionalitet&lt;/b&gt; tillhandahållandes bättre säkerhet och kompatibilitet.</translation>
+        <translation type="vanished">Sandboxie &lt;u&gt;utan&lt;/u&gt; ett giltigt supportercertifikat kommer ibland &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pausa i några sekunder&lt;/font&gt;&lt;/b&gt;. Denna paus tillåter dig att överväga &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;ett köp av ett supportercertifikat&lt;/a&gt; eller &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;tjäna ett genom att bidraga&lt;/a&gt; till projektet. &lt;br /&gt;&lt;br /&gt;Ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt; tar inte bara bort påminnaren, utan aktiverar även &lt;b&gt;exklusiv utökad funktionalitet&lt;/b&gt; tillhandahållandes bättre säkerhet och kompatibilitet.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="252"/>
         <source>Sandboxie-Plus - Support Reminder</source>
-        <translation>Sandboxie-Plus - Supportpåminnare</translation>
+        <translation type="vanished">Sandboxie-Plus - Supportpåminnare</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="327"/>
+        <location filename="../Support/SupportDialog.cpp" line="112"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="334"/>
+        <location filename="../Support/SupportDialog.cpp" line="118"/>
         <source>Quit</source>
         <translation>Avsluta</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="335"/>
+        <location filename="../Support/SupportDialog.cpp" line="119"/>
         <source>Continue</source>
         <translation>Fortsätt</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="336"/>
+        <location filename="../Support/SupportDialog.cpp" line="120"/>
         <source>Get Certificate</source>
         <translation>Skaffa certifikat</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="337"/>
+        <location filename="../Support/SupportDialog.cpp" line="121"/>
         <source>Enter Certificate</source>
         <translation>För in certifikatet</translation>
     </message>
 </context>
 <context>
+    <name>CSupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="83"/>
+        <source>Click to reveal</source>
+        <translation type="unfinished">Klicka för att avslöja</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="84"/>
+        <source>Click to hide</source>
+        <translation type="unfinished">Klicka för att dölja</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="86"/>
+        <location filename="../Support/SupportPage.cpp" line="95"/>
+        <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
+        <translation type="unfinished">HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="91"/>
+        <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
+        <translation type="unfinished">HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="236"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus-egenskaper kommer inaktiveras om %1 dagar.&lt;/font&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="240"/>
+        <source>&lt;br /&gt;Plus features are no longer enabled.</source>
+        <translation type="unfinished">&lt;br /&gt;Plus-egenskaperna är inte längre aktiverade.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="255"/>
+        <source>Expires in: %1 days</source>
+        <translation type="unfinished">Utgår om: %1 dagar</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="257"/>
+        <source>Expired: %1 days ago</source>
+        <translation type="unfinished">Utgick:%1 dagar sedan</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="259"/>
+        <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
+        <translation type="unfinished">; berättigade Patreons kan alltid &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;erhålla ett uppdaterat certifikat&lt;/a&gt; från xanasoft.com</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Om du inte har läst produktbeskrivningen och har erhållit denna nyckel av misstag; vänligen kontakta oss via e-post (tillgänglig på vår webbsida) för att lösa denna fråga.&lt;/u&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">Hämtar certifikat...</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Error retrieving certificate: %1</source>
+        <translation type="unfinished">Fel vid hämtande av certifikat:%1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Unknown Error (probably a network issue)</source>
+        <translation type="unfinished">Okänt fel (troligen ett nätverksfel)</translation>
+    </message>
+</context>
+<context>
     <name>CTemplateTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="260"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="318"/>
         <source>Create new Template</source>
         <translation>Skapa ny mall</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="272"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
         <source>Select template type:</source>
         <translation>Välj malltyp:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="276"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="336"/>
         <source>%1 template</source>
         <translation>%1 mall</translation>
     </message>
@@ -11830,72 +13478,77 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
 <context>
     <name>CTemplateWizard</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="39"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="48"/>
         <source>Compatibility Template Wizard</source>
         <oldsource>Compatybility Template Wizard</oldsource>
         <translation>Mallguide för kompatibilitet</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="50"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="72"/>
+        <source>Template Architecture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/TemplateWizard.cpp" line="108"/>
         <source>Custom</source>
         <translation>Anpassad</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="51"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="109"/>
         <source>Web Browser</source>
         <translation>Webbläsare</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="84"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="142"/>
         <source>Force %1 to run in this sandbox</source>
         <translation>Tvinga %1 att köra i denna sandlåda</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="102"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="160"/>
         <source>Allow direct access to the entire %1 profile folder</source>
         <translation>Tillåt direkt tillgång till hela %1 profilmapp</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="115"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="170"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="173"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="228"/>
         <source>Allow direct access to %1 phishing database</source>
         <translation>Tillåt direkt tillgång till %1 nätfiskedatabas</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="129"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="187"/>
         <source>Allow direct access to %1 session management</source>
         <translation>Tillåt direkt tillgång till %1 sessionhantering</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="138"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="201"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="196"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="259"/>
         <source>Allow direct access to %1 passwords</source>
         <translation>Tillåt direkt tillgång till %1 lösenord</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="148"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="210"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="206"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="268"/>
         <source>Allow direct access to %1 cookies</source>
         <translation>Tillåt direkt tillgång till %1 kakor</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="157"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="229"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="215"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="287"/>
         <source>Allow direct access to %1 bookmark and history database</source>
         <translation>Tillåt direkt tillgång till %1 bokmärkes- och historikdatabas</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="182"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="240"/>
         <source>Allow direct access to %1 sync data</source>
         <translation>Tillåt direkt tillgång till %1 datasynk</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="192"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="250"/>
         <source>Allow direct access to %1 preferences</source>
         <translation>Tillåt direkt tillgång till %1 preferenser</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="219"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="277"/>
         <source>Allow direct access to %1 bookmarks</source>
         <translation>Tillåt direkt tillgång till %1 bokmärken</translation>
     </message>
@@ -12138,83 +13791,83 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
 <context>
     <name>CTraceView</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="257"/>
+        <location filename="Views/TraceView.cpp" line="266"/>
         <source>Monitor mode</source>
         <translation>Övervakningsläge</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="261"/>
+        <location filename="Views/TraceView.cpp" line="270"/>
         <source>Show as task tree</source>
         <translation>Visa som aktivitetsträd</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="265"/>
+        <location filename="Views/TraceView.cpp" line="274"/>
         <source>Show NT Object Tree</source>
         <translation>Visa NT Object-träd</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="272"/>
+        <location filename="Views/TraceView.cpp" line="281"/>
         <source>PID:</source>
         <translation>PID:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="274"/>
-        <location filename="Views/TraceView.cpp" line="281"/>
+        <location filename="Views/TraceView.cpp" line="283"/>
         <location filename="Views/TraceView.cpp" line="290"/>
-        <location filename="Views/TraceView.cpp" line="291"/>
+        <location filename="Views/TraceView.cpp" line="299"/>
         <location filename="Views/TraceView.cpp" line="300"/>
-        <location filename="Views/TraceView.cpp" line="584"/>
-        <location filename="Views/TraceView.cpp" line="707"/>
+        <location filename="Views/TraceView.cpp" line="309"/>
+        <location filename="Views/TraceView.cpp" line="597"/>
+        <location filename="Views/TraceView.cpp" line="720"/>
         <source>[All]</source>
         <translation>[Alla]</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="279"/>
+        <location filename="Views/TraceView.cpp" line="288"/>
         <source>TID:</source>
         <translation>TID:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="287"/>
+        <location filename="Views/TraceView.cpp" line="296"/>
         <source>Type:</source>
         <translation>Typ:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="298"/>
+        <location filename="Views/TraceView.cpp" line="307"/>
         <source>Status:</source>
         <translation>Status:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="301"/>
+        <location filename="Views/TraceView.cpp" line="310"/>
         <source>Open</source>
         <translation>Öppen</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="302"/>
+        <location filename="Views/TraceView.cpp" line="311"/>
         <source>Closed</source>
         <translation>Stängd</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="303"/>
+        <location filename="Views/TraceView.cpp" line="312"/>
         <source>Trace</source>
         <translation>Spår</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="304"/>
+        <location filename="Views/TraceView.cpp" line="313"/>
         <source>Other</source>
         <translation>Annat</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="312"/>
+        <location filename="Views/TraceView.cpp" line="321"/>
         <source>Show All Boxes</source>
         <translation>Visa alla lådor</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="316"/>
+        <location filename="Views/TraceView.cpp" line="325"/>
         <source>Show Stack Trace</source>
         <translation>Visa Stack Trace</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="321"/>
+        <location filename="Views/TraceView.cpp" line="332"/>
         <source>Save to file</source>
         <translation>Spara till fil</translation>
     </message>
@@ -12234,37 +13887,37 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="339"/>
+        <location filename="Views/TraceView.cpp" line="351"/>
         <source>Cleanup Trace Log</source>
         <translation>Rensa spårloggen</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="388"/>
+        <location filename="Views/TraceView.cpp" line="401"/>
         <source>To use the stack traces feature the DbgHelp.dll and SymSrv.dll are required, do you want to download and install them?</source>
         <translation>För att använda Stack Trace-egenskapen krävs DbgHelp.dll och SymSrv.dll, vill du nedladda och installera dem?</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="660"/>
+        <location filename="Views/TraceView.cpp" line="673"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="673"/>
+        <location filename="Views/TraceView.cpp" line="686"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="750"/>
+        <location filename="Views/TraceView.cpp" line="763"/>
         <source>Save trace log to file</source>
         <translation>Spara spårloggen till en fil</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="756"/>
+        <location filename="Views/TraceView.cpp" line="769"/>
         <source>Failed to open log file for writing</source>
         <translation>Lyckades inte öppna loggfilen för skrivande</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="776"/>
+        <location filename="Views/TraceView.cpp" line="789"/>
         <source>Saving TraceLog...</source>
         <translation>Sparar spårlogg...</translation>
     </message>
@@ -12276,27 +13929,27 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
 <context>
     <name>CTraceWindow</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="844"/>
+        <location filename="Views/TraceView.cpp" line="857"/>
         <source>Sandboxie-Plus - Trace Monitor</source>
         <translation>Sandboxie-Plus - Spårövervakare</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="873"/>
+        <location filename="Views/TraceView.cpp" line="886"/>
         <source>Trace Logging is still active. What do you want to do?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="876"/>
+        <location filename="Views/TraceView.cpp" line="889"/>
         <source>Stop and Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="878"/>
+        <location filename="Views/TraceView.cpp" line="891"/>
         <source>Disable, Keep Logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="880"/>
+        <location filename="Views/TraceView.cpp" line="893"/>
         <source>Keep Logging</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12304,27 +13957,27 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
 <context>
     <name>CUIPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="522"/>
+        <location filename="Wizards/SetupWizard.cpp" line="570"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; UI</source>
         <translation>Konfigurera &lt;b&gt;Sandboxie-Plus&lt;/b&gt; programpanel</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="523"/>
+        <location filename="Wizards/SetupWizard.cpp" line="571"/>
         <source>Select the user interface style you prefer.</source>
         <translation>Välj programpanelstilen du föredrar.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="527"/>
+        <location filename="Wizards/SetupWizard.cpp" line="575"/>
         <source>&amp;Advanced UI for experts</source>
         <translation>&amp;Avancerad programpanel för experter</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="532"/>
+        <location filename="Wizards/SetupWizard.cpp" line="581"/>
         <source>&amp;Simple UI for beginners</source>
         <translation>&amp;Enkel programpanel för nybörjare</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="537"/>
+        <location filename="Wizards/SetupWizard.cpp" line="587"/>
         <source>&amp;Vintage SbieCtrl.exe UI</source>
         <translation>&amp;Äldre SbieCtrl.exe programpanel</translation>
     </message>
@@ -12333,14 +13986,72 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
         <translation type="vanished">&amp;Sandboxie Classic:s programpanel</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="564"/>
+        <location filename="Wizards/SetupWizard.cpp" line="615"/>
         <source>Use Bright Mode</source>
         <translation>Använd ljust läge</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="568"/>
+        <location filename="Wizards/SetupWizard.cpp" line="620"/>
         <source>Use Dark Mode</source>
         <translation>Använd mörkt läge</translation>
+    </message>
+</context>
+<context>
+    <name>CUpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="47"/>
+        <source>Every Day</source>
+        <translation type="unfinished">Varje dag</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="48"/>
+        <source>Every Week</source>
+        <translation type="unfinished">Varje vecka</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="49"/>
+        <source>Every 2 Weeks</source>
+        <translation type="unfinished">Varje 2 veckor</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="50"/>
+        <source>Every 30 days</source>
+        <translation type="unfinished">Varje 30 dagar</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="52"/>
+        <location filename="../Support/UpdaterPage.cpp" line="63"/>
+        <source>Ignore</source>
+        <translation type="unfinished">Ignorera</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="53"/>
+        <location filename="../Support/UpdaterPage.cpp" line="59"/>
+        <location filename="../Support/UpdaterPage.cpp" line="64"/>
+        <source>Notify</source>
+        <translation type="unfinished">Meddela</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="54"/>
+        <location filename="../Support/UpdaterPage.cpp" line="60"/>
+        <source>Download &amp; Notify</source>
+        <translation type="unfinished">Nerladda &amp; meddela</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="55"/>
+        <location filename="../Support/UpdaterPage.cpp" line="61"/>
+        <source>Download &amp; Install</source>
+        <translation type="unfinished">Nerladda &amp; installera</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="208"/>
+        <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;check&quot;&gt;Kontrollera nu&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="290"/>
+        <source>%1 (Current)</source>
+        <translation type="unfinished">%1 (Nuvarande)</translation>
     </message>
 </context>
 <context>
@@ -12365,32 +14076,32 @@ Om du redan är en Great Supporter on Patreon, kan Sandboxie söka på nätet f�
 <context>
     <name>CWinePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="298"/>
+        <location filename="Wizards/SetupWizard.cpp" line="346"/>
         <source>Choose the &lt;b&gt;Wine&lt;/b&gt; to run Windows programs with</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="299"/>
+        <location filename="Wizards/SetupWizard.cpp" line="347"/>
         <source>Wineboxie runs Windows programs with Wine. These are the Wines found on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="314"/>
+        <location filename="Wizards/SetupWizard.cpp" line="362"/>
         <source>Please wait until the Wine is installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="316"/>
+        <location filename="Wizards/SetupWizard.cpp" line="364"/>
         <source>There is no Wine to run programs with yet. Press &lt;b&gt;Install a Wine...&lt;/b&gt;: Wine-Plus is recommended, and needs no administrator&apos;s password when installed for you only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="318"/>
+        <location filename="Wizards/SetupWizard.cpp" line="366"/>
         <source>The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="341"/>
+        <location filename="Wizards/SetupWizard.cpp" line="389"/>
         <source>No Wine is installed. Without one no Windows program can be run.
 
 Continue anyway? A Wine can be installed later in the global settings on the Wine page.</source>
@@ -15318,7 +17029,7 @@ istället för &quot;*&quot;.</translation>
 <context>
     <name>ProgramsDelegate</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="59"/>
+        <location filename="Windows/OptionsWindow.cpp" line="61"/>
         <source>Group: %1</source>
         <translation>Grupp: %1</translation>
     </message>
@@ -15335,23 +17046,22 @@ istället för &quot;*&quot;.</translation>
         <translation>Enhet %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/FlexError.h" line="21"/>
         <source>Error</source>
-        <translation>Fel</translation>
+        <translation type="vanished">Fel</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
         <source>default</source>
         <translation>standard</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>fallback</source>
         <translation>reserv</translation>
     </message>
@@ -15471,17 +17181,18 @@ istället för &quot;*&quot;.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="151"/>
+        <location filename="Helpers/Documentation.cpp" line="520"/>
         <source>the documentation pack is not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="159"/>
+        <location filename="Helpers/Documentation.cpp" line="528"/>
         <source>&apos;%1&apos; is not a page in the documentation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="165"/>
+        <location filename="Helpers/Documentation.cpp" line="513"/>
+        <location filename="Helpers/Documentation.cpp" line="534"/>
         <source>&apos;%1&apos; could not be read from the pack</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16507,17 +18218,17 @@ Nothing is submitted by opening it - you still have to press the button on the s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="722"/>
+        <location filename="Mcp/McpServer.cpp" line="715"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="737"/>
+        <location filename="Mcp/McpServer.cpp" line="730"/>
         <source>Connect to Sandboxie-Plus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="738"/>
+        <location filename="Mcp/McpServer.cpp" line="731"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
@@ -17173,86 +18884,31 @@ How to confirm it worked:
         <source>Sandboxie is not running or SandMan is not connected to the driver.</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../MiscHelpers/Common/CredentialStore.cpp" line="137"/>
-        <source>no location for the key store was set</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="639"/>
-        <source>libsecret is not installed on this machine.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="660"/>
-        <source>The libsecret on this machine is not the one this expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="703"/>
-        <source>The keyring did not answer. It is most likely waiting for a prompt that this session cannot show; saved connections still work and ask for the password each time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="720"/>
-        <source>No keyring service is running, so there is nowhere to keep the key. Saved connections still work; they ask for the password each time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="225"/>
-        <source>No daemon answered as &quot;%1&quot; on this machine. (%2)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="240"/>
-        <source>No transport key for this machine.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="247"/>
-        <source>This build has no TLS support.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="309"/>
-        <source>The machine did not accept this identity and key. (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="324"/>
-        <source>%1:%2 did not answer within %3 seconds. Either nothing is listening on that port, or a firewall is discarding the connection rather than refusing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="331"/>
-        <source>Could not reach %1:%2: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="SandMan.cpp" line="6666"/>
+        <location filename="SandMan.cpp" line="7039"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6667"/>
+        <location filename="SandMan.cpp" line="7040"/>
         <source>Apply</source>
         <translation>Tillämpa</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6668"/>
+        <location filename="SandMan.cpp" line="7041"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6669"/>
+        <location filename="SandMan.cpp" line="7042"/>
         <source>&amp;Yes</source>
         <translation>&amp;Ja</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6670"/>
+        <location filename="SandMan.cpp" line="7043"/>
         <source>&amp;No</source>
         <translation>&amp;Nej</translation>
     </message>
@@ -17473,7 +19129,7 @@ How to confirm it worked:
         <translation type="vanished">Använd mörkt tema (fullt tillämpat efter en omstart)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3064"/>
+        <location filename="Forms/SettingsWindow.ui" line="2820"/>
         <source>Watch Sandboxie.ini for changes</source>
         <translation>Ändringsbevaka Sandboxie.ini</translation>
     </message>
@@ -17489,77 +19145,77 @@ How to confirm it worked:
         <translation>Räkna och visa diskutrymmet använt av varje sandlåda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="582"/>
+        <location filename="Forms/SettingsWindow.ui" line="791"/>
         <source>Shell Integration</source>
         <translation>Skalintegrering</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="855"/>
+        <location filename="Forms/SettingsWindow.ui" line="1064"/>
         <source>Show Icon in Systray:</source>
         <translation>Visa ikon i systemfältet:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="647"/>
+        <location filename="Forms/SettingsWindow.ui" line="856"/>
         <source>Always use DefaultBox</source>
         <translation>Använd alltid standardlåda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="782"/>
+        <location filename="Forms/SettingsWindow.ui" line="991"/>
         <source>Add &apos;Run Un-Sandboxed&apos; to the context menu</source>
         <translation>Addera Kör osandlådad till utforskarens snabbmeny</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="598"/>
+        <location filename="Forms/SettingsWindow.ui" line="807"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>Addera Kör sandlådad till utforskarens snabbmeny</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="752"/>
+        <location filename="Forms/SettingsWindow.ui" line="961"/>
         <source>Start UI when a sandboxed process is started</source>
         <translation>Starta programpanelen när en sandlådad process startas</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="775"/>
+        <location filename="Forms/SettingsWindow.ui" line="984"/>
         <source>Start Menu Integration</source>
         <translation>Startmenyintegrering</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="929"/>
+        <location filename="Forms/SettingsWindow.ui" line="1138"/>
         <source>Show a tray notification when automatic box operations are started</source>
         <translation>Visa en systemfältsavisering när automatiska lådoperationer startas</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="729"/>
+        <location filename="Forms/SettingsWindow.ui" line="938"/>
         <source>Run Sandboxed - Actions</source>
         <translation>Kör sandlådad - Aktioner</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="703"/>
+        <location filename="Forms/SettingsWindow.ui" line="912"/>
         <source>Scan shell folders and offer links in run menu</source>
         <translation>Skanna skalmappar och erbjud länkar i körmenyn</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="943"/>
+        <location filename="Forms/SettingsWindow.ui" line="1152"/>
         <source>On main window close:</source>
         <translation>Vid huvudfönsterstängning:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="880"/>
+        <location filename="Forms/SettingsWindow.ui" line="1089"/>
         <source>Systray options</source>
         <translation>Systemfältsalternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <location filename="Forms/SettingsWindow.ui" line="971"/>
         <source>Start UI with Windows</source>
         <translation>Starta programpanelen med Windows</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="839"/>
+        <location filename="Forms/SettingsWindow.ui" line="1048"/>
         <source>Show boxes in tray list:</source>
         <translation>Visa lådor i systemfältslistan:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="611"/>
+        <location filename="Forms/SettingsWindow.ui" line="820"/>
         <source>Start Sandbox Manager</source>
         <translation>Starta sandlådehanteraren</translation>
     </message>
@@ -17568,22 +19224,22 @@ How to confirm it worked:
         <translation type="vanished">Integrera lådor med värdens startmeny</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="913"/>
+        <location filename="Forms/SettingsWindow.ui" line="1122"/>
         <source>Use Compact Box List</source>
         <translation>Använd kompakt lådlista</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1175"/>
+        <location filename="Forms/SettingsWindow.ui" line="1384"/>
         <source>Interface Config</source>
         <translation>Gränssnittskonfigurering</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1250"/>
+        <location filename="Forms/SettingsWindow.ui" line="1459"/>
         <source>Make Box Icons match the Border Color</source>
         <translation>Få lådikoner att matcha ramfärgen</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1257"/>
+        <location filename="Forms/SettingsWindow.ui" line="1466"/>
         <source>Use a Page Tree in the Box Options instead of Nested Tabs *</source>
         <translation>Använd ett sidträd i lådalternativen istället för kapslade flikar</translation>
     </message>
@@ -17598,23 +19254,23 @@ How to confirm it worked:
         <translation>Inaktivera SBIE meddelandepopups (de loggas fortfarande till Meddelandefliken)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1330"/>
-        <location filename="Forms/SettingsWindow.ui" line="1380"/>
+        <location filename="Forms/SettingsWindow.ui" line="1539"/>
+        <location filename="Forms/SettingsWindow.ui" line="1589"/>
         <source>Interface Options</source>
         <translation>Gränssnittsalternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1543"/>
+        <location filename="Forms/SettingsWindow.ui" line="1752"/>
         <source>Font Scaling</source>
         <translation>Teckensnittsskalning</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1388"/>
+        <location filename="Forms/SettingsWindow.ui" line="1597"/>
         <source>High DPI Scaling</source>
         <translation>Hög DPI-skalning</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1579"/>
+        <location filename="Forms/SettingsWindow.ui" line="1788"/>
         <source>(Restart required)</source>
         <translation>(Omstart krävs)</translation>
     </message>
@@ -17623,7 +19279,7 @@ How to confirm it worked:
         <translation type="vanished">* obestämd betyder beroende av vyläget</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1216"/>
+        <location filename="Forms/SettingsWindow.ui" line="1425"/>
         <source>Use Dark Theme</source>
         <translation>Använd mörkt tema</translation>
     </message>
@@ -17632,12 +19288,12 @@ How to confirm it worked:
         <translation type="vanished">Visa Classic:s bakgrund i lådlistan*</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1298"/>
+        <location filename="Forms/SettingsWindow.ui" line="1507"/>
         <source>Use large icons in box list *</source>
         <translation>Använd stora ikoner i lådlistan *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1308"/>
+        <location filename="Forms/SettingsWindow.ui" line="1517"/>
         <source>Don&apos;t show icons in menus *</source>
         <translation>Visa inte ikoner i menyer *</translation>
     </message>
@@ -17647,33 +19303,33 @@ How to confirm it worked:
         <translation>Visa återställningsfönstret såsom Alltid överst</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1193"/>
+        <location filename="Forms/SettingsWindow.ui" line="1402"/>
         <source>Show &quot;Pizza&quot; Background in box list *</source>
         <oldsource>Show &quot;Pizza&quot; Background in box list*</oldsource>
         <translation>Visa Pizzabakgrund i lådlistan*</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1367"/>
+        <location filename="Forms/SettingsWindow.ui" line="1576"/>
         <source>* a partially checked checkbox will leave the behavior to be determined by the view mode.</source>
         <translation>* en delvis markerad kontrollruta överlämnar beteendet att bestämmas av vyläget.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1401"/>
+        <location filename="Forms/SettingsWindow.ui" line="1610"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1291"/>
+        <location filename="Forms/SettingsWindow.ui" line="1500"/>
         <source>Alternate row background in lists</source>
         <translation>Alternera radbakgrunden i listorna</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1226"/>
+        <location filename="Forms/SettingsWindow.ui" line="1435"/>
         <source>Use Fusion Theme</source>
         <translation>Använd fusionstema</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2650"/>
+        <location filename="Forms/SettingsWindow.ui" line="2406"/>
         <source>Advanced Config</source>
         <translation>Avancerad konfiguration</translation>
     </message>
@@ -17682,43 +19338,43 @@ How to confirm it worked:
         <translation type="vanished">Separata användarmappar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2823"/>
+        <location filename="Forms/SettingsWindow.ui" line="2579"/>
         <source>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</source>
         <oldsource>Hook selected Win32k system calls to enable GPU acceleration (experimental)</oldsource>
         <translation>Haka fast valda Win32k systemanrop för att aktivera GPU-accelerering (krävs för Chrome, Firefox och fler)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2562"/>
         <source>Portable root folder</source>
         <translation>Portabel rotmapp</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2668"/>
+        <location filename="Forms/SettingsWindow.ui" line="2424"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registry root&lt;/a&gt;: </source>
         <translation>Sandlåda &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registerroten&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2860"/>
+        <location filename="Forms/SettingsWindow.ui" line="2616"/>
         <source>Sandboxing features</source>
         <translation>Sandlådningsegenskaper</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2889"/>
+        <location filename="Forms/SettingsWindow.ui" line="2645"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2723"/>
+        <location filename="Forms/SettingsWindow.ui" line="2479"/>
         <source>Sandbox default</source>
         <translation>Sandlådestandard</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2790"/>
+        <location filename="Forms/SettingsWindow.ui" line="2546"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;file system root&lt;/a&gt;: </source>
         <translation>Sandlåda &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;filsystemsroten&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2770"/>
+        <location filename="Forms/SettingsWindow.ui" line="2526"/>
         <source>Activate Kernel Mode Object Filtering</source>
         <translation>Aktivera objektfiltrering i kernelläget</translation>
     </message>
@@ -17776,7 +19432,7 @@ How to confirm it worked:
         <translation type="vanished">Sandboxie kan utfärda&lt;a href= &quot;sbie://docs/ sbiemessages&quot;&gt;SBIE Meddelanden&lt;/a&gt;till Meddelandeloggen och visa dem som popupper. Vissa meddelande är informativa och meddelar om en vanlig, eller i vissa fall speciell, händelse som har skett, andra meddelanden indikerar ett feltillstånd.&lt;br/&gt;Du kan dölja valda SBIE-meddelanden från att poppa upp via användning av nedan lista:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="592"/>
+        <location filename="Forms/SettingsWindow.ui" line="801"/>
         <source>Windows Shell</source>
         <translation>Windows skal</translation>
     </message>
@@ -17785,34 +19441,34 @@ How to confirm it worked:
         <translation type="vanished">Ikon</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1102"/>
+        <location filename="Forms/SettingsWindow.ui" line="1311"/>
         <source>Move Up</source>
         <translation>Flytta upp</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1121"/>
+        <location filename="Forms/SettingsWindow.ui" line="1330"/>
         <source>Move Down</source>
         <translation>Flytta ner</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1243"/>
+        <location filename="Forms/SettingsWindow.ui" line="1452"/>
         <source>Show overlay icons for boxes and processes</source>
         <translation>Visa överläggsikoner för lådor och processer</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1267"/>
+        <location filename="Forms/SettingsWindow.ui" line="1476"/>
         <source>Hide Sandboxie&apos;s own processes from the task list</source>
         <oldsource>Hide sandboxie&apos;s own processes from the task list</oldsource>
         <translation>Dölj Sandboxie:s egna processer från aktivitetslistan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1421"/>
+        <location filename="Forms/SettingsWindow.ui" line="1630"/>
         <source>Ini Editor Font</source>
         <translation>Ini redigeringstypsnitt</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="545"/>
-        <location filename="Forms/SettingsWindow.ui" line="1510"/>
+        <location filename="Forms/SettingsWindow.ui" line="1719"/>
         <source>Graphic Options</source>
         <translation>Grafiska alternativ</translation>
     </message>
@@ -17838,32 +19494,32 @@ How to confirm it worked:
         <translation>Kontrollera sandlådors autoraderingsstatus när SandMan startar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <location filename="Forms/SettingsWindow.ui" line="889"/>
         <source>Integrate with Host Desktop</source>
         <translation>Integrera med Värdens skrivbord</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="831"/>
+        <location filename="Forms/SettingsWindow.ui" line="1040"/>
         <source>System Tray</source>
         <translation>Systemfältet</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="953"/>
+        <location filename="Forms/SettingsWindow.ui" line="1162"/>
         <source>Open/Close from/to tray with a single click</source>
         <translation>Öppna/Stäng från/till systemfältet med 1 klick</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="960"/>
+        <location filename="Forms/SettingsWindow.ui" line="1169"/>
         <source>Minimize to tray</source>
         <translation>Minimera till systemfältet</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1453"/>
+        <location filename="Forms/SettingsWindow.ui" line="1662"/>
         <source>Select font</source>
         <translation>Välj typsnitt</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1463"/>
+        <location filename="Forms/SettingsWindow.ui" line="1672"/>
         <source>Reset font</source>
         <translation>Återställ typsnitt</translation>
     </message>
@@ -17872,8 +19528,8 @@ How to confirm it worked:
         <translation type="vanished">Ini-alternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1556"/>
-        <location filename="Forms/SettingsWindow.ui" line="1619"/>
+        <location filename="Forms/SettingsWindow.ui" line="1765"/>
+        <location filename="Forms/SettingsWindow.ui" line="1828"/>
         <source>#</source>
         <translation>#</translation>
     </message>
@@ -17883,157 +19539,148 @@ How to confirm it worked:
         <translation>Avsluta alla lådade processer när Sandman avslutar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="802"/>
+        <location filename="Forms/SettingsWindow.ui" line="1011"/>
         <source>Sandboxed Desktop</source>
         <translation>Sandlådat skrivbord</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="809"/>
+        <location filename="Forms/SettingsWindow.ui" line="1018"/>
         <source>Switch to sandboxed desktop when starting a process</source>
         <translation>Skifta till sandlådat skrivbord vid startande av en process</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="816"/>
+        <location filename="Forms/SettingsWindow.ui" line="1025"/>
         <source>Switch to sandboxed desktop with double click</source>
         <translation>Skifta till sandlådat skrivbord med Dubbelklick</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1408"/>
+        <location filename="Forms/SettingsWindow.ui" line="1617"/>
         <source>External Ini Editor</source>
         <translation>Extern ini-redigerare</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1592"/>
+        <location filename="Forms/SettingsWindow.ui" line="1801"/>
         <source>Ini Editor Options</source>
         <translation>Ini redigeraralternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1826"/>
+        <location filename="Forms/SettingsWindow.ui" line="2051"/>
         <source>Add-Ons Manager</source>
         <translation>Tilläggshanterare</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1836"/>
+        <location filename="Forms/SettingsWindow.ui" line="2061"/>
         <source>Optional Add-Ons</source>
         <translation>Valfria tillägg</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1844"/>
+        <location filename="Forms/SettingsWindow.ui" line="2069"/>
         <source>Sandboxie-Plus offers numerous options and supports a wide range of extensions. On this page, you can configure the integration of add-ons, plugins, and other third-party components. Optional components can be downloaded from the web, and certain installations may require administrative privileges.</source>
         <translation>Sandboxie-Plus erbjuder flertalet alternativ och stöder en hel rad av förlängningar. På denna sida kan du konfigurera integreringen av tillägg, plugins, och andra 3:dje-parts komponenter. Valfria komponenter kan nedladdas från nätet, och vissa installationer kan kräva adminrättigheter.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1880"/>
+        <location filename="Forms/SettingsWindow.ui" line="2105"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1885"/>
+        <location filename="Forms/SettingsWindow.ui" line="2110"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1890"/>
+        <location filename="Forms/SettingsWindow.ui" line="2115"/>
         <source>Description</source>
         <translation>Beskrivning</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1898"/>
+        <location filename="Forms/SettingsWindow.ui" line="2123"/>
         <source>&lt;a href=&quot;sbie://addons&quot;&gt;update add-on list now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://addons&quot;&gt;uppdatera tilläggslista nu&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1908"/>
+        <location filename="Forms/SettingsWindow.ui" line="2133"/>
         <source>Install</source>
         <translation>Installera</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1918"/>
+        <location filename="Forms/SettingsWindow.ui" line="2143"/>
         <source>Add-On Configuration</source>
         <translation>Tilläggskonfiguration</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1926"/>
+        <location filename="Forms/SettingsWindow.ui" line="2151"/>
         <source>Enable Ram Disk creation</source>
         <translation>Aktivera RAM-disk skapande</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1933"/>
+        <location filename="Forms/SettingsWindow.ui" line="2158"/>
         <source>kilobytes</source>
         <translation>kilobyte</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1950"/>
+        <location filename="Forms/SettingsWindow.ui" line="2175"/>
         <source>Assign drive letter to Ram Disk</source>
         <translation>Tilldela enhetsbokstav till RAM-disken</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1986"/>
+        <location filename="Forms/SettingsWindow.ui" line="2211"/>
         <source>Disk Image Support</source>
         <translation>Diskavbildsstöd</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2003"/>
+        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>RAM Limit</source>
         <translation>RAM-gräns</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1970"/>
+        <location filename="Forms/SettingsWindow.ui" line="2195"/>
         <source>&lt;a href=&quot;addon://ImDisk&quot;&gt;Install ImDisk&lt;/a&gt; driver to enable Ram Disk and Disk Image support.</source>
         <translation>&lt;a href=&quot;addon://ImDisk&quot;&gt;Installera ImDisk:s&lt;/a&gt; drivrutin för att aktivera RAM-disk och diskavbildsstöd..</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2056"/>
         <source>Sandboxie Support</source>
-        <translation>Sandboxie support</translation>
+        <translation type="vanished">Sandboxie support</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2145"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>Detta supportercertifikat har utgått, vänligen &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
+        <translation type="vanished">Detta supportercertifikat har utgått, vänligen &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;skaffa ett uppdaterat certifikat&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2212"/>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
-        <translation>Supportrar av Sandboxie-Plus projektet kan erhålla ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;. Det är som en licens men för fantastiska personer som använder öppen källa program. :-)</translation>
+        <translation type="vanished">Supportrar av Sandboxie-Plus projektet kan erhålla ett &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supportercertifikat&lt;/a&gt;. Det är som en licens men för fantastiska personer som använder öppen källa program. :-)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2093"/>
         <source>Get</source>
-        <translation>Skaffa</translation>
+        <translation type="vanished">Skaffa</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2235"/>
         <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
-        <translation>Hämta/Uppgradera/Förnya certifikat användandes serienummer</translation>
+        <translation type="vanished">Hämta/Uppgradera/Förnya certifikat användandes serienummer</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2180"/>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
-        <translation>Hålla Sandboxie uppdaterat med de rullande utgivningarna av Windows och kompatibelt med alla webbläsare är en aldrig upphörande ansträngning. Du kan stöda utvecklingen genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;direkt bidra till projektet&lt;/a&gt;, visa ditt stöd genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;köpa ett supportercertifikat&lt;/a&gt;, bli en patron genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;prenumerera på Patreon&lt;/a&gt;, eller genom en &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Ditt stöd spelar en vital roll i förbättrandet och underhållet av Sandboxie.</translation>
+        <translation type="vanished">Hålla Sandboxie uppdaterat med de rullande utgivningarna av Windows och kompatibelt med alla webbläsare är en aldrig upphörande ansträngning. Du kan stöda utvecklingen genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;direkt bidra till projektet&lt;/a&gt;, visa ditt stöd genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;köpa ett supportercertifikat&lt;/a&gt;, bli en patron genom att &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;prenumerera på Patreon&lt;/a&gt;, eller genom en &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Ditt stöd spelar en vital roll i förbättrandet och underhållet av Sandboxie.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2079"/>
         <source>SBIE_-_____-_____-_____-_____</source>
-        <translation>SBIE_-_____-_____-_____-_____</translation>
+        <translation type="vanished">SBIE_-_____-_____-_____-_____</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2341"/>
         <source>Update Settings</source>
-        <translation>Uppdateringsinställningar</translation>
+        <translation type="vanished">Uppdateringsinställningar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2498"/>
         <source>Update Check Interval</source>
-        <translation>Uppdateringskontrollintervall</translation>
+        <translation type="vanished">Uppdateringskontrollintervall</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2833"/>
+        <location filename="Forms/SettingsWindow.ui" line="2589"/>
         <source>Use Windows Filtering Platform to restrict network access</source>
         <translation>Använd Windows Filtering Platform för att begränsa nätverkstillgång</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2867"/>
+        <location filename="Forms/SettingsWindow.ui" line="2623"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc root&lt;/a&gt;: </source>
         <translation>Sandlåda &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;IPC-roten&lt;/a&gt;: </translation>
     </message>
@@ -18046,92 +19693,92 @@ How to confirm it worked:
         <translation type="vanished">Sandboxie.ini förinställningar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3102"/>
+        <location filename="Forms/SettingsWindow.ui" line="2858"/>
         <source>Program Control</source>
         <translation>Programkontroll</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3199"/>
+        <location filename="Forms/SettingsWindow.ui" line="2955"/>
         <source>Issue message 1321 when a process has been forced into a sandbox</source>
         <oldsource>Issue message 1321 when a processes has been forced in to a sandbox</oldsource>
         <translation>Utfärda meddelande 1321 när en process har tvingats in i en sandlåda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3286"/>
+        <location filename="Forms/SettingsWindow.ui" line="3042"/>
         <source>USB Drive Sandboxing</source>
         <translation>USB-enhets sandlådning</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3302"/>
+        <location filename="Forms/SettingsWindow.ui" line="3058"/>
         <source>Volume</source>
         <translation>Volym</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3307"/>
+        <location filename="Forms/SettingsWindow.ui" line="3063"/>
         <source>Information</source>
         <translation>Information</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3315"/>
+        <location filename="Forms/SettingsWindow.ui" line="3071"/>
         <source>Sandbox for USB drives:</source>
         <translation>Sandlåda för USB-enheter:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3331"/>
+        <location filename="Forms/SettingsWindow.ui" line="3087"/>
         <source>Automatically sandbox all attached USB drives</source>
         <translation>Automatiskt sandlådande av alla anslutna USB-enheter</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3358"/>
+        <location filename="Forms/SettingsWindow.ui" line="3114"/>
         <source>App Templates</source>
         <translation>Appmallar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3368"/>
+        <location filename="Forms/SettingsWindow.ui" line="3124"/>
         <source>App Compatibility</source>
         <translation>Appkompatibilitet</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1045"/>
-        <location filename="Forms/SettingsWindow.ui" line="1875"/>
-        <location filename="Forms/SettingsWindow.ui" line="3186"/>
-        <location filename="Forms/SettingsWindow.ui" line="3399"/>
-        <location filename="Forms/SettingsWindow.ui" line="3569"/>
+        <location filename="Forms/SettingsWindow.ui" line="1254"/>
+        <location filename="Forms/SettingsWindow.ui" line="2100"/>
+        <location filename="Forms/SettingsWindow.ui" line="2942"/>
+        <location filename="Forms/SettingsWindow.ui" line="3155"/>
+        <location filename="Forms/SettingsWindow.ui" line="3325"/>
         <source>Name</source>
         <translation>Namn</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3191"/>
+        <location filename="Forms/SettingsWindow.ui" line="2947"/>
         <source>Path</source>
         <translation>Sökväg</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3150"/>
+        <location filename="Forms/SettingsWindow.ui" line="2906"/>
         <source>Remove Program</source>
         <translation>Ta bort program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3171"/>
+        <location filename="Forms/SettingsWindow.ui" line="2927"/>
         <source>Add Program</source>
         <translation>Addera program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3140"/>
+        <location filename="Forms/SettingsWindow.ui" line="2896"/>
         <source>When any of the following programs is launched outside any sandbox, Sandboxie will issue message SBIE1301.</source>
         <translation>När något av de följande programm startas utanför någon sandlåda, kommer Sandboxie utfärda meddelande SBIE1301.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3164"/>
+        <location filename="Forms/SettingsWindow.ui" line="2920"/>
         <source>Add Folder</source>
         <translation>Addera mapp</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3120"/>
+        <location filename="Forms/SettingsWindow.ui" line="2876"/>
         <source>Prevent the listed programs from starting on this system</source>
         <translation>Förhindra de listade programmen från att starta på detta system</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3178"/>
+        <location filename="Forms/SettingsWindow.ui" line="2934"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>Utfärda meddelande 1308 när ett program inte lyckas starta</translation>
     </message>
@@ -18141,125 +19788,113 @@ How to confirm it worked:
         <translation>Återställningsalternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="736"/>
+        <location filename="Forms/SettingsWindow.ui" line="945"/>
         <source>Integrate with Host Start Menu</source>
         <translation>Integrera med värdens startmeny</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="789"/>
+        <location filename="Forms/SettingsWindow.ui" line="998"/>
         <source>Add &apos;Set Force in Sandbox&apos; to the context menu</source>
         <oldsource>Add ‘Set Force in Sandbox&apos; to the context menu</oldsource>
         <translation>Addera &apos;Ange tvinga i sandlåda&apos; till snabbmenyn</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="696"/>
+        <location filename="Forms/SettingsWindow.ui" line="905"/>
         <source>Add &apos;Set Open Path in Sandbox&apos; to context menu</source>
         <translation>Addera &apos;Ange öppen sökväg i sandlåda&apos; till snabbmenyn</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1337"/>
+        <location filename="Forms/SettingsWindow.ui" line="1546"/>
         <source>Use new config dialog layout *</source>
         <translation>Använd ny konfigureringsdialoglayout *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1599"/>
+        <location filename="Forms/SettingsWindow.ui" line="1808"/>
         <source>Hide SandMan windows from screen capture (UI restart required)</source>
         <translation>Dölj SandMan-fönster från skärmbildstagande (UI-omstart behövs)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2029"/>
+        <location filename="Forms/SettingsWindow.ui" line="2254"/>
         <source>When a Ram Disk is already mounted you need to unmount it for this option to take effect.</source>
         <translation>När en RAM-disk redan är monterad behöver du avmontera den för att detta alternativ ska få effekt.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2032"/>
+        <location filename="Forms/SettingsWindow.ui" line="2257"/>
         <source>* takes effect on disk creation</source>
         <translation>* får effekt vid diskskapande</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2161"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;https://sandboxie plus.com/go.php?to=sbie use cert&quot;&gt;Certifikatsanvändarguide&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;https://sandboxie plus.com/go.php?to=sbie use cert&quot;&gt;Certifikatsanvändarguide&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2106"/>
         <source>HwId: 00000000-0000-0000-0000-000000000000</source>
-        <translation>HwId: 00000000-0000-0000-0000-000000000000</translation>
+        <translation type="vanished">HwId: 00000000-0000-0000-0000-000000000000</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Cert Info</source>
-        <translation>Certifikatsinfo</translation>
+        <translation type="vanished">Certifikatsinfo</translation>
     </message>
     <message>
         <source>Enter/view Supporter Certificate</source>
         <translation type="vanished">För in/granska supportercertifikat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2297"/>
         <source>Sandboxie Updater</source>
-        <translation>Sandboxie uppdaterare</translation>
+        <translation type="vanished">Sandboxie uppdaterare</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2328"/>
         <source>Keep add-on list up to date</source>
-        <translation>Håll tilläggslistan uppdaterad</translation>
+        <translation type="vanished">Håll tilläggslistan uppdaterad</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2385"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
-        <translation>Insider-kanalen erbjuder tidig tillgång till nya egenskaper och buggfixar som slutligen kommer utges till allmänheten, likt väl som alla relevanta förbättringar från stable-kanalen.
+        <translation type="vanished">Insider-kanalen erbjuder tidig tillgång till nya egenskaper och buggfixar som slutligen kommer utges till allmänheten, likt väl som alla relevanta förbättringar från stable-kanalen.
 Till skillnad från preview-kanalen, inkluderar den inte otestade, möjligen förstörande, eller experimentella ändringar som kanske inte är färdiga för större användning.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2389"/>
         <source>Search in the Insider channel</source>
-        <translation>Sök i Insider-kanalen</translation>
+        <translation type="vanished">Sök i Insider-kanalen</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2419"/>
         <source>New full installers from the selected release channel.</source>
-        <translation>Nya fullständiga installerare från den valda utgivningskanalen.</translation>
+        <translation type="vanished">Nya fullständiga installerare från den valda utgivningskanalen.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2422"/>
         <source>Full Upgrades</source>
-        <translation>Fullständiga uppgraderingar</translation>
+        <translation type="vanished">Fullständiga uppgraderingar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2432"/>
         <source>Check periodically for new Sandboxie-Plus versions</source>
-        <translation>Sök periodvis efter nya Sandboxie-Plus versioner</translation>
+        <translation type="vanished">Sök periodvis efter nya Sandboxie-Plus versioner</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2442"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation>Mer om &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;insider-kanalen&lt;/a&gt;</translation>
+        <translation type="vanished">Mer om &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;insider-kanalen&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2462"/>
         <source>Keep Troubleshooting scripts up to date</source>
-        <translation>Håll felsökningsscript uppdaterade</translation>
+        <translation type="vanished">Håll felsökningsscript uppdaterade</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2847"/>
+        <location filename="Forms/SettingsWindow.ui" line="2603"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Använd en Sandboxie-inloggning istället för ett anonymt tecken</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2684"/>
+        <location filename="Forms/SettingsWindow.ui" line="2440"/>
         <source>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token</source>
         <oldsource>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token (experimental)</oldsource>
         <translation>Addera gruppen &quot;Sandboxie\Alla sandlådor&quot; till det sandlådade tecknet</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2813"/>
+        <location filename="Forms/SettingsWindow.ui" line="2569"/>
         <source>This feature protects the sandbox by restricting access, preventing other users from accessing the folder. Ensure the root folder path contains the %USER% macro so that each user gets a dedicated sandbox folder.</source>
         <translation>Denna egenskap skyddar sandlådan genom att begränsa tillgång; förhindra andra användare från att tillgå mappen. Säkerställ att rotmappsökvägen innehåller %ANVÄNDARE%-makrot så att varje användare får en dedikerad sandlådemapp.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2816"/>
+        <location filename="Forms/SettingsWindow.ui" line="2572"/>
         <source>Restrict box root folder access to the the user whom created that sandbox</source>
         <translation>Begränsa lådrotmappstillgång för användaren som skapade sandlådan</translation>
     </message>
@@ -18269,55 +19904,55 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade, möjligen fö
         <translation>Kör alltid SandManUI som admin</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3112"/>
+        <location filename="Forms/SettingsWindow.ui" line="2868"/>
         <source>Program Alerts</source>
         <translation>Programalarm</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3157"/>
+        <location filename="Forms/SettingsWindow.ui" line="2913"/>
         <source>Issue message 1301 when forced processes has been disabled</source>
         <translation>Utfärda meddelande 1301 när tvingade processer har inaktiverats</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2660"/>
+        <location filename="Forms/SettingsWindow.ui" line="2416"/>
         <source>Sandboxie Config</source>
         <oldsource>Config Protection</oldsource>
         <translation>Sandboxie-konfigurering</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1185"/>
+        <location filename="Forms/SettingsWindow.ui" line="1394"/>
         <source>User Interface</source>
         <translation>Användargränssnitt</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1023"/>
+        <location filename="Forms/SettingsWindow.ui" line="1232"/>
         <source>Run Menu</source>
         <translation>Körmeny</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1070"/>
+        <location filename="Forms/SettingsWindow.ui" line="1279"/>
         <source>Add program</source>
         <translation>Addera program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1128"/>
+        <location filename="Forms/SettingsWindow.ui" line="1337"/>
         <source>You can configure custom entries for all sandboxes run menus.</source>
         <translation>Du kan konfigurera anpassade poster för alla sandlådors körmenyer.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1150"/>
-        <location filename="Forms/SettingsWindow.ui" line="1854"/>
-        <location filename="Forms/SettingsWindow.ui" line="3589"/>
+        <location filename="Forms/SettingsWindow.ui" line="1359"/>
+        <location filename="Forms/SettingsWindow.ui" line="2079"/>
+        <location filename="Forms/SettingsWindow.ui" line="3345"/>
         <source>Remove</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1050"/>
+        <location filename="Forms/SettingsWindow.ui" line="1259"/>
         <source>Command Line</source>
         <translation>Kommandorad</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2046"/>
+        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Support &amp;&amp; Updates</source>
         <translation>Support &amp;&amp; Uppdateringar</translation>
     </message>
@@ -18326,37 +19961,37 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade, möjligen fö
         <translation type="vanished">Sandlådekonfigurering</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2777"/>
+        <location filename="Forms/SettingsWindow.ui" line="2533"/>
         <source>Default sandbox:</source>
         <translation>Standardsandlåda:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3090"/>
+        <location filename="Forms/SettingsWindow.ui" line="2846"/>
         <source>Config protection</source>
         <translation>Konfigurera skydd</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3057"/>
+        <location filename="Forms/SettingsWindow.ui" line="2813"/>
         <source>Clear password when main window becomes hidden</source>
         <translation>Rensa lösenord när huvudfönstret blir dolt</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2939"/>
+        <location filename="Forms/SettingsWindow.ui" line="2695"/>
         <source>Only Administrator user accounts can make changes</source>
         <translation>Endast administratörsanvändarkonton kan göra ändringar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2998"/>
+        <location filename="Forms/SettingsWindow.ui" line="2754"/>
         <source>Only Administrator user accounts can use Pause Forcing Programs command</source>
         <translation>Endast administratörsanvändarkonton kan använda kommandot Pausa programtvingande</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2959"/>
+        <location filename="Forms/SettingsWindow.ui" line="2715"/>
         <source>Password must be entered in order to make changes</source>
         <translation>Lösenord måste föras in för att kunna göra ändringar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2932"/>
+        <location filename="Forms/SettingsWindow.ui" line="2688"/>
         <source>Change Password</source>
         <translation>Ändra lösenord</translation>
     </message>
@@ -18375,37 +20010,37 @@ Till skillnad från preview-kanalen, inkluderar den inte otestade, möjligen fö
         <translation type="vanished">Kompatibilitet</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3454"/>
+        <location filename="Forms/SettingsWindow.ui" line="3210"/>
         <source>In the future, don&apos;t check software compatibility</source>
         <translation>Kontrollera inte programkompatibilitet i framtiden</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3424"/>
+        <location filename="Forms/SettingsWindow.ui" line="3180"/>
         <source>Enable</source>
         <translation>Aktivera</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3407"/>
+        <location filename="Forms/SettingsWindow.ui" line="3163"/>
         <source>Disable</source>
         <translation>Inaktivera</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3414"/>
+        <location filename="Forms/SettingsWindow.ui" line="3170"/>
         <source>Sandboxie has detected the following software applications in your system. Click OK to apply configuration settings, which will improve compatibility with these applications. These configuration settings will have effect in all existing sandboxes and in any new sandboxes.</source>
         <translation>Sandboxie har upptäckt följande mjukvaruapplikationer i ditt system. Klicka på OK för att tillämpa konfigurationsinställningarna, vilket kommer förbättra kompatibiliteten med dessa applikationer. Dessa konfigurationsinställningar kommer ha påverkan på alla existerande sandlådor samt även de nya.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3477"/>
+        <location filename="Forms/SettingsWindow.ui" line="3233"/>
         <source>Local Templates</source>
         <translation>Lokala mallar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3545"/>
+        <location filename="Forms/SettingsWindow.ui" line="3301"/>
         <source>Add Template</source>
         <translation>Addera mall</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3513"/>
+        <location filename="Forms/SettingsWindow.ui" line="3269"/>
         <source>Text Filter</source>
         <translation>Textfilter</translation>
     </message>
@@ -18457,223 +20092,360 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="823"/>
+        <location filename="Forms/SettingsWindow.ui" line="578"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="604"/>
+        <source>Documentation Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="619"/>
+        <source>Open documentation using:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="630"/>
+        <source>Online documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="635"/>
+        <source>Built-in documentation browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="640"/>
+        <source>Ask every time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="648"/>
+        <source>Online documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="658"/>
+        <source>Default uses the website selected for this build. Article availability and section links may differ between websites.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="662"/>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="667"/>
+        <source>Sandboxie-Plus Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="672"/>
+        <source>GitHub Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <source>Open online documentation when unavailable locally</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="687"/>
+        <source>Documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="697"/>
+        <source>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="701"/>
+        <source>Documentation and metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="706"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="711"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="718"/>
+        <source>Documentation language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="730"/>
+        <source>Automatic follows the interface language. Missing translations fall back to English.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="744"/>
+        <source>Package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="745"/>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="750"/>
+        <source>Reload Documentation Packages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="751"/>
+        <source>Reopen local documentation archives and refresh the browser without restarting SandMan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="756"/>
+        <source>Build search index in background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="757"/>
+        <source>Prepare searchable document text when the offline browser opens. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <source>Save search index between sessions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="763"/>
+        <source>Store extracted documentation text under Documentation/SearchCache in the configuration directory. Turning this off does not delete existing files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1032"/>
         <source>Remember last used box</source>
         <translation>Kom ihåg senast använda låda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="936"/>
+        <location filename="Forms/SettingsWindow.ui" line="1145"/>
         <source>Show search box in tray menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="967"/>
+        <location filename="Forms/SettingsWindow.ui" line="1176"/>
         <source>Show custom box icons in tray list</source>
         <translation>Visa anpassade lådikoner i systemfältslistan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="974"/>
+        <location filename="Forms/SettingsWindow.ui" line="1183"/>
         <source>Show overlay icons for boxes in tray list</source>
         <translation>Visa överläggsikoner för lådor i systemfältslistan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="981"/>
+        <location filename="Forms/SettingsWindow.ui" line="1190"/>
         <source>Show box alias name instead of box name in tray list</source>
         <translation>Visa lådaliasnamn istället för lådnamn i systemfältslistan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="988"/>
+        <location filename="Forms/SettingsWindow.ui" line="1197"/>
         <source>Maximum displayed characters for compact tray aliases. Ignored when alias display is disabled (name limit is fixed to 32).</source>
         <translation>Maximalt visade tecken för kompakta systemfältsalias. Ignorerade när aliasvisning är inaktiverat (namngräns är fixerad till 32).</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1004"/>
+        <location filename="Forms/SettingsWindow.ui" line="1213"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while Ctrl is held (default), checked = always.</source>
         <translation>Tri-skicks beteende: okontrollerad = aldrig, delvis kontrollerad = endast medans Ctrl är hållen (standard), kontrollerad = alltid.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1007"/>
+        <location filename="Forms/SettingsWindow.ui" line="1216"/>
         <source>Show sandbox status as tooltip in tray list</source>
         <translation>Visa sandlådestatus som verktygstips i systemfältslistan</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1236"/>
+        <location filename="Forms/SettingsWindow.ui" line="1445"/>
         <source>Controls whether display-only text uses the sandbox name, alias, or both. Compact views may show only the alias. Paths and internal sandbox identifiers always use the sandbox name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1274"/>
+        <location filename="Forms/SettingsWindow.ui" line="1483"/>
         <source>Pause task list refresh during interaction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1281"/>
+        <location filename="Forms/SettingsWindow.ui" line="1490"/>
         <source>Highlight unapplied changes in Options and Settings</source>
         <translation>Markera otillämpade ändringar i Alternativ och Inställningar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1350"/>
+        <location filename="Forms/SettingsWindow.ui" line="1559"/>
         <source>Group state on start</source>
         <translation>Gruppera skick vid start</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1357"/>
+        <location filename="Forms/SettingsWindow.ui" line="1566"/>
         <source>Sandbox name display:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1606"/>
+        <location filename="Forms/SettingsWindow.ui" line="1815"/>
         <source>UI Font</source>
         <translation>UI teckensnitt</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1628"/>
+        <location filename="Forms/SettingsWindow.ui" line="1837"/>
         <source>Select Font</source>
         <translation>Välj teckensnitt</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1638"/>
+        <location filename="Forms/SettingsWindow.ui" line="1847"/>
         <source>Reset Font</source>
         <translation>Återställ teckensnitt</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1666"/>
+        <location filename="Forms/SettingsWindow.ui" line="1875"/>
         <source>Window Options</source>
         <translation>Fönsteralternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1677"/>
+        <location filename="Forms/SettingsWindow.ui" line="1886"/>
         <source>Support Dialog:</source>
         <translation>Supportdialog:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1690"/>
+        <location filename="Forms/SettingsWindow.ui" line="1899"/>
         <source>File Recovery:</source>
         <translation>Filåterställning:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1703"/>
+        <location filename="Forms/SettingsWindow.ui" line="1912"/>
         <source>Fallback:</source>
         <translation>Reserv:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1748"/>
+        <location filename="Forms/SettingsWindow.ui" line="1941"/>
+        <source>Documentation Browser:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1973"/>
         <source>Non-main:</source>
         <translation>Icke-huvudsaklig:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1764"/>
+        <location filename="Forms/SettingsWindow.ui" line="1989"/>
         <source>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</source>
         <translation>Vink: Specifika fönsterinställningar åsidosätter Icke-huvudsakliga inställningar. Reserv används när målmonitorn inte kan användas; när inaktiverad, varje fönster går tillbaka till dess standard nuvarande monitorbeteende.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1786"/>
+        <location filename="Forms/SettingsWindow.ui" line="2011"/>
         <source>Window Locations</source>
         <translation>Fönsterplatser</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1793"/>
+        <location filename="Forms/SettingsWindow.ui" line="2018"/>
         <source>Notifications:</source>
         <translation>Meddelanden:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2031"/>
         <source>Main:</source>
         <translation>Huvudsakliga:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2132"/>
         <source>Cert Options</source>
-        <translation>Certifikatsalternativ</translation>
+        <translation type="vanished">Certifikatsalternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2245"/>
         <source>Eval Cert</source>
-        <translation>Evalueringscertifikat</translation>
+        <translation type="vanished">Evalueringscertifikat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2287"/>
         <source>Sandboxie-Plus Version: 0.0.0</source>
-        <translation>Sandboxie-Plus version: 0.0.0</translation>
+        <translation type="vanished">Sandboxie-Plus version: 0.0.0</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2525"/>
+        <location filename="Forms/SettingsWindow.ui" line="2281"/>
         <source>Troubleshooting</source>
         <translation type="unfinished">Felsökning</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2546"/>
+        <location filename="Forms/SettingsWindow.ui" line="2302"/>
         <source>Record Diagnsotic Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2566"/>
+        <location filename="Forms/SettingsWindow.ui" line="2322"/>
         <source>Show Event Notification</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2573"/>
+        <location filename="Forms/SettingsWindow.ui" line="2329"/>
         <source>Monitor diagnostic events for issues and offer known remediations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2576"/>
+        <location filename="Forms/SettingsWindow.ui" line="2332"/>
         <source>Enable Automated Troubleshooting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2596"/>
+        <location filename="Forms/SettingsWindow.ui" line="2352"/>
         <source>Submit with one click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2603"/>
+        <location filename="Forms/SettingsWindow.ui" line="2359"/>
         <source>Diagnostic Report Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2610"/>
+        <location filename="Forms/SettingsWindow.ui" line="2366"/>
         <source>Submit Reports Automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2623"/>
+        <location filename="Forms/SettingsWindow.ui" line="2379"/>
         <source>Diagnostic Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2909"/>
+        <location filename="Forms/SettingsWindow.ui" line="2665"/>
         <source>Use Sandboxie&apos;s own enhanced UAC prompt (recommended)</source>
         <oldsource>Use Sandboxie&apos;s own enhanced UAC prompt (experimental)</oldsource>
         <translation>Använd Sandboxie`s egna utökade UAC-meddelare (rekommenderad)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2919"/>
+        <location filename="Forms/SettingsWindow.ui" line="2675"/>
         <source>Sandboxie.ini</source>
         <translation>Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2952"/>
+        <location filename="Forms/SettingsWindow.ui" line="2708"/>
         <source>Add Portable Box</source>
         <translation>Addera portabel låda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2982"/>
+        <location filename="Forms/SettingsWindow.ui" line="2738"/>
         <source>Remove Entry</source>
         <translation>Ta bort entrè</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2990"/>
+        <location filename="Forms/SettingsWindow.ui" line="2746"/>
         <source>Import Path</source>
         <translation>Importera sökväg</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3077"/>
+        <location filename="Forms/SettingsWindow.ui" line="2833"/>
         <source>Sandbox Configuration</source>
         <translation>Sandlådekonfiguration</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3024"/>
+        <location filename="Forms/SettingsWindow.ui" line="2780"/>
         <source>Create Portable Box</source>
         <translation>Skapa portabel låda</translation>
     </message>
@@ -18682,78 +20454,78 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation type="vanished">Importera portabel låda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2966"/>
+        <location filename="Forms/SettingsWindow.ui" line="2722"/>
         <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Konfigurera skydd gäller endast för Sandboxie.ini, portabel lådkonfiguration skyddas inte av nedanstående mekanism&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2925"/>
+        <location filename="Forms/SettingsWindow.ui" line="2681"/>
         <source>In the below list you can add paths to configuration inis of portable boxes</source>
         <translation>I nedan lista kan du addera sökvägar till konfigurerings-ini`s hos portabla lådor</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3050"/>
+        <location filename="Forms/SettingsWindow.ui" line="2806"/>
         <source>Add Portable Root</source>
         <translation>Addera portabel rot</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3209"/>
+        <location filename="Forms/SettingsWindow.ui" line="2965"/>
         <source>Force Process Options</source>
         <translation>Påtvinga processalternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3237"/>
+        <location filename="Forms/SettingsWindow.ui" line="2993"/>
         <source>Force programs opening files from a sandbox to run in that sandbox.</source>
         <translation>Tvinga program som öppnar filer från en sandlåda att köra i den sandlådan.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3240"/>
+        <location filename="Forms/SettingsWindow.ui" line="2996"/>
         <source>Force programs opening boxed files into their sandbox</source>
         <translation>Tvinga program att öppna lådade filer in i sin sandlåda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3247"/>
+        <location filename="Forms/SettingsWindow.ui" line="3003"/>
         <source>Force files with a Mark of The Web into a sandbox</source>
         <translation>Tvinga filer med ett Mark of The Web in i en sandlåda</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3267"/>
+        <location filename="Forms/SettingsWindow.ui" line="3023"/>
         <source>Sandbox for MoTW marked files</source>
         <translation>Sandlåda för MoTW märkta filer</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3388"/>
+        <location filename="Forms/SettingsWindow.ui" line="3144"/>
         <source>&lt;a href=&quot;sbie://templates&quot;&gt;update compatibility templates now&lt;/a&gt;</source>
         <oldsource>&lt;a href=&quot;sbie://templates&quot;&gt;update compatybility templates now&lt;/a&gt;</oldsource>
         <translation>&lt;a href=&quot;sbie://templates&quot;&gt;uppdatera kompatibilitetsmallar nu&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3431"/>
+        <location filename="Forms/SettingsWindow.ui" line="3187"/>
         <source>Check software compatibility again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3434"/>
+        <location filename="Forms/SettingsWindow.ui" line="3190"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3523"/>
+        <location filename="Forms/SettingsWindow.ui" line="3279"/>
         <source>This list contains user created custom templates for sandbox options</source>
         <translation>Denna lista innehåller användarskapade anpassade mallar för sandlådealternativ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3558"/>
+        <location filename="Forms/SettingsWindow.ui" line="3314"/>
         <source>Open Template</source>
         <translation>Öppna mall</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3616"/>
+        <location filename="Forms/SettingsWindow.ui" line="3372"/>
         <source>Edit ini Section</source>
         <translation>Redigera ini-sektionen</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3733"/>
+        <location filename="Forms/SettingsWindow.ui" line="3489"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -18799,22 +20571,22 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3766"/>
+        <location filename="Forms/SettingsWindow.ui" line="3522"/>
         <source>Editor settings</source>
         <translation>Redigerarinställningar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3769"/>
+        <location filename="Forms/SettingsWindow.ui" line="3525"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3713"/>
+        <location filename="Forms/SettingsWindow.ui" line="3469"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3629"/>
+        <location filename="Forms/SettingsWindow.ui" line="3385"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -18849,7 +20621,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3677"/>
+        <location filename="Forms/SettingsWindow.ui" line="3433"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -18915,27 +20687,27 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3700"/>
+        <location filename="Forms/SettingsWindow.ui" line="3456"/>
         <source>Complete</source>
         <translation>Avsluta</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3647"/>
+        <location filename="Forms/SettingsWindow.ui" line="3403"/>
         <source>Tooltips</source>
         <translation>Verktygstips</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3667"/>
+        <location filename="Forms/SettingsWindow.ui" line="3423"/>
         <source>Edit ini</source>
         <translation>Redigera ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3750"/>
+        <location filename="Forms/SettingsWindow.ui" line="3506"/>
         <source>Validate</source>
         <translation>Validera</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3660"/>
+        <location filename="Forms/SettingsWindow.ui" line="3416"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
@@ -18944,52 +20716,45 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation type="vanished">Support</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2365"/>
         <source>Incremental Updates</source>
         <oldsource>Version Updates</oldsource>
-        <translation>Inkrementella uppdateringar</translation>
+        <translation type="vanished">Inkrementella uppdateringar</translation>
     </message>
     <message>
         <source>New full versions from the selected release channel.</source>
         <translation type="vanished">Nya fulla versioner från den valda utgivningskanalen.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2362"/>
         <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
-        <translation>Snabbfixar för den installerade versionen, uppdateringar till mallar.ini och översättningar.</translation>
+        <translation type="vanished">Snabbfixar för den installerade versionen, uppdateringar till mallar.ini och översättningar.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2375"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
-        <translation>Preview-kanalen innehåller de senaste GitHub förutgivningarna.</translation>
+        <translation type="vanished">Preview-kanalen innehåller de senaste GitHub förutgivningarna.</translation>
     </message>
     <message>
         <source>New Versions</source>
         <translation type="vanished">Nya versioner</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>Enter the support certificate here</source>
-        <translation>Ange supportcertifikatet här</translation>
+        <translation type="vanished">Ange supportcertifikatet här</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2469"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
-        <translation>Stable-kanalen innehåller de senaste stabila GitHub utgivningarna.</translation>
+        <translation type="vanished">Stable-kanalen innehåller de senaste stabila GitHub utgivningarna.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2472"/>
         <source>Search in the Stable channel</source>
-        <translation>Sök i Stable-kanalen</translation>
+        <translation type="vanished">Sök i Stable-kanalen</translation>
     </message>
     <message>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. Please consider supporting this work with a donation.&lt;br /&gt;You can support the development with a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;PayPal donation&lt;/a&gt;, working also with credit cards.&lt;br /&gt;Or you can provide continuous support with a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon subscription&lt;/a&gt;.</source>
         <translation type="vanished">Hålla Sandboxie uppdaterat med de rullande utgivningarna av Windows och kompatibelt med alla webbläsare är en aldrig upphörande strävan. Vänligen överväg att supporta detta jobb med en donation.&lt;br /&gt;Du kan supporta utvecklingen med en &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;PayPal donation&lt;/a&gt;, fungerar också med kreditkort.&lt;br /&gt;Eller förse kontinuerlig support med en &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon prenumeration&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2378"/>
         <source>Search in the Preview channel</source>
-        <translation>Sök i Preview-kanalen</translation>
+        <translation type="vanished">Sök i Preview-kanalen</translation>
     </message>
     <message>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
@@ -19020,9 +20785,8 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation type="vanished">Supportinställningar</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2086"/>
         <source>In the future, don&apos;t notify about certificate expiration</source>
-        <translation>Meddela inte om certifikatsutgång i framtiden</translation>
+        <translation type="vanished">Meddela inte om certifikatsutgång i framtiden</translation>
     </message>
     <message>
         <source>Check periodically for updates of Sandboxie-Plus</source>
@@ -19107,6 +20871,49 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <location filename="Forms/SnapshotsWindow.ui" line="214"/>
         <source>Go to Snapshot</source>
         <translation>Gå till ögonblicksbild</translation>
+    </message>
+</context>
+<context>
+    <name>SupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="6"/>
+        <source>Support</source>
+        <translation type="unfinished">Support</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="29"/>
+        <source>SBIE_-_____-_____-_____-_____</source>
+        <translation type="unfinished">SBIE_-_____-_____-_____-_____</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="43"/>
+        <source>Get</source>
+        <translation type="unfinished">Skaffa</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="56"/>
+        <source>HwId: 00000000-0000-0000-0000-000000000000</source>
+        <translation type="unfinished">HwId: 00000000-0000-0000-0000-000000000000</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="82"/>
+        <source>Cert Options</source>
+        <translation type="unfinished">Certifikatsalternativ</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="178"/>
+        <source>Enter the support certificate here</source>
+        <translation type="unfinished">Ange supportcertifikatet här</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="195"/>
+        <source>Eval Cert</source>
+        <translation type="unfinished">Evalueringscertifikat</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="221"/>
+        <source>Cert Info</source>
+        <translation type="unfinished">Certifikatsinfo</translation>
     </message>
 </context>
 <context>
@@ -19237,6 +21044,75 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <location filename="Forms/TestProxyDialog.ui" line="457"/>
         <source>Increase ping count to improve the accuracy of the average latency calculation. More pings help to ensure that the average is representative of typical network conditions.</source>
         <translation>Utöka pingantal för att förbättra korrektheten hos den genomsnittliga latenskalkyleringen. Fler pingningar hjälper till att säkerställa att genomsnittet är representativt för typiska nätverkstillstånd.</translation>
+    </message>
+</context>
+<context>
+    <name>UpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="6"/>
+        <source>Updater</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="43"/>
+        <source>Update Settings</source>
+        <translation type="unfinished">Uppdateringsinställningar</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="64"/>
+        <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
+        <translation type="unfinished">Snabbfixar för den installerade versionen, uppdateringar till mallar.ini och översättningar.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="67"/>
+        <source>Incremental Updates</source>
+        <translation type="unfinished">Inkrementella uppdateringar</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="77"/>
+        <source>The preview channel contains the latest GitHub pre-releases.</source>
+        <translation type="unfinished">Preview-kanalen innehåller de senaste GitHub förutgivningarna.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="80"/>
+        <source>Search in the Preview channel</source>
+        <translation type="unfinished">Sök i Preview-kanalen</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="87"/>
+        <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
+Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="91"/>
+        <source>Search in the Insider channel</source>
+        <translation type="unfinished">Sök i Insider-kanalen</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="121"/>
+        <source>New full installers from the selected release channel.</source>
+        <translation type="unfinished">Nya fullständiga installerare från den valda utgivningskanalen.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="124"/>
+        <source>Full Upgrades</source>
+        <translation type="unfinished">Fullständiga uppgraderingar</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="164"/>
+        <source>The stable channel contains the latest stable GitHub releases.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="167"/>
+        <source>Search in the Stable channel</source>
+        <translation type="unfinished">Sök i Stable-kanalen</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="193"/>
+        <source>Update Check Interval</source>
+        <translation type="unfinished">Uppdateringskontrollintervall</translation>
     </message>
 </context>
 </TS>

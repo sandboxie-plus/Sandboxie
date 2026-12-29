@@ -10,7 +10,9 @@
 #include "../QSbieAPI/Sandboxie/SbieTemplates.h"
 #include "../QSbieAPI/SbieUtils.h"
 #include "OptionsWindow.h"
-#include "../OnlineUpdater.h"
+#include "../SbieSupport.h"
+#include "../../Support/SupportPage.h"
+#include "../../Support/UpdaterPage.h"
 #include "../MiscHelpers/Archive/ArchiveFS.h"
 #include <QJsonDocument>
 #include "../Helpers/StorageInfo.h"
@@ -196,9 +198,6 @@ static bool CSettingsWindow__IsPendingHighlightEnabled(Qt::CheckState state)
 
 quint32 g_FeatureFlags = 0;
 
-QByteArray g_Certificate;
-SCertInfo g_CertInfo = { 0 };
-
 void COptionsWindow__AddCertIcon(QWidget* pOriginalWidget, bool bAdvanced = false);
 
 CSettingsWindow::CSettingsWindow(QWidget* parent)
@@ -216,6 +215,13 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, theGUI->IsAlwaysOnTop());
 
 	ui.setupUi(this);
+
+	// "Support && Updates": the certificate and the updater (Support\SupportPage, Support\UpdaterPage)
+	m_pSupportPage = new CSupportPage(this);
+	ui.tabsSupport->insertTab(0, m_pSupportPage, m_pSupportPage->windowTitle());
+	m_pUpdaterPage = new CUpdaterPage(this);
+	AddIconToLabel(m_pUpdaterPage->ui.lblUpdates, CSandMan::GetIcon("Update").pixmap(16, 16));
+	ui.tabsSupport->insertTab(1, m_pUpdaterPage, m_pUpdaterPage->windowTitle());
 	// Let the tab background show through the frameless documentation scroll area.
 	ui.scrollDocumentation->viewport()->setAutoFillBackground(false);
 	ui.documentationContents->setAutoFillBackground(false);
@@ -315,8 +321,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	AddIconToLabel(ui.lblIni, CSandMan::GetIcon("Editor").pixmap(size,size));
 	AddIconToLabel(ui.lblProtection, CSandMan::GetIcon("Lock").pixmap(size,size));
-
-	AddIconToLabel(ui.lblUpdates, CSandMan::GetIcon("Update").pixmap(size,size));
 
 	AddIconToLabel(ui.lblHelp, CSandMan::GetIcon("FirstAid").pixmap(size,size));
 
@@ -488,21 +492,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.cmbDPI->addItem(tr("Native"), 1);
 	ui.cmbDPI->addItem(tr("Qt"), 2);
 
-	ui.cmbInterval->addItem(tr("Every Day"), 1 * 24 * 60 * 60);
-	ui.cmbInterval->addItem(tr("Every Week"), 7 * 24 * 60 * 60);
-	ui.cmbInterval->addItem(tr("Every 2 Weeks"), 14 * 24 * 60 * 60);
-	ui.cmbInterval->addItem(tr("Every 30 days"), 30 * 24 * 60 * 60);
-
-	ui.cmbUpdate->addItem(tr("Ignore"), "ignore");
-	ui.cmbUpdate->addItem(tr("Notify"), "notify");
-	ui.cmbUpdate->addItem(tr("Download & Notify"), "download");
-	ui.cmbUpdate->addItem(tr("Download & Install"), "install");
-	
-	//ui.cmbRelease->addItem(tr("Ignore"), "ignore");
-	ui.cmbRelease->addItem(tr("Notify"), "notify");
-	ui.cmbRelease->addItem(tr("Download & Notify"), "download");
-	ui.cmbRelease->addItem(tr("Download & Install"), "install");
-
 	int FontScales[] = { 75,100,125,150,175,200,225,250,275,300,350,400, 0 };
 	for (int* pFontScales = FontScales; *pFontScales != 0; pFontScales++)
 		ui.cmbFontScale->addItem(tr("%1").arg(*pFontScales), *pFontScales);
@@ -555,6 +544,16 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.chkDocumentationFallback, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbDocumentationSource, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	ui.tabDocumentation->installEventFilter(this);
+	// The built-in viewer and GitHub documentation are premium features: without an
+	// active supporter certificate this page is disabled and the sandboxie-plus.com
+	// website is used (enforced in CSandMan::ChooseDocumentationTarget / UseDocumentationWebsite).
+	if (!g_CertInfo.active)
+		ui.tabDocumentation->setEnabled(false);
+	// Selecting the disabled page explains why, like the DNS/proxy pages in box options.
+	connect(ui.tabsGeneral, &QTabWidget::currentChanged, this, [this](int) {
+		if (ui.tabsGeneral->currentWidget() == ui.tabDocumentation && !ui.tabDocumentation->isEnabled())
+			theGUI->ShowDocumentationInfo(this, false);
+	});
 	connect(ui.chkDocumentationIndex, &QCheckBox::toggled, ui.chkDocumentationCache, &QWidget::setEnabled);
 	connect(ui.chkDocumentationIndex, &QCheckBox::toggled, this, &CSettingsWindow::OnOptChanged);
 	connect(ui.chkDocumentationCache, &QCheckBox::toggled, this, &CSettingsWindow::OnOptChanged);
@@ -864,30 +863,11 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	});
 	//
 
-	// Support
-	InitSupport();
-
-	//
-
-	connect(ui.lblCurrent, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	connect(ui.lblStable, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	connect(ui.lblPreview, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	connect(ui.lblInsider, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	//connect(ui.lblInsiderInfo, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-
-	connect(ui.chkAutoUpdate, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-
-	connect(ui.cmbInterval, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
-
-	connect(ui.radStable, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-	connect(ui.radPreview, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-	connect(ui.radInsider, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-
-	connect(ui.cmbUpdate, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.cmbRelease, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
-
-	connect(ui.chkUpdateIssues, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
-	connect(ui.chkUpdateAddons, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
+	// Support and updates: the pages' own signals; their options report to OnOptChanged
+	m_pSupportPage->ConnectSignals(this, SLOT(OnOptChanged()));
+	m_PendingChanges.ExcludeValue(m_pSupportPage->ui.txtCertificate);
+	m_PendingChanges.ExcludeValue(m_pSupportPage->ui.txtSerial);
+	m_pUpdaterPage->ConnectSignals(this, SLOT(OnOptChanged()));
 
 	//
 
@@ -1003,7 +983,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	if (!g_CertInfo.active) {
 		//COptionsWindow__AddCertIcon(ui.chkUpdateTemplates);
-		COptionsWindow__AddCertIcon(ui.chkUpdateIssues);
 		COptionsWindow__AddCertIcon(ui.chkRamDisk);
 		COptionsWindow__AddCertIcon(ui.chkSandboxUsb);
 	}
@@ -1188,7 +1167,7 @@ void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
 	if (pWidget == ui.tabLocalTemplates && theAPI->IsConnected())
 		LoadTemplates();
 	if(pWidget == ui.tabSupport)
-		ui.chkNoCheck->setVisible(true);
+		m_pSupportPage->ui.chkNoCheck->setVisible(true);
 
 	if (bExclusive) {
 		if (ui.tabs)
@@ -1234,13 +1213,11 @@ void CSettingsWindow::BindSettingHelp()
 	setGuide("PlusContent/GlobalSettings/#sandboxie-config", { ui.tabSandbox });
 	setGuide("Content/ConfigurationProtection/", { ui.tabLock });
 	setGuide("PlusContent/SoftwareCompatibility/", { ui.tabCompat, ui.tabAppCompat, ui.tabLocalTemplates });
-	setGuide("PlusContent/Updates/", { ui.tabUpdate });
 	setGuide("PlusContent/AddOnsManager/", { ui.tabAddons, ui.tabAddonList });
 	setGuide("PlusContent/GlobalSettings/#notifications", { ui.tab_4 });
 	setGuide("PlusContent/ai-agent-administration/", { ui.tab_2 });
 	setGuide("Content/RunCommand/", { ui.tabRun });
 	setGuide("PlusContent/RamDiskSupport/", { ui.tabAddonConfig });
-	setGuide("PlusContent/supporter-certificate/", { ui.tabCert });
 	setGuide("Content/ProgramForcingControls/", { ui.tabAlert, ui.tabForce });
 	setGuide("PlusContent/USBSandboxing/", { ui.tabUSB });
 	setGuide("Content/SandboxieIni/", { ui.tabEdit });
@@ -1271,8 +1248,6 @@ void CSettingsWindow::BindSettingHelp()
 	bindGuide(tr("Sandbox Storage Locations"), "PlusContent/SandboxStorageLocations", { ui.lblIni });
 	bindGuide(tr("Software Compatibility"), "PlusContent/SoftwareCompatibility",
 		{ ui.btnCheckCompat, ui.chkNoCompat, ui.btnAddTemplate });
-	bindGuide(tr("Sandboxie Updater"), "PlusContent/Updates", { ui.cmbUpdate, ui.cmbRelease, ui.cmbInterval,
-		ui.chkAutoUpdate, ui.chkUpdateIssues, ui.chkUpdateAddons });
 	bindGuide(tr("Add-Ons Manager"), "PlusContent/AddOnsManager", { ui.btnInstallAddon, ui.treeAddons });
 
 	// Portable imports and configuration protection share the same page.
@@ -1406,41 +1381,6 @@ bool CSettingsWindow::eventFilter(QObject *source, QEvent *event)
 		&& (((QKeyEvent*)event)->modifiers() == Qt::NoModifier || ((QKeyEvent*)event)->modifiers() == Qt::KeypadModifier))
 	{
 		return true; // cancel event
-	}
-
-	if (source == ui.txtCertificate)
-	{
-		static bool m_bRightButtonPressed = false;
-
-		if (event->type() == QEvent::FocusIn && ui.txtCertificate->property("hidden").toBool())	{
-			QSignalBlocker Blocker(ui.txtCertificate);
-			ui.txtCertificate->setProperty("hidden", false);
-			ui.txtCertificate->setPlainText(g_Certificate);
-			ui.txtCertificate->setProperty("modified", false);
-		}
-		else if (event->type() == QEvent::MouseButtonPress && ((QMouseEvent*)event)->button() == Qt::RightButton) {
-			m_bRightButtonPressed = true;
-		}
-		else if (event->type() == QEvent::FocusOut && !ui.txtCertificate->property("hidden").toBool()) {
-			if (!ui.txtCertificate->property("modified").toBool() && !m_bRightButtonPressed) {
-				QSignalBlocker Blocker(ui.txtCertificate);
-				ui.txtCertificate->setProperty("hidden", true);
-				int Pos = g_Certificate.indexOf("HWID:");
-				if (Pos == -1)
-					Pos = g_Certificate.indexOf("UPDATEKEY:");
-
-				QByteArray truncatedCert = (g_Certificate.left(Pos) + "...");
-				int namePos = truncatedCert.indexOf("NAME:");
-				int datePos = truncatedCert.indexOf("DATE:");
-				if (namePos != -1 && datePos != -1 && datePos > namePos)
-					truncatedCert = truncatedCert.mid(0, namePos + 5) + " ...\n" + truncatedCert.mid(datePos);
-				ui.txtCertificate->setPlainText(truncatedCert);
-			}
-		}
-
-		if (event->type() == QEvent::FocusOut) {
-			m_bRightButtonPressed = false;
-		}
 	}
 
 	// Tooltip handling
@@ -2071,40 +2011,8 @@ void CSettingsWindow::LoadSettings()
 	else
 		ui.chkAutoRoot->setVisible(false);
 
-	UpdateCert();
-
-
-	ui.chkNoCheck->setChecked(theConf->GetBool("Options/NoSupportCheck", false));
-	if(ui.chkNoCheck->isCheckable() && !g_CertInfo.expired)
-		ui.chkNoCheck->setVisible(false); // hide if not relevant
-
-	ui.chkAutoUpdate->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForUpdates", 2)));
-
-	int UpdateInterval = theConf->GetInt("Options/UpdateInterval", UPDATE_INTERVAL);
-	int pos = ui.cmbInterval->findData(UpdateInterval);
-	if (pos == -1)
-		ui.cmbInterval->setCurrentText(QString::number(UpdateInterval));
-	else
-		ui.cmbInterval->setCurrentIndex(pos);
-
-	QString ReleaseChannel = theConf->GetString("Options/ReleaseChannel", "stable");
-	ui.radStable->setChecked(ReleaseChannel == "stable");
-	ui.radPreview->setChecked(ReleaseChannel == "preview");
-	ui.radInsider->setChecked(ReleaseChannel == "insider");
-
-	m_HoldChange = true;
-	UpdateUpdater();
-	m_HoldChange = false;
-
-	ui.cmbUpdate->setCurrentIndex(ui.cmbUpdate->findData(theConf->GetString("Options/OnNewUpdate", "ignore")));
-	ui.cmbRelease->setCurrentIndex(ui.cmbRelease->findData(theConf->GetString("Options/OnNewRelease", "download")));
-
-	//ui.chkUpdateTemplates->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForTemplates", 2)));
-	ui.chkUpdateAddons->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForAddons", 2)));
-	ui.chkUpdateIssues->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForIssues", 2)));
-
-	//ui.chkUpdateTemplates->setEnabled(g_CertInfo.active && !g_CertInfo.expired);
-	ui.chkUpdateIssues->setEnabled(g_CertInfo.active && !g_CertInfo.expired);
+	m_pSupportPage->LoadSettings();
+	m_pUpdaterPage->LoadSettings();
 	m_PendingChanges.CaptureItemBaselines(m_pTree);
 	m_PendingChanges.CaptureCheckboxBaselines();
 	m_PendingChanges.CaptureRadioButtonBaselines();
@@ -2170,7 +2078,7 @@ void CSettingsWindow::OnRamDiskChange()
 {
 	if (sender() == ui.chkRamDisk) {
 		if (ui.chkRamDisk->isChecked())
-			theGUI->CheckCertificate(this, -1);
+			CSbieCert::CheckCertificate(this, -1);
 	}
 
 	if (ui.chkRamDisk->isChecked() && ui.txtRamLimit->text().isEmpty())
@@ -2199,7 +2107,7 @@ void CSettingsWindow::OnVolumeChanged()
 { 
 	if (sender() == ui.chkSandboxUsb) {
 		if (ui.chkSandboxUsb->isChecked())
-			theGUI->CheckCertificate(this, -1);
+			CSbieCert::CheckCertificate(this, -1);
 	}
 
 	ui.cmbUsbSandbox->setEnabled(ui.chkSandboxUsb->isChecked() && g_CertInfo.active);
@@ -2272,55 +2180,6 @@ void CSettingsWindow::UpdateDrives()
 		pItem->setText(1, tr("Volume not attached"));
 	}
 #endif
-}
-
-//void ScanForSeats();
-//int CountSeats();
-
-void CSettingsWindow::UpdateUpdater()
-{
-	bool bOk = (g_CertInfo.active && !g_CertInfo.expired);
-	//ui.radLive->setEnabled(false);
-	if (!ui.chkAutoUpdate->isChecked()) 
-	{
-		ui.cmbInterval->setEnabled(false);
-		ui.cmbUpdate->setEnabled(false);
-		ui.cmbRelease->setEnabled(false);
-		ui.lblRevision->setText(QString());
-		ui.lblRelease->setText(QString());
-	}
-	else 
-	{
-		ui.cmbInterval->setEnabled(true);
-
-		bool bAllowAuto;
-		if (ui.radStable->isChecked() && !bOk) {
-			ui.cmbUpdate->setEnabled(false);
-			ui.cmbUpdate->setCurrentIndex(ui.cmbUpdate->findData("ignore"));
-
-			ui.lblRevision->setText(tr("Supporter certificate required for access"));
-			bAllowAuto = false;
-		} else {
-			ui.cmbUpdate->setEnabled(true);
-
-			ui.lblRevision->setText(QString());
-			bAllowAuto = true;
-		}
-
-		ui.cmbRelease->setEnabled(true);
-		QStandardItemModel* model = qobject_cast<QStandardItemModel*>(ui.cmbRelease->model());
-		for (int i = 1; i < ui.cmbRelease->count(); i++) {
-			QStandardItem* item = model->item(i);
-			item->setFlags(bAllowAuto ? (item->flags() | Qt::ItemIsEnabled) : (item->flags() & ~Qt::ItemIsEnabled));
-		}
-
-		if(!bAllowAuto)
-			ui.lblRelease->setText(tr("Supporter certificate required for automation"));
-		else
-			ui.lblRelease->setText(QString());
-	}
-
-	OnOptChanged();
 }
 
 void CSettingsWindow::WriteAdvancedCheck(QCheckBox* pCheck, const QString& Name, const QString& OnValue, const QString& OffValue)
@@ -2765,35 +2624,8 @@ void CSettingsWindow::SaveSettings()
 
 	theConf->SetValue("Options/AutoRunSoftCompat", !ui.chkNoCompat->isChecked());
 
-	if(m_CertChanged)
-		ApplyCert();
-
-	theConf->SetValue("Options/NoSupportCheck", ui.chkNoCheck->isChecked());
-
-	theConf->SetValue("Options/CheckForUpdates", CSettingsWindow__Chk2Int(ui.chkAutoUpdate->checkState()));
-
-	int UpdateInterval = ui.cmbInterval->currentData().toInt();
-	if (!UpdateInterval)
-		UpdateInterval = ui.cmbInterval->currentText().toInt();
-	if (!UpdateInterval)
-		UpdateInterval = UPDATE_INTERVAL;
-	theConf->SetValue("Options/UpdateInterval", UpdateInterval);
-
-	QString ReleaseChannel;
-	if (ui.radStable->isChecked())
-		ReleaseChannel = "stable";
-	else if (ui.radPreview->isChecked())
-		ReleaseChannel = "preview";
-	else if (ui.radInsider->isChecked())
-		ReleaseChannel = "insider";
-	if(!ReleaseChannel.isEmpty()) theConf->SetValue("Options/ReleaseChannel", ReleaseChannel);
-
-	theConf->SetValue("Options/OnNewUpdate", ui.cmbUpdate->currentData());
-	theConf->SetValue("Options/OnNewRelease", ui.cmbRelease->currentData());
-
-	//theConf->SetValue("Options/CheckForTemplates", CSettingsWindow__Chk2Int(ui.chkUpdateTemplates->checkState()));
-	theConf->SetValue("Options/CheckForAddons", CSettingsWindow__Chk2Int(ui.chkUpdateAddons->checkState()));
-	theConf->SetValue("Options/CheckForIssues", CSettingsWindow__Chk2Int(ui.chkUpdateIssues->checkState()));
+	m_pSupportPage->SaveSettings();
+	m_pUpdaterPage->SaveSettings();
 
 	theConf->SetValue("Options/McpEnabled", ui.chkMcpEnabled->isChecked());
 	theConf->SetValue("Options/McpRequirePairing", ui.chkMcpPairing->isChecked());
@@ -2990,15 +2822,8 @@ void CSettingsWindow::OnTab(QWidget* pTab)
 
 	if (pTab == ui.tabSupport)
 	{
-		if (CSettingsWindow::CertRefreshRequired())
-			TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
-
-		if (ui.lblCurrent->text().isEmpty()) {
-			if (ui.chkAutoUpdate->checkState())
-				GetUpdates();
-			else
-				ui.lblCurrent->setText(tr("<a href=\"check\">Check Now</a>"));
-		}
+		m_pSupportPage->OnShown();
+		m_pUpdaterPage->OnShown();
 	}
 	else if (pTab == ui.tabAddons)
 	{
@@ -3593,13 +3418,6 @@ bool CSettingsWindow::SaveIniSection()
 	if (discardForm) {
 		// Reloading controls alone does not discard drafts kept outside the form.
 		m_NewPassword.clear();
-		if (m_CertChanged) {
-			QSignalBlocker blocker(ui.txtCertificate);
-			ui.txtCertificate->clear();
-			ui.txtCertificate->setProperty("modified", false);
-			ui.txtCertificate->setProperty("hidden", false);
-			m_CertChanged = false;
-		}
 	}
 	m_IniHelpPending = false;
 	LoadCompat(false, true);
@@ -3663,74 +3481,6 @@ QString MakeRunEntry(const QVariantMap& Entry)
 	return Entry["Name"].toString() + "|" + Entry["Command"].toString();
 }
 
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Update
-//
-
-void CSettingsWindow::GetUpdates()
-{
-	QVariantMap Params;
-	Params["channel"] = "all";
-	theGUI->m_pUpdater->GetUpdates(this, SLOT(OnUpdateData(const QVariantMap&, const QVariantMap&)), Params);
-}
-
-QString CSettingsWindow__MkVersion(const QString& Name, const QVariantMap& Releases)
-{
-	QVariantMap Release = Releases[Name].toMap();
-	QString Version = Release.value("version").toString();
-	//if (Release["build"].type() != QVariant::Invalid) 
-	int iUpdate = Release["update"].toInt();
-	if(iUpdate) Version += QChar('a' + (iUpdate - 1));
-	return QString("<a href=\"%1\">%2</a>").arg(Name, Version);
-}
-
-void CSettingsWindow::OnUpdateData(const QVariantMap& Data, const QVariantMap& Params)
-{
-	if (Data.isEmpty() || Data["error"].toBool())
-		return;
-
-	m_UpdateData = Data;
-	QVariantMap Releases = m_UpdateData["releases"].toMap();
-	ui.lblCurrent->setText(tr("%1 (Current)").arg(theGUI->GetVersion(true)));
-	ui.lblStable->setText(CSettingsWindow__MkVersion("stable", Releases));
-	ui.lblPreview->setText(CSettingsWindow__MkVersion("preview", Releases));
-	if(ui.radInsider->isEnabled())
-		ui.lblInsider->setText(CSettingsWindow__MkVersion("insider", Releases));
-}
-
-void CSettingsWindow::OnUpdate(const QString& Channel)
-{
-	if (Channel == "check") {
-		GetUpdates();
-		return;
-	}
-	
-	QVariantMap Releases = m_UpdateData["releases"].toMap();
-	QVariantMap Release = Releases[Channel].toMap();
-
-	QString VersionStr = Release["version"].toString();
-	if (VersionStr.isEmpty())
-		return;
-
-	QVariantMap Installer = Releases["installer"].toMap();
-	QString DownloadUrl = Installer["downloadUrl"].toString();
-	//QString DownloadSig = Installer["signature"].toString();
-	// todo xxx
-	//if (!DownloadUrl.isEmpty() /*&& !DownloadSig.isEmpty()*/)
-	//{
-	//	// todo: signature
-	//	if (QMessageBox("Sandboxie-Plus", tr("Do you want to download the installer for v%1?").arg(VersionStr), QMessageBox::Question, QMessageBox::Yes | QMessageBox::Default, QMessageBox::No | QMessageBox::Escape, QMessageBox::NoButton, this).exec() == QMessageBox::Yes)
-	//		COnlineUpdater::Instance()->DownloadInstaller(DownloadUrl, true);
-	//}
-	//else
-	{
-		QString InfoUrl = Release["infoUrl"].toString();
-		if (InfoUrl.isEmpty())
-			InfoUrl = "https://sandboxie-plus.com/go.php?to=sbie-get";
-		QDesktopServices::openUrl(InfoUrl);
-	}
-}
-
 #ifdef SBIE_HAS_DIAG_EVENTS
 void CSettingsWindow::OnDiagChanged() 
 { 
@@ -3743,540 +3493,6 @@ void CSettingsWindow::OnDiagChanged()
 	OnOptChanged(); 
 }
 #endif
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Support
-//
-
-void CSettingsWindow::InitSupport()
-{
-	connect(ui.lblSupport, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblSupportCert, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblCert, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblCertExp, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblCertGuide, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblInsiderInfo, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-
-	m_CertChanged = false;
-	m_PendingChanges.ExcludeValue(ui.txtCertificate);
-	m_PendingChanges.ExcludeValue(ui.txtSerial);
-	connect(ui.txtCertificate, SIGNAL(textChanged()), this, SLOT(CertChanged()));
-	ui.txtCertificate->installEventFilter(this);
-	connect(ui.txtSerial, SIGNAL(textChanged(const QString&)), this, SLOT(KeyChanged()));
-	ui.btnGetCert->setEnabled(false);
-	connect(theGUI, SIGNAL(CertUpdated()), this, SLOT(UpdateCert()));
-
-	ui.txtCertificate->setPlaceholderText(
-		"NAME: User Name\n"
-		"DATE: dd.mm.yyyy\n"
-		"TYPE: ULTIMATE\n"
-		"UPDATEKEY: 00000000000000000000000000000000\n"
-		"SIGNATURE: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
-	);
-
-	wchar_t uuid_str[40];
-	if (theAPI->GetDriverInfo(-2, uuid_str, sizeof(uuid_str))) {
-		QString fullHwId = QString::fromWCharArray(uuid_str);
-		QString clickToR = tr("Click to reveal");
-		QString clickToH = tr("Click to hide");
-
-		ui.lblHwId->setText(tr("HwId: <a href=\"show\">[%1]</a>").arg(clickToR));
-		ui.lblHwId->setToolTip(clickToR);
-
-		connect(ui.lblHwId, &QLabel::linkActivated, this, [=](const QString& Link) {
-			if (Link == "show") {
-				ui.lblHwId->setText(tr("HwId: <a href=\"hide\" style=\"text-decoration:none; color:inherit;\">%1</a> <a href=\"copy\">(copy)</a>").arg(fullHwId));
-				ui.lblHwId->setToolTip(clickToH);
-			}
-			else if (Link == "hide") {
-				ui.lblHwId->setText(tr("HwId: <a href=\"show\">[%1]</a>").arg(clickToR));
-				ui.lblHwId->setToolTip(clickToR);
-			}
-			else if (Link == "copy") {
-				QApplication::clipboard()->setText(fullHwId);
-			}
-			});
-	}
-
-	ui.lblVersion->setText(tr("Sandboxie-Plus Version: %1").arg(theGUI->GetVersion()));
-
-	connect(ui.lblEvalCert, SIGNAL(linkActivated(const QString&)), this, SLOT(OnStartEval()));
-
-	connect(ui.btnGetCert, SIGNAL(clicked(bool)), this, SLOT(OnGetCert()));
-
-	connect(ui.chkNoCheck, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-}
-
-void CSettingsWindow::CertChanged()
-{ 
-	m_CertChanged = true; 
-	QPalette palette = QApplication::palette();
-	ui.txtCertificate->setPalette(palette);
-	ui.txtCertificate->setProperty("modified", true);
-	OnOptChanged();
-}
-
-void CSettingsWindow::KeyChanged()
-{
-	ui.btnGetCert->setEnabled(ui.txtSerial->text().length() > 5);
-}
-
-void CSettingsWindow::LoadCertificate(QString CertPath)
-{
-#ifdef _WIN32
-	if (theAPI && theAPI->IsConnected())
-		CertPath = theAPI->GetSbiePath() + "\\Certificate.dat";
-#elif defined(PRODUCT_WINEBOXIE)
-	// beside the configuration, where the backend reads it
-	if (theAPI && theAPI->IsConnected())
-		CertPath = theAPI->GetConfigDir() + "/Certificate.dat";
-#endif
-		
-	QFile CertFile(CertPath);
-	if (CertFile.open(QFile::ReadOnly)) {
-		g_Certificate = CertFile.readAll();
-		CertFile.close();
-	}
-}
-
-#define GET_DAYS_FROM_SEC(sec) (((sec) + (60*60*24 - 1)) / (60*60*24))
-
-void CSettingsWindow::UpdateCert()
-{
-	ui.lblCertExp->setVisible(false);
-	ui.lblEvalCert->setVisible(g_Certificate.isEmpty());
-
-	//ui.lblCertLevel->setVisible(!g_Certificate.isEmpty());
-	if (!g_Certificate.isEmpty())
-	{
-		ui.txtCertificate->setProperty("hidden", true);
-		int Pos = g_Certificate.indexOf("HWID:");
-		if (Pos == -1)
-			Pos = g_Certificate.indexOf("UPDATEKEY:");
-
-		QByteArray truncatedCert = (g_Certificate.left(Pos) + "...");
-		int namePos = truncatedCert.indexOf("NAME:");
-		int datePos = truncatedCert.indexOf("DATE:");
-		if (namePos != -1 && datePos != -1 && datePos > namePos)
-			truncatedCert = truncatedCert.mid(0, namePos + 5) + " ...\n" + truncatedCert.mid(datePos);
-		QSignalBlocker Blocker(ui.txtCertificate);
-		ui.txtCertificate->setPlainText(truncatedCert);
-		ui.txtCertificate->setProperty("modified", false);
-		//ui.lblSupport->setVisible(false);
-
-		QString ReNewUrl = "https://sandboxie-plus.com/go.php?to=sbie-renew-cert";
-		if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-			ReNewUrl = "https://xanasoft.com/get-supporter-certificate/";
-
-		QPalette palette = QApplication::palette();
-		if (theGUI->m_DarkTheme)
-			palette.setColor(QPalette::Text, Qt::black);
-		if (g_CertInfo.expired) {
-			palette.setColor(QPalette::Base, QColor(255, 255, 192));
-			QString infoMsg = tr("This supporter certificate has expired, please <a href=\"%1\">get an updated certificate</a>.").arg(ReNewUrl);
-			if (g_CertInfo.active) {
-				if (g_CertInfo.grace_period)
-					infoMsg.append(tr("<br /><font color='red'>Plus features will be disabled in %1 days.</font>").arg(GET_DAYS_FROM_SEC(g_CertInfo.expirers_in_sec + 30*60*60*24)));
-				else if (!g_CertInfo.outdated) // must be an expiren medium or large cert on an old build
-					infoMsg.append(tr("<br /><font color='red'>For the current build Plus features remain enabled</font>, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database."));
-			} else
-				infoMsg.append(tr("<br />Plus features are no longer enabled."));
-			ui.lblCertExp->setText(infoMsg);
-			ui.lblCertExp->setVisible(true);
-		}
-		else {
-			if (g_CertInfo.expirers_in_sec > 0 && g_CertInfo.expirers_in_sec < (60 * 60 * 24 * 30)) {
-				ui.lblCertExp->setText(tr("This supporter certificate will <font color='red'>expire in %1 days</font>, please <a href=\"%2\">get an updated certificate</a>.").arg(GET_DAYS_FROM_SEC(g_CertInfo.expirers_in_sec)).arg(ReNewUrl));
-				ui.lblCertExp->setVisible(true);
-			}
-			/*#ifdef _DEBUG
-			else {
-			ui.lblCertExp->setText(tr("This supporter certificate is valid, <a href=\"%1\">check for an updated certificate</a>.").arg(ReNewUrl));
-			ui.lblCertExp->setVisible(true);
-			}
-			#endif*/
-			palette.setColor(QPalette::Base, QColor(192, 255, 192));
-		}
-		ui.txtCertificate->setPalette(palette);
-
-		//ui.lblCertLevel->setText(tr("Feature Level: %1").arg(GetCertLevel()));
-		//
-		//QStringList Infos;
-		//Infos += tr("Type: %1").arg(GetCertType());
-		//if (CERT_IS_INSIDER(g_CertInfo))
-		//	Infos += tr("Insider release capable");
-		//ui.lblCertLevel->setToolTip(Infos.join("\n"));
-
-		//if (CERT_IS_TYPE(g_CertInfo, eCertBusiness)) {
-		//	ScanForSeats();
-		//	QTimer::singleShot(1000, this, [=]() {
-		//		QString CntInfo = QString::number(CountSeats());
-		//		QString Amount = GetArguments(g_Certificate, L'\n', L':').value("AMOUNT");
-		//		if (!Amount.isEmpty())
-		//			CntInfo += "/" + Amount;
-		//		ui.lblCertCount->setText(CntInfo);
-		//		ui.lblCertCount->setToolTip(tr("Count of certificates in use"));
-		//	});
-		//}
-
-		QString ExpInfo;
-		if(g_CertInfo.expirers_in_sec > 0)
-			ExpInfo = tr("Expires in: %1 days").arg(GET_DAYS_FROM_SEC(g_CertInfo.expirers_in_sec));
-		else if(g_CertInfo.expirers_in_sec < 0)
-			ExpInfo = tr("Expired: %1 days ago").arg(GET_DAYS_FROM_SEC(-g_CertInfo.expirers_in_sec));
-		if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-			ExpInfo += tr("; eligible Patreons can always <a href=\"https://xanasoft.com/get-supporter-certificate/\">obtain an updated certificate</a> from xanasoft.com");
-		ui.lblCert->setText(ExpInfo);
-
-		QStringList Options;
-		if (g_CertInfo.opt_sec) Options.append("SBox");
-		else Options.append(QString("<font color='gray'>SBox</font>"));
-		if (g_CertInfo.opt_enc) Options.append("EBox");
-		else Options.append(QString("<font color='gray'>EBox</font>"));
-		if (g_CertInfo.opt_net) Options.append("NetI");
-		else Options.append(QString("<font color='gray'>NetI</font>"));
-		if (g_CertInfo.opt_desk) Options.append("Desk");
-		else Options.append(QString("<font color='gray'>Desk</font>"));
-		ui.lblCertOpt->setText(tr("Options: %1").arg(Options.join(", ")));
-
-		QStringList OptionsEx;
-		OptionsEx.append(tr("Security/Privacy Enhanced & App Boxes (SBox): %1").arg(g_CertInfo.opt_sec ? tr("Enabled") : tr("Disabled")));
-		OptionsEx.append(tr("Encrypted Sandboxes (EBox): %1").arg(g_CertInfo.opt_enc ? tr("Enabled") : tr("Disabled")));
-		OptionsEx.append(tr("Network Interception (NetI): %1").arg(g_CertInfo.opt_net ? tr("Enabled") : tr("Disabled")));
-		OptionsEx.append(tr("Sandboxie Desktop (Desk): %1").arg(g_CertInfo.opt_desk ? tr("Enabled") : tr("Disabled")));
-		ui.lblCertOpt->setToolTip(OptionsEx.join("\n"));
-	}
-	else
-	{
-		ui.lblCert->clear();
-		ui.lblCertOpt->clear();
-
-		int EvalCount = theConf->GetInt("User/EvalCount", 0);
-		if(EvalCount >= EVAL_MAX)
-			ui.lblEvalCert->setText(tr("<b>You have used %1/%2 evaluation certificates. No more free certificates can be generated.</b>").arg(EvalCount).arg(EVAL_MAX));
-		else
-			ui.lblEvalCert->setText(tr("<b><a href=\"_\">Get a free evaluation certificate</a> and enjoy all premium features for %1 days.</b>").arg(EVAL_DAYS));
-		ui.lblEvalCert->setToolTip(tr("You can request a free %1-day evaluation certificate up to %2 times per hardware ID.").arg(EVAL_DAYS).arg(EVAL_MAX));
-	}
-
-	ui.radInsider->setEnabled(CERT_IS_INSIDER(g_CertInfo));
-}
-
-void CSettingsWindow::OnGetCert()
-{
-#ifdef _WIN32 // LINUX-TODO: not ported
-	QByteArray Certificate;
-	if (!ui.txtCertificate->property("hidden").toBool())
-		Certificate = ui.txtCertificate->toPlainText().toUtf8();
-	else
-		Certificate = g_Certificate;
-	QString Serial = ui.txtSerial->text();
-
-	QString Message;
-
-	if (Serial.length() < 4 || Serial.left(4).compare("SBIE", Qt::CaseInsensitive) != 0) {
-		Message = tr("This does not look like a Sandboxie-Plus Serial Number.<br />"
-			"If you have attempted to enter the UpdateKey or the Signature from a certificate, "
-			"that is not correct, please enter the entire certificate into the text area above instead.");
-	}
-	else if(Certificate.isEmpty())
-	{
-		if (Serial.length() > 5 && Serial.at(4).toUpper() == 'U') {
-			Message = tr("You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. "
-				"Please note that this type of key (<b>as it is clearly stated in bold on the website</b>) requires you to have a pre-existing valid supporter certificate; it is useless without one."
-				"<br />If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.");
-		}
-
-		else if (Serial.length() > 5 && Serial.at(4).toUpper() == 'R') {
-			Message = tr("You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. "
-				"Please note that this type of key (<b>as it is clearly stated in bold on the website</b>) requires you to have a pre-existing valid supporter certificate; it is useless without one.");
-		}
-
-		if (!Message.isEmpty()) 
-			Message += tr("<br /><br /><u>If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.</u>");
-	}
-
-	if (!Message.isEmpty()) {
-		CSandMan::ShowMessageBox(this, QMessageBox::Critical, Message);
-		return;
-	}
-
-	QVariantMap Params;
-	if(!Certificate.isEmpty())
-		Params["key"] = GetArguments(Certificate, L'\n', L':').value("UPDATEKEY");
-
-	SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert(Serial, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)), Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	}
-#endif
-}
-
-void CSettingsWindow::OnStartEval()
-{
-	StartEval(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
-}
-
-void CSettingsWindow::StartEval(QWidget* parent, QObject* receiver, const char* member)
-{
-	QString Name = theConf->GetString("User/Name", QString::fromLocal8Bit(qgetenv("USERNAME")));
-	//#ifdef _DEBUG
-	//	Name = QInputDialog::getText(parent, tr("Sandboxie-Plus - Get EVALUATION Certificate"), tr("Please enter your Name"), QLineEdit::Normal, Name);
-	//#endif
-
-	QString eMail = QInputDialog::getText(parent, tr("Sandboxie-Plus - Get EVALUATION Certificate"), tr("Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.\n"
-		"You can request up to %3 evaluation certificates for each unique hardware ID.").arg(EVAL_DAYS).arg(Name).arg(EVAL_MAX), QLineEdit::Normal, theConf->GetString("User/eMail"));
-	if (eMail.isEmpty()) return;
-	theConf->SetValue("User/eMail", eMail);
-
-	QVariantMap Params;
-	Params["eMail"] = eMail;
-	Params["Name"] = Name;
-
-	SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert("", receiver, member, Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	}
-}
-
-void CSettingsWindow::OnCertData(const QByteArray& Certificate, const QVariantMap& Params)
-{
-	if (Certificate.isEmpty())
-	{
-		QString Error = Params["error"].toString();
-		qDebug() << Error;
-		if (Error == "max eval reached") {
-			if (theConf->GetInt("User/EvalCount", 0) < EVAL_MAX) 
-				theConf->SetValue("User/EvalCount", EVAL_MAX);
-		}
-		QString Message = tr("Error retrieving certificate: %1").arg(Error.isEmpty() ? tr("Unknown Error (probably a network issue)") : Error);
-		CSandMan::ShowMessageBox(this, QMessageBox::Critical, Message);
-		return;
-	}
-	ui.txtCertificate->setProperty("hidden", false);
-	ui.txtCertificate->setPlainText(Certificate);
-	ApplyCert();
-}
-
-void CSettingsWindow::ApplyCert()
-{
-	if (!theAPI->IsConnected())
-		return;
-
-	if (ui.txtCertificate->property("hidden").toBool())
-		return;
-
-	QByteArray Certificate = ui.txtCertificate->toPlainText().toUtf8();	
-	if (g_Certificate != Certificate) {
-
-		QPalette palette = QApplication::palette();
-
-		if (theGUI->m_DarkTheme)
-			palette.setColor(QPalette::Text, Qt::black);
-
-		ui.lblCertExp->setVisible(false);
-
-		bool bRet = ApplyCertificate(Certificate, this);
-
-		if (bRet && CERT_IS_TYPE(g_CertInfo, eCertEvaluation)) {
-			int EvalCount = theConf->GetInt("User/EvalCount", 0);
-			EvalCount++;
-			theConf->SetValue("User/EvalCount", EvalCount);
-		}
-
-		if (CertRefreshRequired())
-			TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
-
-		if (Certificate.isEmpty())
-			palette.setColor(QPalette::Base, Qt::white);
-		else if (!bRet) 
-			palette.setColor(QPalette::Base, QColor(255, 192, 192));
-		else 
-			palette.setColor(QPalette::Base, QColor(192, 255, 192));
-
-		ui.txtCertificate->setPalette(palette);
-	}
-
-	m_CertChanged = false;
-}
-
-QString CSettingsWindow::GetCertType()
-{
-	QString CertType;
-	if (g_CertInfo.type == eCertContributor)
-		CertType = tr("Contributor");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertEternal))
-		CertType = tr("Eternal");
-	else if (g_CertInfo.type == eCertDeveloper)
-		CertType = tr("Developer");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertBusiness))
-		CertType = tr("Business");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPersonal))
-		CertType = tr("Personal");
-	else if (g_CertInfo.type == eCertGreatPatreon)
-		CertType = tr("Great Patreon");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-		CertType = tr("Patreon");
-	else if (g_CertInfo.type == eCertFamily)
-		CertType = tr("Family");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertHome))
-		CertType = tr("Home");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-		CertType = tr("Evaluation");
-	else
-		CertType = tr("Type %1").arg(g_CertInfo.type);
-	return CertType;
-}
-
-QColor CSettingsWindow::GetCertColor()
-{
-	if (CERT_IS_TYPE(g_CertInfo, eCertEternal))
-		return QColor(135, 0, 255, 255);
-	else if (g_CertInfo.type == eCertDeveloper)
-		return QColor(255, 215, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertBusiness))
-		return QColor(211, 0, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPersonal))
-		return QColor(38, 127, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-		return QColor(38, 127, 0, 255);
-	else if (g_CertInfo.type == eCertFamily)
-		return QColor(0, 38, 255, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertHome))
-		return QColor(255, 106, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-		return Qt::gray;
-	else
-		return Qt::black;
-}
-
-QString CSettingsWindow::GetCertLevel()
-{
-	QString CertLevel;
-	if (g_CertInfo.level == eCertAdvanced)
-		CertLevel = tr("Advanced");
-	else if (g_CertInfo.level == eCertAdvanced1)
-		CertLevel = tr("Advanced (L)");
-	else if (g_CertInfo.level == eCertMaxLevel)
-		CertLevel = tr("Max Level");
-	else if (g_CertInfo.level != eCertStandard && g_CertInfo.level != eCertStandard2)
-		CertLevel = tr("Level %1").arg(g_CertInfo.level);
-	return CertLevel;
-}
-
-
-bool CSettingsWindow::ApplyCertificate(const QByteArray &Certificate, QWidget* widget)
-{
-	// The same on Linux: SetDatFile writes <config>/Certificate.dat and
-	// ReloadCert checks it with BoxDaemon/Cert.cpp (QWineAPI/WineCert.cpp)
-	if (!Certificate.isEmpty())
-	{
-		auto Args = GetArguments(Certificate, '\n', ':');
-
-		bool bLooksOk = true;
-		if (Args.value("NAME").isEmpty()) // mandatory
-			bLooksOk = false;
-		//if (Args.value("UPDATEKEY").isEmpty())
-		//	bLooksOk = false;
-		if (Args.value("SIGNATURE").isEmpty()) // absolutely mandatory
-			bLooksOk = false;
-
-		if (bLooksOk)
-			theGUI->SetCertificate(Certificate);
-		else {
-			QMessageBox::critical(widget, "Sandboxie-Plus", tr("This does not look like a certificate. Please enter the entire certificate, not just a portion of it."));
-			return false;
-		}
-		g_Certificate = Certificate;
-	}
-	else
-		theGUI->SetCertificate("");
-
-	if (Certificate.isEmpty())
-		return false;
-
-	SB_STATUS Status = theGUI->ReloadCert(widget);
-
-	if (!Status.IsError())
-	{
-		if (g_CertInfo.expired || g_CertInfo.outdated) {
-			if(g_CertInfo.outdated)
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build."));
-			else if(g_CertInfo.active && !g_CertInfo.grace_period)
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database."));
-			else
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("This certificate has unfortunately expired, you need to get a new certificate."));
-		}
-		else {
-			if(CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("The evaluation certificate has been successfully applied. Enjoy your free trial!"));
-			else
-			{
-				QString Message = tr("Thank you for supporting the development of Sandboxie-Plus.");
-				if (g_CertInfo.type == eCertEntryPatreon)
-					Message += tr("\nThis is a temporary Patreon certificate, valid for 3 months. "
-						"Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.");
-				QMessageBox::information(widget, "Sandboxie-Plus", Message);
-			}
-		}
-
-		return true;
-	}
-	else
-	{
-		g_CertInfo.State = 0;
-		if (Status.GetStatus() != 0xC000006EL /*STATUS_ACCOUNT_RESTRICTION*/)
-			g_Certificate.clear();
-		return false;
-	}
-}
-
-bool CSettingsWindow::CertRefreshRequired()
-{
-	if (g_CertInfo.active) {
-		if (COnlineUpdater::IsLockRequired() && g_CertInfo.type != eCertEternal && g_CertInfo.type != eCertContributor)
-		{
-			if(!g_CertInfo.locked || g_CertInfo.grace_period)
-				return true;
-		}
-	} else {
-		if (g_CertInfo.lock_req && !(g_CertInfo.expired || g_CertInfo.outdated))
-			return true;
-	}
-
-	return false;
-}
-
-bool CSettingsWindow::TryRefreshCert(QWidget* parent, QObject* receiver, const char* member)
-{
-#ifdef _WIN32 // LINUX-TODO: not ported
-	if (theConf->GetInt("Options/AskCertRefresh", -1) != 1)
-	{
-		bool State = false;
-		if(CCheckableMessageBox::question(parent, "Sandboxie-Plus", tr("A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?")
-			, tr("Auto update in future"), &State, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes, QMessageBox::Information) != QDialogButtonBox::Yes)
-			return false;
-
-		if (State)
-			theConf->SetValue("Options/AskCertRefresh", 1);
-	}
-
-	QVariantMap Params;
-	Params["key"] = GetArguments(g_Certificate, L'\n', L':').value("UPDATEKEY");
-
-	SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert("", receiver, member, Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	}
-
-	return true;
-#else
-	return {};
-#endif
-}
 
 void WindowsMoveFile(const QString& From, const QString& To)
 {

@@ -35,11 +35,11 @@
 #include "Wizards/SetupWizard.h"
 #include "Helpers/WinAdmin.h"
 #include "../MiscHelpers/Common/OtherFunctions.h"
-#include "Windows/SupportDialog.h"
+#include "../Support/SupportDialog.h"
 #include "../MiscHelpers/Archive/Archive.h"
 #include "../MiscHelpers/Archive/ArchiveFS.h"
 #include "Views/FileView.h"
-#include "OnlineUpdater.h"
+#include "SbieSupport.h"
 #include "../MiscHelpers/Common/NeonEffect.h"
 #include <QVariantAnimation>
 #include <QSessionManager>
@@ -731,7 +731,15 @@ CSandMan::CSandMan(const QString& BoxDesktop, bool bAutoRun, CStartupMessageBuff
 	m_bStopPending = false;
 
 
-	m_pUpdater = new COnlineUpdater(this);
+	// Support (..\Support): the certificate and the updater, Sandboxie-Plus's (SbieSupport.cpp)
+	CSbieCert* pCert = new CSbieCert(this);
+	connect(pCert, &CSupportCert::CertUpdated, this, [this]() {
+		emit CertUpdated();
+		if (m_pLabel)
+			UpdateLabel();	// the label asking for support goes with a certificate, and comes back without one
+	});
+	m_pUpdater = new CSbieUpdater(this);
+	connect(m_pUpdater, &COnlineUpdater::StateChanged, this, &CSandMan::UpdateLabel);
 
 	m_SbieScripts = new CScriptManager(this);
 
@@ -1092,7 +1100,12 @@ void CSandMan::CreateHelpMenu(bool bAdvanced)
 		m_pMcpHelp->setToolTip(tr("Set up an AI agent to look at a sandbox with you - which "
 			"clients are supported, and the exact configuration each one needs."));
 		m_pMenuHelp->addAction(CSandMan::GetIcon("Help"), tr("Offline Documentation"), this, [this]() {
-			GetDocumentationWindow()->ShowDocumentation();
+			// The built-in viewer is a premium feature; without an active certificate
+			// explain that free users use the online documentation and offer to open it.
+			if (g_CertInfo.active)
+				GetDocumentationWindow()->ShowDocumentation();
+			else
+				ShowDocumentationInfo(this, true);
 		});
 		m_pManual = m_pMenuHelp->addAction(CSandMan::GetIcon("Help"), tr("Online Documentation"), this, SLOT(OnHelp()));
 		m_pForum = m_pMenuHelp->addAction(CSandMan::GetIcon("Forum"), tr("Visit Support Forum"), this, SLOT(OnHelp()));
@@ -2609,7 +2622,7 @@ void CSandMan::OnMessage(const QString& MsgData)
 			}
 		}
 
-		CSupportDialog::CheckSupport(true);
+		CSbieCert::CheckSupport(true);
 		if (m_bQuitRequested)
 			return;
 
@@ -3570,7 +3583,7 @@ void CSandMan::OnStartMenuChanged()
 
 void CSandMan::OnBoxOpened(const CSandBoxPtr& pBox)
 {
-	CSupportDialog::CheckSupport(true);
+	CSbieCert::CheckSupport(true);
 }
 
 void CSandMan::OnBoxClosed(const CSandBoxPtr& pBox)
@@ -3745,11 +3758,11 @@ void CSandMan::OnStatusChanged()
 
 		theAPI->WatchIni(true, theConf->GetBool("Options/WatchIni", true));
 
-		SB_STATUS Status = ReloadCert();
-		if (Status)
-			CSettingsWindow::LoadCertificate();
-		else if(Status.GetStatus() != 0xc0000225 /*STATUS_NOT_FOUND*/)
-			SetCertificate(""); // always delete invalid certificates
+		quint32 Status = ReloadCert();
+		if (Status == CERT_STATUS_OK)
+			CSupportCert::LoadCertificate();
+		else if(Status != CERT_STATUS_NOT_FOUND)
+			CSupportCert::SetCertificate(""); // always delete invalid certificates
 		// The label asking for support is for those without a certificate.
 		// Where the certificate is only found on connecting (beside the
 		// configuration, not beside the program) it was made before that.
@@ -4067,7 +4080,7 @@ void CSandMan::OnMenuHover(QAction* action)
 
 void CSandMan::CheckSupport()
 {
-	if (CSupportDialog::CheckSupport())
+	if (CSbieCert::CheckSupport())
 		return;
 
 	static bool ReminderShown = false;
@@ -4076,12 +4089,12 @@ void CSandMan::CheckSupport()
 		ReminderShown = true;
 		OpenSettings("Support");
 	}
-	else if (CSettingsWindow::CertRefreshRequired())
+	else if (CSupportCert::CertRefreshRequired())
 	{
 		if (!g_CertInfo.active)
 			OpenSettings("Support");
-		else if (CSettingsWindow::CertRefreshRequired())
-			CSettingsWindow::TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
+		else if (CSupportCert::CertRefreshRequired())
+			CSupportCert::TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
 	}
 }
 
@@ -4096,7 +4109,7 @@ void CSandMan::OnCertData(const QByteArray& Certificate, const QVariantMap& Para
 		return;
 	}
 
-	SetCertificate(Certificate);
+	CSupportCert::SetCertificate(Certificate);
 	ReloadCert(this);
 }
 
@@ -5227,180 +5240,9 @@ QString CSandMan::MkGoUrl(const QString& Target)
 	return QString("https://sandboxie-plus.com/go.php?to=%1&language=%2").arg(Target).arg(QLocale::system().name());
 }
 
-bool CSandMan::SetCertificate(const QByteArray& Certificate)
+quint32 CSandMan::ReloadCert(QWidget* pWidget)
 {
-	g_Certificate = Certificate;
-	SB_STATUS Status = theAPI->SetDatFile("Certificate.dat", Certificate);
-	return Status;
-}
-
-bool CSandMan::CheckCertificate(QWidget* pWidget, int iType)
-{
-	QString Message;
-	if (iType == 1 || iType == 2)
-	{
-		if (iType == 1 ? g_CertInfo.opt_enc : g_CertInfo.opt_net)
-			return true;
-
-		Message = tr("The selected feature requires an <b>advanced</b> supporter certificate.");
-		if (iType == 2 && CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-			Message.append(tr("<br />you need to be on the Great Patreon level or higher to unlock this feature."));
-		else if (g_CertInfo.active)
-			Message.append(tr("<br /><a href=\"https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert\">Upgrade your Certificate</a> to unlock advanced features."));
-		else
-			Message.append(tr("<br /><a href=\"https://sandboxie-plus.com/go.php?to=sbie-get-cert\">Become a project supporter</a>, and receive a <a href=\"https://sandboxie-plus.com/go.php?to=sbie-cert\">supporter certificate</a>"));
-	}
-	else
-	{
-		if (iType == -1 ? g_CertInfo.active : g_CertInfo.opt_sec)
-			return true;
-
-		if(iType == 2)
-			Message = tr("The selected feature set is only available to project supporters.<br />"
-				"<a href=\"https://sandboxie-plus.com/go.php?to=sbie-get-cert\">Become a project supporter</a>, and receive a <a href=\"https://sandboxie-plus.com/go.php?to=sbie-cert\">supporter certificate</a>");
-		else
-			Message = tr("The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.<br />"
-				"<a href=\"https://sandboxie-plus.com/go.php?to=sbie-get-cert\">Become a project supporter</a>, and receive a <a href=\"https://sandboxie-plus.com/go.php?to=sbie-cert\">supporter certificate</a>");
-	}
-
-	QMessageBox msgBox(pWidget);
-	msgBox.setTextFormat(Qt::RichText);
-	msgBox.setIcon(QMessageBox::Information);
-	msgBox.setWindowTitle("Sandboxie-Plus");
-	msgBox.setText(Message);
-	msgBox.setStandardButtons(QMessageBox::Ok);
-	msgBox.exec();
-	/*msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
-	if (msgBox.exec() == QDialogButtonBox::Yes) {
-		OpenUrl(QUrl("https://sandboxie-plus.com/go.php?to=sbie-get-cert"));
-	}*/
-
-	return false;
-}
-
-void InitCertSlot();
-
-SB_STATUS CSandMan::ReloadCert(QWidget* pWidget)
-{
-	SB_STATUS Status = theAPI->ReloadCert();
-
-	theAPI->GetDriverInfo(-1, &g_CertInfo.State, sizeof(g_CertInfo.State));
-
-	if (!Status.IsError())
-	{
-		quint8 CertBlocked = 0;
-		theAPI->GetSecureParam("CertBlocked", &CertBlocked, sizeof(CertBlocked));
-		if (CertBlocked) {
-			if (g_CertInfo.type == eCertEvaluation)
-				g_CertInfo.active = 0; // no eval when cert blocked
-			else {
-				CertBlocked = 0;
-				theAPI->SetSecureParam("CertBlocked", &CertBlocked, sizeof(CertBlocked));
-			}
-		}
-	}
-	else if (Status.GetStatus() == 0xC0000804L /*STATUS_CONTENT_BLOCKED*/)
-	{
-		QMessageBox::critical(pWidget ? pWidget : this, "Sandboxie-Plus",
-			tr("The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!"));
-
-		quint8 CertBlocked = 1;
-		theAPI->SetSecureParam("CertBlocked", &CertBlocked, sizeof(CertBlocked));
-	}
-	else if (Status.GetStatus() != 0xC0000225L /*STATUS_NOT_FOUND*/)
-	{
-		QString Info;
-		switch (Status.GetStatus())
-		{
-		case 0xC000000DL: /*STATUS_INVALID_PARAMETER*/
-		case 0xC0000079L: /*STATUS_INVALID_SECURITY_DESCR:*/
-		case 0xC000A000L: /*STATUS_INVALID_SIGNATURE:*/			Info = tr("The Certificate Signature is invalid!"); break;
-		case 0xC0000024L: /*STATUS_OBJECT_TYPE_MISMATCH:*/		Info = tr("The Certificate is not suitable for this product."); break;
-		case 0xC0000485L: /*STATUS_FIRMWARE_IMAGE_INVALID:*/	Info = tr("The Certificate is node locked."); break;
-		default:												Info = QString("0x%1").arg((quint32)Status.GetStatus(), 8, 16, QChar('0'));
-		}
-
-		QMessageBox::critical(pWidget ? pWidget : this, "Sandboxie-Plus", tr("The support certificate is not valid.\nError: %1").arg(Info));
-	}
-
-#ifdef _DEBUG
-	qDebug() << "g_CertInfo" << g_CertInfo.State;
-	qDebug() << "g_CertInfo.active" << g_CertInfo.active;
-	qDebug() << "g_CertInfo.expired" << g_CertInfo.expired;
-	qDebug() << "g_CertInfo.outdated" << g_CertInfo.outdated;
-	qDebug() << "g_CertInfo.grace_period" << g_CertInfo.grace_period;
-	qDebug() << "g_CertInfo.type" << CSettingsWindow::GetCertType();
-	qDebug() << "g_CertInfo.level" << CSettingsWindow::GetCertLevel();
-#endif
-
-	if (g_CertInfo.active)
-	{
-		// behave as if there would be no certificate at all
-		if (theConf->GetBool("Debug/IgnoreCertificate", false))
-			g_CertInfo.State = 0;
-		else
-		{
-			// simulate certificate being about to expire in 3 days from now
-			if (theConf->GetBool("Debug/CertFakeAboutToExpire", false))
-				g_CertInfo.expirers_in_sec = 3 * 24 * 3600;
-
-			// simulate certificate having expired but being in the grace period
-			if (theConf->GetBool("Debug/CertFakeGracePeriode", false))
-				g_CertInfo.grace_period = 1;
-
-			// simulate a subscription type certificate having expired
-			if (theConf->GetBool("Debug/CertFakeOld", false)) {
-				g_CertInfo.active = 0;
-				g_CertInfo.expired = 1;
-			}
-
-			// simulate a perpetual use certificate being outside the update window
-			if (theConf->GetBool("Debug/CertFakeExpired", false)) {
-				// still valid
-				g_CertInfo.expired = 1;
-			}
-
-			// simulate a perpetual use certificate being outside the update window
-			// and having been applied to a version built after the update window has ended
-			if (theConf->GetBool("Debug/CertFakeOutdated", false)) {
-				g_CertInfo.active = 0;
-				g_CertInfo.expired = 1;
-				g_CertInfo.outdated = 1;
-			}
-
-			int Type = theConf->GetInt("Debug/CertFakeType", -1);
-			if (Type != -1)
-				g_CertInfo.type = Type << 2;
-
-			int Level = theConf->GetInt("Debug/CertFakeLevel", -1);
-			if (Level != -1)
-				g_CertInfo.level = Level;
-		}
-	}
-
-	if (CERT_IS_TYPE(g_CertInfo, eCertBusiness))
-		InitCertSlot();
-
-	if (CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-	{
-		if (g_CertInfo.expired)
-			OnLogMessage(tr("The evaluation period has expired!!!"));
-	}
-	else
-	{
-		if (g_CertInfo.outdated)
-			OnLogMessage(tr("The supporter certificate is not valid for this build, please get an updated certificate"));
-		// outdated always implicates it is no longer valid
-		else if (g_CertInfo.expired) // may be still valid for the current and older builds
-			OnLogMessage(tr("The supporter certificate has expired%1, please get an updated certificate")
-				.arg(!g_CertInfo.outdated ? tr(", but it remains valid for the current build") : ""));
-		else if (g_CertInfo.expirers_in_sec > 0 && g_CertInfo.expirers_in_sec < (60 * 60 * 24 * 30))
-			OnLogMessage(tr("The supporter certificate will expire in %1 days, please get an updated certificate").arg(g_CertInfo.expirers_in_sec / (60 * 60 * 24)));
-	}
-
-	emit CertUpdated();
-
-	return Status;
+	return CSupportCert::ReloadCert(pWidget ? pWidget : this); // then CertUpdated
 }
 
 void CSandMan::OnQueuedRequest(quint32 ClientPid, quint32 ClientTid, quint32 RequestId, const QVariantMap& Data)
@@ -5408,7 +5250,7 @@ void CSandMan::OnQueuedRequest(quint32 ClientPid, quint32 ClientTid, quint32 Req
 	if (Data["id"].toInt() == 0)
 	{
 		QVariantMap Ret;
-		Ret["retval"] = (theAPI->IsStarting(ClientPid) || CSupportDialog::ShowDialog()) ? 1 : 0;
+		Ret["retval"] = (theAPI->IsStarting(ClientPid) || CSbieCert::ShowReminder()) ? 1 : 0;
 #ifdef _WIN32
 		theAPI->SendQueueRpl(RequestId, Ret);
 #endif
@@ -6520,6 +6362,10 @@ static const QUrl WebsiteDocumentation("https://sandboxie-plus.com/sandboxie/");
 
 static bool UseDocumentationWebsite()
 {
+	// Choosing the GitHub documentation is a premium feature: without an active
+	// certificate only the sandboxie-plus.com website is allowed.
+	if (!g_CertInfo.active)
+		return true;
 	const int source = theConf->GetInt("Options/DocumentationOnlineSource", 0);
 	return source == 1 || (source != 2 && DEFAULT_DOCUMENTATION_SOURCE == 1);
 }
@@ -6558,6 +6404,27 @@ void CSandMan::OpenOnlineDocumentation(const QString& path, const QString& fragm
 #ifndef _WIN32
 	m_OnlineDocumentationTarget.clear();
 #endif
+}
+
+void CSandMan::ShowDocumentationInfo(QWidget* pParent, bool bOfferOnline)
+{
+	QMessageBox msgBox(pParent ? pParent : this);
+	msgBox.setTextFormat(Qt::RichText);
+	msgBox.setIcon(QMessageBox::Information);
+	msgBox.setWindowTitle("Sandboxie-Plus");
+	msgBox.setText(tr("The built-in documentation viewer and the GitHub documentation are available to <u>project supporters</u>. "
+		"Without an active supporter certificate the documentation is shown on the <a href=\"https://sandboxie-plus.com/sandboxie/\">sandboxie-plus.com</a> website.<br />"
+		"<a href=\"https://sandboxie-plus.com/go.php?to=sbie-get-cert\">Become a project supporter</a> to receive a <a href=\"https://sandboxie-plus.com/go.php?to=sbie-cert\">supporter certificate</a>."));
+	if (bOfferOnline) {
+		msgBox.setInformativeText(tr("Do you want to open the online documentation now?"));
+		msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+		msgBox.setDefaultButton(QMessageBox::Yes);
+		if (msgBox.exec() == QMessageBox::Yes)
+			OpenOnlineDocumentation(QString(), QString(), QString());
+	} else {
+		msgBox.setStandardButtons(QMessageBox::Ok);
+		msgBox.exec();
+	}
 }
 
 bool CSandMan::DocumentationName(const QUrl& url, QString& name)
@@ -6649,6 +6516,10 @@ bool CSandMan::RouteDocumentation(const QUrl& url)
 
 CSandMan::DocumentationTarget CSandMan::ChooseDocumentationTarget()
 {
+	// The built-in viewer is a premium feature; without an active certificate
+	// documentation always opens online (forced to the website by UseDocumentationWebsite).
+	if (!g_CertInfo.active)
+		return DocumentationTarget::Online;
 	const int mode = theConf->GetInt("Options/DocumentationMode", 0);
 	if (mode == 2) {
 		QMessageBox box(QMessageBox::Question, tr("Documentation"), tr("Where do you want to open this documentation?"),
@@ -7170,9 +7041,9 @@ void CSandMan::OnAbout()
 
 			font.setPointSize(12);
 			painter.setFont(font);
-			painter.setPen(CSettingsWindow::GetCertColor());
+			painter.setPen(CSupportCert::GetCertColor());
 
-			QString Type = CSettingsWindow::GetCertType();
+			QString Type = CSupportCert::GetCertType();
 			QSize TypeSize = QFontMetrics(painter.font()).size(Qt::TextSingleLine, Type);
 			//painter.drawText((128 - TypeSize.width()) / 2, 128, TypeSize.width(), TypeSize.height(), 0, Type);
 			painter.drawText(0, 128 - 8, 128, TypeSize.height(), Qt::AlignHCenter, Type);
@@ -7183,7 +7054,7 @@ void CSandMan::OnAbout()
 				painter.setFont(font);
 				painter.setPen(Qt::black);
 
-				QString Level = CSettingsWindow::GetCertLevel();
+				QString Level = CSupportCert::GetCertLevel();
 				painter.drawText(0, 128 + 8, 120, TypeSize.height(), Qt::AlignRight, Level);
 			}
 		}
@@ -7219,174 +7090,3 @@ QT_TRANSLATE_NOOP("CSandBox", "Finishing Snapshot Merge..."),
 #ifdef _WIN32
 #include "SbieFindWnd.cpp"
 #endif
-
-std::wstring g_SlotName;
-#ifdef _WIN32
-HANDLE g_MailThread = NULL;
-wchar_t g_MyName[MAX_COMPUTERNAME_LENGTH + 1];
-#endif
-bool g_MailRun = false;
-quint64 g_LastSlotScan = 0;
-std::map<std::wstring, quint64> g_CertUsers;
-std::mutex g_CertUsersLock;
-int g_CertAmount = 0;
-
-// The seats of a certificate (AMOUNT): the instances on the network that use
-// the same one are counted through a mailslot. Windows only, and by decision,
-// not for want of a port (2026-12-07): on Linux a certificate's seats are not
-// counted. On Windows it is best effort too, mailslots being deprecated.
-// CountSeats() is 0 there and g_CertAmount stays 0, so nothing ever exceeds.
-void SlotSend(const std::wstring& message)
-{
-#ifdef _WIN32 // Windows only, see above SlotSend
-	std::wstring strSlotName = L"\\\\*\\mailslot\\" + g_SlotName;
-    HANDLE hSlot = CreateFileW(strSlotName.c_str(),
-        GENERIC_WRITE,
-        FILE_SHARE_READ,
-        (LPSECURITY_ATTRIBUTES) NULL,
-        OPEN_EXISTING,
-        FILE_ATTRIBUTE_NORMAL,
-        (HANDLE) NULL);
-    if (hSlot == INVALID_HANDLE_VALUE)
-    {
-		//GetLastError();
-		return;
-    }
-
-    DWORD cbWritten;
-	WriteFile(hSlot, message.c_str(), (DWORD)(message.size() + 1) * sizeof(wchar_t), &cbWritten, NULL);
-
-	CloseHandle(hSlot);
-#endif
-}
-
-void CleanUpSeats()
-{
-#ifdef _WIN32 // Windows only, see above SlotSend
-	std::lock_guard<std::mutex> lock(g_CertUsersLock);
-
-	for (auto I = g_CertUsers.begin(); I != g_CertUsers.end();) {
-		if (I->second + 10 * 1000 < g_LastSlotScan)
-			I = g_CertUsers.erase(I);
-		else
-			++I;
-	}
-#endif
-}
-
-void ScanForSeats()
-{
-#ifdef _WIN32 // Windows only, see above SlotSend
-	if (g_LastSlotScan + 5 * 1000 < GetTickCount64())
-		SlotSend(L"?");
-#endif
-}
-
-int CountSeats()
-{
-#ifdef _WIN32 // Windows only, see above SlotSend
-	std::lock_guard<std::mutex> lock(g_CertUsersLock);
-	return g_CertUsers.size();
-#else
-	return {};
-#endif
-}
-
-#ifdef _WIN32 // Windows only, see above SlotSend
-DWORD WINAPI MailThreadFunc(LPVOID lpParam)
-{
-	std::wstring strSlotName = L"\\\\.\\mailslot\\" + g_SlotName;
-	HANDLE hSlot = CreateMailslotW(strSlotName.c_str(),
-        0,                             // no maximum message size
-        MAILSLOT_WAIT_FOREVER,         // no time-out for operations
-        (LPSECURITY_ATTRIBUTES) NULL); // default security
-    if (hSlot == INVALID_HANDLE_VALUE)  {
-        //GetLastError()
-        return FALSE;
-    }
-
-	ScanForSeats();
-
-	int EvalCounter = 0;
-
-	while (g_MailRun)
-	{
-		DWORD cbMessage;
-		DWORD dwMessageCount;
-		if(!GetMailslotInfo(hSlot, // mailslot handle
-			(LPDWORD)NULL,         // no maximum message size
-			&cbMessage,            // size of next message
-			&dwMessageCount,       // number of messages
-			(LPDWORD)NULL))        // no read time-out
-		{
-			//GetLastError();
-			continue;
-		}
-
-		if (cbMessage == MAILSLOT_NO_MESSAGE)
-		{
-			if (EvalCounter && --EvalCounter == 0) {
-				if (CountSeats() > g_CertAmount) {
-					QTimer::singleShot(0, theGUI, []() {
-						if(!CSupportDialog::ShowDialog())
-							CSandMan::RequestQuit();
-					});
-				}
-			}
-
-			//printf("Waiting for a message...\n");
-			Sleep(100);
-			continue;
-		}
-
-		DWORD cbRead;
-		wchar_t* lpszBuffer = (wchar_t*)GlobalAlloc(GPTR, (cbMessage + 1) * sizeof(wchar_t));
-		if (ReadFile(hSlot, lpszBuffer, cbMessage, &cbRead, NULL))
-		{
-			lpszBuffer[cbRead/sizeof(wchar_t)] = L'\0';
-			if (_wcsicmp(lpszBuffer, L"?") == 0)
-			{
-				if (g_LastSlotScan + 10 * 1000 < GetTickCount64()) {
-					CleanUpSeats();
-					g_LastSlotScan = GetTickCount64();
-					if(g_CertAmount)
-						EvalCounter = 30; // 3 sec
-				}
-
-				SlotSend(g_MyName);
-			}
-			else
-			{
-				std::lock_guard<std::mutex> lock(g_CertUsersLock);
-				g_CertUsers[lpszBuffer] = GetTickCount64();
-			}
-		}
-		GlobalFree((HGLOBAL)lpszBuffer);
-	}
-
-	return TRUE;
-}
-#endif
-
-void InitCertSlot()
-{
-#ifdef _WIN32 // Windows only, see above SlotSend
-	DWORD dwSize = ARRSIZE(g_MyName);
-	GetComputerNameW(g_MyName, &dwSize);
-
-	if (g_MailRun) {
-		g_MailRun = false;
-		if (WaitForSingleObject(g_MailThread, 10 * 1000) != WAIT_OBJECT_0)
-			TerminateThread(g_MailThread, -2);
-		g_MailThread = NULL;
-	}
-
-	auto CertData = GetArguments(g_Certificate, L'\n', L':');
-	QString UpdateKey = CertData.value("UPDATEKEY");
-	g_SlotName = L"sbie-plus_" + UpdateKey.toStdWString();
-	g_CertAmount = CertData.value("AMOUNT").toInt();
-
-	g_MailRun = true;
-	g_MailThread = CreateThread(NULL, 0, MailThreadFunc, NULL, 0, NULL);
-#endif
-}

@@ -94,6 +94,7 @@ public:
 	static bool			DocumentationName(const QUrl& url, QString& name);
 	static QUrl			OnlineDocumentationUrl(const QString& path, const QString& fragment, const QString& setting = QString());
 	void				OpenOnlineDocumentation(const QString& path, const QString& fragment, const QString& setting = QString());
+	void				ShowDocumentationInfo(QWidget* pParent, bool bOfferOnline);
 	void				OpenSettingDocumentation(const QString& name, char context, bool activate = true);
 	enum DocumentationSource { CombinedSource, DocumentationOnly, MetadataOnly };
 	DocumentationSource GetDocumentationSource() const;
@@ -202,8 +203,6 @@ public:
 	
 	static QString		MkGoUrl(const QString& Target);
 
-	bool				SetCertificate(const QByteArray& Certificate);
-	bool				CheckCertificate(QWidget* pWidget, int iType = 0);
 
 	bool				IsAlwaysOnTop() const;
 
@@ -212,7 +211,7 @@ public:
 	void				UpdateTitleTheme(const HWND& hwnd);
 #endif
 
-	SB_STATUS			ReloadCert(QWidget* pWidget = NULL);
+	quint32				ReloadCert(QWidget* pWidget = NULL);	// 0 if valid (CSupportCert::ReloadCert)
 
 	void				SaveMessageLog(QIODevice* pFile);
 
@@ -236,7 +235,7 @@ signals:
 	void				Closed();
 
 protected:
-	friend class COnlineUpdater;
+	friend class CSbieUpdater;
 	SB_RESULT(void*)	ConnectSbie();
 	SB_STATUS			ConnectSbieImpl();
 	SB_STATUS			DisconnectSbie();
@@ -698,7 +697,7 @@ public:
 	void				LoadLanguage(const QString& Lang, const QString& Module, int Index);
 	QTranslator			m_Translator[2];
 
-	class COnlineUpdater*m_pUpdater;
+	class CSbieUpdater*	m_pUpdater;
 
 	QString				m_Language;
 	quint32				m_LanguageId;

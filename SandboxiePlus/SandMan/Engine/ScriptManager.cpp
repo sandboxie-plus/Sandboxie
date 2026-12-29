@@ -3,7 +3,7 @@
 #include "../MiscHelpers/Common/Common.h"
 #include "../MiscHelpers/Common/OtherFunctions.h"
 #include "../SandMan.h"
-#include "../OnlineUpdater.h"
+#include "../SbieSupport.h"
 #include <QJsonDocument>
 #include <QJsonObject>
 #include "SysObject.h"

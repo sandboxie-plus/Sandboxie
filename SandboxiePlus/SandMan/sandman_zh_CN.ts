@@ -83,29 +83,29 @@
         <translation>未找到加载项！</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="245"/>
+        <location filename="AddonManager.cpp" line="244"/>
         <source>Add-on Not Found</source>
         <translation>未找到加载项</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="246"/>
+        <location filename="AddonManager.cpp" line="245"/>
         <source>Add-on is not available for this platform</source>
         <oldsource>Addon is not available for this paltform</oldsource>
         <translation>加载项在当前平台不适用</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="247"/>
+        <location filename="AddonManager.cpp" line="246"/>
         <source>Missing installation instructions</source>
         <oldsource>Missing instalation instructions</oldsource>
         <translation>缺失安装指引</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="248"/>
+        <location filename="AddonManager.cpp" line="247"/>
         <source>Executing add-on setup failed</source>
         <translation>加载项安装失败</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="249"/>
+        <location filename="AddonManager.cpp" line="248"/>
         <source>Failed to delete a file during add-on removal</source>
         <translation>移除加载项时删除文件失败</translation>
     </message>
@@ -135,53 +135,53 @@
 <context>
     <name>CAdvancedPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1097"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1213"/>
         <source>Advanced Sandbox options</source>
         <translation>高级沙盒选项</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1098"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1214"/>
         <source>On this page advanced sandbox options can be configured.</source>
         <translation>本页面用于配置沙盒的高级选项。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1103"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1219"/>
         <source>Advanced Options</source>
         <translation>高级选项</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1110"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1226"/>
         <source>Prevent sandboxed programs on the host from loading sandboxed DLLs</source>
         <oldsource>Prevent sandboxed programs installed on the host from loading DLLs from the sandbox</oldsource>
         <translation>阻止宿主上的沙盒化程序加载沙盒化动态链接库(.dll)文件</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1111"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1227"/>
         <source>This feature may reduce compatibility as it also prevents box located processes from writing to host located ones and even starting them.</source>
         <translation>该功能可能会降低兼容性，因为它会阻止沙盒内的进程向主机进程写入数据，甚至禁止启动它们。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1117"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1234"/>
         <source>Prevent sandboxed windows from being captured</source>
         <translation>禁止截取沙盒窗口图像</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1235"/>
         <source>This feature can cause a decline in the user experience because it also prevents normal screenshots.</source>
         <translation>此功能可能降低用户体验，因为它也会阻止正常的屏幕截图。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1123"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1241"/>
         <source>Shared Template</source>
         <translation>共享模板</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1124"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1242"/>
         <source>Shared template mode</source>
         <translation>共享模板模式</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1125"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
         <source>This setting adds a local template or its settings to the sandbox configuration so that the settings in that template are shared between sandboxes.
 However, if &apos;use as a template&apos; option is selected as the sharing mode, some settings may not be reflected in the user interface.
 To change the template&apos;s settings, simply locate the &apos;%1&apos; template in the App Templates list under Sandbox Options, then double-click on it to edit it.
@@ -192,52 +192,52 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 要为沙盒禁用此模板，只需在模板列表中取消选中它即可。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1131"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1249"/>
         <source>This option does not add any settings to the box configuration and does not remove the default box settings based on the removal settings within the template.</source>
         <translation>此选项不会向沙盒添加任何新设置，也不会根据模板中的移除设置删除沙盒的默认设置。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1132"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1250"/>
         <source>This option adds the shared template to the box configuration as a local template and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>此选项将共享模板作为本地模板添加到沙盒配置中，还可以根据模板中的移除设置删除沙盒的默认设置。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1133"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1251"/>
         <source>This option adds the settings from the shared template to the box configuration and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>此选项将共享模板中的设置添加到沙盒配置中，还可以根据模板中的移除设置删除沙盒的默认配置。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1134"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
         <source>This option does not add any settings to the box configuration, but may remove the default box settings based on the removal settings within the template.</source>
         <translation>此选项不会向沙盒配置添加任何新设置，但可能会根据模板中的移除设置删除沙盒的默认配置。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1142"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1260"/>
         <source>Remove defaults if set</source>
         <translation>如果设置了默认值，则删除</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1149"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1270"/>
         <source>Shared template selection</source>
         <translation>共享模板选择</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1171"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1292"/>
         <source>This option specifies the template to be used in shared template mode. (%1)</source>
         <translation>此选项指定在共享模板模式下使用的模板。 (%1)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1254"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1138"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1256"/>
         <source>Use as a template</source>
         <translation>作为模板使用</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1140"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1258"/>
         <source>Append to the configuration</source>
         <translation>追加到配置中</translation>
     </message>
@@ -245,23 +245,23 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBeginPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="261"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
         <source>Troubleshooting Wizard</source>
         <translation>故障排除向导</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="277"/>
         <source>Welcome to the Troubleshooting Wizard for Sandboxie-Plus. This interactive assistant is designed to help you in resolving sandboxing issues.</source>
         <translation>欢迎使用 Sandboxie-Plus 故障排除向导。此交互式助手旨在帮助您解决沙盒问题。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="312"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="320"/>
         <source>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerful. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retrieve the latest troubleshooting instructions.</source>
         <oldsource>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerfull. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retriev the latest troubleshooting instructions.</oldsource>
         <translation>通过一张有效的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt; 向导程序会更加强大。 它将能访问 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;在线解决方案数据库&lt;/a&gt; 来获取最新的故障排除指导。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="354"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="362"/>
         <source>Another issue</source>
         <translation>另一个问题</translation>
     </message>
@@ -269,39 +269,39 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBoxAssistant</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="34"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="36"/>
         <source>Troubleshooting Wizard</source>
         <translation>故障排除向导</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="40"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="42"/>
         <source>Toggle Debugger</source>
         <translation>切换调试器</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="134"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="142"/>
         <source>To debug troubleshooting scripts you need the V4 Script Debugger add-on, do you want to download and install it?</source>
         <translation>若进行调试，则需要 V4 Script Debugger 加载项的调试脚本，是否要下载并安装它？</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="138"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="146"/>
         <source>Debugger Enabled</source>
         <translation>调试器已启用</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="193"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="201"/>
         <source>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debugger could not be opened.</source>
         <oldsource>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debuger could not be opened.</oldsource>
         <translation>无法实例化 V4ScriptDebuggerBackend ，可能是缺少 V4ScriptDebugger.dll 及其依赖项，脚本调试器无法打开。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="243"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="251"/>
         <source>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an inconsistent state.</source>
         <oldsource>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an incosistent state.</oldsource>
         <translation>正在进行故障排除程序，若现在取消，它将中止。这可能会使沙盒继续处于不符合您预期的状态。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="244"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="252"/>
         <source>Don&apos;t ask in future</source>
         <translation>不再询问</translation>
     </message>
@@ -715,71 +715,71 @@ Try submitting without the log attached.</source>
 <context>
     <name>CBoxTypePage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="389"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="473"/>
         <source>Create new Sandbox</source>
         <translation>创建新沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="401"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="485"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. </source>
         <translation>沙盒将您的主机系统与沙盒内运行的进程隔离开来，防止它们对计算机中的其他程序和数据进行永久更改。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="404"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="488"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. The level of isolation impacts your security as well as the compatibility with applications, hence there will be a different level of isolation depending on the selected Box Type. Sandboxie can also protect your personal data from being accessed by processes running under its supervision.</source>
         <translation>沙盒将您的主机系统与沙盒内运行的进程隔离开来，防止它们对计算机中的其他程序和数据进行永久更改。隔离级别同时影响安全性与应用程序兼容性，所选的沙盒类型不同，隔离级别也不同。此外，Sandboxie 还可防止在其监管下运行的进程访问您的个人数据。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="440"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="527"/>
         <source>Alias:</source>
         <translation>别名：</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="426"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="513"/>
         <source>Enter box name:</source>
         <translation>输入沙盒名称：</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="413"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="500"/>
         <source>A box is a Wine prefix: a Windows installation of its own for the programs you put into it. The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say.</source>
         <translation>每个沙盒都是一个独立的 Wine 前缀，即为其中运行的程序准备的专属 Windows 环境。开放沙盒仅提供这一独立环境；其他类型还会按名称所示，将程序与您的文件、网络或其他程序隔离开来。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="435"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="522"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Use a random GUID as sandbox name</source>
         <translation>使用随机 GUID 作为沙盒名称。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="436"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="523"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
         <translation>生成一个新的 GUID。非 GUID 名称可复制到别名字段。取消勾选可恢复之前的名称；别名编辑内容将保留。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="478"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="566"/>
         <source>Select box type:</source>
         <oldsource>Sellect box type:</oldsource>
         <translation>选择沙盒类型：</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="530"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="621"/>
         <source>Open Box (a Wine prefix, no isolation)</source>
         <translation>开放沙盒（仅 Wine 前缀，无隔离）</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="531"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="622"/>
         <source>A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. 
 This is what other prefix managers make. It needs no certificate.</source>
         <translation>纯粹的 Wine 前缀，不带额外隔离。其中的程序可以通过 Z: 盘及链接到前缀中的文件夹访问您有权限访问的所有文件。
 这与其他前缀管理器创建的环境相同，无需赞助者证书。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="535"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="626"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;数据保护&lt;/a&gt;&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;安全强化&lt;/a&gt;的沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="536"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="627"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes. 
 It strictly limits access to user data, allowing processes within this box to only access C:\Windows and C:\Program Files directories. 
 The entire user profile remains hidden, ensuring maximum security.</source>
@@ -791,22 +791,22 @@ The entire user profile remains hidden, ensuring maximum security.</oldsource>
 整个用户配置文件保持隐藏，确保最大程度的安全性。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="539"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="630"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox</source>
         <translation>具有&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;安全强化&lt;/a&gt;的沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="540"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="631"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes.</source>
         <translation>该种沙盒提供了最高级别的保护，能显著减少暴露于沙盒内进程的攻击面。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="541"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="632"/>
         <source>Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>具有&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;数据保护&lt;/a&gt;的沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="542"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="633"/>
         <source>In this box type, sandboxed processes are prevented from accessing any personal user files or data. The focus is on protecting user data, and as such, 
 only C:\Windows and C:\Program Files directories are accessible to processes running within this sandbox. This ensures that personal files remain secure.</source>
         <oldsource>In this box type, sandboxed processes are prevented from accessing any personal user files or data. The focus is on protecting user data, and as such,
@@ -815,12 +815,12 @@ only C:\Windows and C:\Program Files directories are accessible to processes run
 仅 C:\Windows 与 C:\Program Files 被允许访问，以此保护个人文件安全。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="544"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="635"/>
         <source>Standard Sandbox</source>
         <translation>标准沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="545"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="636"/>
         <source>This box type offers the default behavior of Sandboxie classic. It provides users with a familiar and reliable sandboxing scheme. 
 Applications can be run within this sandbox, ensuring they operate within a controlled and isolated space.</source>
         <oldsource>This box type offers the default behavior of Sandboxie classic. It provides users with a familiar and reliable sandboxing scheme.
@@ -829,13 +829,13 @@ Applications can be run within this sandbox, ensuring they operate within a cont
 应用程序可在该种沙盒中运行，确保它们的操作受控且隔离。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="547"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="638"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>具有&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;数据保护&lt;/a&gt;的&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;应用程序隔离&lt;/a&gt;沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="548"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="551"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="639"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="642"/>
         <source>This box type prioritizes compatibility while still providing a good level of isolation. It is designed for running trusted applications within separate compartments. 
 While the level of isolation is reduced compared to other box types, it offers improved compatibility with a wide range of applications, ensuring smooth operation within the sandboxed environment.</source>
         <oldsource>This box type prioritizes compatibility while still providing a good level of isolation. It is designed for running trusted applications within separate compartments.
@@ -844,17 +844,17 @@ While the level of isolation is reduced compared to other box types, it offers i
 尽管它的隔离水平比其他类型稍弱，但它对应用程序的兼容性更好，确保它们更平稳地运行。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="550"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="641"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box</source>
         <translation>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;应用程序隔离&lt;/a&gt;沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="559"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="650"/>
         <source>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Encrypt&lt;/a&gt; Box content and set &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Confidential&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;加密&lt;/a&gt; 沙盒内容并启用 &lt;a href=&quot;sbie://docs/black-box&quot;&gt;保密功能&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="560"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="651"/>
         <source>In this box type the sandbox uses an encrypted disk image as its root folder. This provides an additional layer of privacy and security. 
 Access to the virtual disk when mounted is restricted to programs running within the sandbox. Sandboxie prevents other processes on the host system from accessing the sandboxed processes. 
 This ensures the utmost level of privacy and data protection within the confidential sandbox environment.</source>
@@ -866,73 +866,73 @@ This ensures the utmost level of privacy and data protection within the confiden
 这可确保此沙盒环境中最高级别的隐私与数据保护水平。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="586"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="677"/>
         <source>Hardened Sandbox with Data Protection</source>
         <translation>数据保护安全加固沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="587"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="678"/>
         <source>Security Hardened Sandbox</source>
         <translation>安全加固沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="588"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="679"/>
         <source>Sandbox with Data Protection</source>
         <translation>数据保护沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="589"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
         <source>Standard Isolation Sandbox (Default)</source>
         <translation>标准隔离沙盒（默认）</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="591"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="682"/>
         <source>Application Compartment with Data Protection</source>
         <translation>应用程序隔离沙盒（数据保护）</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="592"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="683"/>
         <source>Application Compartment Box</source>
         <translation>应用程序隔离沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="593"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="684"/>
         <source>Confidential Encrypted Box</source>
         <translation>机密加密沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Generate a new GUID</source>
         <translation>生成一个新的 GUID。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="776"/>
         <source>Replace alias?</source>
         <translation>替换别名？</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="681"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
         <translation>别名字段不为空。是否将其替换为当前沙盒名称？</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="753"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="849"/>
         <source>To use encrypted boxes you need to install the ImDisk driver, do you want to download and install it?</source>
         <oldsource>To use ancrypted boxes you need to install the ImDisk driver, do you want to download and install it?</oldsource>
         <translation>要使用加密沙盒，需安装 ImDisk 驱动，是否现在下载安装？</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="611"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="706"/>
         <source>Remove after use</source>
         <translation>使用后删除</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="612"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="707"/>
         <source>After the last process in the box terminates, all data in the box will be deleted and the box itself will be removed.</source>
         <translation>在沙盒中所有进程结束后，沙盒中所有数据及其本身将会被删除。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="617"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="713"/>
         <source>Configure advanced options</source>
         <translation>高级选项</translation>
     </message>
@@ -940,62 +940,62 @@ This ensures the utmost level of privacy and data protection within the confiden
 <context>
     <name>CBrowserOptionsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="849"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="914"/>
         <source>Create Web Browser Template</source>
         <translation>创建网络浏览器模板</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="850"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="915"/>
         <source>Configure web browser template options.</source>
         <translation>配置网络浏览器模板选项。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="860"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="925"/>
         <source>Force the Web Browser to run in this sandbox</source>
         <translation>强制网络浏览器在此沙盒中运行</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="864"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="929"/>
         <source>Allow direct access to the entire Web Browser profile folder</source>
         <translation>允许直接访问整个网络浏览器的配置目录</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="868"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="933"/>
         <source>Allow direct access to Web Browser&apos;s phishing database</source>
         <translation>允许直接访问网络浏览器的反钓鱼数据库</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="872"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="937"/>
         <source>Allow direct access to Web Browser&apos;s session management</source>
         <translation>允许直接访问网络浏览器的会话管理</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="876"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
         <source>Allow direct access to Web Browser&apos;s sync data</source>
         <translation>允许直接访问网络浏览器的同步数据</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="945"/>
         <source>Allow direct access to Web Browser&apos;s preferences</source>
         <translation>允许直接访问网络浏览器的偏好设定</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="884"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="949"/>
         <source>Allow direct access to Web Browser&apos;s passwords</source>
         <translation>允许直接访问网络浏览器存储的密码</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="888"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="953"/>
         <source>Allow direct access to Web Browser&apos;s cookies</source>
         <translation>允许直接访问网络浏览器存储的 Cookies</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="892"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="957"/>
         <source>Allow direct access to Web Browser&apos;s bookmarks</source>
         <translation>允许直接访问网络浏览器收藏的书签</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="896"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="961"/>
         <source>Allow direct access to Web Browser&apos;s bookmark and history database</source>
         <translation>允许直接访问网络浏览器收藏的书签和历史浏览数据</translation>
     </message>
@@ -1003,48 +1003,48 @@ This ensures the utmost level of privacy and data protection within the confiden
 <context>
     <name>CBrowserPathsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="585"/>
         <source>Create Web Browser Template</source>
         <translation>创建网络浏览器模板</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="523"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="586"/>
         <source>Configure your Web Browser&apos;s profile directories.</source>
         <oldsource>Configure your Web Browsers profile directories.</oldsource>
         <translation>配置网络浏览器的用户资料配置文件目录。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="531"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="594"/>
         <source>User profile(s) directory:</source>
         <translation>用户资料目录：</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="533"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="596"/>
         <source>Show also imperfect matches</source>
         <translation>显示不完全匹配</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="539"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="602"/>
         <source>Browser Executable (*.exe)</source>
         <translation>浏览器可执行文件 (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="556"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="621"/>
         <source>Continue without browser profile</source>
         <translation>在没有浏览器配置文件的情况下继续后续步骤</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="717"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="782"/>
         <source>Configure your Gecko based Browsers profile directories.</source>
         <translation>配置基于 Gecko 内核的浏览器配置文件目录。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="721"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="786"/>
         <source>Configure your Chromium based Browsers profile directories.</source>
         <translation>配置基于 Chromium 内核的浏览器配置文件目录。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="801"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="866"/>
         <source>No suitable folders have been found.
 Note: you need to run the browser unsandboxed for them to get created.
 Please browse to the correct user profile directory.</source>
@@ -1056,22 +1056,22 @@ Please browse to the correct user profile directory.</oldsource>
 请浏览并选择正确的用户资料配置文件目录。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="806"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="871"/>
         <source>Please choose the correct user profile directory, if it is not listed you may need to browse to it.</source>
         <translation>请选择正确的用户资料配置文件目录 (如未列出，您可能需要手动浏览并选择)。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="812"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="877"/>
         <source>Please ensure the selected directory is correct, the wizard is not confident in all the presented options.</source>
         <translation>请确保所选的目录都是正确的，向导无法帮您核实所选选项是否配置正确。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="815"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
         <source>Please ensure the selected directory is correct.</source>
         <translation>请确保所选的目录正确。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="820"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="885"/>
         <source>This path does not look like a valid profile directory.</source>
         <translation>此路径不是有效的配置文件目录。</translation>
     </message>
@@ -1079,50 +1079,50 @@ Please browse to the correct user profile directory.</oldsource>
 <context>
     <name>CBrowserTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="390"/>
         <source>Create Web Browser Template</source>
         <translation>创建网络浏览器模板</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="331"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="391"/>
         <source>Select your Web Browsers main executable, this will allow Sandboxie to identify the browser.</source>
         <oldsource>Select your Web Browsers main executable, this will allow sandboxie to identify the browser.</oldsource>
         <translation>选择网络浏览器的主程序，以便使 Sandboxie 尝试识别浏览器类别。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="341"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="401"/>
         <source>Enter browser name:</source>
         <translation>输入浏览器名称：</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="352"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="413"/>
         <source>Main executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</source>
         <oldsource>Mein executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</oldsource>
         <translation>主程序 (例如 firefox.exe, chrome.exe, msedge.exe, 等……)：</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="356"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="417"/>
         <source>Browser executable (*.exe)</source>
         <oldsource>Browser Executable (*.exe)</oldsource>
         <translation>浏览器可执行文件 (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="456"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="519"/>
         <source>The browser appears to be Gecko based, like Mozilla Firefox and its derivatives.</source>
         <translation>该浏览器似乎是基于 Gecko 内核的，例如 Mozilla Firefox 及其衍生发行版。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="459"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
         <source>The browser appears to be Chromium based, like Microsoft Edge or Google Chrome and its derivatives.</source>
         <translation>该浏览器似乎是基于 Chromium 内核的，例如 Microsoft Edge 或 Google Chrome 及其衍生发行版。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="462"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="525"/>
         <source>Browser could not be recognized, template cannot be created.</source>
         <translation>无法识别浏览器类型，模板无法被创建。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="509"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="572"/>
         <source>This browser name is already in use, please choose an other one.</source>
         <oldsource>This browser name is already in use, please chooe an other one.</oldsource>
         <translation>该浏览器名称已被使用，请选择其他名称。</translation>
@@ -1131,61 +1131,61 @@ Please browse to the correct user profile directory.</oldsource>
 <context>
     <name>CCertificatePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="352"/>
+        <location filename="Wizards/SetupWizard.cpp" line="400"/>
         <source>Install your &lt;b&gt;Sandboxie-Plus&lt;/b&gt; support certificate</source>
         <translation>安装您的 &lt;b&gt;Sandboxie-Plus&lt;/b&gt; 支持证书</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="353"/>
+        <location filename="Wizards/SetupWizard.cpp" line="401"/>
         <source>If you have a supporter certificate, please fill it into the field below.</source>
         <translation>如果您有赞助者证书，请将它填入以下字段。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="380"/>
+        <location filename="Wizards/SetupWizard.cpp" line="429"/>
         <source>Retrieve certificate using Serial Number:</source>
         <translation>使用序列号检索许可证：</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="386"/>
+        <location filename="Wizards/SetupWizard.cpp" line="436"/>
         <source>Start evaluation without a certificate for a limited period of time.</source>
         <translation>在没有赞助者证书的情况下开始进行有限时间的试用。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="395"/>
+        <location filename="Wizards/SetupWizard.cpp" line="446"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Get a free evaluation certificate&lt;/font&gt;&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;获取一个免费试用许可证&lt;/font&gt;&lt;/a&gt;体验高级功能 %1 天。&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="396"/>
+        <location filename="Wizards/SetupWizard.cpp" line="447"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <oldsource>You can request a free %1-day evaluation certificate up to %2 times for any one Hardware ID</oldsource>
         <translation>对于每一个硬件ID，您最多可以请求%2次免费的%1天评估许可证。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="421"/>
+        <location filename="Wizards/SetupWizard.cpp" line="472"/>
         <source>To use &lt;b&gt;Sandboxie-Plus&lt;/b&gt; in a business setting, an appropriate &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt; for business use is required. If you do not yet have the required certificate(s), you can get those from the &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com web shop&lt;/a&gt;.</source>
         <translation>要在商业环境中使用 &lt;b&gt;Sandboxie-Plus&lt;/b&gt;，需要适用于商业用途的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;支持证书&lt;/a&gt;。如果您还没有所需的证书，可以从 &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com 在线商店&lt;/a&gt;获取。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="435"/>
+        <location filename="Wizards/SetupWizard.cpp" line="486"/>
         <source>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; provides additional features and box types exclusively to &lt;u&gt;project supporters&lt;/u&gt;. Boxes like the Privacy Enhanced boxes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;protect user data from illicit access&lt;/font&gt;&lt;/b&gt; by the sandboxed programs. If you are not yet a supporter, then please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to ensure further development of Sandboxie and to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; 为&lt;u&gt;项目赞助者&lt;/u&gt;提供额外的沙盒类型和其它高级功能。例如“隐私增强”类型的沙盒可以对来自沙盒化程序非法访问用户数据的行为&lt;b&gt;&lt;font color=&apos;red&apos;&gt;提供额外的用户数据保护&lt;/font&gt;&lt;/b&gt;。如果您还不是赞助者，请考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;捐赠支持此项目&lt;/a&gt;来帮助 Sandboxie 的开发工作，并以此获取&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="472"/>
+        <location filename="Wizards/SetupWizard.cpp" line="523"/>
         <source>Failed to retrieve the certificate.</source>
         <oldsource>Failed to retrive the certificate.</oldsource>
         <translation>检索许可证失败。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="473"/>
+        <location filename="Wizards/SetupWizard.cpp" line="524"/>
         <source>
 Error: %1</source>
         <translation>
 错误：%1</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="493"/>
+        <location filename="Wizards/SetupWizard.cpp" line="542"/>
         <source>Retrieving certificate...</source>
         <oldsource>Retreiving certificate...</oldsource>
         <translation>正在检索许可证……</translation>
@@ -1194,17 +1194,15 @@ Error: %1</source>
 <context>
     <name>CCheckableComboBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableComboBox.cpp" line="12"/>
         <source>Select Items...</source>
-        <translation>选择条目…</translation>
+        <translation type="vanished">选择条目…</translation>
     </message>
 </context>
 <context>
     <name>CCheckableMessageBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableMessageBox.cpp" line="52"/>
         <source>Do not ask again</source>
-        <translation>不再询问</translation>
+        <translation type="vanished">不再询问</translation>
     </message>
 </context>
 <context>
@@ -1218,35 +1216,29 @@ Error: %1</source>
 <context>
     <name>CCodeEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1422"/>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>Find</source>
-        <translation>查找</translation>
+        <translation type="vanished">查找</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1427"/>
         <source>FindNext</source>
-        <translation>查找下一个</translation>
+        <translation type="vanished">查找下一个</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1437"/>
         <source>GoTo</source>
-        <translation>跳转</translation>
+        <translation type="vanished">跳转</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1855"/>
         <source>Did you mean: %1? (Press Ctrl+R to replace)</source>
-        <translation>您是否想要：%1？（按 Ctrl+R进行替换）</translation>
+        <translation type="vanished">您是否想要：%1？（按 Ctrl+R进行替换）</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>F3: Find Next
 + Shift: Backward
 + Ctrl: Case Sensitively
 + Alt: Whole Words
 
 Find String:</source>
-        <translation>F3: 查找下一个
+        <translation type="vanished">F3: 查找下一个
 + Shift: 反向
 + Ctrl: 区分大小写
 + Alt: 完全匹配
@@ -1254,9 +1246,8 @@ Find String:</source>
 查找字符串:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
         <source>Go to Line:</source>
-        <translation>跳转到行:</translation>
+        <translation type="vanished">跳转到行:</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
@@ -1267,12 +1258,12 @@ Find String:</source>
 <context>
     <name>CCompletePage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1009"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1059"/>
         <source>Troubleshooting Completed</source>
         <translation>故障排除已完成</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1019"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1069"/>
         <source>Thank you for using the Troubleshooting Wizard for Sandboxie-Plus. We apologize for any inconvenience you experienced during the process. If you have any additional questions or need further assistance, please don&apos;t hesitate to reach out. We&apos;re here to help. Thank you for your understanding and cooperation. 
 
 You can click Finish to close this wizard.</source>
@@ -1345,6 +1336,1002 @@ You can click Finish to close this wizard.</oldsource>
         <location filename="Windows/CompressDialog.cpp" line="45"/>
         <source>The copies of Wine&apos;s DLLs and programs in the prefix carry Wine&apos;s mark; the programs installed in it and their files are kept. The archive is smaller, and the box gets the files of the Wine it runs with after the import.</source>
         <translation>前缀中的 Wine DLL 和自带程序副本带有 Wine 标记；在其中安装的应用程序及其数据会被保留。这样可以减小压缩包体积，且导入后沙盒会使用当前运行所用 Wine 的对应文件。</translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationSearch</name>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="319"/>
+        <source>Search language: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="321"/>
+        <source>Disk cache disabled. Indexing in memory only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="325"/>
+        <source>Documentation packages changed during indexing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="353"/>
+        <source>Loaded from disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="360"/>
+        <location filename="Helpers/DocumentationSearch.cpp" line="368"/>
+        <source>Cannot open package: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="412"/>
+        <source>Cannot read page: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="429"/>
+        <source>Index size limit reached at: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="455"/>
+        <source>Not saved. First extraction failure: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="463"/>
+        <source>Cannot serialize the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="465"/>
+        <source>Cache size limit exceeded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="467"/>
+        <source>Cannot create the cache directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="469"/>
+        <source>Cannot write cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="471"/>
+        <source>Cache write interrupted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="473"/>
+        <source>Cannot commit cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="475"/>
+        <source>Saved to disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationWindow</name>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="132"/>
+        <source>Footnotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="211"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="278"/>
+        <source>Box Preset Comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="285"/>
+        <source>Virtualization Scheme V1 and V2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="955"/>
+        <source>Image Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="961"/>
+        <source>Zoom Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="962"/>
+        <source>Zoom In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="963"/>
+        <source>Actual Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="964"/>
+        <source>Fit to Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="965"/>
+        <source>Resize Window to Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1115"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1139"/>
+        <source>Copy code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1118"/>
+        <source>Copy this code block to the clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1364"/>
+        <source>[Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1365"/>
+        <source>[%1: Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1409"/>
+        <source>1 missing image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1410"/>
+        <source>%1 missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1541"/>
+        <source>Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1681"/>
+        <source>Automatic (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1682"/>
+        <source>English</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1688"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1322"/>
+        <source>%1 (unavailable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1714"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Sandboxie-Plus Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1717"/>
+        <source>Navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1732"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2338"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1735"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2339"/>
+        <source>Forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1752"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2132"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2494"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3721"/>
+        <source>Home</source>
+        <translation type="unfinished">家庭</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1754"/>
+        <source>SBIE Messages</source>
+        <translation type="unfinished">SBIE 消息</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1756"/>
+        <source>The SBIE message index is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1760"/>
+        <source>Search documentation (Ctrl+K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1763"/>
+        <source>Recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1764"/>
+        <source>Recent searches (Down Arrow)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1766"/>
+        <source>Search by page title, path, heading, setting, description or syntax. Once indexed, page content is also searched and all words must match.
+
+Whole word or phrase: &quot;Port&quot; or &quot;Block Port&quot;
+Include the quotation marks: &quot;&quot;Program Files&quot;&quot;
+Exclude a word or phrase: Internet -Firewall or Internet -&quot;Block Port&quot;
+Literal command-line switch: &quot;-autorun&quot;
+
+Enter a message code such as SBIE1321 to open its offline page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1774"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1800"/>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1775"/>
+        <source>Search scope and index management</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1801"/>
+        <source>Titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1802"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1803"/>
+        <source>Content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1809"/>
+        <source>Rebuild search index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1810"/>
+        <source>Clear disk cache...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Index disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Indexing...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Index unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Indexed pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache off: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1835"/>
+        <source>Clear search cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1836"/>
+        <source>Remove cached documentation indexes for all languages? The current in-memory index will remain available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1847"/>
+        <source>Could not remove %1 cache files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1848"/>
+        <source>Documentation disk cache cleared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1868"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1885"/>
+        <source>Clear recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1905"/>
+        <source>Documentation source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Combined</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1939"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1943"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4510"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4515"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4557"/>
+        <source>Documentation language. Automatic follows the SandMan interface language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1948"/>
+        <source>English fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1949"/>
+        <source>This page has no usable translation in the requested language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1967"/>
+        <source>Contents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1968"/>
+        <source>Jump to a heading on the current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1973"/>
+        <source>Show Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1978"/>
+        <source>Show Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1987"/>
+        <source>Collapse All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1988"/>
+        <source>Expand All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1995"/>
+        <source>Top of Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2014"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3694"/>
+        <source>No headings on this page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2017"/>
+        <source>Bookmarks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2022"/>
+        <source>Bookmarks and recently visited pages. Ctrl+D toggles the current bookmark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2027"/>
+        <source>Recently Visited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2028"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Remove Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2033"/>
+        <source>Follow Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2035"/>
+        <source>Preview settings, wizard guides and documentation links offline after a short pause. Press F1 for help.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2043"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3427"/>
+        <source>Open Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2044"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3435"/>
+        <source>Copy Online Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2060"/>
+        <source>Missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2061"/>
+        <source>Some images are unavailable offline. Click to open this article online.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2079"/>
+        <source>Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2091"/>
+        <source>Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2138"/>
+        <source>New tab (Ctrl+T). You can also double-click empty space on the tab bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2139"/>
+        <source>New tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2159"/>
+        <source>Ctrl+1 to Ctrl+8: select tab. Ctrl+9: last tab. Ctrl+W: close tab or return to Home on the last tab. Ctrl+Shift+T: reopen closed tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2243"/>
+        <source>Zoom (%1%):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2248"/>
+        <source>Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2254"/>
+        <source>In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2260"/>
+        <source>Reset</source>
+        <translation type="unfinished">重置</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2277"/>
+        <source>Find in page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2281"/>
+        <source>Find in current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2282"/>
+        <source>Enter or F3: next match. Shift+Enter or Shift+F3: previous match. Esc: close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2295"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2296"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2297"/>
+        <source>Close</source>
+        <translation type="unfinished">关闭</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2312"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2345"/>
+        <source>Find in Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2318"/>
+        <source>Customize Navigation Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2319"/>
+        <source>Customize View Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2342"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2343"/>
+        <source>Documentation Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2347"/>
+        <source>Documentation Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2350"/>
+        <source>Zoom Controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2356"/>
+        <source>Comfortable Reading Width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2358"/>
+        <source>Center the article and limit its width on wide windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2365"/>
+        <source>Remember Reading Positions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2367"/>
+        <source>Resume up to 50 recent pages. Turning this off clears saved page positions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2378"/>
+        <source>Restore Tabs on Startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2381"/>
+        <source>Remember open documentation pages, searches and reading positions between sessions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2387"/>
+        <source>Load Offline Images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2390"/>
+        <source>Display images included in the offline documentation pack.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2399"/>
+        <source>Show Missing Image Placeholders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2407"/>
+        <source>Restore Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2492"/>
+        <source>Search: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <source>Remove Current Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark This Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Move Bookmark to Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Bookmark in Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2564"/>
+        <source>Bookmark Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2565"/>
+        <source>Select or type a folder name. Leave blank for the top level:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2593"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3460"/>
+        <source>This page is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2607"/>
+        <source>Clear Recent Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2752"/>
+        <source>No matches on this page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3148"/>
+        <source>New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3156"/>
+        <source>Duplicate Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3170"/>
+        <source>Close Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3171"/>
+        <source>Close Other Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3178"/>
+        <source>Close Tabs to the Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3185"/>
+        <source>Reopen Closed Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3189"/>
+        <source>Recently Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3203"/>
+        <source>Clear Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <source>Open Current Page Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3340"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3432"/>
+        <source>Copy Online URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3343"/>
+        <source>Copy Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3346"/>
+        <source>Copy Link to Current Section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3361"/>
+        <source>Markdown link copied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3426"/>
+        <source>Open in New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3431"/>
+        <source>Open in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Expand section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Collapse section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3678"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Setting metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3907"/>
+        <source>Section: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3914"/>
+        <source>Setting: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4034"/>
+        <source>Offline documentation is unavailable. Place a valid docs.7z next to SandMan.exe or in the configuration directory, then reopen Offline Documentation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Search results for “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4090"/>
+        <source>Browse the index or press Ctrl+K to search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4092"/>
+        <source>The documentation package is unavailable. Showing setting metadata.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4094"/>
+        <source>Select Combined or Documentation only to search pages.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4097"/>
+        <source>Enable background indexing in Documentation settings to search page content.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4098"/>
+        <source>Content results will appear when indexing finishes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4099"/>
+        <source>The content index is unavailable. Check the documentation packages or rebuild the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4105"/>
+        <source>Matching pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie Plus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4155"/>
+        <source>%1 is not available offline. Showing the SBIE message index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4272"/>
+        <source>Setting metadata is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Matching settings: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4388"/>
+        <source>No metadata is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4425"/>
+        <source>Related documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4427"/>
+        <source>No documentation is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4516"/>
+        <source>Search index ready in memory. Disk cache disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4536"/>
+        <source>Indexing documentation...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4540"/>
+        <source>Indexing documentation: %1 / %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4556"/>
+        <source>The search index is out of date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4562"/>
+        <source>Documentation indexing stopped. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4570"/>
+        <source>Search index ready in memory. Cache not saved. Hover over the language selector for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4571"/>
+        <source>Search index ready: %1 pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4716"/>
+        <source>Press F1 on the control for all related topics.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4763"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4764"/>
+        <source>Tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4765"/>
+        <source>Important</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4766"/>
+        <source>Warning</source>
+        <translation type="unfinished">警告</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4767"/>
+        <source>Caution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4768"/>
+        <source>Danger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4959"/>
+        <source>Open in web browser: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4969"/>
+        <source>Go to footnote %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4971"/>
+        <source>Return to reference %1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1461,53 +2448,73 @@ You can click Finish to close this wizard.</oldsource>
         <translation>显示 INI 的行号</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="61"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="52"/>
+        <source>Hide INI Tooltips While Following Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>On (default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="64"/>
         <source>Editor Settings</source>
         <translation>编辑器设置</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="81"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="84"/>
         <source>Reset All to Defaults</source>
         <translation>全部重置为默认值</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="82"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="85"/>
         <source>Reset all settings to their default values and remove custom config entries.</source>
         <translation>全部重置为默认值并移除自定义配置项。</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Setting</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>State</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Unchecked</source>
         <translation>未选中</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Partial</source>
         <translation>部分选中</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Checked</source>
         <translation>已选中</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="215"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="222"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="216"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="200"/>
+        <source>Hide INI hover tooltips when Follow Documentation is enabled and the documentation window is visible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="223"/>
         <source>Reset this setting to default value</source>
         <translation>重置设置为默认值</translation>
     </message>
@@ -1515,9 +2522,8 @@ You can click Finish to close this wizard.</oldsource>
 <context>
     <name>CExitDialog</name>
     <message>
-        <location filename="../MiscHelpers/Common/ExitDialog.h" line="55"/>
         <source>Yes (%1)</source>
-        <translation>是（%1）</translation>
+        <translation type="vanished">是（%1）</translation>
     </message>
 </context>
 <context>
@@ -1541,7 +2547,7 @@ You can click Finish to close this wizard.</oldsource>
 <context>
     <name>CFileBrowserWindow</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1598"/>
+        <location filename="Views/FileView.cpp" line="1610"/>
         <source>%1 - Files</source>
         <translation>%1 - 文件</translation>
     </message>
@@ -1549,27 +2555,27 @@ You can click Finish to close this wizard.</oldsource>
 <context>
     <name>CFileFilterProxyModel</name>
     <message>
-        <location filename="Views/FileView.cpp" line="224"/>
+        <location filename="Views/FileView.cpp" line="225"/>
         <source>%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.</source>
         <translation>%1 已被此沙盒中的程序删除。沙盒中原先保留的内容只是被隐藏而非彻底清除：选择“还原”可将其恢复。</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="228"/>
+        <location filename="Views/FileView.cpp" line="229"/>
         <source>Deleted in this box</source>
         <translation>已在此沙盒中删除</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="231"/>
+        <location filename="Views/FileView.cpp" line="232"/>
         <source>%1 was deleted and made again by a program of this box: what it held before is hidden.</source>
         <translation>%1 已被此沙盒中的程序删除并重新创建：原先包含的内容现处于隐藏状态。</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="233"/>
+        <location filename="Views/FileView.cpp" line="234"/>
         <source>Folder (replaces the one before)</source>
         <translation>文件夹（已替换原有文件夹）</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="240"/>
+        <location filename="Views/FileView.cpp" line="241"/>
         <source>Link</source>
         <translation>链接</translation>
     </message>
@@ -1577,49 +2583,49 @@ You can click Finish to close this wizard.</oldsource>
 <context>
     <name>CFileView</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1019"/>
-        <location filename="Views/FileView.cpp" line="1432"/>
+        <location filename="Views/FileView.cpp" line="1027"/>
+        <location filename="Views/FileView.cpp" line="1440"/>
         <source>Create Shortcut</source>
         <translation>创建快捷方式</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1042"/>
-        <location filename="Views/FileView.cpp" line="1429"/>
+        <location filename="Views/FileView.cpp" line="1050"/>
+        <location filename="Views/FileView.cpp" line="1437"/>
         <source>Pin to Box Run Menu</source>
         <translation>固定到在沙盒中运行菜单</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1049"/>
-        <location filename="Views/FileView.cpp" line="1417"/>
+        <location filename="Views/FileView.cpp" line="1057"/>
+        <location filename="Views/FileView.cpp" line="1425"/>
         <source>Recover to Any Folder</source>
         <translation>恢复到任意文件夹</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1051"/>
-        <location filename="Views/FileView.cpp" line="1416"/>
+        <location filename="Views/FileView.cpp" line="1059"/>
+        <location filename="Views/FileView.cpp" line="1424"/>
         <source>Recover to Same Folder</source>
         <translation>恢复到对应的目录</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1055"/>
-        <location filename="Views/FileView.cpp" line="1422"/>
+        <location filename="Views/FileView.cpp" line="1063"/>
+        <location filename="Views/FileView.cpp" line="1430"/>
         <source>Run Recovery Checks</source>
         <translation>运行恢复检查</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1187"/>
-        <location filename="Views/FileView.cpp" line="1462"/>
+        <location filename="Views/FileView.cpp" line="1195"/>
+        <location filename="Views/FileView.cpp" line="1470"/>
         <source>Select Directory</source>
         <translation>选择目录</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1275"/>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1283"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>Delete Failed</source>
         <translation>删除失败</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1276"/>
+        <location filename="Views/FileView.cpp" line="1284"/>
         <source>The selected files could not be deleted.
 
 Error: 0x%1</source>
@@ -1628,38 +2634,38 @@ Error: 0x%1</source>
 错误：0x%1</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1305"/>
+        <location filename="Views/FileView.cpp" line="1313"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>为沙盒 %1 创建快捷方式</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore (Take the Deletion Back)</source>
         <translation>还原（撤销删除）</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore %1 Items (Take the Deletions Back)</source>
         <translation>还原 %1 个项目（撤销删除）</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1364"/>
+        <location filename="Views/FileView.cpp" line="1372"/>
         <source>Deleted before the snapshot was taken: a snapshot is not changed</source>
         <translation>在创建快照前已被删除：快照内容不会被修改</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1366"/>
-        <location filename="Views/FileView.cpp" line="1435"/>
+        <location filename="Views/FileView.cpp" line="1374"/>
+        <location filename="Views/FileView.cpp" line="1443"/>
         <source>Copy Path</source>
         <translation>复制路径</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1373"/>
+        <location filename="Views/FileView.cpp" line="1381"/>
         <source>A deletion cannot be taken back while programs of the box run. End them first.</source>
         <translation>沙盒中有程序正在运行时无法撤销删除。请先结束这些程序。</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1383"/>
+        <location filename="Views/FileView.cpp" line="1391"/>
         <source>These could not be restored:
 
 %1</source>
@@ -1668,42 +2674,42 @@ Error: 0x%1</source>
 %1</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1412"/>
+        <location filename="Views/FileView.cpp" line="1420"/>
         <source>Run in Box</source>
         <translation>在沙盒中运行</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1413"/>
+        <location filename="Views/FileView.cpp" line="1421"/>
         <source>Open with the System&apos;s Program</source>
         <translation>使用系统默认程序打开</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1414"/>
+        <location filename="Views/FileView.cpp" line="1422"/>
         <source>Show in File Manager</source>
         <translation>在文件管理器中显示</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1436"/>
+        <location filename="Views/FileView.cpp" line="1444"/>
         <source>Move to Trash</source>
         <translation>移至回收站</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1518"/>
+        <location filename="Views/FileView.cpp" line="1526"/>
         <source>Files of a box cannot be deleted from here while its programs run. End them first.</source>
         <translation>沙盒中有程序正在运行时无法从此处删除文件。请先结束这些程序。</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1522"/>
+        <location filename="Views/FileView.cpp" line="1530"/>
         <source>Move &quot;%1&quot; to the trash?</source>
         <translation>确定要将“%1”移至回收站吗？</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1523"/>
+        <location filename="Views/FileView.cpp" line="1531"/>
         <source>Move the %1 selected items to the trash?</source>
         <translation>确定要将所选的 %1 个项目移至回收站吗？</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>The selected files could not be deleted.
 
 %1</source>
@@ -1715,13 +2721,13 @@ Error: 0x%1</source>
 <context>
     <name>CFilesPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="771"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="867"/>
         <source>Sandbox location and behavior</source>
         <oldsource>Sandbox location and behavioure</oldsource>
         <translation>沙盒位置与行为</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="772"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="868"/>
         <source>On this page the sandbox location and its behavior can be customized.
 You can use %USER% to save each users sandbox to an own folder.</source>
         <oldsource>On this page the sandbox location and its behaviorue can be customized.
@@ -1730,81 +2736,81 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 可以使用 %USER% 来将用户拥有的沙盒存储到自身的用户目录下。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="873"/>
         <source>Sandboxed Files</source>
         <translation>沙盒存储路径</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="800"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="899"/>
         <source>Select Directory</source>
         <translation>选择目录</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="808"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
         <source>Virtualization scheme</source>
         <translation>虚拟化方案</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="812"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
         <source>Version 1</source>
         <translation>版本 1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="813"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="912"/>
         <source>Version 2</source>
         <translation>版本 2</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="819"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="919"/>
         <source>Separate user folders</source>
         <translation>为每个用户创建单独的文件夹</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="824"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="925"/>
         <source>Use volume serial numbers for drives</source>
         <translation>使用驱动器的卷序列号</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="829"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="931"/>
         <source>Auto delete content when last process terminates</source>
         <translation>当所有进程结束后删除所有内容</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="836"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="939"/>
         <source>Enable Immediate Recovery of files from recovery locations</source>
         <translation>启用立即恢复功能</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="845"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="949"/>
         <source>Where the box&apos;s Wine prefix is kept, and whether what its programs write is deleted when they end.</source>
         <translation>设置沙盒 Wine 前缀的存放位置，以及程序退出后是否删除写入的内容。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="903"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1007"/>
         <source>A sandbox cannot be located at the root of a partition, please select a folder.</source>
         <translation>无法在分区的根目录下创建沙盒，请选择其他文件夹。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1011"/>
         <source>A sandbox cannot be located on a network share, please select a local folder.</source>
         <translation>无法在网络共享上创建沙盒，请选择本地文件夹。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="889"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1015"/>
         <source>The selected box location is not a valid path.</source>
         <oldsource>The sellected box location is not a valid path.</oldsource>
         <translation>所选的沙盒存储路径无效。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="894"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="916"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="998"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1020"/>
         <source>The selected box location exists and is not empty, it is recommended to pick a new or empty folder. Are you sure you want to use an existing folder?</source>
         <oldsource>The sellected box location exists and is not empty, it is recomended to pick a new or empty folder. Are you sure you want to use an existing folder?</oldsource>
         <translation>所选的沙盒存储路径不是空的，推荐选择空文件夹或新建文件夹。确定要使用当前选择的文件夹吗？</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="921"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1025"/>
         <source>The selected box location is not placed on a currently available drive.</source>
         <oldsource>The selected box location not placed on a currently available drive.</oldsource>
         <translation>所选的沙盒存储路径的所在驱动器当前不可用。</translation>
@@ -1813,30 +2819,27 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CFinder</name>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="52"/>
         <source>Clear search</source>
-        <translation>清除搜索内容</translation>
+        <translation type="vanished">清除搜索内容</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="127"/>
         <source>Expand all</source>
-        <translation>展开所有</translation>
+        <translation type="vanished">展开所有</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="133"/>
         <source>Collapse all</source>
-        <translation>折叠所有</translation>
+        <translation type="vanished">折叠所有</translation>
     </message>
 </context>
 <context>
     <name>CFinishPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="880"/>
+        <location filename="Wizards/SetupWizard.cpp" line="945"/>
         <source>Complete your configuration</source>
         <translation>完成您的配置</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="890"/>
+        <location filename="Wizards/SetupWizard.cpp" line="955"/>
         <source>Almost complete, click Finish to apply all selected options and conclude the wizard.</source>
         <translation>设置完成，请点击 &quot;完成&quot;，应用所有选定的选项，并结束此向导。</translation>
     </message>
@@ -1844,24 +2847,24 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CFinishTemplatePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1025"/>
         <source>Create Web Browser Template</source>
         <translation>创建网络浏览器模板</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="952"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1036"/>
         <source>Almost complete, click Finish to create a new  Web Browser Template and conclude the wizard.</source>
         <translation>设置完成，请点击“完成”按钮，以创建一个新的网络浏览器模板，并结束此向导。</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="970"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1054"/>
         <source>Browser name: %1
 </source>
         <translation>浏览器名称：%1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="974"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1058"/>
         <source>Browser Type: Gecko (Mozilla Firefox)
 </source>
         <oldsource>Browser Type: Gecko (Mozilla firefox)
@@ -1870,28 +2873,28 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="975"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1059"/>
         <source>Browser Type: Chromium (Google Chrome)
 </source>
         <translation>浏览器类型：Chromium (Google Chrome)
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="977"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1061"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="978"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1062"/>
         <source>Browser executable path: %1
 </source>
         <translation>浏览器可执行文件路径：%1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="988"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1072"/>
         <source>Browser profile path: %1
 </source>
         <translation>浏览器个人资料路径：%1
@@ -1901,9 +2904,9 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CGetFileJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="266"/>
-        <location filename="OnlineUpdater.cpp" line="285"/>
-        <location filename="OnlineUpdater.cpp" line="320"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="306"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="325"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="359"/>
         <source>Failed to download file from: %1</source>
         <translation>未能从 %1 下载文件</translation>
     </message>
@@ -1911,7 +2914,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CGetUpdatesJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="178"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="250"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -1919,17 +2922,17 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CGroupPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="367"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="375"/>
         <source>Select issue from group</source>
         <translation>从组中选择问题</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="376"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="384"/>
         <source>Please specify the exact issue:</source>
         <translation>请描述您遇到的具体问题：</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="429"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="437"/>
         <source>Another issue</source>
         <translation>另一个问题</translation>
     </message>
@@ -1937,183 +2940,162 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CHttpServer</name>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="25"/>
         <source>empty endpoint name</source>
-        <translation>端点名称为空</translation>
+        <translation type="vanished">端点名称为空</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="37"/>
         <source>&apos;%1&apos; looks like a bracketed IPv6 endpoint but is not one</source>
-        <translation>&apos;%1&apos; 看起来像带方括号的 IPv6 端点，但并不是</translation>
+        <translation type="vanished">&apos;%1&apos; 看起来像带方括号的 IPv6 端点，但并不是</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="66"/>
         <source>&apos;%1&apos; is not a valid port</source>
-        <translation>&apos;%1&apos; 不是有效的端口</translation>
+        <translation type="vanished">&apos;%1&apos; 不是有效的端口</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="73"/>
         <source>&apos;%1&apos; is not a valid IP address</source>
-        <translation>&apos;%1&apos; 不是有效的 IP 地址</translation>
+        <translation type="vanished">&apos;%1&apos; 不是有效的 IP 地址</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="92"/>
         <source>empty local socket name</source>
-        <translation>本地套接字名称为空</translation>
+        <translation type="vanished">本地套接字名称为空</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="100"/>
         <source>local socket name is too long (%1 characters, 247 max)</source>
-        <translation>本地套接字名称过长（%1 个字符，最多 247 个）</translation>
+        <translation type="vanished">本地套接字名称过长（%1 个字符，最多 247 个）</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="105"/>
         <source>local socket name must not contain a path separator</source>
-        <translation>本地套接字名称不得包含路径分隔符</translation>
+        <translation type="vanished">本地套接字名称不得包含路径分隔符</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="110"/>
         <source>&apos;%1&apos; is not a usable local socket name</source>
-        <translation>&apos;%1&apos; 不是可用的本地套接字名称</translation>
+        <translation type="vanished">&apos;%1&apos; 不是可用的本地套接字名称</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="117"/>
         <source>local socket name must not contain control characters</source>
-        <translation>本地套接字名称不得包含控制字符</translation>
+        <translation type="vanished">本地套接字名称不得包含控制字符</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="135"/>
         <source>Failed to listen on %1</source>
-        <translation>无法监听 %1</translation>
+        <translation type="vanished">无法监听 %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="143"/>
         <source>Invalid local socket name &apos;%1&apos;: %2</source>
-        <translation>无效的本地套接字名称 &apos;%1&apos;：%2</translation>
+        <translation type="vanished">无效的本地套接字名称 &apos;%1&apos;：%2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="150"/>
         <source>Invalid endpoint &apos;%1&apos;: %2</source>
-        <translation>无效的端点 &apos;%1&apos;：%2</translation>
+        <translation type="vanished">无效的端点 &apos;%1&apos;：%2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="213"/>
         <source>Failed to listen on local socket %1: %2</source>
-        <translation>无法监听本地套接字 %1：%2</translation>
+        <translation type="vanished">无法监听本地套接字 %1：%2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="342"/>
         <source>received new request, before the previous response was completely sent</source>
-        <translation>在上一个响应发送完毕前收到新请求</translation>
+        <translation type="vanished">在上一个响应发送完毕前收到新请求</translation>
     </message>
 </context>
 <context>
     <name>CHttpSocket</name>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="78"/>
         <source>received invalid HTTP request</source>
-        <translation>收到无效的 HTTP 请求</translation>
+        <translation type="vanished">收到无效的 HTTP 请求</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="99"/>
         <source>received unsupported HTTP request %1 from %2</source>
-        <translation>从 %2 收到不支持的 HTTP 请求 %1</translation>
+        <translation type="vanished">从 %2 收到不支持的 HTTP 请求 %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="127"/>
         <source>received invalid POST request %1</source>
-        <translation>收到无效的 POST 请求 %1</translation>
+        <translation type="vanished">收到无效的 POST 请求 %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="146"/>
         <source>received POST/PUT request without Content-Length !!!</source>
-        <translation>收到不含 Content-Length 的 POST/PUT 请求！</translation>
+        <translation type="vanished">收到不含 Content-Length 的 POST/PUT 请求！</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="176"/>
         <source>received GET request with attached data ?!</source>
-        <translation>收到附带数据的 GET 请求？</translation>
+        <translation type="vanished">收到附带数据的 GET 请求？</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="292"/>
         <source>received a POST payload before any part header</source>
-        <translation>在任何分段标头之前收到 POST 负载</translation>
+        <translation type="vanished">在任何分段标头之前收到 POST 负载</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="429"/>
         <source>Error While Sending response</source>
-        <translation>发送响应时出错</translation>
+        <translation type="vanished">发送响应时出错</translation>
     </message>
 </context>
 <context>
     <name>CIniHighlighter</name>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1123"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1103"/>
         <source>Validate (Failed)</source>
         <translation>校验配置 （失败）</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1496"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1485"/>
         <source>Added in version</source>
         <translation>引入于版本</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1497"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2842"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1486"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2758"/>
         <source>Removed in version</source>
         <translation>移除于版本</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1498"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1487"/>
         <source>Re-added in version</source>
         <translation>重新引入于版本</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1499"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2841"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1488"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2757"/>
         <source>Renamed in version</source>
         <translation>更名于版本</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1500"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2843"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1489"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2759"/>
         <source>Superseded by</source>
         <translation>新键名</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2654"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2567"/>
         <source>Line %1: Semicolons (;) are not supported as comment markers. Use # instead.</source>
         <translation>第 %1 行：不支持用分号（;）作为注释标记。请改用 #。</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2883"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2799"/>
         <source>Attention</source>
         <translation>注意</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2132"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2039"/>
         <source>Category</source>
         <translation>类别</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2133"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2040"/>
         <source>Context</source>
         <translation>上下文</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2134"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2041"/>
         <source>Requirements</source>
         <translation>请求</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2344"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2868"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2251"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2784"/>
         <source>Syntax</source>
         <translation>语法</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2345"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2863"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2252"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2779"/>
         <source>Description</source>
         <translation>说明</translation>
     </message>
@@ -2121,52 +3103,52 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CIntroPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="188"/>
+        <location filename="Wizards/SetupWizard.cpp" line="234"/>
         <source>Introduction</source>
         <translation>摘要</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="200"/>
+        <location filename="Wizards/SetupWizard.cpp" line="246"/>
         <source>Welcome to &lt;b&gt;Wineboxie&lt;/b&gt;, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace.</source>
         <translation>欢迎使用 &lt;b&gt;Wineboxie&lt;/b&gt; —— 一款 Wine 前缀管理工具。每个 Windows 程序都会获得专属沙盒：即一套独立配置的前缀环境，可单独设置、创建快照、迁移至其他计算机或彻底清除不留痕迹。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="205"/>
+        <location filename="Wizards/SetupWizard.cpp" line="251"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. A plain prefix - an &lt;b&gt;open box&lt;/b&gt; - only keeps programs apart from each other.</source>
         <translation>&lt;b&gt;注意：&lt;/b&gt;Wine 本身并不保护您的文件。在 Wine 中运行的程序可以读取、修改和删除您能访问的一切内容，并自由访问网络。普通前缀（即&lt;b&gt;开放沙盒&lt;/b&gt;）仅将不同程序彼此分开。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="210"/>
+        <location filename="Wizards/SetupWizard.cpp" line="256"/>
         <source>For programs you trust less, Wineboxie offers &lt;b&gt;box types with isolation&lt;/b&gt;: no changes to your files, an empty home folder, no network or only what firewall rules allow.</source>
         <translation>对于不太信任的程序，Wineboxie 提供&lt;b&gt;带隔离的沙盒类型&lt;/b&gt;：阻止修改宿主机文件、提供空的主目录、禁止联网或仅放行防火墙规则允许的连接。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="215"/>
+        <location filename="Wizards/SetupWizard.cpp" line="261"/>
         <source>You can start this wizard again from Winebox → Maintenance.</source>
         <translation>您随时可以通过 Winebox → 维护 重新启动此向导。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="220"/>
+        <location filename="Wizards/SetupWizard.cpp" line="266"/>
         <source>Welcome to the Setup Wizard. This wizard will help you to configure your copy of &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. You can start this wizard at any time from the Sandbox-&gt;Maintenance menu if you do not wish to complete it now.</source>
         <translation>欢迎来到设置向导，本向导将帮助配置您的 &lt;b&gt;Sandboxie-Plus&lt;/b&gt; 副本。如果您不希望现在就完成向导设置，您可以从 “沙盒 -&gt; 维护”菜单中随时重新启动此向导。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="229"/>
+        <location filename="Wizards/SetupWizard.cpp" line="275"/>
         <source>Select how you would like to use Sandboxie-Plus</source>
         <translation>请选择您使用 Sandboxie-Plus 的用途</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="232"/>
+        <location filename="Wizards/SetupWizard.cpp" line="278"/>
         <source>&amp;Personally, for private non-commercial use</source>
         <translation>个人(&amp;P)，用于私人或非商业用途</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="237"/>
+        <location filename="Wizards/SetupWizard.cpp" line="284"/>
         <source>&amp;Commercially, for business or enterprise use</source>
         <translation>商业(&amp;C)，用于企业或商业用途</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="242"/>
+        <location filename="Wizards/SetupWizard.cpp" line="290"/>
         <source>Note: this option is persistent</source>
         <translation>注意：此选项无法在后续使用中重新修改</translation>
     </message>
@@ -2174,93 +3156,93 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CIsolationPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="937"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1041"/>
         <source>Sandbox Isolation options</source>
         <translation>沙盒隔离选项</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="938"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1042"/>
         <source>On this page sandbox isolation options can be configured.</source>
         <translation>在这个页面上可以配置沙盒隔离选项。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="943"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1047"/>
         <source>Network Access</source>
         <translation>网络访问权限</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="952"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1056"/>
         <source>Allow network/internet access</source>
         <translation>允许网络访问</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1058"/>
         <source>Block network/internet access</source>
         <translation>阻止网络/互联网访问</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="956"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1060"/>
         <source>Block network/internet by denying access to Network devices</source>
         <translation>通过阻止访问网络设备禁用网络权限</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="958"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1062"/>
         <source>Block network/internet using Windows Filtering Platform</source>
         <translation>通过 Windows 筛选平台 (WFP) 禁用网络权限</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="965"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1075"/>
         <source>Allow access to network files and folders</source>
         <translation>允许访问网络文件与文件夹</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="966"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1076"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1107"/>
         <source>This option is not recommended for Hardened boxes</source>
         <translation>不推荐在安全加固沙盒中启用该选项</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="971"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1082"/>
         <source>Prompt user whether to allow an exemption from the blockade</source>
         <translation>提示用户是否允许豁免封锁</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="977"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1089"/>
         <source>Admin Options</source>
         <translation>管理员选项</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="981"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1093"/>
         <source>Drop rights from Administrators and Power Users groups</source>
         <translation>撤销管理员及 Power Users 用户组权限</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="987"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1100"/>
         <source>Make applications think they are running elevated</source>
         <translation>让应用认为它们正以管理员权限运行</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="992"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1106"/>
         <source>Allow MSIServer to run with a sandboxed system token</source>
         <translation>允许 MSIServer 使用沙盒化的系统令牌运行</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="999"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1114"/>
         <source>Box Options</source>
         <translation>沙盒选项</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1003"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>使用 Sandboxie 限权用户替代匿名令牌</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1004"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1119"/>
         <source>Using a custom Sandboxie Token allows to isolate individual sandboxes from each other better, and it shows in the user column of task managers the name of the box a process belongs to. Some 3rd party security solutions may however have problems with custom tokens.</source>
         <translation>使用一个自定义的 Sandboxie 令牌来允许更好地互相隔离特定沙盒，并且它在任务管理器某一进程所属的用户列中显示沙盒名称。但一些第三方安全方案可能与自定义令牌产生问题。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1014"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1130"/>
         <source>Rules for single addresses, ports and host names are in the box&apos;s options, under Network Options, once it is created.</source>
         <translation>沙盒创建完成后，可在其沙盒选项的“网络选项”下为特定地址、端口和主机名配置规则。</translation>
     </message>
@@ -2268,58 +3250,51 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CItemChooser</name>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="7"/>
         <source>Item Chooser</source>
-        <translation>条目选择器</translation>
+        <translation type="vanished">条目选择器</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="12"/>
         <source>Select items that will be used.</source>
-        <translation>将使用所选的条目。</translation>
+        <translation type="vanished">将使用所选的条目。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="29"/>
         <source>Add &gt;</source>
-        <translation>添加&gt;</translation>
+        <translation type="vanished">添加&gt;</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="33"/>
         <source>&lt; Remove</source>
-        <translation>&lt;移除</translation>
+        <translation type="vanished">&lt;移除</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="47"/>
         <source>Move Up</source>
-        <translation>上移</translation>
+        <translation type="vanished">上移</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="51"/>
         <source>Move Down</source>
-        <translation>下移</translation>
+        <translation type="vanished">下移</translation>
     </message>
 </context>
 <context>
     <name>CKbpsEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.h" line="49"/>
         <source>Unlimited</source>
-        <translation>无限制</translation>
+        <translation type="vanished">无限制</translation>
     </message>
 </context>
 <context>
     <name>CListPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="490"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="498"/>
         <source>Select issue from full list</source>
         <translation>从完整列表中选择问题</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="504"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="512"/>
         <source>Search filter</source>
         <translation>搜索筛选器</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="562"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="570"/>
         <source>None of the above</source>
         <translation>以上均无</translation>
     </message>
@@ -2669,158 +3644,158 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
 <context>
     <name>CMcpServer</name>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="94"/>
+        <location filename="Mcp/McpServer.cpp" line="93"/>
         <source>released a session whose client exited, discarding its test copies</source>
         <translation>释放了一个客户端已退出的会话，并丢弃其测试副本</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="98"/>
+        <location filename="Mcp/McpServer.cpp" line="97"/>
         <source>the agent</source>
         <translation>智能体</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="100"/>
+        <location filename="Mcp/McpServer.cpp" line="99"/>
         <source>disconnected</source>
         <translation>已断开连接</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="103"/>
+        <location filename="Mcp/McpServer.cpp" line="102"/>
         <source>%1 exited; its test copies were discarded</source>
         <translation>%1 已退出；其测试副本已丢弃</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="104"/>
+        <location filename="Mcp/McpServer.cpp" line="103"/>
         <source>%1 exited</source>
         <translation>%1 已退出</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="142"/>
+        <location filename="Mcp/McpServer.cpp" line="141"/>
         <source>refusing to listen on &apos;%1&apos;: %2</source>
         <translation>拒绝监听 &apos;%1&apos;：%2</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="153"/>
+        <location filename="Mcp/McpServer.cpp" line="152"/>
         <source>MCP server could not listen on &apos;%1&apos;</source>
         <translation>MCP 服务器无法监听 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="163"/>
+        <location filename="Mcp/McpServer.cpp" line="161"/>
         <source>documentation pack mounted: %1 pages from %2</source>
         <translation>已挂载文档包：来自 %2 的 %1 个页面</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="166"/>
+        <location filename="Mcp/McpServer.cpp" line="164"/>
         <source>no documentation pack found - docs lookups will be unavailable</source>
         <translation>未找到文档包——文档查询将不可用</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="180"/>
+        <location filename="Mcp/McpServer.cpp" line="177"/>
         <source>knowledge base: %1 entries from %2</source>
         <translation>知识库：来自 %2 的 %1 个条目</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="183"/>
+        <location filename="Mcp/McpServer.cpp" line="180"/>
         <source>no troubleshooting knowledge base found</source>
         <translation>未找到故障排除知识库</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="192"/>
+        <location filename="Mcp/McpServer.cpp" line="189"/>
         <source>audit log: %1</source>
         <translation>审计日志：%1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="203"/>
+        <location filename="Mcp/McpServer.cpp" line="200"/>
         <source>MCP server listening on &apos;%1%2&apos;</source>
         <translation>MCP 服务器正在监听 &apos;%1%2&apos;</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="272"/>
+        <location filename="Mcp/McpServer.cpp" line="265"/>
         <source>the connecting process could not be identified</source>
         <translation>无法识别连接进程</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="289"/>
+        <location filename="Mcp/McpServer.cpp" line="282"/>
         <source>process %1 runs isolated from this system, as the programs of a box do</source>
         <translation>进程 %1 在与此系统隔离的环境中运行，与沙盒内程序相同</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="301"/>
+        <location filename="Mcp/McpServer.cpp" line="294"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
         <translation>进程 %1 已在沙盒中，位于沙盒 &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="285"/>
-        <location filename="Mcp/McpServer.cpp" line="306"/>
+        <location filename="Mcp/McpServer.cpp" line="278"/>
+        <location filename="Mcp/McpServer.cpp" line="299"/>
         <source>box membership of process %1 could not be established</source>
         <translation>无法确定进程 %1 所属的沙盒</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="315"/>
+        <location filename="Mcp/McpServer.cpp" line="308"/>
         <source>refused an MCP connection: %1</source>
         <translation>拒绝了一个 MCP 连接：%1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="317"/>
+        <location filename="Mcp/McpServer.cpp" line="310"/>
         <source>Refused: %1</source>
         <translation>Refused: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="325"/>
+        <location filename="Mcp/McpServer.cpp" line="318"/>
         <source>refused an MCP connection from origin &apos;%1&apos;</source>
         <translation>拒绝了来自源 &apos;%1&apos; 的 MCP 连接</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="326"/>
+        <location filename="Mcp/McpServer.cpp" line="319"/>
         <source>Origin not allowed</source>
         <translation>Origin not allowed</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="333"/>
+        <location filename="Mcp/McpServer.cpp" line="326"/>
         <source>The MCP endpoint accepts POST only</source>
         <translation>The MCP endpoint accepts POST only</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="362"/>
+        <location filename="Mcp/McpServer.cpp" line="355"/>
         <source>rejected an MCP message: %1</source>
         <translation>拒绝了一条 MCP 消息：%1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="432"/>
+        <location filename="Mcp/McpServer.cpp" line="425"/>
         <source>authorised without a code, because asking for one is turned off</source>
         <translation>未使用代码即已授权，因为已关闭要求输入代码</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="466"/>
+        <location filename="Mcp/McpServer.cpp" line="459"/>
         <source>asked for %1</source>
         <translation>请求了 %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="485"/>
+        <location filename="Mcp/McpServer.cpp" line="478"/>
         <source>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</source>
         <translation>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="487"/>
+        <location filename="Mcp/McpServer.cpp" line="480"/>
         <source>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</source>
         <translation>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="510"/>
+        <location filename="Mcp/McpServer.cpp" line="503"/>
         <source>Method not found: %1</source>
         <translation>Method not found: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="548"/>
+        <location filename="Mcp/McpServer.cpp" line="541"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="556"/>
+        <location filename="Mcp/McpServer.cpp" line="549"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="565"/>
+        <location filename="Mcp/McpServer.cpp" line="558"/>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
 You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
@@ -3005,67 +3980,67 @@ You do not send it - that is the user&apos;s, and you have no tool for it. When 
 Fill in what you ruled out, not only what you concluded. A cause is made identifiable by what it is not, and that is the field that turns one report into something that recognises the same fault on somebody else&apos;s machine.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="813"/>
+        <location filename="Mcp/McpServer.cpp" line="806"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
         <translation>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="832"/>
+        <location filename="Mcp/McpServer.cpp" line="825"/>
         <source>Unknown tool: %1</source>
         <translation>Unknown tool: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="842"/>
+        <location filename="Mcp/McpServer.cpp" line="835"/>
         <source>This connection is already authorised.</source>
         <translation>This connection is already authorised.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="850"/>
+        <location filename="Mcp/McpServer.cpp" line="843"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
         <translation>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="860"/>
+        <location filename="Mcp/McpServer.cpp" line="853"/>
         <source>an agent was authorised: %1 (process %2)</source>
         <translation>一个智能体已获授权：%1（进程 %2）</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="861"/>
+        <location filename="Mcp/McpServer.cpp" line="854"/>
         <source>unidentified client</source>
         <translation>未识别的客户端</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="868"/>
+        <location filename="Mcp/McpServer.cpp" line="861"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
         <translation>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="873"/>
+        <location filename="Mcp/McpServer.cpp" line="866"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
         <translation>No code has been requested. Call pair with no arguments first.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="877"/>
+        <location filename="Mcp/McpServer.cpp" line="870"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
         <translation>That code has expired. Call pair with no arguments to request a new one.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="881"/>
+        <location filename="Mcp/McpServer.cpp" line="874"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
         <translation>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="886"/>
+        <location filename="Mcp/McpServer.cpp" line="879"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
         <translation>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="931"/>
+        <location filename="Mcp/McpServer.cpp" line="924"/>
         <source>the user allowed: %1</source>
         <translation>用户已允许：%1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="932"/>
+        <location filename="Mcp/McpServer.cpp" line="925"/>
         <source>the user refused: %1 (%2)</source>
         <translation>用户已拒绝：%1（%2）</translation>
     </message>
@@ -3470,41 +4445,46 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
 <context>
     <name>CNewBoxWizard</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="47"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="30"/>
+        <source>Shared Templates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="56"/>
         <source>New Box Wizard</source>
         <translation>新建沙盒向导</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="90"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="174"/>
         <source>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently inaccessible. Corruption can occur as a result of a BSOD, a storage hardware failure, or a malicious application overwriting random files. This feature is provided under a strict &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</source>
         <oldsource>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently innaccessible. Corruption can occur as a result of a BSOD, a storage hadrware failure, or a maliciouse application overwriting random files. This feature is provided under a strickt &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</oldsource>
         <translation>该沙盒的内容将存储在加密容器文件中。请注意，容器头一旦损坏，其中的全部内容都将永久无法访问。蓝屏、存储硬件故障或恶意应用程序随机覆盖文件等情况都可能造成损坏。本功能严格遵循&lt;b&gt;“无备份，后果自负”&lt;/b&gt;原则；您必须对存入加密沙盒的数据负责。&lt;br /&gt;&lt;br /&gt;如果您同意对自己的数据承担全部责任，请按 [是]；否则请按 [否]。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="119"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="203"/>
         <source>The new box &apos;%1&apos; could not be found after creation.</source>
         <translation>创建后找不到新沙盒“%1”。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="220"/>
         <source>Add your settings after this line.</source>
         <translation>在此行之后添加您的设置。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="138"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="139"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="222"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="223"/>
         <source>Shared Template</source>
         <translation>共享模板</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="354"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="438"/>
         <source>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you experience any unexpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure group.</source>
         <oldsource>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you expirience any unecpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure groupe.</oldsource>
         <translation>新沙盒将按照新的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;虚拟化方案 2&lt;/a&gt;创建，如果您在使用该沙盒的时候遇到任何问题，请尝试切换至旧版本的虚拟化方案并反馈相应的问题，该选项可以在沙盒结构菜单中找到。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="96"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="357"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="180"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="441"/>
         <source>Don&apos;t show this message again.</source>
         <translation>不再显示此消息。</translation>
     </message>
@@ -3546,174 +4526,221 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
 <context>
     <name>COnlineUpdater</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="537"/>
         <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
-        <translation>您是否想检查 Sandboxie-Plus 的版本更新？</translation>
+        <translation type="vanished">您是否想检查 Sandboxie-Plus 的版本更新？</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="538"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
         <source>Don&apos;t show this message again.</source>
         <translation>不再显示此消息。</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="565"/>
         <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
-        <translation>为了确保与软件的最佳兼容性，Sandboxie需要更新其兼容性模板。您想继续吗？</translation>
+        <translation type="vanished">为了确保与软件的最佳兼容性，Sandboxie需要更新其兼容性模板。您想继续吗？</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="566"/>
         <source>Enable auto template updates</source>
-        <translation>启用自动模板更新</translation>
+        <translation type="vanished">启用自动模板更新</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="615"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
         <source>Checking for updates...</source>
         <translation>正在检查更新……</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="622"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
         <source>server not reachable</source>
         <translation>无法连接到服务器</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="623"/>
-        <location filename="OnlineUpdater.cpp" line="625"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="639"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>检查更新失败，错误：%1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="650"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
         <source>Update Check completed, no new updates</source>
         <translation>检查完成，暂无新的版本更新</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="795"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;是否下载此安装程序？&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="799"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;是否下载此更新包？&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="803"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;是否前往&lt;a href=&quot;%1&quot;&gt;下载页面&lt;/a&gt;？&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="812"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>不再显示此次更新。</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="944"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
         <source>Downloading updates...</source>
         <translation>正在下载更新……</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="970"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
         <source>invalid parameter</source>
         <translation>无效参数</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="971"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
         <source>failed to download updated information</source>
         <oldsource>failed to download update informations</oldsource>
         <translation>无法获取更新信息</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="972"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>failed to load updated json file</source>
         <oldsource>failed to load update json file</oldsource>
         <translation>加载更新 Json 文件失败</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="973"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download a particular file</source>
         <translation>未能下载特定文件</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="974"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to scan existing installation</source>
         <translation>未能扫描现有的安装</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="975"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>updated signature is invalid !!!</source>
         <oldsource>update signature is invalid !!!</oldsource>
         <translation>更新包签名无效 !!!</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="976"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>downloaded file is corrupted</source>
         <translation>下载的文件已损坏</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="977"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>internal error</source>
         <translation>内部错误</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="978"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>unknown error</source>
         <translation>未知错误</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1003"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>从服务器下载更新失败，错误 %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1027"/>
-        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Sandboxie-Plus 的更新已下载。&lt;/p&gt;&lt;p&gt;是否要安装更新？本操作需要终止所有沙盒中运行的程序。&lt;/p&gt;</translation>
+        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
+
+The new installer is here:
+%2
+
+Run it as root, for example:
+sudo sh &quot;%2&quot; -- --silent</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1144"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <source>Failed to start the installer: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <source>the setup ended unexpectedly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <source>administrator rights were not granted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <source>the installer&apos;s signature is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <source>the installer file could not be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <source>the installer failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <source>error %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <source>The update was not installed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <source>Installing the update...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p&gt;Sandboxie-Plus 的更新已下载。&lt;/p&gt;&lt;p&gt;是否要安装更新？本操作需要终止所有沙盒中运行的程序。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
         <source>Downloading installer...</source>
         <translation>正在下载安装程序……</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1191"/>
         <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;一个新的 Sandboxie-Plus 安装程序已被下载到以下位置：&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;是否安装？本操作需要终止沙盒中运行的所有程序。&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;一个新的 Sandboxie-Plus 安装程序已被下载到以下位置：&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;是否安装？本操作需要终止沙盒中运行的所有程序。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1253"/>
         <source>There is a new Templates.ini available, do you want to download it?</source>
-        <translation>有一个新的Templates.ini可用，您想下载吗？</translation>
+        <translation type="vanished">有一个新的Templates.ini可用，您想下载吗？</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1307"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;您是否要前往&lt;a href=&quot;%1&quot;&gt;信息页&lt;/a&gt;？&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1327"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>不再显示此公告。</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="781"/>
         <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Sandboxie-Plus 存在可用的新版本，&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;新版本: &lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;Sandboxie-Plus 存在可用的新版本，&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;新版本: &lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="505"/>
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
-        <translation>您的 Sandboxie-Plus 赞助者证书已过期。您的许可证在当前版本中将保持有效。但当您进行更新后，赞助者独占功能将被禁用。
+        <translation type="vanished">您的 Sandboxie-Plus 赞助者证书已过期。您的许可证在当前版本中将保持有效。但当您进行更新后，赞助者独占功能将被禁用。
 
 您确定要进行更新吗？</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="654"/>
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
-        <translation>当前没有可用的更新, Sandboxie-Plus 已是最新版本。
+        <translation type="vanished">当前没有可用的更新, Sandboxie-Plus 已是最新版本。
 
 注意: 更新检查通常落后于 GitHub 发布的版本，以确保只提供经过测试的更新。</translation>
     </message>
@@ -3721,22 +4748,22 @@ Note: The update check is often behind the latest GitHub release to ensure that 
 <context>
     <name>COptionsWindow</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="191"/>
+        <location filename="Windows/OptionsWindow.cpp" line="194"/>
         <source>Sandboxie Plus - &apos;%1&apos; Options</source>
         <translation>Sandboxie-Plus - &apos;%1&apos; 选项</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="96"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
         <source>Enable the use of win32 hooks for selected processes. Note: You need to enable win32k syscall hook support globally first.</source>
         <translation>对选定的进程启用 Win32 挂钩(注意：需要先启用全局范围的 Win32k 系统调用挂钩支持)。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="97"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
         <source>Enable crash dump creation in the sandbox folder</source>
         <translation>启用在沙盒目录下创建崩溃转储文件</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="98"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
         <source>Always use ElevateCreateProcess fix, as sometimes applied by the Program Compatibility Assistant.</source>
         <translation>始终应用 ElevateCreateProcess 修复，偶尔会被程序兼容性助手(PCA)调用。</translation>
     </message>
@@ -3750,171 +4777,171 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <translation></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="100"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="112"/>
         <source>Enable special inconsistent PreferExternalManifest behaviour, as needed for some Edge fixes</source>
         <oldsource>Enable special inconsistent PreferExternalManifest behavioure, as neede for some edge fixes</oldsource>
         <translation>启用不一致的特殊 PreferExternalManifest 行为支持，修复 Microsoft Edge 存在的某些问题可能需要打开此选项</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="101"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="113"/>
         <source>Set RpcMgmtSetComTimeout usage for specific processes</source>
         <translation>为特定进程设置 RpcMgmtSetComTimeout 选项</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="114"/>
         <source>Makes a write open call to a file that won&apos;t be copied fail instead of turning it read-only.</source>
         <translation>当对不可复制的文件执行写入模式打开操作时，系统将返回失败而非设置为只读状态。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="105"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="117"/>
         <source>Override &apos;Drop rights from Administrators and Power Users groups&apos; for specified processes. A process can only keep admin rights if the process starting it has them too, hence when a program is set to &apos;n&apos;, start.exe is set to &apos;n&apos; as well, as it starts programs launched from SandMan or the context menu.</source>
         <translation>针对指定进程覆盖“撤销管理员和 Power Users 用户组的权限”。仅当启动它的父进程也具有管理员权限时，子进程才能保留管理员权限；因此将某个程序设为 &apos;n&apos; 时，若 start.exe 尚未配置规则，也会一并设为 &apos;n&apos;（由 SandMan 或右键菜单启动的程序均经由 start.exe 拉起）。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="106"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="118"/>
         <source>Make specified processes think they have admin permissions.</source>
         <oldsource>Make specified processes think thay have admin permissions.</oldsource>
         <translation>让特定进程认为它们具有管理员权限。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="107"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="119"/>
         <source>Force specified processes to wait for a debugger to attach.</source>
         <translation>强制指定的进程等待调试器附加。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="121"/>
         <source>Sandbox file system root</source>
         <translation>沙盒文件系统根目录</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="122"/>
         <source>Sandbox registry root</source>
         <translation>沙盒注册表根目录</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="111"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="123"/>
         <source>Sandbox ipc root</source>
         <translation>沙盒 IPC 根目录</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="197"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="218"/>
         <source>Name|Type|Value</source>
         <translation>名称 | 类型 | 值</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="877"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="888"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="911"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="922"/>
         <source>bytes (unlimited)</source>
         <translation>字节(无限制)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="880"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="891"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="914"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="925"/>
         <source>bytes (%1)</source>
         <translation>字节 (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="897"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="906"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="931"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="940"/>
         <source>unlimited</source>
         <translation>无限制</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="909"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="943"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1138"/>
         <source>Add special option:</source>
         <translation>添加特殊选项:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1251"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1255"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1288"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1293"/>
         <source>On Start</source>
         <translation>沙盒启动阶段</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1252"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1260"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1264"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1268"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1272"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1289"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1299"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1304"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1309"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1314"/>
         <source>Run Command</source>
         <translation>执行命令</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1256"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1294"/>
         <source>Start Service</source>
         <translation>启动服务</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1259"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1298"/>
         <source>On Init</source>
         <translation>沙盒初始阶段</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1263"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1303"/>
         <source>On File Recovery</source>
         <translation>文件恢复阶段</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1267"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1308"/>
         <source>On Delete Content</source>
         <translation>内容删除阶段</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1271"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1313"/>
         <source>On Terminate</source>
         <translation>在沙盒终止时</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1285"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1305"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1315"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1325"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1335"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1327"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1347"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1357"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1367"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1377"/>
         <source>Please enter the command line to be executed</source>
         <translation>请输入需要执行的命令行</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1411"/>
         <source>Please enter a program file name to allow access to this sandbox</source>
         <translation>输入允许访问该沙盒的程序名</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1380"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1422"/>
         <source>Please enter a program file name to deny access to this sandbox</source>
         <translation>输入不允许访问该沙盒的程序名</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <source>Deny</source>
         <translation>拒绝(禁止)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1573"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1615"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1628"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1673"/>
         <source>Global</source>
         <translation>全局</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1629"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1674"/>
         <source>Template</source>
         <translation>模板</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1685"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1730"/>
         <source>Failed to retrieve firmware table information.</source>
         <translation>检索固件表信息失败。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1693"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1738"/>
         <source>Firmware table saved successfully to host registry: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;you can copy it to the sandboxed registry to have a different value for each box.</source>
         <translation>固件表已成功保存到主机注册表：HKEY_CURRENT_USER\System\SbieCustom&lt;br/&gt;您可以将其复制到沙盒注册表，为每个沙盒设置不同的值。</translation>
     </message>
@@ -4404,148 +5431,153 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1207"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1314"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
         <source>Always copy</source>
         <translation>始终复制</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1208"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1315"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
         <source>Don&apos;t copy</source>
         <translation>不要复制</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1209"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1318"/>
         <source>Copy empty</source>
         <translation>复制空的副本</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1210"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1319"/>
         <source>Copy newer</source>
         <translation>复制较新的版本</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1456"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1461"/>
         <source>Select the font, native style, writing system and point size.</source>
         <translation>选择字体、原生样式、书写系统和字号。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1457"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1462"/>
         <source>Default: Segoe UI Bold; legacy sizing</source>
         <translation>默认：Segoe UI 粗体；传统大小</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1987"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1992"/>
         <source>The image file does not exist</source>
         <translation>磁盘映像文件不存在</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1988"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1993"/>
         <source>The password is wrong</source>
         <translation>输入的密码不正确</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1989"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1994"/>
         <source>Unexpected error: %1</source>
         <translation>意外错误：%1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2021"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2026"/>
         <source>Image Password Changed</source>
         <translation>映像密码已更改</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2023"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2028"/>
         <source>Failed to Change Password</source>
         <translation>密码修改失败</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2033"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2038"/>
         <source>Backup Image Header for %1</source>
         <translation>备份 %1 的映像头</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2041"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2046"/>
         <source>Image Header Backuped</source>
         <translation>映像头已备份</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2048"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2053"/>
         <source>Restore Image Header for %1</source>
         <translation>恢复 %1 的映像头</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2056"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2061"/>
         <source>Image Header Restored</source>
         <translation>映像头已恢复</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2123"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2128"/>
         <source>Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine&apos;s menu builder runs in every box.</source>
         <translation>由于在全局设置的“系统集成”中未启用由 Wineboxie 向菜单或桌面添加程序，因此每个沙盒都会运行 Wine 自带的菜单生成器。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="536"/>
-        <location filename="Windows/OptionsWindow.cpp" line="542"/>
-        <location filename="Windows/OptionsWindow.cpp" line="557"/>
-        <location filename="Windows/OptionsAccess.cpp" line="26"/>
+        <location filename="Windows/OptionsWindow.cpp" line="541"/>
+        <location filename="Windows/OptionsWindow.cpp" line="547"/>
+        <location filename="Windows/OptionsWindow.cpp" line="562"/>
+        <location filename="Windows/OptionsAccess.cpp" line="38"/>
         <source>Browse for File</source>
         <translation>浏览文件</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="27"/>
+        <location filename="Windows/OptionsAccess.cpp" line="39"/>
         <source>Browse for Folder</source>
         <translation>浏览文件夹</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="298"/>
+        <location filename="Windows/OptionsWindow.cpp" line="302"/>
         <source>File Options</source>
         <translation>文件选项</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="320"/>
+        <location filename="Windows/OptionsWindow.cpp" line="324"/>
         <source>Grouping</source>
         <translation>分组</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="616"/>
+        <location filename="Windows/OptionsWindow.cpp" line="621"/>
         <source>Add %1 Template</source>
         <translation>添加 %1 模板</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="747"/>
+        <location filename="Windows/OptionsWindow.cpp" line="758"/>
         <source>Search for options</source>
         <translation>搜索选项</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1072"/>
+        <location filename="Windows/OptionsWindow.cpp" line="896"/>
+        <source>Open Documentation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1448"/>
         <source>Box: %1</source>
         <translation>沙盒: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1073"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
         <source>Template: %1</source>
         <translation>模板: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1074"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1450"/>
         <source>Global: %1</source>
         <translation>全局: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1075"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
         <source>Default: %1</source>
         <translation>默认: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1333"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1709"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>该沙盒已被删除，因此无法保存配置。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1398"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1787"/>
         <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
 
 End the programs of the box now?</source>
@@ -4554,32 +5586,37 @@ End the programs of the box now?</source>
 是否立即结束该沙盒中的程序？</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1399"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1788"/>
         <source>End Them Now</source>
         <translation>立即结束</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1789"/>
         <source>Later</source>
         <translation>稍后</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1439"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1829"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>部分变更未保存，您确定要关闭这个选项窗口吗？</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1942"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2257"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="2358"/>
         <source>Autocomplete Consent Required</source>
         <translation>需要同意启用自动完成</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1944"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2360"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>自动完成功能需要您的同意才能继续。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1946"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2362"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -4592,81 +5629,81 @@ Choose autocomplete mode:
 %1 输入时：在输入过程中显示自动补全建议。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1954"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2370"/>
         <source>Manual</source>
         <translation>手动</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1955"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2371"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>通过 %1 触发自动补全建议。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1957"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2373"/>
         <source>While Typing</source>
         <translation>输入时</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1958"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2374"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>输入时触发自动补全建议。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1961"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2377"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>保持自动补全建议处于禁用状态。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1960"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2376"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1544"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1549"/>
         <source>kilobytes (%1)</source>
         <translation>KB (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1661"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1666"/>
         <source>Select color</source>
         <translation>选择颜色</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Select Program</source>
         <translation>选择程序</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1295"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1337"/>
         <source>Please enter a service identifier</source>
         <translation>请输入一个服务标识符</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>可执行文件 (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1759"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1802"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1764"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1807"/>
         <source>Please enter a menu title</source>
         <translation>请输入一个菜单标题</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1798"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1803"/>
         <source>Please enter a command</source>
         <translation>请输入一则命令</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1477"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1495"/>
-        <location filename="Windows/OptionsAccess.cpp" line="432"/>
-        <location filename="Windows/OptionsAccess.cpp" line="666"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1241"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1343"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1867"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1885"/>
+        <location filename="Windows/OptionsAccess.cpp" line="444"/>
+        <location filename="Windows/OptionsAccess.cpp" line="678"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1243"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1348"/>
         <location filename="Windows/OptionsNetwork.cpp" line="400"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="688"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="794"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="695"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="801"/>
         <source>Group: %1</source>
         <translation>组：%1</translation>
     </message>
@@ -4676,7 +5713,7 @@ Choose autocomplete mode:
         <translation>请输入新组的名称</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1488"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1878"/>
         <source>Enter program:</source>
         <translation>请输入程序：</translation>
     </message>
@@ -4686,278 +5723,278 @@ Choose autocomplete mode:
         <translation>请先选择组。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="133"/>
-        <location filename="Windows/OptionsForce.cpp" line="153"/>
+        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="176"/>
         <source>Process</source>
         <translation>进程</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="134"/>
-        <location filename="Windows/OptionsForce.cpp" line="154"/>
+        <location filename="Windows/OptionsForce.cpp" line="156"/>
+        <location filename="Windows/OptionsForce.cpp" line="177"/>
         <source>Folder</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="135"/>
+        <location filename="Windows/OptionsForce.cpp" line="157"/>
         <source>Children</source>
         <translation>子进程</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="178"/>
         <source>Document</source>
         <translation>文档</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Select Executable File</source>
         <translation>选择可执行文件</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Executable Files (*.exe)</source>
         <translation>可执行文件 (*.exe)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="331"/>
+        <location filename="Windows/OptionsForce.cpp" line="355"/>
         <source>Select Document Directory</source>
         <translation>选择文档目录</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="359"/>
         <source>Please enter Document File Extension.</source>
         <translation>请输入文档文件扩展名。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="345"/>
+        <location filename="Windows/OptionsForce.cpp" line="369"/>
         <source>For security reasons it is not permitted to create entirely wildcard BreakoutDocument presets.</source>
         <oldsource>For security reasons it it not permitted to create entirely wildcard BreakoutDocument presets.</oldsource>
         <translation>出于安全原因，不允许创建完全是通配符的 BreakoutDocument 预设。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="355"/>
+        <location filename="Windows/OptionsForce.cpp" line="379"/>
         <source>For security reasons the specified extension %1 should not be broken out.</source>
         <translation>出于安全原因，不应分离指定的 %1 扩展名。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="412"/>
+        <location filename="Windows/OptionsForce.cpp" line="436"/>
         <source>Forcing the specified entry will most likely break Windows, are you sure you want to proceed?</source>
         <oldsource>Forcing the specified folder will most likely break Windows, are you sure you want to proceed?</oldsource>
         <translation>强制指定文件夹很可能会损坏 Windows，您确定要继续吗？</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="386"/>
-        <location filename="Windows/OptionsForce.cpp" line="311"/>
-        <location filename="Windows/OptionsForce.cpp" line="322"/>
+        <location filename="Windows/OptionsAccess.cpp" line="398"/>
+        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="346"/>
         <location filename="Windows/OptionsRecovery.cpp" line="130"/>
         <location filename="Windows/OptionsRecovery.cpp" line="144"/>
         <source>Select Directory</source>
         <translation>选择目录</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="330"/>
+        <location filename="Windows/OptionsAccess.cpp" line="342"/>
         <source>Closed</source>
         <translation>封禁</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="331"/>
+        <location filename="Windows/OptionsAccess.cpp" line="343"/>
         <source>Closed RT</source>
         <translation>封禁 RT</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="333"/>
+        <location filename="Windows/OptionsAccess.cpp" line="345"/>
         <source>Read Only</source>
         <translation>只读</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="326"/>
+        <location filename="Windows/OptionsAccess.cpp" line="338"/>
         <source>Normal</source>
         <translation>标准</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="327"/>
+        <location filename="Windows/OptionsAccess.cpp" line="339"/>
         <source>Open</source>
         <translation>开放</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="328"/>
+        <location filename="Windows/OptionsAccess.cpp" line="340"/>
         <source>Open for All</source>
         <translation>对所有程序开放</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="329"/>
+        <location filename="Windows/OptionsAccess.cpp" line="341"/>
         <source>No Rename</source>
         <translation>禁止重命名</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="332"/>
+        <location filename="Windows/OptionsAccess.cpp" line="344"/>
         <source>Open RT</source>
         <translation>开放 RT</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only (Write Only)</source>
         <translation>仅限沙盒内（只写）</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only</source>
         <translation>仅限沙盒</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="335"/>
+        <location filename="Windows/OptionsAccess.cpp" line="347"/>
         <source>Ignore UIPI</source>
         <translation>忽略 UIPI（用户界面特权隔离(User Interface Privilege Isolation)）</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="337"/>
-        <location filename="Windows/OptionsAccess.cpp" line="355"/>
-        <location filename="Windows/OptionsAccess.cpp" line="368"/>
+        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="367"/>
+        <location filename="Windows/OptionsAccess.cpp" line="380"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="344"/>
+        <location filename="Windows/OptionsAccess.cpp" line="356"/>
         <source>Regular Sandboxie behavior - allow read and also copy on write.</source>
         <translation>常规沙盒行为 - 允许读取及写时复制。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="345"/>
+        <location filename="Windows/OptionsAccess.cpp" line="357"/>
         <source>Allow write-access outside the sandbox.</source>
         <translation>允许向沙盒外部写入。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="346"/>
+        <location filename="Windows/OptionsAccess.cpp" line="358"/>
         <source>Allow write-access outside the sandbox, also for applications installed inside the sandbox.</source>
         <translation>允许向沙盒外部写入，也适用于安装在沙盒内的应用程序。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="347"/>
+        <location filename="Windows/OptionsAccess.cpp" line="359"/>
         <source>Don&apos;t rename window classes.</source>
         <translation>禁止重命名 Windows 窗口类。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="348"/>
+        <location filename="Windows/OptionsAccess.cpp" line="360"/>
         <source>Deny access to host location and prevent creation of sandboxed copies.</source>
         <translation>拒绝对主机位置的访问，防止在沙盒内创建相应的副本。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="361"/>
         <source>Block access to WinRT class.</source>
         <translation>阻止对 WinRT 类的访问。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="350"/>
+        <location filename="Windows/OptionsAccess.cpp" line="362"/>
         <source>Allow access to a WinRT class through an unsandboxed host process.</source>
         <translation>允许通过未沙盒化的宿主机进程访问 WinRT 类。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="351"/>
+        <location filename="Windows/OptionsAccess.cpp" line="363"/>
         <source>Allow read-only access only.</source>
         <translation>只允许只读访问。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="352"/>
+        <location filename="Windows/OptionsAccess.cpp" line="364"/>
         <source>Hide host files, folders or registry keys from sandboxed processes.</source>
         <translation>对沙盒内的进程隐藏主机文件、目录或注册表键值。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="353"/>
+        <location filename="Windows/OptionsAccess.cpp" line="365"/>
         <source>Ignore UIPI restrictions for processes.</source>
         <translation>忽略对进程的 UIPI（用户界面特权隔离(User Interface Privilege Isolation)） 限制。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="362"/>
+        <location filename="Windows/OptionsAccess.cpp" line="374"/>
         <source>File/Folder</source>
         <translation>文件/文件夹</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="363"/>
+        <location filename="Windows/OptionsAccess.cpp" line="375"/>
         <source>Registry</source>
         <translation>注册表</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="364"/>
+        <location filename="Windows/OptionsAccess.cpp" line="376"/>
         <source>IPC Path</source>
         <translation>IPC 路径</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="365"/>
+        <location filename="Windows/OptionsAccess.cpp" line="377"/>
         <source>Wnd Class</source>
         <translation>窗口类</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="366"/>
+        <location filename="Windows/OptionsAccess.cpp" line="378"/>
         <source>COM Object</source>
         <translation>COM 组件</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>Select File</source>
         <translation>选择文件</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>All Files (*.*)</source>
         <translation>所有文件 (*.*)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1479"/>
-        <location filename="Windows/OptionsAccess.cpp" line="427"/>
-        <location filename="Windows/OptionsAccess.cpp" line="662"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1081"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1156"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1236"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1339"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="683"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="790"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="912"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1118"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1869"/>
+        <location filename="Windows/OptionsAccess.cpp" line="439"/>
+        <location filename="Windows/OptionsAccess.cpp" line="674"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1117"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1192"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1238"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1344"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="690"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="797"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="919"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1125"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1407"/>
         <source>All Programs</source>
         <translation>所有程序</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="566"/>
+        <location filename="Windows/OptionsAccess.cpp" line="578"/>
         <source>COM objects must be specified by their GUID, like: {00000000-0000-0000-0000-000000000000}</source>
         <translation>COM 对象必须用其 GUID 来指定，例如：{00000000-0000-0000-0000-000000000000}</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="573"/>
+        <location filename="Windows/OptionsAccess.cpp" line="585"/>
         <source>RT interfaces must be specified by their name.</source>
         <translation>RT 接口必须用其名称来指定。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="587"/>
+        <location filename="Windows/OptionsAccess.cpp" line="599"/>
         <source>Opening all IPC access also opens COM access, do you still want to restrict COM to the sandbox?</source>
         <translation>开放 IPC 访问权限的同时也将开放 COM 的访问权限，您是否想继续在沙盒内限制 COM 接口的访问权限？</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="588"/>
+        <location filename="Windows/OptionsAccess.cpp" line="600"/>
         <source>Don&apos;t ask in future</source>
         <translation>不再询问</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="597"/>
+        <location filename="Windows/OptionsAccess.cpp" line="609"/>
         <source>&apos;OpenWinClass=program.exe,#&apos; is not supported, use &apos;NoRenameWinClass=program.exe,*&apos; instead</source>
         <translation>不支持 &apos;OpenWinClass=program.exe,#&apos; 配置格式，请使用 &apos;NoRenameWinClass=program.exe,*&apos; 替换</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="641"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1132"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1309"/>
+        <location filename="Windows/OptionsAccess.cpp" line="653"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1168"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1311"/>
         <location filename="Windows/OptionsGrouping.cpp" line="236"/>
         <location filename="Windows/OptionsGrouping.cpp" line="260"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="763"/>
-        <location filename="Windows/OptionsStop.cpp" line="102"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="770"/>
+        <location filename="Windows/OptionsStop.cpp" line="106"/>
         <source>Template values can not be edited.</source>
         <translation>模板值不能被编辑。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="708"/>
+        <location filename="Windows/OptionsAccess.cpp" line="723"/>
         <source>Template values can not be removed.</source>
         <translation>模板值无法被移除。</translation>
     </message>
@@ -5115,14 +6152,14 @@ Please select a folder which contains this file.</source>
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="120"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1501"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1506"/>
         <source>Border label font</source>
         <translation>边框标签字体</translation>
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="125"/>
         <location filename="Windows/OptionsNetwork.cpp" line="66"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="825"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="832"/>
         <source>Any</source>
         <translation>任意</translation>
     </message>
@@ -5203,19 +6240,19 @@ Please select a folder which contains this file.</source>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="67"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="826"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="833"/>
         <source>TCP</source>
         <translation>TCP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="68"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="827"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="834"/>
         <source>UDP</source>
         <translation>UDP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="69"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="828"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="835"/>
         <source>ICMP</source>
         <translation>ICMP</translation>
     </message>
@@ -5245,50 +6282,50 @@ Please select a folder which contains this file.</source>
         <translation>阻止访问 - 禁止访问网络设备</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="697"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="704"/>
         <source>This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box.</source>
         <translation>该规则指定了单个程序。但此处的规则作用于整个沙盒：阻止规则对沙盒内所有程序生效，而允许规则不会被使用。编辑该规则后会转为沙盒级规则。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>Please enter a domain to be filtered</source>
         <translation>请输入一个过滤域名</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>The host name to block or to answer differently (* for any run of characters):</source>
         <translation>要阻止或改写解析结果的主机名（* 可匹配任意字符串）：</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1037"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1044"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1038"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1045"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1062"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1069"/>
         <source>Please enter IP and Port.</source>
         <translation>请输入 IP 地址与端口。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1264"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1271"/>
         <source>Entry %1 : IP or Port cannot be empty</source>
         <oldsource> entry: IP or Port cannot be empty</oldsource>
         <translation>第 %1 项：IP 或端口号不能为空</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1298"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1305"/>
         <source>A box has one proxy. Entry %1 is kept, switched off.</source>
         <translation>每个沙盒仅支持一个代理。条目 %1 已保留但处于关闭状态。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <location filename="Windows/OptionsNetwork.cpp" line="378"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="811"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="818"/>
         <source>Allow</source>
         <translation>允许</translation>
     </message>
@@ -5303,50 +6340,50 @@ Please select a folder which contains this file.</source>
         <translation>阻止 (网络设备)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="488"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="495"/>
         <source>A non empty program name is required.</source>
         <translation>程序名不得为空。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="812"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="819"/>
         <source>Block</source>
         <translation>阻止</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="26"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="27"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Leader</source>
         <translation>引导</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="27"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="28"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Lingering</source>
         <translation>驻留</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="66"/>
+        <location filename="Windows/OptionsStop.cpp" line="70"/>
         <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
         <translation>已存在针对 %2 的自定义“%1”条目。更改此类型前请先检查现有条目。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="87"/>
+        <location filename="Windows/OptionsStop.cpp" line="91"/>
         <source>Leader Program</source>
         <translation>引导程序</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="88"/>
+        <location filename="Windows/OptionsStop.cpp" line="92"/>
         <source>Lingering Program</source>
         <translation>驻留程序</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="246"/>
-        <location filename="Windows/OptionsStop.cpp" line="309"/>
+        <location filename="Windows/OptionsStop.cpp" line="250"/>
+        <location filename="Windows/OptionsStop.cpp" line="313"/>
         <source>Could not read %1 from %2 (error 0x%3).</source>
         <translation>无法从 %2 读取 %1（错误 0x%3）。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="341"/>
+        <location filename="Windows/OptionsStop.cpp" line="345"/>
         <source>The following programs are enabled as both Leader and Lingering:
 
 %1
@@ -5359,12 +6396,12 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 这两种角色互不覆盖，驻留清理可能会终止正在运行的引导程序。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="345"/>
+        <location filename="Windows/OptionsStop.cpp" line="349"/>
         <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
         <translation>此检查涵盖所选模板和全局规则，即使隐藏了模板条目也会纳入检查。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="350"/>
+        <location filename="Windows/OptionsStop.cpp" line="354"/>
         <source>Unable to check all Stop Behaviour rules:
 
 %1</source>
@@ -5373,22 +6410,22 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="353"/>
+        <location filename="Windows/OptionsStop.cpp" line="357"/>
         <source>This check covers this template only, not other rules in sandboxes that use it.</source>
         <translation>此检查仅涵盖当前模板，不包含使用该模板的沙盒中的其他规则。</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="355"/>
+        <location filename="Windows/OptionsStop.cpp" line="359"/>
         <source>Stop Behaviour</source>
         <translation>停止行为</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="357"/>
+        <location filename="Windows/OptionsStop.cpp" line="361"/>
         <source>Review entries</source>
         <translation>检查条目</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="358"/>
+        <location filename="Windows/OptionsStop.cpp" line="362"/>
         <source>Save anyway</source>
         <translation>仍然保存</translation>
     </message>
@@ -5884,70 +6921,67 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPathEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="31"/>
         <source>Any File (*.*)</source>
-        <translation>任意文件 (*.*)</translation>
+        <translation type="vanished">任意文件 (*.*)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="37"/>
         <source>Select Directory</source>
-        <translation>选择目录</translation>
+        <translation type="vanished">选择目录</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="38"/>
         <source>Browse</source>
-        <translation>浏览</translation>
+        <translation type="vanished">浏览</translation>
     </message>
 </context>
 <context>
     <name>CPopUpDiagPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="461"/>
+        <location filename="Windows/PopUpWindow.h" line="455"/>
         <source>Submit</source>
         <translation>提交</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="463"/>
+        <location filename="Windows/PopUpWindow.h" line="457"/>
         <source>Review and Submit an issue report with diagnostic data.</source>
         <translation>审阅并提交包含诊断数据的问题报告。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="466"/>
+        <location filename="Windows/PopUpWindow.h" line="460"/>
         <source>Submit an issue report without review.</source>
         <translation>不经审阅直接提交问题报告。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="470"/>
+        <location filename="Windows/PopUpWindow.h" line="464"/>
         <source>Submit an issue report with diagnostic data.</source>
         <translation>提交包含诊断数据的问题报告。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="473"/>
+        <location filename="Windows/PopUpWindow.h" line="467"/>
         <source>Review and Submit an issue report using the wizard.</source>
         <translation>使用向导审阅并提交问题报告。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="480"/>
+        <location filename="Windows/PopUpWindow.h" line="474"/>
         <source>Discard</source>
         <translation>丢弃</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="481"/>
+        <location filename="Windows/PopUpWindow.h" line="475"/>
         <source>Discard the collected diagnostic data.</source>
         <translation>丢弃已收集的诊断数据。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="486"/>
+        <location filename="Windows/PopUpWindow.h" line="480"/>
         <source>Dismiss</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="487"/>
+        <location filename="Windows/PopUpWindow.h" line="481"/>
         <source>Dismiss this notification, you will be prompted again later</source>
         <translation>暂时关闭此通知，稍后将再次提示</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="490"/>
+        <location filename="Windows/PopUpWindow.h" line="484"/>
         <source>Disable collection of diagnostic data (not recomended)</source>
         <translation>禁用诊断数据收集（不推荐）</translation>
     </message>
@@ -5955,42 +6989,46 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpMessage</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="53"/>
+        <location filename="Windows/PopUpWindow.h" line="49"/>
         <source>?</source>
         <translation>？</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="54"/>
         <source>Visit %1 for a detailed explanation.</source>
-        <translation>访问 %1 以查阅详细说明。</translation>
+        <translation type="vanished">访问 %1 以查阅详细说明。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="65"/>
+        <location filename="Windows/PopUpWindow.h" line="50"/>
+        <source>Open Documentation (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="60"/>
         <source>Troubleshooting</source>
         <translation>故障排除</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="66"/>
+        <location filename="Windows/PopUpWindow.h" line="61"/>
         <source>Start troubleshooting wizard</source>
         <translation>启动故障排除向导</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="71"/>
+        <location filename="Windows/PopUpWindow.h" line="66"/>
         <source>Dismiss</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="72"/>
+        <location filename="Windows/PopUpWindow.h" line="67"/>
         <source>Remove this message from the list</source>
         <translation>在列表中移除此消息</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="75"/>
+        <location filename="Windows/PopUpWindow.h" line="70"/>
         <source>Hide all such messages</source>
         <translation>隐藏所有类似的消息</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="89"/>
+        <location filename="Windows/PopUpWindow.h" line="88"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
@@ -5998,12 +7036,12 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpProgress</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="387"/>
+        <location filename="Windows/PopUpWindow.h" line="381"/>
         <source>Dismiss</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="388"/>
+        <location filename="Windows/PopUpWindow.h" line="382"/>
         <source>Remove this progress indicator from the list</source>
         <translation>移除列表中的该进程标识符</translation>
     </message>
@@ -6011,42 +7049,42 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="129"/>
+        <location filename="Windows/PopUpWindow.h" line="123"/>
         <source>Remember for this process</source>
         <translation>记住对此进程的选择</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="139"/>
+        <location filename="Windows/PopUpWindow.h" line="133"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="144"/>
+        <location filename="Windows/PopUpWindow.h" line="138"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="149"/>
+        <location filename="Windows/PopUpWindow.h" line="143"/>
         <source>Terminate</source>
         <translation>终止</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="170"/>
+        <location filename="Windows/PopUpWindow.h" line="164"/>
         <source>Yes and add to allowed programs</source>
         <translation>是且添加到允许的程序</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="205"/>
+        <location filename="Windows/PopUpWindow.h" line="199"/>
         <source>Requesting process terminated</source>
         <translation>请求的进程已终止</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="210"/>
+        <location filename="Windows/PopUpWindow.h" line="204"/>
         <source>Request will time out in %1 sec</source>
         <translation>请求将在 %1 秒后超时</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="212"/>
+        <location filename="Windows/PopUpWindow.h" line="206"/>
         <source>Request timed out</source>
         <translation>请求超时</translation>
     </message>
@@ -6054,67 +7092,67 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpRecovery</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="266"/>
+        <location filename="Windows/PopUpWindow.h" line="260"/>
         <source>Recover to:</source>
         <translation>恢复到：</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="271"/>
+        <location filename="Windows/PopUpWindow.h" line="265"/>
         <source>Browse</source>
         <translation>浏览</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="272"/>
+        <location filename="Windows/PopUpWindow.h" line="266"/>
         <source>Clear folder list</source>
         <translation>清除文件夹列表</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="280"/>
+        <location filename="Windows/PopUpWindow.h" line="274"/>
         <source>Recover</source>
         <translation>恢复</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="281"/>
+        <location filename="Windows/PopUpWindow.h" line="275"/>
         <source>Recover the file to original location</source>
         <translation>恢复文件到原路径</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="284"/>
+        <location filename="Windows/PopUpWindow.h" line="278"/>
         <source>Recover &amp;&amp; Explore</source>
         <translation>恢复并浏览</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="285"/>
+        <location filename="Windows/PopUpWindow.h" line="279"/>
         <source>Recover &amp;&amp; Open/Run</source>
         <translation>恢复并打开/运行</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="287"/>
+        <location filename="Windows/PopUpWindow.h" line="281"/>
         <source>Open file recovery for this box</source>
         <translation>针对此沙盒打开文件恢复</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="295"/>
+        <location filename="Windows/PopUpWindow.h" line="289"/>
         <source>Dismiss</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="296"/>
+        <location filename="Windows/PopUpWindow.h" line="290"/>
         <source>Don&apos;t recover this file right now</source>
         <translation>目前暂不恢复此文件</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="299"/>
+        <location filename="Windows/PopUpWindow.h" line="293"/>
         <source>Dismiss all from this box</source>
         <translation>对此沙盒忽略全部</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="300"/>
+        <location filename="Windows/PopUpWindow.h" line="294"/>
         <source>Disable quick recovery until the box restarts</source>
         <translation>在沙盒重启前禁用快速恢复</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="324"/>
+        <location filename="Windows/PopUpWindow.h" line="318"/>
         <source>Select Directory</source>
         <translation>选择目录</translation>
     </message>
@@ -6127,62 +7165,62 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <translation>Sandboxie-Plus 通知</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="340"/>
+        <location filename="Windows/PopUpWindow.cpp" line="348"/>
         <source>Do you want to allow the print spooler to write outside the sandbox for %1 (%2)?</source>
         <translation>是否允许 %1 (%2) 通过打印服务在沙盒外写入？</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="523"/>
+        <location filename="Windows/PopUpWindow.cpp" line="531"/>
         <source>Do you want to allow %4 (%5) to copy a %1 large file into sandbox: %2?
 File name: %3</source>
         <translation>要允许 %4 (%5) 复制大文件 %1 到 %2 沙盒吗？
 文件名：%3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="529"/>
+        <location filename="Windows/PopUpWindow.cpp" line="537"/>
         <source>Do you want to allow %1 (%2) access to the internet?
 Full path: %3</source>
         <translation>要允许 %1 (%2) 访问网络吗？
 完整路径：%3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="596"/>
+        <location filename="Windows/PopUpWindow.cpp" line="604"/>
         <source>%1 is eligible for quick recovery from %2.</source>
         <translation>%1 符合从 %2 快速恢复的条件。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="598"/>
-        <location filename="Windows/PopUpWindow.cpp" line="600"/>
+        <location filename="Windows/PopUpWindow.cpp" line="606"/>
+        <location filename="Windows/PopUpWindow.cpp" line="608"/>
         <source>%1 is eligible for quick recovery from %2.
 The file was written by: %3</source>
         <translation>%1 可以从 %2 快速恢复
 文件写入者：%3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>an UNKNOWN process.</source>
         <translation>未知进程。</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="693"/>
-        <location filename="Windows/PopUpWindow.cpp" line="695"/>
+        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="703"/>
         <source>UNKNOWN</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="709"/>
         <source>Migrating a large file %1 into the sandbox %2, %3 left.
 Full path: %4</source>
         <translation>正在迁移大文件 %1 到沙盒 %2，剩余 %3
 完整路径：%4</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="749"/>
+        <location filename="Windows/PopUpWindow.cpp" line="757"/>
         <source>%1 recorded %2 relevant diagnostic events.
 This data can help improving sandboxie and aid in its developement.</source>
         <translation>%1 记录了 %2 条相关诊断事件。
@@ -6192,9 +7230,8 @@ This data can help improving sandboxie and aid in its developement.</source>
 <context>
     <name>CProgressDialog</name>
     <message>
-        <location filename="../MiscHelpers/Common/ProgressDialog.h" line="136"/>
         <source>Close (%1)</source>
-        <translation>关闭（%1）</translation>
+        <translation type="vanished">关闭（%1）</translation>
     </message>
 </context>
 <context>
@@ -6224,94 +7261,109 @@ This data can help improving sandboxie and aid in its developement.</source>
 <context>
     <name>CRecoveryWindow</name>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="495"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="499"/>
+        <source>File Recovery</source>
+        <translation type="unfinished">文件恢复</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="501"/>
+        <source>Immediate Recovery</source>
+        <translation type="unfinished">即时恢复</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="502"/>
+        <source>Quick Recovery</source>
+        <translation type="unfinished">快速恢复</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="508"/>
         <source>%1 - File Recovery</source>
         <translation>%1 - 文件恢复</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="528"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="541"/>
         <source>File Name</source>
         <translation>文件名称</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="529"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="542"/>
         <source>File Size</source>
         <translation>文件大小</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="530"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="543"/>
         <source>Full Path</source>
         <translation>完整路径</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="576"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="589"/>
         <source>Remember target selection</source>
         <translation>记住对此目标的选择</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="582"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="595"/>
         <source>Delete everything, including all snapshots</source>
         <translation>删除所有内容，包括所有快照</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="627"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="640"/>
         <source>Original location</source>
         <translation>原始位置</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="628"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="641"/>
         <source>Browse for location</source>
         <translation>浏览位置</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="629"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="642"/>
         <source>Clear folder list</source>
         <translation>清除文件夹列表</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="669"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="698"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="1361"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="682"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="711"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1374"/>
         <source>Select Directory</source>
         <translation>选择目录</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="743"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="756"/>
         <source>No Files selected!</source>
         <translation>未选择文件！</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="747"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="760"/>
         <source>Do you really want to delete %1 selected files?</source>
         <translation>是否删除 %1 选中的文件？</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="804"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="817"/>
         <source>Close until all programs stop in this box</source>
         <translation>关闭，在沙盒内全部程序停止后再显示</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="805"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="818"/>
         <source>Close and Disable Immediate Recovery for this box</source>
         <translation>关闭并禁用此沙盒的立即恢复功能</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="861"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="874"/>
         <source>There are %1 new files available to recover.</source>
         <translation>有 %1 个新文件可供恢复。</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1035"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1048"/>
         <source>%1 file(s) hidden by AutoRecoverIgnore</source>
         <translation>%1 个文件因 自动恢复忽略 所隐藏</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1391"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1404"/>
         <source>Recovering File(s)...</source>
         <translation>正在恢复文件……</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1397"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1410"/>
         <source>There are %1 files and %2 folders in the sandbox, occupying %3 of disk space.</source>
         <oldsource>There are %1 files and %2 folders in the sandbox, occupying %3 bytes of disk space.</oldsource>
         <translation>此沙盒中共有 %1 个文件和 %2 个文件夹，占用了 %3 磁盘空间。</translation>
@@ -6385,7 +7437,7 @@ Changes already saved with OK will be kept.</source>
 <context>
     <name>CRunPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="628"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="636"/>
         <source>Troubleshooting ...</source>
         <translation>故障排除……</translation>
     </message>
@@ -6395,18 +7447,23 @@ Changes already saved with OK will be kept.</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="651"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="668"/>
+        <source>SBIE%1 Documentation (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/BoxAssistant.cpp" line="687"/>
         <source>This troubleshooting procedure could not be initialized. You can click on next to submit an issue report.</source>
         <translation>无法初始化此故障排除程序。您可以单击“下一步”提交问题报告。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="764"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="814"/>
         <source>Something failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</source>
         <oldsource>Somethign failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</oldsource>
         <translation>内部出现故障，此故障排除程序无法继续。您可以单击“下一步”提交问题报告。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="765"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="815"/>
         <source>
 
 Error: </source>
@@ -6418,71 +7475,71 @@ Error: </source>
 <context>
     <name>CSBUpdate</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="739"/>
+        <location filename="Wizards/SetupWizard.cpp" line="796"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; updater</source>
         <translation>配置 &lt;b&gt;Sandboxie-Plus&lt;/b&gt; 更新程序</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="740"/>
+        <location filename="Wizards/SetupWizard.cpp" line="797"/>
         <source>Like with any other security product, it&apos;s important to keep your Sandboxie-Plus up to date.</source>
         <oldsource>Like with any other security product it&apos;s important to keep your Sandboxie-Plus up to date.</oldsource>
         <translation>与任何其他安全产品一样，保持 Sandboxie-Plus 的最新状态很重要。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="748"/>
+        <location filename="Wizards/SetupWizard.cpp" line="805"/>
         <source>Regularly check for all updates to Sandboxie-Plus and optional components</source>
         <oldsource>Regularly Check for all updates to Sandboxie-Plus and optional components</oldsource>
         <translation>定期检查 Sandboxie-Plus 和所有可选组件的更新</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="749"/>
+        <location filename="Wizards/SetupWizard.cpp" line="807"/>
         <source>Let Sandboxie regularly check for latest updates.</source>
         <oldsource>Let sandboxie regularly check for latest updates.</oldsource>
         <translation>让 Sandboxie 定期检查最新更新。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="759"/>
+        <location filename="Wizards/SetupWizard.cpp" line="817"/>
         <source>Check for new Sandboxie-Plus versions:</source>
         <translation>检查 Sandboxie-Plus 的更新版本：</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="760"/>
+        <location filename="Wizards/SetupWizard.cpp" line="819"/>
         <source>Check for new Sandboxie-Plus builds.</source>
         <translation>检查 Sandboxie-Plus 的更新版本。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="766"/>
+        <location filename="Wizards/SetupWizard.cpp" line="825"/>
         <source>Select in which update channel to look for new Sandboxie-Plus builds:</source>
         <oldsource>Sellect in which update channel to look for new Sandboxie-Plus builds:</oldsource>
         <translation>选择要在哪个更新通道查找新的 Sandboxie-Plus 版本:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="775"/>
+        <location filename="Wizards/SetupWizard.cpp" line="834"/>
         <source>In the Stable Channel</source>
         <translation>稳定版通道</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="776"/>
+        <location filename="Wizards/SetupWizard.cpp" line="836"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
         <translation>稳定版通道包含最新的 GitHub 稳定版本。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="780"/>
+        <location filename="Wizards/SetupWizard.cpp" line="840"/>
         <source>In the Preview Channel - with newest experimental changes</source>
         <translation>预览版通道 - 包含最新的实验性更改</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="781"/>
+        <location filename="Wizards/SetupWizard.cpp" line="842"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
         <translation>预览版通道包含最新的 GitHub 预发布版本。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="785"/>
+        <location filename="Wizards/SetupWizard.cpp" line="846"/>
         <source>In the Insider Channel - exclusive features</source>
         <translation>内部版通道 - 包含独家功能</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="786"/>
+        <location filename="Wizards/SetupWizard.cpp" line="848"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <oldsource>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel.
@@ -6491,51 +7548,51 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 与预览版不同，它不包括未经测试的、潜在的破坏性的或可能无法广泛使用的实验性更改。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="791"/>
+        <location filename="Wizards/SetupWizard.cpp" line="853"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
         <translation>查看更多关于 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部通道&lt;/a&gt; 的信息</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="800"/>
+        <location filename="Wizards/SetupWizard.cpp" line="862"/>
         <source>Keep Compatibility Templates up to date and apply hotfixes</source>
         <oldsource>Keep Compatybility Templates up to date and apply hotfixes</oldsource>
         <translation>保持兼容性模板的最新状态并应用修补程序</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="801"/>
+        <location filename="Wizards/SetupWizard.cpp" line="864"/>
         <source>Check for latest compatibility templates and hotfixes.</source>
         <oldsource>Check for latest compatybility tempaltes and hotfixes.</oldsource>
         <translation>检查最新的兼容性模板和修补程序。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="805"/>
+        <location filename="Wizards/SetupWizard.cpp" line="868"/>
         <source>Get the latest Scripts for the Troubleshooting Wizard</source>
         <translation>获取故障排除向导的最新脚本</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="806"/>
+        <location filename="Wizards/SetupWizard.cpp" line="870"/>
         <source>Check for latest troubleshooting scripts for the troubleshooting wizard.</source>
         <oldsource>Check for latest troubleshooting scripts for the troubleshooting wizars.</oldsource>
         <translation>检查故障排除向导的最新故障排除脚本。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="810"/>
+        <location filename="Wizards/SetupWizard.cpp" line="874"/>
         <source>Keep the list of optional Add-on components up to date</source>
         <translation>使可选加载项组件的列表保持最新</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="811"/>
+        <location filename="Wizards/SetupWizard.cpp" line="876"/>
         <source>Check for latest available add-ons.</source>
         <oldsource>Check for latest avaialble addons.</oldsource>
         <translation>查看最新可用的加载项。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="820"/>
+        <location filename="Wizards/SetupWizard.cpp" line="885"/>
         <source>Sandboxie-Plus applies strict application restrictions, which can lead to compatibility issues. Stay updated with Sandboxie-Plus, including compatibility templates and troubleshooting, to ensure smooth operation amid Windows updates and application changes.</source>
         <translation>Sandboxie-Plus 应用了严格的应用程序限制，这可能会导致兼容性问题。使 Sandboxie-Plus （及其兼容性模板和故障排除向导）保持在最新版本，有利于在 Windows 更新和应用程序变动时保证这些应用程序限制稳定运行。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="826"/>
+        <location filename="Wizards/SetupWizard.cpp" line="891"/>
         <source>Access to the latest compatibility templates and the online troubleshooting database requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>访问最新的兼容性模板和联机故障排除数据库需要有效的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;。</translation>
     </message>
@@ -6543,22 +7600,22 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandBox</name>
     <message>
-        <location filename="SandMan.cpp" line="6676"/>
+        <location filename="SandMan.cpp" line="7049"/>
         <source>Waiting for folder: %1</source>
         <translation>正在等待文件夹: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6677"/>
+        <location filename="SandMan.cpp" line="7050"/>
         <source>Deleting folder: %1</source>
         <translation>正在删除文件夹: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6678"/>
+        <location filename="SandMan.cpp" line="7051"/>
         <source>Merging folders: %1 &amp;gt;&amp;gt; %2</source>
         <translation>正在合并文件夹: %1 &amp;gt;&amp;gt; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6679"/>
+        <location filename="SandMan.cpp" line="7052"/>
         <source>Finishing Snapshot Merge...</source>
         <translation>正在完成快照合并……</translation>
     </message>
@@ -6659,68 +7716,68 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandMan</name>
     <message>
-        <location filename="SandMan.cpp" line="616"/>
-        <location filename="SandMan.cpp" line="3558"/>
+        <location filename="SandMan.cpp" line="706"/>
+        <location filename="SandMan.cpp" line="3684"/>
         <source>Sandboxie-Plus v%1</source>
         <translation>Sandboxie-Plus v%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1691"/>
+        <location filename="SandMan.cpp" line="1796"/>
         <source>Click to run installer</source>
         <translation>点击以运行安装程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1695"/>
+        <location filename="SandMan.cpp" line="1800"/>
         <source>Click to apply update</source>
         <translation>点击以应用更新</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1698"/>
+        <location filename="SandMan.cpp" line="1803"/>
         <source>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update v%1 available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;Sandboxie-Plus 新版本 v%1 可用&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2835"/>
+        <location filename="SandMan.cpp" line="2961"/>
         <source>No Force Process</source>
         <translation>没有强制沙盒化程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1791"/>
+        <location filename="SandMan.cpp" line="1896"/>
         <source>Boxes: %1 (%2 active)  |  Processes: %3  |  Memory: %4</source>
         <translation>沙盒: %1（%2 活跃）  |  进程: %3  |  内存: %4</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6494"/>
+        <location filename="SandMan.cpp" line="6860"/>
         <source>Reset Columns</source>
         <translation>重置列</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6495"/>
+        <location filename="SandMan.cpp" line="6861"/>
         <source>Copy Cell</source>
         <translation>复制此格</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6496"/>
+        <location filename="SandMan.cpp" line="6862"/>
         <source>Copy Row</source>
         <translation>复制此行</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6497"/>
+        <location filename="SandMan.cpp" line="6863"/>
         <source>Copy Panel</source>
         <translation>复制此表</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1872"/>
+        <location filename="SandMan.cpp" line="2004"/>
         <source>Time|Message</source>
         <translation>时间|消息</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1889"/>
+        <location filename="SandMan.cpp" line="2025"/>
         <source>Sbie Messages</source>
         <translation>沙盒消息</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1914"/>
+        <location filename="SandMan.cpp" line="2040"/>
         <source>Trace Log</source>
         <translation>跟踪日志</translation>
     </message>
@@ -6730,238 +7787,238 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>显示/隐藏</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1014"/>
-        <location filename="SandMan.cpp" line="1303"/>
+        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1408"/>
         <source>&amp;Sandbox</source>
         <oldsource>Sandbo&amp;x</oldsource>
         <translation>沙盒(&amp;X)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1018"/>
-        <location filename="SandMan.cpp" line="1618"/>
-        <location filename="SandMan.cpp" line="1619"/>
+        <location filename="SandMan.cpp" line="1123"/>
+        <location filename="SandMan.cpp" line="1723"/>
+        <location filename="SandMan.cpp" line="1724"/>
         <source>Create New Box</source>
         <translation>新建沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1019"/>
+        <location filename="SandMan.cpp" line="1124"/>
         <source>Create Box Group</source>
         <translation>新建沙盒组</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1031"/>
-        <location filename="SandMan.cpp" line="1210"/>
+        <location filename="SandMan.cpp" line="1136"/>
+        <location filename="SandMan.cpp" line="1315"/>
         <source>Terminate All Processes</source>
         <translation>终止所有进程</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1156"/>
+        <location filename="SandMan.cpp" line="1261"/>
         <source>Disable File Recovery</source>
         <translation>禁用文件恢复</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1159"/>
+        <location filename="SandMan.cpp" line="1264"/>
         <source>Disable Message Popup</source>
         <oldsource>Disable Message PopUp</oldsource>
         <translation>禁用消息弹窗</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="921"/>
+        <location filename="SandMan.cpp" line="1023"/>
         <source>&amp;Maintenance</source>
         <translation>维护(&amp;M)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="922"/>
+        <location filename="SandMan.cpp" line="1024"/>
         <source>Connect</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="923"/>
+        <location filename="SandMan.cpp" line="1025"/>
         <source>Disconnect</source>
         <translation>断开</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="925"/>
+        <location filename="SandMan.cpp" line="1027"/>
         <source>Stop All</source>
         <translation>停止所有</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="926"/>
+        <location filename="SandMan.cpp" line="1028"/>
         <source>&amp;Advanced</source>
         <translation>高级(&amp;A)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="927"/>
+        <location filename="SandMan.cpp" line="1029"/>
         <source>Install Driver</source>
         <translation>安装驱动</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="928"/>
+        <location filename="SandMan.cpp" line="1030"/>
         <source>Start Driver</source>
         <translation>启动驱动</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="929"/>
+        <location filename="SandMan.cpp" line="1031"/>
         <source>Stop Driver</source>
         <translation>停止驱动</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="930"/>
+        <location filename="SandMan.cpp" line="1032"/>
         <source>Uninstall Driver</source>
         <translation>卸载驱动</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="932"/>
+        <location filename="SandMan.cpp" line="1034"/>
         <source>Install Service</source>
         <translation>安装服务</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="933"/>
+        <location filename="SandMan.cpp" line="1035"/>
         <source>Start Service</source>
         <translation>启动服务</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="934"/>
+        <location filename="SandMan.cpp" line="1036"/>
         <source>Stop Service</source>
         <translation>停止服务</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="935"/>
+        <location filename="SandMan.cpp" line="1037"/>
         <source>Uninstall Service</source>
         <translation>卸载服务</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="966"/>
+        <location filename="SandMan.cpp" line="1068"/>
         <source>Setup Wizard</source>
         <translation>设置向导</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="969"/>
+        <location filename="SandMan.cpp" line="1071"/>
         <source>Uninstall All</source>
         <translation>全部卸载</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1074"/>
-        <location filename="SandMan.cpp" line="1271"/>
+        <location filename="SandMan.cpp" line="1179"/>
+        <location filename="SandMan.cpp" line="1376"/>
         <source>Exit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1077"/>
-        <location filename="SandMan.cpp" line="1273"/>
+        <location filename="SandMan.cpp" line="1182"/>
+        <location filename="SandMan.cpp" line="1378"/>
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="975"/>
+        <location filename="SandMan.cpp" line="1077"/>
         <source>Simple View</source>
         <translation>简易视图</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="976"/>
+        <location filename="SandMan.cpp" line="1078"/>
         <source>Advanced View</source>
         <translation>高级视图</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="981"/>
+        <location filename="SandMan.cpp" line="1083"/>
         <source>Always on Top</source>
         <translation>窗口置顶</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1084"/>
+        <location filename="SandMan.cpp" line="1189"/>
         <source>Show Hidden Boxes</source>
         <translation>显示隐藏沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1086"/>
+        <location filename="SandMan.cpp" line="1191"/>
         <source>Show All Sessions</source>
         <translation>显示所有会话的进程</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1103"/>
+        <location filename="SandMan.cpp" line="1208"/>
         <source>Refresh View</source>
         <translation>刷新视图</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1109"/>
+        <location filename="SandMan.cpp" line="1214"/>
         <source>Clean Up</source>
         <translation>清理</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1110"/>
+        <location filename="SandMan.cpp" line="1215"/>
         <source>Cleanup Processes</source>
         <translation>清理所有记录</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1112"/>
+        <location filename="SandMan.cpp" line="1217"/>
         <source>Cleanup Message Log</source>
         <translation>清理消息日志</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1113"/>
+        <location filename="SandMan.cpp" line="1218"/>
         <source>Cleanup Trace Log</source>
         <translation>清理跟踪日志</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1114"/>
+        <location filename="SandMan.cpp" line="1219"/>
         <source>Cleanup Recovery Log</source>
         <translation>清理恢复日志</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1116"/>
+        <location filename="SandMan.cpp" line="1221"/>
         <source>Keep terminated</source>
         <translation>在视图中保留被终止的进程</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1141"/>
+        <location filename="SandMan.cpp" line="1246"/>
         <source>&amp;Options</source>
         <translation>选项(&amp;O)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1142"/>
-        <location filename="SandMan.cpp" line="1334"/>
+        <location filename="SandMan.cpp" line="1247"/>
+        <location filename="SandMan.cpp" line="1439"/>
         <source>Global Settings</source>
         <translation>全局设置</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1190"/>
-        <location filename="SandMan.cpp" line="1344"/>
+        <location filename="SandMan.cpp" line="1295"/>
+        <location filename="SandMan.cpp" line="1449"/>
         <source>Reset all hidden messages</source>
         <translation>重置所有已隐藏消息</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1191"/>
-        <location filename="SandMan.cpp" line="1345"/>
+        <location filename="SandMan.cpp" line="1296"/>
+        <location filename="SandMan.cpp" line="1450"/>
         <source>Reset all GUI options</source>
         <translation>重置所有图形界面设置选项</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1239"/>
         <source>Trace Logging</source>
         <translation>启用跟踪日志</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="977"/>
+        <location filename="SandMan.cpp" line="1079"/>
         <source>Vintage View (like SbieCtrl)</source>
         <translation>经典视图(类似 SbieCtrl)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="987"/>
+        <location filename="SandMan.cpp" line="1089"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1001"/>
+        <location filename="SandMan.cpp" line="1106"/>
         <source>Visit Support Forum</source>
         <translation>访问用户支持论坛</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1000"/>
+        <location filename="SandMan.cpp" line="1105"/>
         <source>Online Documentation</source>
         <translation>在线文档</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="593"/>
+        <location filename="SandMan.cpp" line="683"/>
         <source>Something is about to be installed into box %1. Take a snapshot of the box first, so that the installation can be gone back on (Snapshots Manager)?
 
 Yes turns this on for all boxes; it can be turned off again in the global settings, on the Wine page.</source>
@@ -6970,326 +8027,331 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
 选择“是”将为所有沙盒启用此选项；日后可在全局设置的 Wine 页面中重新关闭。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="595"/>
+        <location filename="SandMan.cpp" line="685"/>
         <source>Don&apos;t ask again</source>
         <translation>不再询问</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="614"/>
-        <location filename="SandMan.cpp" line="3556"/>
+        <location filename="SandMan.cpp" line="704"/>
+        <location filename="SandMan.cpp" line="3682"/>
         <source>Sandboxie-Plus Insider [%1]</source>
         <translation>Sandboxie-Plus 内部版本 [%1]</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="723"/>
+        <location filename="SandMan.cpp" line="822"/>
         <source>%1: setup: %2</source>
         <translation>%1：初始化：%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="736"/>
+        <location filename="SandMan.cpp" line="835"/>
         <source>%1: templates suggested for what is in this box: %2. They can be turned on in the box&apos;s options under App Templates.</source>
         <translation>%1：根据沙盒内容推荐启用以下模板：%2。可在该沙盒选项的“应用模板”中开启。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="738"/>
+        <location filename="SandMan.cpp" line="837"/>
         <source>%1: templates of this box that are not meant for its version of Wine: %2.</source>
         <translation>%1：此沙盒中的以下模板不适用于当前 Wine 版本：%2。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="749"/>
+        <location filename="SandMan.cpp" line="848"/>
         <source>%1: setup finished.</source>
         <translation>%1：初始化完成。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="751"/>
+        <location filename="SandMan.cpp" line="850"/>
         <source>%1: setup incomplete, the program was not started; it is tried again with the next start. %2</source>
         <translation>%1：初始化未完成，程序未启动；将在下次启动时重试。%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="946"/>
+        <location filename="SandMan.cpp" line="1048"/>
         <source>Start the Wineboxie service so that it stays until it is stopped. Without this it is started when it is needed and leaves when no box is running.</source>
         <translation>启动 Wineboxie 服务并保持常驻直到手动停止。若未启用，该服务仅在需要时按需启动，并在没有沙盒运行时自动退出。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="953"/>
+        <location filename="SandMan.cpp" line="1055"/>
         <source>Virtual Disks</source>
         <translation>虚拟磁盘</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="994"/>
+        <location filename="SandMan.cpp" line="1096"/>
         <source>Contribute to Sandboxie-Plus</source>
         <translation>为 Sandboxie-Plus 贡献力量</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="995"/>
+        <location filename="SandMan.cpp" line="1097"/>
         <source>Troubleshooting Wizard</source>
         <translation>故障排除向导</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="997"/>
+        <location filename="SandMan.cpp" line="1099"/>
         <source>Troubleshoot with an AI Agent</source>
         <translation>使用 AI 智能体排查问题</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="998"/>
+        <location filename="SandMan.cpp" line="1100"/>
         <source>Set up an AI agent to look at a sandbox with you - which clients are supported, and the exact configuration each one needs.</source>
         <translation>设置一个 AI 智能体与你一起查看沙盒——支持哪些客户端，以及每个客户端所需的确切配置。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1003"/>
+        <location filename="SandMan.cpp" line="1102"/>
+        <source>Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1108"/>
         <source>Check for Updates</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1005"/>
+        <location filename="SandMan.cpp" line="1110"/>
         <source>About the Qt Framework</source>
         <translation>关于 Qt 框架</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1006"/>
-        <location filename="SandMan.cpp" line="6614"/>
+        <location filename="SandMan.cpp" line="1111"/>
+        <location filename="SandMan.cpp" line="6987"/>
         <source>About Sandboxie-Plus</source>
         <translation>关于 Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1016"/>
-        <location filename="SandMan.cpp" line="1305"/>
+        <location filename="SandMan.cpp" line="1121"/>
+        <location filename="SandMan.cpp" line="1410"/>
         <source>&amp;Winebox</source>
         <translation>Winebox(&amp;W)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1021"/>
-        <location filename="SandMan.cpp" line="1314"/>
+        <location filename="SandMan.cpp" line="1126"/>
+        <location filename="SandMan.cpp" line="1419"/>
         <source>Import Wine Prefixes</source>
         <translation>导入 Wine 前缀</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1022"/>
-        <location filename="SandMan.cpp" line="1315"/>
+        <location filename="SandMan.cpp" line="1127"/>
+        <location filename="SandMan.cpp" line="1420"/>
         <source>Install a Program...</source>
         <translation>安装程序...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1029"/>
-        <location filename="SandMan.cpp" line="1208"/>
+        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1313"/>
         <source>Run Sandboxed</source>
         <translation>在沙盒中运行</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1032"/>
-        <location filename="SandMan.cpp" line="1211"/>
+        <location filename="SandMan.cpp" line="1137"/>
+        <location filename="SandMan.cpp" line="1316"/>
         <source>Lock All Encrypted Boxes</source>
         <translation>锁定所有加密沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1037"/>
-        <location filename="SandMan.cpp" line="1232"/>
+        <location filename="SandMan.cpp" line="1142"/>
+        <location filename="SandMan.cpp" line="1337"/>
         <source>Is Window Sandboxed?</source>
         <oldsource>Is Window Sandboxed</oldsource>
         <translation>检查窗口是否沙盒化</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1063"/>
-        <location filename="SandMan.cpp" line="1261"/>
+        <location filename="SandMan.cpp" line="1168"/>
+        <location filename="SandMan.cpp" line="1366"/>
         <source>Return to Default Desktop</source>
         <translation>返回默认桌面</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1095"/>
+        <location filename="SandMan.cpp" line="1200"/>
         <source>Show File Panel</source>
         <translation>显示文件面板</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1224"/>
         <source>Auto Expand Tree</source>
         <translation>自动展开目录</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1170"/>
+        <location filename="SandMan.cpp" line="1275"/>
         <source>AI Agent Connection (MCP)</source>
         <translation>AI 智能体连接（MCP）</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1172"/>
-        <location filename="SandMan.cpp" line="4196"/>
+        <location filename="SandMan.cpp" line="1277"/>
+        <location filename="SandMan.cpp" line="4337"/>
         <source>Let a local AI agent inspect this Sandboxie installation. Off until you turn it on, and unreachable from inside a sandbox.</source>
         <translation>允许本地 AI 智能体检查此 Sandboxie 安装。在你开启之前它处于关闭状态，并且无法从沙盒内部访问。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1279"/>
         <source>AI Agent Session Window</source>
         <translation>AI 智能体会话窗口</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1175"/>
+        <location filename="SandMan.cpp" line="1280"/>
         <source>Everything the agent has asked for and what you answered. Opens on its own when an agent connects.</source>
         <translation>智能体请求的一切以及你的答复。智能体连接时会自动打开。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1178"/>
-        <location filename="SandMan.cpp" line="1352"/>
-        <location filename="SandMan.cpp" line="1634"/>
-        <location filename="SandMan.cpp" line="1635"/>
+        <location filename="SandMan.cpp" line="1283"/>
+        <location filename="SandMan.cpp" line="1457"/>
+        <location filename="SandMan.cpp" line="1739"/>
+        <location filename="SandMan.cpp" line="1740"/>
         <source>Edit Sandboxie.ini</source>
         <translation>编辑 Sandboxie 配置文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1181"/>
+        <location filename="SandMan.cpp" line="1286"/>
         <source>Edit Templates.ini</source>
         <translation>编辑模板配置文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1183"/>
+        <location filename="SandMan.cpp" line="1288"/>
         <source>Edit Sandboxie-Plus.ini</source>
         <translation>编辑 Sandboxie-Plus 配置文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1187"/>
-        <location filename="SandMan.cpp" line="1355"/>
+        <location filename="SandMan.cpp" line="1292"/>
+        <location filename="SandMan.cpp" line="1460"/>
         <source>Reload configuration</source>
         <translation>重新加载配置文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1207"/>
+        <location filename="SandMan.cpp" line="1312"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1236"/>
+        <location filename="SandMan.cpp" line="1341"/>
         <source>Resource Access Monitor</source>
         <translation>资源访问监控</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1279"/>
+        <location filename="SandMan.cpp" line="1384"/>
         <source>Programs</source>
         <translation>程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1280"/>
+        <location filename="SandMan.cpp" line="1385"/>
         <source>Files and Folders</source>
         <translation>文件和目录</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1311"/>
+        <location filename="SandMan.cpp" line="1416"/>
         <source>Create New Sandbox</source>
         <translation>新建沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1312"/>
+        <location filename="SandMan.cpp" line="1417"/>
         <source>Create New Group</source>
         <translation>新建沙盒组</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1322"/>
+        <location filename="SandMan.cpp" line="1427"/>
         <source>Set Container Folder</source>
         <translation>设置沙盒容器目录</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1325"/>
+        <location filename="SandMan.cpp" line="1430"/>
         <source>Set Layout and Groups</source>
         <translation>设置布局和组</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1327"/>
+        <location filename="SandMan.cpp" line="1432"/>
         <source>Reveal Hidden Boxes</source>
         <translation>显示隐藏的沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1333"/>
+        <location filename="SandMan.cpp" line="1438"/>
         <source>&amp;Configure</source>
         <translation>配置(&amp;C)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1337"/>
+        <location filename="SandMan.cpp" line="1442"/>
         <source>Program Alerts</source>
         <translation>程序警报</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1339"/>
+        <location filename="SandMan.cpp" line="1444"/>
         <source>Windows Shell Integration</source>
         <translation>Windows Shell 界面集成</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1341"/>
+        <location filename="SandMan.cpp" line="1446"/>
         <source>Software Compatibility</source>
         <translation>软件兼容性</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1350"/>
+        <location filename="SandMan.cpp" line="1455"/>
         <source>Lock Configuration</source>
         <translation>锁定配置</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1369"/>
+        <location filename="SandMan.cpp" line="1474"/>
         <source>Sandbox %1</source>
         <translation>沙盒 %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1412"/>
+        <location filename="SandMan.cpp" line="1517"/>
         <source>New-Box Menu</source>
         <translation>新建沙盒菜单</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1423"/>
-        <location filename="SandMan.cpp" line="1606"/>
-        <location filename="SandMan.cpp" line="1607"/>
+        <location filename="SandMan.cpp" line="1528"/>
+        <location filename="SandMan.cpp" line="1711"/>
+        <location filename="SandMan.cpp" line="1712"/>
         <source>Cleanup</source>
         <translation>清理</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1432"/>
+        <location filename="SandMan.cpp" line="1537"/>
         <source>Edit-ini Menu</source>
         <translation>编辑配置菜单</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1450"/>
+        <location filename="SandMan.cpp" line="1555"/>
         <source>AI Agent</source>
         <translation>AI 智能体</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1481"/>
+        <location filename="SandMan.cpp" line="1586"/>
         <source>Toolbar Items</source>
         <translation>工具栏项目</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1483"/>
+        <location filename="SandMan.cpp" line="1588"/>
         <source>Reset Toolbar</source>
         <translation>重置工具栏</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1709"/>
+        <location filename="SandMan.cpp" line="1814"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Support Sandboxie-Plus on Patreon&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;在 Patreon 上捐赠 Sandboxie-Plus&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1710"/>
+        <location filename="SandMan.cpp" line="1815"/>
         <source>Click to open web browser</source>
         <translation>在浏览器打开捐赠页面</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1924"/>
+        <location filename="SandMan.cpp" line="2050"/>
         <source>Time|Box Name|File Path</source>
         <translation>时间|沙盒名称|文件路径</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1138"/>
-        <location filename="SandMan.cpp" line="1284"/>
-        <location filename="SandMan.cpp" line="1940"/>
+        <location filename="SandMan.cpp" line="1243"/>
+        <location filename="SandMan.cpp" line="1389"/>
+        <location filename="SandMan.cpp" line="2068"/>
         <source>Recovery Log</source>
         <translation>恢复日志</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1699"/>
+        <location filename="SandMan.cpp" line="1804"/>
         <source>Click to download update</source>
         <translation>点击下载更新</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2031"/>
+        <location filename="SandMan.cpp" line="2157"/>
         <source>Do you want to close Sandboxie Manager?</source>
         <translation>确定要关闭 Sandboxie 管理器？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2047"/>
+        <location filename="SandMan.cpp" line="2173"/>
         <source>Sandboxie-Plus was running in portable mode, now it has to clean up the created services. This will prompt for administrative privileges.
 
 Do you want to do the clean up?</source>
@@ -7298,34 +8360,34 @@ Do you want to do the clean up?</source>
 是否进行清理？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2048"/>
-        <location filename="SandMan.cpp" line="2911"/>
-        <location filename="SandMan.cpp" line="3602"/>
-        <location filename="SandMan.cpp" line="5363"/>
-        <location filename="SandMan.cpp" line="5857"/>
-        <location filename="SandMan.cpp" line="5873"/>
+        <location filename="SandMan.cpp" line="2174"/>
+        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3728"/>
+        <location filename="SandMan.cpp" line="5441"/>
+        <location filename="SandMan.cpp" line="5935"/>
+        <location filename="SandMan.cpp" line="5951"/>
         <source>Don&apos;t show this message again.</source>
         <translation>不再显示此消息。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2288"/>
+        <location filename="SandMan.cpp" line="2414"/>
         <source>This box provides &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enhanced security isolation&lt;/a&gt;, it is suitable to test untrusted software.</source>
         <oldsource>This box provides enhanced security isolation, it is suitable to test untrusted software.</oldsource>
         <translation>此类沙盒提供&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;增强的安全隔离&lt;/a&gt;，适合测试不受信任的软件。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2292"/>
+        <location filename="SandMan.cpp" line="2418"/>
         <source>This box provides standard isolation, it is suitable to run your software to enhance security.</source>
         <translation>此类沙盒提供标准的隔离，它适用于以安全的方式来运行您的软件。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2296"/>
+        <location filename="SandMan.cpp" line="2422"/>
         <source>This box does not enforce isolation, it is intended to be used as an &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;application compartment&lt;/a&gt; for software virtualization only.</source>
         <oldsource>This box does not enforce isolation, it is intended to be used as an application compartment for software virtualization only.</oldsource>
         <translation>此类沙盒不强制实施安全隔离，仅用于提供软件虚拟化的&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;应用程序隔离&lt;/a&gt;模式。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2304"/>
+        <location filename="SandMan.cpp" line="2430"/>
         <source>&lt;br /&gt;&lt;br /&gt;This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to all user data&lt;/a&gt; locations, except explicitly granted in the Resource Access options.</source>
         <oldsource>
 
@@ -7333,7 +8395,7 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <translation>&lt;br /&gt;&lt;br /&gt;此类沙盒会&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;阻止访问所有用户数据位置&lt;/a&gt;，但“资源访问”选项中明确授权的位置除外。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2570"/>
+        <location filename="SandMan.cpp" line="2696"/>
         <source>Unknown operation &apos;%1&apos; requested via command line</source>
         <translation>来自命令行的未知操作请求 &apos;%1&apos;</translation>
     </message>
@@ -7415,199 +8477,194 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
     </translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3205"/>
+        <location filename="SandMan.cpp" line="3331"/>
         <source>Executing OnBoxDelete: %1</source>
         <translation>在删除沙盒时执行: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3248"/>
+        <location filename="SandMan.cpp" line="3374"/>
         <source>Auto Deleting %1 Content</source>
         <translation>自动删除 %1 的内容</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3333"/>
+        <location filename="SandMan.cpp" line="3459"/>
         <source>Removed Shortcut: %1</source>
         <translation>移除快捷方式: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3428"/>
+        <location filename="SandMan.cpp" line="3554"/>
         <source>Updated Shortcut to: %1</source>
         <translation>更新快捷方式到: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3430"/>
+        <location filename="SandMan.cpp" line="3556"/>
         <source>Added Shortcut to: %1</source>
         <translation>添加快捷方式: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3532"/>
+        <location filename="SandMan.cpp" line="3658"/>
         <source>Auto deleting content of %1</source>
         <translation>自动删除 %1 的内容</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3546"/>
+        <location filename="SandMan.cpp" line="3672"/>
         <source>Auto removing sandbox %1</source>
         <translation>自动删除沙盒 %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>%1 Directory: %2</source>
         <translation>%1 目录: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Application</source>
         <translation>应用程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Installation</source>
         <translation>安装</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
-        <location filename="SandMan.cpp" line="5511"/>
-        <location filename="SandMan.cpp" line="6215"/>
+        <location filename="SandMan.cpp" line="5587"/>
+        <location filename="SandMan.cpp" line="5589"/>
+        <location filename="SandMan.cpp" line="6293"/>
         <source>Sandboxie-Plus - Error</source>
         <translation>Sandboxie-Plus - 错误</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
+        <location filename="SandMan.cpp" line="5587"/>
         <source>Failed to stop all Sandboxie components</source>
         <translation>停止全部的 Sandboxie 组件失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5511"/>
+        <location filename="SandMan.cpp" line="5589"/>
         <source>Failed to start required Sandboxie components</source>
         <translation>启动所需的 Sandboxie 组件失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5983"/>
+        <location filename="SandMan.cpp" line="6061"/>
         <source>Sandboxie config has been reloaded</source>
         <translation>已重载沙盒配置文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5151"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
-        <translation>此赞助者证书在该版本无效，请获取可用的新许可证，</translation>
+        <translation type="vanished">此赞助者证书在该版本无效，请获取可用的新许可证，</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5154"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
-        <translation>此赞助者证书已过期%1，请获取可用的新许可证</translation>
+        <translation type="vanished">此赞助者证书已过期%1，请获取可用的新许可证</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5155"/>
         <source>, but it remains valid for the current build</source>
-        <translation>，但它对当前版本仍然有效</translation>
+        <translation type="vanished">，但它对当前版本仍然有效</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5157"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
-        <translation>此赞助者证书将在 %1 天后过期，请获取可用的新许可证</translation>
+        <translation type="vanished">此赞助者证书将在 %1 天后过期，请获取可用的新许可证</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5021"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>选定的特性只对项目赞助者可用。如果没有赞助者证书，在启用该特性的沙盒里启动的进程，将在 5 分钟后被终止。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;，以获得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
+        <translation type="vanished">选定的特性只对项目赞助者可用。如果没有赞助者证书，在启用该特性的沙盒里启动的进程，将在 5 分钟后被终止。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;，以获得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="619"/>
+        <location filename="SandMan.cpp" line="709"/>
         <source> (Administrator)</source>
         <translation> （管理员）</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1024"/>
+        <location filename="SandMan.cpp" line="1129"/>
         <source>Import Boxes</source>
         <translation>导入沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1026"/>
+        <location filename="SandMan.cpp" line="1131"/>
         <source>Export Boxes</source>
         <translation>导出沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1317"/>
+        <location filename="SandMan.cpp" line="1422"/>
         <source>Import Sandboxes</source>
         <translation>导入沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1319"/>
+        <location filename="SandMan.cpp" line="1424"/>
         <source>Export Sandboxes</source>
         <translation>导出沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2248"/>
+        <location filename="SandMan.cpp" line="2374"/>
         <source>&lt;b&gt;Open box.&lt;/b&gt; A Wine prefix and nothing more: a Windows installation of its own for its programs, apart from the other boxes but not from your system. Its programs can read and change every file you can (the whole system is their drive Z:), use the network, and see your other programs. For software you trust and that needs no confinement. It is the one type that needs no certificate.</source>
         <translation>&lt;b&gt;开放沙盒。&lt;/b&gt;纯粹的 Wine 前缀：为其中程序提供独立的 Windows 安装环境，与其他沙盒分开，但不提供针对宿主机的访问隔离。其中的程序可以读取和修改您有权限访问的一切文件（整个系统映射为 Z: 盘）、自由访问网络并查看您的其他进程。适用于受信任且不需要限制的软件，也是唯一无需赞助者证书的沙盒类型。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2253"/>
+        <location filename="SandMan.cpp" line="2379"/>
         <source>&lt;b&gt;Application compartment.&lt;/b&gt; It keeps a program&apos;s changes together without confining the program. The box&apos;s programs see your files, but what they change or create in your home folder is written into the box and not into the real files; there it can be looked at, recovered, or deleted with the box. Processes, devices, the network and your session are shared with the system, so this is no protection from a program that means harm. For software you trust but do not want writing into your home folder.</source>
         <translation>&lt;b&gt;应用程序隔离沙盒。&lt;/b&gt;集中管理程序产生的变更而不限制程序本身。沙盒内程序可以看到您的文件，但其在主目录中修改或新建的内容均写入沙盒内部，不会改动真实文件，便于查看、恢复或随沙盒一并删除。进程、设备、网络及桌面会话均与宿主机共享，因此无法防范恶意程序。适用于受信任但不想让其污染主目录的软件。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2260"/>
+        <location filename="SandMan.cpp" line="2386"/>
         <source>&lt;b&gt;Standard isolated box.&lt;/b&gt; For software you want to keep at a distance. Its programs see your files but cannot change them: what they write to your home folder stays in the box. They run apart from your other programs and can neither see nor signal them, reach only the graphics and sound devices, have no access to your session&apos;s services (D-Bus), and are refused what a program has no business asking of the system, such as mounting or loading kernel modules. The network is there unless you block it or give the box firewall rules.</source>
         <translation>&lt;b&gt;标准隔离沙盒。&lt;/b&gt;适用于需要保持距离的软件。程序可读取您的文件但无法修改：写入主目录的内容均留在沙盒中。程序在独立空间运行，无法看到或向其他进程发送信号，仅可访问图形和音频设备，无法访问会话服务 (D-Bus)，并被禁止执行挂载或加载内核模块等越权系统请求。除非主动禁用或配置防火墙规则，否则允许访问网络。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2268"/>
+        <location filename="SandMan.cpp" line="2394"/>
         <source>&lt;b&gt;Security hardened box.&lt;/b&gt; For software you do not trust. All that a standard isolated box does, and stricter: no network unless you allow it, more requests to the system refused, and no access to the X11 display where your session offers Wayland, so that its programs cannot watch your other windows.</source>
         <translation>&lt;b&gt;安全加固沙盒。&lt;/b&gt;适用于不信任的软件。在标准隔离沙盒的基础上进一步收紧：默认禁止联网（除非显式放行）、拦截更多系统请求，且在会话支持 Wayland 时禁止访问 X11 显示服务，以防程序窥探其他窗口。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2276"/>
+        <location filename="SandMan.cpp" line="2402"/>
         <source>&lt;b&gt;With data protection&lt;/b&gt; your files are not shown to the box at all: not your home folder, not the folders of other users, and not the drives mounted under /media, /mnt and /run/media. Its programs see the Wine prefix, a home folder of the box&apos;s own, and the folders you give the box on the Resource Access page. For software that should not be able to read your documents.</source>
         <translation>&lt;b&gt;启用数据保护后&lt;/b&gt;，沙盒将完全看不到您的文件：包括您的主目录、其他用户目录，以及挂载在 /media、/mnt 和 /run/media 下的驱动器。程序仅能看到 Wine 前缀、沙盒专属的空白主目录，以及您在“资源访问”页面中授权的文件夹。适用于不应读取您个人文档的软件。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2279"/>
+        <location filename="SandMan.cpp" line="2405"/>
         <source>A box&apos;s rules are put in place when it starts and hold until it stops. Under X11 a program in any box can see your other windows and what is typed into them. A Windows program under Wine can also act as a Linux program, so no box here is as tight as a driver-based sandbox on Windows.</source>
         <translation>沙盒规则在启动时生效并持续至沙盒停止。在 X11 会话下，任何沙盒内的程序都可能看到其他窗口及其输入内容。Wine 中的 Windows 程序也能以 Linux 程序方式运行，因此此处的任何沙盒在隔离强度上均不及 Windows 上基于驱动的沙盒。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2554"/>
+        <location filename="SandMan.cpp" line="2680"/>
         <source>MCP: %1 requested via command line, now %2</source>
         <translation>MCP：%1 通过命令行请求，现为 %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>on</source>
         <translation>开</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>off</source>
         <translation>关</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>Desktop test command &apos;%1&apos; %2</source>
         <translation>桌面测试命令 &apos;%1&apos; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>ok</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>FAILED</source>
         <translation>失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2617"/>
+        <location filename="SandMan.cpp" line="2743"/>
         <source>Run in box %1</source>
         <translation>在沙盒 %1 中运行</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2618"/>
+        <location filename="SandMan.cpp" line="2744"/>
         <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
         <translation>Windows 程序 (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3741"/>
+        <location filename="SandMan.cpp" line="3867"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
         <oldsource>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
@@ -7615,125 +8672,155 @@ Please check if there is an update for sandboxie.</oldsource>
         <translation>您当前的 Windows 版本（%1）已超出此 Sandboxie 版本的支持范围，已禁用基于令牌的安全隔离。所有应用将运行在无安全隔离的应用程序隔离沙盒模式下。请检查是否有 Sandboxie 更新。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3750"/>
+        <location filename="SandMan.cpp" line="3876"/>
         <source>Don&apos;t show this message again for the current build.</source>
         <translation>对于当前版本，不再显示此消息。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3757"/>
+        <location filename="SandMan.cpp" line="3883"/>
         <source>Your Windows build %1 exceeds the current known support capabilities of your Sandboxie version, Sandboxie will attempt to use the last-known offsets which may cause system instability.</source>
         <translation>您的 Windows 版本 %1 超过了 Sandboxie 版本的当前已知支持范围，Sandboxie 将尝试使用上一个已知的配置，这可能会导致系统不稳定。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3781"/>
+        <location filename="SandMan.cpp" line="3907"/>
         <source>Do you want the setup wizard to be omitted?</source>
         <translation>是否要省略安装向导？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6138"/>
+        <location filename="SandMan.cpp" line="6216"/>
         <source>Error Status: 0x%1 (%2)</source>
         <translation>错误状态: 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6139"/>
+        <location filename="SandMan.cpp" line="6217"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6169"/>
+        <location filename="SandMan.cpp" line="6247"/>
         <source>Failed to remove old box data files</source>
         <translation>无法删除旧沙盒中的数据文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6175"/>
+        <location filename="SandMan.cpp" line="6253"/>
         <source>The operation was canceled by the user</source>
         <translation>该操作已被用户取消</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6187"/>
+        <location filename="SandMan.cpp" line="6265"/>
         <source>Unknown Error Status: 0x%1</source>
         <translation>未知错误状态: 0x%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6306"/>
+        <location filename="SandMan.cpp" line="6483"/>
+        <source>This documentation is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6491"/>
+        <source>Where do you want to open this documentation?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6493"/>
+        <source>Built-in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6494"/>
+        <source>Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6615"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6616"/>
+        <source>The offline documentation package is unavailable. Cannot open %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6662"/>
         <source>Do you want to open %1 in a sandboxed or unsandboxed Web browser?</source>
         <translation>是否打开链接 %1？您可以选择是否使用沙盒中的浏览器打开。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6310"/>
+        <location filename="SandMan.cpp" line="6666"/>
         <source>Sandboxed</source>
         <translation>沙盒中的</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6311"/>
+        <location filename="SandMan.cpp" line="6667"/>
         <source>Unsandboxed</source>
         <translation>沙盒外的</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6498"/>
+        <location filename="SandMan.cpp" line="6864"/>
         <source>Case Sensitive</source>
         <translation>区分大小写</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6499"/>
+        <location filename="SandMan.cpp" line="6865"/>
         <source>RegExp</source>
         <translation>正则表达式</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6500"/>
+        <location filename="SandMan.cpp" line="6866"/>
         <source>Highlight</source>
         <translation>高亮显示</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6501"/>
+        <location filename="SandMan.cpp" line="6867"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6502"/>
+        <location filename="SandMan.cpp" line="6868"/>
         <source>&amp;Find ...</source>
         <translation>查找(&amp;F)……</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6503"/>
+        <location filename="SandMan.cpp" line="6869"/>
         <source>All columns</source>
         <translation>所有列</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3702"/>
+        <location filename="SandMan.cpp" line="3828"/>
         <source>Default sandbox not found; creating: %1</source>
         <translation>未找到默认沙盒，正在创建：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="564"/>
+        <location filename="SandMan.cpp" line="654"/>
         <source>WARNING: Sandboxie-Plus.ini in %1 cannot be written to, settings will not be saved.</source>
         <translation>警告: %1 中的 Sandboxie-Plus.ini 不能被写入，设置将不会被保存。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1145"/>
-        <location filename="SandMan.cpp" line="1147"/>
-        <location filename="SandMan.cpp" line="1215"/>
-        <location filename="SandMan.cpp" line="1217"/>
+        <location filename="SandMan.cpp" line="1250"/>
+        <location filename="SandMan.cpp" line="1252"/>
+        <location filename="SandMan.cpp" line="1320"/>
+        <location filename="SandMan.cpp" line="1322"/>
         <source>Pause Forcing Programs</source>
         <translation>暂停强制沙盒化程序规则</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1690"/>
+        <location filename="SandMan.cpp" line="1795"/>
         <source>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus release %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;一个 Sandboxie-Plus 的新版本 %1 已准备就绪&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1694"/>
+        <location filename="SandMan.cpp" line="1799"/>
         <source>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;一个新的 Sandboxie-Plus 更新 %1 已准备就绪&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2939"/>
+        <location filename="SandMan.cpp" line="3065"/>
         <source>Cleaned up removed templates...</source>
         <translation>已清理缺失的模板……</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3599"/>
+        <location filename="SandMan.cpp" line="3725"/>
         <source>Sandboxie-Plus was started in portable mode, do you want to put the Sandbox folder into its parent directory?
 Yes will choose: %1
 No will choose: %2</source>
@@ -7742,25 +8829,24 @@ No will choose: %2</source>
 “否”将选择目录: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3798"/>
+        <location filename="SandMan.cpp" line="3924"/>
         <source>   -   NOT connected</source>
         <translation>   -   未连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4793"/>
+        <location filename="SandMan.cpp" line="5046"/>
         <source>The program %1 started in box %2 will be terminated in 5 minutes because the box was configured to use features exclusively available to project supporters.</source>
         <translation>程序 %1 在启用了项目赞助者专属功能的沙盒 %2 中启动，它将在 5 分钟后自动终止。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4795"/>
+        <location filename="SandMan.cpp" line="5048"/>
         <source>The box %1 is configured to use features exclusively available to project supporters, these presets will be ignored.</source>
         <translation>沙盒 %1 被配置为使用项目赞助者专有的沙盒类型，这些预设选项将被忽略。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4776"/>
-        <location filename="SandMan.cpp" line="4784"/>
-        <location filename="SandMan.cpp" line="4796"/>
-        <location filename="SandMan.cpp" line="5010"/>
+        <location filename="SandMan.cpp" line="5029"/>
+        <location filename="SandMan.cpp" line="5037"/>
+        <location filename="SandMan.cpp" line="5049"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;，以获得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
     </message>
@@ -7830,79 +8916,79 @@ No will choose: %2</source>
         <translation>沙盒名称：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5202"/>
+        <location filename="SandMan.cpp" line="5280"/>
         <source>Only Administrators can change the config.</source>
         <translation>仅管理员可更改该配置。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5212"/>
+        <location filename="SandMan.cpp" line="5290"/>
         <source>Please enter the configuration password.</source>
         <translation>请输入配置保护密码。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5220"/>
+        <location filename="SandMan.cpp" line="5298"/>
         <source>Login Failed: %1</source>
         <translation>登录失败：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5259"/>
+        <location filename="SandMan.cpp" line="5337"/>
         <source>Do you want to terminate all processes in all sandboxes?</source>
         <translation>确定要终止所有沙盒中的所有进程吗？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5416"/>
         <source>No Recovery</source>
         <translation>没有恢复文件</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5344"/>
+        <location filename="SandMan.cpp" line="5422"/>
         <source>No Messages</source>
         <translation>没有消息</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5362"/>
+        <location filename="SandMan.cpp" line="5440"/>
         <source>Sandboxie-Plus was started in portable mode and it needs to create necessary services. This will prompt for administrative privileges.</source>
         <translation>Sandboxie-Plus 正以便携模式启动，需要创建所需的服务，这将会寻求管理员权限。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5400"/>
+        <location filename="SandMan.cpp" line="5478"/>
         <source>CAUTION: Another agent (probably SbieCtrl.exe) is already managing this Sandboxie session, please close it first and reconnect to take over.</source>
         <translation>警告：另一代理程序 (可能是 SbieCtrl.exe) 已接管当前 Sandboxie 会话，请将其关闭，然后尝试重新连接以接管控制。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5404"/>
+        <location filename="SandMan.cpp" line="5482"/>
         <source>&lt;b&gt;ERROR:&lt;/b&gt; The Sandboxie-Plus Manager (SandMan.exe) does not have a valid signature (SandMan.exe.sig). Please download a trusted release from the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;official Download page&lt;/a&gt;.</source>
         <translation>&lt;b&gt;错误：&lt;/b&gt;Sandboxie-Plus 管理器（SandMan.exe）没有有效的签名（SandMan.exe.sig）。请从&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;官方下载&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5520"/>
+        <location filename="SandMan.cpp" line="5598"/>
         <source>Maintenance operation completed</source>
         <translation>维护作业完成</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5541"/>
+        <location filename="SandMan.cpp" line="5619"/>
         <source>Executing maintenance operation, please wait...</source>
         <translation>正在执行维护操作，请稍候……</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5685"/>
+        <location filename="SandMan.cpp" line="5763"/>
         <source>In the Plus UI, this functionality has been integrated into the main sandbox list view.</source>
         <translation>在 Plus 视图中，此功能已被整合到主沙盒列表视图。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5686"/>
+        <location filename="SandMan.cpp" line="5764"/>
         <source>Using the box/group context menu, you can move boxes and groups to other groups. You can also use drag and drop to move the items around. Alternatively, you can also use the arrow keys while holding ALT down to move items up and down within their group.&lt;br /&gt;You can create new boxes and groups from the Sandbox menu.</source>
         <translation>使用“沙盒/组”右键菜单，您可以将沙盒在沙盒组之间移动
 同时，您也可以通过 Alt + 方向键或鼠标拖动来整理列表
 另外，您可以通过右键菜单来新建“沙盒/组”。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5754"/>
+        <location filename="SandMan.cpp" line="5832"/>
         <source>Do you also want to reset hidden message boxes (yes), or only all log messages (no)?</source>
         <translation>请确认是否要重置已隐藏的消息框(选“是”)，或者仅重置所有日志消息(选“否”)？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5855"/>
+        <location filename="SandMan.cpp" line="5933"/>
         <source>You are about to edit the Templates.ini, this is generally not recommended.
 This file is part of Sandboxie and all change done to it will be reverted next time Sandboxie is updated.</source>
         <oldsource>You are about to edit the Templates.ini, thsi is generally not recommeded.
@@ -7911,145 +8997,145 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 因为该文件是 Sandboxie 的一部分并且所有的更改都将会在下次更新时被丢弃。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5871"/>
+        <location filename="SandMan.cpp" line="5949"/>
         <source>The changes will be applied automatically whenever the file gets saved.</source>
         <translation>更改将在文件被保存时被自动应用。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5872"/>
+        <location filename="SandMan.cpp" line="5950"/>
         <source>The changes will be applied automatically as soon as the editor is closed.</source>
         <translation>编辑器被关闭后，更改将很快自动应用。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6141"/>
+        <location filename="SandMan.cpp" line="6219"/>
         <source>Administrator rights are required for this operation.</source>
         <translation>此操作需要管理员权限。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6142"/>
+        <location filename="SandMan.cpp" line="6220"/>
         <source>Failed to execute: %1</source>
         <translation>执行失败：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6143"/>
+        <location filename="SandMan.cpp" line="6221"/>
         <source>Failed to connect to the driver</source>
         <translation>连接驱动程序失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6144"/>
+        <location filename="SandMan.cpp" line="6222"/>
         <source>Failed to communicate with Sandboxie Service: %1</source>
         <translation>无法与 Sandboxie 服务通信：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6145"/>
+        <location filename="SandMan.cpp" line="6223"/>
         <source>An incompatible Sandboxie %1 was found. Compatible versions: %2</source>
         <translation>发现不兼容的 Sandboxie %1，兼容的版本：%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6146"/>
+        <location filename="SandMan.cpp" line="6224"/>
         <source>Can&apos;t find Sandboxie installation path.</source>
         <translation>无法找到 Sandboxie 的安装路径。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6147"/>
+        <location filename="SandMan.cpp" line="6225"/>
         <source>Failed to copy configuration from sandbox %1: %2</source>
         <translation>复制沙盒配置 %1: %2 失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6148"/>
+        <location filename="SandMan.cpp" line="6226"/>
         <source>A sandbox of the name %1 already exists</source>
         <translation>名为 %1 的沙盒已存在</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6149"/>
+        <location filename="SandMan.cpp" line="6227"/>
         <source>Failed to delete sandbox %1: %2</source>
         <translation>删除沙盒 %1: %2 失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6150"/>
+        <location filename="SandMan.cpp" line="6228"/>
         <source>The sandbox name can not be longer than 32 characters.</source>
         <translation>沙盒名称不能超过 32 个字符。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6151"/>
+        <location filename="SandMan.cpp" line="6229"/>
         <source>The sandbox name can not be a device name.</source>
         <translation>沙盒名称不能为设备名称。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6152"/>
+        <location filename="SandMan.cpp" line="6230"/>
         <source>The sandbox name can contain only letters, digits and underscores which are displayed as spaces.</source>
         <translation>沙盒名称只能包含字母、数字和下划线(显示为空格)。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6153"/>
+        <location filename="SandMan.cpp" line="6231"/>
         <source>Failed to terminate all processes</source>
         <translation>终止所有进程失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6154"/>
+        <location filename="SandMan.cpp" line="6232"/>
         <source>Delete protection is enabled for the sandbox</source>
         <translation>该沙盒已启用删除保护</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6155"/>
+        <location filename="SandMan.cpp" line="6233"/>
         <source>All sandbox processes must be stopped before the box content can be deleted</source>
         <translation>在删除沙盒内容之前，必须先停止沙盒内的所有进程</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6156"/>
+        <location filename="SandMan.cpp" line="6234"/>
         <source>Error deleting sandbox folder: %1</source>
         <translation>删除沙盒文件夹出错：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6157"/>
+        <location filename="SandMan.cpp" line="6235"/>
         <source>All processes in a sandbox must be stopped before it can be renamed.</source>
         <oldsource>A all processes in a sandbox must be stopped before it can be renamed.</oldsource>
         <translation>必须先停止沙盒中的所有进程，然后才能对其进行重命名。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6159"/>
+        <location filename="SandMan.cpp" line="6237"/>
         <source>A sandbox must be emptied before it can be deleted.</source>
         <translation>沙盒被删除前必须清空。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6160"/>
+        <location filename="SandMan.cpp" line="6238"/>
         <source>Failed to move directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>移动目录 &apos;%1&apos; 到 &apos;%2&apos; 失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6161"/>
+        <location filename="SandMan.cpp" line="6239"/>
         <source>Failed to move box image &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>无法将沙盒映像“%1”移动到“%2”</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6162"/>
+        <location filename="SandMan.cpp" line="6240"/>
         <source>This Snapshot operation can not be performed while processes are still running in the box.</source>
         <translation>因有进程正在沙盒中运行，此快照操作无法完成。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6163"/>
+        <location filename="SandMan.cpp" line="6241"/>
         <source>Failed to create directory for new snapshot</source>
         <translation>创建新快照的目录失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3571"/>
+        <location filename="SandMan.cpp" line="3697"/>
         <source>Sandboxie-Plus Version: %1 (%2)</source>
         <translation>Sandboxie-Plus 版本： %1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1030"/>
-        <location filename="SandMan.cpp" line="1209"/>
+        <location filename="SandMan.cpp" line="1135"/>
+        <location filename="SandMan.cpp" line="1314"/>
         <source>Suspend All Processes</source>
         <translation>暂停所有进程</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1069"/>
-        <location filename="SandMan.cpp" line="1266"/>
+        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1371"/>
         <source>Restart As Admin</source>
         <translation>以管理员特权重启</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2299"/>
+        <location filename="SandMan.cpp" line="2425"/>
         <source>This box will be &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; and &lt;a href=&quot;sbie://docs/black-box&quot;&gt;access to sandboxed processes will be guarded&lt;/a&gt;.</source>
         <translation>该沙盒将被&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;加密&lt;/a&gt;，且&lt;a href=&quot;sbie://docs/black-box&quot;&gt;对沙盒进程的访问会被保护&lt;/a&gt;。</translation>
     </message>
@@ -8069,7 +9155,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <translation>多个沙盒使用了此别名。请从列表中选择一个沙盒，或输入其实际名称。未进行任何更改。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="52"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="89"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
@@ -8078,7 +9164,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <translation>Sandboxie-Plus 警告</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <source>The value is not an existing directory or executable.</source>
         <translation>该目录不存在或不可执行。</translation>
     </message>
@@ -8093,89 +9179,89 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <translation>用户取消操作。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2909"/>
+        <location filename="SandMan.cpp" line="3035"/>
         <source>Some compatibility templates are missing:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Probably deleted, do you want to remove them from all boxes?</source>
         <translation>某些兼容性模板缺失：&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;这些模板可能已被删除，您是否希望将它们从所有沙盒中移除？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3024"/>
+        <location filename="SandMan.cpp" line="3150"/>
         <source>The box %1 is for %2, not for Wine&apos;s default prefix %3, and could not be renamed: %4</source>
         <translation>沙盒 %1 对应的是 %2，而非 Wine 默认前缀 %3，且无法重命名：%4</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3028"/>
+        <location filename="SandMan.cpp" line="3154"/>
         <source>The box %1 was for %2; it is %3 now, as %1 is Wine&apos;s default prefix %4.</source>
         <translation>沙盒 %1 原先对应 %2，现已改名为 %3，因为 %1 保留用于 Wine 默认前缀 %4。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3163"/>
         <source>The box %1 is Wine&apos;s default prefix %2 as well, as the box %3 is.</source>
         <translation>沙盒 %1 与沙盒 %3 同样指向 Wine 默认前缀 %2。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3043"/>
+        <location filename="SandMan.cpp" line="3169"/>
         <source>The box %1, Wine&apos;s default prefix %2, was added.</source>
         <translation>已添加对应 Wine 默认前缀 %2 的沙盒 %1。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3050"/>
+        <location filename="SandMan.cpp" line="3176"/>
         <source>The box %1 runs with the system&apos;s Wine again: it is Wine&apos;s default prefix.</source>
         <translation>沙盒 %1 已恢复使用系统 Wine：它对应 Wine 默认前缀。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3054"/>
+        <location filename="SandMan.cpp" line="3180"/>
         <source>The box %1 is an open box again: it is Wine&apos;s default prefix.</source>
         <translation>沙盒 %1 已恢复为开放沙盒：它对应 Wine 默认前缀。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3058"/>
+        <location filename="SandMan.cpp" line="3184"/>
         <source>The box %1 is no portable box: it is Wine&apos;s default prefix, Wineboxie&apos;s settings are not kept in it.</source>
         <translation>沙盒 %1 不可设为便携沙盒：它对应 Wine 默认前缀，Wineboxie 不会将设置保存在其中。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3073"/>
+        <location filename="SandMan.cpp" line="3199"/>
         <source>USB sandbox not found; creating: %1</source>
         <translation>未找到 USB 沙盒，正在创建：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3486"/>
-        <location filename="SandMan.cpp" line="3494"/>
+        <location filename="SandMan.cpp" line="3612"/>
+        <location filename="SandMan.cpp" line="3620"/>
         <source>Executing OnBoxTerminate: %1</source>
         <translation>在沙盒内所有进程终止时执行: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3536"/>
+        <location filename="SandMan.cpp" line="3662"/>
         <source>The content of %1 could not be deleted: %2</source>
         <translation>无法删除 %1 的内容：%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3572"/>
+        <location filename="SandMan.cpp" line="3698"/>
         <source>Current Config: %1</source>
         <translation>当前配置: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3574"/>
-        <location filename="SandMan.cpp" line="3576"/>
+        <location filename="SandMan.cpp" line="3700"/>
+        <location filename="SandMan.cpp" line="3702"/>
         <source>Data Directory: %1</source>
         <translation>数据存放目录: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3645"/>
+        <location filename="SandMan.cpp" line="3771"/>
         <source> for Personal use</source>
         <translation> 仅限个人使用</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3647"/>
+        <location filename="SandMan.cpp" line="3773"/>
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   -   仅用于非商业用途</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3683"/>
+        <location filename="SandMan.cpp" line="3809"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation>已从一次中断的故障排除会话中移除 %1 个残留的沙盒配置副本</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3788"/>
+        <location filename="SandMan.cpp" line="3914"/>
         <source>Sandman did not finish enumerating installed windows updates last time, it probably hangs.
 Do you want to disable Windows Updates scanning from the software compatibility detection?</source>
         <oldsource>Sandman die not finish enumerating installed windows updates last time, it probably hang.
@@ -8184,99 +9270,99 @@ Do you want to disable Windows Updates scanning from the the software compatibil
 您是否想要从软件兼容性检测中禁用 Windows 更新扫描功能？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4015"/>
+        <location filename="SandMan.cpp" line="4141"/>
         <source>Failed to configure hotkey %1, error: %2</source>
         <translation>配置快捷键 %1 失败，错误：%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4102"/>
+        <location filename="SandMan.cpp" line="4243"/>
         <source>The AI agent connection is turned off in the settings</source>
         <translation>AI 智能体连接已在设置中关闭</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4114"/>
+        <location filename="SandMan.cpp" line="4255"/>
         <source>The AI agent connection is disabled by AllowAiAgent=n in Sandboxie.ini</source>
         <translation>AI 智能体连接已被 Sandboxie.ini 中的 AllowAiAgent=n 禁用</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4135"/>
+        <location filename="SandMan.cpp" line="4276"/>
         <source>An AI agent can now connect to Sandboxie on %1%2</source>
         <translation>AI 智能体现在可以在 %1%2 上连接到 Sandboxie</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4146"/>
+        <location filename="SandMan.cpp" line="4287"/>
         <source>The AI agent connection is closed</source>
         <translation>AI 智能体连接已关闭</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4190"/>
-        <location filename="SandMan.cpp" line="4224"/>
+        <location filename="SandMan.cpp" line="4331"/>
+        <location filename="SandMan.cpp" line="4365"/>
         <source>Turned off for this machine by AllowAiAgent=n in Sandboxie.ini.</source>
         <translation>已通过 Sandboxie.ini 中的 AllowAiAgent=n 对此机器关闭。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4192"/>
+        <location filename="SandMan.cpp" line="4333"/>
         <source>Turned off in Settings, under General Config, AI Agent.</source>
         <translation>已在“设置”中的“常规配置”下的“AI 智能体”中关闭。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4194"/>
+        <location filename="SandMan.cpp" line="4335"/>
         <source>An AI agent can connect. Click to close the connection.</source>
         <translation>AI 智能体可以连接。点击以关闭连接。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4233"/>
-        <location filename="SandMan.cpp" line="4332"/>
+        <location filename="SandMan.cpp" line="4374"/>
+        <location filename="SandMan.cpp" line="4473"/>
         <source>The AI agent connection could not be opened. The message log has the reason.</source>
         <translation>无法打开 AI 智能体连接。原因见消息日志。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4256"/>
+        <location filename="SandMan.cpp" line="4397"/>
         <source>An unidentified program</source>
         <translation>一个未识别的程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4263"/>
+        <location filename="SandMan.cpp" line="4404"/>
         <source>connected, waiting to be authorised</source>
         <translation>已连接，正在等待授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4264"/>
+        <location filename="SandMan.cpp" line="4405"/>
         <source>%1 connected</source>
         <translation>%1 已连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4285"/>
+        <location filename="SandMan.cpp" line="4426"/>
         <source>MCP: ignored a connection request from %1 (asked too recently)</source>
         <translation>MCP：忽略了来自 %1 的连接请求（请求过于频繁）</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4286"/>
+        <location filename="SandMan.cpp" line="4427"/>
         <source>an unidentified application</source>
         <translation>一个未识别的应用程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4290"/>
+        <location filename="SandMan.cpp" line="4431"/>
         <source>An application</source>
         <translation>一个应用程序</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4293"/>
+        <location filename="SandMan.cpp" line="4434"/>
         <source>asking to connect</source>
         <translation>正在请求连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4294"/>
+        <location filename="SandMan.cpp" line="4435"/>
         <source>%1 is asking to connect</source>
         <translation>%1 正在请求连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4298"/>
+        <location filename="SandMan.cpp" line="4439"/>
         <source>%1 is asking to connect an AI agent to Sandboxie-Plus.</source>
         <translation>%1 正在请求将一个 AI 智能体连接到 Sandboxie-Plus。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4299"/>
+        <location filename="SandMan.cpp" line="4440"/>
         <source>Allowing this lets the agent read Sandboxie&apos;s own documentation straight away.
 
 To look at YOUR sandboxes - what exists, what is running, what was blocked - it then has to ask you for a code, which this window will show you. To change anything, start anything or stop anything, it has to ask you again, every time.
@@ -8293,338 +9379,407 @@ If you did not just ask an AI assistant to look at Sandboxie, refuse this.</sour
 如果你刚刚并没有让 AI 助手查看 Sandboxie，请拒绝此请求。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4305"/>
+        <location filename="SandMan.cpp" line="4446"/>
         <source>Allow the Connection</source>
         <translation>允许连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4315"/>
+        <location filename="SandMan.cpp" line="4456"/>
         <source>the connection was refused</source>
         <translation>连接被拒绝</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4316"/>
+        <location filename="SandMan.cpp" line="4457"/>
         <source>not connected</source>
         <translation>未连接</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4319"/>
+        <location filename="SandMan.cpp" line="4460"/>
         <source>MCP: declined a connection request from %1 (%2 in a row - further requests ignored for a minute)</source>
         <translation>MCP：拒绝了来自 %1 的连接请求（连续 %2 次——之后一分钟内的请求将被忽略）</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4323"/>
+        <location filename="SandMan.cpp" line="4464"/>
         <source>MCP: declined a connection request from %1</source>
         <translation>MCP：拒绝了来自 %1 的连接请求</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4329"/>
+        <location filename="SandMan.cpp" line="4470"/>
         <source>the connection was allowed</source>
         <translation>连接已被允许</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4358"/>
+        <location filename="SandMan.cpp" line="4499"/>
         <source>An AI agent</source>
         <translation>一个 AI 智能体</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4360"/>
+        <location filename="SandMan.cpp" line="4501"/>
         <source>waiting for the code below to be read to it</source>
         <translation>正在等待向其读取下方的代码</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4361"/>
+        <location filename="SandMan.cpp" line="4502"/>
         <source>%1 asked to be authorised</source>
         <translation>%1 请求获得授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4366"/>
+        <location filename="SandMan.cpp" line="4507"/>
         <source>MCP: %1 is asking to connect; a pairing code is displayed</source>
         <translation>MCP：%1 正在请求连接；已显示配对代码</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4371"/>
-        <location filename="SandMan.cpp" line="4392"/>
-        <location filename="SandMan.cpp" line="4400"/>
+        <location filename="SandMan.cpp" line="4512"/>
+        <location filename="SandMan.cpp" line="4533"/>
+        <location filename="SandMan.cpp" line="4541"/>
         <source>an AI agent</source>
         <translation>一个 AI 智能体</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4378"/>
+        <location filename="SandMan.cpp" line="4519"/>
         <source>this program will be authorised without asking from now on</source>
         <translation>此程序从今往后将无需询问即获授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4379"/>
+        <location filename="SandMan.cpp" line="4520"/>
         <source>MCP: %1 will be authorised without asking from now on</source>
         <translation>MCP：%1 从今往后将无需询问即获授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4385"/>
+        <location filename="SandMan.cpp" line="4526"/>
         <source>authorised - it can read freely, and must ask for anything else</source>
         <translation>已授权——它可以自由读取，其他任何操作都必须征询同意</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4386"/>
+        <location filename="SandMan.cpp" line="4527"/>
         <source>%1 is now authorised</source>
         <translation>%1 现已获得授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4387"/>
+        <location filename="SandMan.cpp" line="4528"/>
         <source>MCP: %1 is now authorised</source>
         <translation>MCP：%1 现已获得授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4394"/>
+        <location filename="SandMan.cpp" line="4535"/>
         <source>%1 failed to authorise (%2)</source>
         <translation>%1 授权失败（%2）</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4395"/>
+        <location filename="SandMan.cpp" line="4536"/>
         <source>MCP: %1 failed to authorise (%2)</source>
         <translation>MCP：%1 授权失败（%2）</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4402"/>
+        <location filename="SandMan.cpp" line="4543"/>
         <source>suspended after an hour idle - it must be authorised again</source>
         <translation>闲置一小时后已挂起——必须重新授权</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4403"/>
+        <location filename="SandMan.cpp" line="4544"/>
         <source>the session for %1 was suspended after an hour idle</source>
         <translation>%1 的会话在闲置一小时后已挂起</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4404"/>
+        <location filename="SandMan.cpp" line="4545"/>
         <source>MCP: the session for %1 was suspended after an hour idle; it can be resumed by authorising again</source>
         <translation>MCP：%1 的会话在闲置一小时后已挂起；再次授权即可恢复</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4412"/>
+        <location filename="SandMan.cpp" line="4553"/>
         <source>MCP: %1</source>
         <translation>MCP：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4558"/>
-        <location filename="SandMan.cpp" line="4562"/>
-        <location filename="SandMan.cpp" line="4568"/>
-        <location filename="SandMan.cpp" line="4570"/>
+        <location filename="SandMan.cpp" line="4702"/>
+        <location filename="SandMan.cpp" line="4712"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4775"/>
+        <location filename="SandMan.cpp" line="4745"/>
+        <location filename="SandMan.cpp" line="4826"/>
+        <location filename="SandMan.cpp" line="6670"/>
+        <source>Troubleshoot...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4746"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4751"/>
+        <source>Message Details...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4752"/>
+        <source>Copy Full Message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4768"/>
+        <source>Select a message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4769"/>
+        <source>Select a single message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4770"/>
+        <location filename="SandMan.cpp" line="4830"/>
+        <source>No troubleshooting procedure is available for this message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4771"/>
+        <source>Troubleshoot the selected message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4802"/>
+        <source>Message Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4805"/>
+        <source>Time: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4807"/>
+        <source>Message: SBIE%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4809"/>
+        <source>Sandbox: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4811"/>
+        <source>Process: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4822"/>
+        <source>Copy</source>
+        <translation type="unfinished">复制</translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4824"/>
+        <location filename="SandMan.cpp" line="6482"/>
+        <location filename="SandMan.cpp" line="6491"/>
+        <location filename="SandMan.cpp" line="6614"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="5028"/>
         <source>The box %1 is configured to use features exclusively available to project supporters.</source>
         <translation>沙盒 %1 被设置为仅对项目赞助者开放的功能。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4780"/>
+        <location filename="SandMan.cpp" line="5033"/>
         <source>The box %1 is configured to use features which require an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>沙盒 %1 已配置为使用需要&lt;b&gt;高级&lt;/b&gt;赞助者证书的功能。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4782"/>
-        <location filename="SandMan.cpp" line="5008"/>
+        <location filename="SandMan.cpp" line="5035"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升级您的许可证&lt;/a&gt; 以解锁高级功能。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5004"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
-        <translation>所选功能需要&lt;b&gt;高级&lt;/b&gt;赞助者证书。</translation>
+        <translation type="vanished">所选功能需要&lt;b&gt;高级&lt;/b&gt;赞助者证书。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5006"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
-        <translation>&lt;br /&gt;您需要在Patreon赞助上成为Great或更高级别以便解锁这个功能。</translation>
+        <translation type="vanished">&lt;br /&gt;您需要在Patreon赞助上成为Great或更高级别以便解锁这个功能。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5018"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>您所选择的特性仅适用于项目赞助者。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;, 获取一份 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
+        <translation type="vanished">您所选择的特性仅适用于项目赞助者。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;, 获取一份 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5064"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
-        <translation>您尝试使用的许可证已被封禁，这意味着它已因故失效。任何使用该许可证的企图都构成对其使用条款的违反！</translation>
+        <translation type="vanished">您尝试使用的许可证已被封禁，这意味着它已因故失效。任何使用该许可证的企图都构成对其使用条款的违反！</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5076"/>
         <source>The Certificate Signature is invalid!</source>
-        <translation>许可证的签名无效！</translation>
+        <translation type="vanished">许可证的签名无效！</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5077"/>
         <source>The Certificate is not suitable for this product.</source>
-        <translation>该许可证不适用于本产品。</translation>
+        <translation type="vanished">该许可证不适用于本产品。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5078"/>
         <source>The Certificate is node locked.</source>
-        <translation>该许可证已被节点锁定。</translation>
+        <translation type="vanished">该许可证已被节点锁定。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5082"/>
         <source>The support certificate is not valid.
 Error: %1</source>
-        <translation>该赞助者证书无效。
+        <translation type="vanished">该赞助者证书无效。
 错误：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5146"/>
         <source>The evaluation period has expired!!!</source>
         <oldsource>The evaluation periode has expired!!!</oldsource>
-        <translation>已超过评估期限！！！</translation>
+        <translation type="vanished">已超过评估期限！！！</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5260"/>
-        <location filename="SandMan.cpp" line="5291"/>
+        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5369"/>
         <source>Don&apos;t ask in future</source>
         <translation>不再询问</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5290"/>
+        <location filename="SandMan.cpp" line="5368"/>
         <source>Do you want to terminate all processes in encrypted sandboxes, and unmount them?</source>
         <translation>确定要终止加密沙盒中的所有进程并卸载加密沙盒吗？</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5317"/>
+        <location filename="SandMan.cpp" line="5395"/>
         <source>Please enter the duration, in seconds, for disabling Forced Programs rules.</source>
         <translation>请输入「暂停强制沙盒化程序规则」的持续时间以秒为单位。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5513"/>
+        <location filename="SandMan.cpp" line="5591"/>
         <source>Maintenance operation failed (%1)</source>
         <translation>维护作业执行失败 (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5941"/>
+        <location filename="SandMan.cpp" line="6019"/>
         <source>No editor could be started for %1. Set one in the settings, under General Config.</source>
         <translation>无法为 %1 启动任何编辑器。请在全局设置的“常规选项”中指定编辑器。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6164"/>
+        <location filename="SandMan.cpp" line="6242"/>
         <source>Failed to copy box data files</source>
         <translation>复制沙盒数据文件失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6165"/>
+        <location filename="SandMan.cpp" line="6243"/>
         <source>Snapshot not found</source>
         <translation>没有找到快照</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6166"/>
+        <location filename="SandMan.cpp" line="6244"/>
         <source>Error merging snapshot directories &apos;%1&apos; with &apos;%2&apos;, the snapshot has not been fully merged.</source>
         <translation>合并快照目录 &apos;%1&apos; 和 &apos;%2&apos; 出错，快照没有被完全合并。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6167"/>
+        <location filename="SandMan.cpp" line="6245"/>
         <source>Failed to remove old snapshot directory &apos;%1&apos;</source>
         <translation>移除旧快照的目录 &apos;%1&apos; 失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6168"/>
+        <location filename="SandMan.cpp" line="6246"/>
         <source>Can&apos;t remove a snapshot that is shared by multiple later snapshots</source>
         <translation>无法移除被多个后续快照所共享的快照</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6170"/>
+        <location filename="SandMan.cpp" line="6248"/>
         <source>You are not authorized to update configuration in section &apos;%1&apos;</source>
         <translation>您未被授权在 &apos;%1&apos; 更新配置</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6171"/>
+        <location filename="SandMan.cpp" line="6249"/>
         <source>Failed to set configuration setting %1 in section %2: %3</source>
         <translation>在 %2: %3 中设定配置设置 %1 失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6172"/>
+        <location filename="SandMan.cpp" line="6250"/>
         <source>Can not create snapshot of an empty sandbox</source>
         <translation>无法为空的沙盒创建快照</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6173"/>
+        <location filename="SandMan.cpp" line="6251"/>
         <source>A sandbox with that name already exists</source>
         <translation>已存在同名沙盒</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6174"/>
+        <location filename="SandMan.cpp" line="6252"/>
         <source>The config password must not be longer than 64 characters</source>
         <translation>配置保护密码长度不能超过 64 个字符</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6176"/>
+        <location filename="SandMan.cpp" line="6254"/>
         <source>The content of an unmounted sandbox can not be deleted</source>
         <oldsource>The content of an un mounted sandbox can not be deleted</oldsource>
         <translation>无法删除已卸载的沙盒的内容</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6178"/>
+        <location filename="SandMan.cpp" line="6256"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6180"/>
+        <location filename="SandMan.cpp" line="6258"/>
         <source>Import/Export not available, 7z.dll could not be loaded</source>
         <translation>导入/导出不可用，无法加载 7z.dll</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6181"/>
+        <location filename="SandMan.cpp" line="6259"/>
         <source>Failed to create the box archive</source>
         <translation>无法创建沙盒存档</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6182"/>
+        <location filename="SandMan.cpp" line="6260"/>
         <source>Failed to open the 7z archive</source>
         <translation>无法打开 7z 备份</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6183"/>
+        <location filename="SandMan.cpp" line="6261"/>
         <source>Failed to unpack the box archive</source>
         <translation>无法解压沙盒备份</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6184"/>
+        <location filename="SandMan.cpp" line="6262"/>
         <source>The selected 7z file is NOT a box archive</source>
         <translation>所选的 7z 文件不是沙盒备份</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6185"/>
+        <location filename="SandMan.cpp" line="6263"/>
         <source>Failed to copy directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>复制目录 &apos;%1&apos; 到 &apos;%2&apos; 失败</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6217"/>
+        <location filename="SandMan.cpp" line="6295"/>
         <source>Operation failed for %1 item(s).</source>
         <translation>%1 项操作失败。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6569"/>
+        <location filename="SandMan.cpp" line="6942"/>
         <source>&lt;h3&gt;About Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</source>
         <translation>&lt;h3&gt;关于 Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;版本 %1&lt;/p&gt;&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6577"/>
+        <location filename="SandMan.cpp" line="6950"/>
         <source>This copy of Sandboxie-Plus is certified for: %1</source>
         <translation>此 Sandboxie-Plus 副本已授权给：%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6579"/>
+        <location filename="SandMan.cpp" line="6952"/>
         <source>Sandboxie-Plus is free for personal and non-commercial use.</source>
         <translation>Sandboxie-Plus 可免费用于个人和其他非商业用途。</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6585"/>
+        <location filename="SandMan.cpp" line="6958"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>Sandboxie-Plus 是 Sandboxie 的开源延续项目。&lt;br /&gt;访问 &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; 获取更多信息。&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;安装路径：%1&lt;br /&gt;&lt;br /&gt;图标来源：&lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6596"/>
+        <location filename="SandMan.cpp" line="6969"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Features: %3&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>Sandboxie-Plus 是 Sandboxie 的开源延续。&lt;br /&gt;前往 &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; 了解更多信息。&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;特性: %3&lt;br /&gt;&lt;br /&gt;已安装: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;图标来自于 &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6307"/>
+        <location filename="SandMan.cpp" line="6663"/>
         <source>Remember choice for later.</source>
         <translation>记住选择供之后使用。</translation>
     </message>
@@ -8652,6 +9807,357 @@ Error: %1</source>
         <location filename="main.cpp" line="350"/>
         <source>Sandboxie Manager can not be run sandboxed!</source>
         <translation>Sandboxie 管理器不能在沙盒中运行！</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieCert</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="315"/>
+        <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
+        <translation type="unfinished">这看起来不像是一份许可证。请输入完整的许可证，而不仅仅是其中的一部分。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="316"/>
+        <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
+        <translation type="unfinished">很遗憾，此许可证对当前版本无效，您需要获取新许可证或降级到早期版本。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="317"/>
+        <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">尽管此许可证已过期，但对于当前安装的版本，附加功能仍处于启用状态。但是，您将无法再访问Sandboxie Live服务，包括兼容性更新和在线疑难解答数据库。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="318"/>
+        <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
+        <translation type="unfinished">很遗憾，此许可证已过期，请获取新许可证。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="319"/>
+        <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
+        <translation type="unfinished">试用证书已成功申请。 请开始免费试用！</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="320"/>
+        <source>Thank you for supporting the development of Sandboxie-Plus.</source>
+        <translation type="unfinished">感谢您对 Sandboxie-Plus 开发工作的支持。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="321"/>
+        <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
+        <translation type="unfinished">您的 Sandboxie-Plus 赞助者证书需要进行一项强制性的安全更新。您现在想要下载更新后的证书吗？</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="322"/>
+        <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
+        <translation type="unfinished">Sandboxie-Plus - 申请试用证书</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="323"/>
+        <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
+You can request up to %3 evaluation certificates for each unique hardware ID.</source>
+        <translation type="unfinished">请输入您的电子邮件地址以接收免费的%1天试用证书，该许可证将颁发给%2并锁定到当前硬件。
+您最多可以为每个唯一的硬件ID请求%3个试用证书。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="325"/>
+        <source>The support certificate is not valid.
+Error: %1</source>
+        <translation type="unfinished">该赞助者证书无效。
+错误：%1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="326"/>
+        <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
+        <translation type="unfinished">您尝试使用的许可证已被封禁，这意味着它已因故失效。任何使用该许可证的企图都构成对其使用条款的违反！</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="328"/>
+        <source>The evaluation period has expired!!!</source>
+        <translation type="unfinished">已超过评估期限！！！</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="329"/>
+        <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
+        <translation type="unfinished">此赞助者证书在该版本无效，请获取可用的新许可证，</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="330"/>
+        <source>The supporter certificate has expired%1, please get an updated certificate</source>
+        <translation type="unfinished">此赞助者证书已过期%1，请获取可用的新许可证</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="331"/>
+        <source>, but it remains valid for the current build</source>
+        <translation type="unfinished">，但它对当前版本仍然有效</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="332"/>
+        <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
+        <translation type="unfinished">此赞助者证书将在 %1 天后过期，请获取可用的新许可证</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="334"/>
+        <source>Sandboxie Support</source>
+        <translation type="unfinished">Sandboxie 支持</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="335"/>
+        <source>Sandboxie-Plus Version: %1</source>
+        <translation type="unfinished">Sandboxie-Plus 版本: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="336"/>
+        <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
+        <translation type="unfinished">这看起来不像是 Sandboxie-Plus 的序列号&lt;br/&gt;如果您试图从许可证中输入 UpdateKey 或 Signature ，无需这样做，请直接将整个许可证输入到上面的文本区域。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="339"/>
+        <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
+        <translation type="unfinished">您正在尝试在未输入已有赞助者证书的情况下使用功能升级密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。&lt;br /&gt;如需使用高级功能，您必须同时具备标准证书和功能升级密钥。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="342"/>
+        <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
+        <translation type="unfinished">您正在尝试在未输入已有赞助者证书的情况下使用续订密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="344"/>
+        <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">此赞助者证书已过期，请 &lt;a href=&quot;%1&quot;&gt;获取更新的证书&lt;/a&gt;。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="345"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;当前的build Plus功能将保持启用&lt;/font&gt;，但是您不再可以访问SandBoxie-Live服务，包括兼容性更新和在线疑难解答数据库。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="346"/>
+        <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">此赞助者证书将在 %1 天后&lt;font color=&apos;red&apos;&gt;过期&lt;/font&gt;，请&lt;a href=&quot;%2&quot;&gt;获取更新的证书&lt;/a&gt;。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="347"/>
+        <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;您已经使用了%1/%2个试用证书。无法生成更多免费许可证了。&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="348"/>
+        <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;获取一个免费试用证书&lt;/a&gt;体验高级功能 %1 天。&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="349"/>
+        <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="350"/>
+        <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
+        <translation type="unfinished">让 Sandboxie 跟上 Windows 的滚动发布并与所有网络浏览器兼容是一项永无止境的努力。您可以通过以下方式进行支持：&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;直接为项目贡献&lt;/a&gt;，通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;在Patreon上订阅&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal捐赠&lt;/a&gt;。&lt;br/&gt;您的支持对Sandboxie的发展和维护起着至关重要的作用。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="351"/>
+        <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
+        <translation type="unfinished">Sandboxie-Plus 项目的支持者可以收到&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;支持者许可证&lt;/a&gt;。这与许可证密钥类似，但适用于使用开源软件的优秀用户。:-)</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="352"/>
+        <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;许可证使用指南&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="353"/>
+        <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
+        <translation type="unfinished">使用序列号检索/升级/续订许可证</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="354"/>
+        <source>In the future, don&apos;t notify about certificate expiration</source>
+        <translation type="unfinished">不再通知许可证过期的情况</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="356"/>
+        <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="358"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">沙盒更新器</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="359"/>
+        <source>Check periodically for new Sandboxie-Plus versions</source>
+        <translation type="unfinished">定期检查新的 Sandboxie-Plus 版本</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="360"/>
+        <source>Supporter certificate required for access</source>
+        <translation type="unfinished">需要赞助者证书进行访问</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="361"/>
+        <source>Supporter certificate required for automation</source>
+        <translation type="unfinished">需要赞助者证书进行自动化动作</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="364"/>
+        <source>Sandboxie-Plus - Support Reminder</source>
+        <translation type="unfinished">Sandboxie-Plus - 捐赠提醒</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
+        <translation type="unfinished">隐私/安全增强&amp; 应用沙盒(SBox): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Enabled</source>
+        <translation type="unfinished">启用</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Disabled</source>
+        <translation type="unfinished">禁用</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <source>Encrypted Sandboxes (EBox): %1</source>
+        <translation type="unfinished">加密沙盒 (EBox): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <source>Network Interception (NetI): %1</source>
+        <translation type="unfinished">网络监听(NetI): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Sandboxie Desktop (Desk): %1</source>
+        <translation type="unfinished">沙盒桌面(Desk): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="462"/>
+        <source>Options: %1</source>
+        <translation type="unfinished">选项：%1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="490"/>
+        <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
+        <translation type="unfinished">所选功能需要&lt;b&gt;高级&lt;/b&gt;赞助者证书。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="492"/>
+        <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
+        <translation type="unfinished">&lt;br /&gt;您需要在Patreon赞助上成为Great或更高级别以便解锁这个功能。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="494"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升级您的许可证&lt;/a&gt; 以解锁高级功能。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="496"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;，以获得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="504"/>
+        <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">您所选择的特性仅适用于项目赞助者。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;, 获取一份 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="507"/>
+        <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">选定的特性只对项目赞助者可用。如果没有赞助者证书，在启用该特性的沙盒里启动的进程，将在 5 分钟后被终止。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成为项目赞助者&lt;/a&gt;，以获得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="744"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
+If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
+        <translation type="unfinished">此 Insider 内部版本需要 GREAT_PATREON 、 PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊许可证。
+如果您已经在 Patreon 是 Great Supporter 类型的赞助者，Sandboxie 可以在线检测您的许可证更新。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="752"/>
+        <location filename="SbieSupport.cpp" line="946"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
+        <translation type="unfinished">此 Insider 内部版本需要 GREAT_PATREON 、 PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊许可证。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="773"/>
+        <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
+        <translation type="unfinished">您正试图在此系统上使用被封禁的许可证。此操作违反了支持许可证的使用条款。您现在必须购买有效的许可证，否则将受到免费版本的使用限制。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="861"/>
+        <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
+        <translation type="unfinished">这是 Sandboxie-Plus 的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider 专属版本&lt;/a&gt;，仅供较高等级的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon 赞助者&lt;/a&gt;、项目贡献者和 HUGE 等级赞助者证书持有人使用。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="867"/>
+        <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">安装的赞助者证书允许激活&lt;b&gt;%1 个&lt;/b&gt;设备。&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="869"/>
+        <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;您的网络中似乎存在 %1 个 Sandboxie-Plus 实例， &lt;font color=&apos;red&apos;&gt;您需要获得额外的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;赞助者证书&lt;/a&gt;&lt;/font&gt;。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="876"/>
+        <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">已安装的赞助者证书&lt;b&gt;已于 %1 天前过期&lt;/b&gt;，&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;必须续期&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="878"/>
+        <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;您已安装 Sandboxie-Plus 超过 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="880"/>
+        <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">&lt;u&gt;在试用期结束后将 Sandboxie 用于商业用途&lt;/u&gt;，需要有效的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;支持证书&lt;/a&gt;。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="887"/>
+        <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">安装的赞助者证书&lt;b&gt;已过期&lt;/b&gt;，并且&lt;u&gt;不再适用于&lt;b&gt;此版本&lt;/b&gt;&lt;/u&gt;的 Sandboxie-Plus。&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="889"/>
+        <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">安装的赞助者证书&lt;b&gt;已过期&lt;/b&gt;，&lt;u&gt;且需要更新&lt;/u&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="891"/>
+        <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;您已使用 Sandboxie-Plus 超过 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="894"/>
+        <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Sandboxie 的 ARM64 支持需要一份有效的赞助者证书。&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="896"/>
+        <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">个人用途的 Sandboxie 在 x86/x64 平台上是免费的，尽管有些功能只对项目赞助者开放。&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="899"/>
+        <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
+        <translation type="unfinished">请通过续订您的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;，继续&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;支持本项目&lt;/a&gt;，并继续使用新版本中的&lt;b&gt;增强功能&lt;/b&gt;。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="902"/>
+        <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
+        <translation type="unfinished">Sandboxie 在&lt;u&gt;没有&lt;/u&gt;有效赞助者证书时，有时会&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暂停数秒&lt;/font&gt;&lt;/b&gt;。这段暂停时间可供您考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;为项目作出贡献来获取证书&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;不仅会消除此提醒，还会启用可提供更佳安全性与兼容性的&lt;b&gt;专属增强功能&lt;/b&gt;。</translation>
     </message>
 </context>
 <context>
@@ -8967,6 +10473,72 @@ Error: %1</source>
         <location filename="SbiePlusAPI_win.cpp" line="322"/>
         <source>Failed to get update count</source>
         <translation>无法获取更新计数</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieUpdater</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="38"/>
+        <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
+        <translation type="unfinished">您是否想检查 Sandboxie-Plus 的版本更新？</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="39"/>
+        <source>No new updates found, your Sandboxie-Plus is up-to-date.
+
+Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
+        <translation type="unfinished">当前没有可用的更新, Sandboxie-Plus 已是最新版本。
+
+注意: 更新检查通常落后于 GitHub 发布的版本，以确保只提供经过测试的更新。</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="41"/>
+        <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Sandboxie-Plus 存在可用的新版本，&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;新版本: &lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="42"/>
+        <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;一个新的 Sandboxie-Plus 安装程序已被下载到以下位置：&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;是否安装？本操作需要终止沙盒中运行的所有程序。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="43"/>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Sandboxie-Plus 的更新已下载。&lt;/p&gt;&lt;p&gt;是否要安装更新？本操作需要终止所有沙盒中运行的程序。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="44"/>
+        <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
+
+Do you still want to update?</source>
+        <translation type="unfinished">您的 Sandboxie-Plus 赞助者证书已过期。您的许可证在当前版本中将保持有效。但当您进行更新后，赞助者独占功能将被禁用。
+
+您确定要进行更新吗？</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="211"/>
+        <source>Keep Troubleshooting scripts up to date</source>
+        <translation type="unfinished">使疑难解答脚本保持最新</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="212"/>
+        <source>Keep add-on list up to date</source>
+        <translation type="unfinished">使加载项列表保持最新</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="257"/>
+        <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
+        <translation type="unfinished">为了确保与软件的最佳兼容性，Sandboxie需要更新其兼容性模板。您想继续吗？</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="258"/>
+        <source>Enable auto template updates</source>
+        <translation type="unfinished">启用自动模板更新</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="299"/>
+        <source>There is a new Templates.ini available, do you want to download it?</source>
+        <translation type="unfinished">有一个新的Templates.ini可用，您想下载吗？</translation>
     </message>
 </context>
 <context>
@@ -9634,33 +11206,33 @@ Error: %1</source>
         <translation>无法写入快捷方式 %1。</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2936"/>
+        <location filename="Views/SbieView.cpp" line="2942"/>
         <source>Starts the program stopped, with Wine&apos;s debugger waiting for gdb or an IDE.</source>
         <translation>以挂起状态启动程序，并由 Wine 调试器等待 gdb 或 IDE 附加。</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2937"/>
+        <location filename="Views/SbieView.cpp" line="2943"/>
         <source>The box has a network of its own (blocked, or with firewall rules): the port Wine&apos;s debugger waits on cannot be reached from here.</source>
         <translation>此沙盒使用独立网络（已禁止联网或配置了防火墙规则）：外部无法连接到 Wine 调试器监听的端口。</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2982"/>
+        <location filename="Views/SbieView.cpp" line="2988"/>
         <source>No free port was found for the debugger.</source>
         <translation>找不到可供调试器使用的空闲端口。</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3084"/>
-        <location filename="Views/SbieView.cpp" line="3158"/>
+        <location filename="Views/SbieView.cpp" line="3090"/>
+        <location filename="Views/SbieView.cpp" line="3164"/>
         <source>Unable to refresh Start Menu</source>
         <translation>无法刷新开始菜单</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3114"/>
+        <location filename="Views/SbieView.cpp" line="3120"/>
         <source>Refreshing…</source>
         <translation>正在刷新…</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3162"/>
+        <location filename="Views/SbieView.cpp" line="3168"/>
         <source>No sandbox Start Menu entries</source>
         <translation>没有沙盒开始菜单条目</translation>
     </message>
@@ -9795,17 +11367,17 @@ Error: %1</source>
 <context>
     <name>CScriptManager</name>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="85"/>
+        <location filename="Engine/ScriptManager.cpp" line="96"/>
         <source>Fatal error, failed to load troubleshooting instructions!</source>
         <translation>致命错误，无法加载故障排除指导！</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="159"/>
+        <location filename="Engine/ScriptManager.cpp" line="170"/>
         <source>Error, troubleshooting instructions duplicated %1 (%2 &lt;-&gt; %3)!</source>
         <translation>错误，故障排除指导重复%1 (%2 &lt;-&gt; %3)!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="245"/>
+        <location filename="Engine/ScriptManager.cpp" line="256"/>
         <source>Downloaded troubleshooting instructions are corrupted!</source>
         <translation>下载的故障排除指导已损坏！</translation>
     </message>
@@ -9831,356 +11403,420 @@ Error: %1</source>
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="214"/>
+        <location filename="Windows/SettingsWindow.cpp" line="229"/>
         <source>Sandboxie Plus - Global Settings</source>
         <oldsource>Sandboxie-Plus - Global Settings</oldsource>
         <translation>Sandboxie-Plus - 全局设置</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="328"/>
+        <location filename="Windows/SettingsWindow.cpp" line="343"/>
         <source>Auto Detection</source>
         <translation>自动检测</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="349"/>
-        <location filename="Windows/SettingsWindow.cpp" line="353"/>
+        <location filename="Windows/SettingsWindow.cpp" line="364"/>
+        <location filename="Windows/SettingsWindow.cpp" line="368"/>
         <source>Don&apos;t integrate links</source>
         <translation>不整合</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="350"/>
-        <location filename="Windows/SettingsWindow.cpp" line="354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="369"/>
         <source>As sub group</source>
         <translation>作为子组</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="351"/>
-        <location filename="Windows/SettingsWindow.cpp" line="355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="366"/>
+        <location filename="Windows/SettingsWindow.cpp" line="370"/>
         <source>Fully integrate</source>
         <translation>全面整合</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="357"/>
+        <location filename="Windows/SettingsWindow.cpp" line="372"/>
         <source>Don&apos;t show any icon</source>
         <oldsource>Don&apos;t integrate links</oldsource>
         <translation>不显示</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="358"/>
+        <location filename="Windows/SettingsWindow.cpp" line="373"/>
         <source>Show Plus icon</source>
         <translation>Plus 版</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="359"/>
+        <location filename="Windows/SettingsWindow.cpp" line="374"/>
         <source>Show Classic icon</source>
         <translation>经典版</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="361"/>
+        <location filename="Windows/SettingsWindow.cpp" line="376"/>
         <source>All Boxes</source>
         <translation>所有沙盒</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="362"/>
+        <location filename="Windows/SettingsWindow.cpp" line="377"/>
         <source>Active + Pinned</source>
         <translation>激活或已固定的沙盒</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="363"/>
+        <location filename="Windows/SettingsWindow.cpp" line="378"/>
         <source>Pinned Only</source>
         <translation>仅已固定的沙盒</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="367"/>
+        <location filename="Windows/SettingsWindow.cpp" line="382"/>
         <source>Close to Tray</source>
         <translation>关闭时最小化到托盘</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="368"/>
+        <location filename="Windows/SettingsWindow.cpp" line="383"/>
         <source>Prompt before Close</source>
         <translation>在关闭前提示</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="369"/>
+        <location filename="Windows/SettingsWindow.cpp" line="384"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="370"/>
+        <location filename="Windows/SettingsWindow.cpp" line="385"/>
         <source>Hide (Run invisible in Background)</source>
         <translation>隐藏（在后台无窗口运行）</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="470"/>
+        <location filename="Windows/SettingsWindow.cpp" line="487"/>
         <source>Remember previous state</source>
         <oldsource>Remember previouse state</oldsource>
         <translation>记住之前的状态</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="471"/>
+        <location filename="Windows/SettingsWindow.cpp" line="488"/>
         <source>Expand all groups</source>
         <translation>展开所有组</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="472"/>
+        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Collapse all groups</source>
         <translation>折叠所有组</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="474"/>
+        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="475"/>
+        <location filename="Windows/SettingsWindow.cpp" line="492"/>
         <source>Native</source>
         <translation>原生</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="476"/>
+        <location filename="Windows/SettingsWindow.cpp" line="493"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="495"/>
+        <location filename="Windows/SettingsWindow.cpp" line="497"/>
         <source>%1</source>
         <oldsource>%1 %</oldsource>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="996"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1017"/>
         <source>Search for settings</source>
         <translation>搜索设置</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1400"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1407"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1408"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1418"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1227"/>
+        <source>Global Settings</source>
+        <translation type="unfinished">全局设置</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1231"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1236"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">系统集成</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1238"/>
+        <source>User Interface</source>
+        <translation type="unfinished">用户界面</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1240"/>
+        <source>Sandbox Storage Locations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1241"/>
+        <source>Software Compatibility</source>
+        <translation type="unfinished">软件兼容性</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1243"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">沙盒更新器</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1245"/>
+        <source>Add-Ons Manager</source>
+        <translation type="unfinished">加载项管理器</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1257"/>
+        <source>Configuration Protection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Unreadable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1344"/>
+        <source>Status: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1346"/>
+        <source>Location: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
+        <source>Size: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1348"/>
+        <source>Modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Not specified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1571"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1578"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1579"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1589"/>
         <source>Run &amp;Sandboxed</source>
         <oldsource>Run Sandbo&amp;xed</oldsource>
         <translation>在沙盒中运行(&amp;X)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1921"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2085"/>
         <source>kilobytes (%1)</source>
         <translation>KB (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2010"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2174"/>
         <source>Volume not attached</source>
         <translation>未挂载卷</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3555"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>此赞助者证书已过期，请 &lt;a href=&quot;%1&quot;&gt;获取更新的证书&lt;/a&gt;。</translation>
+        <translation type="vanished">此赞助者证书已过期，请 &lt;a href=&quot;%1&quot;&gt;获取更新的证书&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3607"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
-        <translation>;符合条件的 Patreon 支持者始终可以从 xanasoft.com &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;获取证书的更新&lt;/a&gt;</translation>
+        <translation type="vanished">;符合条件的 Patreon 支持者始终可以从 xanasoft.com &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;获取证书的更新&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3635"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;您已经使用了%1/%2个试用证书。无法生成更多免费许可证了。&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;您已经使用了%1/%2个试用证书。无法生成更多免费许可证了。&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;获取一个免费试用证书&lt;/a&gt;体验高级功能 %1 天。&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;获取一个免费试用证书&lt;/a&gt;体验高级功能 %1 天。&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3638"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
-        <translation>对于每一个硬件ID，您最多可以请求%2次免费的%1天试用证书。</translation>
+        <translation type="vanished">对于每一个硬件ID，您最多可以请求%2次免费的%1天试用证书。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3898"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
-        <translation>
+        <translation type="vanished">
 这是临时 Patreon 证书，有效期为 3 个月。一旦证书即将到期，您可以在线获取一个在整个期限内有效的新证书。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3937"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
-        <translation>您的 Sandboxie-Plus 赞助者证书需要进行一项强制性的安全更新。您现在想要下载更新后的证书吗？</translation>
+        <translation type="vanished">您的 Sandboxie-Plus 赞助者证书需要进行一项强制性的安全更新。您现在想要下载更新后的证书吗？</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3938"/>
         <source>Auto update in future</source>
-        <translation>自动更新</translation>
+        <translation type="vanished">自动更新</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3568"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <oldsource>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</oldsource>
-        <translation>此赞助者证书将在 %1 天后&lt;font color=&apos;red&apos;&gt;过期&lt;/font&gt;，请&lt;a href=&quot;%2&quot;&gt;获取更新的证书&lt;/a&gt;。</translation>
+        <translation type="vanished">此赞助者证书将在 %1 天后&lt;font color=&apos;red&apos;&gt;过期&lt;/font&gt;，请&lt;a href=&quot;%2&quot;&gt;获取更新的证书&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3462"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3471"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
-        <translation>硬件ID: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+        <translation type="vanished">硬件ID: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3467"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
-        <translation>硬件ID: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(复制)&lt;/a&gt;</translation>
+        <translation type="vanished">硬件ID: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(复制)&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3480"/>
         <source>Sandboxie-Plus Version: %1</source>
-        <translation>Sandboxie-Plus 版本: %1</translation>
+        <translation type="vanished">Sandboxie-Plus 版本: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;当前的build Plus功能将保持启用&lt;/font&gt;，但是您不再可以访问SandBoxie-Live服务，包括兼容性更新和在线疑难解答数据库。</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;当前的build Plus功能将保持启用&lt;/font&gt;，但是您不再可以访问SandBoxie-Live服务，包括兼容性更新和在线疑难解答数据库。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3603"/>
         <source>Expires in: %1 days</source>
         <oldsource>Expires: %1 Days ago</oldsource>
-        <translation>过期时间：%1天后</translation>
+        <translation type="vanished">过期时间：%1天后</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3605"/>
         <source>Expired: %1 days ago</source>
-        <translation>已过期：%1天前</translation>
+        <translation type="vanished">已过期：%1天前</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3619"/>
         <source>Options: %1</source>
-        <translation>选项：%1</translation>
+        <translation type="vanished">选项：%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
-        <translation>隐私/安全增强&amp; 应用沙盒(SBox): %1</translation>
+        <translation type="vanished">隐私/安全增强&amp; 应用沙盒(SBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Enabled</source>
-        <translation>启用</translation>
+        <translation type="vanished">启用</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="404"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
+        <location filename="Windows/SettingsWindow.cpp" line="420"/>
         <source>Disabled</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="345"/>
+        <location filename="Windows/SettingsWindow.cpp" line="360"/>
         <source>Arabic (Morocco) - LTR</source>
         <translation>阿拉伯语（摩洛哥，从左到右）</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="364"/>
-        <location filename="Windows/SettingsWindow.cpp" line="619"/>
+        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="651"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="380"/>
         <source>Shift</source>
         <translation>Shift</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="371"/>
+        <location filename="Windows/SettingsWindow.cpp" line="386"/>
         <source>Sandbox name</source>
         <translation>沙盒名称</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="372"/>
+        <location filename="Windows/SettingsWindow.cpp" line="387"/>
         <source>Sandbox alias</source>
         <translation>沙盒别名</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="373"/>
+        <location filename="Windows/SettingsWindow.cpp" line="388"/>
         <source>Sandbox alias and name</source>
         <translation>沙盒别名和名称</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="376"/>
+        <location filename="Windows/SettingsWindow.cpp" line="391"/>
         <source>Same as main</source>
         <translation>与主设置相同</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="377"/>
+        <location filename="Windows/SettingsWindow.cpp" line="392"/>
         <source>Keep current monitor</source>
         <translation>保持当前显示器</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="378"/>
+        <location filename="Windows/SettingsWindow.cpp" line="393"/>
         <source>Active monitor</source>
         <translation>活动的显示器</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="394"/>
         <source>Primary monitor</source>
         <translation>主显示器</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="446"/>
+        <location filename="Windows/SettingsWindow.cpp" line="462"/>
         <source>Unknown Display</source>
         <translation>未知显示器</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="448"/>
+        <location filename="Windows/SettingsWindow.cpp" line="464"/>
         <source>Display %1: %2</source>
         <translation>显示器%1: %2</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="450"/>
+        <location filename="Windows/SettingsWindow.cpp" line="466"/>
         <source> (Primary)</source>
         <translation> （主显示器）</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="620"/>
+        <location filename="Windows/SettingsWindow.cpp" line="652"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while %1 is held (default), checked = always.</source>
         <translation>三态设置：未选中=从不，部分选中=仅在按住 %1 时（默认），选中=始终。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1508"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1679"/>
         <source>The desktop&apos;s text editor</source>
         <translation>桌面默认文本编辑器</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1880"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2035"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation>Sandboxie.ini 中的 AllowAiAgent=n 会在整台机器上禁用此功能。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1885"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2040"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation>Sandboxie.ini 中的 AiAgentRequirePairing=y 意味着不能免除代码验证。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2045"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation>Sandboxie.ini 中的 AiAgentRequireConfirmation=y 会保持确认开启。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2536"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2642"/>
         <source>This change may affect multiple existing sandboxes.</source>
         <translation>此更改可能会影响多个现有沙盒。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2537"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2643"/>
         <source>This change affects an existing sandbox.</source>
         <translation>此更改会影响现有沙盒。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2538"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2644"/>
         <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
 
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
@@ -10193,100 +11829,83 @@ Continue changing FileRootPath?</source>
 是否继续更改 FileRootPath？</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2864"/>
         <source>Checking software compatibility...</source>
         <translation>正在检查软件兼容性……</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
-        <translation>加密沙盒 (EBox): %1</translation>
+        <translation type="vanished">加密沙盒 (EBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
         <source>Network Interception (NetI): %1</source>
-        <translation>网络监听(NetI): %1</translation>
+        <translation type="vanished">网络监听(NetI): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Sandboxie Desktop (Desk): %1</source>
-        <translation>沙盒桌面(Desk): %1</translation>
+        <translation type="vanished">沙盒桌面(Desk): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3657"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
-        <translation>这看起来不像是 Sandboxie-Plus 的序列号&lt;br/&gt;如果您试图从许可证中输入 UpdateKey 或 Signature ，无需这样做，请直接将整个许可证输入到上面的文本区域。</translation>
+        <translation type="vanished">这看起来不像是 Sandboxie-Plus 的序列号&lt;br/&gt;如果您试图从许可证中输入 UpdateKey 或 Signature ，无需这样做，请直接将整个许可证输入到上面的文本区域。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3664"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
-        <translation>您正在尝试在未输入已有赞助者证书的情况下使用功能升级密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。&lt;br /&gt;如需使用高级功能，您必须同时具备标准证书和功能升级密钥。</translation>
+        <translation type="vanished">您正在尝试在未输入已有赞助者证书的情况下使用功能升级密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。&lt;br /&gt;如需使用高级功能，您必须同时具备标准证书和功能升级密钥。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3670"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</oldsource>
-        <translation>您正在尝试在未输入已有赞助者证书的情况下使用续订密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。</translation>
+        <translation type="vanished">您正在尝试在未输入已有赞助者证书的情况下使用续订密钥。请注意，此类密钥（&lt;b&gt;正如网站上以粗体明确说明的那样&lt;/b&gt;）要求您先拥有有效的赞助者证书，否则无法单独使用。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3675"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <oldsource>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and got this key by mistake, please contact us by email (provided on our website) to resolve this issue.&lt;/u&gt;</oldsource>
-        <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;如果您没有阅读产品说明而错误地获取了此密钥，请通过我们在网站上提供的电子邮件联系我们来解决此问题。&lt;/u&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;如果您没有阅读产品说明而错误地获取了此密钥，请通过我们在网站上提供的电子邮件联系我们来解决此问题。&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3690"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3719"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3951"/>
         <source>Retrieving certificate...</source>
-        <translation>正在检索许可证……</translation>
+        <translation type="vanished">正在检索许可证……</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
-        <translation>Sandboxie-Plus - 申请试用证书</translation>
+        <translation type="vanished">Sandboxie-Plus - 申请试用证书</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
-        <translation>请输入您的电子邮件地址以接收免费的%1天试用证书，该许可证将颁发给%2并锁定到当前硬件。
+        <translation type="vanished">请输入您的电子邮件地址以接收免费的%1天试用证书，该许可证将颁发给%2并锁定到当前硬件。
 您最多可以为每个唯一的硬件ID请求%3个试用证书。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Error retrieving certificate: %1</source>
         <oldsource>Error retriving certificate: %1</oldsource>
-        <translation>检索许可证时出错：%1</translation>
+        <translation type="vanished">检索许可证时出错：%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Unknown Error (probably a network issue)</source>
-        <translation>未知错误（可能是网络问题）</translation>
+        <translation type="vanished">未知错误（可能是网络问题）</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3792"/>
         <source>Developer</source>
-        <translation>开发者</translation>
+        <translation type="vanished">开发者</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3804"/>
         <source>Home</source>
-        <translation>家庭</translation>
+        <translation type="vanished">家庭</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3893"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
-        <translation>试用证书已成功申请。 请开始免费试用！</translation>
+        <translation type="vanished">试用证书已成功申请。 请开始免费试用！</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4005"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3543"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>自动完成功能需要您的同意才能继续。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4007"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3545"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -10299,396 +11918,364 @@ Choose autocomplete mode:
 %1 输入时：在输入过程中显示自动补全建议。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4015"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3553"/>
         <source>Manual</source>
         <translation>手动</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4016"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3554"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>通过 %1 触发自动补全建议。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4018"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3556"/>
         <source>While Typing</source>
         <translation>输入时</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4019"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3557"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>输入时触发自动补全建议。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4022"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>保持自动补全建议处于禁用状态。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4021"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3559"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
         <location filename="Engine/BoxObject.cpp" line="110"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1443"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1614"/>
         <source>Sandboxed Web Browser</source>
         <translation>浏览器(沙盒)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="484"/>
-        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Notify</source>
-        <translation>通知</translation>
+        <translation type="vanished">通知</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="483"/>
         <source>Ignore</source>
-        <translation>忽略</translation>
+        <translation type="vanished">忽略</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="478"/>
         <source>Every Day</source>
-        <translation>每天</translation>
+        <translation type="vanished">每天</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="479"/>
         <source>Every Week</source>
-        <translation>每周</translation>
+        <translation type="vanished">每周</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="480"/>
         <source>Every 2 Weeks</source>
-        <translation>每2周</translation>
+        <translation type="vanished">每2周</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="481"/>
         <source>Every 30 days</source>
-        <translation>每30天</translation>
+        <translation type="vanished">每30天</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="485"/>
-        <location filename="Windows/SettingsWindow.cpp" line="490"/>
         <source>Download &amp; Notify</source>
-        <translation>下载并通知</translation>
+        <translation type="vanished">下载并通知</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="486"/>
-        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>Download &amp; Install</source>
-        <translation>下载并安装</translation>
+        <translation type="vanished">下载并安装</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="677"/>
+        <location filename="Windows/SettingsWindow.cpp" line="710"/>
         <source>Browse for Program</source>
         <translation>浏览程序</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="807"/>
+        <location filename="Windows/SettingsWindow.cpp" line="840"/>
         <source>Add %1 Template</source>
         <translation>添加 %1 模板</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3459"/>
         <source>Click to reveal</source>
-        <translation>显示</translation>
+        <translation type="vanished">显示</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3460"/>
         <source>Click to hide</source>
         <oldsource>Click to hide
 Right-click to copy</oldsource>
-        <translation>单击隐藏</translation>
+        <translation type="vanished">单击隐藏</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="662"/>
-        <location filename="Windows/SettingsWindow.cpp" line="865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="695"/>
+        <location filename="Windows/SettingsWindow.cpp" line="879"/>
         <source>Select font</source>
         <translation>选择字体</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="664"/>
-        <location filename="Windows/SettingsWindow.cpp" line="867"/>
+        <location filename="Windows/SettingsWindow.cpp" line="697"/>
+        <location filename="Windows/SettingsWindow.cpp" line="881"/>
         <source>Reset font</source>
         <translation>重置字体</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1014"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1035"/>
         <source>%0, %1 pt</source>
         <translation>%0, %1 磅</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1281"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1452"/>
         <source>Please enter message</source>
         <translation>请输入信息</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Select Program</source>
         <translation>选择程序</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>可执行文件 (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1317"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1333"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1488"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1504"/>
         <source>Please enter a menu title</source>
         <translation>请输入一个菜单标题</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1329"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1500"/>
         <source>Please enter a command</source>
         <translation>请输入一则命令</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3558"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus 附加的高级功能将在 %1 天后被禁用&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus 附加的高级功能将在 %1 天后被禁用&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3788"/>
         <source>Contributor</source>
-        <translation>贡献者</translation>
+        <translation type="vanished">贡献者</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3790"/>
         <source>Eternal</source>
-        <translation>终身</translation>
+        <translation type="vanished">终身</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3794"/>
         <source>Business</source>
-        <translation>商业</translation>
+        <translation type="vanished">商业</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3796"/>
         <source>Personal</source>
-        <translation>个人</translation>
+        <translation type="vanished">个人</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3798"/>
         <source>Great Patreon</source>
-        <translation>Great Patreon</translation>
+        <translation type="vanished">Great Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3800"/>
         <source>Patreon</source>
-        <translation>Patreon</translation>
+        <translation type="vanished">Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3802"/>
         <source>Family</source>
-        <translation>家庭</translation>
+        <translation type="vanished">家庭</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3806"/>
         <source>Evaluation</source>
-        <translation>评估</translation>
+        <translation type="vanished">评估</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3808"/>
         <source>Type %1</source>
-        <translation>类型 %1</translation>
+        <translation type="vanished">类型 %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3838"/>
         <source>Advanced</source>
-        <translation>高级</translation>
+        <translation type="vanished">高级</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3840"/>
         <source>Advanced (L)</source>
-        <translation>高级 (L)</translation>
+        <translation type="vanished">高级 (L)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3842"/>
         <source>Max Level</source>
-        <translation>最高等级</translation>
+        <translation type="vanished">最高等级</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3844"/>
         <source>Level %1</source>
-        <translation>等级 %1</translation>
+        <translation type="vanished">等级 %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2039"/>
         <source>Supporter certificate required for access</source>
-        <translation>需要赞助者证书进行访问</translation>
+        <translation type="vanished">需要赞助者证书进行访问</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2056"/>
         <source>Supporter certificate required for automation</source>
-        <translation>需要赞助者证书进行自动化动作</translation>
+        <translation type="vanished">需要赞助者证书进行自动化动作</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3885"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
-        <translation>很遗憾，此许可证对当前版本无效，您需要获取新许可证或降级到早期版本。</translation>
+        <translation type="vanished">很遗憾，此许可证对当前版本无效，您需要获取新许可证或降级到早期版本。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3887"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>尽管此许可证已过期，但对于当前安装的版本，附加功能仍处于启用状态。但是，您将无法再访问Sandboxie Live服务，包括兼容性更新和在线疑难解答数据库。</translation>
+        <translation type="vanished">尽管此许可证已过期，但对于当前安装的版本，附加功能仍处于启用状态。但是，您将无法再访问Sandboxie Live服务，包括兼容性更新和在线疑难解答数据库。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3889"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
-        <translation>很遗憾，此许可证已过期，请获取新许可证。</translation>
+        <translation type="vanished">很遗憾，此许可证已过期，请获取新许可证。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
-        <translation>&lt;br /&gt;Plus 附加的高级功能已不再可用。</translation>
+        <translation type="vanished">&lt;br /&gt;Plus 附加的高级功能已不再可用。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2180"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2296"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>在沙盒外运行(&amp;U)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2188"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2304"/>
         <source>Set Force in Sandbox</source>
         <translation>设置强制在沙盒中运行</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2197"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2313"/>
         <source>Set Open Path in Sandbox</source>
         <translation>设为沙盒开放路径</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3868"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
-        <translation>这看起来不像是一份许可证。请输入完整的许可证，而不仅仅是其中的一部分。</translation>
+        <translation type="vanished">这看起来不像是一份许可证。请输入完整的许可证，而不仅仅是其中的一部分。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3896"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
-        <translation>感谢您对 Sandboxie-Plus 开发工作的支持。</translation>
+        <translation type="vanished">感谢您对 Sandboxie-Plus 开发工作的支持。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2616"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2736"/>
         <source>Update Available</source>
         <translation>更新可用</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2618"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2738"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2623"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2743"/>
         <source>by %1</source>
         <translation>来自 %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2631"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
         <source>(info website)</source>
         <translation>（更多信息网址）</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2658"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2778"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>此加载项是必需的，无法删除。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2667"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2673"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2958"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2787"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2793"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3071"/>
         <source>Select Directory</source>
         <translation>选择目录</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2706"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;check&quot;&gt;立即检查&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;check&quot;&gt;立即检查&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
         <source>Select Portable Box ini</source>
         <translation>选择便携沙盒配置文件</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Ini Files (*.ini)</source>
         <translation>配置文件 (*.ini)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Save new Portable Box ini</source>
         <translation>保存新的沙盒配置文件</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2863"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2976"/>
         <source>File already exists, please select a different file name.</source>
         <translation>文件已存在，请选择一个不同的文件名。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2869"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2982"/>
         <source>Invalid box name</source>
         <translation>无效的沙盒名称</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3003"/>
         <source>Select Root Folder</source>
         <translation>选择根文件夹</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2918"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3031"/>
         <source>Please enter the new configuration password.</source>
         <translation>请输入新的配置保护密码。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2922"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3035"/>
         <source>Please re-enter the new configuration password.</source>
         <translation>请再次输入新的配置保护密码。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2927"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3040"/>
         <source>Passwords did not match, please retry.</source>
         <translation>输入的密码不一致，请重新输入。</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Process</source>
         <translation>进程</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Folder</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2949"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
         <source>Please enter a program file name</source>
         <translation>请输入一个程序文件名</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3017"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3130"/>
         <source>Please enter the template identifier</source>
         <translation>请输入模板标识符</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3025"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3138"/>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3057"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3170"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>您真的想删除选定的本地模板吗？</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4003"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3404"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="3541"/>
         <source>Autocomplete Consent Required</source>
         <translation>需要同意启用自动完成</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3373"/>
         <source>%1 (Current)</source>
-        <translation>%1 (当前)</translation>
+        <translation type="vanished">%1 (当前)</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="114"/>
@@ -10734,81 +12321,97 @@ Right-click to copy</oldsource>
 <context>
     <name>CSetupWizard</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="51"/>
+        <location filename="Wizards/SetupWizard.cpp" line="72"/>
         <source>Setup Wizard</source>
         <translation>设置向导</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="62"/>
+        <location filename="Wizards/SetupWizard.cpp" line="104"/>
+        <source>Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="107"/>
+        <source>Applying a Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="111"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">系统集成</translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="114"/>
+        <source>Restrict Configuration Changes to Administrators</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The decision you make here will affect which page you get to see next.</source>
-        <translation>您在这里做出的决定将影响您接下来看到的页面内容。</translation>
+        <translation type="vanished">您在这里做出的决定将影响您接下来看到的页面内容。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="65"/>
         <source>This help is likely not to be of any help.</source>
-        <translation>此类帮助很可能没用提供任何实质性帮助。</translation>
+        <translation type="vanished">此类帮助很可能没用提供任何实质性帮助。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="69"/>
         <source>Sorry, I already gave all the help I could.</source>
-        <translation>对不起，我已经提供了所有能给的帮助。</translation>
+        <translation type="vanished">对不起，我已经提供了所有能给的帮助。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="71"/>
         <source>Setup Wizard Help</source>
-        <translation>设置向导帮助</translation>
+        <translation type="vanished">设置向导帮助</translation>
     </message>
 </context>
 <context>
     <name>CShellPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="639"/>
+        <location filename="Wizards/SetupWizard.cpp" line="692"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; shell integration</source>
         <translation>设置 &lt;b&gt;Sandboxie-Plus&lt;/b&gt; 系统集成选项</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="640"/>
+        <location filename="Wizards/SetupWizard.cpp" line="693"/>
         <source>Configure how Sandboxie-Plus should integrate with your system.</source>
         <translation>配置 Sandboxie-Plus 如何与您的系统整合。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="644"/>
+        <location filename="Wizards/SetupWizard.cpp" line="697"/>
         <source>Start UI with Windows</source>
         <translation>随系统启动沙盒管理器</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="649"/>
+        <location filename="Wizards/SetupWizard.cpp" line="703"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>在资源管理器中添加“在沙盒中运行”右键菜单</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="654"/>
+        <location filename="Wizards/SetupWizard.cpp" line="709"/>
         <source>Add desktop shortcut for starting Web browser under Sandboxie</source>
         <translation>添加沙盒化的网络浏览器快捷方式到桌面</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="659"/>
+        <location filename="Wizards/SetupWizard.cpp" line="715"/>
         <source>Only applications with admin rights can change configuration</source>
         <oldsource>Only applications with administrator token can change ini setting.</oldsource>
         <translation>仅带有管理员令牌的程序可以修改 ini 设置</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="666"/>
+        <location filename="Wizards/SetupWizard.cpp" line="723"/>
         <source>Start Wineboxie when you log in</source>
         <translation>登录时启动 Wineboxie</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="667"/>
+        <location filename="Wizards/SetupWizard.cpp" line="724"/>
         <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
         <translation>在文件管理器右键菜单中添加“在沙盒中运行”</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Enabling this option prevents changes to the Sandboxie.ini configuration from the user interface without admin rights. Be careful, as using Sandboxie Manager with normal user rights may result in a lockout. To make changes to the configuration, you must restart Sandboxie Manager as an admin by clicking &apos;Restart as Admin&apos; in the &apos;Sandbox&apos; menu in the main window.</source>
         <translation>启用这个选项会阻止无管理员权限的用户通过 Sandboxie 管理器界面对 Sandboxie.ini 进行修改的操作。请小心，因为若以普通用户权限使用 Sandboxie 管理器，可能导致其无法再次被打开。如需修改配置，您必须通过点击主窗口中 &apos; 沙盒 &apos; 菜单下的 &apos; 以管理员特权重启 &apos; 菜单项来以管理员身份重启 Sandboxie 管理器。</translation>
     </message>
@@ -10816,53 +12419,53 @@ Right-click to copy</oldsource>
 <context>
     <name>CSnapshotsWindow</name>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="23"/>
-        <location filename="Windows/SnapshotsWindow.cpp" line="97"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="24"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="106"/>
         <source>%1 - Snapshots</source>
         <translation>%1 - 快照</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="37"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="46"/>
         <source>Snapshot</source>
         <translation>快照</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="38"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="47"/>
         <source>Creation Time</source>
         <translation>创建时间</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="57"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="66"/>
         <source>Revert to empty box</source>
         <translation>恢复到空沙盒</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="112"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="121"/>
         <source> (default)</source>
         <translation> (默认)</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>Please enter a name for the new Snapshot.</source>
         <translation>请输入新快照的名称。</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>New Snapshot</source>
         <translation>新快照</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="231"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="240"/>
         <source>Do you really want to switch the active snapshot? Doing so will delete the current state!</source>
         <translation>确定要切换正在使用的快照？这将删除当前的状态！</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="265"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="274"/>
         <source>Do you really want to delete the selected snapshot?</source>
         <translation>确定要删除选中的快照？</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="280"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="289"/>
         <source>Performing Snapshot operation...</source>
         <translation>正在执行快照操作……</translation>
     </message>
@@ -10878,32 +12481,32 @@ Right-click to copy</oldsource>
 <context>
     <name>CSubmitPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="849"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
         <source>Submit Issue Report</source>
         <translation>提交问题报告</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="863"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="913"/>
         <source>Detailed issue description</source>
         <translation>详细问题描述</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="867"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="917"/>
         <source>Attach Sandboxie.ini</source>
         <translation>附加 Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="868"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="918"/>
         <source>Sandboxing compatibility is reliant on the configuration, hence attaching the Sandboxie.ini file helps a lot with finding the issue.</source>
         <translation>沙盒的兼容性取决于配置，因此附加 Sandboxie.ini 文件有助于发现问题。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="871"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="921"/>
         <source>Attach Logs</source>
         <translation>附加日志</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="873"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
         <source>Selecting partially checked state sends only the message log, but not the trace log.
 Before sending, you can review the logs in the main window.</source>
         <oldsource>Select partially checked state to sends only message log but no trace log.
@@ -10912,53 +12515,53 @@ Before sending you can review the logs in the main window.</oldsource>
 发送之前，您可以在主窗口中查看日志。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="876"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="926"/>
         <source>Attach Crash Dumps</source>
         <translation>附加崩溃转储</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="877"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="927"/>
         <source>An application crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</source>
         <oldsource>An applicatin crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</oldsource>
         <translation>应用程序在故障排除程序中崩溃，附加崩溃转储可以帮助调试。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="882"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="932"/>
         <source>Email address</source>
         <translation>电子邮件地址</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="883"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="933"/>
         <source>You have the option to provide an email address to receive a notification once a solution for your issue has been identified.</source>
         <translation>您可以选择提供电子邮件地址，以在确定了问题的解决方案后收到通知。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="896"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="946"/>
         <source>Submit Diagnostic Data</source>
         <translation>提交诊断数据</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="897"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="947"/>
         <source>%1 has collected some valuable diagnostic data. Thank you for taking the time to review and submit this information, as it helps improve Sandboxie for everyone! :-) </source>
         <translation>%1 已收集了一些有价值的诊断数据。感谢你抽出时间审阅并提交这些信息，这有助于为所有人改进 Sandboxie！:-)</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="949"/>
         <source>We apologize for the inconvenience you are currently facing with Sandboxie-Plus. </source>
         <translation>对于 Sandboxie-Plus 给您带来的不便，我们深表歉意。 </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="906"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="956"/>
         <source>Unfortunately, the automated troubleshooting procedure failed. </source>
         <translation>很遗憾，自动故障排除程序失败了。 </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="915"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="965"/>
         <source>Regrettably, there is no automated troubleshooting procedure available for the specific issue you have described. </source>
         <translation>遗憾的是，对于您所描述的特定问题，没有可用的自动故障排除程序。</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="973"/>
         <source>If you wish to submit an issue report, please review the report below and click &apos;Finish&apos;.</source>
         <translation>如果您希望提交问题报告，请查看下面的报告并单击“完成”。</translation>
     </message>
@@ -10966,42 +12569,42 @@ Before sending you can review the logs in the main window.</oldsource>
 <context>
     <name>CSummaryPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1232"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1356"/>
         <source>Create the new Sandbox</source>
         <translation>创建新沙盒</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1367"/>
         <source>Almost complete, click Finish to create a new sandbox and conclude the wizard.</source>
         <translation>即将就绪，点击“完成”按钮结束沙盒创建向导。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1376"/>
         <source>Save options as new defaults</source>
         <translation>保存选项为新的默认配置</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1263"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1387"/>
         <source>Skip this summary page when advanced options are not set</source>
         <oldsource>Don&apos;t show the summary page in future (unless advanced options were set)</oldsource>
         <translation>以后不再显示总结页面（除非启用高级选项）</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1280"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1404"/>
         <source>
 The actual sandbox name is: %1</source>
         <translation>
 实际沙盒名称为：%1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1285"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1409"/>
         <source>
 This Sandbox will be saved to: %1</source>
         <translation>
 该沙盒将保存到: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1288"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1412"/>
         <source>
 This box&apos;s content will be DISCARDED when it&apos;s closed, and the box will be removed.</source>
         <oldsource>
@@ -11010,7 +12613,7 @@ This box&apos;s content will be DISCARDED when its closed, and the box will be r
 该沙盒中的内容将在所有程序结束后被删除，同时沙盒本身将被移除。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1290"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1414"/>
         <source>
 This box will DISCARD its content when it&apos;s closed, it&apos;s suitable only for temporary data.</source>
         <oldsource>
@@ -11019,76 +12622,76 @@ This box will DISCARD its content when its closed, its suitable only for tempora
 该沙盒中的内容将在所有程序结束后被删除，因此仅适合临时数据。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1302"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1426"/>
         <source>
 No Wine was found to run its programs with: install one in the global settings on the Wine page.</source>
         <translation>
 未找到可用于运行程序的 Wine：请在全局设置的 Wine 页面中安装一个。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>
 Its programs run with the Wine %1%2.</source>
         <translation>
 其中的程序将使用 Wine %1%2 运行。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>of this system</source>
         <translation>（系统自带）</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>, in a %1 prefix</source>
         <translation>，前缀架构为 %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>32-bit</source>
         <translation>32 位</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>64-bit</source>
         <translation>64 位</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1308"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1432"/>
         <source>
 Its programs are told they run on %1.</source>
         <translation>
 向程序报告的 Windows 版本为 %1。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1313"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1437"/>
         <source>
 Before its first program starts, these are installed into it: %1.</source>
         <translation>
 在首次启动程序前，将自动安装以下组件：%1。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1315"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1439"/>
         <source>
 Programs in this box will not be able to access the internet or the local network.</source>
         <translation>
 此沙盒中的程序将无法访问互联网或局域网。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1317"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1441"/>
         <source>
 Next: to install a program, right-click the box and choose Run &gt; Run Program, then pick its setup file. Installed programs are then in Run &gt; Run from Start Menu.</source>
         <translation>
 下一步：如需安装程序，请右键点击该沙盒并选择 运行 &gt; 运行程序(Run)，然后选取安装包。安装完成后可在 运行 &gt; 从开始菜单运行 中启动。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1325"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1449"/>
         <source>
 Processes in this box will not be able to access the internet or the local network, this ensures all accessed data to stay confidential.</source>
         <translation>
 该沙盒中所有进程将无法访问网络和本地连接，以确保所有可访问的数据不被泄露。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1327"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1451"/>
         <source>
 This box will run the MSIServer (*.msi installer service) with a system token, this improves the compatibility but reduces the security isolation.</source>
         <oldsource>
@@ -11097,14 +12700,14 @@ This box will run the MSIServer (*.msi installer service) with a system token, t
 该沙盒允许 MSIServer (*.msi 安装服务) 在沙盒内使用系统令牌运行，这将改善兼容性但会影响安全隔离效果。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1329"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1453"/>
         <source>
 Processes in this box will think they are run with administrative privileges, without actually having them, hence installers can be used even in a security hardened box.</source>
         <translation>
 该沙盒中所有进程将认为其运行在管理员模式下，即使实际上并没有该权限，这有助于在安全加固型沙盒中运行安装程序。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1331"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1455"/>
         <source>
 Processes in this box will be running with a custom process token indicating the sandbox they belong to.</source>
         <oldsource>
@@ -11113,149 +12716,311 @@ Processes in this box will be running with a custom process token indicating the
 该沙盒中的进程将会以沙盒专属的自定义进程令牌运行。</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1375"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1499"/>
         <source>Failed to create new box: %1</source>
         <translation>无法创建新沙盒: %1</translation>
     </message>
 </context>
 <context>
+    <name>CSupportCert</name>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="66"/>
+        <source>The Certificate Signature is invalid!</source>
+        <translation type="unfinished">许可证的签名无效！</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="67"/>
+        <source>The Certificate is not suitable for this product.</source>
+        <translation type="unfinished">该许可证不适用于本产品。</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="68"/>
+        <source>The Certificate is node locked.</source>
+        <translation type="unfinished">该许可证已被节点锁定。</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="205"/>
+        <location filename="../Support/SupportCert.cpp" line="374"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">正在检索许可证……</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="212"/>
+        <source>Contributor</source>
+        <translation type="unfinished">贡献者</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="214"/>
+        <source>Eternal</source>
+        <translation type="unfinished">终身</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="216"/>
+        <source>Developer</source>
+        <translation type="unfinished">开发者</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="218"/>
+        <source>Business</source>
+        <translation type="unfinished">商业</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="220"/>
+        <source>Personal</source>
+        <translation type="unfinished">个人</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="222"/>
+        <source>Great Patreon</source>
+        <translation type="unfinished">Great Patreon</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="224"/>
+        <source>Patreon</source>
+        <translation type="unfinished">Patreon</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="226"/>
+        <source>Family</source>
+        <translation type="unfinished">家庭</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="228"/>
+        <source>Home</source>
+        <translation type="unfinished">家庭</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="230"/>
+        <source>Evaluation</source>
+        <translation type="unfinished">评估</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="232"/>
+        <source>Type %1</source>
+        <translation type="unfinished">类型 %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="262"/>
+        <source>Advanced</source>
+        <translation type="unfinished">高级</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="264"/>
+        <source>Advanced (L)</source>
+        <translation type="unfinished">高级 (L)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="266"/>
+        <source>Max Level</source>
+        <translation type="unfinished">最高等级</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="268"/>
+        <source>Level %1</source>
+        <translation type="unfinished">等级 %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="323"/>
+        <source>
+This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
+        <translation type="unfinished">
+这是临时 Patreon 证书，有效期为 3 个月。一旦证书即将到期，您可以在线获取一个在整个期限内有效的新证书。</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="362"/>
+        <source>Auto update in future</source>
+        <translation type="unfinished">自动更新</translation>
+    </message>
+</context>
+<context>
     <name>CSupportDialog</name>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="50"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <oldsource>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a great patreaon supporter already, sandboxie can check online for an update of your certificate.</oldsource>
-        <translation>此 Insider 内部版本需要 GREAT_PATREON 、 PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊许可证。
+        <translation type="vanished">此 Insider 内部版本需要 GREAT_PATREON 、 PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊许可证。
 如果您已经在 Patreon 是 Great Supporter 类型的赞助者，Sandboxie 可以在线检测您的许可证更新。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="58"/>
-        <location filename="Windows/SupportDialog.cpp" line="362"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
-        <translation>此 Insider 内部版本需要 GREAT_PATREON 、 PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊许可证。</translation>
+        <translation type="vanished">此 Insider 内部版本需要 GREAT_PATREON 、 PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊许可证。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="79"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
-        <translation>您正试图在此系统上使用被封禁的许可证。此操作违反了支持许可证的使用条款。您现在必须购买有效的许可证，否则将受到免费版本的使用限制。</translation>
+        <translation type="vanished">您正试图在此系统上使用被封禁的许可证。此操作违反了支持许可证的使用条款。您现在必须购买有效的许可证，否则将受到免费版本的使用限制。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="175"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
-        <translation>这是 Sandboxie-Plus 的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider 专属版本&lt;/a&gt;，仅供较高等级的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon 赞助者&lt;/a&gt;、项目贡献者和 HUGE 等级赞助者证书持有人使用。</translation>
+        <translation type="vanished">这是 Sandboxie-Plus 的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider 专属版本&lt;/a&gt;，仅供较高等级的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon 赞助者&lt;/a&gt;、项目贡献者和 HUGE 等级赞助者证书持有人使用。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="181"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>安装的赞助者证书允许激活&lt;b&gt;%1 个&lt;/b&gt;设备。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">安装的赞助者证书允许激活&lt;b&gt;%1 个&lt;/b&gt;设备。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="183"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>&lt;b&gt;There seams to be howeever %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>&lt;b&gt;您的网络中似乎存在 %1 个 Sandboxie-Plus 实例， &lt;font color=&apos;red&apos;&gt;您需要获得额外的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;赞助者证书&lt;/a&gt;&lt;/font&gt;。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;您的网络中似乎存在 %1 个 Sandboxie-Plus 实例， &lt;font color=&apos;red&apos;&gt;您需要获得额外的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;赞助者证书&lt;/a&gt;&lt;/font&gt;。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="190"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>已安装的赞助者证书&lt;b&gt;已于 %1 天前过期&lt;/b&gt;，&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;必须续期&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">已安装的赞助者证书&lt;b&gt;已于 %1 天前过期&lt;/b&gt;，&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;必须续期&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="192"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;您已安装 Sandboxie-Plus 超过 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;您已安装 Sandboxie-Plus 超过 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="194"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <oldsource>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt;.</oldsource>
-        <translation>&lt;u&gt;在试用期结束后将 Sandboxie 用于商业用途&lt;/u&gt;，需要有效的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;支持证书&lt;/a&gt;。</translation>
+        <translation type="vanished">&lt;u&gt;在试用期结束后将 Sandboxie 用于商业用途&lt;/u&gt;，需要有效的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;支持证书&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="201"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>安装的赞助者证书&lt;b&gt;已过期&lt;/b&gt;，并且&lt;u&gt;不再适用于&lt;b&gt;此版本&lt;/b&gt;&lt;/u&gt;的 Sandboxie-Plus。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">安装的赞助者证书&lt;b&gt;已过期&lt;/b&gt;，并且&lt;u&gt;不再适用于&lt;b&gt;此版本&lt;/b&gt;&lt;/u&gt;的 Sandboxie-Plus。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="203"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should to be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>安装的赞助者证书&lt;b&gt;已过期&lt;/b&gt;，&lt;u&gt;且需要更新&lt;/u&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">安装的赞助者证书&lt;b&gt;已过期&lt;/b&gt;，&lt;u&gt;且需要更新&lt;/u&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="205"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;您已使用 Sandboxie-Plus 超过 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;您已使用 Sandboxie-Plus 超过 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="208"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Sandboxie 的 ARM64 支持需要一份有效的赞助者证书。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Sandboxie 的 ARM64 支持需要一份有效的赞助者证书。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="210"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>个人用途的 Sandboxie 在 x86/x64 平台上是免费的，尽管有些功能只对项目赞助者开放。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">个人用途的 Sandboxie 在 x86/x64 平台上是免费的，尽管有些功能只对项目赞助者开放。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="213"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <oldsource>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</oldsource>
-        <translation>请通过续订您的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;，继续&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;支持本项目&lt;/a&gt;，并继续使用新版本中的&lt;b&gt;增强功能&lt;/b&gt;。</translation>
+        <translation type="vanished">请通过续订您的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;，继续&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;支持本项目&lt;/a&gt;，并继续使用新版本中的&lt;b&gt;增强功能&lt;/b&gt;。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="216"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <oldsource>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;, to give you time to contemplate the option of &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</oldsource>
-        <translation>Sandboxie 在&lt;u&gt;没有&lt;/u&gt;有效赞助者证书时，有时会&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暂停数秒&lt;/font&gt;&lt;/b&gt;。这段暂停时间可供您考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;为项目作出贡献来获取证书&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;不仅会消除此提醒，还会启用可提供更佳安全性与兼容性的&lt;b&gt;专属增强功能&lt;/b&gt;。</translation>
+        <translation type="vanished">Sandboxie 在&lt;u&gt;没有&lt;/u&gt;有效赞助者证书时，有时会&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暂停数秒&lt;/font&gt;&lt;/b&gt;。这段暂停时间可供您考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;为项目作出贡献来获取证书&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;不仅会消除此提醒，还会启用可提供更佳安全性与兼容性的&lt;b&gt;专属增强功能&lt;/b&gt;。</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="252"/>
         <source>Sandboxie-Plus - Support Reminder</source>
-        <translation>Sandboxie-Plus - 捐赠提醒</translation>
+        <translation type="vanished">Sandboxie-Plus - 捐赠提醒</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="327"/>
+        <location filename="../Support/SupportDialog.cpp" line="112"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="334"/>
+        <location filename="../Support/SupportDialog.cpp" line="118"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="335"/>
+        <location filename="../Support/SupportDialog.cpp" line="119"/>
         <source>Continue</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="336"/>
+        <location filename="../Support/SupportDialog.cpp" line="120"/>
         <source>Get Certificate</source>
         <translation>获取许可证</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="337"/>
+        <location filename="../Support/SupportDialog.cpp" line="121"/>
         <source>Enter Certificate</source>
         <translation>输入许可证</translation>
     </message>
 </context>
 <context>
+    <name>CSupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="83"/>
+        <source>Click to reveal</source>
+        <translation type="unfinished">显示</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="84"/>
+        <source>Click to hide</source>
+        <translation type="unfinished">单击隐藏</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="86"/>
+        <location filename="../Support/SupportPage.cpp" line="95"/>
+        <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
+        <translation type="unfinished">硬件ID: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="91"/>
+        <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
+        <translation type="unfinished">硬件ID: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(复制)&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="236"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus 附加的高级功能将在 %1 天后被禁用&lt;/font&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="240"/>
+        <source>&lt;br /&gt;Plus features are no longer enabled.</source>
+        <translation type="unfinished">&lt;br /&gt;Plus 附加的高级功能已不再可用。</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="255"/>
+        <source>Expires in: %1 days</source>
+        <translation type="unfinished">过期时间：%1天后</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="257"/>
+        <source>Expired: %1 days ago</source>
+        <translation type="unfinished">已过期：%1天前</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="259"/>
+        <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
+        <translation type="unfinished">;符合条件的 Patreon 支持者始终可以从 xanasoft.com &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;获取证书的更新&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;如果您没有阅读产品说明而错误地获取了此密钥，请通过我们在网站上提供的电子邮件联系我们来解决此问题。&lt;/u&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">正在检索许可证……</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Error retrieving certificate: %1</source>
+        <translation type="unfinished">检索许可证时出错：%1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Unknown Error (probably a network issue)</source>
+        <translation type="unfinished">未知错误（可能是网络问题）</translation>
+    </message>
+</context>
+<context>
     <name>CTemplateTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="260"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="318"/>
         <source>Create new Template</source>
         <translation>创建新的模板</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="272"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
         <source>Select template type:</source>
         <translation>选择模板类型：</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="276"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="336"/>
         <source>%1 template</source>
         <translation>%1 模板</translation>
     </message>
@@ -11263,72 +13028,77 @@ If you are a great patreaon supporter already, sandboxie can check online for an
 <context>
     <name>CTemplateWizard</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="39"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="48"/>
         <source>Compatibility Template Wizard</source>
         <oldsource>Compatybility Template Wizard</oldsource>
         <translation>兼容性模板向导</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="50"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="72"/>
+        <source>Template Architecture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/TemplateWizard.cpp" line="108"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="51"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="109"/>
         <source>Web Browser</source>
         <translation>网络浏览器</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="84"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="142"/>
         <source>Force %1 to run in this sandbox</source>
         <translation>强制 %1 在此沙盒内运行</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="102"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="160"/>
         <source>Allow direct access to the entire %1 profile folder</source>
         <translation>允许直接访问整个 %1 的配置目录</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="115"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="170"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="173"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="228"/>
         <source>Allow direct access to %1 phishing database</source>
         <translation>允许直接访问 %1 的反钓鱼数据库</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="129"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="187"/>
         <source>Allow direct access to %1 session management</source>
         <translation>允许直接访问 %1 的会话管理</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="138"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="201"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="196"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="259"/>
         <source>Allow direct access to %1 passwords</source>
         <translation>允许直接访问 %1 存储的密码</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="148"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="210"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="206"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="268"/>
         <source>Allow direct access to %1 cookies</source>
         <translation>允许直接访问 %1 存储的 Cookies</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="157"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="229"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="215"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="287"/>
         <source>Allow direct access to %1 bookmark and history database</source>
         <translation>允许直接访问 %1 收藏的书签和历史浏览数据</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="182"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="240"/>
         <source>Allow direct access to %1 sync data</source>
         <translation>允许直接访问 %1 的同步数据</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="192"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="250"/>
         <source>Allow direct access to %1 preferences</source>
         <translation>允许直接访问 %1 的偏好设定</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="219"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="277"/>
         <source>Allow direct access to %1 bookmarks</source>
         <translation>允许直接访问 %1 收藏的书签</translation>
     </message>
@@ -11571,83 +13341,83 @@ If you are a great patreaon supporter already, sandboxie can check online for an
 <context>
     <name>CTraceView</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="257"/>
+        <location filename="Views/TraceView.cpp" line="266"/>
         <source>Monitor mode</source>
         <translation>监控模式</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="261"/>
+        <location filename="Views/TraceView.cpp" line="270"/>
         <source>Show as task tree</source>
         <translation>显示为任务树</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="265"/>
+        <location filename="Views/TraceView.cpp" line="274"/>
         <source>Show NT Object Tree</source>
         <translation>展示 NT 对象树</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="272"/>
+        <location filename="Views/TraceView.cpp" line="281"/>
         <source>PID:</source>
         <translation>进程 PID：</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="274"/>
-        <location filename="Views/TraceView.cpp" line="281"/>
+        <location filename="Views/TraceView.cpp" line="283"/>
         <location filename="Views/TraceView.cpp" line="290"/>
-        <location filename="Views/TraceView.cpp" line="291"/>
+        <location filename="Views/TraceView.cpp" line="299"/>
         <location filename="Views/TraceView.cpp" line="300"/>
-        <location filename="Views/TraceView.cpp" line="584"/>
-        <location filename="Views/TraceView.cpp" line="707"/>
+        <location filename="Views/TraceView.cpp" line="309"/>
+        <location filename="Views/TraceView.cpp" line="597"/>
+        <location filename="Views/TraceView.cpp" line="720"/>
         <source>[All]</source>
         <translation>[所有]</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="279"/>
+        <location filename="Views/TraceView.cpp" line="288"/>
         <source>TID:</source>
         <translation>线程 TID：</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="287"/>
+        <location filename="Views/TraceView.cpp" line="296"/>
         <source>Type:</source>
         <translation>类型：</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="298"/>
+        <location filename="Views/TraceView.cpp" line="307"/>
         <source>Status:</source>
         <translation>状态：</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="301"/>
+        <location filename="Views/TraceView.cpp" line="310"/>
         <source>Open</source>
         <translation>开放</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="302"/>
+        <location filename="Views/TraceView.cpp" line="311"/>
         <source>Closed</source>
         <translation>封禁</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="303"/>
+        <location filename="Views/TraceView.cpp" line="312"/>
         <source>Trace</source>
         <translation>跟踪</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="304"/>
+        <location filename="Views/TraceView.cpp" line="313"/>
         <source>Other</source>
         <translation>其它</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="312"/>
+        <location filename="Views/TraceView.cpp" line="321"/>
         <source>Show All Boxes</source>
         <translation>显示所有沙盒</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="316"/>
+        <location filename="Views/TraceView.cpp" line="325"/>
         <source>Show Stack Trace</source>
         <translation>显示堆栈跟踪</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="321"/>
+        <location filename="Views/TraceView.cpp" line="332"/>
         <source>Save to file</source>
         <translation>保存到文件</translation>
     </message>
@@ -11667,37 +13437,37 @@ If you are a great patreaon supporter already, sandboxie can check online for an
         <translation>自动滚动已暂停。单击可继续。</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="339"/>
+        <location filename="Views/TraceView.cpp" line="351"/>
         <source>Cleanup Trace Log</source>
         <translation>清理跟踪日志</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="388"/>
+        <location filename="Views/TraceView.cpp" line="401"/>
         <source>To use the stack traces feature the DbgHelp.dll and SymSrv.dll are required, do you want to download and install them?</source>
         <translation>要使用堆栈跟踪功能，需要 DbgHelp.dll 和 SymSrv.dll ，是否要下载并安装它们？</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="750"/>
+        <location filename="Views/TraceView.cpp" line="763"/>
         <source>Save trace log to file</source>
         <translation>保存跟踪日志到文件</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="756"/>
+        <location filename="Views/TraceView.cpp" line="769"/>
         <source>Failed to open log file for writing</source>
         <translation>无法打开日志文件进行写入</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="776"/>
+        <location filename="Views/TraceView.cpp" line="789"/>
         <source>Saving TraceLog...</source>
         <translation>保存跟踪日志……</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="660"/>
+        <location filename="Views/TraceView.cpp" line="673"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="673"/>
+        <location filename="Views/TraceView.cpp" line="686"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -11705,27 +13475,27 @@ If you are a great patreaon supporter already, sandboxie can check online for an
 <context>
     <name>CTraceWindow</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="844"/>
+        <location filename="Views/TraceView.cpp" line="857"/>
         <source>Sandboxie-Plus - Trace Monitor</source>
         <translation>Sandboxie-Plus - 跟踪监测</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="873"/>
+        <location filename="Views/TraceView.cpp" line="886"/>
         <source>Trace Logging is still active. What do you want to do?</source>
         <translation>跟踪日志记录仍处于活动状态。要执行什么操作？</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="876"/>
+        <location filename="Views/TraceView.cpp" line="889"/>
         <source>Stop and Clear</source>
         <translation>停止并清除</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="878"/>
+        <location filename="Views/TraceView.cpp" line="891"/>
         <source>Disable, Keep Logs</source>
         <translation>停用并保留日志</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="880"/>
+        <location filename="Views/TraceView.cpp" line="893"/>
         <source>Keep Logging</source>
         <translation>继续记录</translation>
     </message>
@@ -11733,70 +13503,128 @@ If you are a great patreaon supporter already, sandboxie can check online for an
 <context>
     <name>CUIPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="522"/>
+        <location filename="Wizards/SetupWizard.cpp" line="570"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; UI</source>
         <translation>配置 &lt;b&gt;Sandboxie-Plus&lt;/b&gt; 用户界面</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="523"/>
+        <location filename="Wizards/SetupWizard.cpp" line="571"/>
         <source>Select the user interface style you prefer.</source>
         <translation>选择您喜欢的用户界面风格。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="527"/>
+        <location filename="Wizards/SetupWizard.cpp" line="575"/>
         <source>&amp;Advanced UI for experts</source>
         <translation>适合专家的高级视图(&amp;A)</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="532"/>
+        <location filename="Wizards/SetupWizard.cpp" line="581"/>
         <source>&amp;Simple UI for beginners</source>
         <translation>适合新手的简易视图(&amp;S)</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="537"/>
+        <location filename="Wizards/SetupWizard.cpp" line="587"/>
         <source>&amp;Vintage SbieCtrl.exe UI</source>
         <translation>SbieCtrl 经典视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="564"/>
+        <location filename="Wizards/SetupWizard.cpp" line="615"/>
         <source>Use Bright Mode</source>
         <translation>使用浅色主题</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="568"/>
+        <location filename="Wizards/SetupWizard.cpp" line="620"/>
         <source>Use Dark Mode</source>
         <translation>使用深色主题</translation>
     </message>
 </context>
 <context>
+    <name>CUpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="47"/>
+        <source>Every Day</source>
+        <translation type="unfinished">每天</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="48"/>
+        <source>Every Week</source>
+        <translation type="unfinished">每周</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="49"/>
+        <source>Every 2 Weeks</source>
+        <translation type="unfinished">每2周</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="50"/>
+        <source>Every 30 days</source>
+        <translation type="unfinished">每30天</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="52"/>
+        <location filename="../Support/UpdaterPage.cpp" line="63"/>
+        <source>Ignore</source>
+        <translation type="unfinished">忽略</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="53"/>
+        <location filename="../Support/UpdaterPage.cpp" line="59"/>
+        <location filename="../Support/UpdaterPage.cpp" line="64"/>
+        <source>Notify</source>
+        <translation type="unfinished">通知</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="54"/>
+        <location filename="../Support/UpdaterPage.cpp" line="60"/>
+        <source>Download &amp; Notify</source>
+        <translation type="unfinished">下载并通知</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="55"/>
+        <location filename="../Support/UpdaterPage.cpp" line="61"/>
+        <source>Download &amp; Install</source>
+        <translation type="unfinished">下载并安装</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="208"/>
+        <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;check&quot;&gt;立即检查&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="290"/>
+        <source>%1 (Current)</source>
+        <translation type="unfinished">%1 (当前)</translation>
+    </message>
+</context>
+<context>
     <name>CWinePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="298"/>
+        <location filename="Wizards/SetupWizard.cpp" line="346"/>
         <source>Choose the &lt;b&gt;Wine&lt;/b&gt; to run Windows programs with</source>
         <translation>选择用于运行 Windows 程序的 &lt;b&gt;Wine&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="299"/>
+        <location filename="Wizards/SetupWizard.cpp" line="347"/>
         <source>Wineboxie runs Windows programs with Wine. These are the Wines found on this computer.</source>
         <translation>Wineboxie 通过 Wine 运行 Windows 程序。以下是本机已检测到的 Wine 版本。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="314"/>
+        <location filename="Wizards/SetupWizard.cpp" line="362"/>
         <source>Please wait until the Wine is installed.</source>
         <translation>请等待 Wine 安装完成。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="316"/>
+        <location filename="Wizards/SetupWizard.cpp" line="364"/>
         <source>There is no Wine to run programs with yet. Press &lt;b&gt;Install a Wine...&lt;/b&gt;: Wine-Plus is recommended, and needs no administrator&apos;s password when installed for you only.</source>
         <translation>目前尚未安装可用于运行程序的 Wine。请点击 &lt;b&gt;安装 Wine...&lt;/b&gt;：推荐使用 Wine-Plus，仅限当前用户安装时无需管理员密码。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="318"/>
+        <location filename="Wizards/SetupWizard.cpp" line="366"/>
         <source>The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page.</source>
         <translation>标为默认的条目将用于新创建的沙盒。您随时可以在全局设置的 Wine 页面安装更多版本或更改默认项。</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="341"/>
+        <location filename="Wizards/SetupWizard.cpp" line="389"/>
         <source>No Wine is installed. Without one no Windows program can be run.
 
 Continue anyway? A Wine can be installed later in the global settings on the Wine page.</source>
@@ -14498,7 +16326,7 @@ These protections do not prevent termination after the last leader exits.</sourc
 <context>
     <name>ProgramsDelegate</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="59"/>
+        <location filename="Windows/OptionsWindow.cpp" line="61"/>
         <source>Group: %1</source>
         <translation>组: %1</translation>
     </message>
@@ -14511,23 +16339,22 @@ These protections do not prevent termination after the last leader exits.</sourc
         <translation>磁盘 %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/FlexError.h" line="21"/>
         <source>Error</source>
-        <translation>错误</translation>
+        <translation type="vanished">错误</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
         <source>default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>fallback</source>
         <translation>失败回退</translation>
     </message>
@@ -14651,17 +16478,18 @@ These protections do not prevent termination after the last leader exits.</sourc
         <translation>未找到可用于启动 Claude Code 的终端程序。请自行打开终端，进入 %1 并运行：claude</translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="151"/>
+        <location filename="Helpers/Documentation.cpp" line="520"/>
         <source>the documentation pack is not available</source>
         <translation>the documentation pack is not available</translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="159"/>
+        <location filename="Helpers/Documentation.cpp" line="528"/>
         <source>&apos;%1&apos; is not a page in the documentation</source>
         <translation>&apos;%1&apos; is not a page in the documentation</translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="165"/>
+        <location filename="Helpers/Documentation.cpp" line="513"/>
+        <location filename="Helpers/Documentation.cpp" line="534"/>
         <source>&apos;%1&apos; could not be read from the pack</source>
         <translation>&apos;%1&apos; could not be read from the pack</translation>
     </message>
@@ -15748,17 +17576,17 @@ Nothing is submitted by opening it - you still have to press the button on the s
         <translation>Sandboxie is not running.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="722"/>
+        <location filename="Mcp/McpServer.cpp" line="715"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
         <translation>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="737"/>
+        <location filename="Mcp/McpServer.cpp" line="730"/>
         <source>Connect to Sandboxie-Plus</source>
         <translation>Connect to Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="738"/>
+        <location filename="Mcp/McpServer.cpp" line="731"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
@@ -16472,85 +18300,74 @@ How to confirm it worked:
         <translation>Sandboxie is not running or SandMan is not connected to the driver.</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CredentialStore.cpp" line="137"/>
         <source>no location for the key store was set</source>
-        <translation>未设置密钥存储的位置</translation>
+        <translation type="vanished">未设置密钥存储的位置</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="639"/>
         <source>libsecret is not installed on this machine.</source>
-        <translation>本机未安装 libsecret。</translation>
+        <translation type="vanished">本机未安装 libsecret。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="660"/>
         <source>The libsecret on this machine is not the one this expects.</source>
-        <translation>本机安装的 libsecret 版本不符合预期。</translation>
+        <translation type="vanished">本机安装的 libsecret 版本不符合预期。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="703"/>
         <source>The keyring did not answer. It is most likely waiting for a prompt that this session cannot show; saved connections still work and ask for the password each time.</source>
-        <translation>密钥环未响应，很可能正在等待当前会话无法显示的确认提示；已保存的连接仍可正常使用，但每次都需要重新输入密码。</translation>
+        <translation type="vanished">密钥环未响应，很可能正在等待当前会话无法显示的确认提示；已保存的连接仍可正常使用，但每次都需要重新输入密码。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="720"/>
         <source>No keyring service is running, so there is nowhere to keep the key. Saved connections still work; they ask for the password each time.</source>
-        <translation>当前没有运行密钥环服务，无法保存密钥。已保存的连接仍可正常使用，但每次都需要输入密码。</translation>
+        <translation type="vanished">当前没有运行密钥环服务，无法保存密钥。已保存的连接仍可正常使用，但每次都需要输入密码。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="225"/>
         <source>No daemon answered as &quot;%1&quot; on this machine. (%2)</source>
-        <translation>本机上没有以“%1”身份响应的守护进程。(%2)</translation>
+        <translation type="vanished">本机上没有以“%1”身份响应的守护进程。(%2)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="240"/>
         <source>No transport key for this machine.</source>
-        <translation>本机缺少传输密钥。</translation>
+        <translation type="vanished">本机缺少传输密钥。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="247"/>
         <source>This build has no TLS support.</source>
-        <translation>此构建版本不支持 TLS。</translation>
+        <translation type="vanished">此构建版本不支持 TLS。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="309"/>
         <source>The machine did not accept this identity and key. (%1)</source>
-        <translation>目标主机拒绝了此身份与密钥。(%1)</translation>
+        <translation type="vanished">目标主机拒绝了此身份与密钥。(%1)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="324"/>
         <source>%1:%2 did not answer within %3 seconds. Either nothing is listening on that port, or a firewall is discarding the connection rather than refusing it.</source>
-        <translation>%1:%2 在 %3 秒内未响应。可能是该端口上没有服务在监听，或防火墙直接丢弃而非拒绝了连接。</translation>
+        <translation type="vanished">%1:%2 在 %3 秒内未响应。可能是该端口上没有服务在监听，或防火墙直接丢弃而非拒绝了连接。</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="331"/>
         <source>Could not reach %1:%2: %3</source>
-        <translation>无法连接到 %1:%2：%3</translation>
+        <translation type="vanished">无法连接到 %1:%2：%3</translation>
     </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="SandMan.cpp" line="6666"/>
+        <location filename="SandMan.cpp" line="7039"/>
         <source>OK</source>
         <translation>确定</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6667"/>
+        <location filename="SandMan.cpp" line="7040"/>
         <source>Apply</source>
         <translation>应用</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6668"/>
+        <location filename="SandMan.cpp" line="7041"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6669"/>
+        <location filename="SandMan.cpp" line="7042"/>
         <source>&amp;Yes</source>
         <translation>是(&amp;Y)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6670"/>
+        <location filename="SandMan.cpp" line="7043"/>
         <source>&amp;No</source>
         <translation>否(&amp;N)</translation>
     </message>
@@ -16748,27 +18565,27 @@ How to confirm it worked:
         <translation>常规选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="839"/>
+        <location filename="Forms/SettingsWindow.ui" line="1048"/>
         <source>Show boxes in tray list:</source>
         <translation>沙盒列表显示：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="782"/>
+        <location filename="Forms/SettingsWindow.ui" line="991"/>
         <source>Add &apos;Run Un-Sandboxed&apos; to the context menu</source>
         <translation>在资源管理器中添加“在沙盒外运行”右键菜单</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="929"/>
+        <location filename="Forms/SettingsWindow.ui" line="1138"/>
         <source>Show a tray notification when automatic box operations are started</source>
         <translation>当沙盒自动化作业事件开始执行时，弹出托盘通知</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2770"/>
+        <location filename="Forms/SettingsWindow.ui" line="2526"/>
         <source>Activate Kernel Mode Object Filtering</source>
         <translation>激活内核模式的对象过滤器</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2823"/>
+        <location filename="Forms/SettingsWindow.ui" line="2579"/>
         <source>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</source>
         <oldsource>Hook selected Win32k system calls to enable GPU acceleration (experimental)</oldsource>
         <translation>Hook 选定的 Win32k 系统调用以启用 GPU 加速（此功能对于 Chrome、Firefox 等浏览器是必需的）</translation>
@@ -16824,104 +18641,102 @@ How to confirm it worked:
         <translation>通知选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="592"/>
+        <location filename="Forms/SettingsWindow.ui" line="801"/>
         <source>Windows Shell</source>
         <translation>Windows Shell</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="775"/>
+        <location filename="Forms/SettingsWindow.ui" line="984"/>
         <source>Start Menu Integration</source>
         <translation>开始菜单集成</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="703"/>
+        <location filename="Forms/SettingsWindow.ui" line="912"/>
         <source>Scan shell folders and offer links in run menu</source>
         <translation>扫描系统 Shell 目录并在开始菜单中集成快捷方式</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="736"/>
+        <location filename="Forms/SettingsWindow.ui" line="945"/>
         <source>Integrate with Host Start Menu</source>
         <translation>与主机开始菜单整合</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1102"/>
+        <location filename="Forms/SettingsWindow.ui" line="1311"/>
         <source>Move Up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1121"/>
+        <location filename="Forms/SettingsWindow.ui" line="1330"/>
         <source>Move Down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1185"/>
+        <location filename="Forms/SettingsWindow.ui" line="1394"/>
         <source>User Interface</source>
         <translation>用户界面</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1337"/>
+        <location filename="Forms/SettingsWindow.ui" line="1546"/>
         <source>Use new config dialog layout *</source>
         <translation>使用新的配置对话框视图 *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1243"/>
+        <location filename="Forms/SettingsWindow.ui" line="1452"/>
         <source>Show overlay icons for boxes and processes</source>
         <translation>为沙盒与进程显示覆盖图标</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2212"/>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
-        <translation>Sandboxie-Plus 项目的支持者可以收到&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;支持者许可证&lt;/a&gt;。这与许可证密钥类似，但适用于使用开源软件的优秀用户。:-)</translation>
+        <translation type="vanished">Sandboxie-Plus 项目的支持者可以收到&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;支持者许可证&lt;/a&gt;。这与许可证密钥类似，但适用于使用开源软件的优秀用户。:-)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2180"/>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
-        <translation>让 Sandboxie 跟上 Windows 的滚动发布并与所有网络浏览器兼容是一项永无止境的努力。您可以通过以下方式进行支持：&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;直接为项目贡献&lt;/a&gt;，通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;在Patreon上订阅&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal捐赠&lt;/a&gt;。&lt;br/&gt;您的支持对Sandboxie的发展和维护起着至关重要的作用。</translation>
+        <translation type="vanished">让 Sandboxie 跟上 Windows 的滚动发布并与所有网络浏览器兼容是一项永无止境的努力。您可以通过以下方式进行支持：&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;直接为项目贡献&lt;/a&gt;，通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;在Patreon上订阅&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal捐赠&lt;/a&gt;。&lt;br/&gt;您的支持对Sandboxie的发展和维护起着至关重要的作用。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3477"/>
+        <location filename="Forms/SettingsWindow.ui" line="3233"/>
         <source>Local Templates</source>
         <translation>本地模板</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3545"/>
+        <location filename="Forms/SettingsWindow.ui" line="3301"/>
         <source>Add Template</source>
         <translation>添加模板</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3513"/>
+        <location filename="Forms/SettingsWindow.ui" line="3269"/>
         <source>Text Filter</source>
         <translation>筛选文本</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3523"/>
+        <location filename="Forms/SettingsWindow.ui" line="3279"/>
         <source>This list contains user created custom templates for sandbox options</source>
         <translation>该列表包含用户为沙盒选项创建的自定义模板</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1023"/>
+        <location filename="Forms/SettingsWindow.ui" line="1232"/>
         <source>Run Menu</source>
         <translation>运行菜单</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1070"/>
+        <location filename="Forms/SettingsWindow.ui" line="1279"/>
         <source>Add program</source>
         <translation>添加程序</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1128"/>
+        <location filename="Forms/SettingsWindow.ui" line="1337"/>
         <source>You can configure custom entries for all sandboxes run menus.</source>
         <translation>您可以为所有沙盒配置自定义运行菜单条目。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1150"/>
-        <location filename="Forms/SettingsWindow.ui" line="1854"/>
-        <location filename="Forms/SettingsWindow.ui" line="3589"/>
+        <location filename="Forms/SettingsWindow.ui" line="1359"/>
+        <location filename="Forms/SettingsWindow.ui" line="2079"/>
+        <location filename="Forms/SettingsWindow.ui" line="3345"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1050"/>
+        <location filename="Forms/SettingsWindow.ui" line="1259"/>
         <source>Command Line</source>
         <translation>命令行</translation>
     </message>
@@ -16985,295 +18800,433 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>要求智能体在查看此机器之前输入代码</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="823"/>
+        <location filename="Forms/SettingsWindow.ui" line="578"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="604"/>
+        <source>Documentation Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="619"/>
+        <source>Open documentation using:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="630"/>
+        <source>Online documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="635"/>
+        <source>Built-in documentation browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="640"/>
+        <source>Ask every time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="648"/>
+        <source>Online documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="658"/>
+        <source>Default uses the website selected for this build. Article availability and section links may differ between websites.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="662"/>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="667"/>
+        <source>Sandboxie-Plus Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="672"/>
+        <source>GitHub Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <source>Open online documentation when unavailable locally</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="687"/>
+        <source>Documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="697"/>
+        <source>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="701"/>
+        <source>Documentation and metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="706"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="711"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="718"/>
+        <source>Documentation language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="730"/>
+        <source>Automatic follows the interface language. Missing translations fall back to English.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="744"/>
+        <source>Package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="745"/>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="750"/>
+        <source>Reload Documentation Packages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="751"/>
+        <source>Reopen local documentation archives and refresh the browser without restarting SandMan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="756"/>
+        <source>Build search index in background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="757"/>
+        <source>Prepare searchable document text when the offline browser opens. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <source>Save search index between sessions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="763"/>
+        <source>Store extracted documentation text under Documentation/SearchCache in the configuration directory. Turning this off does not delete existing files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1032"/>
         <source>Remember last used box</source>
         <translation>记住上次使用的沙盒</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="936"/>
+        <location filename="Forms/SettingsWindow.ui" line="1145"/>
         <source>Show search box in tray menu</source>
         <translation>在托盘菜单中显示搜索框</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="967"/>
+        <location filename="Forms/SettingsWindow.ui" line="1176"/>
         <source>Show custom box icons in tray list</source>
         <translation>托盘列表中显示自定义沙盒图标</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="974"/>
+        <location filename="Forms/SettingsWindow.ui" line="1183"/>
         <source>Show overlay icons for boxes in tray list</source>
         <translation>托盘列表中显示沙盒覆盖图标</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="981"/>
+        <location filename="Forms/SettingsWindow.ui" line="1190"/>
         <source>Show box alias name instead of box name in tray list</source>
         <translation>托盘列表中显示沙盒别名</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="988"/>
+        <location filename="Forms/SettingsWindow.ui" line="1197"/>
         <source>Maximum displayed characters for compact tray aliases. Ignored when alias display is disabled (name limit is fixed to 32).</source>
         <translation>使用紧凑沙盒列表时，托盘别名的最大显示字符数。不显示沙盒别名时此项无效（名称限制为32字符）。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1004"/>
+        <location filename="Forms/SettingsWindow.ui" line="1213"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while Ctrl is held (default), checked = always.</source>
         <translation>三态设置：未选中=从不，部分选中=仅在按住 Ctrl 时（默认），选中=始终。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1007"/>
+        <location filename="Forms/SettingsWindow.ui" line="1216"/>
         <source>Show sandbox status as tooltip in tray list</source>
         <translation>托盘列表中以提示信息显示沙盒状态</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1236"/>
+        <location filename="Forms/SettingsWindow.ui" line="1445"/>
         <source>Controls whether display-only text uses the sandbox name, alias, or both. Compact views may show only the alias. Paths and internal sandbox identifiers always use the sandbox name.</source>
         <translation>控制仅供显示的文本采用沙盒名称、别名还是同时采用两者。紧凑视图可能只显示别名。路径和沙盒的内部标识符始终使用沙盒名称。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1274"/>
+        <location filename="Forms/SettingsWindow.ui" line="1483"/>
         <source>Pause task list refresh during interaction</source>
         <translation>交互期间暂停刷新任务列表</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1281"/>
+        <location filename="Forms/SettingsWindow.ui" line="1490"/>
         <source>Highlight unapplied changes in Options and Settings</source>
         <translation>在选项和设置中高亮显示尚未应用的更改</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1350"/>
+        <location filename="Forms/SettingsWindow.ui" line="1559"/>
         <source>Group state on start</source>
         <translation>启动时的组状态</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1357"/>
+        <location filename="Forms/SettingsWindow.ui" line="1566"/>
         <source>Sandbox name display:</source>
         <translation>沙盒名称显示方式：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1421"/>
+        <location filename="Forms/SettingsWindow.ui" line="1630"/>
         <source>Ini Editor Font</source>
         <translation>Ini编辑器字体</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1453"/>
+        <location filename="Forms/SettingsWindow.ui" line="1662"/>
         <source>Select font</source>
         <translation>选择字体</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1463"/>
+        <location filename="Forms/SettingsWindow.ui" line="1672"/>
         <source>Reset font</source>
         <translation>重置字体</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1556"/>
-        <location filename="Forms/SettingsWindow.ui" line="1619"/>
+        <location filename="Forms/SettingsWindow.ui" line="1765"/>
+        <location filename="Forms/SettingsWindow.ui" line="1828"/>
         <source>#</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1592"/>
+        <location filename="Forms/SettingsWindow.ui" line="1801"/>
         <source>Ini Editor Options</source>
         <translation>配置文件编辑器选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1606"/>
+        <location filename="Forms/SettingsWindow.ui" line="1815"/>
         <source>UI Font</source>
         <translation>UI 字体</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1628"/>
+        <location filename="Forms/SettingsWindow.ui" line="1837"/>
         <source>Select Font</source>
         <translation>字体选择</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1638"/>
+        <location filename="Forms/SettingsWindow.ui" line="1847"/>
         <source>Reset Font</source>
         <translation>重置字体</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1666"/>
+        <location filename="Forms/SettingsWindow.ui" line="1875"/>
         <source>Window Options</source>
         <translation>窗口选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1677"/>
+        <location filename="Forms/SettingsWindow.ui" line="1886"/>
         <source>Support Dialog:</source>
         <translation>支持对话框：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1690"/>
+        <location filename="Forms/SettingsWindow.ui" line="1899"/>
         <source>File Recovery:</source>
         <translation>文件恢复：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1703"/>
+        <location filename="Forms/SettingsWindow.ui" line="1912"/>
         <source>Fallback:</source>
         <translation>回退：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1748"/>
+        <location filename="Forms/SettingsWindow.ui" line="1941"/>
+        <source>Documentation Browser:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1973"/>
         <source>Non-main:</source>
         <translation>非主要窗口：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1764"/>
+        <location filename="Forms/SettingsWindow.ui" line="1989"/>
         <source>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</source>
         <translation>提示：特定窗口设置会覆盖非主窗口设置。当目标监视器无法使用时会使用回退机制；禁用此项时，窗口将回退到默认的当前监视器行为。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1786"/>
+        <location filename="Forms/SettingsWindow.ui" line="2011"/>
         <source>Window Locations</source>
         <translation>窗口位置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1793"/>
+        <location filename="Forms/SettingsWindow.ui" line="2018"/>
         <source>Notifications:</source>
         <translation>通知：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2031"/>
         <source>Main:</source>
         <translation>主要窗口：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2046"/>
+        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Support &amp;&amp; Updates</source>
         <translatorcomment>强迫症对齐，未想到合适的翻译之前，暂不打算跟进此处的翻译</translatorcomment>
         <translation>捐赠支持</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2245"/>
         <source>Eval Cert</source>
-        <translation>评估许可</translation>
+        <translation type="vanished">评估许可</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2287"/>
         <source>Sandboxie-Plus Version: 0.0.0</source>
-        <translation>Sandboxie-Plus 版本: 0.0.0</translation>
+        <translation type="vanished">Sandboxie-Plus 版本: 0.0.0</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2525"/>
+        <location filename="Forms/SettingsWindow.ui" line="2281"/>
         <source>Troubleshooting</source>
         <translation>故障排除</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2546"/>
+        <location filename="Forms/SettingsWindow.ui" line="2302"/>
         <source>Record Diagnsotic Events</source>
         <translation>记录诊断事件</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2566"/>
+        <location filename="Forms/SettingsWindow.ui" line="2322"/>
         <source>Show Event Notification</source>
         <translation>显示事件通知</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2573"/>
+        <location filename="Forms/SettingsWindow.ui" line="2329"/>
         <source>Monitor diagnostic events for issues and offer known remediations</source>
         <translation>监控诊断事件以发现问题，并提供已知的修复方案</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2576"/>
+        <location filename="Forms/SettingsWindow.ui" line="2332"/>
         <source>Enable Automated Troubleshooting</source>
         <translation>启用自动故障排除</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2596"/>
+        <location filename="Forms/SettingsWindow.ui" line="2352"/>
         <source>Submit with one click</source>
         <translation>一键提交</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2603"/>
+        <location filename="Forms/SettingsWindow.ui" line="2359"/>
         <source>Diagnostic Report Options</source>
         <translation>诊断报告选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2610"/>
+        <location filename="Forms/SettingsWindow.ui" line="2366"/>
         <source>Submit Reports Automatically</source>
         <translation>自动提交报告</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2623"/>
+        <location filename="Forms/SettingsWindow.ui" line="2379"/>
         <source>Diagnostic Events</source>
         <translation>诊断事件</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2777"/>
+        <location filename="Forms/SettingsWindow.ui" line="2533"/>
         <source>Default sandbox:</source>
         <translation>默认沙盒：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2909"/>
+        <location filename="Forms/SettingsWindow.ui" line="2665"/>
         <source>Use Sandboxie&apos;s own enhanced UAC prompt (recommended)</source>
         <oldsource>Use Sandboxie&apos;s own enhanced UAC prompt (experimental)</oldsource>
         <translation>使用 Sandboxie 自带的增强版 UAC 提示（推荐）</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2919"/>
+        <location filename="Forms/SettingsWindow.ui" line="2675"/>
         <source>Sandboxie.ini</source>
         <translation>Sandboxie.ini 预设选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2952"/>
+        <location filename="Forms/SettingsWindow.ui" line="2708"/>
         <source>Add Portable Box</source>
         <translation>添加便携沙盒</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2982"/>
+        <location filename="Forms/SettingsWindow.ui" line="2738"/>
         <source>Remove Entry</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2990"/>
+        <location filename="Forms/SettingsWindow.ui" line="2746"/>
         <source>Import Path</source>
         <translation>导入路径</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3077"/>
+        <location filename="Forms/SettingsWindow.ui" line="2833"/>
         <source>Sandbox Configuration</source>
         <translation>沙盒配置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3024"/>
+        <location filename="Forms/SettingsWindow.ui" line="2780"/>
         <source>Create Portable Box</source>
         <translation>创建便携沙盒</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2966"/>
+        <location filename="Forms/SettingsWindow.ui" line="2722"/>
         <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;配置保护仅适用于 Sandboxie.ini，便携沙盒的配置不受以下机制保护&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2925"/>
+        <location filename="Forms/SettingsWindow.ui" line="2681"/>
         <source>In the below list you can add paths to configuration inis of portable boxes</source>
         <translation>在下方的列表中，您可以添加便携沙盒的配置文件路径</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3050"/>
+        <location filename="Forms/SettingsWindow.ui" line="2806"/>
         <source>Add Portable Root</source>
         <translation>添加便携根目录</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3112"/>
+        <location filename="Forms/SettingsWindow.ui" line="2868"/>
         <source>Program Alerts</source>
         <translation>程序警报</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3157"/>
+        <location filename="Forms/SettingsWindow.ui" line="2913"/>
         <source>Issue message 1301 when forced processes has been disabled</source>
         <translation>当强制沙盒化进程被禁止时，提示问题代码 SBIE1301</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3558"/>
+        <location filename="Forms/SettingsWindow.ui" line="3314"/>
         <source>Open Template</source>
         <translation>打开模板</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3616"/>
+        <location filename="Forms/SettingsWindow.ui" line="3372"/>
         <source>Edit ini Section</source>
         <translation>配置文本</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3733"/>
+        <location filename="Forms/SettingsWindow.ui" line="3489"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -17317,22 +19270,22 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3766"/>
+        <location filename="Forms/SettingsWindow.ui" line="3522"/>
         <source>Editor settings</source>
         <translation>编辑器设置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3769"/>
+        <location filename="Forms/SettingsWindow.ui" line="3525"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3713"/>
+        <location filename="Forms/SettingsWindow.ui" line="3469"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3629"/>
+        <location filename="Forms/SettingsWindow.ui" line="3385"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -17367,7 +19320,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3677"/>
+        <location filename="Forms/SettingsWindow.ui" line="3433"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -17433,91 +19386,84 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3700"/>
+        <location filename="Forms/SettingsWindow.ui" line="3456"/>
         <source>Complete</source>
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3647"/>
+        <location filename="Forms/SettingsWindow.ui" line="3403"/>
         <source>Tooltips</source>
         <translation>提供信息</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3667"/>
+        <location filename="Forms/SettingsWindow.ui" line="3423"/>
         <source>Edit ini</source>
         <translation>编辑配置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3750"/>
+        <location filename="Forms/SettingsWindow.ui" line="3506"/>
         <source>Validate</source>
         <translation>配置校验</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3660"/>
+        <location filename="Forms/SettingsWindow.ui" line="3416"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2365"/>
         <source>Incremental Updates</source>
         <oldsource>Version Updates</oldsource>
-        <translation>增量更新</translation>
+        <translation type="vanished">增量更新</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2362"/>
         <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
-        <translation>针对已安装版本的 Templates.ini 模板和翻译的热更新补丁。</translation>
+        <translation type="vanished">针对已安装版本的 Templates.ini 模板和翻译的热更新补丁。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1330"/>
-        <location filename="Forms/SettingsWindow.ui" line="1380"/>
+        <location filename="Forms/SettingsWindow.ui" line="1539"/>
+        <location filename="Forms/SettingsWindow.ui" line="1589"/>
         <source>Interface Options</source>
         <oldsource>Display Options</oldsource>
         <translation>界面选项</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="545"/>
-        <location filename="Forms/SettingsWindow.ui" line="1510"/>
+        <location filename="Forms/SettingsWindow.ui" line="1719"/>
         <source>Graphic Options</source>
         <translation>图形选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2375"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
-        <translation>预览版通道包含最新的 GitHub 预发布版本。</translation>
+        <translation type="vanished">预览版通道包含最新的 GitHub 预发布版本。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2469"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
-        <translation>稳定版通道包含最新的 GitHub 稳定版本。</translation>
+        <translation type="vanished">稳定版通道包含最新的 GitHub 稳定版本。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2472"/>
         <source>Search in the Stable channel</source>
-        <translation>稳定版通道</translation>
+        <translation type="vanished">稳定版通道</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2378"/>
         <source>Search in the Preview channel</source>
-        <translation>预览版通道</translation>
+        <translation type="vanished">预览版通道</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2086"/>
         <source>In the future, don&apos;t notify about certificate expiration</source>
-        <translation>不再通知许可证过期的情况</translation>
+        <translation type="vanished">不再通知许可证过期的情况</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <location filename="Forms/SettingsWindow.ui" line="971"/>
         <source>Start UI with Windows</source>
         <translation>随系统启动沙盒管理器</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="598"/>
+        <location filename="Forms/SettingsWindow.ui" line="807"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>在资源管理器中添加“在沙盒中运行”右键菜单</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="752"/>
+        <location filename="Forms/SettingsWindow.ui" line="961"/>
         <source>Start UI when a sandboxed process is started</source>
         <translation>随沙盒化应用启动沙盒管理器</translation>
     </message>
@@ -17528,33 +19474,33 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>在清空沙盒时显示恢复窗口</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3090"/>
+        <location filename="Forms/SettingsWindow.ui" line="2846"/>
         <source>Config protection</source>
         <translation>保护配置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2867"/>
+        <location filename="Forms/SettingsWindow.ui" line="2623"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc root&lt;/a&gt;: </source>
         <translation>沙盒 &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;IPC&#x3000;根目录&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2668"/>
+        <location filename="Forms/SettingsWindow.ui" line="2424"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registry root&lt;/a&gt;: </source>
         <translation>沙盒 &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;注册表根目录&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3057"/>
+        <location filename="Forms/SettingsWindow.ui" line="2813"/>
         <source>Clear password when main window becomes hidden</source>
         <translation>主窗口隐藏时清除密码</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2998"/>
+        <location filename="Forms/SettingsWindow.ui" line="2754"/>
         <source>Only Administrator user accounts can use Pause Forcing Programs command</source>
         <oldsource>Only Administrator user accounts can use Pause Forced Programs Rules command</oldsource>
         <translation>仅管理员用户可「停用强制沙盒化程序规则」</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2790"/>
+        <location filename="Forms/SettingsWindow.ui" line="2546"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;file system root&lt;/a&gt;: </source>
         <translation>沙盒 &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;文件系统根目录&lt;/a&gt;: </translation>
     </message>
@@ -17564,7 +19510,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>终止所有沙盒内进程的快捷键:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="880"/>
+        <location filename="Forms/SettingsWindow.ui" line="1089"/>
         <source>Systray options</source>
         <translation>任务栏托盘区域选项</translation>
     </message>
@@ -17579,88 +19525,87 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>界面语言：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="855"/>
+        <location filename="Forms/SettingsWindow.ui" line="1064"/>
         <source>Show Icon in Systray:</source>
         <translation>托盘图标显示：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="582"/>
+        <location filename="Forms/SettingsWindow.ui" line="791"/>
         <source>Shell Integration</source>
         <translation>系统集成</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="729"/>
+        <location filename="Forms/SettingsWindow.ui" line="938"/>
         <source>Run Sandboxed - Actions</source>
         <translation>“在沙盒中运行”选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="647"/>
+        <location filename="Forms/SettingsWindow.ui" line="856"/>
         <source>Always use DefaultBox</source>
         <translation>总是使用 DefaultBox 沙盒</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="611"/>
+        <location filename="Forms/SettingsWindow.ui" line="820"/>
         <source>Start Sandbox Manager</source>
         <translation>沙盒管理器启动选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2650"/>
+        <location filename="Forms/SettingsWindow.ui" line="2406"/>
         <source>Advanced Config</source>
         <translation>高级选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2833"/>
+        <location filename="Forms/SettingsWindow.ui" line="2589"/>
         <source>Use Windows Filtering Platform to restrict network access</source>
         <translation>使用 Windows 筛选平台 (WFP) 限制网络访问</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2860"/>
+        <location filename="Forms/SettingsWindow.ui" line="2616"/>
         <source>Sandboxing features</source>
         <translation>沙盒功能</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2660"/>
+        <location filename="Forms/SettingsWindow.ui" line="2416"/>
         <source>Sandboxie Config</source>
         <oldsource>Config Protection</oldsource>
         <translation>沙盒配置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2939"/>
+        <location filename="Forms/SettingsWindow.ui" line="2695"/>
         <source>Only Administrator user accounts can make changes</source>
         <translation>仅管理员用户可更改</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2959"/>
+        <location filename="Forms/SettingsWindow.ui" line="2715"/>
         <source>Password must be entered in order to make changes</source>
         <translation>更改必须输入密码</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2932"/>
+        <location filename="Forms/SettingsWindow.ui" line="2688"/>
         <source>Change Password</source>
         <translation>更改密码</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>Enter the support certificate here</source>
-        <translation>在此输入赞助者证书</translation>
+        <translation type="vanished">在此输入赞助者证书</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2562"/>
         <source>Portable root folder</source>
         <translation>便携化根目录</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2889"/>
+        <location filename="Forms/SettingsWindow.ui" line="2645"/>
         <source>...</source>
         <translation>……</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2723"/>
+        <location filename="Forms/SettingsWindow.ui" line="2479"/>
         <source>Sandbox default</source>
         <translation>沙盒预设</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3064"/>
+        <location filename="Forms/SettingsWindow.ui" line="2820"/>
         <source>Watch Sandboxie.ini for changes</source>
         <translation>监控 Sandboxie.ini 变更</translation>
     </message>
@@ -17671,63 +19616,63 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>统计并显示每个沙盒的磁盘空间占用情况</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="913"/>
+        <location filename="Forms/SettingsWindow.ui" line="1122"/>
         <source>Use Compact Box List</source>
         <translation>使用紧凑的沙盒列表</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1175"/>
+        <location filename="Forms/SettingsWindow.ui" line="1384"/>
         <source>Interface Config</source>
         <translation>界面设置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1193"/>
+        <location filename="Forms/SettingsWindow.ui" line="1402"/>
         <source>Show &quot;Pizza&quot; Background in box list *</source>
         <oldsource>Show &quot;Pizza&quot; Background in box list*</oldsource>
         <translation>在沙盒列表中显示“披萨”背景 *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1250"/>
+        <location filename="Forms/SettingsWindow.ui" line="1459"/>
         <source>Make Box Icons match the Border Color</source>
         <translation>保持沙盒内的图标与边框颜色一致</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1257"/>
+        <location filename="Forms/SettingsWindow.ui" line="1466"/>
         <source>Use a Page Tree in the Box Options instead of Nested Tabs *</source>
         <translation>在沙盒选项中使用页面树，而不是嵌套标签 *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1298"/>
+        <location filename="Forms/SettingsWindow.ui" line="1507"/>
         <source>Use large icons in box list *</source>
         <translation>在沙盒列表中使用大图标 *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1388"/>
+        <location filename="Forms/SettingsWindow.ui" line="1597"/>
         <source>High DPI Scaling</source>
         <translation>高 DPI 缩放</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1308"/>
+        <location filename="Forms/SettingsWindow.ui" line="1517"/>
         <source>Don&apos;t show icons in menus *</source>
         <translation>不在“工具栏/菜单列表”中显示图标 *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1216"/>
+        <location filename="Forms/SettingsWindow.ui" line="1425"/>
         <source>Use Dark Theme</source>
         <translation>使用深色主题</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1543"/>
+        <location filename="Forms/SettingsWindow.ui" line="1752"/>
         <source>Font Scaling</source>
         <translation>字体缩放</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1579"/>
+        <location filename="Forms/SettingsWindow.ui" line="1788"/>
         <source>(Restart required)</source>
         <translation>(需要重启沙盒)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1367"/>
+        <location filename="Forms/SettingsWindow.ui" line="1576"/>
         <source>* a partially checked checkbox will leave the behavior to be determined by the view mode.</source>
         <translation>* 标复选框的显示效果取决于具体的视图模式。</translation>
     </message>
@@ -17737,26 +19682,26 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>始终置顶恢复文件窗口</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1401"/>
+        <location filename="Forms/SettingsWindow.ui" line="1610"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1291"/>
+        <location filename="Forms/SettingsWindow.ui" line="1500"/>
         <source>Alternate row background in lists</source>
         <translation>在沙盒列表中使用奇偶(交替)行背景色</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1226"/>
+        <location filename="Forms/SettingsWindow.ui" line="1435"/>
         <source>Use Fusion Theme</source>
         <translation>使用 Fusion 风格主题</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1045"/>
-        <location filename="Forms/SettingsWindow.ui" line="1875"/>
-        <location filename="Forms/SettingsWindow.ui" line="3186"/>
-        <location filename="Forms/SettingsWindow.ui" line="3399"/>
-        <location filename="Forms/SettingsWindow.ui" line="3569"/>
+        <location filename="Forms/SettingsWindow.ui" line="1254"/>
+        <location filename="Forms/SettingsWindow.ui" line="2100"/>
+        <location filename="Forms/SettingsWindow.ui" line="2942"/>
+        <location filename="Forms/SettingsWindow.ui" line="3155"/>
+        <location filename="Forms/SettingsWindow.ui" line="3325"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
@@ -17771,113 +19716,113 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>在“游戏/演示”模式下，禁止弹出通知</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3191"/>
+        <location filename="Forms/SettingsWindow.ui" line="2947"/>
         <source>Path</source>
         <translation>路径</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3150"/>
+        <location filename="Forms/SettingsWindow.ui" line="2906"/>
         <source>Remove Program</source>
         <translation>删除程序</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3171"/>
+        <location filename="Forms/SettingsWindow.ui" line="2927"/>
         <source>Add Program</source>
         <translation>添加程序</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3140"/>
+        <location filename="Forms/SettingsWindow.ui" line="2896"/>
         <source>When any of the following programs is launched outside any sandbox, Sandboxie will issue message SBIE1301.</source>
         <translation>下列程序在沙盒之外启动时，Sandboxie 将提示 SBIE1301 警告。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3164"/>
+        <location filename="Forms/SettingsWindow.ui" line="2920"/>
         <source>Add Folder</source>
         <translation>添加文件夹</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3120"/>
+        <location filename="Forms/SettingsWindow.ui" line="2876"/>
         <source>Prevent the listed programs from starting on this system</source>
         <translation>阻止下列程序在此系统中启动</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1267"/>
+        <location filename="Forms/SettingsWindow.ui" line="1476"/>
         <source>Hide Sandboxie&apos;s own processes from the task list</source>
         <oldsource>Hide sandboxie&apos;s own processes from the task list</oldsource>
         <translation>从任务列表中隐藏 Sandboxie 自身进程</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1408"/>
+        <location filename="Forms/SettingsWindow.ui" line="1617"/>
         <source>External Ini Editor</source>
         <translation>外部 Ini 编辑器</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1826"/>
+        <location filename="Forms/SettingsWindow.ui" line="2051"/>
         <source>Add-Ons Manager</source>
         <translation>加载项管理器</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1836"/>
+        <location filename="Forms/SettingsWindow.ui" line="2061"/>
         <source>Optional Add-Ons</source>
         <translation>可选加载项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1844"/>
+        <location filename="Forms/SettingsWindow.ui" line="2069"/>
         <source>Sandboxie-Plus offers numerous options and supports a wide range of extensions. On this page, you can configure the integration of add-ons, plugins, and other third-party components. Optional components can be downloaded from the web, and certain installations may require administrative privileges.</source>
         <translation>Sandboxie-Plus 提供丰富的选项，并支持多种扩展。您可以在此页面配置加载项、插件及其他第三方组件的集成。可选组件可从网络下载，安装某些组件可能需要管理员权限。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1880"/>
+        <location filename="Forms/SettingsWindow.ui" line="2105"/>
         <source>Status</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1885"/>
+        <location filename="Forms/SettingsWindow.ui" line="2110"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1890"/>
+        <location filename="Forms/SettingsWindow.ui" line="2115"/>
         <source>Description</source>
         <translation>说明</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1898"/>
+        <location filename="Forms/SettingsWindow.ui" line="2123"/>
         <source>&lt;a href=&quot;sbie://addons&quot;&gt;update add-on list now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://addons&quot;&gt;立即更新加载项列表&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1908"/>
+        <location filename="Forms/SettingsWindow.ui" line="2133"/>
         <source>Install</source>
         <translation>安装</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1918"/>
+        <location filename="Forms/SettingsWindow.ui" line="2143"/>
         <source>Add-On Configuration</source>
         <translation>加载项配置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1926"/>
+        <location filename="Forms/SettingsWindow.ui" line="2151"/>
         <source>Enable Ram Disk creation</source>
         <translation>启用内存虚拟磁盘创建</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1933"/>
+        <location filename="Forms/SettingsWindow.ui" line="2158"/>
         <source>kilobytes</source>
         <translation>KB</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1986"/>
+        <location filename="Forms/SettingsWindow.ui" line="2211"/>
         <source>Disk Image Support</source>
         <translation>磁盘映像支持</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2003"/>
+        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>RAM Limit</source>
         <translation>内存大小限制</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1970"/>
+        <location filename="Forms/SettingsWindow.ui" line="2195"/>
         <source>&lt;a href=&quot;addon://ImDisk&quot;&gt;Install ImDisk&lt;/a&gt; driver to enable Ram Disk and Disk Image support.</source>
         <translation>&lt;a href=&quot;addon://ImDisk&quot;&gt;安装 ImDisk&lt;/a&gt; 驱动以启用内存虚拟磁盘和磁盘映像。</translation>
     </message>
@@ -17903,115 +19848,107 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>当沙盒管理器启动时检查沙盒的自动删除状态</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <location filename="Forms/SettingsWindow.ui" line="889"/>
         <source>Integrate with Host Desktop</source>
         <translation>与主机桌面整合</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="802"/>
+        <location filename="Forms/SettingsWindow.ui" line="1011"/>
         <source>Sandboxed Desktop</source>
         <translation>沙盒化桌面</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="809"/>
+        <location filename="Forms/SettingsWindow.ui" line="1018"/>
         <source>Switch to sandboxed desktop when starting a process</source>
         <translation>当启动一个新进程时切换到沙盒化桌面</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="816"/>
+        <location filename="Forms/SettingsWindow.ui" line="1025"/>
         <source>Switch to sandboxed desktop with double click</source>
         <translation>双击切换到沙盒化桌面</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="831"/>
+        <location filename="Forms/SettingsWindow.ui" line="1040"/>
         <source>System Tray</source>
         <translation>任务栏托盘</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="943"/>
+        <location filename="Forms/SettingsWindow.ui" line="1152"/>
         <source>On main window close:</source>
         <translation>当关闭主窗口时：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="953"/>
+        <location filename="Forms/SettingsWindow.ui" line="1162"/>
         <source>Open/Close from/to tray with a single click</source>
         <translation>单击托盘图标打开/关闭主窗口</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="960"/>
+        <location filename="Forms/SettingsWindow.ui" line="1169"/>
         <source>Minimize to tray</source>
         <translation>最小化到托盘</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1599"/>
+        <location filename="Forms/SettingsWindow.ui" line="1808"/>
         <source>Hide SandMan windows from screen capture (UI restart required)</source>
         <translation>从屏幕捕获中隐藏沙盒管理器窗口（需要重新启动UI）</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1950"/>
+        <location filename="Forms/SettingsWindow.ui" line="2175"/>
         <source>Assign drive letter to Ram Disk</source>
         <translation>为内存盘分配驱动器号</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2029"/>
+        <location filename="Forms/SettingsWindow.ui" line="2254"/>
         <source>When a Ram Disk is already mounted you need to unmount it for this option to take effect.</source>
         <translation>当已经装载内存盘时，您需要卸载它才能使此选项生效。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2032"/>
+        <location filename="Forms/SettingsWindow.ui" line="2257"/>
         <source>* takes effect on disk creation</source>
         <translation>* 在磁盘创建时生效</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2056"/>
         <source>Sandboxie Support</source>
-        <translation>Sandboxie 支持</translation>
+        <translation type="vanished">Sandboxie 支持</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2132"/>
         <source>Cert Options</source>
-        <translation>证书选项</translation>
+        <translation type="vanished">证书选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2145"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>此赞助者证书已过期，请&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;更新许可证&lt;/a&gt;。</translation>
+        <translation type="vanished">此赞助者证书已过期，请&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;更新许可证&lt;/a&gt;。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2093"/>
         <source>Get</source>
-        <translation>获取</translation>
+        <translation type="vanished">获取</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2235"/>
         <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
-        <translation>使用序列号检索/升级/续订许可证</translation>
+        <translation type="vanished">使用序列号检索/升级/续订许可证</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="789"/>
+        <location filename="Forms/SettingsWindow.ui" line="998"/>
         <source>Add &apos;Set Force in Sandbox&apos; to the context menu</source>
         <oldsource>Add ‘Set Force in Sandbox&apos; to the context menu</oldsource>
         <translation>添加“强制在沙盒中打开”到上下文菜单</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="696"/>
+        <location filename="Forms/SettingsWindow.ui" line="905"/>
         <source>Add &apos;Set Open Path in Sandbox&apos; to context menu</source>
         <translation>将“设为沙盒开放路径”添加到右键菜单</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2079"/>
         <source>SBIE_-_____-_____-_____-_____</source>
-        <translation>SBIE_-_____-_____-_____-_____</translation>
+        <translation type="vanished">SBIE_-_____-_____-_____-_____</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2161"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;许可证使用指南&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;许可证使用指南&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2106"/>
         <source>HwId: 00000000-0000-0000-0000-000000000000</source>
-        <translation>硬件ID： 00000000-0000-0000-0000-000000000000</translation>
+        <translation type="vanished">硬件ID： 00000000-0000-0000-0000-000000000000</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="141"/>
@@ -18019,87 +19956,75 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation>当退出沙盒管理器时终止所有沙盒中的所有进程</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Cert Info</source>
-        <translation>许可证信息</translation>
+        <translation type="vanished">许可证信息</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2297"/>
         <source>Sandboxie Updater</source>
-        <translation>沙盒更新器</translation>
+        <translation type="vanished">沙盒更新器</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2328"/>
         <source>Keep add-on list up to date</source>
-        <translation>使加载项列表保持最新</translation>
+        <translation type="vanished">使加载项列表保持最新</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2341"/>
         <source>Update Settings</source>
-        <translation>更新设置</translation>
+        <translation type="vanished">更新设置</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2385"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <oldsource>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel.
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</oldsource>
-        <translation>内测版可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
+        <translation type="vanished">内测版可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
 与预览版不同，它不包括未经测试的、潜在的破坏性的或可能无法广泛使用的实验性更改。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2389"/>
         <source>Search in the Insider channel</source>
-        <translation>在内部版通道中搜索</translation>
+        <translation type="vanished">在内部版通道中搜索</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2419"/>
         <source>New full installers from the selected release channel.</source>
-        <translation>所选发布频道的完整的安装程序。</translation>
+        <translation type="vanished">所选发布频道的完整的安装程序。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2422"/>
         <source>Full Upgrades</source>
-        <translation>完整更新</translation>
+        <translation type="vanished">完整更新</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2432"/>
         <source>Check periodically for new Sandboxie-Plus versions</source>
-        <translation>定期检查新的 Sandboxie-Plus 版本</translation>
+        <translation type="vanished">定期检查新的 Sandboxie-Plus 版本</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2442"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation>查看有关&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部通道&lt;/a&gt;的更多信息</translation>
+        <translation type="vanished">查看有关&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部通道&lt;/a&gt;的更多信息</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2462"/>
         <source>Keep Troubleshooting scripts up to date</source>
-        <translation>使疑难解答脚本保持最新</translation>
+        <translation type="vanished">使疑难解答脚本保持最新</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2498"/>
         <source>Update Check Interval</source>
-        <translation>检查更新间隔</translation>
+        <translation type="vanished">检查更新间隔</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2847"/>
+        <location filename="Forms/SettingsWindow.ui" line="2603"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>使用 Sandboxie 限权用户替代匿名令牌</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2684"/>
+        <location filename="Forms/SettingsWindow.ui" line="2440"/>
         <source>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token</source>
         <oldsource>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token (experimental)</oldsource>
         <translation>将 “沙盒\ 所有沙盒” 组添加到沙盒化令牌中</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2813"/>
+        <location filename="Forms/SettingsWindow.ui" line="2569"/>
         <source>This feature protects the sandbox by restricting access, preventing other users from accessing the folder. Ensure the root folder path contains the %USER% macro so that each user gets a dedicated sandbox folder.</source>
         <translation>此功能通过限制访问来保护沙盒，防止其他用户访问该文件夹。请确保根文件夹路径包含%USER%宏，以便每个用户都能获得一个专用的沙盒文件夹。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2816"/>
+        <location filename="Forms/SettingsWindow.ui" line="2572"/>
         <source>Restrict box root folder access to the the user whom created that sandbox</source>
         <translation>仅允许创建该沙盒的用户访问沙盒根文件夹</translation>
     </message>
@@ -18109,114 +20034,114 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>始终以管理员权限运行沙盒管理器</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3102"/>
+        <location filename="Forms/SettingsWindow.ui" line="2858"/>
         <source>Program Control</source>
         <translation>程序控制</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3178"/>
+        <location filename="Forms/SettingsWindow.ui" line="2934"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>程序启动失败时，提示问题代码 SBIE1308</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3199"/>
+        <location filename="Forms/SettingsWindow.ui" line="2955"/>
         <source>Issue message 1321 when a process has been forced into a sandbox</source>
         <oldsource>Issue message 1321 when a processes has been forced in to a sandbox</oldsource>
         <translation>当进程被强制沙盒化时，提示问题代码 SBIE1321</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3209"/>
+        <location filename="Forms/SettingsWindow.ui" line="2965"/>
         <source>Force Process Options</source>
         <translation>强制进程选项</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3237"/>
+        <location filename="Forms/SettingsWindow.ui" line="2993"/>
         <source>Force programs opening files from a sandbox to run in that sandbox.</source>
         <translation>强制程序从沙盒中打开文件时在该沙盒内运行。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3240"/>
+        <location filename="Forms/SettingsWindow.ui" line="2996"/>
         <source>Force programs opening boxed files into their sandbox</source>
         <translation>强制程序打开已沙盒化的文件时进入其所属沙盒运行</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3247"/>
+        <location filename="Forms/SettingsWindow.ui" line="3003"/>
         <source>Force files with a Mark of The Web into a sandbox</source>
         <translation>将带有网络标记的文件强制纳入沙盒运行</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3267"/>
+        <location filename="Forms/SettingsWindow.ui" line="3023"/>
         <source>Sandbox for MoTW marked files</source>
         <translation>网络标记文件的沙盒</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3286"/>
+        <location filename="Forms/SettingsWindow.ui" line="3042"/>
         <source>USB Drive Sandboxing</source>
         <translation>USB 驱动器沙盒</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3302"/>
+        <location filename="Forms/SettingsWindow.ui" line="3058"/>
         <source>Volume</source>
         <translation>卷</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3307"/>
+        <location filename="Forms/SettingsWindow.ui" line="3063"/>
         <source>Information</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3315"/>
+        <location filename="Forms/SettingsWindow.ui" line="3071"/>
         <source>Sandbox for USB drives:</source>
         <translation>USB 驱动器沙盒：</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3331"/>
+        <location filename="Forms/SettingsWindow.ui" line="3087"/>
         <source>Automatically sandbox all attached USB drives</source>
         <translation>自动沙盒化 USB 设备</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3358"/>
+        <location filename="Forms/SettingsWindow.ui" line="3114"/>
         <source>App Templates</source>
         <translation>应用模板</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3368"/>
+        <location filename="Forms/SettingsWindow.ui" line="3124"/>
         <source>App Compatibility</source>
         <translation>软件兼容性</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3388"/>
+        <location filename="Forms/SettingsWindow.ui" line="3144"/>
         <source>&lt;a href=&quot;sbie://templates&quot;&gt;update compatibility templates now&lt;/a&gt;</source>
         <oldsource>&lt;a href=&quot;sbie://templates&quot;&gt;update compatybility templates now&lt;/a&gt;</oldsource>
         <translation>&lt;a href=&quot;sbie://templates&quot;&gt;立即更新兼容性模板&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3431"/>
+        <location filename="Forms/SettingsWindow.ui" line="3187"/>
         <source>Check software compatibility again.</source>
         <translation>重新检查软件兼容性。</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3434"/>
+        <location filename="Forms/SettingsWindow.ui" line="3190"/>
         <source>Check</source>
         <translation>检查</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3454"/>
+        <location filename="Forms/SettingsWindow.ui" line="3210"/>
         <source>In the future, don&apos;t check software compatibility</source>
         <translation>以后不再检查软件兼容性</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3424"/>
+        <location filename="Forms/SettingsWindow.ui" line="3180"/>
         <source>Enable</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3407"/>
+        <location filename="Forms/SettingsWindow.ui" line="3163"/>
         <source>Disable</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3414"/>
+        <location filename="Forms/SettingsWindow.ui" line="3170"/>
         <source>Sandboxie has detected the following software applications in your system. Click OK to apply configuration settings, which will improve compatibility with these applications. These configuration settings will have effect in all existing sandboxes and in any new sandboxes.</source>
         <translation>沙盒检测到系统中安装了以下软件，点击“确定”应用配置，将改进与这些软件的兼容性，这些配置将作用于所有沙盒，包括现有和未来新增的沙盒。</translation>
     </message>
@@ -18295,6 +20220,49 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <location filename="Forms/SnapshotsWindow.ui" line="163"/>
         <source>Take Snapshot</source>
         <translation>抓取快照</translation>
+    </message>
+</context>
+<context>
+    <name>SupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="6"/>
+        <source>Support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="29"/>
+        <source>SBIE_-_____-_____-_____-_____</source>
+        <translation type="unfinished">SBIE_-_____-_____-_____-_____</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="43"/>
+        <source>Get</source>
+        <translation type="unfinished">获取</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="56"/>
+        <source>HwId: 00000000-0000-0000-0000-000000000000</source>
+        <translation type="unfinished">硬件ID： 00000000-0000-0000-0000-000000000000</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="82"/>
+        <source>Cert Options</source>
+        <translation type="unfinished">证书选项</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="178"/>
+        <source>Enter the support certificate here</source>
+        <translation type="unfinished">在此输入赞助者证书</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="195"/>
+        <source>Eval Cert</source>
+        <translation type="unfinished">评估许可</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="221"/>
+        <source>Cert Info</source>
+        <translation type="unfinished">许可证信息</translation>
     </message>
 </context>
 <context>
@@ -18425,6 +20393,76 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <location filename="Forms/TestProxyDialog.ui" line="457"/>
         <source>Increase ping count to improve the accuracy of the average latency calculation. More pings help to ensure that the average is representative of typical network conditions.</source>
         <translation>增加 ping 次数以提高平均延迟计算的准确度。多次 ping 有助于精确评估网络环境。</translation>
+    </message>
+</context>
+<context>
+    <name>UpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="6"/>
+        <source>Updater</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="43"/>
+        <source>Update Settings</source>
+        <translation type="unfinished">更新设置</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="64"/>
+        <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
+        <translation type="unfinished">针对已安装版本的 Templates.ini 模板和翻译的热更新补丁。</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="67"/>
+        <source>Incremental Updates</source>
+        <translation type="unfinished">增量更新</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="77"/>
+        <source>The preview channel contains the latest GitHub pre-releases.</source>
+        <translation type="unfinished">预览版通道包含最新的 GitHub 预发布版本。</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="80"/>
+        <source>Search in the Preview channel</source>
+        <translation type="unfinished">预览版通道</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="87"/>
+        <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
+Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
+        <translation type="unfinished">内测版可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
+与预览版不同，它不包括未经测试的、潜在的破坏性的或可能无法广泛使用的实验性更改。</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="91"/>
+        <source>Search in the Insider channel</source>
+        <translation type="unfinished">在内部版通道中搜索</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="121"/>
+        <source>New full installers from the selected release channel.</source>
+        <translation type="unfinished">所选发布频道的完整的安装程序。</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="124"/>
+        <source>Full Upgrades</source>
+        <translation type="unfinished">完整更新</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="164"/>
+        <source>The stable channel contains the latest stable GitHub releases.</source>
+        <translation type="unfinished">稳定版通道包含最新的 GitHub 稳定版本。</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="167"/>
+        <source>Search in the Stable channel</source>
+        <translation type="unfinished">稳定版通道</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="193"/>
+        <source>Update Check Interval</source>
+        <translation type="unfinished">检查更新间隔</translation>
     </message>
 </context>
 </TS>

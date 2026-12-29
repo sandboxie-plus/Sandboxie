@@ -27,7 +27,7 @@
 
 #include "../MiscHelpers/Common/NetworkAccessManager.h"
 #include "../CustomStyles.h"
-#include "../OnlineUpdater.h"
+#include "../SbieSupport.h"
 
 CBoxAssistant::CBoxAssistant(QWidget *parent)
     : QWizard(parent)

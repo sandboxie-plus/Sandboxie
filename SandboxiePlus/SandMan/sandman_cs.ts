@@ -78,29 +78,29 @@
         <translation>Doplněk nebyl nalezen, zkuste prosím aktualizovat seznam doplňků v globálním nastavení!</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="245"/>
+        <location filename="AddonManager.cpp" line="244"/>
         <source>Add-on Not Found</source>
         <translation>Doplněk nenalezen</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="246"/>
+        <location filename="AddonManager.cpp" line="245"/>
         <source>Add-on is not available for this platform</source>
         <oldsource>Addon is not available for this paltform</oldsource>
         <translation>Doplněk není pro tuto platformu k dispozici</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="247"/>
+        <location filename="AddonManager.cpp" line="246"/>
         <source>Missing installation instructions</source>
         <oldsource>Missing instalation instructions</oldsource>
         <translation>Chybí pokyny k instalaci</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="248"/>
+        <location filename="AddonManager.cpp" line="247"/>
         <source>Executing add-on setup failed</source>
         <translation>Spuštění instalace doplňku selhalo</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="249"/>
+        <location filename="AddonManager.cpp" line="248"/>
         <source>Failed to delete a file during add-on removal</source>
         <translation>Nepodařilo se smazat soubor při odebírání doplňku</translation>
     </message>
@@ -135,44 +135,44 @@
 <context>
     <name>CAdvancedPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1097"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1213"/>
         <source>Advanced Sandbox options</source>
         <translation>Pokročilé možnosti sandboxu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1098"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1214"/>
         <source>On this page advanced sandbox options can be configured.</source>
         <translation>Na této stránce lze konfigurovat pokročilé možnosti sandboxu.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1110"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1226"/>
         <source>Prevent sandboxed programs on the host from loading sandboxed DLLs</source>
         <oldsource>Prevent sandboxed programs installed on the host from loading DLLs from the sandbox</oldsource>
         <translation>Zabránit sandboxovaným programům na hostiteli v načítání DLL ze sandboxu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1111"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1227"/>
         <source>This feature may reduce compatibility as it also prevents box located processes from writing to host located ones and even starting them.</source>
         <oldsource>This feature may reduce compatybility as it also prevents box located processes from writing to host located once and even starting them.</oldsource>
         <translation>Tato funkce může snížit kompatibilitu, protože také brání procesům v boxu v zápisu do procesů na hostiteli a dokonce v jejich spouštění.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1235"/>
         <source>This feature can cause a decline in the user experience because it also prevents normal screenshots.</source>
         <translation>Tato funkce může způsobit zhoršení uživatelského zážitku, protože také brání běžnému pořizování snímků obrazovky.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1123"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1241"/>
         <source>Shared Template</source>
         <translation>Sdílená šablona</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1124"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1242"/>
         <source>Shared template mode</source>
         <translation>Režim sdílené šablony</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1125"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
         <source>This setting adds a local template or its settings to the sandbox configuration so that the settings in that template are shared between sandboxes.
 However, if &apos;use as a template&apos; option is selected as the sharing mode, some settings may not be reflected in the user interface.
 To change the template&apos;s settings, simply locate the &apos;%1&apos; template in the App Templates list under Sandbox Options, then double-click on it to edit it.
@@ -183,62 +183,62 @@ Chcete-li změnit nastavení šablony, jednoduše vyhledejte šablonu „%1“ v
 Chcete-li tuto šablonu pro sandbox zakázat, jednoduše zrušte její zaškrtnutí v seznamu šablon.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1131"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1249"/>
         <source>This option does not add any settings to the box configuration and does not remove the default box settings based on the removal settings within the template.</source>
         <translation>Tato možnost nepřidává do konfigurace boxu žádná nastavení a neodstraňuje výchozí nastavení boxu na základě nastavení odebírání v šabloně.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1132"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1250"/>
         <source>This option adds the shared template to the box configuration as a local template and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>Tato možnost přidá sdílenou šablonu do konfigurace boxu jako místní šablonu a může také odstranit výchozí nastavení boxu na základě nastavení odebírání v šabloně.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1133"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1251"/>
         <source>This option adds the settings from the shared template to the box configuration and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>Tato možnost přidá nastavení ze sdílené šablony do konfigurace boxu a může také odstranit výchozí nastavení boxu na základě nastavení odebírání v šabloně.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1134"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
         <source>This option does not add any settings to the box configuration, but may remove the default box settings based on the removal settings within the template.</source>
         <translation>Tato možnost nepřidává do konfigurace boxu žádná nastavení, ale může odstranit výchozí nastavení boxu na základě nastavení odebírání v šabloně.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1142"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1260"/>
         <source>Remove defaults if set</source>
         <translation>Odebrat výchozí hodnoty, pokud jsou nastaveny</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1149"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1270"/>
         <source>Shared template selection</source>
         <translation>Výběr sdílené šablony</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1171"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1292"/>
         <source>This option specifies the template to be used in shared template mode. (%1)</source>
         <translation>Tato možnost určuje šablonu, která se použije v režimu sdílené šablony. (%1)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1254"/>
         <source>Disabled</source>
         <translation>Zakázáno</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1103"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1219"/>
         <source>Advanced Options</source>
         <translation>Pokročilé možnosti</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1117"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1234"/>
         <source>Prevent sandboxed windows from being captured</source>
         <translation>Zabránit zachycování sandboxovaných oken</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1138"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1256"/>
         <source>Use as a template</source>
         <translation>Použít jako šablonu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1140"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1258"/>
         <source>Append to the configuration</source>
         <translation>Připojit ke konfiguraci</translation>
     </message>
@@ -246,23 +246,23 @@ Chcete-li tuto šablonu pro sandbox zakázat, jednoduše zrušte její zaškrtnu
 <context>
     <name>CBeginPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="261"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
         <source>Troubleshooting Wizard</source>
         <translation>Průvodce řešením problémů</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="277"/>
         <source>Welcome to the Troubleshooting Wizard for Sandboxie-Plus. This interactive assistant is designed to help you in resolving sandboxing issues.</source>
         <translation>Vítejte v Průvodci řešením problémů pro Sandboxie-Plus. Tento interaktivní asistent je navržen tak, aby vám pomohl vyřešit potíže se sandboxováním.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="312"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="320"/>
         <source>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerful. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retrieve the latest troubleshooting instructions.</source>
         <oldsource>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerfull. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retriev the latest troubleshooting instructions.</oldsource>
         <translation>S platným &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikátem podporovatele&lt;/a&gt; by byl průvodce ještě výkonnější. Mohl by přistupovat k &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online databázi řešení&lt;/a&gt; a načítat nejnovější pokyny pro řešení problémů.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="354"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="362"/>
         <source>Another issue</source>
         <translation>Jiný problém</translation>
     </message>
@@ -270,39 +270,39 @@ Chcete-li tuto šablonu pro sandbox zakázat, jednoduše zrušte její zaškrtnu
 <context>
     <name>CBoxAssistant</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="34"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="36"/>
         <source>Troubleshooting Wizard</source>
         <translation>Průvodce řešením problémů</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="40"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="42"/>
         <source>Toggle Debugger</source>
         <translation>Přepnout debugger</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="134"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="142"/>
         <source>To debug troubleshooting scripts you need the V4 Script Debugger add-on, do you want to download and install it?</source>
         <translation>Pro ladění skriptů řešení problémů potřebujete doplněk V4 Script Debugger. Chcete jej stáhnout a nainstalovat?</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="138"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="146"/>
         <source>Debugger Enabled</source>
         <translation>Debugger povolen</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="193"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="201"/>
         <source>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debugger could not be opened.</source>
         <oldsource>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debuger could not be opened.</oldsource>
         <translation>Backend V4ScriptDebuggerBackend se nepodařilo inicializovat, pravděpodobně chybí V4ScriptDebugger.dll a/nebo jeho závislosti, debugger skriptů nelze otevřít.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="243"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="251"/>
         <source>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an inconsistent state.</source>
         <oldsource>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an incosistent state.</oldsource>
         <translation>Probíhá postup řešení problémů; zrušením průvodce jej přerušíte, což může zanechat sandbox v nekonzistentním stavu.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="244"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="252"/>
         <source>Don&apos;t ask in future</source>
         <translation>Příště se již neptat</translation>
     </message>
@@ -711,70 +711,70 @@ Zkuste jej odeslat bez přiloženého protokolu.</translation>
 <context>
     <name>CBoxTypePage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="389"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="473"/>
         <source>Create new Sandbox</source>
         <translation>Vytvořit nový sandbox</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="401"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="485"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. </source>
         <translation>Sandbox izoluje váš hostitelský systém od procesů běžících v boxu a brání jim v trvalých změnách jiných programů a dat ve vašem počítači. </translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="404"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="488"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. The level of isolation impacts your security as well as the compatibility with applications, hence there will be a different level of isolation depending on the selected Box Type. Sandboxie can also protect your personal data from being accessed by processes running under its supervision.</source>
         <translation>Sandbox izoluje váš hostitelský systém od procesů běžících v boxu a brání jim v trvalých změnách jiných programů a dat ve vašem počítači. Úroveň izolace ovlivňuje jak vaše zabezpečení, tak kompatibilitu s aplikacemi, proto se úroveň izolace liší podle zvoleného typu boxu. Sandboxie může také chránit vaše osobní údaje před přístupem procesů běžících pod jeho dohledem.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="440"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="527"/>
         <source>Alias:</source>
         <translation>Alias:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="426"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="513"/>
         <source>Enter box name:</source>
         <translation>Zadejte název boxu:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="413"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="500"/>
         <source>A box is a Wine prefix: a Windows installation of its own for the programs you put into it. The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="435"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="522"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Use a random GUID as sandbox name</source>
         <translation>Použít jako název sandboxu náhodné GUID</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="436"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="523"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
         <translation>Vygenerovat nové GUID. Název, který není GUID, lze zkopírovat do pole aliasu. Zrušením zaškrtnutí obnovíte předchozí název; úpravy aliasu zůstanou zachovány.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="478"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="566"/>
         <source>Select box type:</source>
         <oldsource>Sellect box type:</oldsource>
         <translation>Vyberte typ boxu:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="530"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="621"/>
         <source>Open Box (a Wine prefix, no isolation)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="531"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="622"/>
         <source>A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. 
 This is what other prefix managers make. It needs no certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="535"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="626"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>Sandbox se &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;zvýšeným zabezpečením&lt;/a&gt; a &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;ochranou dat&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="536"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="627"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes. 
 It strictly limits access to user data, allowing processes within this box to only access C:\Windows and C:\Program Files directories. 
 The entire user profile remains hidden, ensuring maximum security.</source>
@@ -783,64 +783,64 @@ Přísně omezuje přístup k uživatelským datům a umožňuje procesům v tom
 Celý uživatelský profil zůstává skrytý, což zajišťuje maximální zabezpečení.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="539"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="630"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox</source>
         <translation>Sandbox se &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;zvýšeným zabezpečením&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="540"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="631"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes.</source>
         <translation>Tento typ boxu nabízí nejvyšší úroveň ochrany tím, že výrazně snižuje útočnou plochu vystavenou sandboxovaným procesům.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="541"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="632"/>
         <source>Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>Sandbox s &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;ochranou dat&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="542"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="633"/>
         <source>In this box type, sandboxed processes are prevented from accessing any personal user files or data. The focus is on protecting user data, and as such, 
 only C:\Windows and C:\Program Files directories are accessible to processes running within this sandbox. This ensures that personal files remain secure.</source>
         <translation>U tohoto typu boxu je sandboxovaným procesům znemožněn přístup k jakýmkoli osobním uživatelským souborům nebo datům. Důraz je kladen na ochranu uživatelských dat, a proto
 mají procesy běžící v tomto sandboxu přístup pouze do adresářů C:\Windows a C:\Program Files. Tím je zajištěno, že osobní soubory zůstanou v bezpečí.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="544"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="635"/>
         <source>Standard Sandbox</source>
         <translation>Standardní sandbox</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="545"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="636"/>
         <source>This box type offers the default behavior of Sandboxie classic. It provides users with a familiar and reliable sandboxing scheme. 
 Applications can be run within this sandbox, ensuring they operate within a controlled and isolated space.</source>
         <translation>Tento typ boxu nabízí výchozí chování klasického Sandboxie. Poskytuje uživatelům známé a spolehlivé schéma sandboxování.
 V tomto sandboxu lze spouštět aplikace a zajistit tak jejich provoz v kontrolovaném a izolovaném prostoru.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="547"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="638"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>Box &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;aplikační přihrádky&lt;/a&gt; s &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;ochranou dat&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="548"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="551"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="639"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="642"/>
         <source>This box type prioritizes compatibility while still providing a good level of isolation. It is designed for running trusted applications within separate compartments. 
 While the level of isolation is reduced compared to other box types, it offers improved compatibility with a wide range of applications, ensuring smooth operation within the sandboxed environment.</source>
         <translation>Tento typ boxu upřednostňuje kompatibilitu a zároveň stále poskytuje dobrou úroveň izolace. Je určen ke spouštění důvěryhodných aplikací v samostatných přihrádkách.
 Přestože je úroveň izolace ve srovnání s jinými typy boxů nižší, nabízí lepší kompatibilitu se širokou škálou aplikací a zajišťuje plynulý chod v sandboxovaném prostředí.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="550"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="641"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box</source>
         <translation>Box &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;aplikační přihrádky&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="559"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="650"/>
         <source>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Encrypt&lt;/a&gt; Box content and set &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Confidential&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Zašifrovat&lt;/a&gt; obsah boxu a nastavit jako &lt;a href=&quot;sbie://docs/black-box&quot;&gt;důvěrný&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="560"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="651"/>
         <source>In this box type the sandbox uses an encrypted disk image as its root folder. This provides an additional layer of privacy and security. 
 Access to the virtual disk when mounted is restricted to programs running within the sandbox. Sandboxie prevents other processes on the host system from accessing the sandboxed processes. 
 This ensures the utmost level of privacy and data protection within the confidential sandbox environment.</source>
@@ -849,72 +849,72 @@ Přístup k virtuálnímu disku po jeho připojení je omezen na programy běž�
 To zajišťuje nejvyšší úroveň soukromí a ochrany dat v důvěrném sandboxovaném prostředí.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="586"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="677"/>
         <source>Hardened Sandbox with Data Protection</source>
         <translation>Zabezpečený sandbox s ochranou dat</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="587"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="678"/>
         <source>Security Hardened Sandbox</source>
         <translation>Sandbox se zvýšeným zabezpečením</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="588"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="679"/>
         <source>Sandbox with Data Protection</source>
         <translation>Sandbox s ochranou dat</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="589"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
         <source>Standard Isolation Sandbox (Default)</source>
         <translation>Sandbox se standardní izolací (výchozí)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="591"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="682"/>
         <source>Application Compartment with Data Protection</source>
         <translation>Aplikační přihrádka s ochranou dat</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="592"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="683"/>
         <source>Application Compartment Box</source>
         <translation>Box aplikační přihrádky</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="593"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="684"/>
         <source>Confidential Encrypted Box</source>
         <translation>Důvěrný šifrovaný box</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="611"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="706"/>
         <source>Remove after use</source>
         <translation>Odstranit po použití</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="612"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="707"/>
         <source>After the last process in the box terminates, all data in the box will be deleted and the box itself will be removed.</source>
         <translation>Po ukončení posledního procesu v boxu budou všechna data v boxu smazána a samotný box bude odstraněn.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="617"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="713"/>
         <source>Configure advanced options</source>
         <translation>Konfigurovat pokročilé možnosti</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Generate a new GUID</source>
         <translation>Vygenerovat nové GUID</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="776"/>
         <source>Replace alias?</source>
         <translation>Nahradit alias?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="681"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
         <translation>Pole aliasu není prázdné. Nahradit jej aktuálním názvem sandboxu?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="753"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="849"/>
         <source>To use encrypted boxes you need to install the ImDisk driver, do you want to download and install it?</source>
         <oldsource>To use ancrypted boxes you need to install the ImDisk driver, do you want to download and install it?</oldsource>
         <translation>Pro použití šifrovaných boxů potřebujete nainstalovat ovladač ImDisk. Chcete jej stáhnout a nainstalovat?</translation>
@@ -923,62 +923,62 @@ To zajišťuje nejvyšší úroveň soukromí a ochrany dat v důvěrném sandbo
 <context>
     <name>CBrowserOptionsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="849"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="914"/>
         <source>Create Web Browser Template</source>
         <translation>Vytvořit šablonu webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="850"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="915"/>
         <source>Configure web browser template options.</source>
         <translation>Konfigurovat možnosti šablony webového prohlížeče.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="860"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="925"/>
         <source>Force the Web Browser to run in this sandbox</source>
         <translation>Vnutit spouštění webového prohlížeče v tomto sandboxu</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="864"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="929"/>
         <source>Allow direct access to the entire Web Browser profile folder</source>
         <translation>Povolit přímý přístup k celé složce profilu webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="868"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="933"/>
         <source>Allow direct access to Web Browser&apos;s phishing database</source>
         <translation>Povolit přímý přístup k databázi phishingu webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="872"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="937"/>
         <source>Allow direct access to Web Browser&apos;s session management</source>
         <translation>Povolit přímý přístup ke správě relací webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="876"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
         <source>Allow direct access to Web Browser&apos;s sync data</source>
         <translation>Povolit přímý přístup k synchronizačním datům webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="945"/>
         <source>Allow direct access to Web Browser&apos;s preferences</source>
         <translation>Povolit přímý přístup k předvolbám webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="884"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="949"/>
         <source>Allow direct access to Web Browser&apos;s passwords</source>
         <translation>Povolit přímý přístup k heslům webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="888"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="953"/>
         <source>Allow direct access to Web Browser&apos;s cookies</source>
         <translation>Povolit přímý přístup ke cookies webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="892"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="957"/>
         <source>Allow direct access to Web Browser&apos;s bookmarks</source>
         <translation>Povolit přímý přístup k záložkám webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="896"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="961"/>
         <source>Allow direct access to Web Browser&apos;s bookmark and history database</source>
         <translation>Povolit přímý přístup k databázi záložek a historie webového prohlížeče</translation>
     </message>
@@ -986,48 +986,48 @@ To zajišťuje nejvyšší úroveň soukromí a ochrany dat v důvěrném sandbo
 <context>
     <name>CBrowserPathsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="585"/>
         <source>Create Web Browser Template</source>
         <translation>Vytvořit šablonu webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="523"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="586"/>
         <source>Configure your Web Browser&apos;s profile directories.</source>
         <oldsource>Configure your Web Browsers profile directories.</oldsource>
         <translation>Konfigurovat adresáře profilů webového prohlížeče.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="531"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="594"/>
         <source>User profile(s) directory:</source>
         <translation>Adresář uživatelských profilů:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="533"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="596"/>
         <source>Show also imperfect matches</source>
         <translation>Zobrazit i neúplné shody</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="539"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="602"/>
         <source>Browser Executable (*.exe)</source>
         <translation>Spustitelný soubor prohlížeče (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="556"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="621"/>
         <source>Continue without browser profile</source>
         <translation>Pokračovat bez profilu prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="717"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="782"/>
         <source>Configure your Gecko based Browsers profile directories.</source>
         <translation>Konfigurovat adresáře profilů prohlížečů založených na Gecko.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="721"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="786"/>
         <source>Configure your Chromium based Browsers profile directories.</source>
         <translation>Konfigurovat adresáře profilů prohlížečů založených na Chromium.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="801"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="866"/>
         <source>No suitable folders have been found.
 Note: you need to run the browser unsandboxed for them to get created.
 Please browse to the correct user profile directory.</source>
@@ -1039,22 +1039,22 @@ Poznámka: Aby se vytvořily, musíte prohlížeč spustit mimo sandbox.
 Vyberte prosím správný adresář uživatelského profilu.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="806"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="871"/>
         <source>Please choose the correct user profile directory, if it is not listed you may need to browse to it.</source>
         <translation>Vyberte prosím správný adresář uživatelského profilu; pokud není v seznamu, možná jej budete muset najít ručně.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="812"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="877"/>
         <source>Please ensure the selected directory is correct, the wizard is not confident in all the presented options.</source>
         <translation>Ověřte prosím, že vybraný adresář je správný; průvodce si není u všech zobrazených možností jistý.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="815"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
         <source>Please ensure the selected directory is correct.</source>
         <translation>Ověřte prosím, že vybraný adresář je správný.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="820"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="885"/>
         <source>This path does not look like a valid profile directory.</source>
         <translation>Tato cesta nevypadá jako platný adresář profilu.</translation>
     </message>
@@ -1062,50 +1062,50 @@ Vyberte prosím správný adresář uživatelského profilu.</translation>
 <context>
     <name>CBrowserTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="390"/>
         <source>Create Web Browser Template</source>
         <translation>Vytvořit šablonu webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="331"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="391"/>
         <source>Select your Web Browsers main executable, this will allow Sandboxie to identify the browser.</source>
         <oldsource>Select your Web Browsers main executable, this will allow sandboxie to identify the browser.</oldsource>
         <translation>Vyberte hlavní spustitelný soubor vašeho webového prohlížeče, což umožní Sandboxie prohlížeč rozpoznat.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="341"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="401"/>
         <source>Enter browser name:</source>
         <translation>Zadejte název prohlížeče:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="352"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="413"/>
         <source>Main executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</source>
         <oldsource>Mein executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</oldsource>
         <translation>Hlavní spustitelný soubor (např. firefox.exe, chrome.exe, msedge.exe atd.):</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="356"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="417"/>
         <source>Browser executable (*.exe)</source>
         <oldsource>Browser Executable (*.exe)</oldsource>
         <translation>Spustitelný soubor prohlížeče (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="456"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="519"/>
         <source>The browser appears to be Gecko based, like Mozilla Firefox and its derivatives.</source>
         <translation>Prohlížeč vypadá, že je založen na jádru Gecko, jako Mozilla Firefox a jeho deriváty.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="459"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
         <source>The browser appears to be Chromium based, like Microsoft Edge or Google Chrome and its derivatives.</source>
         <translation>Prohlížeč vypadá, že je založen na jádru Chromium, jako Microsoft Edge nebo Google Chrome a jeho deriváty.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="462"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="525"/>
         <source>Browser could not be recognized, template cannot be created.</source>
         <translation>Prohlížeč se nepodařilo rozpoznat, šablonu nelze vytvořit.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="509"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="572"/>
         <source>This browser name is already in use, please choose an other one.</source>
         <oldsource>This browser name is already in use, please chooe an other one.</oldsource>
         <translation>Tento název prohlížeče se již používá, zvolte prosím jiný.</translation>
@@ -1114,61 +1114,61 @@ Vyberte prosím správný adresář uživatelského profilu.</translation>
 <context>
     <name>CCertificatePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="352"/>
+        <location filename="Wizards/SetupWizard.cpp" line="400"/>
         <source>Install your &lt;b&gt;Sandboxie-Plus&lt;/b&gt; support certificate</source>
         <translation>Nainstalujte svůj certifikát podpory &lt;b&gt;Sandboxie-Plus&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="353"/>
+        <location filename="Wizards/SetupWizard.cpp" line="401"/>
         <source>If you have a supporter certificate, please fill it into the field below.</source>
         <translation>Pokud máte certifikát podporovatele, vyplňte jej prosím do pole níže.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="380"/>
+        <location filename="Wizards/SetupWizard.cpp" line="429"/>
         <source>Retrieve certificate using Serial Number:</source>
         <translation>Získat certifikát pomocí sériového čísla:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="386"/>
+        <location filename="Wizards/SetupWizard.cpp" line="436"/>
         <source>Start evaluation without a certificate for a limited period of time.</source>
         <translation>Spustit zkušební provoz bez certifikátu po omezenou dobu.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="395"/>
+        <location filename="Wizards/SetupWizard.cpp" line="446"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Get a free evaluation certificate&lt;/font&gt;&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Získejte bezplatný zkušební certifikát&lt;/font&gt;&lt;/a&gt; a užívejte si všechny prémiové funkce po dobu %1 dnů.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="396"/>
+        <location filename="Wizards/SetupWizard.cpp" line="447"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <oldsource>You can request a free %1-day evaluation certificate up to %2 times for any one Hardware ID</oldsource>
         <translation>Můžete požádat o bezplatný %1denní zkušební certifikát až %2krát pro jedno ID hardwaru.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="421"/>
+        <location filename="Wizards/SetupWizard.cpp" line="472"/>
         <source>To use &lt;b&gt;Sandboxie-Plus&lt;/b&gt; in a business setting, an appropriate &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt; for business use is required. If you do not yet have the required certificate(s), you can get those from the &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com web shop&lt;/a&gt;.</source>
         <translation>Pro používání &lt;b&gt;Sandboxie-Plus&lt;/b&gt; ve firemním prostředí je vyžadován odpovídající &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;certifikát podpory&lt;/a&gt; pro firemní použití. Pokud ještě požadované certifikáty nemáte, můžete je získat v internetovém obchodě &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="435"/>
+        <location filename="Wizards/SetupWizard.cpp" line="486"/>
         <source>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; provides additional features and box types exclusively to &lt;u&gt;project supporters&lt;/u&gt;. Boxes like the Privacy Enhanced boxes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;protect user data from illicit access&lt;/font&gt;&lt;/b&gt; by the sandboxed programs. If you are not yet a supporter, then please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to ensure further development of Sandboxie and to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; poskytuje další funkce a typy boxů výhradně &lt;u&gt;podporovatelům projektu&lt;/u&gt;. Boxy, jako jsou boxy se zvýšenou ochranou soukromí, &lt;b&gt;&lt;font color=&apos;red&apos;&gt;chrání uživatelská data před neoprávněným přístupem&lt;/font&gt;&lt;/b&gt; ze strany sandboxovaných programů. Pokud ještě nejste podporovatelem, zvažte prosím &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;podporu projektu&lt;/a&gt;, abyste zajistili další vývoj Sandboxie a získali &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="472"/>
+        <location filename="Wizards/SetupWizard.cpp" line="523"/>
         <source>Failed to retrieve the certificate.</source>
         <oldsource>Failed to retrive the certificate.</oldsource>
         <translation>Nepodařilo se získat certifikát.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="473"/>
+        <location filename="Wizards/SetupWizard.cpp" line="524"/>
         <source>
 Error: %1</source>
         <translation>
 Chyba: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="493"/>
+        <location filename="Wizards/SetupWizard.cpp" line="542"/>
         <source>Retrieving certificate...</source>
         <oldsource>Retreiving certificate...</oldsource>
         <translation>Získávám certifikát...</translation>
@@ -1177,17 +1177,15 @@ Chyba: %1</translation>
 <context>
     <name>CCheckableComboBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableComboBox.cpp" line="12"/>
         <source>Select Items...</source>
-        <translation>Vybrat položky...</translation>
+        <translation type="vanished">Vybrat položky...</translation>
     </message>
 </context>
 <context>
     <name>CCheckableMessageBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableMessageBox.cpp" line="52"/>
         <source>Do not ask again</source>
-        <translation>Znovu se neptat</translation>
+        <translation type="vanished">Znovu se neptat</translation>
     </message>
 </context>
 <context>
@@ -1201,35 +1199,29 @@ Chyba: %1</translation>
 <context>
     <name>CCodeEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1422"/>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>Find</source>
-        <translation>Najít</translation>
+        <translation type="vanished">Najít</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1427"/>
         <source>FindNext</source>
-        <translation>Najít další</translation>
+        <translation type="vanished">Najít další</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1437"/>
         <source>GoTo</source>
-        <translation>Přejít na</translation>
+        <translation type="vanished">Přejít na</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1855"/>
         <source>Did you mean: %1? (Press Ctrl+R to replace)</source>
-        <translation>Měli jste na mysli: %1? (Stiskněte Ctrl+R pro nahrazení)</translation>
+        <translation type="vanished">Měli jste na mysli: %1? (Stiskněte Ctrl+R pro nahrazení)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>F3: Find Next
 + Shift: Backward
 + Ctrl: Case Sensitively
 + Alt: Whole Words
 
 Find String:</source>
-        <translation>F3: Najít další
+        <translation type="vanished">F3: Najít další
 + Shift: Zpět
 + Ctrl: Rozlišovat malá a velká písmena
 + Alt: Celá slova
@@ -1237,9 +1229,8 @@ Find String:</source>
 Hledaný řetězec:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
         <source>Go to Line:</source>
-        <translation>Přejít na řádek:</translation>
+        <translation type="vanished">Přejít na řádek:</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
@@ -1250,12 +1241,12 @@ Hledaný řetězec:</translation>
 <context>
     <name>CCompletePage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1009"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1059"/>
         <source>Troubleshooting Completed</source>
         <translation>Řešení problémů dokončeno</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1019"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1069"/>
         <source>Thank you for using the Troubleshooting Wizard for Sandboxie-Plus. We apologize for any inconvenience you experienced during the process. If you have any additional questions or need further assistance, please don&apos;t hesitate to reach out. We&apos;re here to help. Thank you for your understanding and cooperation. 
 
 You can click Finish to close this wizard.</source>
@@ -1324,6 +1315,1002 @@ Kliknutím na Dokončit zavřete tohoto průvodce.</translation>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="45"/>
         <source>The copies of Wine&apos;s DLLs and programs in the prefix carry Wine&apos;s mark; the programs installed in it and their files are kept. The archive is smaller, and the box gets the files of the Wine it runs with after the import.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationSearch</name>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="319"/>
+        <source>Search language: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="321"/>
+        <source>Disk cache disabled. Indexing in memory only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="325"/>
+        <source>Documentation packages changed during indexing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="353"/>
+        <source>Loaded from disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="360"/>
+        <location filename="Helpers/DocumentationSearch.cpp" line="368"/>
+        <source>Cannot open package: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="412"/>
+        <source>Cannot read page: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="429"/>
+        <source>Index size limit reached at: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="455"/>
+        <source>Not saved. First extraction failure: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="463"/>
+        <source>Cannot serialize the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="465"/>
+        <source>Cache size limit exceeded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="467"/>
+        <source>Cannot create the cache directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="469"/>
+        <source>Cannot write cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="471"/>
+        <source>Cache write interrupted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="473"/>
+        <source>Cannot commit cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="475"/>
+        <source>Saved to disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationWindow</name>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="132"/>
+        <source>Footnotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="211"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="278"/>
+        <source>Box Preset Comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="285"/>
+        <source>Virtualization Scheme V1 and V2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="955"/>
+        <source>Image Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="961"/>
+        <source>Zoom Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="962"/>
+        <source>Zoom In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="963"/>
+        <source>Actual Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="964"/>
+        <source>Fit to Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="965"/>
+        <source>Resize Window to Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1115"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1139"/>
+        <source>Copy code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1118"/>
+        <source>Copy this code block to the clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1364"/>
+        <source>[Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1365"/>
+        <source>[%1: Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1409"/>
+        <source>1 missing image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1410"/>
+        <source>%1 missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1541"/>
+        <source>Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1681"/>
+        <source>Automatic (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1682"/>
+        <source>English</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1688"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1322"/>
+        <source>%1 (unavailable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1714"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Sandboxie-Plus Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1717"/>
+        <source>Navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1732"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2338"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1735"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2339"/>
+        <source>Forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1752"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2132"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2494"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3721"/>
+        <source>Home</source>
+        <translation type="unfinished">Domů</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1754"/>
+        <source>SBIE Messages</source>
+        <translation type="unfinished">Zprávy SBIE</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1756"/>
+        <source>The SBIE message index is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1760"/>
+        <source>Search documentation (Ctrl+K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1763"/>
+        <source>Recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1764"/>
+        <source>Recent searches (Down Arrow)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1766"/>
+        <source>Search by page title, path, heading, setting, description or syntax. Once indexed, page content is also searched and all words must match.
+
+Whole word or phrase: &quot;Port&quot; or &quot;Block Port&quot;
+Include the quotation marks: &quot;&quot;Program Files&quot;&quot;
+Exclude a word or phrase: Internet -Firewall or Internet -&quot;Block Port&quot;
+Literal command-line switch: &quot;-autorun&quot;
+
+Enter a message code such as SBIE1321 to open its offline page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1774"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1800"/>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1775"/>
+        <source>Search scope and index management</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1801"/>
+        <source>Titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1802"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1803"/>
+        <source>Content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1809"/>
+        <source>Rebuild search index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1810"/>
+        <source>Clear disk cache...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Index disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Indexing...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Index unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Indexed pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache off: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1835"/>
+        <source>Clear search cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1836"/>
+        <source>Remove cached documentation indexes for all languages? The current in-memory index will remain available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1847"/>
+        <source>Could not remove %1 cache files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1848"/>
+        <source>Documentation disk cache cleared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1868"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1885"/>
+        <source>Clear recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1905"/>
+        <source>Documentation source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Combined</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1939"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1943"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4510"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4515"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4557"/>
+        <source>Documentation language. Automatic follows the SandMan interface language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1948"/>
+        <source>English fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1949"/>
+        <source>This page has no usable translation in the requested language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1967"/>
+        <source>Contents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1968"/>
+        <source>Jump to a heading on the current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1973"/>
+        <source>Show Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1978"/>
+        <source>Show Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1987"/>
+        <source>Collapse All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1988"/>
+        <source>Expand All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1995"/>
+        <source>Top of Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2014"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3694"/>
+        <source>No headings on this page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2017"/>
+        <source>Bookmarks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2022"/>
+        <source>Bookmarks and recently visited pages. Ctrl+D toggles the current bookmark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2027"/>
+        <source>Recently Visited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2028"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Remove Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2033"/>
+        <source>Follow Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2035"/>
+        <source>Preview settings, wizard guides and documentation links offline after a short pause. Press F1 for help.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2043"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3427"/>
+        <source>Open Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2044"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3435"/>
+        <source>Copy Online Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2060"/>
+        <source>Missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2061"/>
+        <source>Some images are unavailable offline. Click to open this article online.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2079"/>
+        <source>Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2091"/>
+        <source>Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2138"/>
+        <source>New tab (Ctrl+T). You can also double-click empty space on the tab bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2139"/>
+        <source>New tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2159"/>
+        <source>Ctrl+1 to Ctrl+8: select tab. Ctrl+9: last tab. Ctrl+W: close tab or return to Home on the last tab. Ctrl+Shift+T: reopen closed tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2243"/>
+        <source>Zoom (%1%):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2248"/>
+        <source>Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2254"/>
+        <source>In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2260"/>
+        <source>Reset</source>
+        <translation type="unfinished">Obnovit</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2277"/>
+        <source>Find in page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2281"/>
+        <source>Find in current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2282"/>
+        <source>Enter or F3: next match. Shift+Enter or Shift+F3: previous match. Esc: close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2295"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2296"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2297"/>
+        <source>Close</source>
+        <translation type="unfinished">Zavřít</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2312"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2345"/>
+        <source>Find in Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2318"/>
+        <source>Customize Navigation Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2319"/>
+        <source>Customize View Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2342"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2343"/>
+        <source>Documentation Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2347"/>
+        <source>Documentation Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2350"/>
+        <source>Zoom Controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2356"/>
+        <source>Comfortable Reading Width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2358"/>
+        <source>Center the article and limit its width on wide windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2365"/>
+        <source>Remember Reading Positions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2367"/>
+        <source>Resume up to 50 recent pages. Turning this off clears saved page positions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2378"/>
+        <source>Restore Tabs on Startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2381"/>
+        <source>Remember open documentation pages, searches and reading positions between sessions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2387"/>
+        <source>Load Offline Images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2390"/>
+        <source>Display images included in the offline documentation pack.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2399"/>
+        <source>Show Missing Image Placeholders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2407"/>
+        <source>Restore Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2492"/>
+        <source>Search: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <source>Remove Current Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark This Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Move Bookmark to Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Bookmark in Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2564"/>
+        <source>Bookmark Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2565"/>
+        <source>Select or type a folder name. Leave blank for the top level:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2593"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3460"/>
+        <source>This page is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2607"/>
+        <source>Clear Recent Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2752"/>
+        <source>No matches on this page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3148"/>
+        <source>New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3156"/>
+        <source>Duplicate Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3170"/>
+        <source>Close Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3171"/>
+        <source>Close Other Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3178"/>
+        <source>Close Tabs to the Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3185"/>
+        <source>Reopen Closed Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3189"/>
+        <source>Recently Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3203"/>
+        <source>Clear Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <source>Open Current Page Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3340"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3432"/>
+        <source>Copy Online URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3343"/>
+        <source>Copy Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3346"/>
+        <source>Copy Link to Current Section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3361"/>
+        <source>Markdown link copied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3426"/>
+        <source>Open in New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3431"/>
+        <source>Open in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Expand section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Collapse section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3678"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Setting metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3907"/>
+        <source>Section: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3914"/>
+        <source>Setting: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4034"/>
+        <source>Offline documentation is unavailable. Place a valid docs.7z next to SandMan.exe or in the configuration directory, then reopen Offline Documentation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Search results for “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4090"/>
+        <source>Browse the index or press Ctrl+K to search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4092"/>
+        <source>The documentation package is unavailable. Showing setting metadata.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4094"/>
+        <source>Select Combined or Documentation only to search pages.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4097"/>
+        <source>Enable background indexing in Documentation settings to search page content.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4098"/>
+        <source>Content results will appear when indexing finishes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4099"/>
+        <source>The content index is unavailable. Check the documentation packages or rebuild the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4105"/>
+        <source>Matching pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie Plus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4155"/>
+        <source>%1 is not available offline. Showing the SBIE message index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4272"/>
+        <source>Setting metadata is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Matching settings: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4388"/>
+        <source>No metadata is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4425"/>
+        <source>Related documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4427"/>
+        <source>No documentation is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4516"/>
+        <source>Search index ready in memory. Disk cache disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4536"/>
+        <source>Indexing documentation...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4540"/>
+        <source>Indexing documentation: %1 / %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4556"/>
+        <source>The search index is out of date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4562"/>
+        <source>Documentation indexing stopped. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4570"/>
+        <source>Search index ready in memory. Cache not saved. Hover over the language selector for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4571"/>
+        <source>Search index ready: %1 pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4716"/>
+        <source>Press F1 on the control for all related topics.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4763"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4764"/>
+        <source>Tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4765"/>
+        <source>Important</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4766"/>
+        <source>Warning</source>
+        <translation type="unfinished">Varování</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4767"/>
+        <source>Caution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4768"/>
+        <source>Danger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4959"/>
+        <source>Open in web browser: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4969"/>
+        <source>Go to footnote %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4971"/>
+        <source>Return to reference %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1441,53 +2428,73 @@ Kliknutím na Dokončit zavřete tohoto průvodce.</translation>
         <translation>Zobrazovat čísla řádků INI</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="61"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="52"/>
+        <source>Hide INI Tooltips While Following Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>On (default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="64"/>
         <source>Editor Settings</source>
         <translation>Nastavení editoru</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="81"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="84"/>
         <source>Reset All to Defaults</source>
         <translation>Obnovit vše na výchozí hodnoty</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="82"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="85"/>
         <source>Reset all settings to their default values and remove custom config entries.</source>
         <translation>Obnoví všechna nastavení na jejich výchozí hodnoty a odstraní vlastní konfigurační položky.</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Setting</source>
         <translation>Nastavení</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>State</source>
         <translation>Stav</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Unchecked</source>
         <translation>Nezaškrtnuto</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Partial</source>
         <translation>Částečně</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Checked</source>
         <translation>Zaškrtnuto</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="215"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="222"/>
         <source>Reset</source>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="216"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="200"/>
+        <source>Hide INI hover tooltips when Follow Documentation is enabled and the documentation window is visible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="223"/>
         <source>Reset this setting to default value</source>
         <translation>Obnovit toto nastavení na výchozí hodnotu</translation>
     </message>
@@ -1495,9 +2502,8 @@ Kliknutím na Dokončit zavřete tohoto průvodce.</translation>
 <context>
     <name>CExitDialog</name>
     <message>
-        <location filename="../MiscHelpers/Common/ExitDialog.h" line="55"/>
         <source>Yes (%1)</source>
-        <translation>Ano (%1)</translation>
+        <translation type="vanished">Ano (%1)</translation>
     </message>
 </context>
 <context>
@@ -1521,7 +2527,7 @@ Kliknutím na Dokončit zavřete tohoto průvodce.</translation>
 <context>
     <name>CFileBrowserWindow</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1598"/>
+        <location filename="Views/FileView.cpp" line="1610"/>
         <source>%1 - Files</source>
         <translation>%1 – Soubory</translation>
     </message>
@@ -1529,27 +2535,27 @@ Kliknutím na Dokončit zavřete tohoto průvodce.</translation>
 <context>
     <name>CFileFilterProxyModel</name>
     <message>
-        <location filename="Views/FileView.cpp" line="224"/>
+        <location filename="Views/FileView.cpp" line="225"/>
         <source>%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="228"/>
+        <location filename="Views/FileView.cpp" line="229"/>
         <source>Deleted in this box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="231"/>
+        <location filename="Views/FileView.cpp" line="232"/>
         <source>%1 was deleted and made again by a program of this box: what it held before is hidden.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="233"/>
+        <location filename="Views/FileView.cpp" line="234"/>
         <source>Folder (replaces the one before)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="240"/>
+        <location filename="Views/FileView.cpp" line="241"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1557,49 +2563,49 @@ Kliknutím na Dokončit zavřete tohoto průvodce.</translation>
 <context>
     <name>CFileView</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1019"/>
-        <location filename="Views/FileView.cpp" line="1432"/>
+        <location filename="Views/FileView.cpp" line="1027"/>
+        <location filename="Views/FileView.cpp" line="1440"/>
         <source>Create Shortcut</source>
         <translation>Vytvořit zástupce</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1042"/>
-        <location filename="Views/FileView.cpp" line="1429"/>
+        <location filename="Views/FileView.cpp" line="1050"/>
+        <location filename="Views/FileView.cpp" line="1437"/>
         <source>Pin to Box Run Menu</source>
         <translation>Připnout do nabídky spouštění boxu</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1049"/>
-        <location filename="Views/FileView.cpp" line="1417"/>
+        <location filename="Views/FileView.cpp" line="1057"/>
+        <location filename="Views/FileView.cpp" line="1425"/>
         <source>Recover to Any Folder</source>
         <translation>Obnovit do libovolné složky</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1051"/>
-        <location filename="Views/FileView.cpp" line="1416"/>
+        <location filename="Views/FileView.cpp" line="1059"/>
+        <location filename="Views/FileView.cpp" line="1424"/>
         <source>Recover to Same Folder</source>
         <translation>Obnovit do stejné složky</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1055"/>
-        <location filename="Views/FileView.cpp" line="1422"/>
+        <location filename="Views/FileView.cpp" line="1063"/>
+        <location filename="Views/FileView.cpp" line="1430"/>
         <source>Run Recovery Checks</source>
         <translation>Spustit kontroly obnovení</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1187"/>
-        <location filename="Views/FileView.cpp" line="1462"/>
+        <location filename="Views/FileView.cpp" line="1195"/>
+        <location filename="Views/FileView.cpp" line="1470"/>
         <source>Select Directory</source>
         <translation>Vybrat adresář</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1275"/>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1283"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>Delete Failed</source>
         <translation>Mazání se nezdařilo</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1276"/>
+        <location filename="Views/FileView.cpp" line="1284"/>
         <source>The selected files could not be deleted.
 
 Error: 0x%1</source>
@@ -1608,80 +2614,80 @@ Error: 0x%1</source>
 Chyba: 0x%1</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1305"/>
+        <location filename="Views/FileView.cpp" line="1313"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>Vytvořit zástupce pro sandbox %1</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore (Take the Deletion Back)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore %1 Items (Take the Deletions Back)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1364"/>
+        <location filename="Views/FileView.cpp" line="1372"/>
         <source>Deleted before the snapshot was taken: a snapshot is not changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1366"/>
-        <location filename="Views/FileView.cpp" line="1435"/>
+        <location filename="Views/FileView.cpp" line="1374"/>
+        <location filename="Views/FileView.cpp" line="1443"/>
         <source>Copy Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1373"/>
+        <location filename="Views/FileView.cpp" line="1381"/>
         <source>A deletion cannot be taken back while programs of the box run. End them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1383"/>
+        <location filename="Views/FileView.cpp" line="1391"/>
         <source>These could not be restored:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1412"/>
+        <location filename="Views/FileView.cpp" line="1420"/>
         <source>Run in Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1413"/>
+        <location filename="Views/FileView.cpp" line="1421"/>
         <source>Open with the System&apos;s Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1414"/>
+        <location filename="Views/FileView.cpp" line="1422"/>
         <source>Show in File Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1436"/>
+        <location filename="Views/FileView.cpp" line="1444"/>
         <source>Move to Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1518"/>
+        <location filename="Views/FileView.cpp" line="1526"/>
         <source>Files of a box cannot be deleted from here while its programs run. End them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1522"/>
+        <location filename="Views/FileView.cpp" line="1530"/>
         <source>Move &quot;%1&quot; to the trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1523"/>
+        <location filename="Views/FileView.cpp" line="1531"/>
         <source>Move the %1 selected items to the trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>The selected files could not be deleted.
 
 %1</source>
@@ -1691,13 +2697,13 @@ Chyba: 0x%1</translation>
 <context>
     <name>CFilesPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="771"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="867"/>
         <source>Sandbox location and behavior</source>
         <oldsource>Sandbox location and behavioure</oldsource>
         <translation>Umístění a chování sandboxu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="772"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="868"/>
         <source>On this page the sandbox location and its behavior can be customized.
 You can use %USER% to save each users sandbox to an own folder.</source>
         <oldsource>On this page the sandbox location and its behaviorue can be customized.
@@ -1706,81 +2712,81 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlastní složky.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="873"/>
         <source>Sandboxed Files</source>
         <translation>Sandboxované soubory</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="800"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="899"/>
         <source>Select Directory</source>
         <translation>Vybrat adresář</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="808"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
         <source>Virtualization scheme</source>
         <translation>Schéma virtualizace</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="812"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
         <source>Version 1</source>
         <translation>Verze 1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="813"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="912"/>
         <source>Version 2</source>
         <translation>Verze 2</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="819"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="919"/>
         <source>Separate user folders</source>
         <translation>Samostatné uživatelské složky</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="824"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="925"/>
         <source>Use volume serial numbers for drives</source>
         <translation>Používat sériová čísla svazků pro jednotky</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="829"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="931"/>
         <source>Auto delete content when last process terminates</source>
         <translation>Automaticky mazat obsah po ukončení posledního procesu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="836"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="939"/>
         <source>Enable Immediate Recovery of files from recovery locations</source>
         <translation>Povolit okamžité obnovení souborů z umístění pro obnovení</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="845"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="949"/>
         <source>Where the box&apos;s Wine prefix is kept, and whether what its programs write is deleted when they end.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="903"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1007"/>
         <source>A sandbox cannot be located at the root of a partition, please select a folder.</source>
         <translation>Sandbox nemůže být umístěn v kořenovém adresáři oddílu, vyberte prosím složku.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1011"/>
         <source>A sandbox cannot be located on a network share, please select a local folder.</source>
         <translation>Sandbox nemůže být umístěn na síťovém disku, vyberte prosím místní složku.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="889"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1015"/>
         <source>The selected box location is not a valid path.</source>
         <oldsource>The sellected box location is not a valid path.</oldsource>
         <translation>Vybrané umístění boxu není platná cesta.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="894"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="916"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="998"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1020"/>
         <source>The selected box location exists and is not empty, it is recommended to pick a new or empty folder. Are you sure you want to use an existing folder?</source>
         <oldsource>The sellected box location exists and is not empty, it is recomended to pick a new or empty folder. Are you sure you want to use an existing folder?</oldsource>
         <translation>Vybrané umístění boxu existuje a není prázdné; doporučuje se zvolit novou nebo prázdnou složku. Opravdu chcete použít existující složku?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="921"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1025"/>
         <source>The selected box location is not placed on a currently available drive.</source>
         <oldsource>The selected box location not placed on a currently available drive.</oldsource>
         <translation>Vybrané umístění boxu se nenachází na aktuálně dostupné jednotce.</translation>
@@ -1789,30 +2795,27 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CFinder</name>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="52"/>
         <source>Clear search</source>
-        <translation>Vymazat hledání</translation>
+        <translation type="vanished">Vymazat hledání</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="127"/>
         <source>Expand all</source>
-        <translation>Rozbalit vše</translation>
+        <translation type="vanished">Rozbalit vše</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="133"/>
         <source>Collapse all</source>
-        <translation>Sbalit vše</translation>
+        <translation type="vanished">Sbalit vše</translation>
     </message>
 </context>
 <context>
     <name>CFinishPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="880"/>
+        <location filename="Wizards/SetupWizard.cpp" line="945"/>
         <source>Complete your configuration</source>
         <translation>Dokončete svou konfiguraci</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="890"/>
+        <location filename="Wizards/SetupWizard.cpp" line="955"/>
         <source>Almost complete, click Finish to apply all selected options and conclude the wizard.</source>
         <translation>Téměř hotovo, kliknutím na Dokončit použijete všechny vybrané možnosti a ukončíte průvodce.</translation>
     </message>
@@ -1820,24 +2823,24 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CFinishTemplatePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1025"/>
         <source>Create Web Browser Template</source>
         <translation>Vytvořit šablonu webového prohlížeče</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="952"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1036"/>
         <source>Almost complete, click Finish to create a new  Web Browser Template and conclude the wizard.</source>
         <translation>Téměř hotovo, kliknutím na Dokončit vytvoříte novou šablonu webového prohlížeče a ukončíte průvodce.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="970"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1054"/>
         <source>Browser name: %1
 </source>
         <translation>Název prohlížeče: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="974"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1058"/>
         <source>Browser Type: Gecko (Mozilla Firefox)
 </source>
         <oldsource>Browser Type: Gecko (Mozilla firefox)
@@ -1846,28 +2849,28 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="975"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1059"/>
         <source>Browser Type: Chromium (Google Chrome)
 </source>
         <translation>Typ prohlížeče: Chromium (Google Chrome)
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="977"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1061"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="978"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1062"/>
         <source>Browser executable path: %1
 </source>
         <translation>Cesta ke spustitelnému souboru prohlížeče: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="988"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1072"/>
         <source>Browser profile path: %1
 </source>
         <translation>Cesta k profilu prohlížeče: %1
@@ -1877,9 +2880,9 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CGetFileJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="266"/>
-        <location filename="OnlineUpdater.cpp" line="285"/>
-        <location filename="OnlineUpdater.cpp" line="320"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="306"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="325"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="359"/>
         <source>Failed to download file from: %1</source>
         <translation>Nepodařilo se stáhnout soubor z: %1</translation>
     </message>
@@ -1887,7 +2890,7 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CGetUpdatesJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="178"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="250"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -1895,17 +2898,17 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CGroupPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="367"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="375"/>
         <source>Select issue from group</source>
         <translation>Vyberte problém ze skupiny</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="376"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="384"/>
         <source>Please specify the exact issue:</source>
         <translation>Upřesněte prosím přesný problém:</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="429"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="437"/>
         <source>Another issue</source>
         <translation>Jiný problém</translation>
     </message>
@@ -1913,183 +2916,162 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CHttpServer</name>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="25"/>
         <source>empty endpoint name</source>
-        <translation>prázdný název koncového bodu</translation>
+        <translation type="vanished">prázdný název koncového bodu</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="37"/>
         <source>&apos;%1&apos; looks like a bracketed IPv6 endpoint but is not one</source>
-        <translation>„%1“ vypadá jako koncový bod IPv6 v hranatých závorkách, ale není jím</translation>
+        <translation type="vanished">„%1“ vypadá jako koncový bod IPv6 v hranatých závorkách, ale není jím</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="66"/>
         <source>&apos;%1&apos; is not a valid port</source>
-        <translation>„%1“ není platný port</translation>
+        <translation type="vanished">„%1“ není platný port</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="73"/>
         <source>&apos;%1&apos; is not a valid IP address</source>
-        <translation>„%1“ není platná IP adresa</translation>
+        <translation type="vanished">„%1“ není platná IP adresa</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="92"/>
         <source>empty local socket name</source>
-        <translation>prázdný název místního soketu</translation>
+        <translation type="vanished">prázdný název místního soketu</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="100"/>
         <source>local socket name is too long (%1 characters, 247 max)</source>
-        <translation>název místního soketu je příliš dlouhý (%1 znaků, maximum 247)</translation>
+        <translation type="vanished">název místního soketu je příliš dlouhý (%1 znaků, maximum 247)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="105"/>
         <source>local socket name must not contain a path separator</source>
-        <translation>název místního soketu nesmí obsahovat oddělovač cesty</translation>
+        <translation type="vanished">název místního soketu nesmí obsahovat oddělovač cesty</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="110"/>
         <source>&apos;%1&apos; is not a usable local socket name</source>
-        <translation>„%1“ není použitelný název místního soketu</translation>
+        <translation type="vanished">„%1“ není použitelný název místního soketu</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="117"/>
         <source>local socket name must not contain control characters</source>
-        <translation>název místního soketu nesmí obsahovat řídicí znaky</translation>
+        <translation type="vanished">název místního soketu nesmí obsahovat řídicí znaky</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="135"/>
         <source>Failed to listen on %1</source>
-        <translation>Nepodařilo se naslouchat na %1</translation>
+        <translation type="vanished">Nepodařilo se naslouchat na %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="143"/>
         <source>Invalid local socket name &apos;%1&apos;: %2</source>
-        <translation>Neplatný název místního soketu „%1“: %2</translation>
+        <translation type="vanished">Neplatný název místního soketu „%1“: %2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="150"/>
         <source>Invalid endpoint &apos;%1&apos;: %2</source>
-        <translation>Neplatný koncový bod „%1“: %2</translation>
+        <translation type="vanished">Neplatný koncový bod „%1“: %2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="213"/>
         <source>Failed to listen on local socket %1: %2</source>
-        <translation>Nepodařilo se naslouchat na místním soketu %1: %2</translation>
+        <translation type="vanished">Nepodařilo se naslouchat na místním soketu %1: %2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="342"/>
         <source>received new request, before the previous response was completely sent</source>
-        <translation>přijat nový požadavek dříve, než byla předchozí odpověď zcela odeslána</translation>
+        <translation type="vanished">přijat nový požadavek dříve, než byla předchozí odpověď zcela odeslána</translation>
     </message>
 </context>
 <context>
     <name>CHttpSocket</name>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="78"/>
         <source>received invalid HTTP request</source>
-        <translation>přijat neplatný požadavek HTTP</translation>
+        <translation type="vanished">přijat neplatný požadavek HTTP</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="99"/>
         <source>received unsupported HTTP request %1 from %2</source>
-        <translation>přijat nepodporovaný požadavek HTTP %1 z %2</translation>
+        <translation type="vanished">přijat nepodporovaný požadavek HTTP %1 z %2</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="127"/>
         <source>received invalid POST request %1</source>
-        <translation>přijat neplatný požadavek POST %1</translation>
+        <translation type="vanished">přijat neplatný požadavek POST %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="146"/>
         <source>received POST/PUT request without Content-Length !!!</source>
-        <translation>přijat požadavek POST/PUT bez Content-Length !!!</translation>
+        <translation type="vanished">přijat požadavek POST/PUT bez Content-Length !!!</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="176"/>
         <source>received GET request with attached data ?!</source>
-        <translation>přijat požadavek GET s připojenými daty ?!</translation>
+        <translation type="vanished">přijat požadavek GET s připojenými daty ?!</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="292"/>
         <source>received a POST payload before any part header</source>
-        <translation>přijato tělo POST před jakoukoli hlavičkou části</translation>
+        <translation type="vanished">přijato tělo POST před jakoukoli hlavičkou části</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="429"/>
         <source>Error While Sending response</source>
-        <translation>Chyba při odesílání odpovědi</translation>
+        <translation type="vanished">Chyba při odesílání odpovědi</translation>
     </message>
 </context>
 <context>
     <name>CIniHighlighter</name>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1123"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1103"/>
         <source>Validate (Failed)</source>
         <translation>Ověřit (neúspěšné)</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1496"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1485"/>
         <source>Added in version</source>
         <translation>Přidáno ve verzi</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1497"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2842"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1486"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2758"/>
         <source>Removed in version</source>
         <translation>Odebráno ve verzi</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1498"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1487"/>
         <source>Re-added in version</source>
         <translation>Znovu přidáno ve verzi</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1499"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2841"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1488"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2757"/>
         <source>Renamed in version</source>
         <translation>Přejmenováno ve verzi</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1500"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2843"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1489"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2759"/>
         <source>Superseded by</source>
         <translation>Nahrazeno</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2132"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2039"/>
         <source>Category</source>
         <translation>Kategorie</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2133"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2040"/>
         <source>Context</source>
         <translation>Kontext</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2134"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2041"/>
         <source>Requirements</source>
         <translation>Požadavky</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2344"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2868"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2251"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2784"/>
         <source>Syntax</source>
         <translation>Syntaxe</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2345"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2863"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2252"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2779"/>
         <source>Description</source>
         <translation>Popis</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2654"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2567"/>
         <source>Line %1: Semicolons (;) are not supported as comment markers. Use # instead.</source>
         <translation>Řádek %1: Středníky (;) nejsou jako značky komentářů podporovány. Místo toho použijte #.</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2883"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2799"/>
         <source>Attention</source>
         <translation>Pozor</translation>
     </message>
@@ -2097,52 +3079,52 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CIntroPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="188"/>
+        <location filename="Wizards/SetupWizard.cpp" line="234"/>
         <source>Introduction</source>
         <translation>Úvod</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="200"/>
+        <location filename="Wizards/SetupWizard.cpp" line="246"/>
         <source>Welcome to &lt;b&gt;Wineboxie&lt;/b&gt;, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="205"/>
+        <location filename="Wizards/SetupWizard.cpp" line="251"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. A plain prefix - an &lt;b&gt;open box&lt;/b&gt; - only keeps programs apart from each other.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="210"/>
+        <location filename="Wizards/SetupWizard.cpp" line="256"/>
         <source>For programs you trust less, Wineboxie offers &lt;b&gt;box types with isolation&lt;/b&gt;: no changes to your files, an empty home folder, no network or only what firewall rules allow.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="215"/>
+        <location filename="Wizards/SetupWizard.cpp" line="261"/>
         <source>You can start this wizard again from Winebox → Maintenance.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="220"/>
+        <location filename="Wizards/SetupWizard.cpp" line="266"/>
         <source>Welcome to the Setup Wizard. This wizard will help you to configure your copy of &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. You can start this wizard at any time from the Sandbox-&gt;Maintenance menu if you do not wish to complete it now.</source>
         <translation>Vítejte v Průvodci nastavením. Tento průvodce vám pomůže nakonfigurovat vaši kopii &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. Průvodce můžete kdykoli spustit z nabídky Sandbox -&gt; Údržba, pokud jej nechcete dokončit nyní.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="229"/>
+        <location filename="Wizards/SetupWizard.cpp" line="275"/>
         <source>Select how you would like to use Sandboxie-Plus</source>
         <translation>Vyberte, jak chcete Sandboxie-Plus používat</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="232"/>
+        <location filename="Wizards/SetupWizard.cpp" line="278"/>
         <source>&amp;Personally, for private non-commercial use</source>
         <translation>&amp;Osobně, pro soukromé nekomerční použití</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="237"/>
+        <location filename="Wizards/SetupWizard.cpp" line="284"/>
         <source>&amp;Commercially, for business or enterprise use</source>
         <translation>&amp;Komerčně, pro obchodní nebo podnikové použití</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="242"/>
+        <location filename="Wizards/SetupWizard.cpp" line="290"/>
         <source>Note: this option is persistent</source>
         <translation>Poznámka: tato volba je trvalá</translation>
     </message>
@@ -2150,93 +3132,93 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CIsolationPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="937"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1041"/>
         <source>Sandbox Isolation options</source>
         <translation>Možnosti izolace sandboxu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="938"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1042"/>
         <source>On this page sandbox isolation options can be configured.</source>
         <translation>Na této stránce lze konfigurovat možnosti izolace sandboxu.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="943"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1047"/>
         <source>Network Access</source>
         <translation>Přístup k síti</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="952"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1056"/>
         <source>Allow network/internet access</source>
         <translation>Povolit přístup k síti/internetu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1058"/>
         <source>Block network/internet access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="956"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1060"/>
         <source>Block network/internet by denying access to Network devices</source>
         <translation>Blokovat síť/internet odepřením přístupu k síťovým zařízením</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="958"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1062"/>
         <source>Block network/internet using Windows Filtering Platform</source>
         <translation>Blokovat síť/internet pomocí platformy Windows Filtering Platform</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="965"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1075"/>
         <source>Allow access to network files and folders</source>
         <translation>Povolit přístup k síťovým souborům a složkám</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="966"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1076"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1107"/>
         <source>This option is not recommended for Hardened boxes</source>
         <translation>Tato možnost se nedoporučuje pro zabezpečené boxy (Hardened)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="971"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1082"/>
         <source>Prompt user whether to allow an exemption from the blockade</source>
         <translation>Dotázat se uživatele, zda povolit výjimku z blokování</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="977"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1089"/>
         <source>Admin Options</source>
         <translation>Možnosti správce</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="981"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1093"/>
         <source>Drop rights from Administrators and Power Users groups</source>
         <translation>Odebrat oprávnění ze skupin Administrators a Power Users</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="987"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1100"/>
         <source>Make applications think they are running elevated</source>
         <translation>Přimět aplikace, aby si myslely, že běží se zvýšenými oprávněními</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="992"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1106"/>
         <source>Allow MSIServer to run with a sandboxed system token</source>
         <translation>Povolit spuštění MSIServeru se sandboxovaným systémovým tokenem</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="999"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1114"/>
         <source>Box Options</source>
         <translation>Možnosti boxu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1003"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Použít přihlášení Sandboxie místo anonymního tokenu</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1004"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1119"/>
         <source>Using a custom Sandboxie Token allows to isolate individual sandboxes from each other better, and it shows in the user column of task managers the name of the box a process belongs to. Some 3rd party security solutions may however have problems with custom tokens.</source>
         <translation>Použití vlastního tokenu Sandboxie umožňuje lépe izolovat jednotlivé sandboxy od sebe a ve sloupci uživatel ve Správci úloh se zobrazuje název boxu, ke kterému proces patří. Některá bezpečnostní řešení třetích stran však mohou mít s vlastními tokeny problémy.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1014"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1130"/>
         <source>Rules for single addresses, ports and host names are in the box&apos;s options, under Network Options, once it is created.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2244,58 +3226,51 @@ Můžete použít %USER%, chcete-li uložit sandbox každého uživatele do vlas
 <context>
     <name>CItemChooser</name>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="7"/>
         <source>Item Chooser</source>
-        <translation>Výběr položek</translation>
+        <translation type="vanished">Výběr položek</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="12"/>
         <source>Select items that will be used.</source>
-        <translation>Vyberte položky, které budou použity.</translation>
+        <translation type="vanished">Vyberte položky, které budou použity.</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="29"/>
         <source>Add &gt;</source>
-        <translation>Přidat &gt;</translation>
+        <translation type="vanished">Přidat &gt;</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="33"/>
         <source>&lt; Remove</source>
-        <translation>&lt; Odebrat</translation>
+        <translation type="vanished">&lt; Odebrat</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="47"/>
         <source>Move Up</source>
-        <translation>Posunout nahoru</translation>
+        <translation type="vanished">Posunout nahoru</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="51"/>
         <source>Move Down</source>
-        <translation>Posunout dolů</translation>
+        <translation type="vanished">Posunout dolů</translation>
     </message>
 </context>
 <context>
     <name>CKbpsEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.h" line="49"/>
         <source>Unlimited</source>
-        <translation>Neomezeno</translation>
+        <translation type="vanished">Neomezeno</translation>
     </message>
 </context>
 <context>
     <name>CListPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="490"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="498"/>
         <source>Select issue from full list</source>
         <translation>Vyberte problém z úplného seznamu</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="504"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="512"/>
         <source>Search filter</source>
         <translation>Filtr hledání</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="562"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="570"/>
         <source>None of the above</source>
         <translation>Nic z výše uvedeného</translation>
     </message>
@@ -2647,158 +3622,158 @@ Varování: alespoň jedno z těchto nastavení není nastavení, které Sandbox
 <context>
     <name>CMcpServer</name>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="94"/>
+        <location filename="Mcp/McpServer.cpp" line="93"/>
         <source>released a session whose client exited, discarding its test copies</source>
         <translation>uvolněna relace, jejíž klient se ukončil; její testovací kopie byly zahozeny</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="98"/>
+        <location filename="Mcp/McpServer.cpp" line="97"/>
         <source>the agent</source>
         <translation>agent</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="100"/>
+        <location filename="Mcp/McpServer.cpp" line="99"/>
         <source>disconnected</source>
         <translation>odpojeno</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="103"/>
+        <location filename="Mcp/McpServer.cpp" line="102"/>
         <source>%1 exited; its test copies were discarded</source>
         <translation>%1 se ukončil; jeho testovací kopie byly zahozeny</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="104"/>
+        <location filename="Mcp/McpServer.cpp" line="103"/>
         <source>%1 exited</source>
         <translation>%1 se ukončil</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="142"/>
+        <location filename="Mcp/McpServer.cpp" line="141"/>
         <source>refusing to listen on &apos;%1&apos;: %2</source>
         <translation>odmítám naslouchat na „%1“: %2</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="153"/>
+        <location filename="Mcp/McpServer.cpp" line="152"/>
         <source>MCP server could not listen on &apos;%1&apos;</source>
         <translation>Server MCP nemohl naslouchat na „%1“</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="163"/>
+        <location filename="Mcp/McpServer.cpp" line="161"/>
         <source>documentation pack mounted: %1 pages from %2</source>
         <translation>připojen balíček dokumentace: %1 stránek z %2</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="166"/>
+        <location filename="Mcp/McpServer.cpp" line="164"/>
         <source>no documentation pack found - docs lookups will be unavailable</source>
         <translation>nebyl nalezen žádný balíček dokumentace – vyhledávání v dokumentaci nebude dostupné</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="180"/>
+        <location filename="Mcp/McpServer.cpp" line="177"/>
         <source>knowledge base: %1 entries from %2</source>
         <translation>znalostní báze: %1 položek z %2</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="183"/>
+        <location filename="Mcp/McpServer.cpp" line="180"/>
         <source>no troubleshooting knowledge base found</source>
         <translation>nebyla nalezena žádná znalostní báze řešení problémů</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="192"/>
+        <location filename="Mcp/McpServer.cpp" line="189"/>
         <source>audit log: %1</source>
         <translation>protokol auditu: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="203"/>
+        <location filename="Mcp/McpServer.cpp" line="200"/>
         <source>MCP server listening on &apos;%1%2&apos;</source>
         <translation>Server MCP naslouchá na „%1%2“</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="272"/>
+        <location filename="Mcp/McpServer.cpp" line="265"/>
         <source>the connecting process could not be identified</source>
         <translation>připojující se proces se nepodařilo identifikovat</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="301"/>
+        <location filename="Mcp/McpServer.cpp" line="294"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
         <translation>proces %1 je sandboxován, v boxu „%2“</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="285"/>
-        <location filename="Mcp/McpServer.cpp" line="306"/>
+        <location filename="Mcp/McpServer.cpp" line="278"/>
+        <location filename="Mcp/McpServer.cpp" line="299"/>
         <source>box membership of process %1 could not be established</source>
         <translation>příslušnost procesu %1 k boxu se nepodařilo zjistit</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="289"/>
+        <location filename="Mcp/McpServer.cpp" line="282"/>
         <source>process %1 runs isolated from this system, as the programs of a box do</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="315"/>
+        <location filename="Mcp/McpServer.cpp" line="308"/>
         <source>refused an MCP connection: %1</source>
         <translation>odmítnuto připojení MCP: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="317"/>
+        <location filename="Mcp/McpServer.cpp" line="310"/>
         <source>Refused: %1</source>
         <translation>Odmítnuto: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="325"/>
+        <location filename="Mcp/McpServer.cpp" line="318"/>
         <source>refused an MCP connection from origin &apos;%1&apos;</source>
         <translation>odmítnuto připojení MCP z původu „%1“</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="326"/>
+        <location filename="Mcp/McpServer.cpp" line="319"/>
         <source>Origin not allowed</source>
         <translation>Původ není povolen</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="333"/>
+        <location filename="Mcp/McpServer.cpp" line="326"/>
         <source>The MCP endpoint accepts POST only</source>
         <translation>Koncový bod MCP přijímá pouze POST</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="362"/>
+        <location filename="Mcp/McpServer.cpp" line="355"/>
         <source>rejected an MCP message: %1</source>
         <translation>odmítnuta zpráva MCP: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="432"/>
+        <location filename="Mcp/McpServer.cpp" line="425"/>
         <source>authorised without a code, because asking for one is turned off</source>
         <translation>autorizováno bez kódu, protože dotazování na kód je vypnuto</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="466"/>
+        <location filename="Mcp/McpServer.cpp" line="459"/>
         <source>asked for %1</source>
         <translation>požádáno o %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="485"/>
+        <location filename="Mcp/McpServer.cpp" line="478"/>
         <source>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</source>
         <translation>Váš zápis je nyní zastaralý – toto v něm není. Zavolejte znovu report_compose, aby to, co je uživateli nabízeno, popisovalo to, co jste skutečně udělali.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="487"/>
+        <location filename="Mcp/McpServer.cpp" line="480"/>
         <source>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</source>
         <translation>Něco jste na tomto počítači změnili a zatím není nic sepsáno. Zavolejte nyní report_compose s tím, co zatím víte – příznak a to, co jste vyloučili, už má cenu zachytit – a znovu, jakmile zjistíte více. Uživateli je nabídnuto to, co jste naposledy sestavili, a okno agenta může kdykoli zavřít.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="510"/>
+        <location filename="Mcp/McpServer.cpp" line="503"/>
         <source>Method not found: %1</source>
         <translation>Metoda nenalezena: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="548"/>
+        <location filename="Mcp/McpServer.cpp" line="541"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation>Když v sandboxu něco nefunguje, osvědčený postup je: box_processes pro zjištění, zda to vůbec běží, box_diagnostics pro zjištění, co se samotnému Sandboxie nelíbilo, a poté trace_query filtrované na daný box pro přístupy, které byly odepřeny. Pokud je trasování vypnuté, trace_query to oznámí – požádejte uživatele, aby jej zapnul a problém zopakoval, místo aby se vyvozovalo z prázdného trasování.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="556"/>
+        <location filename="Mcp/McpServer.cpp" line="549"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation>Když v sandboxu něco nefunguje, osvědčený postup je: box_processes pro zjištění, zda to vůbec běží, poté log_query pro zjištění, co samotné Sandboxie nahlásilo, a poté trace_query filtrované na daný box pro přístupy, které byly odepřeny. Pokud je trasování vypnuté, trace_query to oznámí – požádejte uživatele, aby jej zapnul a problém zopakoval, místo aby se vyvozovalo z prázdného trasování.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="565"/>
+        <location filename="Mcp/McpServer.cpp" line="558"/>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
 You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
@@ -2891,67 +3866,67 @@ Neodesíláte ji vy – to je věc uživatele a vy na to nemáte žádný nástr
 Vyplňte to, co jste vyloučili, nejen to, k čemu jste dospěli. Příčina je identifikovatelná tím, čím není, a právě toto pole dělá ze zprávy něco, co rozpozná stejnou závadu na cizím počítači.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="813"/>
+        <location filename="Mcp/McpServer.cpp" line="806"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
         <translation>To vyžaduje autorizaci: čte tento počítač, nikoli dokumentaci. Zavolejte nástroj pair, přečtěte kód, který Sandboxie-Plus zobrazí uživateli, a odešlete jej. Nástroje pro dokumentaci a schéma fungují i bez ní.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="832"/>
+        <location filename="Mcp/McpServer.cpp" line="825"/>
         <source>Unknown tool: %1</source>
         <translation>Neznámý nástroj: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="842"/>
+        <location filename="Mcp/McpServer.cpp" line="835"/>
         <source>This connection is already authorised.</source>
         <translation>Toto připojení je již autorizováno.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="850"/>
+        <location filename="Mcp/McpServer.cpp" line="843"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
         <translation>Sandboxie-Plus nyní zobrazuje šestimístný kód. Požádejte uživatele, aby vám jej přečetl, a poté znovu zavolejte pair s tímto kódem. Kód je platný pět minut.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="860"/>
+        <location filename="Mcp/McpServer.cpp" line="853"/>
         <source>an agent was authorised: %1 (process %2)</source>
         <translation>agent byl autorizován: %1 (proces %2)</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="861"/>
+        <location filename="Mcp/McpServer.cpp" line="854"/>
         <source>unidentified client</source>
         <translation>neidentifikovaný klient</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="868"/>
+        <location filename="Mcp/McpServer.cpp" line="861"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
         <translation>Autorizováno. Každý nástroj, který vidíte, nyní odpoví, včetně těch, které odmítaly. Změny stále vyžadují, aby je uživatel potvrdil jednu po druhé.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="873"/>
+        <location filename="Mcp/McpServer.cpp" line="866"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
         <translation>Nebyl vyžádán žádný kód. Nejprve zavolejte pair bez argumentů.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="877"/>
+        <location filename="Mcp/McpServer.cpp" line="870"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
         <translation>Tento kód vypršel. Zavolejte pair bez argumentů a vyžádejte si nový.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="881"/>
+        <location filename="Mcp/McpServer.cpp" line="874"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
         <translation>Příliš mnoho nesprávných pokusů; kód byl zneplatněn. Zavolejte pair bez argumentů a vyžádejte si nový a požádejte uživatele, aby jej znovu přečetl.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="886"/>
+        <location filename="Mcp/McpServer.cpp" line="879"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
         <translation>Tento kód není správný. Požádejte uživatele, aby jej znovu přečetl z okna Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="931"/>
+        <location filename="Mcp/McpServer.cpp" line="924"/>
         <source>the user allowed: %1</source>
         <translation>uživatel povolil: %1</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="932"/>
+        <location filename="Mcp/McpServer.cpp" line="925"/>
         <source>the user refused: %1 (%2)</source>
         <translation>uživatel odmítl: %1 (%2)</translation>
     </message>
@@ -3356,41 +4331,46 @@ Nic se neodešle, pokud to nezvolíte, a nic neodejde bez toho, abyste si to př
 <context>
     <name>CNewBoxWizard</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="47"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="30"/>
+        <source>Shared Templates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="56"/>
         <source>New Box Wizard</source>
         <translation>Průvodce novým boxem</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="90"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="174"/>
         <source>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently inaccessible. Corruption can occur as a result of a BSOD, a storage hardware failure, or a malicious application overwriting random files. This feature is provided under a strict &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</source>
         <oldsource>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently innaccessible. Corruption can occur as a result of a BSOD, a storage hadrware failure, or a maliciouse application overwriting random files. This feature is provided under a strickt &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</oldsource>
         <translation>Obsah tohoto sandboxu bude umístěn do šifrovaného kontejnerového souboru; mějte na paměti, že jakékoli poškození hlavičky kontejneru učiní veškerý jeho obsah trvale nepřístupným. K poškození může dojít v důsledku BSOD, selhání hardwaru úložiště nebo škodlivé aplikace přepisující náhodné soubory. Tato funkce je poskytována v rámci přísných zásad &lt;b&gt;Bez zálohy není slitování (No Backup No Mercy)&lt;/b&gt; – ZA DATA, KTERÁ DO ŠIFROVANÉHO BOXU VLOŽÍTE, ODPOVÍDÁTE VY UŽIVATEL. &lt;br /&gt;&lt;br /&gt;POKUD SOUHLASÍTE S PŘEVZETÍM PLNÉ ODPOVĚDNOSTI ZA SVÁ DATA, STISKNĚTE [ANO], JINAK STISKNĚTE [NE].</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="119"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="203"/>
         <source>The new box &apos;%1&apos; could not be found after creation.</source>
         <translation>Nový box „%1“ se po vytvoření nepodařilo najít.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="220"/>
         <source>Add your settings after this line.</source>
         <translation>Přidejte svá nastavení za tento řádek.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="138"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="139"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="222"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="223"/>
         <source>Shared Template</source>
         <translation>Sdílená šablona</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="354"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="438"/>
         <source>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you experience any unexpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure group.</source>
         <oldsource>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you expirience any unecpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure groupe.</oldsource>
         <translation>Nový sandbox byl vytvořen pomocí nového &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;schématu virtualizace verze 2&lt;/a&gt;; pokud s tímto boxem zaznamenáte jakékoli neočekávané potíže, přepněte schéma virtualizace na verzi 1 a problém nahlaste – možnost změnit tuto předvolbu najdete v Možnostech boxu ve skupině Struktura boxu.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="96"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="357"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="180"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="441"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Tuto zprávu již příště nezobrazovat.</translation>
     </message>
@@ -3432,174 +4412,221 @@ Nic se neodešle, pokud to nezvolíte, a nic neodejde bez toho, abyste si to př
 <context>
     <name>COnlineUpdater</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="537"/>
         <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
-        <translation>Chcete zkontrolovat, zda je k dispozici nová verze Sandboxie-Plus?</translation>
+        <translation type="vanished">Chcete zkontrolovat, zda je k dispozici nová verze Sandboxie-Plus?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="538"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Tuto zprávu již příště nezobrazovat.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="565"/>
         <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
-        <translation>Pro zajištění optimální kompatibility s vaším softwarem potřebuje Sandboxie aktualizovat své šablony kompatibility. Chcete pokračovat?</translation>
+        <translation type="vanished">Pro zajištění optimální kompatibility s vaším softwarem potřebuje Sandboxie aktualizovat své šablony kompatibility. Chcete pokračovat?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="566"/>
         <source>Enable auto template updates</source>
-        <translation>Povolit automatické aktualizace šablon</translation>
+        <translation type="vanished">Povolit automatické aktualizace šablon</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="615"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
         <source>Checking for updates...</source>
         <translation>Kontroluji aktualizace...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="622"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
         <source>server not reachable</source>
         <translation>server není dostupný</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="623"/>
-        <location filename="OnlineUpdater.cpp" line="625"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="639"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>Nepodařilo se zkontrolovat aktualizace, chyba: %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="650"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
         <source>Update Check completed, no new updates</source>
         <translation>Kontrola aktualizací dokončena, žádné nové aktualizace</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="795"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Chcete stáhnout instalační program?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="799"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Chcete stáhnout aktualizace?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="803"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Chcete přejít na &lt;a href=&quot;%1&quot;&gt;stránku stahování&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="812"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>Tuto aktualizaci již příště nezobrazovat.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="944"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
         <source>Downloading updates...</source>
         <translation>Stahuji aktualizace...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="970"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
         <source>invalid parameter</source>
         <translation>neplatný parametr</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="971"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
         <source>failed to download updated information</source>
         <oldsource>failed to download update informations</oldsource>
         <translation>nepodařilo se stáhnout informace o aktualizaci</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="972"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>failed to load updated json file</source>
         <oldsource>failed to load update json file</oldsource>
         <translation>nepodařilo se načíst aktualizovaný soubor json</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="973"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download a particular file</source>
         <translation>nepodařilo se stáhnout konkrétní soubor</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="974"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to scan existing installation</source>
         <translation>nepodařilo se prohledat existující instalaci</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="975"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>updated signature is invalid !!!</source>
         <oldsource>update signature is invalid !!!</oldsource>
         <translation>podpis aktualizace je neplatný !!!</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="976"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>downloaded file is corrupted</source>
         <translation>stažený soubor je poškozen</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="977"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>internal error</source>
         <translation>vnitřní chyba</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="978"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>unknown error</source>
         <translation>neznámá chyba</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1003"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>Nepodařilo se stáhnout aktualizace ze serveru, chyba %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1027"/>
-        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Aktualizace pro Sandboxie-Plus byly staženy.&lt;/p&gt;&lt;p&gt;Chcete tyto aktualizace použít? Pokud běží nějaké programy v sandboxu, budou ukončeny.&lt;/p&gt;</translation>
+        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
+
+The new installer is here:
+%2
+
+Run it as root, for example:
+sudo sh &quot;%2&quot; -- --silent</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1144"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <source>Failed to start the installer: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <source>the setup ended unexpectedly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <source>administrator rights were not granted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <source>the installer&apos;s signature is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <source>the installer file could not be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <source>the installer failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <source>error %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <source>The update was not installed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <source>Installing the update...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p&gt;Aktualizace pro Sandboxie-Plus byly staženy.&lt;/p&gt;&lt;p&gt;Chcete tyto aktualizace použít? Pokud běží nějaké programy v sandboxu, budou ukončeny.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
         <source>Downloading installer...</source>
         <translation>Stahuji instalační program...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1191"/>
         <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Nový instalační program Sandboxie-Plus byl stažen do následujícího umístění:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Chcete zahájit instalaci? Pokud běží nějaké programy v sandboxu, budou ukončeny.&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;Nový instalační program Sandboxie-Plus byl stažen do následujícího umístění:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Chcete zahájit instalaci? Pokud běží nějaké programy v sandboxu, budou ukončeny.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1253"/>
         <source>There is a new Templates.ini available, do you want to download it?</source>
-        <translation>Je k dispozici nový soubor Templates.ini, chcete jej stáhnout?</translation>
+        <translation type="vanished">Je k dispozici nový soubor Templates.ini, chcete jej stáhnout?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1307"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Chcete přejít na &lt;a href=&quot;%1&quot;&gt;informační stránku&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1327"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>Toto oznámení již v budoucnu nezobrazovat.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="781"/>
         <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Je k dispozici nová verze Sandboxie-Plus.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Nová verze:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;Je k dispozici nová verze Sandboxie-Plus.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Nová verze:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="505"/>
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
-        <translation>Váš certifikát podporovatele Sandboxie-Plus vypršel, nicméně pro aktuální sestavení, které používáte, zůstává aktivní; při aktualizaci na novější sestavení budou exkluzivní funkce podporovatelů zakázány.
+        <translation type="vanished">Váš certifikát podporovatele Sandboxie-Plus vypršel, nicméně pro aktuální sestavení, které používáte, zůstává aktivní; při aktualizaci na novější sestavení budou exkluzivní funkce podporovatelů zakázány.
 
 Chcete přesto aktualizovat?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="654"/>
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
-        <translation>Nebyly nalezeny žádné nové aktualizace, váš Sandboxie-Plus je aktuální.
+        <translation type="vanished">Nebyly nalezeny žádné nové aktualizace, váš Sandboxie-Plus je aktuální.
 
 Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním na GitHubu, aby byly nabízeny pouze otestované aktualizace.</translation>
     </message>
@@ -3607,256 +4634,256 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
 <context>
     <name>COptionsWindow</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="536"/>
-        <location filename="Windows/OptionsWindow.cpp" line="542"/>
-        <location filename="Windows/OptionsWindow.cpp" line="557"/>
-        <location filename="Windows/OptionsAccess.cpp" line="26"/>
+        <location filename="Windows/OptionsWindow.cpp" line="541"/>
+        <location filename="Windows/OptionsWindow.cpp" line="547"/>
+        <location filename="Windows/OptionsWindow.cpp" line="562"/>
+        <location filename="Windows/OptionsAccess.cpp" line="38"/>
         <source>Browse for File</source>
         <translation>Vybrat soubor</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="27"/>
+        <location filename="Windows/OptionsAccess.cpp" line="39"/>
         <source>Browse for Folder</source>
         <translation>Vybrat složku</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="330"/>
+        <location filename="Windows/OptionsAccess.cpp" line="342"/>
         <source>Closed</source>
         <translation>Uzavřeno</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="331"/>
+        <location filename="Windows/OptionsAccess.cpp" line="343"/>
         <source>Closed RT</source>
         <translation>Uzavřeno RT</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="333"/>
+        <location filename="Windows/OptionsAccess.cpp" line="345"/>
         <source>Read Only</source>
         <translation>Pouze pro čtení</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="326"/>
+        <location filename="Windows/OptionsAccess.cpp" line="338"/>
         <source>Normal</source>
         <translation>Normální</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="327"/>
+        <location filename="Windows/OptionsAccess.cpp" line="339"/>
         <source>Open</source>
         <translation>Otevřeno</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="328"/>
+        <location filename="Windows/OptionsAccess.cpp" line="340"/>
         <source>Open for All</source>
         <translation>Otevřeno pro všechny</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="329"/>
+        <location filename="Windows/OptionsAccess.cpp" line="341"/>
         <source>No Rename</source>
         <translation>Nepřejmenovávat</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="332"/>
+        <location filename="Windows/OptionsAccess.cpp" line="344"/>
         <source>Open RT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only (Write Only)</source>
         <translation>Pouze box (pouze zápis)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="335"/>
+        <location filename="Windows/OptionsAccess.cpp" line="347"/>
         <source>Ignore UIPI</source>
         <translation>Ignorovat UIPI</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="337"/>
-        <location filename="Windows/OptionsAccess.cpp" line="355"/>
-        <location filename="Windows/OptionsAccess.cpp" line="368"/>
+        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="367"/>
+        <location filename="Windows/OptionsAccess.cpp" line="380"/>
         <source>Unknown</source>
         <translation>Neznámé</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="344"/>
+        <location filename="Windows/OptionsAccess.cpp" line="356"/>
         <source>Regular Sandboxie behavior - allow read and also copy on write.</source>
         <translation>Běžné chování Sandboxie – povolit čtení a také kopírování při zápisu.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="345"/>
+        <location filename="Windows/OptionsAccess.cpp" line="357"/>
         <source>Allow write-access outside the sandbox.</source>
         <translation>Povolit přístup pro zápis mimo sandbox.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="346"/>
+        <location filename="Windows/OptionsAccess.cpp" line="358"/>
         <source>Allow write-access outside the sandbox, also for applications installed inside the sandbox.</source>
         <translation>Povolit přístup pro zápis mimo sandbox také pro aplikace nainstalované uvnitř sandboxu.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="347"/>
+        <location filename="Windows/OptionsAccess.cpp" line="359"/>
         <source>Don&apos;t rename window classes.</source>
         <translation>Nepřejmenovávat třídy oken.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="348"/>
+        <location filename="Windows/OptionsAccess.cpp" line="360"/>
         <source>Deny access to host location and prevent creation of sandboxed copies.</source>
         <translation>Odepřít přístup k umístění na hostiteli a zabránit vytváření sandboxovaných kopií.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="361"/>
         <source>Block access to WinRT class.</source>
         <translation>Blokovat přístup ke třídě WinRT.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="350"/>
+        <location filename="Windows/OptionsAccess.cpp" line="362"/>
         <source>Allow access to a WinRT class through an unsandboxed host process.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="351"/>
+        <location filename="Windows/OptionsAccess.cpp" line="363"/>
         <source>Allow read-only access only.</source>
         <translation>Povolit přístup pouze pro čtení.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="352"/>
+        <location filename="Windows/OptionsAccess.cpp" line="364"/>
         <source>Hide host files, folders or registry keys from sandboxed processes.</source>
         <translation>Skrýt soubory, složky nebo klíče registru hostitele před sandboxovanými procesy.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="353"/>
+        <location filename="Windows/OptionsAccess.cpp" line="365"/>
         <source>Ignore UIPI restrictions for processes.</source>
         <translation>Ignorovat omezení UIPI pro procesy.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="362"/>
+        <location filename="Windows/OptionsAccess.cpp" line="374"/>
         <source>File/Folder</source>
         <translation>Soubor/složka</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="363"/>
+        <location filename="Windows/OptionsAccess.cpp" line="375"/>
         <source>Registry</source>
         <translation>Registr</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="364"/>
+        <location filename="Windows/OptionsAccess.cpp" line="376"/>
         <source>IPC Path</source>
         <translation>Cesta IPC</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="365"/>
+        <location filename="Windows/OptionsAccess.cpp" line="377"/>
         <source>Wnd Class</source>
         <translation>Třída okna</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="366"/>
+        <location filename="Windows/OptionsAccess.cpp" line="378"/>
         <source>COM Object</source>
         <translation>Objekt COM</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>Select File</source>
         <translation>Vybrat soubor</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>All Files (*.*)</source>
         <translation>Všechny soubory (*.*)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="386"/>
-        <location filename="Windows/OptionsForce.cpp" line="311"/>
-        <location filename="Windows/OptionsForce.cpp" line="322"/>
+        <location filename="Windows/OptionsAccess.cpp" line="398"/>
+        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="346"/>
         <location filename="Windows/OptionsRecovery.cpp" line="130"/>
         <location filename="Windows/OptionsRecovery.cpp" line="144"/>
         <source>Select Directory</source>
         <translation>Vybrat adresář</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1479"/>
-        <location filename="Windows/OptionsAccess.cpp" line="427"/>
-        <location filename="Windows/OptionsAccess.cpp" line="662"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1081"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1156"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1236"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1339"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="683"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="790"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="912"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1118"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1869"/>
+        <location filename="Windows/OptionsAccess.cpp" line="439"/>
+        <location filename="Windows/OptionsAccess.cpp" line="674"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1117"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1192"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1238"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1344"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="690"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="797"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="919"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1125"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1407"/>
         <source>All Programs</source>
         <translation>Všechny programy</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1477"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1495"/>
-        <location filename="Windows/OptionsAccess.cpp" line="432"/>
-        <location filename="Windows/OptionsAccess.cpp" line="666"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1241"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1343"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1867"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1885"/>
+        <location filename="Windows/OptionsAccess.cpp" line="444"/>
+        <location filename="Windows/OptionsAccess.cpp" line="678"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1243"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1348"/>
         <location filename="Windows/OptionsNetwork.cpp" line="400"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="688"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="794"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="695"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="801"/>
         <source>Group: %1</source>
         <translation>Skupina: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="566"/>
+        <location filename="Windows/OptionsAccess.cpp" line="578"/>
         <source>COM objects must be specified by their GUID, like: {00000000-0000-0000-0000-000000000000}</source>
         <translation>Objekty COM musí být zadány pomocí svého GUID, například: {00000000-0000-0000-0000-000000000000}</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="573"/>
+        <location filename="Windows/OptionsAccess.cpp" line="585"/>
         <source>RT interfaces must be specified by their name.</source>
         <translation>Rozhraní RT musí být zadána svým názvem.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="587"/>
+        <location filename="Windows/OptionsAccess.cpp" line="599"/>
         <source>Opening all IPC access also opens COM access, do you still want to restrict COM to the sandbox?</source>
         <translation>Otevření veškerého přístupu IPC otevírá také přístup COM; chcete přesto omezit COM na sandbox?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="588"/>
+        <location filename="Windows/OptionsAccess.cpp" line="600"/>
         <source>Don&apos;t ask in future</source>
         <translation>Příště se již neptat</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="597"/>
+        <location filename="Windows/OptionsAccess.cpp" line="609"/>
         <source>&apos;OpenWinClass=program.exe,#&apos; is not supported, use &apos;NoRenameWinClass=program.exe,*&apos; instead</source>
         <translation>„OpenWinClass=program.exe,#“ není podporováno, použijte místo toho „NoRenameWinClass=program.exe,*“</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="641"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1132"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1309"/>
+        <location filename="Windows/OptionsAccess.cpp" line="653"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1168"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1311"/>
         <location filename="Windows/OptionsGrouping.cpp" line="236"/>
         <location filename="Windows/OptionsGrouping.cpp" line="260"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="763"/>
-        <location filename="Windows/OptionsStop.cpp" line="102"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="770"/>
+        <location filename="Windows/OptionsStop.cpp" line="106"/>
         <source>Template values can not be edited.</source>
         <translation>Hodnoty šablony nelze upravovat.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="708"/>
+        <location filename="Windows/OptionsAccess.cpp" line="723"/>
         <source>Template values can not be removed.</source>
         <translation>Hodnoty šablony nelze odebírat.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="96"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
         <source>Enable the use of win32 hooks for selected processes. Note: You need to enable win32k syscall hook support globally first.</source>
         <translation>Povolit použití háčků win32 pro vybrané procesy. Poznámka: Nejprve musíte globálně povolit podporu háčků systémových volání win32k.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="97"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
         <source>Enable crash dump creation in the sandbox folder</source>
         <translation>Povolit vytváření výpisů paměti při pádu ve složce sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="98"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
         <source>Always use ElevateCreateProcess fix, as sometimes applied by the Program Compatibility Assistant.</source>
         <translation>Vždy používat opravu ElevateCreateProcess, jakou někdy používá Pomocník pro kompatibilitu programů.</translation>
     </message>
@@ -3870,233 +4897,233 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
         <translation></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="100"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="112"/>
         <source>Enable special inconsistent PreferExternalManifest behaviour, as needed for some Edge fixes</source>
         <oldsource>Enable special inconsistent PreferExternalManifest behavioure, as neede for some edge fixes</oldsource>
         <translation>Povolit zvláštní nekonzistentní chování PreferExternalManifest, jak je potřeba pro některé opravy Edge</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="101"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="113"/>
         <source>Set RpcMgmtSetComTimeout usage for specific processes</source>
         <translation>Nastavit použití RpcMgmtSetComTimeout pro konkrétní procesy</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="114"/>
         <source>Makes a write open call to a file that won&apos;t be copied fail instead of turning it read-only.</source>
         <translation>Způsobí, že volání otevření pro zápis u souboru, který nebude zkopírován, selže, místo aby se změnilo na pouze pro čtení.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="105"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="117"/>
         <source>Override &apos;Drop rights from Administrators and Power Users groups&apos; for specified processes. A process can only keep admin rights if the process starting it has them too, hence when a program is set to &apos;n&apos;, start.exe is set to &apos;n&apos; as well, as it starts programs launched from SandMan or the context menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="106"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="118"/>
         <source>Make specified processes think they have admin permissions.</source>
         <oldsource>Make specified processes think thay have admin permissions.</oldsource>
         <translation>Přimět zadané procesy, aby si myslely, že mají oprávnění správce.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="107"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="119"/>
         <source>Force specified processes to wait for a debugger to attach.</source>
         <translation>Vnutit zadaným procesům čekání na připojení debuggeru.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="121"/>
         <source>Sandbox file system root</source>
         <translation>Kořen souborového systému sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="122"/>
         <source>Sandbox registry root</source>
         <translation>Kořen registru sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="111"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="123"/>
         <source>Sandbox ipc root</source>
         <translation>Kořen IPC sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="197"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="218"/>
         <source>Name|Type|Value</source>
         <translation>Název|Typ|Hodnota</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="877"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="888"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="911"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="922"/>
         <source>bytes (unlimited)</source>
         <translation>bajty (neomezeno)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="880"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="891"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="914"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="925"/>
         <source>bytes (%1)</source>
         <translation>bajty (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="897"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="906"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="931"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="940"/>
         <source>unlimited</source>
         <translation>neomezeno</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="909"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="943"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1138"/>
         <source>Add special option:</source>
         <translation>Přidat zvláštní možnost:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1251"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1255"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1288"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1293"/>
         <source>On Start</source>
         <translation>Při spuštění</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1252"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1260"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1264"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1268"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1272"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1289"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1299"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1304"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1309"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1314"/>
         <source>Run Command</source>
         <translation>Spustit příkaz</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1256"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1294"/>
         <source>Start Service</source>
         <translation>Spustit službu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1259"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1298"/>
         <source>On Init</source>
         <translation>Při inicializaci</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1263"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1303"/>
         <source>On File Recovery</source>
         <translation>Při obnovení souboru</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1267"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1308"/>
         <source>On Delete Content</source>
         <translation>Při mazání obsahu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1271"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1313"/>
         <source>On Terminate</source>
         <translation>Při ukončení</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1285"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1305"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1315"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1325"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1335"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1327"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1347"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1357"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1367"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1377"/>
         <source>Please enter the command line to be executed</source>
         <translation>Zadejte prosím příkazový řádek, který se má spustit</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1411"/>
         <source>Please enter a program file name to allow access to this sandbox</source>
         <translation>Zadejte prosím název souboru programu, kterému se má povolit přístup do tohoto sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1380"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1422"/>
         <source>Please enter a program file name to deny access to this sandbox</source>
         <translation>Zadejte prosím název souboru programu, kterému se má odepřít přístup do tohoto sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <source>Deny</source>
         <translation>Odepřít</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1573"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1615"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1628"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1673"/>
         <source>Global</source>
         <translation>Globální</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1629"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1674"/>
         <source>Template</source>
         <translation>Šablona</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1685"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1730"/>
         <source>Failed to retrieve firmware table information.</source>
         <translation>Nepodařilo se načíst informace o tabulce firmwaru.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1693"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1738"/>
         <source>Firmware table saved successfully to host registry: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;you can copy it to the sandboxed registry to have a different value for each box.</source>
         <translation>Tabulka firmwaru byla úspěšně uložena do registru hostitele: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;můžete ji zkopírovat do sandboxovaného registru a mít tak pro každý box jinou hodnotu.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="133"/>
-        <location filename="Windows/OptionsForce.cpp" line="153"/>
+        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="176"/>
         <source>Process</source>
         <translation>Proces</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="134"/>
-        <location filename="Windows/OptionsForce.cpp" line="154"/>
+        <location filename="Windows/OptionsForce.cpp" line="156"/>
+        <location filename="Windows/OptionsForce.cpp" line="177"/>
         <source>Folder</source>
         <translation>Složka</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="135"/>
+        <location filename="Windows/OptionsForce.cpp" line="157"/>
         <source>Children</source>
         <translation>Podřízené procesy</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="178"/>
         <source>Document</source>
         <translation>Dokument</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Select Executable File</source>
         <translation>Vybrat spustitelný soubor</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Executable Files (*.exe)</source>
         <translation>Spustitelné soubory (*.exe)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="331"/>
+        <location filename="Windows/OptionsForce.cpp" line="355"/>
         <source>Select Document Directory</source>
         <translation>Vybrat adresář dokumentů</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="359"/>
         <source>Please enter Document File Extension.</source>
         <translation>Zadejte prosím příponu souboru dokumentu.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="345"/>
+        <location filename="Windows/OptionsForce.cpp" line="369"/>
         <source>For security reasons it is not permitted to create entirely wildcard BreakoutDocument presets.</source>
         <oldsource>For security reasons it it not permitted to create entirely wildcard BreakoutDocument presets.</oldsource>
         <translation>Z bezpečnostních důvodů není povoleno vytvářet předvolby BreakoutDocument se samotným zástupným znakem.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="355"/>
+        <location filename="Windows/OptionsForce.cpp" line="379"/>
         <source>For security reasons the specified extension %1 should not be broken out.</source>
         <translation>Z bezpečnostních důvodů by zadaná přípona %1 neměla být vyváděna ven ze sandboxu.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="412"/>
+        <location filename="Windows/OptionsForce.cpp" line="436"/>
         <source>Forcing the specified entry will most likely break Windows, are you sure you want to proceed?</source>
         <oldsource>Forcing the specified folder will most likely break Windows, are you sure you want to proceed?</oldsource>
         <translation>Vynucení zadané položky s největší pravděpodobností naruší chod Windows; opravdu chcete pokračovat?</translation>
@@ -4586,121 +5613,121 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1207"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1314"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
         <source>Always copy</source>
         <translation>Vždy kopírovat</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1208"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1315"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
         <source>Don&apos;t copy</source>
         <translation>Nekopírovat</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1209"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1318"/>
         <source>Copy empty</source>
         <translation>Kopírovat prázdné</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1210"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1319"/>
         <source>Copy newer</source>
         <translation>Kopírovat novější</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1456"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1461"/>
         <source>Select the font, native style, writing system and point size.</source>
         <translation>Vyberte písmo, nativní styl, systém písma a velikost v bodech.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1457"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1462"/>
         <source>Default: Segoe UI Bold; legacy sizing</source>
         <translation>Výchozí: Segoe UI tučné; starší velikost</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1544"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1549"/>
         <source>kilobytes (%1)</source>
         <translation>kilobajty (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1661"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1666"/>
         <source>Select color</source>
         <translation>Vybrat barvu</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Select Program</source>
         <translation>Vybrat program</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1987"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1992"/>
         <source>The image file does not exist</source>
         <translation>Soubor obrazu neexistuje</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1988"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1993"/>
         <source>The password is wrong</source>
         <translation>Heslo je nesprávné</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1989"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1994"/>
         <source>Unexpected error: %1</source>
         <translation>Neočekávaná chyba: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2021"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2026"/>
         <source>Image Password Changed</source>
         <translation>Heslo obrazu změněno</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2023"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2028"/>
         <source>Failed to Change Password</source>
         <translation>Změna hesla se nezdařila</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2033"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2038"/>
         <source>Backup Image Header for %1</source>
         <translation>Zálohovat hlavičku obrazu pro %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2041"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2046"/>
         <source>Image Header Backuped</source>
         <translation>Hlavička obrazu zálohována</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2048"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2053"/>
         <source>Restore Image Header for %1</source>
         <translation>Obnovit hlavičku obrazu pro %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2056"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2061"/>
         <source>Image Header Restored</source>
         <translation>Hlavička obrazu obnovena</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2123"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2128"/>
         <source>Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine&apos;s menu builder runs in every box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1295"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1337"/>
         <source>Please enter a service identifier</source>
         <translation>Zadejte prosím identifikátor služby</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Spustitelné soubory (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1759"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1802"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1764"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1807"/>
         <source>Please enter a menu title</source>
         <translation>Zadejte prosím název nabídky</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1798"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1803"/>
         <source>Please enter a command</source>
         <translation>Zadejte prosím příkaz</translation>
     </message>
@@ -4716,14 +5743,14 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="120"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1501"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1506"/>
         <source>Border label font</source>
         <translation>Písmo popisku okraje</translation>
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="125"/>
         <location filename="Windows/OptionsNetwork.cpp" line="66"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="825"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="832"/>
         <source>Any</source>
         <translation>Libovolný</translation>
     </message>
@@ -4804,19 +5831,19 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="67"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="826"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="833"/>
         <source>TCP</source>
         <translation>TCP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="68"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="827"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="834"/>
         <source>UDP</source>
         <translation>UDP</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="69"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="828"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="835"/>
         <source>ICMP</source>
         <translation>ICMP</translation>
     </message>
@@ -4846,50 +5873,50 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
         <translation>Blokovat odepřením přístupu k síťovým zařízením</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="697"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="704"/>
         <source>This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>Please enter a domain to be filtered</source>
         <translation>Zadejte prosím doménu, která má být filtrována</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>The host name to block or to answer differently (* for any run of characters):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1037"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1044"/>
         <source>Yes</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1038"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1045"/>
         <source>No</source>
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1062"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1069"/>
         <source>Please enter IP and Port.</source>
         <translation>Zadejte prosím IP adresu a port.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1264"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1271"/>
         <source>Entry %1 : IP or Port cannot be empty</source>
         <oldsource> entry: IP or Port cannot be empty</oldsource>
         <translation>Položka %1 : IP nebo port nesmí být prázdné</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1298"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1305"/>
         <source>A box has one proxy. Entry %1 is kept, switched off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <location filename="Windows/OptionsNetwork.cpp" line="378"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="811"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="818"/>
         <source>Allow</source>
         <translation>Povolit</translation>
     </message>
@@ -4904,12 +5931,12 @@ Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním n
         <translation>Blokovat (NDev)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="488"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="495"/>
         <source>A non empty program name is required.</source>
         <translation>Je vyžadován neprázdný název programu.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="812"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="819"/>
         <source>Block</source>
         <translation>Blokovat</translation>
     </message>
@@ -5066,94 +6093,104 @@ Vybrané umístění tento soubor neobsahuje.
 Vyberte prosím složku, která tento soubor obsahuje.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="191"/>
+        <location filename="Windows/OptionsWindow.cpp" line="194"/>
         <source>Sandboxie Plus - &apos;%1&apos; Options</source>
         <translation>Sandboxie Plus – Možnosti „%1“</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="298"/>
+        <location filename="Windows/OptionsWindow.cpp" line="302"/>
         <source>File Options</source>
         <translation>Možnosti souborů</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="320"/>
+        <location filename="Windows/OptionsWindow.cpp" line="324"/>
         <source>Grouping</source>
         <translation>Seskupování</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="616"/>
+        <location filename="Windows/OptionsWindow.cpp" line="621"/>
         <source>Add %1 Template</source>
         <translation>Přidat šablonu %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="747"/>
+        <location filename="Windows/OptionsWindow.cpp" line="758"/>
         <source>Search for options</source>
         <translation>Hledat možnosti</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1072"/>
+        <location filename="Windows/OptionsWindow.cpp" line="896"/>
+        <source>Open Documentation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1448"/>
         <source>Box: %1</source>
         <translation>Box: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1073"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
         <source>Template: %1</source>
         <translation>Šablona: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1074"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1450"/>
         <source>Global: %1</source>
         <translation>Globální: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1075"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
         <source>Default: %1</source>
         <translation>Výchozí: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1333"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1709"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>Tento sandbox byl odstraněn, proto konfiguraci nelze uložit.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1398"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1787"/>
         <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
 
 End the programs of the box now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1399"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1788"/>
         <source>End Them Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1789"/>
         <source>Later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1439"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1829"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>Některé změny ještě nebyly uloženy; opravdu chcete toto okno možností zavřít?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1488"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1878"/>
         <source>Enter program:</source>
         <translation>Zadejte program:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1942"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2257"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="2358"/>
         <source>Autocomplete Consent Required</source>
         <translation>Vyžadován souhlas s automatickým doplňováním</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1944"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2360"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Funkce automatického doplňování vyžaduje k pokračování váš souhlas.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1946"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2362"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -5166,70 +6203,70 @@ Zvolte režim automatického doplňování:
 %1 Při psaní: Návrhy automatického doplňování během psaní.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1954"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2370"/>
         <source>Manual</source>
         <translation>Ručně</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1955"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2371"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Spouští návrhy automatického doplňování pomocí %1.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1957"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2373"/>
         <source>While Typing</source>
         <translation>Při psaní</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1958"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2374"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Spouští návrhy automatického doplňování během psaní.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1961"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2377"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Ponechává návrhy automatického doplňování zakázané.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1960"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2376"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="26"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="27"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Leader</source>
         <translation>Hlavní (Leader)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="27"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="28"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Lingering</source>
         <translation>Setrvávající (Lingering)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="66"/>
+        <location filename="Windows/OptionsStop.cpp" line="70"/>
         <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
         <translation>Vlastní položka %1 již pro %2 existuje. Před změnou tohoto typu zkontrolujte existující položku.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="87"/>
+        <location filename="Windows/OptionsStop.cpp" line="91"/>
         <source>Leader Program</source>
         <translation>Hlavní program (Leader)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="88"/>
+        <location filename="Windows/OptionsStop.cpp" line="92"/>
         <source>Lingering Program</source>
         <translation>Setrvávající program (Lingering)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="246"/>
-        <location filename="Windows/OptionsStop.cpp" line="309"/>
+        <location filename="Windows/OptionsStop.cpp" line="250"/>
+        <location filename="Windows/OptionsStop.cpp" line="313"/>
         <source>Could not read %1 from %2 (error 0x%3).</source>
         <translation>Nepodařilo se přečíst %1 z %2 (chyba 0x%3).</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="341"/>
+        <location filename="Windows/OptionsStop.cpp" line="345"/>
         <source>The following programs are enabled as both Leader and Lingering:
 
 %1
@@ -5242,12 +6279,12 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 Žádná role nepřepisuje druhou. Úklid setrvávajících programů může ukončit běžící hlavní program.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="345"/>
+        <location filename="Windows/OptionsStop.cpp" line="349"/>
         <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
         <translation>Tato kontrola zahrnuje vybrané šablony a globální pravidla, a to i když jsou položky šablon skryté.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="350"/>
+        <location filename="Windows/OptionsStop.cpp" line="354"/>
         <source>Unable to check all Stop Behaviour rules:
 
 %1</source>
@@ -5256,22 +6293,22 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="353"/>
+        <location filename="Windows/OptionsStop.cpp" line="357"/>
         <source>This check covers this template only, not other rules in sandboxes that use it.</source>
         <translation>Tato kontrola pokrývá pouze tuto šablonu, nikoli ostatní pravidla v sandboxech, které ji používají.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="355"/>
+        <location filename="Windows/OptionsStop.cpp" line="359"/>
         <source>Stop Behaviour</source>
         <translation>Chování při zastavení</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="357"/>
+        <location filename="Windows/OptionsStop.cpp" line="361"/>
         <source>Review entries</source>
         <translation>Zkontrolovat položky</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="358"/>
+        <location filename="Windows/OptionsStop.cpp" line="362"/>
         <source>Save anyway</source>
         <translation>Přesto uložit</translation>
     </message>
@@ -5767,70 +6804,67 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPathEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="31"/>
         <source>Any File (*.*)</source>
-        <translation>Jakýkoli soubor (*.*)</translation>
+        <translation type="vanished">Jakýkoli soubor (*.*)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="37"/>
         <source>Select Directory</source>
-        <translation>Vybrat adresář</translation>
+        <translation type="vanished">Vybrat adresář</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="38"/>
         <source>Browse</source>
-        <translation>Procházet</translation>
+        <translation type="vanished">Procházet</translation>
     </message>
 </context>
 <context>
     <name>CPopUpDiagPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="461"/>
+        <location filename="Windows/PopUpWindow.h" line="455"/>
         <source>Submit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="463"/>
+        <location filename="Windows/PopUpWindow.h" line="457"/>
         <source>Review and Submit an issue report with diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="466"/>
+        <location filename="Windows/PopUpWindow.h" line="460"/>
         <source>Submit an issue report without review.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="470"/>
+        <location filename="Windows/PopUpWindow.h" line="464"/>
         <source>Submit an issue report with diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="473"/>
+        <location filename="Windows/PopUpWindow.h" line="467"/>
         <source>Review and Submit an issue report using the wizard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="480"/>
+        <location filename="Windows/PopUpWindow.h" line="474"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="481"/>
+        <location filename="Windows/PopUpWindow.h" line="475"/>
         <source>Discard the collected diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="486"/>
+        <location filename="Windows/PopUpWindow.h" line="480"/>
         <source>Dismiss</source>
         <translation type="unfinished">Zavřít</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="487"/>
+        <location filename="Windows/PopUpWindow.h" line="481"/>
         <source>Dismiss this notification, you will be prompted again later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="490"/>
+        <location filename="Windows/PopUpWindow.h" line="484"/>
         <source>Disable collection of diagnostic data (not recomended)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5838,42 +6872,46 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpMessage</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="53"/>
+        <location filename="Windows/PopUpWindow.h" line="49"/>
         <source>?</source>
         <translation>?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="54"/>
         <source>Visit %1 for a detailed explanation.</source>
-        <translation>Podrobné vysvětlení najdete na %1.</translation>
+        <translation type="vanished">Podrobné vysvětlení najdete na %1.</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="65"/>
+        <location filename="Windows/PopUpWindow.h" line="50"/>
+        <source>Open Documentation (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="60"/>
         <source>Troubleshooting</source>
         <translation>Řešení problémů</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="66"/>
+        <location filename="Windows/PopUpWindow.h" line="61"/>
         <source>Start troubleshooting wizard</source>
         <translation>Spustit průvodce řešením problémů</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="71"/>
+        <location filename="Windows/PopUpWindow.h" line="66"/>
         <source>Dismiss</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="72"/>
+        <location filename="Windows/PopUpWindow.h" line="67"/>
         <source>Remove this message from the list</source>
         <translation>Odstranit tuto zprávu ze seznamu</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="75"/>
+        <location filename="Windows/PopUpWindow.h" line="70"/>
         <source>Hide all such messages</source>
         <translation>Skrýt všechny takové zprávy</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="89"/>
+        <location filename="Windows/PopUpWindow.h" line="88"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
@@ -5881,12 +6919,12 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpProgress</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="387"/>
+        <location filename="Windows/PopUpWindow.h" line="381"/>
         <source>Dismiss</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="388"/>
+        <location filename="Windows/PopUpWindow.h" line="382"/>
         <source>Remove this progress indicator from the list</source>
         <translation>Odstranit tento ukazatel průběhu ze seznamu</translation>
     </message>
@@ -5894,42 +6932,42 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="129"/>
+        <location filename="Windows/PopUpWindow.h" line="123"/>
         <source>Remember for this process</source>
         <translation>Zapamatovat pro tento proces</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="139"/>
+        <location filename="Windows/PopUpWindow.h" line="133"/>
         <source>Yes</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="144"/>
+        <location filename="Windows/PopUpWindow.h" line="138"/>
         <source>No</source>
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="149"/>
+        <location filename="Windows/PopUpWindow.h" line="143"/>
         <source>Terminate</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="170"/>
+        <location filename="Windows/PopUpWindow.h" line="164"/>
         <source>Yes and add to allowed programs</source>
         <translation>Ano a přidat mezi povolené programy</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="205"/>
+        <location filename="Windows/PopUpWindow.h" line="199"/>
         <source>Requesting process terminated</source>
         <translation>Požadující proces ukončen</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="210"/>
+        <location filename="Windows/PopUpWindow.h" line="204"/>
         <source>Request will time out in %1 sec</source>
         <translation>Požadavek vyprší za %1 s</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="212"/>
+        <location filename="Windows/PopUpWindow.h" line="206"/>
         <source>Request timed out</source>
         <translation>Časový limit požadavku vypršel</translation>
     </message>
@@ -5937,67 +6975,67 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpRecovery</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="266"/>
+        <location filename="Windows/PopUpWindow.h" line="260"/>
         <source>Recover to:</source>
         <translation>Obnovit do:</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="271"/>
+        <location filename="Windows/PopUpWindow.h" line="265"/>
         <source>Browse</source>
         <translation>Procházet</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="272"/>
+        <location filename="Windows/PopUpWindow.h" line="266"/>
         <source>Clear folder list</source>
         <translation>Vymazat seznam složek</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="280"/>
+        <location filename="Windows/PopUpWindow.h" line="274"/>
         <source>Recover</source>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="281"/>
+        <location filename="Windows/PopUpWindow.h" line="275"/>
         <source>Recover the file to original location</source>
         <translation>Obnovit soubor do původního umístění</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="284"/>
+        <location filename="Windows/PopUpWindow.h" line="278"/>
         <source>Recover &amp;&amp; Explore</source>
         <translation>Obnovit a prozkoumat</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="285"/>
+        <location filename="Windows/PopUpWindow.h" line="279"/>
         <source>Recover &amp;&amp; Open/Run</source>
         <translation>Obnovit a otevřít/spustit</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="287"/>
+        <location filename="Windows/PopUpWindow.h" line="281"/>
         <source>Open file recovery for this box</source>
         <translation>Otevřít obnovení souborů pro tento box</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="295"/>
+        <location filename="Windows/PopUpWindow.h" line="289"/>
         <source>Dismiss</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="296"/>
+        <location filename="Windows/PopUpWindow.h" line="290"/>
         <source>Don&apos;t recover this file right now</source>
         <translation>Tento soubor nyní neobnovovat</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="299"/>
+        <location filename="Windows/PopUpWindow.h" line="293"/>
         <source>Dismiss all from this box</source>
         <translation>Zavřít vše z tohoto boxu</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="300"/>
+        <location filename="Windows/PopUpWindow.h" line="294"/>
         <source>Disable quick recovery until the box restarts</source>
         <translation>Zakázat rychlé obnovení až do restartování boxu</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="324"/>
+        <location filename="Windows/PopUpWindow.h" line="318"/>
         <source>Select Directory</source>
         <translation>Vybrat adresář</translation>
     </message>
@@ -6010,62 +7048,62 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <translation>Oznámení Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="340"/>
+        <location filename="Windows/PopUpWindow.cpp" line="348"/>
         <source>Do you want to allow the print spooler to write outside the sandbox for %1 (%2)?</source>
         <translation>Chcete povolit tiskovému frontovému systému (print spooler) zápis mimo sandbox pro %1 (%2)?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="523"/>
+        <location filename="Windows/PopUpWindow.cpp" line="531"/>
         <source>Do you want to allow %4 (%5) to copy a %1 large file into sandbox: %2?
 File name: %3</source>
         <translation>Chcete povolit %4 (%5) zkopírovat %1 velký soubor do sandboxu: %2?
 Název souboru: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="529"/>
+        <location filename="Windows/PopUpWindow.cpp" line="537"/>
         <source>Do you want to allow %1 (%2) access to the internet?
 Full path: %3</source>
         <translation>Chcete povolit %1 (%2) přístup k internetu?
 Úplná cesta: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="596"/>
+        <location filename="Windows/PopUpWindow.cpp" line="604"/>
         <source>%1 is eligible for quick recovery from %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="598"/>
-        <location filename="Windows/PopUpWindow.cpp" line="600"/>
+        <location filename="Windows/PopUpWindow.cpp" line="606"/>
+        <location filename="Windows/PopUpWindow.cpp" line="608"/>
         <source>%1 is eligible for quick recovery from %2.
 The file was written by: %3</source>
         <translation>%1 je způsobilý k rychlému obnovení z %2.
 Soubor zapsal: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>an UNKNOWN process.</source>
         <translation>NEZNÁMÝ proces.</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="693"/>
-        <location filename="Windows/PopUpWindow.cpp" line="695"/>
+        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="703"/>
         <source>UNKNOWN</source>
         <translation>NEZNÁMÉ</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="709"/>
         <source>Migrating a large file %1 into the sandbox %2, %3 left.
 Full path: %4</source>
         <translation>Přesouvám velký soubor %1 do sandboxu %2, zbývá %3.
 Úplná cesta: %4</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="749"/>
+        <location filename="Windows/PopUpWindow.cpp" line="757"/>
         <source>%1 recorded %2 relevant diagnostic events.
 This data can help improving sandboxie and aid in its developement.</source>
         <translation type="unfinished"></translation>
@@ -6074,9 +7112,8 @@ This data can help improving sandboxie and aid in its developement.</source>
 <context>
     <name>CProgressDialog</name>
     <message>
-        <location filename="../MiscHelpers/Common/ProgressDialog.h" line="136"/>
         <source>Close (%1)</source>
-        <translation>Zavřít (%1)</translation>
+        <translation type="vanished">Zavřít (%1)</translation>
     </message>
 </context>
 <context>
@@ -6106,94 +7143,109 @@ This data can help improving sandboxie and aid in its developement.</source>
 <context>
     <name>CRecoveryWindow</name>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="495"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="499"/>
+        <source>File Recovery</source>
+        <translation type="unfinished">Obnovení souborů</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="501"/>
+        <source>Immediate Recovery</source>
+        <translation type="unfinished">Okamžité obnovení</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="502"/>
+        <source>Quick Recovery</source>
+        <translation type="unfinished">Rychlé obnovení</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="508"/>
         <source>%1 - File Recovery</source>
         <translation>%1 – Obnovení souborů</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="528"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="541"/>
         <source>File Name</source>
         <translation>Název souboru</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="529"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="542"/>
         <source>File Size</source>
         <translation>Velikost souboru</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="530"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="543"/>
         <source>Full Path</source>
         <translation>Úplná cesta</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="576"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="589"/>
         <source>Remember target selection</source>
         <translation>Zapamatovat výběr cíle</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="582"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="595"/>
         <source>Delete everything, including all snapshots</source>
         <translation>Smazat vše včetně všech snímků</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="627"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="640"/>
         <source>Original location</source>
         <translation>Původní umístění</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="628"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="641"/>
         <source>Browse for location</source>
         <translation>Procházet a vybrat umístění</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="629"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="642"/>
         <source>Clear folder list</source>
         <translation>Vymazat seznam složek</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="669"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="698"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="1361"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="682"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="711"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1374"/>
         <source>Select Directory</source>
         <translation>Vybrat adresář</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="743"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="756"/>
         <source>No Files selected!</source>
         <translation>Nejsou vybrány žádné soubory!</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="747"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="760"/>
         <source>Do you really want to delete %1 selected files?</source>
         <translation>Opravdu chcete smazat %1 vybraných souborů?</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="804"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="817"/>
         <source>Close until all programs stop in this box</source>
         <translation>Zavřít, dokud se v tomto boxu nezastaví všechny programy</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="805"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="818"/>
         <source>Close and Disable Immediate Recovery for this box</source>
         <translation>Zavřít a zakázat okamžité obnovení pro tento box</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="861"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="874"/>
         <source>There are %1 new files available to recover.</source>
         <translation>K obnovení je k dispozici %1 nových souborů.</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1035"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1048"/>
         <source>%1 file(s) hidden by AutoRecoverIgnore</source>
         <translation>%1 souborů skryto volbou AutoRecoverIgnore</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1391"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1404"/>
         <source>Recovering File(s)...</source>
         <translation>Obnovuji soubory...</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1397"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1410"/>
         <source>There are %1 files and %2 folders in the sandbox, occupying %3 of disk space.</source>
         <translation>V sandboxu je %1 souborů a %2 složek a zabírá %3 místa na disku.</translation>
     </message>
@@ -6266,7 +7318,7 @@ Změny již uložené pomocí OK zůstanou zachovány.</translation>
 <context>
     <name>CRunPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="628"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="636"/>
         <source>Troubleshooting ...</source>
         <translation>Probíhá řešení problémů...</translation>
     </message>
@@ -6276,18 +7328,23 @@ Změny již uložené pomocí OK zůstanou zachovány.</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="651"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="668"/>
+        <source>SBIE%1 Documentation (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/BoxAssistant.cpp" line="687"/>
         <source>This troubleshooting procedure could not be initialized. You can click on next to submit an issue report.</source>
         <translation>Tento postup řešení problémů se nepodařilo inicializovat. Kliknutím na Další můžete odeslat hlášení o problému.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="764"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="814"/>
         <source>Something failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</source>
         <oldsource>Somethign failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</oldsource>
         <translation>Něco uvnitř selhalo a tento postup řešení problémů nemůže pokračovat. Kliknutím na Další můžete odeslat hlášení o problému.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="765"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="815"/>
         <source>
 
 Error: </source>
@@ -6299,122 +7356,122 @@ Chyba: </translation>
 <context>
     <name>CSBUpdate</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="739"/>
+        <location filename="Wizards/SetupWizard.cpp" line="796"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; updater</source>
         <translation>Konfigurovat aktualizátor &lt;b&gt;Sandboxie-Plus&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="740"/>
+        <location filename="Wizards/SetupWizard.cpp" line="797"/>
         <source>Like with any other security product, it&apos;s important to keep your Sandboxie-Plus up to date.</source>
         <oldsource>Like with any other security product it&apos;s important to keep your Sandboxie-Plus up to date.</oldsource>
         <translation>Stejně jako u každého jiného bezpečnostního produktu je důležité udržovat Sandboxie-Plus aktuální.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="748"/>
+        <location filename="Wizards/SetupWizard.cpp" line="805"/>
         <source>Regularly check for all updates to Sandboxie-Plus and optional components</source>
         <oldsource>Regularly Check for all updates to Sandboxie-Plus and optional components</oldsource>
         <translation>Pravidelně kontrolovat všechny aktualizace Sandboxie-Plus a volitelných součástí</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="749"/>
+        <location filename="Wizards/SetupWizard.cpp" line="807"/>
         <source>Let Sandboxie regularly check for latest updates.</source>
         <oldsource>Let sandboxie regularly check for latest updates.</oldsource>
         <translation>Nechat Sandboxie pravidelně kontrolovat nejnovější aktualizace.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="759"/>
+        <location filename="Wizards/SetupWizard.cpp" line="817"/>
         <source>Check for new Sandboxie-Plus versions:</source>
         <translation>Kontrolovat nové verze Sandboxie-Plus:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="760"/>
+        <location filename="Wizards/SetupWizard.cpp" line="819"/>
         <source>Check for new Sandboxie-Plus builds.</source>
         <translation>Kontrolovat nová sestavení Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="766"/>
+        <location filename="Wizards/SetupWizard.cpp" line="825"/>
         <source>Select in which update channel to look for new Sandboxie-Plus builds:</source>
         <oldsource>Sellect in which update channel to look for new Sandboxie-Plus builds:</oldsource>
         <translation>Vyberte, v jakém aktualizačním kanálu hledat nová sestavení Sandboxie-Plus:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="775"/>
+        <location filename="Wizards/SetupWizard.cpp" line="834"/>
         <source>In the Stable Channel</source>
         <translation>Ve stabilním kanálu (Stable)</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="776"/>
+        <location filename="Wizards/SetupWizard.cpp" line="836"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
         <translation>Stabilní kanál obsahuje nejnovější stabilní vydání na GitHubu.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="780"/>
+        <location filename="Wizards/SetupWizard.cpp" line="840"/>
         <source>In the Preview Channel - with newest experimental changes</source>
         <translation>V kanálu náhledu (Preview) – s nejnovějšími experimentálními změnami</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="781"/>
+        <location filename="Wizards/SetupWizard.cpp" line="842"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
         <translation>Kanál náhledu obsahuje nejnovější předběžná vydání na GitHubu.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="785"/>
+        <location filename="Wizards/SetupWizard.cpp" line="846"/>
         <source>In the Insider Channel - exclusive features</source>
         <translation>V kanálu Insider – exkluzivní funkce</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="786"/>
+        <location filename="Wizards/SetupWizard.cpp" line="848"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <translation>Kanál Insider nabízí včasný přístup k novým funkcím a opravám chyb, které budou nakonec vydány veřejně, a také všechna relevantní vylepšení ze stabilního kanálu.
 Na rozdíl od kanálu náhledu neobsahuje neotestované, potenciálně rozbíjející nebo experimentální změny, které nemusí být připraveny pro širší použití.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="791"/>
+        <location filename="Wizards/SetupWizard.cpp" line="853"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
         <translation>Více o &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;kanálu Insider&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="800"/>
+        <location filename="Wizards/SetupWizard.cpp" line="862"/>
         <source>Keep Compatibility Templates up to date and apply hotfixes</source>
         <oldsource>Keep Compatybility Templates up to date and apply hotfixes</oldsource>
         <translation>Udržovat šablony kompatibility aktuální a používat opravy hotfix</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="801"/>
+        <location filename="Wizards/SetupWizard.cpp" line="864"/>
         <source>Check for latest compatibility templates and hotfixes.</source>
         <oldsource>Check for latest compatybility tempaltes and hotfixes.</oldsource>
         <translation>Kontrolovat nejnovější šablony kompatibility a opravy hotfix.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="805"/>
+        <location filename="Wizards/SetupWizard.cpp" line="868"/>
         <source>Get the latest Scripts for the Troubleshooting Wizard</source>
         <translation>Získat nejnovější skripty pro Průvodce řešením problémů</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="806"/>
+        <location filename="Wizards/SetupWizard.cpp" line="870"/>
         <source>Check for latest troubleshooting scripts for the troubleshooting wizard.</source>
         <oldsource>Check for latest troubleshooting scripts for the troubleshooting wizars.</oldsource>
         <translation>Kontrolovat nejnovější skripty řešení problémů pro průvodce řešením problémů.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="810"/>
+        <location filename="Wizards/SetupWizard.cpp" line="874"/>
         <source>Keep the list of optional Add-on components up to date</source>
         <translation>Udržovat seznam volitelných doplňkových součástí aktuální</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="811"/>
+        <location filename="Wizards/SetupWizard.cpp" line="876"/>
         <source>Check for latest available add-ons.</source>
         <oldsource>Check for latest avaialble addons.</oldsource>
         <translation>Kontrolovat nejnovější dostupné doplňky.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="820"/>
+        <location filename="Wizards/SetupWizard.cpp" line="885"/>
         <source>Sandboxie-Plus applies strict application restrictions, which can lead to compatibility issues. Stay updated with Sandboxie-Plus, including compatibility templates and troubleshooting, to ensure smooth operation amid Windows updates and application changes.</source>
         <translation>Sandboxie-Plus uplatňuje přísná omezení aplikací, což může vést k problémům s kompatibilitou. Udržujte Sandboxie-Plus včetně šablon kompatibility a řešení problémů aktuální, abyste zajistili hladký chod uprostřed aktualizací Windows a změn aplikací.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="826"/>
+        <location filename="Wizards/SetupWizard.cpp" line="891"/>
         <source>Access to the latest compatibility templates and the online troubleshooting database requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>Přístup k nejnovějším šablonám kompatibility a online databázi řešení problémů vyžaduje platný &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;.</translation>
     </message>
@@ -6422,22 +7479,22 @@ Na rozdíl od kanálu náhledu neobsahuje neotestované, potenciálně rozbíjej
 <context>
     <name>CSandBox</name>
     <message>
-        <location filename="SandMan.cpp" line="6676"/>
+        <location filename="SandMan.cpp" line="7049"/>
         <source>Waiting for folder: %1</source>
         <translation>Čekám na složku: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6677"/>
+        <location filename="SandMan.cpp" line="7050"/>
         <source>Deleting folder: %1</source>
         <translation>Mažu složku: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6678"/>
+        <location filename="SandMan.cpp" line="7051"/>
         <source>Merging folders: %1 &amp;gt;&amp;gt; %2</source>
         <translation>Slučuji složky: %1 &amp;gt;&amp;gt; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6679"/>
+        <location filename="SandMan.cpp" line="7052"/>
         <source>Finishing Snapshot Merge...</source>
         <translation>Dokončuji slučování snímku...</translation>
     </message>
@@ -6538,43 +7595,43 @@ Na rozdíl od kanálu náhledu neobsahuje neotestované, potenciálně rozbíjej
 <context>
     <name>CSandMan</name>
     <message>
-        <location filename="SandMan.cpp" line="616"/>
-        <location filename="SandMan.cpp" line="3558"/>
+        <location filename="SandMan.cpp" line="706"/>
+        <location filename="SandMan.cpp" line="3684"/>
         <source>Sandboxie-Plus v%1</source>
         <translation>Sandboxie-Plus v%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6494"/>
+        <location filename="SandMan.cpp" line="6860"/>
         <source>Reset Columns</source>
         <translation>Obnovit sloupce</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6495"/>
+        <location filename="SandMan.cpp" line="6861"/>
         <source>Copy Cell</source>
         <translation>Kopírovat buňku</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6496"/>
+        <location filename="SandMan.cpp" line="6862"/>
         <source>Copy Row</source>
         <translation>Kopírovat řádek</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6497"/>
+        <location filename="SandMan.cpp" line="6863"/>
         <source>Copy Panel</source>
         <translation>Kopírovat panel</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1872"/>
+        <location filename="SandMan.cpp" line="2004"/>
         <source>Time|Message</source>
         <translation>Čas|Zpráva</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1889"/>
+        <location filename="SandMan.cpp" line="2025"/>
         <source>Sbie Messages</source>
         <translation>Zprávy Sbie</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1914"/>
+        <location filename="SandMan.cpp" line="2040"/>
         <source>Trace Log</source>
         <translation>Protokol trasování</translation>
     </message>
@@ -6584,319 +7641,319 @@ Na rozdíl od kanálu náhledu neobsahuje neotestované, potenciálně rozbíjej
         <translation>Zobrazit/skrýt</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1145"/>
-        <location filename="SandMan.cpp" line="1147"/>
-        <location filename="SandMan.cpp" line="1215"/>
-        <location filename="SandMan.cpp" line="1217"/>
+        <location filename="SandMan.cpp" line="1250"/>
+        <location filename="SandMan.cpp" line="1252"/>
+        <location filename="SandMan.cpp" line="1320"/>
+        <location filename="SandMan.cpp" line="1322"/>
         <source>Pause Forcing Programs</source>
         <translation>Pozastavit vynucování programů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1014"/>
-        <location filename="SandMan.cpp" line="1303"/>
+        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1408"/>
         <source>&amp;Sandbox</source>
         <translation>&amp;Sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1018"/>
-        <location filename="SandMan.cpp" line="1618"/>
-        <location filename="SandMan.cpp" line="1619"/>
+        <location filename="SandMan.cpp" line="1123"/>
+        <location filename="SandMan.cpp" line="1723"/>
+        <location filename="SandMan.cpp" line="1724"/>
         <source>Create New Box</source>
         <translation>Vytvořit nový box</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1019"/>
+        <location filename="SandMan.cpp" line="1124"/>
         <source>Create Box Group</source>
         <translation>Vytvořit skupinu boxů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1031"/>
-        <location filename="SandMan.cpp" line="1210"/>
+        <location filename="SandMan.cpp" line="1136"/>
+        <location filename="SandMan.cpp" line="1315"/>
         <source>Terminate All Processes</source>
         <translation>Ukončit všechny procesy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1156"/>
+        <location filename="SandMan.cpp" line="1261"/>
         <source>Disable File Recovery</source>
         <translation>Zakázat obnovení souborů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="921"/>
+        <location filename="SandMan.cpp" line="1023"/>
         <source>&amp;Maintenance</source>
         <translation>&amp;Údržba</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="922"/>
+        <location filename="SandMan.cpp" line="1024"/>
         <source>Connect</source>
         <translation>Připojit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="923"/>
+        <location filename="SandMan.cpp" line="1025"/>
         <source>Disconnect</source>
         <translation>Odpojit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="925"/>
+        <location filename="SandMan.cpp" line="1027"/>
         <source>Stop All</source>
         <translation>Zastavit vše</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="926"/>
+        <location filename="SandMan.cpp" line="1028"/>
         <source>&amp;Advanced</source>
         <translation>&amp;Pokročilé</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="927"/>
+        <location filename="SandMan.cpp" line="1029"/>
         <source>Install Driver</source>
         <translation>Nainstalovat ovladač</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="928"/>
+        <location filename="SandMan.cpp" line="1030"/>
         <source>Start Driver</source>
         <translation>Spustit ovladač</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="929"/>
+        <location filename="SandMan.cpp" line="1031"/>
         <source>Stop Driver</source>
         <translation>Zastavit ovladač</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="930"/>
+        <location filename="SandMan.cpp" line="1032"/>
         <source>Uninstall Driver</source>
         <translation>Odinstalovat ovladač</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="932"/>
+        <location filename="SandMan.cpp" line="1034"/>
         <source>Install Service</source>
         <translation>Nainstalovat službu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="933"/>
+        <location filename="SandMan.cpp" line="1035"/>
         <source>Start Service</source>
         <translation>Spustit službu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="934"/>
+        <location filename="SandMan.cpp" line="1036"/>
         <source>Stop Service</source>
         <translation>Zastavit službu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="935"/>
+        <location filename="SandMan.cpp" line="1037"/>
         <source>Uninstall Service</source>
         <translation>Odinstalovat službu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="966"/>
+        <location filename="SandMan.cpp" line="1068"/>
         <source>Setup Wizard</source>
         <translation>Průvodce nastavením</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="969"/>
+        <location filename="SandMan.cpp" line="1071"/>
         <source>Uninstall All</source>
         <translation>Odinstalovat vše</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1074"/>
-        <location filename="SandMan.cpp" line="1271"/>
+        <location filename="SandMan.cpp" line="1179"/>
+        <location filename="SandMan.cpp" line="1376"/>
         <source>Exit</source>
         <translation>Konec</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1077"/>
-        <location filename="SandMan.cpp" line="1273"/>
+        <location filename="SandMan.cpp" line="1182"/>
+        <location filename="SandMan.cpp" line="1378"/>
         <source>&amp;View</source>
         <translation>&amp;Zobrazit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="975"/>
+        <location filename="SandMan.cpp" line="1077"/>
         <source>Simple View</source>
         <translation>Jednoduché zobrazení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="976"/>
+        <location filename="SandMan.cpp" line="1078"/>
         <source>Advanced View</source>
         <translation>Pokročilé zobrazení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="981"/>
+        <location filename="SandMan.cpp" line="1083"/>
         <source>Always on Top</source>
         <translation>Vždy navrchu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1084"/>
+        <location filename="SandMan.cpp" line="1189"/>
         <source>Show Hidden Boxes</source>
         <translation>Zobrazit skryté boxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1086"/>
+        <location filename="SandMan.cpp" line="1191"/>
         <source>Show All Sessions</source>
         <translation>Zobrazit všechny relace</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1103"/>
+        <location filename="SandMan.cpp" line="1208"/>
         <source>Refresh View</source>
         <translation>Obnovit zobrazení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1109"/>
+        <location filename="SandMan.cpp" line="1214"/>
         <source>Clean Up</source>
         <translation>Vyčistit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1110"/>
+        <location filename="SandMan.cpp" line="1215"/>
         <source>Cleanup Processes</source>
         <translation>Vyčistit procesy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1112"/>
+        <location filename="SandMan.cpp" line="1217"/>
         <source>Cleanup Message Log</source>
         <translation>Vyčistit protokol zpráv</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1113"/>
+        <location filename="SandMan.cpp" line="1218"/>
         <source>Cleanup Trace Log</source>
         <translation>Vyčistit protokol trasování</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1114"/>
+        <location filename="SandMan.cpp" line="1219"/>
         <source>Cleanup Recovery Log</source>
         <translation>Vyčistit protokol obnovení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1116"/>
+        <location filename="SandMan.cpp" line="1221"/>
         <source>Keep terminated</source>
         <translation>Ponechat ukončené</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1141"/>
+        <location filename="SandMan.cpp" line="1246"/>
         <source>&amp;Options</source>
         <translation>&amp;Možnosti</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1142"/>
-        <location filename="SandMan.cpp" line="1334"/>
+        <location filename="SandMan.cpp" line="1247"/>
+        <location filename="SandMan.cpp" line="1439"/>
         <source>Global Settings</source>
         <translation>Globální nastavení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1190"/>
-        <location filename="SandMan.cpp" line="1344"/>
+        <location filename="SandMan.cpp" line="1295"/>
+        <location filename="SandMan.cpp" line="1449"/>
         <source>Reset all hidden messages</source>
         <translation>Obnovit všechny skryté zprávy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1191"/>
-        <location filename="SandMan.cpp" line="1345"/>
+        <location filename="SandMan.cpp" line="1296"/>
+        <location filename="SandMan.cpp" line="1450"/>
         <source>Reset all GUI options</source>
         <translation>Obnovit všechny možnosti grafického rozhraní</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1239"/>
         <source>Trace Logging</source>
         <translation>Protokolování trasování</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="987"/>
+        <location filename="SandMan.cpp" line="1089"/>
         <source>&amp;Help</source>
         <translation>&amp;Nápověda</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1001"/>
+        <location filename="SandMan.cpp" line="1106"/>
         <source>Visit Support Forum</source>
         <translation>Navštívit fórum podpory</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1000"/>
+        <location filename="SandMan.cpp" line="1105"/>
         <source>Online Documentation</source>
         <translation>Online dokumentace</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1003"/>
+        <location filename="SandMan.cpp" line="1108"/>
         <source>Check for Updates</source>
         <translation>Kontrola aktualizací</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1005"/>
+        <location filename="SandMan.cpp" line="1110"/>
         <source>About the Qt Framework</source>
         <translation>O rámci Qt</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1006"/>
-        <location filename="SandMan.cpp" line="6614"/>
+        <location filename="SandMan.cpp" line="1111"/>
+        <location filename="SandMan.cpp" line="6987"/>
         <source>About Sandboxie-Plus</source>
         <translation>O aplikaci Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1311"/>
+        <location filename="SandMan.cpp" line="1416"/>
         <source>Create New Sandbox</source>
         <translation>Vytvořit nový sandbox</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1312"/>
+        <location filename="SandMan.cpp" line="1417"/>
         <source>Create New Group</source>
         <translation>Vytvořit novou skupinu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1423"/>
-        <location filename="SandMan.cpp" line="1606"/>
-        <location filename="SandMan.cpp" line="1607"/>
+        <location filename="SandMan.cpp" line="1528"/>
+        <location filename="SandMan.cpp" line="1711"/>
+        <location filename="SandMan.cpp" line="1712"/>
         <source>Cleanup</source>
         <translation>Vyčistit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1690"/>
+        <location filename="SandMan.cpp" line="1795"/>
         <source>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus release %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;Je připraveno nové vydání Sandboxie-Plus %1&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1694"/>
+        <location filename="SandMan.cpp" line="1799"/>
         <source>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;Je připravena nová aktualizace Sandboxie-Plus %1&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1698"/>
+        <location filename="SandMan.cpp" line="1803"/>
         <source>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update v%1 available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;Je k dispozici nová aktualizace Sandboxie-Plus v%1&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1709"/>
+        <location filename="SandMan.cpp" line="1814"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Support Sandboxie-Plus on Patreon&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Podpořte Sandboxie-Plus na Patreonu&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1710"/>
+        <location filename="SandMan.cpp" line="1815"/>
         <source>Click to open web browser</source>
         <translation>Kliknutím otevřete webový prohlížeč</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1924"/>
+        <location filename="SandMan.cpp" line="2050"/>
         <source>Time|Box Name|File Path</source>
         <translation>Čas|Název boxu|Cesta k souboru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1138"/>
-        <location filename="SandMan.cpp" line="1284"/>
-        <location filename="SandMan.cpp" line="1940"/>
+        <location filename="SandMan.cpp" line="1243"/>
+        <location filename="SandMan.cpp" line="1389"/>
+        <location filename="SandMan.cpp" line="2068"/>
         <source>Recovery Log</source>
         <translation>Protokol obnovení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1691"/>
+        <location filename="SandMan.cpp" line="1796"/>
         <source>Click to run installer</source>
         <translation>Kliknutím spustíte instalační program</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1695"/>
+        <location filename="SandMan.cpp" line="1800"/>
         <source>Click to apply update</source>
         <translation>Kliknutím použijete aktualizaci</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2031"/>
+        <location filename="SandMan.cpp" line="2157"/>
         <source>Do you want to close Sandboxie Manager?</source>
         <translation>Chcete zavřít Správce Sandboxie?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2047"/>
+        <location filename="SandMan.cpp" line="2173"/>
         <source>Sandboxie-Plus was running in portable mode, now it has to clean up the created services. This will prompt for administrative privileges.
 
 Do you want to do the clean up?</source>
@@ -6905,34 +7962,34 @@ Do you want to do the clean up?</source>
 Chcete vyčištění provést?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2048"/>
-        <location filename="SandMan.cpp" line="2911"/>
-        <location filename="SandMan.cpp" line="3602"/>
-        <location filename="SandMan.cpp" line="5363"/>
-        <location filename="SandMan.cpp" line="5857"/>
-        <location filename="SandMan.cpp" line="5873"/>
+        <location filename="SandMan.cpp" line="2174"/>
+        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3728"/>
+        <location filename="SandMan.cpp" line="5441"/>
+        <location filename="SandMan.cpp" line="5935"/>
+        <location filename="SandMan.cpp" line="5951"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Tuto zprávu již příště nezobrazovat.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2288"/>
+        <location filename="SandMan.cpp" line="2414"/>
         <source>This box provides &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enhanced security isolation&lt;/a&gt;, it is suitable to test untrusted software.</source>
         <oldsource>This box provides enhanced security isolation, it is suitable to test untrusted software.</oldsource>
         <translation>Tento box poskytuje &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;zvýšenou bezpečnostní izolaci&lt;/a&gt; a je vhodný k testování nedůvěryhodného softwaru.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2292"/>
+        <location filename="SandMan.cpp" line="2418"/>
         <source>This box provides standard isolation, it is suitable to run your software to enhance security.</source>
         <translation>Tento box poskytuje standardní izolaci a je vhodný ke spouštění vašeho softwaru pro zvýšení bezpečnosti.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2296"/>
+        <location filename="SandMan.cpp" line="2422"/>
         <source>This box does not enforce isolation, it is intended to be used as an &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;application compartment&lt;/a&gt; for software virtualization only.</source>
         <oldsource>This box does not enforce isolation, it is intended to be used as an application compartment for software virtualization only.</oldsource>
         <translation>Tento box nevynucuje izolaci a je určen k použití pouze jako &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;aplikační přihrádka&lt;/a&gt; pro virtualizaci softwaru.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2304"/>
+        <location filename="SandMan.cpp" line="2430"/>
         <source>&lt;br /&gt;&lt;br /&gt;This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to all user data&lt;/a&gt; locations, except explicitly granted in the Resource Access options.</source>
         <oldsource>
 
@@ -6940,7 +7997,7 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <translation>&lt;br /&gt;&lt;br /&gt;Tento box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;brání přístupu ke všem umístěním uživatelských dat&lt;/a&gt;, kromě těch, které jsou výslovně povoleny v možnostech přístupu ke zdrojům.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2570"/>
+        <location filename="SandMan.cpp" line="2696"/>
         <source>Unknown operation &apos;%1&apos; requested via command line</source>
         <translation>Byla požadována neznámá operace „%1“ prostřednictvím příkazového řádku</translation>
     </message>
@@ -7022,74 +8079,74 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
     </translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3205"/>
+        <location filename="SandMan.cpp" line="3331"/>
         <source>Executing OnBoxDelete: %1</source>
         <translation>Spouštím OnBoxDelete: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3248"/>
+        <location filename="SandMan.cpp" line="3374"/>
         <source>Auto Deleting %1 Content</source>
         <translation>Automaticky mažu obsah %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3532"/>
+        <location filename="SandMan.cpp" line="3658"/>
         <source>Auto deleting content of %1</source>
         <translation>Automatické mazání obsahu %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>%1 Directory: %2</source>
         <translation>Adresář %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Application</source>
         <translation>Aplikace</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Installation</source>
         <translation>Instalace</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3572"/>
+        <location filename="SandMan.cpp" line="3698"/>
         <source>Current Config: %1</source>
         <translation>Aktuální konfigurace: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3781"/>
+        <location filename="SandMan.cpp" line="3907"/>
         <source>Do you want the setup wizard to be omitted?</source>
         <translation>Chcete, aby byl průvodce nastavením vynechán?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
-        <location filename="SandMan.cpp" line="5511"/>
-        <location filename="SandMan.cpp" line="6215"/>
+        <location filename="SandMan.cpp" line="5587"/>
+        <location filename="SandMan.cpp" line="5589"/>
+        <location filename="SandMan.cpp" line="6293"/>
         <source>Sandboxie-Plus - Error</source>
         <translation>Sandboxie-Plus – Chyba</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
+        <location filename="SandMan.cpp" line="5587"/>
         <source>Failed to stop all Sandboxie components</source>
         <translation>Nepodařilo se zastavit všechny součásti Sandboxie</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5511"/>
+        <location filename="SandMan.cpp" line="5589"/>
         <source>Failed to start required Sandboxie components</source>
         <translation>Nepodařilo se spustit požadované součásti Sandboxie</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="564"/>
+        <location filename="SandMan.cpp" line="654"/>
         <source>WARNING: Sandboxie-Plus.ini in %1 cannot be written to, settings will not be saved.</source>
         <translation>VAROVÁNÍ: Do souboru Sandboxie-Plus.ini v %1 nelze zapisovat, nastavení se neuloží.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2939"/>
+        <location filename="SandMan.cpp" line="3065"/>
         <source>Cleaned up removed templates...</source>
         <translation>Vyčištěny odebrané šablony...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3599"/>
+        <location filename="SandMan.cpp" line="3725"/>
         <source>Sandboxie-Plus was started in portable mode, do you want to put the Sandbox folder into its parent directory?
 Yes will choose: %1
 No will choose: %2</source>
@@ -7098,19 +8155,18 @@ Ano zvolí: %1
 Ne zvolí: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3702"/>
+        <location filename="SandMan.cpp" line="3828"/>
         <source>Default sandbox not found; creating: %1</source>
         <translation>Výchozí sandbox nebyl nalezen; vytvářím: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3798"/>
+        <location filename="SandMan.cpp" line="3924"/>
         <source>   -   NOT connected</source>
         <translation>   –   NENÍ připojeno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5021"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>Vybraná sada funkcí je k dispozici pouze podporovatelům projektu. Procesy spuštěné v boxu s touto povolenou sadou funkcí bez certifikátu podporovatele budou po 5 minutách ukončeny.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
+        <translation type="vanished">Vybraná sada funkcí je k dispozici pouze podporovatelům projektu. Procesy spuštěné v boxu s touto povolenou sadou funkcí bez certifikátu podporovatele budou po 5 minutách ukončeny.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SandManRecovery.cpp" line="250"/>
@@ -7173,513 +8229,518 @@ Ne zvolí: %2</translation>
         <translation>Název sandboxu: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5202"/>
+        <location filename="SandMan.cpp" line="5280"/>
         <source>Only Administrators can change the config.</source>
         <translation>Konfiguraci mohou měnit pouze správci.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5212"/>
+        <location filename="SandMan.cpp" line="5290"/>
         <source>Please enter the configuration password.</source>
         <translation>Zadejte prosím heslo konfigurace.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5220"/>
+        <location filename="SandMan.cpp" line="5298"/>
         <source>Login Failed: %1</source>
         <translation>Přihlášení se nezdařilo: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5259"/>
+        <location filename="SandMan.cpp" line="5337"/>
         <source>Do you want to terminate all processes in all sandboxes?</source>
         <translation>Chcete ukončit všechny procesy ve všech sandboxech?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5362"/>
+        <location filename="SandMan.cpp" line="5440"/>
         <source>Sandboxie-Plus was started in portable mode and it needs to create necessary services. This will prompt for administrative privileges.</source>
         <translation>Sandboxie-Plus bylo spuštěno v přenosném režimu a potřebuje vytvořit potřebné služby. Vyžádá si to oprávnění správce.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5400"/>
+        <location filename="SandMan.cpp" line="5478"/>
         <source>CAUTION: Another agent (probably SbieCtrl.exe) is already managing this Sandboxie session, please close it first and reconnect to take over.</source>
         <translation>UPOZORNĚNÍ: Jiný agent (pravděpodobně SbieCtrl.exe) již tuto relaci Sandboxie spravuje; nejprve jej zavřete a znovu se připojte, abyste správu převzali.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5541"/>
+        <location filename="SandMan.cpp" line="5619"/>
         <source>Executing maintenance operation, please wait...</source>
         <translation>Provádím operaci údržby, čekejte prosím...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5754"/>
+        <location filename="SandMan.cpp" line="5832"/>
         <source>Do you also want to reset hidden message boxes (yes), or only all log messages (no)?</source>
         <translation>Chcete resetovat také skrytá dialogová okna zpráv (Ano), nebo pouze všechny zprávy protokolu (Ne)?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5871"/>
+        <location filename="SandMan.cpp" line="5949"/>
         <source>The changes will be applied automatically whenever the file gets saved.</source>
         <translation>Změny se použijí automaticky vždy, když bude soubor uložen.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5872"/>
+        <location filename="SandMan.cpp" line="5950"/>
         <source>The changes will be applied automatically as soon as the editor is closed.</source>
         <translation>Změny se použijí automaticky ihned po zavření editoru.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6138"/>
+        <location filename="SandMan.cpp" line="6216"/>
         <source>Error Status: 0x%1 (%2)</source>
         <translation>Stav chyby: 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6139"/>
+        <location filename="SandMan.cpp" line="6217"/>
         <source>Unknown</source>
         <translation>Neznámé</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6159"/>
+        <location filename="SandMan.cpp" line="6237"/>
         <source>A sandbox must be emptied before it can be deleted.</source>
         <translation>Před smazáním musí být sandbox vyprázdněn.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6164"/>
+        <location filename="SandMan.cpp" line="6242"/>
         <source>Failed to copy box data files</source>
         <translation>Nepodařilo se zkopírovat datové soubory boxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6169"/>
+        <location filename="SandMan.cpp" line="6247"/>
         <source>Failed to remove old box data files</source>
         <translation>Nepodařilo se odebrat staré datové soubory boxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6187"/>
+        <location filename="SandMan.cpp" line="6265"/>
         <source>Unknown Error Status: 0x%1</source>
         <translation>Neznámý stav chyby: 0x%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6306"/>
+        <location filename="SandMan.cpp" line="6662"/>
         <source>Do you want to open %1 in a sandboxed or unsandboxed Web browser?</source>
         <translation>Chcete otevřít %1 v sandboxovaném nebo nesandboxovaném webovém prohlížeči?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6310"/>
+        <location filename="SandMan.cpp" line="6666"/>
         <source>Sandboxed</source>
         <translation>Sandboxováno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6311"/>
+        <location filename="SandMan.cpp" line="6667"/>
         <source>Unsandboxed</source>
         <translation>Nesandboxováno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6498"/>
+        <location filename="SandMan.cpp" line="6864"/>
         <source>Case Sensitive</source>
         <translation>Rozlišovat malá a velká písmena</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6499"/>
+        <location filename="SandMan.cpp" line="6865"/>
         <source>RegExp</source>
         <translation>Regulární výraz</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6500"/>
+        <location filename="SandMan.cpp" line="6866"/>
         <source>Highlight</source>
         <translation>Zvýraznit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6501"/>
+        <location filename="SandMan.cpp" line="6867"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6502"/>
+        <location filename="SandMan.cpp" line="6868"/>
         <source>&amp;Find ...</source>
         <translation>&amp;Najít...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6503"/>
+        <location filename="SandMan.cpp" line="6869"/>
         <source>All columns</source>
         <translation>Všechny sloupce</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6141"/>
+        <location filename="SandMan.cpp" line="6219"/>
         <source>Administrator rights are required for this operation.</source>
         <translation>Pro tuto operaci jsou vyžadována oprávnění správce.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="977"/>
+        <location filename="SandMan.cpp" line="1079"/>
         <source>Vintage View (like SbieCtrl)</source>
         <translation>Klasické zobrazení (jako SbieCtrl)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="994"/>
+        <location filename="SandMan.cpp" line="1096"/>
         <source>Contribute to Sandboxie-Plus</source>
         <translation>Přispět k Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1029"/>
-        <location filename="SandMan.cpp" line="1208"/>
+        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1313"/>
         <source>Run Sandboxed</source>
         <translation>Spustit v sandboxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1159"/>
+        <location filename="SandMan.cpp" line="1264"/>
         <source>Disable Message Popup</source>
         <translation>Zakázat vyskakovací zprávu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1037"/>
-        <location filename="SandMan.cpp" line="1232"/>
+        <location filename="SandMan.cpp" line="1142"/>
+        <location filename="SandMan.cpp" line="1337"/>
         <source>Is Window Sandboxed?</source>
         <oldsource>Is Window Sandboxed</oldsource>
         <translation>Je okno sandboxováno?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="593"/>
+        <location filename="SandMan.cpp" line="683"/>
         <source>Something is about to be installed into box %1. Take a snapshot of the box first, so that the installation can be gone back on (Snapshots Manager)?
 
 Yes turns this on for all boxes; it can be turned off again in the global settings, on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="595"/>
+        <location filename="SandMan.cpp" line="685"/>
         <source>Don&apos;t ask again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="614"/>
-        <location filename="SandMan.cpp" line="3556"/>
+        <location filename="SandMan.cpp" line="704"/>
+        <location filename="SandMan.cpp" line="3682"/>
         <source>Sandboxie-Plus Insider [%1]</source>
         <translation>Sandboxie-Plus Insider [%1]</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="723"/>
+        <location filename="SandMan.cpp" line="822"/>
         <source>%1: setup: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="736"/>
+        <location filename="SandMan.cpp" line="835"/>
         <source>%1: templates suggested for what is in this box: %2. They can be turned on in the box&apos;s options under App Templates.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="738"/>
+        <location filename="SandMan.cpp" line="837"/>
         <source>%1: templates of this box that are not meant for its version of Wine: %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="749"/>
+        <location filename="SandMan.cpp" line="848"/>
         <source>%1: setup finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="751"/>
+        <location filename="SandMan.cpp" line="850"/>
         <source>%1: setup incomplete, the program was not started; it is tried again with the next start. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="946"/>
+        <location filename="SandMan.cpp" line="1048"/>
         <source>Start the Wineboxie service so that it stays until it is stopped. Without this it is started when it is needed and leaves when no box is running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="995"/>
+        <location filename="SandMan.cpp" line="1097"/>
         <source>Troubleshooting Wizard</source>
         <translation>Průvodce řešením problémů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="997"/>
+        <location filename="SandMan.cpp" line="1099"/>
         <source>Troubleshoot with an AI Agent</source>
         <translation>Řešit problémy s agentem AI</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="998"/>
+        <location filename="SandMan.cpp" line="1100"/>
         <source>Set up an AI agent to look at a sandbox with you - which clients are supported, and the exact configuration each one needs.</source>
         <translation>Nastavte agenta AI, aby s vámi prozkoumal sandbox – jací klienti jsou podporováni a jakou přesnou konfiguraci každý z nich potřebuje.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1016"/>
-        <location filename="SandMan.cpp" line="1305"/>
+        <location filename="SandMan.cpp" line="1102"/>
+        <source>Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1121"/>
+        <location filename="SandMan.cpp" line="1410"/>
         <source>&amp;Winebox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1021"/>
-        <location filename="SandMan.cpp" line="1314"/>
+        <location filename="SandMan.cpp" line="1126"/>
+        <location filename="SandMan.cpp" line="1419"/>
         <source>Import Wine Prefixes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1022"/>
-        <location filename="SandMan.cpp" line="1315"/>
+        <location filename="SandMan.cpp" line="1127"/>
+        <location filename="SandMan.cpp" line="1420"/>
         <source>Install a Program...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1063"/>
-        <location filename="SandMan.cpp" line="1261"/>
+        <location filename="SandMan.cpp" line="1168"/>
+        <location filename="SandMan.cpp" line="1366"/>
         <source>Return to Default Desktop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1095"/>
+        <location filename="SandMan.cpp" line="1200"/>
         <source>Show File Panel</source>
         <translation>Zobrazit panel souborů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1170"/>
+        <location filename="SandMan.cpp" line="1275"/>
         <source>AI Agent Connection (MCP)</source>
         <translation>Připojení agenta AI (MCP)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1172"/>
-        <location filename="SandMan.cpp" line="4196"/>
+        <location filename="SandMan.cpp" line="1277"/>
+        <location filename="SandMan.cpp" line="4337"/>
         <source>Let a local AI agent inspect this Sandboxie installation. Off until you turn it on, and unreachable from inside a sandbox.</source>
         <translation>Umožněte místnímu agentovi AI prozkoumat tuto instalaci Sandboxie. Vypnuto, dokud jej nezapnete, a nedostupné zevnitř sandboxu.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1279"/>
         <source>AI Agent Session Window</source>
         <translation>Okno relace agenta AI</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1175"/>
+        <location filename="SandMan.cpp" line="1280"/>
         <source>Everything the agent has asked for and what you answered. Opens on its own when an agent connects.</source>
         <translation>Vše, na co se agent ptal a co jste odpověděli. Otevře se samo, když se agent připojí.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1178"/>
-        <location filename="SandMan.cpp" line="1352"/>
-        <location filename="SandMan.cpp" line="1634"/>
-        <location filename="SandMan.cpp" line="1635"/>
+        <location filename="SandMan.cpp" line="1283"/>
+        <location filename="SandMan.cpp" line="1457"/>
+        <location filename="SandMan.cpp" line="1739"/>
+        <location filename="SandMan.cpp" line="1740"/>
         <source>Edit Sandboxie.ini</source>
         <translation>Upravit Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1181"/>
+        <location filename="SandMan.cpp" line="1286"/>
         <source>Edit Templates.ini</source>
         <translation>Upravit Templates.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1183"/>
+        <location filename="SandMan.cpp" line="1288"/>
         <source>Edit Sandboxie-Plus.ini</source>
         <translation>Upravit Sandboxie-Plus.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1187"/>
-        <location filename="SandMan.cpp" line="1355"/>
+        <location filename="SandMan.cpp" line="1292"/>
+        <location filename="SandMan.cpp" line="1460"/>
         <source>Reload configuration</source>
         <translation>Znovu načíst konfiguraci</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1207"/>
+        <location filename="SandMan.cpp" line="1312"/>
         <source>&amp;File</source>
         <translation>&amp;Soubor</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1236"/>
+        <location filename="SandMan.cpp" line="1341"/>
         <source>Resource Access Monitor</source>
         <translation>Monitor přístupu ke zdrojům</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1279"/>
+        <location filename="SandMan.cpp" line="1384"/>
         <source>Programs</source>
         <translation>Programy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1280"/>
+        <location filename="SandMan.cpp" line="1385"/>
         <source>Files and Folders</source>
         <translation>Soubory a složky</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1322"/>
+        <location filename="SandMan.cpp" line="1427"/>
         <source>Set Container Folder</source>
         <translation>Nastavit složku kontejnerů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1325"/>
+        <location filename="SandMan.cpp" line="1430"/>
         <source>Set Layout and Groups</source>
         <translation>Nastavit rozvržení a skupiny</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1327"/>
+        <location filename="SandMan.cpp" line="1432"/>
         <source>Reveal Hidden Boxes</source>
         <translation>Odkrýt skryté boxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1333"/>
+        <location filename="SandMan.cpp" line="1438"/>
         <source>&amp;Configure</source>
         <translation>&amp;Konfigurovat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1337"/>
+        <location filename="SandMan.cpp" line="1442"/>
         <source>Program Alerts</source>
         <translation>Upozornění na programy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1339"/>
+        <location filename="SandMan.cpp" line="1444"/>
         <source>Windows Shell Integration</source>
         <translation>Integrace do prostředí Windows</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1341"/>
+        <location filename="SandMan.cpp" line="1446"/>
         <source>Software Compatibility</source>
         <translation>Kompatibilita softwaru</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1350"/>
+        <location filename="SandMan.cpp" line="1455"/>
         <source>Lock Configuration</source>
         <translation>Uzamknout konfiguraci</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1369"/>
+        <location filename="SandMan.cpp" line="1474"/>
         <source>Sandbox %1</source>
         <translation>Sandbox %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1412"/>
+        <location filename="SandMan.cpp" line="1517"/>
         <source>New-Box Menu</source>
         <translation>Nabídka Nový box</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1432"/>
+        <location filename="SandMan.cpp" line="1537"/>
         <source>Edit-ini Menu</source>
         <translation>Nabídka Úpravy ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1450"/>
+        <location filename="SandMan.cpp" line="1555"/>
         <source>AI Agent</source>
         <translation>Agent AI</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1481"/>
+        <location filename="SandMan.cpp" line="1586"/>
         <source>Toolbar Items</source>
         <translation>Položky panelu nástrojů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1483"/>
+        <location filename="SandMan.cpp" line="1588"/>
         <source>Reset Toolbar</source>
         <translation>Obnovit panel nástrojů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1699"/>
+        <location filename="SandMan.cpp" line="1804"/>
         <source>Click to download update</source>
         <translation>Kliknutím stáhnete aktualizaci</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2248"/>
+        <location filename="SandMan.cpp" line="2374"/>
         <source>&lt;b&gt;Open box.&lt;/b&gt; A Wine prefix and nothing more: a Windows installation of its own for its programs, apart from the other boxes but not from your system. Its programs can read and change every file you can (the whole system is their drive Z:), use the network, and see your other programs. For software you trust and that needs no confinement. It is the one type that needs no certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2253"/>
+        <location filename="SandMan.cpp" line="2379"/>
         <source>&lt;b&gt;Application compartment.&lt;/b&gt; It keeps a program&apos;s changes together without confining the program. The box&apos;s programs see your files, but what they change or create in your home folder is written into the box and not into the real files; there it can be looked at, recovered, or deleted with the box. Processes, devices, the network and your session are shared with the system, so this is no protection from a program that means harm. For software you trust but do not want writing into your home folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2260"/>
+        <location filename="SandMan.cpp" line="2386"/>
         <source>&lt;b&gt;Standard isolated box.&lt;/b&gt; For software you want to keep at a distance. Its programs see your files but cannot change them: what they write to your home folder stays in the box. They run apart from your other programs and can neither see nor signal them, reach only the graphics and sound devices, have no access to your session&apos;s services (D-Bus), and are refused what a program has no business asking of the system, such as mounting or loading kernel modules. The network is there unless you block it or give the box firewall rules.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2268"/>
+        <location filename="SandMan.cpp" line="2394"/>
         <source>&lt;b&gt;Security hardened box.&lt;/b&gt; For software you do not trust. All that a standard isolated box does, and stricter: no network unless you allow it, more requests to the system refused, and no access to the X11 display where your session offers Wayland, so that its programs cannot watch your other windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2276"/>
+        <location filename="SandMan.cpp" line="2402"/>
         <source>&lt;b&gt;With data protection&lt;/b&gt; your files are not shown to the box at all: not your home folder, not the folders of other users, and not the drives mounted under /media, /mnt and /run/media. Its programs see the Wine prefix, a home folder of the box&apos;s own, and the folders you give the box on the Resource Access page. For software that should not be able to read your documents.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2279"/>
+        <location filename="SandMan.cpp" line="2405"/>
         <source>A box&apos;s rules are put in place when it starts and hold until it stops. Under X11 a program in any box can see your other windows and what is typed into them. A Windows program under Wine can also act as a Linux program, so no box here is as tight as a driver-based sandbox on Windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2554"/>
+        <location filename="SandMan.cpp" line="2680"/>
         <source>MCP: %1 requested via command line, now %2</source>
         <translation>MCP: %1 požadováno přes příkazový řádek, nyní %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>on</source>
         <translation>zapnuto</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>off</source>
         <translation>vypnuto</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>Desktop test command &apos;%1&apos; %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>ok</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>FAILED</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2617"/>
+        <location filename="SandMan.cpp" line="2743"/>
         <source>Run in box %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2618"/>
+        <location filename="SandMan.cpp" line="2744"/>
         <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2835"/>
+        <location filename="SandMan.cpp" line="2961"/>
         <source>No Force Process</source>
         <translation>Žádný vynucený proces</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3333"/>
+        <location filename="SandMan.cpp" line="3459"/>
         <source>Removed Shortcut: %1</source>
         <translation>Odebrán zástupce: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3428"/>
+        <location filename="SandMan.cpp" line="3554"/>
         <source>Updated Shortcut to: %1</source>
         <translation>Aktualizován zástupce na: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3430"/>
+        <location filename="SandMan.cpp" line="3556"/>
         <source>Added Shortcut to: %1</source>
         <translation>Přidán zástupce: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3546"/>
+        <location filename="SandMan.cpp" line="3672"/>
         <source>Auto removing sandbox %1</source>
         <translation>Automatické odebírání sandboxu %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3571"/>
+        <location filename="SandMan.cpp" line="3697"/>
         <source>Sandboxie-Plus Version: %1 (%2)</source>
         <translation>Verze Sandboxie-Plus: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3574"/>
-        <location filename="SandMan.cpp" line="3576"/>
+        <location filename="SandMan.cpp" line="3700"/>
+        <location filename="SandMan.cpp" line="3702"/>
         <source>Data Directory: %1</source>
         <translation>Datový adresář: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3645"/>
+        <location filename="SandMan.cpp" line="3771"/>
         <source> for Personal use</source>
         <translation> pro osobní použití</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3647"/>
+        <location filename="SandMan.cpp" line="3773"/>
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   –   POUZE pro nekomerční použití</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3741"/>
+        <location filename="SandMan.cpp" line="3867"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
         <oldsource>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.<byte value="xd"/>
@@ -7688,101 +8749,179 @@ Please check if there is an update for sandboxie.</oldsource>
 Zkontrolujte prosím, zda je k dispozici aktualizace Sandboxie.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3750"/>
+        <location filename="SandMan.cpp" line="3876"/>
         <source>Don&apos;t show this message again for the current build.</source>
         <translation>Tuto zprávu již pro aktuální sestavení nezobrazovat.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3757"/>
+        <location filename="SandMan.cpp" line="3883"/>
         <source>Your Windows build %1 exceeds the current known support capabilities of your Sandboxie version, Sandboxie will attempt to use the last-known offsets which may cause system instability.</source>
         <translation>Vaše sestavení Windows %1 překračuje současné známé možnosti podpory vaší verze Sandboxie; Sandboxie se pokusí použít poslední známé ofsety, což může způsobit nestabilitu systému.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4558"/>
-        <location filename="SandMan.cpp" line="4562"/>
-        <location filename="SandMan.cpp" line="4568"/>
-        <location filename="SandMan.cpp" line="4570"/>
+        <location filename="SandMan.cpp" line="4702"/>
+        <location filename="SandMan.cpp" line="4712"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4793"/>
+        <location filename="SandMan.cpp" line="4745"/>
+        <location filename="SandMan.cpp" line="4826"/>
+        <location filename="SandMan.cpp" line="6670"/>
+        <source>Troubleshoot...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4746"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4751"/>
+        <source>Message Details...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4752"/>
+        <source>Copy Full Message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4768"/>
+        <source>Select a message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4769"/>
+        <source>Select a single message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4770"/>
+        <location filename="SandMan.cpp" line="4830"/>
+        <source>No troubleshooting procedure is available for this message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4771"/>
+        <source>Troubleshoot the selected message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4802"/>
+        <source>Message Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4805"/>
+        <source>Time: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4807"/>
+        <source>Message: SBIE%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4809"/>
+        <source>Sandbox: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4811"/>
+        <source>Process: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4822"/>
+        <source>Copy</source>
+        <translation type="unfinished">Kopírovat</translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4824"/>
+        <location filename="SandMan.cpp" line="6482"/>
+        <location filename="SandMan.cpp" line="6491"/>
+        <location filename="SandMan.cpp" line="6614"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="5046"/>
         <source>The program %1 started in box %2 will be terminated in 5 minutes because the box was configured to use features exclusively available to project supporters.</source>
         <translation>Program %1 spuštěný v boxu %2 bude za 5 minut ukončen, protože box byl nakonfigurován pro použití funkcí dostupných výhradně podporovatelům projektu.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4795"/>
+        <location filename="SandMan.cpp" line="5048"/>
         <source>The box %1 is configured to use features exclusively available to project supporters, these presets will be ignored.</source>
         <translation>Box %1 je nakonfigurován pro použití funkcí dostupných výhradně podporovatelům projektu; tyto předvolby budou ignorovány.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4776"/>
-        <location filename="SandMan.cpp" line="4784"/>
-        <location filename="SandMan.cpp" line="4796"/>
-        <location filename="SandMan.cpp" line="5010"/>
+        <location filename="SandMan.cpp" line="5029"/>
+        <location filename="SandMan.cpp" line="5037"/>
+        <location filename="SandMan.cpp" line="5049"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="619"/>
+        <location filename="SandMan.cpp" line="709"/>
         <source> (Administrator)</source>
         <translation> (správce)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="953"/>
+        <location filename="SandMan.cpp" line="1055"/>
         <source>Virtual Disks</source>
         <translation>Virtuální disky</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1024"/>
+        <location filename="SandMan.cpp" line="1129"/>
         <source>Import Boxes</source>
         <translation>Importovat boxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1026"/>
+        <location filename="SandMan.cpp" line="1131"/>
         <source>Export Boxes</source>
         <translation>Exportovat boxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1030"/>
-        <location filename="SandMan.cpp" line="1209"/>
+        <location filename="SandMan.cpp" line="1135"/>
+        <location filename="SandMan.cpp" line="1314"/>
         <source>Suspend All Processes</source>
         <translation>Pozastavit všechny procesy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1032"/>
-        <location filename="SandMan.cpp" line="1211"/>
+        <location filename="SandMan.cpp" line="1137"/>
+        <location filename="SandMan.cpp" line="1316"/>
         <source>Lock All Encrypted Boxes</source>
         <translation>Uzamknout všechny šifrované boxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1069"/>
-        <location filename="SandMan.cpp" line="1266"/>
+        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1371"/>
         <source>Restart As Admin</source>
         <translation>Restartovat jako správce</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1224"/>
         <source>Auto Expand Tree</source>
         <translation>Automaticky rozbalovat strom</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1317"/>
+        <location filename="SandMan.cpp" line="1422"/>
         <source>Import Sandboxes</source>
         <translation>Importovat sandboxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1319"/>
+        <location filename="SandMan.cpp" line="1424"/>
         <source>Export Sandboxes</source>
         <translation>Exportovat sandboxy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1791"/>
+        <location filename="SandMan.cpp" line="1896"/>
         <source>Boxes: %1 (%2 active)  |  Processes: %3  |  Memory: %4</source>
         <translation>Boxy: %1 (%2 aktivních)  |  Procesy: %3  |  Paměť: %4</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2299"/>
+        <location filename="SandMan.cpp" line="2425"/>
         <source>This box will be &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; and &lt;a href=&quot;sbie://docs/black-box&quot;&gt;access to sandboxed processes will be guarded&lt;/a&gt;.</source>
         <translation>Tento box bude &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;zašifrován&lt;/a&gt; a &lt;a href=&quot;sbie://docs/black-box&quot;&gt;přístup k sandboxovaným procesům bude hlídán&lt;/a&gt;.</translation>
     </message>
@@ -7802,7 +8941,7 @@ Zkontrolujte prosím, zda je k dispozici aktualizace Sandboxie.</translation>
         <translation>Tento alias má více než jeden sandbox. Vyberte sandbox ze seznamu nebo zadejte jeho skutečný název. Nic nebylo změněno.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="52"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="89"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
@@ -7811,7 +8950,7 @@ Zkontrolujte prosím, zda je k dispozici aktualizace Sandboxie.</translation>
         <translation>Upozornění Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <source>The value is not an existing directory or executable.</source>
         <translation>Hodnota není existující adresář ani spustitelný soubor.</translation>
     </message>
@@ -7826,68 +8965,68 @@ Zkontrolujte prosím, zda je k dispozici aktualizace Sandboxie.</translation>
         <translation>Uživatel tuto operaci zrušil.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2909"/>
+        <location filename="SandMan.cpp" line="3035"/>
         <source>Some compatibility templates are missing:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Probably deleted, do you want to remove them from all boxes?</source>
         <translation>Některé šablony kompatibility chybí:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Pravděpodobně byly smazány; chcete je odstranit ze všech boxů?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3024"/>
+        <location filename="SandMan.cpp" line="3150"/>
         <source>The box %1 is for %2, not for Wine&apos;s default prefix %3, and could not be renamed: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3028"/>
+        <location filename="SandMan.cpp" line="3154"/>
         <source>The box %1 was for %2; it is %3 now, as %1 is Wine&apos;s default prefix %4.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3163"/>
         <source>The box %1 is Wine&apos;s default prefix %2 as well, as the box %3 is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3043"/>
+        <location filename="SandMan.cpp" line="3169"/>
         <source>The box %1, Wine&apos;s default prefix %2, was added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3050"/>
+        <location filename="SandMan.cpp" line="3176"/>
         <source>The box %1 runs with the system&apos;s Wine again: it is Wine&apos;s default prefix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3054"/>
+        <location filename="SandMan.cpp" line="3180"/>
         <source>The box %1 is an open box again: it is Wine&apos;s default prefix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3058"/>
+        <location filename="SandMan.cpp" line="3184"/>
         <source>The box %1 is no portable box: it is Wine&apos;s default prefix, Wineboxie&apos;s settings are not kept in it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3073"/>
+        <location filename="SandMan.cpp" line="3199"/>
         <source>USB sandbox not found; creating: %1</source>
         <translation>Sandbox USB nebyl nalezen; vytvářím: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3486"/>
-        <location filename="SandMan.cpp" line="3494"/>
+        <location filename="SandMan.cpp" line="3612"/>
+        <location filename="SandMan.cpp" line="3620"/>
         <source>Executing OnBoxTerminate: %1</source>
         <translation>Spouštím OnBoxTerminate: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3536"/>
+        <location filename="SandMan.cpp" line="3662"/>
         <source>The content of %1 could not be deleted: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3683"/>
+        <location filename="SandMan.cpp" line="3809"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation>Odebráno %1 zbývajících kopií konfigurace sandboxu z přerušené relace řešení problémů</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3788"/>
+        <location filename="SandMan.cpp" line="3914"/>
         <source>Sandman did not finish enumerating installed windows updates last time, it probably hangs.
 Do you want to disable Windows Updates scanning from the software compatibility detection?</source>
         <oldsource>Sandman die not finish enumerating installed windows updates last time, it probably hang.
@@ -7896,99 +9035,99 @@ Do you want to disable Windows Updates scanning from the the software compatibil
 Chcete zakázat skenování aktualizací Windows při detekci kompatibility softwaru?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4015"/>
+        <location filename="SandMan.cpp" line="4141"/>
         <source>Failed to configure hotkey %1, error: %2</source>
         <translation>Nepodařilo se nakonfigurovat klávesovou zkratku %1, chyba: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4102"/>
+        <location filename="SandMan.cpp" line="4243"/>
         <source>The AI agent connection is turned off in the settings</source>
         <translation>Připojení agenta AI je v nastavení vypnuto</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4114"/>
+        <location filename="SandMan.cpp" line="4255"/>
         <source>The AI agent connection is disabled by AllowAiAgent=n in Sandboxie.ini</source>
         <translation>Připojení agenta AI je zakázáno volbou AllowAiAgent=n v Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4135"/>
+        <location filename="SandMan.cpp" line="4276"/>
         <source>An AI agent can now connect to Sandboxie on %1%2</source>
         <translation>Agent AI se nyní může připojit k Sandboxie na %1%2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4146"/>
+        <location filename="SandMan.cpp" line="4287"/>
         <source>The AI agent connection is closed</source>
         <translation>Připojení agenta AI je uzavřeno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4190"/>
-        <location filename="SandMan.cpp" line="4224"/>
+        <location filename="SandMan.cpp" line="4331"/>
+        <location filename="SandMan.cpp" line="4365"/>
         <source>Turned off for this machine by AllowAiAgent=n in Sandboxie.ini.</source>
         <translation>Na tomto počítači vypnuto volbou AllowAiAgent=n v Sandboxie.ini.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4192"/>
+        <location filename="SandMan.cpp" line="4333"/>
         <source>Turned off in Settings, under General Config, AI Agent.</source>
         <translation>Vypnuto v Nastavení, v části Obecná konfigurace, Agent AI.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4194"/>
+        <location filename="SandMan.cpp" line="4335"/>
         <source>An AI agent can connect. Click to close the connection.</source>
         <translation>Agent AI se může připojit. Kliknutím připojení zavřete.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4233"/>
-        <location filename="SandMan.cpp" line="4332"/>
+        <location filename="SandMan.cpp" line="4374"/>
+        <location filename="SandMan.cpp" line="4473"/>
         <source>The AI agent connection could not be opened. The message log has the reason.</source>
         <translation>Připojení agenta AI se nepodařilo otevřít. Důvod je v protokolu zpráv.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4256"/>
+        <location filename="SandMan.cpp" line="4397"/>
         <source>An unidentified program</source>
         <translation>Neidentifikovaný program</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4263"/>
+        <location filename="SandMan.cpp" line="4404"/>
         <source>connected, waiting to be authorised</source>
         <translation>připojeno, čeká na autorizaci</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4264"/>
+        <location filename="SandMan.cpp" line="4405"/>
         <source>%1 connected</source>
         <translation>%1 připojeno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4285"/>
+        <location filename="SandMan.cpp" line="4426"/>
         <source>MCP: ignored a connection request from %1 (asked too recently)</source>
         <translation>MCP: ignorován požadavek na připojení od %1 (dotázáno příliš nedávno)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4286"/>
+        <location filename="SandMan.cpp" line="4427"/>
         <source>an unidentified application</source>
         <translation>neidentifikovaná aplikace</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4290"/>
+        <location filename="SandMan.cpp" line="4431"/>
         <source>An application</source>
         <translation>Aplikace</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4293"/>
+        <location filename="SandMan.cpp" line="4434"/>
         <source>asking to connect</source>
         <translation>žádá o připojení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4294"/>
+        <location filename="SandMan.cpp" line="4435"/>
         <source>%1 is asking to connect</source>
         <translation>%1 žádá o připojení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4298"/>
+        <location filename="SandMan.cpp" line="4439"/>
         <source>%1 is asking to connect an AI agent to Sandboxie-Plus.</source>
         <translation>%1 žádá o připojení agenta AI k Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4299"/>
+        <location filename="SandMan.cpp" line="4440"/>
         <source>Allowing this lets the agent read Sandboxie&apos;s own documentation straight away.
 
 To look at YOUR sandboxes - what exists, what is running, what was blocked - it then has to ask you for a code, which this window will show you. To change anything, start anything or stop anything, it has to ask you again, every time.
@@ -8005,234 +9144,224 @@ Není dosažitelný zevnitř sandboxu.
 Pokud jste právě nepožádali asistenta AI, aby se podíval na Sandboxie, toto odmítněte.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4305"/>
+        <location filename="SandMan.cpp" line="4446"/>
         <source>Allow the Connection</source>
         <translation>Povolit připojení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4315"/>
+        <location filename="SandMan.cpp" line="4456"/>
         <source>the connection was refused</source>
         <translation>připojení bylo odmítnuto</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4316"/>
+        <location filename="SandMan.cpp" line="4457"/>
         <source>not connected</source>
         <translation>nepřipojeno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4319"/>
+        <location filename="SandMan.cpp" line="4460"/>
         <source>MCP: declined a connection request from %1 (%2 in a row - further requests ignored for a minute)</source>
         <translation>MCP: zamítnut požadavek na připojení od %1 (%2krát v řadě – další požadavky budou na minutu ignorovány)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4323"/>
+        <location filename="SandMan.cpp" line="4464"/>
         <source>MCP: declined a connection request from %1</source>
         <translation>MCP: zamítnut požadavek na připojení od %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4329"/>
+        <location filename="SandMan.cpp" line="4470"/>
         <source>the connection was allowed</source>
         <translation>připojení bylo povoleno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4358"/>
+        <location filename="SandMan.cpp" line="4499"/>
         <source>An AI agent</source>
         <translation>Agent AI</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4360"/>
+        <location filename="SandMan.cpp" line="4501"/>
         <source>waiting for the code below to be read to it</source>
         <translation>čeká na přečtení níže uvedeného kódu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4361"/>
+        <location filename="SandMan.cpp" line="4502"/>
         <source>%1 asked to be authorised</source>
         <translation>%1 požádal o autorizaci</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4366"/>
+        <location filename="SandMan.cpp" line="4507"/>
         <source>MCP: %1 is asking to connect; a pairing code is displayed</source>
         <translation>MCP: %1 žádá o připojení; je zobrazen párovací kód</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4371"/>
-        <location filename="SandMan.cpp" line="4392"/>
-        <location filename="SandMan.cpp" line="4400"/>
+        <location filename="SandMan.cpp" line="4512"/>
+        <location filename="SandMan.cpp" line="4533"/>
+        <location filename="SandMan.cpp" line="4541"/>
         <source>an AI agent</source>
         <translation>agent AI</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4378"/>
+        <location filename="SandMan.cpp" line="4519"/>
         <source>this program will be authorised without asking from now on</source>
         <translation>tento program bude napříště autorizován bez ptaní</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4379"/>
+        <location filename="SandMan.cpp" line="4520"/>
         <source>MCP: %1 will be authorised without asking from now on</source>
         <translation>MCP: %1 bude napříště autorizován bez ptaní</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4385"/>
+        <location filename="SandMan.cpp" line="4526"/>
         <source>authorised - it can read freely, and must ask for anything else</source>
         <translation>autorizováno – může volně číst a o cokoli dalšího musí požádat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4386"/>
+        <location filename="SandMan.cpp" line="4527"/>
         <source>%1 is now authorised</source>
         <translation>%1 je nyní autorizován</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4387"/>
+        <location filename="SandMan.cpp" line="4528"/>
         <source>MCP: %1 is now authorised</source>
         <translation>MCP: %1 je nyní autorizován</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4394"/>
+        <location filename="SandMan.cpp" line="4535"/>
         <source>%1 failed to authorise (%2)</source>
         <translation>%1 se nepodařilo autorizovat (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4395"/>
+        <location filename="SandMan.cpp" line="4536"/>
         <source>MCP: %1 failed to authorise (%2)</source>
         <translation>MCP: %1 se nepodařilo autorizovat (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4402"/>
+        <location filename="SandMan.cpp" line="4543"/>
         <source>suspended after an hour idle - it must be authorised again</source>
         <translation>pozastaveno po hodině nečinnosti – musí být znovu autorizováno</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4403"/>
+        <location filename="SandMan.cpp" line="4544"/>
         <source>the session for %1 was suspended after an hour idle</source>
         <translation>relace pro %1 byla pozastavena po hodině nečinnosti</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4404"/>
+        <location filename="SandMan.cpp" line="4545"/>
         <source>MCP: the session for %1 was suspended after an hour idle; it can be resumed by authorising again</source>
         <translation>MCP: relace pro %1 byla pozastavena po hodině nečinnosti; lze ji obnovit opětovnou autorizací</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4412"/>
+        <location filename="SandMan.cpp" line="4553"/>
         <source>MCP: %1</source>
         <translation>MCP: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4775"/>
+        <location filename="SandMan.cpp" line="5028"/>
         <source>The box %1 is configured to use features exclusively available to project supporters.</source>
         <translation>Box %1 je nakonfigurován pro použití funkcí dostupných výhradně podporovatelům projektu.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4780"/>
+        <location filename="SandMan.cpp" line="5033"/>
         <source>The box %1 is configured to use features which require an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>Box %1 je nakonfigurován pro použití funkcí, které vyžadují &lt;b&gt;pokročilý&lt;/b&gt; certifikát podporovatele.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4782"/>
-        <location filename="SandMan.cpp" line="5008"/>
+        <location filename="SandMan.cpp" line="5035"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgradujte svůj certifikát&lt;/a&gt; a odemkněte pokročilé funkce.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5004"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
-        <translation>Vybraná funkce vyžaduje &lt;b&gt;pokročilý&lt;/b&gt; certifikát podporovatele.</translation>
+        <translation type="vanished">Vybraná funkce vyžaduje &lt;b&gt;pokročilý&lt;/b&gt; certifikát podporovatele.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5006"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
-        <translation>&lt;br /&gt;k odemčení této funkce potřebujete úroveň Great Patreon nebo vyšší.</translation>
+        <translation type="vanished">&lt;br /&gt;k odemčení této funkce potřebujete úroveň Great Patreon nebo vyšší.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5018"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>Vybraná sada funkcí je k dispozici pouze podporovatelům projektu.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
+        <translation type="vanished">Vybraná sada funkcí je k dispozici pouze podporovatelům projektu.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5064"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
-        <translation>Certifikát, který se pokoušíte použít, byl zablokován, což znamená, že byl z důvodů porušení zneplatněn. Jakýkoli pokus o jeho použití představuje porušení jeho podmínek použití!</translation>
+        <translation type="vanished">Certifikát, který se pokoušíte použít, byl zablokován, což znamená, že byl z důvodů porušení zneplatněn. Jakýkoli pokus o jeho použití představuje porušení jeho podmínek použití!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5076"/>
         <source>The Certificate Signature is invalid!</source>
-        <translation>Podpis certifikátu je neplatný!</translation>
+        <translation type="vanished">Podpis certifikátu je neplatný!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5077"/>
         <source>The Certificate is not suitable for this product.</source>
-        <translation>Certifikát není vhodný pro tento produkt.</translation>
+        <translation type="vanished">Certifikát není vhodný pro tento produkt.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5078"/>
         <source>The Certificate is node locked.</source>
-        <translation>Certifikát je vázán na uzel (node locked).</translation>
+        <translation type="vanished">Certifikát je vázán na uzel (node locked).</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5082"/>
         <source>The support certificate is not valid.
 Error: %1</source>
-        <translation>Certifikát podpory není platný.
+        <translation type="vanished">Certifikát podpory není platný.
 Chyba: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5146"/>
         <source>The evaluation period has expired!!!</source>
         <oldsource>The evaluation periode has expired!!!</oldsource>
-        <translation>Zkušební období vypršelo!!!</translation>
+        <translation type="vanished">Zkušební období vypršelo!!!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5260"/>
-        <location filename="SandMan.cpp" line="5291"/>
+        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5369"/>
         <source>Don&apos;t ask in future</source>
         <translation>Příště se již neptat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5290"/>
+        <location filename="SandMan.cpp" line="5368"/>
         <source>Do you want to terminate all processes in encrypted sandboxes, and unmount them?</source>
         <translation>Chcete ukončit všechny procesy v šifrovaných sandboxech a odpojit je?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5317"/>
+        <location filename="SandMan.cpp" line="5395"/>
         <source>Please enter the duration, in seconds, for disabling Forced Programs rules.</source>
         <translation>Zadejte prosím dobu trvání v sekundách pro zakázání pravidel vynucených programů.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5416"/>
         <source>No Recovery</source>
         <translation>Bez obnovení</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5344"/>
+        <location filename="SandMan.cpp" line="5422"/>
         <source>No Messages</source>
         <translation>Bez zpráv</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5404"/>
+        <location filename="SandMan.cpp" line="5482"/>
         <source>&lt;b&gt;ERROR:&lt;/b&gt; The Sandboxie-Plus Manager (SandMan.exe) does not have a valid signature (SandMan.exe.sig). Please download a trusted release from the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;official Download page&lt;/a&gt;.</source>
         <translation>&lt;b&gt;CHYBA:&lt;/b&gt; Správce Sandboxie-Plus (SandMan.exe) nemá platný podpis (SandMan.exe.sig). Stáhněte si prosím důvěryhodné vydání z &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;oficiální stránky stahování&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5513"/>
+        <location filename="SandMan.cpp" line="5591"/>
         <source>Maintenance operation failed (%1)</source>
         <translation>Operace údržby selhala (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5520"/>
+        <location filename="SandMan.cpp" line="5598"/>
         <source>Maintenance operation completed</source>
         <translation>Operace údržby dokončena</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5685"/>
+        <location filename="SandMan.cpp" line="5763"/>
         <source>In the Plus UI, this functionality has been integrated into the main sandbox list view.</source>
         <translation>V rozhraní Plus byla tato funkce integrována přímo do hlavního zobrazení seznamu sandboxů.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5686"/>
+        <location filename="SandMan.cpp" line="5764"/>
         <source>Using the box/group context menu, you can move boxes and groups to other groups. You can also use drag and drop to move the items around. Alternatively, you can also use the arrow keys while holding ALT down to move items up and down within their group.&lt;br /&gt;You can create new boxes and groups from the Sandbox menu.</source>
         <translation>Pomocí místní nabídky boxu/skupiny můžete přesouvat boxy a skupiny do jiných skupin. Položky můžete také přesouvat přetažením myší. Případně můžete použít klávesy se šipkami se stisknutou klávesou ALT pro přesun položek nahoru a dolů v rámci jejich skupiny.&lt;br /&gt;Nové boxy a skupiny můžete vytvářet z nabídky Sandbox.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5855"/>
+        <location filename="SandMan.cpp" line="5933"/>
         <source>You are about to edit the Templates.ini, this is generally not recommended.
 This file is part of Sandboxie and all change done to it will be reverted next time Sandboxie is updated.</source>
         <oldsource>You are about to edit the Templates.ini, thsi is generally not recommeded.
@@ -8241,262 +9370,288 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou při příští aktualizaci Sandboxie vráceny zpět.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5941"/>
+        <location filename="SandMan.cpp" line="6019"/>
         <source>No editor could be started for %1. Set one in the settings, under General Config.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5983"/>
+        <location filename="SandMan.cpp" line="6061"/>
         <source>Sandboxie config has been reloaded</source>
         <translation>Konfigurace Sandboxie byla znovu načtena</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6142"/>
+        <location filename="SandMan.cpp" line="6220"/>
         <source>Failed to execute: %1</source>
         <translation>Nepodařilo se spustit: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6143"/>
+        <location filename="SandMan.cpp" line="6221"/>
         <source>Failed to connect to the driver</source>
         <translation>Nepodařilo se připojit k ovladači</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6144"/>
+        <location filename="SandMan.cpp" line="6222"/>
         <source>Failed to communicate with Sandboxie Service: %1</source>
         <translation>Nepodařilo se komunikovat se službou Sandboxie: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6145"/>
+        <location filename="SandMan.cpp" line="6223"/>
         <source>An incompatible Sandboxie %1 was found. Compatible versions: %2</source>
         <translation>Bylo nalezeno nekompatibilní Sandboxie %1. Kompatibilní verze: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6146"/>
+        <location filename="SandMan.cpp" line="6224"/>
         <source>Can&apos;t find Sandboxie installation path.</source>
         <translation>Nelze najít instalační cestu Sandboxie.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6147"/>
+        <location filename="SandMan.cpp" line="6225"/>
         <source>Failed to copy configuration from sandbox %1: %2</source>
         <translation>Nepodařilo se zkopírovat konfiguraci ze sandboxu %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6148"/>
+        <location filename="SandMan.cpp" line="6226"/>
         <source>A sandbox of the name %1 already exists</source>
         <translation>Sandbox s názvem %1 již existuje</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6149"/>
+        <location filename="SandMan.cpp" line="6227"/>
         <source>Failed to delete sandbox %1: %2</source>
         <translation>Nepodařilo se odstranit sandbox %1: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6150"/>
+        <location filename="SandMan.cpp" line="6228"/>
         <source>The sandbox name can not be longer than 32 characters.</source>
         <translation>Název sandboxu nesmí být delší než 32 znaků.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6151"/>
+        <location filename="SandMan.cpp" line="6229"/>
         <source>The sandbox name can not be a device name.</source>
         <translation>Název sandboxu nesmí být názvem zařízení.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6152"/>
+        <location filename="SandMan.cpp" line="6230"/>
         <source>The sandbox name can contain only letters, digits and underscores which are displayed as spaces.</source>
         <translation>Název sandboxu může obsahovat pouze písmena, číslice a podtržítka, která se zobrazují jako mezery.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6153"/>
+        <location filename="SandMan.cpp" line="6231"/>
         <source>Failed to terminate all processes</source>
         <translation>Nepodařilo se ukončit všechny procesy</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6154"/>
+        <location filename="SandMan.cpp" line="6232"/>
         <source>Delete protection is enabled for the sandbox</source>
         <translation>Pro tento sandbox je povolena ochrana před smazáním</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6155"/>
+        <location filename="SandMan.cpp" line="6233"/>
         <source>All sandbox processes must be stopped before the box content can be deleted</source>
         <translation>Před smazáním obsahu boxu musí být zastaveny všechny procesy sandboxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6156"/>
+        <location filename="SandMan.cpp" line="6234"/>
         <source>Error deleting sandbox folder: %1</source>
         <translation>Chyba při mazání složky sandboxu: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6157"/>
+        <location filename="SandMan.cpp" line="6235"/>
         <source>All processes in a sandbox must be stopped before it can be renamed.</source>
         <oldsource>A all processes in a sandbox must be stopped before it can be renamed.</oldsource>
         <translation>Před přejmenováním sandboxu musí být zastaveny všechny procesy v sandboxu.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6160"/>
+        <location filename="SandMan.cpp" line="6238"/>
         <source>Failed to move directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Nepodařilo se přesunout adresář „%1“ do „%2“</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6161"/>
+        <location filename="SandMan.cpp" line="6239"/>
         <source>Failed to move box image &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Nepodařilo se přesunout obraz boxu „%1“ do „%2“</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6162"/>
+        <location filename="SandMan.cpp" line="6240"/>
         <source>This Snapshot operation can not be performed while processes are still running in the box.</source>
         <translation>Tuto operaci se snímky nelze provést, dokud v boxu stále běží procesy.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6163"/>
+        <location filename="SandMan.cpp" line="6241"/>
         <source>Failed to create directory for new snapshot</source>
         <translation>Nepodařilo se vytvořit adresář pro nový snímek</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6165"/>
+        <location filename="SandMan.cpp" line="6243"/>
         <source>Snapshot not found</source>
         <translation>Snímek nebyl nalezen</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6166"/>
+        <location filename="SandMan.cpp" line="6244"/>
         <source>Error merging snapshot directories &apos;%1&apos; with &apos;%2&apos;, the snapshot has not been fully merged.</source>
         <translation>Chyba při slučování adresářů snímků „%1“ s „%2“, snímek nebyl plně sloučen.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6167"/>
+        <location filename="SandMan.cpp" line="6245"/>
         <source>Failed to remove old snapshot directory &apos;%1&apos;</source>
         <translation>Nepodařilo se odebrat starý adresář snímku „%1“</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6168"/>
+        <location filename="SandMan.cpp" line="6246"/>
         <source>Can&apos;t remove a snapshot that is shared by multiple later snapshots</source>
         <translation>Nelze odebrat snímek, který je sdílen více pozdějšími snímky</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6170"/>
+        <location filename="SandMan.cpp" line="6248"/>
         <source>You are not authorized to update configuration in section &apos;%1&apos;</source>
         <translation>Nejste oprávněni aktualizovat konfiguraci v sekci „%1“</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6171"/>
+        <location filename="SandMan.cpp" line="6249"/>
         <source>Failed to set configuration setting %1 in section %2: %3</source>
         <translation>Nepodařilo se nastavit konfigurační volbu %1 v sekci %2: %3</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6172"/>
+        <location filename="SandMan.cpp" line="6250"/>
         <source>Can not create snapshot of an empty sandbox</source>
         <translation>Nelze vytvořit snímek prázdného sandboxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6173"/>
+        <location filename="SandMan.cpp" line="6251"/>
         <source>A sandbox with that name already exists</source>
         <translation>Sandbox s tímto názvem již existuje</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6174"/>
+        <location filename="SandMan.cpp" line="6252"/>
         <source>The config password must not be longer than 64 characters</source>
         <translation>Heslo konfigurace nesmí být delší než 64 znaků</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6175"/>
+        <location filename="SandMan.cpp" line="6253"/>
         <source>The operation was canceled by the user</source>
         <translation>Operace byla uživatelem zrušena</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6176"/>
+        <location filename="SandMan.cpp" line="6254"/>
         <source>The content of an unmounted sandbox can not be deleted</source>
         <oldsource>The content of an un mounted sandbox can not be deleted</oldsource>
         <translation>Obsah nepřipojeného sandboxu nelze smazat</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6178"/>
+        <location filename="SandMan.cpp" line="6256"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6180"/>
+        <location filename="SandMan.cpp" line="6258"/>
         <source>Import/Export not available, 7z.dll could not be loaded</source>
         <translation>Import/export není k dispozici, nepodařilo se načíst 7z.dll</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6181"/>
+        <location filename="SandMan.cpp" line="6259"/>
         <source>Failed to create the box archive</source>
         <translation>Nepodařilo se vytvořit archiv boxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6182"/>
+        <location filename="SandMan.cpp" line="6260"/>
         <source>Failed to open the 7z archive</source>
         <translation>Nepodařilo se otevřít archiv 7z</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6183"/>
+        <location filename="SandMan.cpp" line="6261"/>
         <source>Failed to unpack the box archive</source>
         <translation>Nepodařilo se rozbalit archiv boxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6184"/>
+        <location filename="SandMan.cpp" line="6262"/>
         <source>The selected 7z file is NOT a box archive</source>
         <translation>Vybraný soubor 7z NENÍ archivem boxu</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6185"/>
+        <location filename="SandMan.cpp" line="6263"/>
         <source>Failed to copy directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>Nepodařilo se zkopírovat adresář „%1“ do „%2“</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6217"/>
+        <location filename="SandMan.cpp" line="6295"/>
         <source>Operation failed for %1 item(s).</source>
         <translation>Operace se nezdařila u %1 položek.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6307"/>
+        <location filename="SandMan.cpp" line="6483"/>
+        <source>This documentation is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6491"/>
+        <source>Where do you want to open this documentation?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6493"/>
+        <source>Built-in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6494"/>
+        <source>Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6615"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6616"/>
+        <source>The offline documentation package is unavailable. Cannot open %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6663"/>
         <source>Remember choice for later.</source>
         <translation>Zapamatovat volbu pro později.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6569"/>
+        <location filename="SandMan.cpp" line="6942"/>
         <source>&lt;h3&gt;About Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</source>
         <translation>&lt;h3&gt;O aplikaci Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Verze %1&lt;/p&gt;&lt;p&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6577"/>
+        <location filename="SandMan.cpp" line="6950"/>
         <source>This copy of Sandboxie-Plus is certified for: %1</source>
         <translation>Tato kopie Sandboxie-Plus je certifikována pro: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6579"/>
+        <location filename="SandMan.cpp" line="6952"/>
         <source>Sandboxie-Plus is free for personal and non-commercial use.</source>
         <translation>Sandboxie-Plus je zdarma pro osobní a nekomerční použití.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6585"/>
+        <location filename="SandMan.cpp" line="6958"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6596"/>
+        <location filename="SandMan.cpp" line="6969"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Features: %3&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>Sandboxie-Plus je open-source pokračováním Sandboxie.&lt;br /&gt;Další informace najdete na &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Funkce: %3&lt;br /&gt;&lt;br /&gt;Instalace: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Ikony z &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5151"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
-        <translation>Certifikát podporovatele není pro toto sestavení platný, získejte prosím aktualizovaný certifikát</translation>
+        <translation type="vanished">Certifikát podporovatele není pro toto sestavení platný, získejte prosím aktualizovaný certifikát</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5154"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
         <oldsource>The supporter certificate is expired %1 days ago, please get an updated certificate</oldsource>
-        <translation>Certifikát podporovatele vypršel%1, získejte prosím aktualizovaný certifikát</translation>
+        <translation type="vanished">Certifikát podporovatele vypršel%1, získejte prosím aktualizovaný certifikát</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5155"/>
         <source>, but it remains valid for the current build</source>
-        <translation>, ale pro aktuální sestavení zůstává platný</translation>
+        <translation type="vanished">, ale pro aktuální sestavení zůstává platný</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5157"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
-        <translation>Certifikát podporovatele vyprší za %1 dnů, získejte prosím aktualizovaný certifikát</translation>
+        <translation type="vanished">Certifikát podporovatele vyprší za %1 dnů, získejte prosím aktualizovaný certifikát</translation>
     </message>
     <message>
         <location filename="SbieFindWnd.cpp" line="88"/>
@@ -8522,6 +9677,357 @@ Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou 
         <location filename="main.cpp" line="350"/>
         <source>Sandboxie Manager can not be run sandboxed!</source>
         <translation>Správce Sandboxie nelze spouštět v sandboxu!</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieCert</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="315"/>
+        <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
+        <translation type="unfinished">Toto nevypadá jako certifikát. Zadejte prosím celý certifikát, nikoli jen jeho část.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="316"/>
+        <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
+        <translation type="unfinished">Tento certifikát bohužel není platný pro aktuální sestavení; musíte získat nový certifikát nebo přejít na starší sestavení.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="317"/>
+        <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">Ačkoli tento certifikát vypršel, u aktuálně nainstalované verze zůstávají funkce Plus povoleny. Nebudete však již mít přístup ke službám Sandboxie-Live, včetně aktualizací kompatibility a online databáze řešení problémů.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="318"/>
+        <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
+        <translation type="unfinished">Tento certifikát bohužel vypršel; musíte získat nový certifikát.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="319"/>
+        <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
+        <translation type="unfinished">Zkušební certifikát byl úspěšně použit. Užijte si svou bezplatnou zkušební verzi!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="320"/>
+        <source>Thank you for supporting the development of Sandboxie-Plus.</source>
+        <translation type="unfinished">Děkujeme, že podporujete vývoj Sandboxie-Plus.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="321"/>
+        <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
+        <translation type="unfinished">Je vyžadována povinná bezpečnostní aktualizace vašeho certifikátu podporovatele Sandboxie-Plus. Chcete aktualizovaný certifikát stáhnout nyní?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="322"/>
+        <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
+        <translation type="unfinished">Sandboxie-Plus – Získat ZKUŠEBNÍ certifikát</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="323"/>
+        <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
+You can request up to %3 evaluation certificates for each unique hardware ID.</source>
+        <translation type="unfinished">Zadejte prosím svou e-mailovou adresu pro získání bezplatného %1denního zkušebního certifikátu, který bude vydán na %2 a uzamčen na aktuální hardware.
+Můžete požádat až o %3 zkušebních certifikátů pro každé jedinečné ID hardwaru.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="325"/>
+        <source>The support certificate is not valid.
+Error: %1</source>
+        <translation type="unfinished">Certifikát podpory není platný.
+Chyba: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="326"/>
+        <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
+        <translation type="unfinished">Certifikát, který se pokoušíte použít, byl zablokován, což znamená, že byl z důvodů porušení zneplatněn. Jakýkoli pokus o jeho použití představuje porušení jeho podmínek použití!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="328"/>
+        <source>The evaluation period has expired!!!</source>
+        <translation type="unfinished">Zkušební období vypršelo!!!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="329"/>
+        <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
+        <translation type="unfinished">Certifikát podporovatele není pro toto sestavení platný, získejte prosím aktualizovaný certifikát</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="330"/>
+        <source>The supporter certificate has expired%1, please get an updated certificate</source>
+        <translation type="unfinished">Certifikát podporovatele vypršel%1, získejte prosím aktualizovaný certifikát</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="331"/>
+        <source>, but it remains valid for the current build</source>
+        <translation type="unfinished">, ale pro aktuální sestavení zůstává platný</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="332"/>
+        <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
+        <translation type="unfinished">Certifikát podporovatele vyprší za %1 dnů, získejte prosím aktualizovaný certifikát</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="334"/>
+        <source>Sandboxie Support</source>
+        <translation type="unfinished">Podpora Sandboxie</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="335"/>
+        <source>Sandboxie-Plus Version: %1</source>
+        <translation type="unfinished">Verze Sandboxie-Plus: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="336"/>
+        <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
+        <translation type="unfinished">Toto nevypadá jako sériové číslo Sandboxie-Plus.&lt;br /&gt;Pokud jste se pokusili zadat UpdateKey nebo Signature z certifikátu, není to správné; zadejte místo toho do textového pole výše celý certifikát.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="339"/>
+        <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
+        <translation type="unfinished">Pokoušíte se použít klíč pro upgrade funkcí (Upgrade-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.&lt;br /&gt;Chcete-li používat pokročilé funkce, musíte získat jak standardní certifikát, tak klíč pro upgrade funkcí k odemčení pokročilé funkcionality.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="342"/>
+        <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
+        <translation type="unfinished">Pokoušíte se použít klíč pro obnovení (Renew-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="344"/>
+        <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">Tento certifikát podporovatele vypršel; &lt;a href=&quot;%1&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="345"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Pro aktuální sestavení zůstávají funkce Plus povoleny&lt;/font&gt;, ale již nemáte přístup ke službám Sandboxie-Live, včetně aktualizací kompatibility a online databáze řešení problémů.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="346"/>
+        <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">Tento certifikát podporovatele &lt;font color=&apos;red&apos;&gt;vyprší za %1 dnů&lt;/font&gt;; &lt;a href=&quot;%2&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="347"/>
+        <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Využili jste %1/%2 zkušebních certifikátů. Nelze vygenerovat žádné další bezplatné certifikáty.&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="348"/>
+        <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Získejte bezplatný zkušební certifikát&lt;/a&gt; a užívejte si všechny prémiové funkce po dobu %1 dnů.&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="349"/>
+        <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
+        <translation type="unfinished">Můžete požádat o bezplatný %1denní zkušební certifikát až %2krát pro jedno ID hardwaru.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="350"/>
+        <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
+        <translation type="unfinished">Udržovat Sandboxie aktuální s průběžnými vydáními Windows a kompatibilní se všemi webovými prohlížeči je nikdy nekončící úsilí. Vývoj můžete podpořit &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;přímým přispěním projektu&lt;/a&gt;, vyjádřením podpory &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;zakoupením certifikátu podporovatele&lt;/a&gt;, tím, že se stanete patronem &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;předplatným na Patreonu&lt;/a&gt;, nebo &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;příspěvkem přes PayPal&lt;/a&gt;.&lt;br /&gt;Vaše podpora hraje zásadní roli v dalším rozvoji a údržbě Sandboxie.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="351"/>
+        <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
+        <translation type="unfinished">Podporovatelé projektu Sandboxie-Plus mohou získat &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;. Je to jako licenční klíč, ale pro skvělé lidi používající open-source software. :-)</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="352"/>
+        <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Průvodce používáním certifikátu&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="353"/>
+        <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
+        <translation type="unfinished">Získat / upgradovat / obnovit certifikát pomocí sériového čísla</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="354"/>
+        <source>In the future, don&apos;t notify about certificate expiration</source>
+        <translation type="unfinished">V budoucnu neupozorňovat na vypršení certifikátu</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="356"/>
+        <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
+        <translation type="unfinished">Více o &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;kanálu Insider&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="358"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">Aktualizátor Sandboxie</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="359"/>
+        <source>Check periodically for new Sandboxie-Plus versions</source>
+        <translation type="unfinished">Pravidelně kontrolovat nové verze Sandboxie-Plus</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="360"/>
+        <source>Supporter certificate required for access</source>
+        <translation type="unfinished">Pro přístup je vyžadován certifikát podporovatele</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="361"/>
+        <source>Supporter certificate required for automation</source>
+        <translation type="unfinished">Pro automatizaci je vyžadován certifikát podporovatele</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="364"/>
+        <source>Sandboxie-Plus - Support Reminder</source>
+        <translation type="unfinished">Sandboxie-Plus – Připomenutí podpory</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
+        <translation type="unfinished">Boxy se zvýšeným zabezpečením/soukromím a aplikační boxy (SBox): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Enabled</source>
+        <translation type="unfinished">Povoleno</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Disabled</source>
+        <translation type="unfinished">Zakázáno</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <source>Encrypted Sandboxes (EBox): %1</source>
+        <translation type="unfinished">Šifrované sandboxy (EBox): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <source>Network Interception (NetI): %1</source>
+        <translation type="unfinished">Zachycování sítě (NetI): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Sandboxie Desktop (Desk): %1</source>
+        <translation type="unfinished">Sandboxie Desktop (Desk): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="462"/>
+        <source>Options: %1</source>
+        <translation type="unfinished">Možnosti: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="490"/>
+        <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
+        <translation type="unfinished">Vybraná funkce vyžaduje &lt;b&gt;pokročilý&lt;/b&gt; certifikát podporovatele.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="492"/>
+        <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
+        <translation type="unfinished">&lt;br /&gt;k odemčení této funkce potřebujete úroveň Great Patreon nebo vyšší.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="494"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgradujte svůj certifikát&lt;/a&gt; a odemkněte pokročilé funkce.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="496"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="504"/>
+        <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">Vybraná sada funkcí je k dispozici pouze podporovatelům projektu.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="507"/>
+        <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">Vybraná sada funkcí je k dispozici pouze podporovatelům projektu. Procesy spuštěné v boxu s touto povolenou sadou funkcí bez certifikátu podporovatele budou po 5 minutách ukončeny.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Staňte se podporovatelem projektu&lt;/a&gt; a získejte &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="744"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
+If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
+        <translation type="unfinished">Toto sestavení Insider vyžaduje speciální certifikát typu GREAT_PATREON, PERSONAL-HUGE nebo CONTRIBUTOR.
+Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkontrolovat aktualizaci vašeho certifikátu.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="752"/>
+        <location filename="SbieSupport.cpp" line="946"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
+        <translation type="unfinished">Toto sestavení Insider vyžaduje speciální certifikát typu GREAT_PATREON, PERSONAL-HUGE nebo CONTRIBUTOR.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="773"/>
+        <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
+        <translation type="unfinished">V tomto systému došlo k pokusu o použití zablokovaného certifikátu. Toto jednání porušuje podmínky použití certifikátu podpory. Nyní si musíte zakoupit platný certifikát, protože používání bezplatné verze bylo omezeno.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="861"/>
+        <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
+        <translation type="unfinished">Toto je &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exkluzivní sestavení Insider&lt;/a&gt; aplikace Sandboxie-Plus; je k dispozici pouze &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;podporovatelům na Patreonu&lt;/a&gt; vyšších úrovní i přispěvatelům projektu a vlastníkům certifikátu podporovatele HUGE.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="867"/>
+        <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Nainstalovaný certifikát podporovatele umožňuje aktivní provoz na &lt;b&gt;%1 místech (seats)&lt;/b&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="869"/>
+        <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Zdá se však, že ve vaší síti je %1 instancí Sandboxie-Plus; &lt;font color=&apos;red&apos;&gt;musíte získat další &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;certifikáty podpory&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="876"/>
+        <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Nainstalovaný certifikát podporovatele &lt;b&gt;vypršel před %1 dny&lt;/b&gt; a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;musí být obnoven&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="878"/>
+        <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Sandboxie-Plus jste nainstalovali před více než %1 dny.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="880"/>
+        <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">&lt;u&gt;Komerční použití Sandboxie po uplynutí zkušebního období&lt;/u&gt; vyžaduje platný &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;certifikát podpory&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="887"/>
+        <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Nainstalovaný certifikát podporovatele je &lt;b&gt;zastaralý&lt;/b&gt; a &lt;u&gt;není platný pro &lt;b&gt;tuto verzi&lt;/b&gt;&lt;/u&gt; Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="889"/>
+        <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Nainstalovaný certifikát podporovatele &lt;b&gt;vypršel&lt;/b&gt; a &lt;u&gt;mělo by dojít k jeho obnovení&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="891"/>
+        <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;Sandboxie-Plus používáte již déle než %1 dnů.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="894"/>
+        <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Sandboxie na ARM64 vyžaduje pro další používání platný certifikát podporovatele.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="896"/>
+        <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">Osobní použití Sandboxie je na x86/x64 bezplatné, ačkoli některé funkce jsou k dispozici pouze podporovatelům projektu.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="899"/>
+        <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
+        <translation type="unfinished">Pokračujte prosím v &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;podpoře projektu&lt;/a&gt; obnovením svého &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikátu podporovatele&lt;/a&gt; a nadále používejte &lt;b&gt;rozšířenou funkcionalitu&lt;/b&gt; v nových sestaveních.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="902"/>
+        <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
+        <translation type="unfinished">Sandboxie &lt;u&gt;bez&lt;/u&gt; platného certifikátu podporovatele se někdy na &lt;b&gt;&lt;font color=&apos;red&apos;&gt;několik sekund pozastaví&lt;/font&gt;&lt;/b&gt;. Tato pauza vám umožňuje zvážit &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;zakoupení certifikátu podporovatele&lt;/a&gt; nebo jeho &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;získání přispěním&lt;/a&gt; projektu. &lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;Certifikát podporovatele&lt;/a&gt; nejen odstraňuje toto připomenutí, ale také umožňuje &lt;b&gt;exkluzivní rozšířenou funkcionalitu&lt;/b&gt; poskytující lepší zabezpečení a kompatibilitu.</translation>
     </message>
 </context>
 <context>
@@ -8832,6 +10338,72 @@ Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou 
         <location filename="SbiePlusAPI_win.cpp" line="322"/>
         <source>Failed to get update count</source>
         <translation>Nepodařilo se zjistit počet aktualizací</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieUpdater</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="38"/>
+        <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
+        <translation type="unfinished">Chcete zkontrolovat, zda je k dispozici nová verze Sandboxie-Plus?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="39"/>
+        <source>No new updates found, your Sandboxie-Plus is up-to-date.
+
+Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
+        <translation type="unfinished">Nebyly nalezeny žádné nové aktualizace, váš Sandboxie-Plus je aktuální.
+
+Poznámka: Kontrola aktualizací často zaostává za nejnovějším vydáním na GitHubu, aby byly nabízeny pouze otestované aktualizace.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="41"/>
+        <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Je k dispozici nová verze Sandboxie-Plus.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;Nová verze:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="42"/>
+        <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Nový instalační program Sandboxie-Plus byl stažen do následujícího umístění:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Chcete zahájit instalaci? Pokud běží nějaké programy v sandboxu, budou ukončeny.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="43"/>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;Aktualizace pro Sandboxie-Plus byly staženy.&lt;/p&gt;&lt;p&gt;Chcete tyto aktualizace použít? Pokud běží nějaké programy v sandboxu, budou ukončeny.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="44"/>
+        <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
+
+Do you still want to update?</source>
+        <translation type="unfinished">Váš certifikát podporovatele Sandboxie-Plus vypršel, nicméně pro aktuální sestavení, které používáte, zůstává aktivní; při aktualizaci na novější sestavení budou exkluzivní funkce podporovatelů zakázány.
+
+Chcete přesto aktualizovat?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="211"/>
+        <source>Keep Troubleshooting scripts up to date</source>
+        <translation type="unfinished">Udržovat skripty řešení problémů aktuální</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="212"/>
+        <source>Keep add-on list up to date</source>
+        <translation type="unfinished">Udržovat seznam doplňků aktuální</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="257"/>
+        <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
+        <translation type="unfinished">Pro zajištění optimální kompatibility s vaším softwarem potřebuje Sandboxie aktualizovat své šablony kompatibility. Chcete pokračovat?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="258"/>
+        <source>Enable auto template updates</source>
+        <translation type="unfinished">Povolit automatické aktualizace šablon</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="299"/>
+        <source>There is a new Templates.ini available, do you want to download it?</source>
+        <translation type="unfinished">Je k dispozici nový soubor Templates.ini, chcete jej stáhnout?</translation>
     </message>
 </context>
 <context>
@@ -9553,33 +11125,33 @@ Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2936"/>
+        <location filename="Views/SbieView.cpp" line="2942"/>
         <source>Starts the program stopped, with Wine&apos;s debugger waiting for gdb or an IDE.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2937"/>
+        <location filename="Views/SbieView.cpp" line="2943"/>
         <source>The box has a network of its own (blocked, or with firewall rules): the port Wine&apos;s debugger waits on cannot be reached from here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2982"/>
+        <location filename="Views/SbieView.cpp" line="2988"/>
         <source>No free port was found for the debugger.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3084"/>
-        <location filename="Views/SbieView.cpp" line="3158"/>
+        <location filename="Views/SbieView.cpp" line="3090"/>
+        <location filename="Views/SbieView.cpp" line="3164"/>
         <source>Unable to refresh Start Menu</source>
         <translation>Nelze obnovit nabídku Start</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3114"/>
+        <location filename="Views/SbieView.cpp" line="3120"/>
         <source>Refreshing…</source>
         <translation>Obnovuji…</translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3162"/>
+        <location filename="Views/SbieView.cpp" line="3168"/>
         <source>No sandbox Start Menu entries</source>
         <translation>Žádné položky nabídky Start v sandboxu</translation>
     </message>
@@ -9659,17 +11231,17 @@ Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou 
 <context>
     <name>CScriptManager</name>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="85"/>
+        <location filename="Engine/ScriptManager.cpp" line="96"/>
         <source>Fatal error, failed to load troubleshooting instructions!</source>
         <translation>Závažná chyba, nepodařilo se načíst pokyny pro řešení problémů!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="159"/>
+        <location filename="Engine/ScriptManager.cpp" line="170"/>
         <source>Error, troubleshooting instructions duplicated %1 (%2 &lt;-&gt; %3)!</source>
         <translation>Chyba, pokyny pro řešení problémů jsou duplicitní: %1 (%2 &lt;-&gt; %3)!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="245"/>
+        <location filename="Engine/ScriptManager.cpp" line="256"/>
         <source>Downloaded troubleshooting instructions are corrupted!</source>
         <translation>Stažené pokyny pro řešení problémů jsou poškozené!</translation>
     </message>
@@ -9695,365 +11267,433 @@ Tento soubor je součástí Sandboxie a všechny v něm provedené změny budou 
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="214"/>
+        <location filename="Windows/SettingsWindow.cpp" line="229"/>
         <source>Sandboxie Plus - Global Settings</source>
         <oldsource>Sandboxie Plus - Settings</oldsource>
         <translation>Sandboxie Plus – Globální nastavení</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="328"/>
+        <location filename="Windows/SettingsWindow.cpp" line="343"/>
         <source>Auto Detection</source>
         <translation>Automatická detekce</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="349"/>
-        <location filename="Windows/SettingsWindow.cpp" line="353"/>
+        <location filename="Windows/SettingsWindow.cpp" line="364"/>
+        <location filename="Windows/SettingsWindow.cpp" line="368"/>
         <source>Don&apos;t integrate links</source>
         <translation>Neintegrovat odkazy</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="350"/>
-        <location filename="Windows/SettingsWindow.cpp" line="354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="369"/>
         <source>As sub group</source>
         <translation>Jako podskupinu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="351"/>
-        <location filename="Windows/SettingsWindow.cpp" line="355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="366"/>
+        <location filename="Windows/SettingsWindow.cpp" line="370"/>
         <source>Fully integrate</source>
         <translation>Plně integrovat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="357"/>
+        <location filename="Windows/SettingsWindow.cpp" line="372"/>
         <source>Don&apos;t show any icon</source>
         <oldsource>Don&apos;t integrate links</oldsource>
         <translation>Nezobrazovat žádnou ikonu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="358"/>
+        <location filename="Windows/SettingsWindow.cpp" line="373"/>
         <source>Show Plus icon</source>
         <translation>Zobrazit ikonu Plus</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="359"/>
+        <location filename="Windows/SettingsWindow.cpp" line="374"/>
         <source>Show Classic icon</source>
         <translation>Zobrazit klasickou ikonu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="361"/>
+        <location filename="Windows/SettingsWindow.cpp" line="376"/>
         <source>All Boxes</source>
         <translation>Všechny boxy</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="362"/>
+        <location filename="Windows/SettingsWindow.cpp" line="377"/>
         <source>Active + Pinned</source>
         <translation>Aktivní + připnuté</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="363"/>
+        <location filename="Windows/SettingsWindow.cpp" line="378"/>
         <source>Pinned Only</source>
         <translation>Pouze připnuté</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="367"/>
+        <location filename="Windows/SettingsWindow.cpp" line="382"/>
         <source>Close to Tray</source>
         <translation>Zavřít na hlavní panel (tray)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="368"/>
+        <location filename="Windows/SettingsWindow.cpp" line="383"/>
         <source>Prompt before Close</source>
         <translation>Dotázat se před zavřením</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="369"/>
+        <location filename="Windows/SettingsWindow.cpp" line="384"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="370"/>
+        <location filename="Windows/SettingsWindow.cpp" line="385"/>
         <source>Hide (Run invisible in Background)</source>
         <translation>Skrýt (běží neviditelně na pozadí)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="474"/>
+        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>None</source>
         <translation>Žádné</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="475"/>
+        <location filename="Windows/SettingsWindow.cpp" line="492"/>
         <source>Native</source>
         <translation>Nativní</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="476"/>
+        <location filename="Windows/SettingsWindow.cpp" line="493"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="478"/>
         <source>Every Day</source>
-        <translation>Každý den</translation>
+        <translation type="vanished">Každý den</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="479"/>
         <source>Every Week</source>
-        <translation>Každý týden</translation>
+        <translation type="vanished">Každý týden</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="480"/>
         <source>Every 2 Weeks</source>
-        <translation>Každé 2 týdny</translation>
+        <translation type="vanished">Každé 2 týdny</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="481"/>
         <source>Every 30 days</source>
-        <translation>Každých 30 dnů</translation>
+        <translation type="vanished">Každých 30 dnů</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="483"/>
         <source>Ignore</source>
-        <translation>Ignorovat</translation>
+        <translation type="vanished">Ignorovat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="495"/>
+        <location filename="Windows/SettingsWindow.cpp" line="497"/>
         <source>%1</source>
         <oldsource>%1 %</oldsource>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4003"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3404"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="3541"/>
         <source>Autocomplete Consent Required</source>
         <translation>Vyžadován souhlas s automatickým doplňováním</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3462"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3471"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
-        <translation>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+        <translation type="vanished">HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3467"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
-        <translation>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(kopírovat)&lt;/a&gt;</translation>
+        <translation type="vanished">HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(kopírovat)&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3480"/>
         <source>Sandboxie-Plus Version: %1</source>
-        <translation>Verze Sandboxie-Plus: %1</translation>
+        <translation type="vanished">Verze Sandboxie-Plus: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="996"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1017"/>
         <source>Search for settings</source>
         <translation>Hledat nastavení</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1400"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1407"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1408"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1418"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1571"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1578"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1579"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1589"/>
         <source>Run &amp;Sandboxed</source>
         <translation>Spustit &amp;v sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1921"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2085"/>
         <source>kilobytes (%1)</source>
         <translation>kilobajty (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2010"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2174"/>
         <source>Volume not attached</source>
         <translation>Svazek není připojen</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3555"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>Tento certifikát podporovatele vypršel; &lt;a href=&quot;%1&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
+        <translation type="vanished">Tento certifikát podporovatele vypršel; &lt;a href=&quot;%1&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3635"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Využili jste %1/%2 zkušebních certifikátů. Nelze vygenerovat žádné další bezplatné certifikáty.&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Využili jste %1/%2 zkušebních certifikátů. Nelze vygenerovat žádné další bezplatné certifikáty.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Získejte bezplatný zkušební certifikát&lt;/a&gt; a užívejte si všechny prémiové funkce po dobu %1 dnů.&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Získejte bezplatný zkušební certifikát&lt;/a&gt; a užívejte si všechny prémiové funkce po dobu %1 dnů.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3568"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <oldsource>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</oldsource>
-        <translation>Tento certifikát podporovatele &lt;font color=&apos;red&apos;&gt;vyprší za %1 dnů&lt;/font&gt;; &lt;a href=&quot;%2&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
+        <translation type="vanished">Tento certifikát podporovatele &lt;font color=&apos;red&apos;&gt;vyprší za %1 dnů&lt;/font&gt;; &lt;a href=&quot;%2&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="470"/>
+        <location filename="Windows/SettingsWindow.cpp" line="487"/>
         <source>Remember previous state</source>
         <oldsource>Remember previouse state</oldsource>
         <translation>Zapamatovat předchozí stav</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="471"/>
+        <location filename="Windows/SettingsWindow.cpp" line="488"/>
         <source>Expand all groups</source>
         <translation>Rozbalit všechny skupiny</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="472"/>
+        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Collapse all groups</source>
         <translation>Sbalit všechny skupiny</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3459"/>
         <source>Click to reveal</source>
-        <translation>Kliknutím zobrazíte</translation>
+        <translation type="vanished">Kliknutím zobrazíte</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3460"/>
         <source>Click to hide</source>
         <oldsource>Click to hide
 Right-click to copy</oldsource>
-        <translation>Kliknutím skryjete</translation>
+        <translation type="vanished">Kliknutím skryjete</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3603"/>
         <source>Expires in: %1 days</source>
         <oldsource>Expires: %1 Days ago</oldsource>
-        <translation>Vyprší za: %1 dnů</translation>
+        <translation type="vanished">Vyprší za: %1 dnů</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3607"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
-        <translation>; oprávnění podporovatelé na Patreonu mohou vždy &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;získat aktualizovaný certifikát&lt;/a&gt; z xanasoft.com</translation>
+        <translation type="vanished">; oprávnění podporovatelé na Patreonu mohou vždy &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;získat aktualizovaný certifikát&lt;/a&gt; z xanasoft.com</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3619"/>
         <source>Options: %1</source>
-        <translation>Možnosti: %1</translation>
+        <translation type="vanished">Možnosti: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
-        <translation>Boxy se zvýšeným zabezpečením/soukromím a aplikační boxy (SBox): %1</translation>
+        <translation type="vanished">Boxy se zvýšeným zabezpečením/soukromím a aplikační boxy (SBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Enabled</source>
-        <translation>Povoleno</translation>
+        <translation type="vanished">Povoleno</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="404"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
+        <location filename="Windows/SettingsWindow.cpp" line="420"/>
         <source>Disabled</source>
         <translation>Zakázáno</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="345"/>
+        <location filename="Windows/SettingsWindow.cpp" line="360"/>
         <source>Arabic (Morocco) - LTR</source>
         <translation>Arabština (Maroko) – LTR</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="364"/>
-        <location filename="Windows/SettingsWindow.cpp" line="619"/>
+        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="651"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="380"/>
         <source>Shift</source>
         <translation>Shift</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="371"/>
+        <location filename="Windows/SettingsWindow.cpp" line="386"/>
         <source>Sandbox name</source>
         <translation>Název sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="372"/>
+        <location filename="Windows/SettingsWindow.cpp" line="387"/>
         <source>Sandbox alias</source>
         <translation>Alias sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="373"/>
+        <location filename="Windows/SettingsWindow.cpp" line="388"/>
         <source>Sandbox alias and name</source>
         <translation>Alias a název sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="376"/>
+        <location filename="Windows/SettingsWindow.cpp" line="391"/>
         <source>Same as main</source>
         <translation>Stejné jako hlavní</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="377"/>
+        <location filename="Windows/SettingsWindow.cpp" line="392"/>
         <source>Keep current monitor</source>
         <translation>Zachovat aktuální monitor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="378"/>
+        <location filename="Windows/SettingsWindow.cpp" line="393"/>
         <source>Active monitor</source>
         <translation>Aktivní monitor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="394"/>
         <source>Primary monitor</source>
         <translation>Hlavní monitor</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="446"/>
+        <location filename="Windows/SettingsWindow.cpp" line="462"/>
         <source>Unknown Display</source>
         <translation>Neznámý displej</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="448"/>
+        <location filename="Windows/SettingsWindow.cpp" line="464"/>
         <source>Display %1: %2</source>
         <translation>Displej %1: %2</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="450"/>
+        <location filename="Windows/SettingsWindow.cpp" line="466"/>
         <source> (Primary)</source>
         <translation> (hlavní)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="620"/>
+        <location filename="Windows/SettingsWindow.cpp" line="652"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while %1 is held (default), checked = always.</source>
         <translation>Třífázové chování: nezaškrtnuto = nikdy, částečně zaškrtnuto = pouze při podržení %1 (výchozí), zaškrtnuto = vždy.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1508"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1227"/>
+        <source>Global Settings</source>
+        <translation type="unfinished">Globální nastavení</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1231"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1236"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">Integrace do prostředí</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1238"/>
+        <source>User Interface</source>
+        <translation type="unfinished">Uživatelské rozhraní</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1240"/>
+        <source>Sandbox Storage Locations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1241"/>
+        <source>Software Compatibility</source>
+        <translation type="unfinished">Kompatibilita softwaru</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1243"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">Aktualizátor Sandboxie</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1245"/>
+        <source>Add-Ons Manager</source>
+        <translation type="unfinished">Správce doplňků</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1257"/>
+        <source>Configuration Protection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Unreadable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1344"/>
+        <source>Status: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1346"/>
+        <source>Location: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
+        <source>Size: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1348"/>
+        <source>Modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Not specified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1679"/>
         <source>The desktop&apos;s text editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1880"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2035"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation>AllowAiAgent=n v Sandboxie.ini toto zakáže na celém počítači.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1885"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2040"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation>AiAgentRequirePairing=y v Sandboxie.ini znamená, že kód nelze prominout.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2045"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation>AiAgentRequireConfirmation=y v Sandboxie.ini ponechává potvrzování zapnuté.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2536"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2642"/>
         <source>This change may affect multiple existing sandboxes.</source>
         <translation>Tato změna může ovlivnit více existujících sandboxů.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2537"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2643"/>
         <source>This change affects an existing sandbox.</source>
         <translation>Tato změna ovlivňuje existující sandbox.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2538"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2644"/>
         <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
 
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
@@ -10066,148 +11706,123 @@ Chcete-li i nadále používat stávající obsah sandboxu v novém umístění,
 Pokračovat ve změně FileRootPath?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2864"/>
         <source>Checking software compatibility...</source>
         <translation>Kontroluji kompatibilitu softwaru...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
-        <translation>Šifrované sandboxy (EBox): %1</translation>
+        <translation type="vanished">Šifrované sandboxy (EBox): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
         <source>Network Interception (NetI): %1</source>
-        <translation>Zachycování sítě (NetI): %1</translation>
+        <translation type="vanished">Zachycování sítě (NetI): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Sandboxie Desktop (Desk): %1</source>
-        <translation>Sandboxie Desktop (Desk): %1</translation>
+        <translation type="vanished">Sandboxie Desktop (Desk): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3657"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
-        <translation>Toto nevypadá jako sériové číslo Sandboxie-Plus.&lt;br /&gt;Pokud jste se pokusili zadat UpdateKey nebo Signature z certifikátu, není to správné; zadejte místo toho do textového pole výše celý certifikát.</translation>
+        <translation type="vanished">Toto nevypadá jako sériové číslo Sandboxie-Plus.&lt;br /&gt;Pokud jste se pokusili zadat UpdateKey nebo Signature z certifikátu, není to správné; zadejte místo toho do textového pole výše celý certifikát.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3664"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a preexisting supporter certificate. Please note that these type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) require you to have a preexisting valid supporter certificate, it is useless without one.&lt;br /&gt;If you want to use the advanced features you need to obtain booth a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
-        <translation>Pokoušíte se použít klíč pro upgrade funkcí (Upgrade-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.&lt;br /&gt;Chcete-li používat pokročilé funkce, musíte získat jak standardní certifikát, tak klíč pro upgrade funkcí k odemčení pokročilé funkcionality.</translation>
+        <translation type="vanished">Pokoušíte se použít klíč pro upgrade funkcí (Upgrade-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.&lt;br /&gt;Chcete-li používat pokročilé funkce, musíte získat jak standardní certifikát, tak klíč pro upgrade funkcí k odemčení pokročilé funkcionality.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3670"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having a preexisting supporter certificate. Please note that these type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) require you to have a preexisting supporter certificate, it is useless without one.</oldsource>
-        <translation>Pokoušíte se použít klíč pro obnovení (Renew-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.</translation>
+        <translation type="vanished">Pokoušíte se použít klíč pro obnovení (Renew-Key), aniž byste zadali předchozí certifikát podporovatele. Upozorňujeme, že tento typ klíče (&lt;b&gt;jak je jasně uvedeno tučně na webu&lt;/b&gt;) vyžaduje existující platný certifikát podporovatele; bez něj je k ničemu.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3675"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <oldsource>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and got this key by mistake, please contact us by email (provided on our website) to resolve this issue.&lt;/u&gt;</oldsource>
-        <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Pokud jste si nepřečetli popis produktu a získali tento klíč omylem, kontaktujte nás prosím e-mailem (uvedeným na našem webu) a tento problém vyřešíme.&lt;/u&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Pokud jste si nepřečetli popis produktu a získali tento klíč omylem, kontaktujte nás prosím e-mailem (uvedeným na našem webu) a tento problém vyřešíme.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
-        <translation>Sandboxie-Plus – Získat ZKUŠEBNÍ certifikát</translation>
+        <translation type="vanished">Sandboxie-Plus – Získat ZKUŠEBNÍ certifikát</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
-        <translation>Zadejte prosím svou e-mailovou adresu pro získání bezplatného %1denního zkušebního certifikátu, který bude vydán na %2 a uzamčen na aktuální hardware.
+        <translation type="vanished">Zadejte prosím svou e-mailovou adresu pro získání bezplatného %1denního zkušebního certifikátu, který bude vydán na %2 a uzamčen na aktuální hardware.
 Můžete požádat až o %3 zkušebních certifikátů pro každé jedinečné ID hardwaru.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Error retrieving certificate: %1</source>
         <oldsource>Error retriving certificate: %1</oldsource>
-        <translation>Chyba při získávání certifikátu: %1</translation>
+        <translation type="vanished">Chyba při získávání certifikátu: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Unknown Error (probably a network issue)</source>
-        <translation>Neznámá chyba (pravděpodobně problém se sítí)</translation>
+        <translation type="vanished">Neznámá chyba (pravděpodobně problém se sítí)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3788"/>
         <source>Contributor</source>
-        <translation>Přispěvatel</translation>
+        <translation type="vanished">Přispěvatel</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3790"/>
         <source>Eternal</source>
-        <translation>Trvalý (Eternal)</translation>
+        <translation type="vanished">Trvalý (Eternal)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3792"/>
         <source>Developer</source>
-        <translation>Vývojář</translation>
+        <translation type="vanished">Vývojář</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3794"/>
         <source>Business</source>
-        <translation>Firemní (Business)</translation>
+        <translation type="vanished">Firemní (Business)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3796"/>
         <source>Personal</source>
-        <translation>Osobní (Personal)</translation>
+        <translation type="vanished">Osobní (Personal)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3798"/>
         <source>Great Patreon</source>
-        <translation>Great Patreon</translation>
+        <translation type="vanished">Great Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3800"/>
         <source>Patreon</source>
-        <translation>Patreon</translation>
+        <translation type="vanished">Patreon</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3802"/>
         <source>Family</source>
-        <translation>Rodinný (Family)</translation>
+        <translation type="vanished">Rodinný (Family)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3806"/>
         <source>Evaluation</source>
-        <translation>Zkušební (Evaluation)</translation>
+        <translation type="vanished">Zkušební (Evaluation)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3808"/>
         <source>Type %1</source>
-        <translation>Typ %1</translation>
+        <translation type="vanished">Typ %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3838"/>
         <source>Advanced</source>
-        <translation>Pokročilé</translation>
+        <translation type="vanished">Pokročilé</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3840"/>
         <source>Advanced (L)</source>
-        <translation>Pokročilé (L)</translation>
+        <translation type="vanished">Pokročilé (L)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3842"/>
         <source>Max Level</source>
-        <translation>Maximální úroveň</translation>
+        <translation type="vanished">Maximální úroveň</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3844"/>
         <source>Level %1</source>
-        <translation>Úroveň %1</translation>
+        <translation type="vanished">Úroveň %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4005"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3543"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>Funkce automatického doplňování vyžaduje k pokračování váš souhlas.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4007"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3545"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -10220,338 +11835,310 @@ Zvolte režim automatického doplňování:
 %1 Při psaní: Návrhy automatického doplňování během psaní.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4015"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3553"/>
         <source>Manual</source>
         <translation>Ručně</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4016"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3554"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Spouští návrhy automatického doplňování pomocí %1.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4018"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3556"/>
         <source>While Typing</source>
         <translation>Při psaní</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4019"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3557"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Spouští návrhy automatického doplňování během psaní.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4022"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Ponechává návrhy automatického doplňování zakázané.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4021"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3559"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2039"/>
         <source>Supporter certificate required for access</source>
-        <translation>Pro přístup je vyžadován certifikát podporovatele</translation>
+        <translation type="vanished">Pro přístup je vyžadován certifikát podporovatele</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2056"/>
         <source>Supporter certificate required for automation</source>
-        <translation>Pro automatizaci je vyžadován certifikát podporovatele</translation>
+        <translation type="vanished">Pro automatizaci je vyžadován certifikát podporovatele</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3885"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
-        <translation>Tento certifikát bohužel není platný pro aktuální sestavení; musíte získat nový certifikát nebo přejít na starší sestavení.</translation>
+        <translation type="vanished">Tento certifikát bohužel není platný pro aktuální sestavení; musíte získat nový certifikát nebo přejít na starší sestavení.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3887"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>Ačkoli tento certifikát vypršel, u aktuálně nainstalované verze zůstávají funkce Plus povoleny. Nebudete však již mít přístup ke službám Sandboxie-Live, včetně aktualizací kompatibility a online databáze řešení problémů.</translation>
+        <translation type="vanished">Ačkoli tento certifikát vypršel, u aktuálně nainstalované verze zůstávají funkce Plus povoleny. Nebudete však již mít přístup ke službám Sandboxie-Live, včetně aktualizací kompatibility a online databáze řešení problémů.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3889"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
-        <translation>Tento certifikát bohužel vypršel; musíte získat nový certifikát.</translation>
+        <translation type="vanished">Tento certifikát bohužel vypršel; musíte získat nový certifikát.</translation>
     </message>
     <message>
         <location filename="Engine/BoxObject.cpp" line="110"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1443"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1614"/>
         <source>Sandboxed Web Browser</source>
         <translation>Webový prohlížeč v sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="484"/>
-        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Notify</source>
-        <translation>Upozornit</translation>
+        <translation type="vanished">Upozornit</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="485"/>
-        <location filename="Windows/SettingsWindow.cpp" line="490"/>
         <source>Download &amp; Notify</source>
-        <translation>Stáhnout a upozornit</translation>
+        <translation type="vanished">Stáhnout a upozornit</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="486"/>
-        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>Download &amp; Install</source>
-        <translation>Stáhnout a nainstalovat</translation>
+        <translation type="vanished">Stáhnout a nainstalovat</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="677"/>
+        <location filename="Windows/SettingsWindow.cpp" line="710"/>
         <source>Browse for Program</source>
         <translation>Procházet a vybrat program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="807"/>
+        <location filename="Windows/SettingsWindow.cpp" line="840"/>
         <source>Add %1 Template</source>
         <translation>Přidat šablonu %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="662"/>
-        <location filename="Windows/SettingsWindow.cpp" line="865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="695"/>
+        <location filename="Windows/SettingsWindow.cpp" line="879"/>
         <source>Select font</source>
         <translation>Vybrat písmo</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="664"/>
-        <location filename="Windows/SettingsWindow.cpp" line="867"/>
+        <location filename="Windows/SettingsWindow.cpp" line="697"/>
+        <location filename="Windows/SettingsWindow.cpp" line="881"/>
         <source>Reset font</source>
         <translation>Obnovit písmo</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1014"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1035"/>
         <source>%0, %1 pt</source>
         <translation>%0, %1 b.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1281"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1452"/>
         <source>Please enter message</source>
         <translation>Zadejte prosím zprávu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Select Program</source>
         <translation>Vybrat program</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Spustitelné soubory (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1317"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1333"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1488"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1504"/>
         <source>Please enter a menu title</source>
         <translation>Zadejte prosím název nabídky</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1329"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1500"/>
         <source>Please enter a command</source>
         <translation>Zadejte prosím příkaz</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Pro aktuální sestavení zůstávají funkce Plus povoleny&lt;/font&gt;, ale již nemáte přístup ke službám Sandboxie-Live, včetně aktualizací kompatibility a online databáze řešení problémů.</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Pro aktuální sestavení zůstávají funkce Plus povoleny&lt;/font&gt;, ale již nemáte přístup ke službám Sandboxie-Live, včetně aktualizací kompatibility a online databáze řešení problémů.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3638"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
-        <translation>Můžete požádat o bezplatný %1denní zkušební certifikát až %2krát pro jedno ID hardwaru.</translation>
+        <translation type="vanished">Můžete požádat o bezplatný %1denní zkušební certifikát až %2krát pro jedno ID hardwaru.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3558"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Funkce Plus budou zakázány za %1 dnů.&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Funkce Plus budou zakázány za %1 dnů.&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
-        <translation>&lt;br /&gt;Funkce Plus již nejsou povoleny.</translation>
+        <translation type="vanished">&lt;br /&gt;Funkce Plus již nejsou povoleny.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3605"/>
         <source>Expired: %1 days ago</source>
-        <translation>Vypršelo před: %1 dny</translation>
+        <translation type="vanished">Vypršelo před: %1 dny</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3690"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3719"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3951"/>
         <source>Retrieving certificate...</source>
-        <translation>Získávám certifikát...</translation>
+        <translation type="vanished">Získávám certifikát...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3804"/>
         <source>Home</source>
-        <translation>Domů</translation>
+        <translation type="vanished">Domů</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2180"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2296"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>Spustit &amp;mimo sandbox</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2188"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2304"/>
         <source>Set Force in Sandbox</source>
         <translation>Nastavit vynucení v sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2197"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2313"/>
         <source>Set Open Path in Sandbox</source>
         <translation>Nastavit otevření cesty v sandboxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3868"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
-        <translation>Toto nevypadá jako certifikát. Zadejte prosím celý certifikát, nikoli jen jeho část.</translation>
+        <translation type="vanished">Toto nevypadá jako certifikát. Zadejte prosím celý certifikát, nikoli jen jeho část.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3893"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
-        <translation>Zkušební certifikát byl úspěšně použit. Užijte si svou bezplatnou zkušební verzi!</translation>
+        <translation type="vanished">Zkušební certifikát byl úspěšně použit. Užijte si svou bezplatnou zkušební verzi!</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3896"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
-        <translation>Děkujeme, že podporujete vývoj Sandboxie-Plus.</translation>
+        <translation type="vanished">Děkujeme, že podporujete vývoj Sandboxie-Plus.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3898"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
-        <translation>
+        <translation type="vanished">
 Toto je dočasný certifikát Patreon, platný po dobu 3 měsíců. Jakmile se bude blížit jeho vypršení, můžete online získat nový certifikát, který bude platný po celé období.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3937"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
-        <translation>Je vyžadována povinná bezpečnostní aktualizace vašeho certifikátu podporovatele Sandboxie-Plus. Chcete aktualizovaný certifikát stáhnout nyní?</translation>
+        <translation type="vanished">Je vyžadována povinná bezpečnostní aktualizace vašeho certifikátu podporovatele Sandboxie-Plus. Chcete aktualizovaný certifikát stáhnout nyní?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3938"/>
         <source>Auto update in future</source>
-        <translation>Automaticky aktualizovat v budoucnu</translation>
+        <translation type="vanished">Automaticky aktualizovat v budoucnu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2616"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2736"/>
         <source>Update Available</source>
         <translation>Dostupná aktualizace</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2618"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2738"/>
         <source>Installed</source>
         <translation>Nainstalováno</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2623"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2743"/>
         <source>by %1</source>
         <translation>od %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2631"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
         <source>(info website)</source>
         <translation>(informační web)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2658"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2778"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>Tento doplněk je povinný a nelze jej odebrat.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2667"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2673"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2958"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2787"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2793"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3071"/>
         <source>Select Directory</source>
         <translation>Vybrat adresář</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2706"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;check&quot;&gt;Zkontrolovat nyní&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;check&quot;&gt;Zkontrolovat nyní&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
         <source>Select Portable Box ini</source>
         <translation>Vybrat soubor ini přenosného boxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Ini Files (*.ini)</source>
         <translation>Soubory Ini (*.ini)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Save new Portable Box ini</source>
         <translation>Uložit nový soubor ini přenosného boxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2863"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2976"/>
         <source>File already exists, please select a different file name.</source>
         <translation>Soubor již existuje, vyberte prosím jiný název souboru.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2869"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2982"/>
         <source>Invalid box name</source>
         <translation>Neplatný název boxu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3003"/>
         <source>Select Root Folder</source>
         <translation>Vybrat kořenovou složku</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2918"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3031"/>
         <source>Please enter the new configuration password.</source>
         <translation>Zadejte prosím nové heslo konfigurace.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2922"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3035"/>
         <source>Please re-enter the new configuration password.</source>
         <translation>Zadejte prosím znovu nové heslo konfigurace.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2927"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3040"/>
         <source>Passwords did not match, please retry.</source>
         <translation>Hesla se neshodovala, zkuste to prosím znovu.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Process</source>
         <translation>Proces</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Folder</source>
         <translation>Složka</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2949"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
         <source>Please enter a program file name</source>
         <translation>Zadejte prosím název souboru programu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3017"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3130"/>
         <source>Please enter the template identifier</source>
         <translation>Zadejte prosím identifikátor šablony</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3025"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3138"/>
         <source>Error: %1</source>
         <translation>Chyba: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3057"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3170"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>Opravdu chcete odstranit vybrané místní šablony?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3373"/>
         <source>%1 (Current)</source>
-        <translation>%1 (aktuální)</translation>
+        <translation type="vanished">%1 (aktuální)</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="114"/>
@@ -10597,81 +12184,97 @@ Toto je dočasný certifikát Patreon, platný po dobu 3 měsíců. Jakmile se b
 <context>
     <name>CSetupWizard</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="51"/>
+        <location filename="Wizards/SetupWizard.cpp" line="72"/>
         <source>Setup Wizard</source>
         <translation>Průvodce nastavením</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="62"/>
+        <location filename="Wizards/SetupWizard.cpp" line="104"/>
+        <source>Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="107"/>
+        <source>Applying a Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="111"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">Integrace do prostředí</translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="114"/>
+        <source>Restrict Configuration Changes to Administrators</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The decision you make here will affect which page you get to see next.</source>
-        <translation>Rozhodnutí, které zde učiníte, ovlivní, jakou stránku uvidíte jako další.</translation>
+        <translation type="vanished">Rozhodnutí, které zde učiníte, ovlivní, jakou stránku uvidíte jako další.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="65"/>
         <source>This help is likely not to be of any help.</source>
-        <translation>Tato nápověda pravděpodobně nebude k ničemu.</translation>
+        <translation type="vanished">Tato nápověda pravděpodobně nebude k ničemu.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="69"/>
         <source>Sorry, I already gave all the help I could.</source>
-        <translation>Omlouváme se, ale už jsem poskytl všechnu nápovědu, kterou jsem mohl.</translation>
+        <translation type="vanished">Omlouváme se, ale už jsem poskytl všechnu nápovědu, kterou jsem mohl.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="71"/>
         <source>Setup Wizard Help</source>
-        <translation>Nápověda Průvodce nastavením</translation>
+        <translation type="vanished">Nápověda Průvodce nastavením</translation>
     </message>
 </context>
 <context>
     <name>CShellPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="639"/>
+        <location filename="Wizards/SetupWizard.cpp" line="692"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; shell integration</source>
         <translation>Konfigurovat integraci &lt;b&gt;Sandboxie-Plus&lt;/b&gt; do prostředí</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="640"/>
+        <location filename="Wizards/SetupWizard.cpp" line="693"/>
         <source>Configure how Sandboxie-Plus should integrate with your system.</source>
         <translation>Konfigurujte, jak se má Sandboxie-Plus integrovat s vaším systémem.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="644"/>
+        <location filename="Wizards/SetupWizard.cpp" line="697"/>
         <source>Start UI with Windows</source>
         <translation>Spustit uživatelské rozhraní se systémem Windows</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="649"/>
+        <location filename="Wizards/SetupWizard.cpp" line="703"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>Přidat „Spustit v sandboxu“ do místní nabídky Průzkumníka</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="654"/>
+        <location filename="Wizards/SetupWizard.cpp" line="709"/>
         <source>Add desktop shortcut for starting Web browser under Sandboxie</source>
         <translation>Přidat zástupce na plochu pro spuštění webového prohlížeče pod Sandboxie</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="659"/>
+        <location filename="Wizards/SetupWizard.cpp" line="715"/>
         <source>Only applications with admin rights can change configuration</source>
         <oldsource>Only applications with administrator token can change ini setting.</oldsource>
         <translation>Konfiguraci mohou měnit pouze aplikace s právy správce</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="666"/>
+        <location filename="Wizards/SetupWizard.cpp" line="723"/>
         <source>Start Wineboxie when you log in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="667"/>
+        <location filename="Wizards/SetupWizard.cpp" line="724"/>
         <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Warning</source>
         <translation>Varování</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Enabling this option prevents changes to the Sandboxie.ini configuration from the user interface without admin rights. Be careful, as using Sandboxie Manager with normal user rights may result in a lockout. To make changes to the configuration, you must restart Sandboxie Manager as an admin by clicking &apos;Restart as Admin&apos; in the &apos;Sandbox&apos; menu in the main window.</source>
         <translation>Povolením této možnosti zabráníte změnám konfigurace Sandboxie.ini z uživatelského rozhraní bez práv správce. Buďte opatrní, protože používání Správce Sandboxie s běžnými uživatelskými právy může vést k uzamčení. Chcete-li provádět změny v konfiguraci, musíte restartovat Správce Sandboxie jako správce kliknutím na „Restartovat jako správce“ v nabídce „Sandbox“ v hlavním okně.</translation>
     </message>
@@ -10679,53 +12282,53 @@ Toto je dočasný certifikát Patreon, platný po dobu 3 měsíců. Jakmile se b
 <context>
     <name>CSnapshotsWindow</name>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="23"/>
-        <location filename="Windows/SnapshotsWindow.cpp" line="97"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="24"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="106"/>
         <source>%1 - Snapshots</source>
         <translation>%1 – Snímky</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="37"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="46"/>
         <source>Snapshot</source>
         <translation>Snímek</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="38"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="47"/>
         <source>Creation Time</source>
         <translation>Čas vytvoření</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="57"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="66"/>
         <source>Revert to empty box</source>
         <translation>Vrátit na prázdný box</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="112"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="121"/>
         <source> (default)</source>
         <translation> (výchozí)</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>Please enter a name for the new Snapshot.</source>
         <translation>Zadejte prosím název pro nový snímek.</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>New Snapshot</source>
         <translation>Nový snímek</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="231"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="240"/>
         <source>Do you really want to switch the active snapshot? Doing so will delete the current state!</source>
         <translation>Opravdu chcete přepnout aktivní snímek? Tím se smaže aktuální stav!</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="265"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="274"/>
         <source>Do you really want to delete the selected snapshot?</source>
         <translation>Opravdu chcete odstranit vybraný snímek?</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="280"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="289"/>
         <source>Performing Snapshot operation...</source>
         <translation>Provádím operaci se snímkem...</translation>
     </message>
@@ -10741,32 +12344,32 @@ Toto je dočasný certifikát Patreon, platný po dobu 3 měsíců. Jakmile se b
 <context>
     <name>CSubmitPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="849"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
         <source>Submit Issue Report</source>
         <translation>Odeslat hlášení o problému</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="863"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="913"/>
         <source>Detailed issue description</source>
         <translation>Podrobný popis problému</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="867"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="917"/>
         <source>Attach Sandboxie.ini</source>
         <translation>Připojit Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="868"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="918"/>
         <source>Sandboxing compatibility is reliant on the configuration, hence attaching the Sandboxie.ini file helps a lot with finding the issue.</source>
         <translation>Kompatibilita sandboxování závisí na konfiguraci, proto připojení souboru Sandboxie.ini výrazně pomáhá při hledání problému.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="871"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="921"/>
         <source>Attach Logs</source>
         <translation>Připojit protokoly</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="873"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
         <source>Selecting partially checked state sends only the message log, but not the trace log.
 Before sending, you can review the logs in the main window.</source>
         <oldsource>Select partially checked state to sends only message log but no trace log.
@@ -10775,53 +12378,53 @@ Before sending you can review the logs in the main window.</oldsource>
 Před odesláním si můžete protokoly prohlédnout v hlavním okně.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="876"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="926"/>
         <source>Attach Crash Dumps</source>
         <translation>Připojit výpisy paměti při pádu (Crash Dumps)</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="877"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="927"/>
         <source>An application crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</source>
         <oldsource>An applicatin crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</oldsource>
         <translation>Aplikace během postupu řešení problémů spadla; připojení výpisu paměti může pomoci s laděním.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="882"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="932"/>
         <source>Email address</source>
         <translation>E-mailová adresa</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="883"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="933"/>
         <source>You have the option to provide an email address to receive a notification once a solution for your issue has been identified.</source>
         <translation>Máte možnost uvést e-mailovou adresu pro zaslání oznámení, jakmile bude zjištěno řešení vašeho problému.</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="896"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="946"/>
         <source>Submit Diagnostic Data</source>
         <translation>Odeslat diagnostická data</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="897"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="947"/>
         <source>%1 has collected some valuable diagnostic data. Thank you for taking the time to review and submit this information, as it helps improve Sandboxie for everyone! :-) </source>
         <translation>%1 shromáždil cenná diagnostická data. Děkujeme, že jste si udělal čas na kontrolu a odeslání těchto informací, protože to pomáhá zlepšovat Sandboxie pro všechny! :-) </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="949"/>
         <source>We apologize for the inconvenience you are currently facing with Sandboxie-Plus. </source>
         <translation>Omlouváme se za nepříjemnosti, se kterými se aktuálně v Sandboxie-Plus setkáváte. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="906"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="956"/>
         <source>Unfortunately, the automated troubleshooting procedure failed. </source>
         <translation>Automatizovaný postup řešení problémů bohužel selhal. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="915"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="965"/>
         <source>Regrettably, there is no automated troubleshooting procedure available for the specific issue you have described. </source>
         <translation>Pro vámi popsaný konkrétní problém bohužel není k dispozici žádný automatizovaný postup řešení problémů. </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="973"/>
         <source>If you wish to submit an issue report, please review the report below and click &apos;Finish&apos;.</source>
         <translation>Pokud si přejete odeslat hlášení o problému, zkontrolujte prosím zprávu níže a klikněte na „Dokončit“.</translation>
     </message>
@@ -10829,42 +12432,42 @@ Před odesláním si můžete protokoly prohlédnout v hlavním okně.</translat
 <context>
     <name>CSummaryPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1232"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1356"/>
         <source>Create the new Sandbox</source>
         <translation>Vytvořit nový sandbox</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1367"/>
         <source>Almost complete, click Finish to create a new sandbox and conclude the wizard.</source>
         <translation>Téměř hotovo, kliknutím na Dokončit vytvoříte nový sandbox a ukončíte průvodce.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1376"/>
         <source>Save options as new defaults</source>
         <translation>Uložit možnosti jako nové výchozí hodnoty</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1263"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1387"/>
         <source>Skip this summary page when advanced options are not set</source>
         <oldsource>Don&apos;t show the summary page in future (unless advanced options were set)</oldsource>
         <translation>Přeskočit tuto souhrnnou stránku, když nejsou nastaveny pokročilé možnosti</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1280"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1404"/>
         <source>
 The actual sandbox name is: %1</source>
         <translation>
 Skutečný název sandboxu je: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1285"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1409"/>
         <source>
 This Sandbox will be saved to: %1</source>
         <translation>
 Tento sandbox bude uložen do: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1288"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1412"/>
         <source>
 This box&apos;s content will be DISCARDED when it&apos;s closed, and the box will be removed.</source>
         <oldsource>
@@ -10873,7 +12476,7 @@ This box&apos;s content will be DISCARDED when its closed, and the box will be r
 Obsah tohoto boxu bude při zavření ZAHOZEN a box bude odstraněn.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1290"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1414"/>
         <source>
 This box will DISCARD its content when it&apos;s closed, it&apos;s suitable only for temporary data.</source>
         <oldsource>
@@ -10882,70 +12485,70 @@ This box will DISCARD its content when its closed, its suitable only for tempora
 Tento box při zavření ZAHODÍ svůj obsah, je vhodný pouze pro dočasná data.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1302"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1426"/>
         <source>
 No Wine was found to run its programs with: install one in the global settings on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>
 Its programs run with the Wine %1%2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>of this system</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>, in a %1 prefix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>32-bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>64-bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1308"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1432"/>
         <source>
 Its programs are told they run on %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1313"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1437"/>
         <source>
 Before its first program starts, these are installed into it: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1315"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1439"/>
         <source>
 Programs in this box will not be able to access the internet or the local network.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1317"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1441"/>
         <source>
 Next: to install a program, right-click the box and choose Run &gt; Run Program, then pick its setup file. Installed programs are then in Run &gt; Run from Start Menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1325"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1449"/>
         <source>
 Processes in this box will not be able to access the internet or the local network, this ensures all accessed data to stay confidential.</source>
         <translation>
 Procesy v tomto boxu nebudou mít přístup k internetu ani k místní síti, což zajistí, že všechna přístupná data zůstanou důvěrná.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1327"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1451"/>
         <source>
 This box will run the MSIServer (*.msi installer service) with a system token, this improves the compatibility but reduces the security isolation.</source>
         <oldsource>
@@ -10954,14 +12557,14 @@ This box will run the MSIServer (*.msi installer service) with a system token, t
 Tento box bude spouštět MSIServer (instalační službu *.msi) se systémovým tokenem, což zlepší kompatibilitu, ale sníží bezpečnostní izolaci.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1329"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1453"/>
         <source>
 Processes in this box will think they are run with administrative privileges, without actually having them, hence installers can be used even in a security hardened box.</source>
         <translation>
 Procesy v tomto boxu si budou myslet, že jsou spuštěny s oprávněními správce, aniž by je skutečně měly, takže instalátory lze použít i v boxu se zvýšeným zabezpečením.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1331"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1455"/>
         <source>
 Processes in this box will be running with a custom process token indicating the sandbox they belong to.</source>
         <oldsource>
@@ -10970,147 +12573,309 @@ Processes in this box will be running with a custom process token indicating the
 Procesy v tomto boxu budou běžet s vlastním tokenem procesu označujícím sandbox, do kterého patří.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1375"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1499"/>
         <source>Failed to create new box: %1</source>
         <translation>Nepodařilo se vytvořit nový box: %1</translation>
     </message>
 </context>
 <context>
+    <name>CSupportCert</name>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="66"/>
+        <source>The Certificate Signature is invalid!</source>
+        <translation type="unfinished">Podpis certifikátu je neplatný!</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="67"/>
+        <source>The Certificate is not suitable for this product.</source>
+        <translation type="unfinished">Certifikát není vhodný pro tento produkt.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="68"/>
+        <source>The Certificate is node locked.</source>
+        <translation type="unfinished">Certifikát je vázán na uzel (node locked).</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="205"/>
+        <location filename="../Support/SupportCert.cpp" line="374"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">Získávám certifikát...</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="212"/>
+        <source>Contributor</source>
+        <translation type="unfinished">Přispěvatel</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="214"/>
+        <source>Eternal</source>
+        <translation type="unfinished">Trvalý (Eternal)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="216"/>
+        <source>Developer</source>
+        <translation type="unfinished">Vývojář</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="218"/>
+        <source>Business</source>
+        <translation type="unfinished">Firemní (Business)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="220"/>
+        <source>Personal</source>
+        <translation type="unfinished">Osobní (Personal)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="222"/>
+        <source>Great Patreon</source>
+        <translation type="unfinished">Great Patreon</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="224"/>
+        <source>Patreon</source>
+        <translation type="unfinished">Patreon</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="226"/>
+        <source>Family</source>
+        <translation type="unfinished">Rodinný (Family)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="228"/>
+        <source>Home</source>
+        <translation type="unfinished">Domů</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="230"/>
+        <source>Evaluation</source>
+        <translation type="unfinished">Zkušební (Evaluation)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="232"/>
+        <source>Type %1</source>
+        <translation type="unfinished">Typ %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="262"/>
+        <source>Advanced</source>
+        <translation type="unfinished">Pokročilé</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="264"/>
+        <source>Advanced (L)</source>
+        <translation type="unfinished">Pokročilé (L)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="266"/>
+        <source>Max Level</source>
+        <translation type="unfinished">Maximální úroveň</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="268"/>
+        <source>Level %1</source>
+        <translation type="unfinished">Úroveň %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="323"/>
+        <source>
+This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
+        <translation type="unfinished">
+Toto je dočasný certifikát Patreon, platný po dobu 3 měsíců. Jakmile se bude blížit jeho vypršení, můžete online získat nový certifikát, který bude platný po celé období.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="362"/>
+        <source>Auto update in future</source>
+        <translation type="unfinished">Automaticky aktualizovat v budoucnu</translation>
+    </message>
+</context>
+<context>
     <name>CSupportDialog</name>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="50"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
-        <translation>Toto sestavení Insider vyžaduje speciální certifikát typu GREAT_PATREON, PERSONAL-HUGE nebo CONTRIBUTOR.
+        <translation type="vanished">Toto sestavení Insider vyžaduje speciální certifikát typu GREAT_PATREON, PERSONAL-HUGE nebo CONTRIBUTOR.
 Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkontrolovat aktualizaci vašeho certifikátu.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="58"/>
-        <location filename="Windows/SupportDialog.cpp" line="362"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
-        <translation>Toto sestavení Insider vyžaduje speciální certifikát typu GREAT_PATREON, PERSONAL-HUGE nebo CONTRIBUTOR.</translation>
+        <translation type="vanished">Toto sestavení Insider vyžaduje speciální certifikát typu GREAT_PATREON, PERSONAL-HUGE nebo CONTRIBUTOR.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="79"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
-        <translation>V tomto systému došlo k pokusu o použití zablokovaného certifikátu. Toto jednání porušuje podmínky použití certifikátu podpory. Nyní si musíte zakoupit platný certifikát, protože používání bezplatné verze bylo omezeno.</translation>
+        <translation type="vanished">V tomto systému došlo k pokusu o použití zablokovaného certifikátu. Toto jednání porušuje podmínky použití certifikátu podpory. Nyní si musíte zakoupit platný certifikát, protože používání bezplatné verze bylo omezeno.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="175"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
-        <translation>Toto je &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exkluzivní sestavení Insider&lt;/a&gt; aplikace Sandboxie-Plus; je k dispozici pouze &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;podporovatelům na Patreonu&lt;/a&gt; vyšších úrovní i přispěvatelům projektu a vlastníkům certifikátu podporovatele HUGE.</translation>
+        <translation type="vanished">Toto je &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exkluzivní sestavení Insider&lt;/a&gt; aplikace Sandboxie-Plus; je k dispozici pouze &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;podporovatelům na Patreonu&lt;/a&gt; vyšších úrovní i přispěvatelům projektu a vlastníkům certifikátu podporovatele HUGE.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="181"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Nainstalovaný certifikát podporovatele umožňuje aktivní provoz na &lt;b&gt;%1 místech (seats)&lt;/b&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Nainstalovaný certifikát podporovatele umožňuje aktivní provoz na &lt;b&gt;%1 místech (seats)&lt;/b&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="183"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>&lt;b&gt;There seams to be howeever %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>&lt;b&gt;Zdá se však, že ve vaší síti je %1 instancí Sandboxie-Plus; &lt;font color=&apos;red&apos;&gt;musíte získat další &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;certifikáty podpory&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Zdá se však, že ve vaší síti je %1 instancí Sandboxie-Plus; &lt;font color=&apos;red&apos;&gt;musíte získat další &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;certifikáty podpory&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="190"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>Nainstalovaný certifikát podporovatele &lt;b&gt;vypršel před %1 dny&lt;/b&gt; a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;musí být obnoven&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Nainstalovaný certifikát podporovatele &lt;b&gt;vypršel před %1 dny&lt;/b&gt; a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;musí být obnoven&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="192"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;Sandboxie-Plus jste nainstalovali před více než %1 dny.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Sandboxie-Plus jste nainstalovali před více než %1 dny.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="194"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <oldsource>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt;.</oldsource>
-        <translation>&lt;u&gt;Komerční použití Sandboxie po uplynutí zkušebního období&lt;/u&gt; vyžaduje platný &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;certifikát podpory&lt;/a&gt;.</translation>
+        <translation type="vanished">&lt;u&gt;Komerční použití Sandboxie po uplynutí zkušebního období&lt;/u&gt; vyžaduje platný &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;certifikát podpory&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="201"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Nainstalovaný certifikát podporovatele je &lt;b&gt;zastaralý&lt;/b&gt; a &lt;u&gt;není platný pro &lt;b&gt;tuto verzi&lt;/b&gt;&lt;/u&gt; Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Nainstalovaný certifikát podporovatele je &lt;b&gt;zastaralý&lt;/b&gt; a &lt;u&gt;není platný pro &lt;b&gt;tuto verzi&lt;/b&gt;&lt;/u&gt; Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="203"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should to be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>Nainstalovaný certifikát podporovatele &lt;b&gt;vypršel&lt;/b&gt; a &lt;u&gt;mělo by dojít k jeho obnovení&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Nainstalovaný certifikát podporovatele &lt;b&gt;vypršel&lt;/b&gt; a &lt;u&gt;mělo by dojít k jeho obnovení&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="205"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;Sandboxie-Plus používáte již déle než %1 dnů.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Sandboxie-Plus používáte již déle než %1 dnů.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="208"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Sandboxie na ARM64 vyžaduje pro další používání platný certifikát podporovatele.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Sandboxie na ARM64 vyžaduje pro další používání platný certifikát podporovatele.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="210"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>Osobní použití Sandboxie je na x86/x64 bezplatné, ačkoli některé funkce jsou k dispozici pouze podporovatelům projektu.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">Osobní použití Sandboxie je na x86/x64 bezplatné, ačkoli některé funkce jsou k dispozici pouze podporovatelům projektu.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="213"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <oldsource>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</oldsource>
-        <translation>Pokračujte prosím v &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;podpoře projektu&lt;/a&gt; obnovením svého &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikátu podporovatele&lt;/a&gt; a nadále používejte &lt;b&gt;rozšířenou funkcionalitu&lt;/b&gt; v nových sestaveních.</translation>
+        <translation type="vanished">Pokračujte prosím v &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;podpoře projektu&lt;/a&gt; obnovením svého &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikátu podporovatele&lt;/a&gt; a nadále používejte &lt;b&gt;rozšířenou funkcionalitu&lt;/b&gt; v nových sestaveních.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="216"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <oldsource>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;, to give you time to contemplate the option of &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</oldsource>
-        <translation>Sandboxie &lt;u&gt;bez&lt;/u&gt; platného certifikátu podporovatele se někdy na &lt;b&gt;&lt;font color=&apos;red&apos;&gt;několik sekund pozastaví&lt;/font&gt;&lt;/b&gt;. Tato pauza vám umožňuje zvážit &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;zakoupení certifikátu podporovatele&lt;/a&gt; nebo jeho &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;získání přispěním&lt;/a&gt; projektu. &lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;Certifikát podporovatele&lt;/a&gt; nejen odstraňuje toto připomenutí, ale také umožňuje &lt;b&gt;exkluzivní rozšířenou funkcionalitu&lt;/b&gt; poskytující lepší zabezpečení a kompatibilitu.</translation>
+        <translation type="vanished">Sandboxie &lt;u&gt;bez&lt;/u&gt; platného certifikátu podporovatele se někdy na &lt;b&gt;&lt;font color=&apos;red&apos;&gt;několik sekund pozastaví&lt;/font&gt;&lt;/b&gt;. Tato pauza vám umožňuje zvážit &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;zakoupení certifikátu podporovatele&lt;/a&gt; nebo jeho &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;získání přispěním&lt;/a&gt; projektu. &lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;Certifikát podporovatele&lt;/a&gt; nejen odstraňuje toto připomenutí, ale také umožňuje &lt;b&gt;exkluzivní rozšířenou funkcionalitu&lt;/b&gt; poskytující lepší zabezpečení a kompatibilitu.</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="252"/>
         <source>Sandboxie-Plus - Support Reminder</source>
-        <translation>Sandboxie-Plus – Připomenutí podpory</translation>
+        <translation type="vanished">Sandboxie-Plus – Připomenutí podpory</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="327"/>
+        <location filename="../Support/SupportDialog.cpp" line="112"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="334"/>
+        <location filename="../Support/SupportDialog.cpp" line="118"/>
         <source>Quit</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="335"/>
+        <location filename="../Support/SupportDialog.cpp" line="119"/>
         <source>Continue</source>
         <translation>Pokračovat</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="336"/>
+        <location filename="../Support/SupportDialog.cpp" line="120"/>
         <source>Get Certificate</source>
         <translation>Získat certifikát</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="337"/>
+        <location filename="../Support/SupportDialog.cpp" line="121"/>
         <source>Enter Certificate</source>
         <translation>Zadat certifikát</translation>
     </message>
 </context>
 <context>
+    <name>CSupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="83"/>
+        <source>Click to reveal</source>
+        <translation type="unfinished">Kliknutím zobrazíte</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="84"/>
+        <source>Click to hide</source>
+        <translation type="unfinished">Kliknutím skryjete</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="86"/>
+        <location filename="../Support/SupportPage.cpp" line="95"/>
+        <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
+        <translation type="unfinished">HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="91"/>
+        <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
+        <translation type="unfinished">HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(kopírovat)&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="236"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Funkce Plus budou zakázány za %1 dnů.&lt;/font&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="240"/>
+        <source>&lt;br /&gt;Plus features are no longer enabled.</source>
+        <translation type="unfinished">&lt;br /&gt;Funkce Plus již nejsou povoleny.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="255"/>
+        <source>Expires in: %1 days</source>
+        <translation type="unfinished">Vyprší za: %1 dnů</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="257"/>
+        <source>Expired: %1 days ago</source>
+        <translation type="unfinished">Vypršelo před: %1 dny</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="259"/>
+        <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
+        <translation type="unfinished">; oprávnění podporovatelé na Patreonu mohou vždy &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;získat aktualizovaný certifikát&lt;/a&gt; z xanasoft.com</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Pokud jste si nepřečetli popis produktu a získali tento klíč omylem, kontaktujte nás prosím e-mailem (uvedeným na našem webu) a tento problém vyřešíme.&lt;/u&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">Získávám certifikát...</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Error retrieving certificate: %1</source>
+        <translation type="unfinished">Chyba při získávání certifikátu: %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Unknown Error (probably a network issue)</source>
+        <translation type="unfinished">Neznámá chyba (pravděpodobně problém se sítí)</translation>
+    </message>
+</context>
+<context>
     <name>CTemplateTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="260"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="318"/>
         <source>Create new Template</source>
         <translation>Vytvořit novou šablonu</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="272"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
         <source>Select template type:</source>
         <translation>Vyberte typ šablony:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="276"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="336"/>
         <source>%1 template</source>
         <translation>Šablona %1</translation>
     </message>
@@ -11118,72 +12883,77 @@ Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkon
 <context>
     <name>CTemplateWizard</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="39"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="48"/>
         <source>Compatibility Template Wizard</source>
         <oldsource>Compatybility Template Wizard</oldsource>
         <translation>Průvodce šablonami kompatibility</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="50"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="72"/>
+        <source>Template Architecture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/TemplateWizard.cpp" line="108"/>
         <source>Custom</source>
         <translation>Vlastní</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="51"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="109"/>
         <source>Web Browser</source>
         <translation>Webový prohlížeč</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="84"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="142"/>
         <source>Force %1 to run in this sandbox</source>
         <translation>Vnutit spouštění %1 v tomto sandboxu</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="102"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="160"/>
         <source>Allow direct access to the entire %1 profile folder</source>
         <translation>Povolit přímý přístup k celé složce profilu %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="115"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="170"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="173"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="228"/>
         <source>Allow direct access to %1 phishing database</source>
         <translation>Povolit přímý přístup k databázi phishingu %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="129"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="187"/>
         <source>Allow direct access to %1 session management</source>
         <translation>Povolit přímý přístup ke správě relací %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="138"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="201"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="196"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="259"/>
         <source>Allow direct access to %1 passwords</source>
         <translation>Povolit přímý přístup k heslům %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="148"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="210"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="206"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="268"/>
         <source>Allow direct access to %1 cookies</source>
         <translation>Povolit přímý přístup ke cookies %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="157"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="229"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="215"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="287"/>
         <source>Allow direct access to %1 bookmark and history database</source>
         <translation>Povolit přímý přístup k databázi záložek a historie %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="182"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="240"/>
         <source>Allow direct access to %1 sync data</source>
         <translation>Povolit přímý přístup k synchronizačním datům %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="192"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="250"/>
         <source>Allow direct access to %1 preferences</source>
         <translation>Povolit přímý přístup k předvolbám %1</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="219"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="277"/>
         <source>Allow direct access to %1 bookmarks</source>
         <translation>Povolit přímý přístup k záložkám %1</translation>
     </message>
@@ -11426,78 +13196,78 @@ Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkon
 <context>
     <name>CTraceView</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="261"/>
+        <location filename="Views/TraceView.cpp" line="270"/>
         <source>Show as task tree</source>
         <translation>Zobrazit jako strom úloh</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="265"/>
+        <location filename="Views/TraceView.cpp" line="274"/>
         <source>Show NT Object Tree</source>
         <translation>Zobrazit strom objektů NT</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="272"/>
+        <location filename="Views/TraceView.cpp" line="281"/>
         <source>PID:</source>
         <translation>PID:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="274"/>
-        <location filename="Views/TraceView.cpp" line="281"/>
+        <location filename="Views/TraceView.cpp" line="283"/>
         <location filename="Views/TraceView.cpp" line="290"/>
-        <location filename="Views/TraceView.cpp" line="291"/>
+        <location filename="Views/TraceView.cpp" line="299"/>
         <location filename="Views/TraceView.cpp" line="300"/>
-        <location filename="Views/TraceView.cpp" line="584"/>
-        <location filename="Views/TraceView.cpp" line="707"/>
+        <location filename="Views/TraceView.cpp" line="309"/>
+        <location filename="Views/TraceView.cpp" line="597"/>
+        <location filename="Views/TraceView.cpp" line="720"/>
         <source>[All]</source>
         <translation>[Vše]</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="279"/>
+        <location filename="Views/TraceView.cpp" line="288"/>
         <source>TID:</source>
         <translation>TID:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="287"/>
+        <location filename="Views/TraceView.cpp" line="296"/>
         <source>Type:</source>
         <translation>Typ:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="298"/>
+        <location filename="Views/TraceView.cpp" line="307"/>
         <source>Status:</source>
         <translation>Stav:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="301"/>
+        <location filename="Views/TraceView.cpp" line="310"/>
         <source>Open</source>
         <translation>Otevřeno</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="302"/>
+        <location filename="Views/TraceView.cpp" line="311"/>
         <source>Closed</source>
         <translation>Uzavřeno</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="303"/>
+        <location filename="Views/TraceView.cpp" line="312"/>
         <source>Trace</source>
         <translation>Trasování</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="304"/>
+        <location filename="Views/TraceView.cpp" line="313"/>
         <source>Other</source>
         <translation>Ostatní</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="312"/>
+        <location filename="Views/TraceView.cpp" line="321"/>
         <source>Show All Boxes</source>
         <translation>Zobrazit všechny boxy</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="316"/>
+        <location filename="Views/TraceView.cpp" line="325"/>
         <source>Show Stack Trace</source>
         <translation>Zobrazit zásobník volání (Stack Trace)</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="321"/>
+        <location filename="Views/TraceView.cpp" line="332"/>
         <source>Save to file</source>
         <translation>Uložit do souboru</translation>
     </message>
@@ -11517,42 +13287,42 @@ Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkon
         <translation>Automatické posouvání je pozastaveno. Kliknutím obnovíte.</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="339"/>
+        <location filename="Views/TraceView.cpp" line="351"/>
         <source>Cleanup Trace Log</source>
         <translation>Vyčistit protokol trasování</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="388"/>
+        <location filename="Views/TraceView.cpp" line="401"/>
         <source>To use the stack traces feature the DbgHelp.dll and SymSrv.dll are required, do you want to download and install them?</source>
         <translation>Pro použití funkce zásobníků volání jsou vyžadovány soubory DbgHelp.dll a SymSrv.dll. Chcete je stáhnout a nainstalovat?</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="750"/>
+        <location filename="Views/TraceView.cpp" line="763"/>
         <source>Save trace log to file</source>
         <translation>Uložit protokol trasování do souboru</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="756"/>
+        <location filename="Views/TraceView.cpp" line="769"/>
         <source>Failed to open log file for writing</source>
         <translation>Nepodařilo se otevřít soubor protokolu pro zápis</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="776"/>
+        <location filename="Views/TraceView.cpp" line="789"/>
         <source>Saving TraceLog...</source>
         <translation>Ukládám protokol trasování...</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="660"/>
+        <location filename="Views/TraceView.cpp" line="673"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="257"/>
+        <location filename="Views/TraceView.cpp" line="266"/>
         <source>Monitor mode</source>
         <translation>Režim sledování</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="673"/>
+        <location filename="Views/TraceView.cpp" line="686"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -11560,27 +13330,27 @@ Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkon
 <context>
     <name>CTraceWindow</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="844"/>
+        <location filename="Views/TraceView.cpp" line="857"/>
         <source>Sandboxie-Plus - Trace Monitor</source>
         <translation>Sandboxie-Plus – Monitor trasování</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="873"/>
+        <location filename="Views/TraceView.cpp" line="886"/>
         <source>Trace Logging is still active. What do you want to do?</source>
         <translation>Protokolování trasování je stále aktivní. Co chcete udělat?</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="876"/>
+        <location filename="Views/TraceView.cpp" line="889"/>
         <source>Stop and Clear</source>
         <translation>Zastavit a vymazat</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="878"/>
+        <location filename="Views/TraceView.cpp" line="891"/>
         <source>Disable, Keep Logs</source>
         <translation>Zakázat, ponechat protokoly</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="880"/>
+        <location filename="Views/TraceView.cpp" line="893"/>
         <source>Keep Logging</source>
         <translation>Pokračovat v protokolování</translation>
     </message>
@@ -11588,70 +13358,128 @@ Pokud již jste na Patreonu velkým podporovatelem, může Sandboxie online zkon
 <context>
     <name>CUIPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="522"/>
+        <location filename="Wizards/SetupWizard.cpp" line="570"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; UI</source>
         <translation>Konfigurovat uživatelské rozhraní &lt;b&gt;Sandboxie-Plus&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="523"/>
+        <location filename="Wizards/SetupWizard.cpp" line="571"/>
         <source>Select the user interface style you prefer.</source>
         <translation>Vyberte styl uživatelského rozhraní, který upřednostňujete.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="527"/>
+        <location filename="Wizards/SetupWizard.cpp" line="575"/>
         <source>&amp;Advanced UI for experts</source>
         <translation>&amp;Pokročilé uživatelské rozhraní pro experty</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="532"/>
+        <location filename="Wizards/SetupWizard.cpp" line="581"/>
         <source>&amp;Simple UI for beginners</source>
         <translation>&amp;Jednoduché uživatelské rozhraní pro začátečníky</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="537"/>
+        <location filename="Wizards/SetupWizard.cpp" line="587"/>
         <source>&amp;Vintage SbieCtrl.exe UI</source>
         <translation>&amp;Klasické rozhraní SbieCtrl.exe</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="564"/>
+        <location filename="Wizards/SetupWizard.cpp" line="615"/>
         <source>Use Bright Mode</source>
         <translation>Použít světlý režim</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="568"/>
+        <location filename="Wizards/SetupWizard.cpp" line="620"/>
         <source>Use Dark Mode</source>
         <translation>Použít tmavý režim</translation>
     </message>
 </context>
 <context>
+    <name>CUpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="47"/>
+        <source>Every Day</source>
+        <translation type="unfinished">Každý den</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="48"/>
+        <source>Every Week</source>
+        <translation type="unfinished">Každý týden</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="49"/>
+        <source>Every 2 Weeks</source>
+        <translation type="unfinished">Každé 2 týdny</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="50"/>
+        <source>Every 30 days</source>
+        <translation type="unfinished">Každých 30 dnů</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="52"/>
+        <location filename="../Support/UpdaterPage.cpp" line="63"/>
+        <source>Ignore</source>
+        <translation type="unfinished">Ignorovat</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="53"/>
+        <location filename="../Support/UpdaterPage.cpp" line="59"/>
+        <location filename="../Support/UpdaterPage.cpp" line="64"/>
+        <source>Notify</source>
+        <translation type="unfinished">Upozornit</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="54"/>
+        <location filename="../Support/UpdaterPage.cpp" line="60"/>
+        <source>Download &amp; Notify</source>
+        <translation type="unfinished">Stáhnout a upozornit</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="55"/>
+        <location filename="../Support/UpdaterPage.cpp" line="61"/>
+        <source>Download &amp; Install</source>
+        <translation type="unfinished">Stáhnout a nainstalovat</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="208"/>
+        <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;check&quot;&gt;Zkontrolovat nyní&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="290"/>
+        <source>%1 (Current)</source>
+        <translation type="unfinished">%1 (aktuální)</translation>
+    </message>
+</context>
+<context>
     <name>CWinePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="298"/>
+        <location filename="Wizards/SetupWizard.cpp" line="346"/>
         <source>Choose the &lt;b&gt;Wine&lt;/b&gt; to run Windows programs with</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="299"/>
+        <location filename="Wizards/SetupWizard.cpp" line="347"/>
         <source>Wineboxie runs Windows programs with Wine. These are the Wines found on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="314"/>
+        <location filename="Wizards/SetupWizard.cpp" line="362"/>
         <source>Please wait until the Wine is installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="316"/>
+        <location filename="Wizards/SetupWizard.cpp" line="364"/>
         <source>There is no Wine to run programs with yet. Press &lt;b&gt;Install a Wine...&lt;/b&gt;: Wine-Plus is recommended, and needs no administrator&apos;s password when installed for you only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="318"/>
+        <location filename="Wizards/SetupWizard.cpp" line="366"/>
         <source>The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="341"/>
+        <location filename="Wizards/SetupWizard.cpp" line="389"/>
         <source>No Wine is installed. Without one no Windows program can be run.
 
 Continue anyway? A Wine can be installed later in the global settings on the Wine page.</source>
@@ -14320,7 +16148,7 @@ Tyto ochrany nezabraňují ukončení po ukončení posledního hlavního progra
 <context>
     <name>ProgramsDelegate</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="59"/>
+        <location filename="Windows/OptionsWindow.cpp" line="61"/>
         <source>Group: %1</source>
         <translation>Skupina: %1</translation>
     </message>
@@ -14333,23 +16161,22 @@ Tyto ochrany nezabraňují ukončení po ukončení posledního hlavního progra
         <translation>Jednotka %1</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/FlexError.h" line="21"/>
         <source>Error</source>
-        <translation>Chyba</translation>
+        <translation type="vanished">Chyba</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
         <source>default</source>
         <translation>výchozí</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>fallback</source>
         <translation>záložní</translation>
     </message>
@@ -14473,17 +16300,18 @@ Tyto ochrany nezabraňují ukončení po ukončení posledního hlavního progra
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="151"/>
+        <location filename="Helpers/Documentation.cpp" line="520"/>
         <source>the documentation pack is not available</source>
         <translation>balíček dokumentace není k dispozici</translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="159"/>
+        <location filename="Helpers/Documentation.cpp" line="528"/>
         <source>&apos;%1&apos; is not a page in the documentation</source>
         <translation>„%1“ není stránkou v dokumentaci</translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="165"/>
+        <location filename="Helpers/Documentation.cpp" line="513"/>
+        <location filename="Helpers/Documentation.cpp" line="534"/>
         <source>&apos;%1&apos; could not be read from the pack</source>
         <translation>„%1“ se nepodařilo přečíst z balíčku</translation>
     </message>
@@ -15566,17 +17394,17 @@ Otevřením se nic neodesílá – na webu stále musíte stisknout tlačítko a
         <translation>Sandboxie neběží.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="722"/>
+        <location filename="Mcp/McpServer.cpp" line="715"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
         <translation>Šestimístný kód zobrazený v Sandboxie-Plus. Při prvním volání jej vynechejte a Sandboxie-Plus jeden zobrazí; poté požádejte uživatele, aby vám jej přečetl.</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="737"/>
+        <location filename="Mcp/McpServer.cpp" line="730"/>
         <source>Connect to Sandboxie-Plus</source>
         <translation>Připojit k Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="738"/>
+        <location filename="Mcp/McpServer.cpp" line="731"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
@@ -16289,86 +18117,31 @@ Jak ověřit, že to zafungovalo:
         <source>Sandboxie is not running or SandMan is not connected to the driver.</source>
         <translation>Sandboxie neběží nebo SandMan není připojen k ovladači.</translation>
     </message>
-    <message>
-        <location filename="../MiscHelpers/Common/CredentialStore.cpp" line="137"/>
-        <source>no location for the key store was set</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="639"/>
-        <source>libsecret is not installed on this machine.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="660"/>
-        <source>The libsecret on this machine is not the one this expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="703"/>
-        <source>The keyring did not answer. It is most likely waiting for a prompt that this session cannot show; saved connections still work and ask for the password each time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="720"/>
-        <source>No keyring service is running, so there is nowhere to keep the key. Saved connections still work; they ask for the password each time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="225"/>
-        <source>No daemon answered as &quot;%1&quot; on this machine. (%2)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="240"/>
-        <source>No transport key for this machine.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="247"/>
-        <source>This build has no TLS support.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="309"/>
-        <source>The machine did not accept this identity and key. (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="324"/>
-        <source>%1:%2 did not answer within %3 seconds. Either nothing is listening on that port, or a firewall is discarding the connection rather than refusing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="331"/>
-        <source>Could not reach %1:%2: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="SandMan.cpp" line="6666"/>
+        <location filename="SandMan.cpp" line="7039"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6667"/>
+        <location filename="SandMan.cpp" line="7040"/>
         <source>Apply</source>
         <translation>Použít</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6668"/>
+        <location filename="SandMan.cpp" line="7041"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6669"/>
+        <location filename="SandMan.cpp" line="7042"/>
         <source>&amp;Yes</source>
         <translation>&amp;Ano</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6670"/>
+        <location filename="SandMan.cpp" line="7043"/>
         <source>&amp;No</source>
         <translation>&amp;Ne</translation>
     </message>
@@ -16561,7 +18334,7 @@ Jak ověřit, že to zafungovalo:
         <translation>Otevírat adresáře URL z tohoto uživatelského rozhraní v sandboxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="880"/>
+        <location filename="Forms/SettingsWindow.ui" line="1089"/>
         <source>Systray options</source>
         <translation>Možnosti oznamovací oblasti (systray)</translation>
     </message>
@@ -16571,32 +18344,32 @@ Jak ověřit, že to zafungovalo:
         <translation>Jazyk rozhraní:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="582"/>
+        <location filename="Forms/SettingsWindow.ui" line="791"/>
         <source>Shell Integration</source>
         <translation>Integrace do prostředí</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="729"/>
+        <location filename="Forms/SettingsWindow.ui" line="938"/>
         <source>Run Sandboxed - Actions</source>
         <translation>Spustit v sandboxu – akce</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="611"/>
+        <location filename="Forms/SettingsWindow.ui" line="820"/>
         <source>Start Sandbox Manager</source>
         <translation>Spustit Správce sandboxie</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="752"/>
+        <location filename="Forms/SettingsWindow.ui" line="961"/>
         <source>Start UI when a sandboxed process is started</source>
         <translation>Spustit uživatelské rozhraní při spuštění sandboxovaného procesu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <location filename="Forms/SettingsWindow.ui" line="971"/>
         <source>Start UI with Windows</source>
         <translation>Spustit uživatelské rozhraní se systémem Windows</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="598"/>
+        <location filename="Forms/SettingsWindow.ui" line="807"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>Přidat „Spustit v sandboxu“ do místní nabídky Průzkumníka</translation>
     </message>
@@ -16611,67 +18384,67 @@ Jak ověřit, že to zafungovalo:
         <translation>Klávesová zkratka pro ukončení všech procesů v boxu:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="839"/>
+        <location filename="Forms/SettingsWindow.ui" line="1048"/>
         <source>Show boxes in tray list:</source>
         <translation>Zobrazovat boxy v seznamu na hlavním panelu:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="647"/>
+        <location filename="Forms/SettingsWindow.ui" line="856"/>
         <source>Always use DefaultBox</source>
         <translation>Vždy používat DefaultBox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="782"/>
+        <location filename="Forms/SettingsWindow.ui" line="991"/>
         <source>Add &apos;Run Un-Sandboxed&apos; to the context menu</source>
         <translation>Přidat „Spustit mimo sandbox“ do místní nabídky</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="929"/>
+        <location filename="Forms/SettingsWindow.ui" line="1138"/>
         <source>Show a tray notification when automatic box operations are started</source>
         <translation>Při spuštění automatických operací boxu zobrazit oznámení na hlavním panelu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1367"/>
+        <location filename="Forms/SettingsWindow.ui" line="1576"/>
         <source>* a partially checked checkbox will leave the behavior to be determined by the view mode.</source>
         <translation>* částečně zaškrtnuté zaškrtávací pole nechá chování určit režimem zobrazení.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2650"/>
+        <location filename="Forms/SettingsWindow.ui" line="2406"/>
         <source>Advanced Config</source>
         <translation>Pokročilá konfigurace</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2770"/>
+        <location filename="Forms/SettingsWindow.ui" line="2526"/>
         <source>Activate Kernel Mode Object Filtering</source>
         <translation>Aktivovat filtrování objektů v režimu jádra</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2790"/>
+        <location filename="Forms/SettingsWindow.ui" line="2546"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;file system root&lt;/a&gt;: </source>
         <translation>&lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;Kořen souborového systému&lt;/a&gt; sandboxu: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3057"/>
+        <location filename="Forms/SettingsWindow.ui" line="2813"/>
         <source>Clear password when main window becomes hidden</source>
         <translation>Vymazat heslo, když je hlavní okno skryto</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2867"/>
+        <location filename="Forms/SettingsWindow.ui" line="2623"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc root&lt;/a&gt;: </source>
         <translation>&lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;Kořen IPC&lt;/a&gt; sandboxu: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2723"/>
+        <location filename="Forms/SettingsWindow.ui" line="2479"/>
         <source>Sandbox default</source>
         <translation>Výchozí sandbox</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3090"/>
+        <location filename="Forms/SettingsWindow.ui" line="2846"/>
         <source>Config protection</source>
         <translation>Ochrana konfigurace</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2889"/>
+        <location filename="Forms/SettingsWindow.ui" line="2645"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -16721,238 +18494,228 @@ Jak ověřit, že to zafungovalo:
         <translation>Možnosti oznámení</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="592"/>
+        <location filename="Forms/SettingsWindow.ui" line="801"/>
         <source>Windows Shell</source>
         <translation>Prostředí Windows</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1102"/>
+        <location filename="Forms/SettingsWindow.ui" line="1311"/>
         <source>Move Up</source>
         <translation>Posunout nahoru</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1121"/>
+        <location filename="Forms/SettingsWindow.ui" line="1330"/>
         <source>Move Down</source>
         <translation>Posunout dolů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1243"/>
+        <location filename="Forms/SettingsWindow.ui" line="1452"/>
         <source>Show overlay icons for boxes and processes</source>
         <translation>Zobrazovat překryvné ikony pro boxy a procesy</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1267"/>
+        <location filename="Forms/SettingsWindow.ui" line="1476"/>
         <source>Hide Sandboxie&apos;s own processes from the task list</source>
         <oldsource>Hide sandboxie&apos;s own processes from the task list</oldsource>
         <translation>Skrýt vlastní procesy Sandboxie ze seznamu úloh</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1330"/>
-        <location filename="Forms/SettingsWindow.ui" line="1380"/>
+        <location filename="Forms/SettingsWindow.ui" line="1539"/>
+        <location filename="Forms/SettingsWindow.ui" line="1589"/>
         <source>Interface Options</source>
         <oldsource>Display Options</oldsource>
         <translation>Možnosti rozhraní</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1421"/>
+        <location filename="Forms/SettingsWindow.ui" line="1630"/>
         <source>Ini Editor Font</source>
         <translation>Písmo editoru Ini</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="545"/>
-        <location filename="Forms/SettingsWindow.ui" line="1510"/>
+        <location filename="Forms/SettingsWindow.ui" line="1719"/>
         <source>Graphic Options</source>
         <translation>Možnosti grafiky</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1453"/>
+        <location filename="Forms/SettingsWindow.ui" line="1662"/>
         <source>Select font</source>
         <translation>Vybrat písmo</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1463"/>
+        <location filename="Forms/SettingsWindow.ui" line="1672"/>
         <source>Reset font</source>
         <translation>Obnovit písmo</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1556"/>
-        <location filename="Forms/SettingsWindow.ui" line="1619"/>
+        <location filename="Forms/SettingsWindow.ui" line="1765"/>
+        <location filename="Forms/SettingsWindow.ui" line="1828"/>
         <source>#</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1408"/>
+        <location filename="Forms/SettingsWindow.ui" line="1617"/>
         <source>External Ini Editor</source>
         <translation>Externí editor Ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1826"/>
+        <location filename="Forms/SettingsWindow.ui" line="2051"/>
         <source>Add-Ons Manager</source>
         <translation>Správce doplňků</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1836"/>
+        <location filename="Forms/SettingsWindow.ui" line="2061"/>
         <source>Optional Add-Ons</source>
         <translation>Volitelné doplňky</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1844"/>
+        <location filename="Forms/SettingsWindow.ui" line="2069"/>
         <source>Sandboxie-Plus offers numerous options and supports a wide range of extensions. On this page, you can configure the integration of add-ons, plugins, and other third-party components. Optional components can be downloaded from the web, and certain installations may require administrative privileges.</source>
         <translation>Sandboxie-Plus nabízí řadu možností a podporuje širokou škálu rozšíření. Na této stránce můžete konfigurovat integraci doplňků, zásuvných modulů a dalších komponent třetích stran. Volitelné komponenty lze stáhnout z webu a některé instalace mohou vyžadovat oprávnění správce.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1880"/>
+        <location filename="Forms/SettingsWindow.ui" line="2105"/>
         <source>Status</source>
         <translation>Stav</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1885"/>
+        <location filename="Forms/SettingsWindow.ui" line="2110"/>
         <source>Version</source>
         <translation>Verze</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1890"/>
+        <location filename="Forms/SettingsWindow.ui" line="2115"/>
         <source>Description</source>
         <translation>Popis</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1898"/>
+        <location filename="Forms/SettingsWindow.ui" line="2123"/>
         <source>&lt;a href=&quot;sbie://addons&quot;&gt;update add-on list now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://addons&quot;&gt;aktualizovat seznam doplňků nyní&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1908"/>
+        <location filename="Forms/SettingsWindow.ui" line="2133"/>
         <source>Install</source>
         <translation>Nainstalovat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1918"/>
+        <location filename="Forms/SettingsWindow.ui" line="2143"/>
         <source>Add-On Configuration</source>
         <translation>Konfigurace doplňku</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1926"/>
+        <location filename="Forms/SettingsWindow.ui" line="2151"/>
         <source>Enable Ram Disk creation</source>
         <translation>Povolit vytváření RAM disku</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1933"/>
+        <location filename="Forms/SettingsWindow.ui" line="2158"/>
         <source>kilobytes</source>
         <translation>kilobajty</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1986"/>
+        <location filename="Forms/SettingsWindow.ui" line="2211"/>
         <source>Disk Image Support</source>
         <translation>Podpora diskových obrazů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2003"/>
+        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>RAM Limit</source>
         <translation>Limit RAM</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1970"/>
+        <location filename="Forms/SettingsWindow.ui" line="2195"/>
         <source>&lt;a href=&quot;addon://ImDisk&quot;&gt;Install ImDisk&lt;/a&gt; driver to enable Ram Disk and Disk Image support.</source>
         <translation>&lt;a href=&quot;addon://ImDisk&quot;&gt;Nainstalujte ovladač ImDisk&lt;/a&gt; pro povolení podpory RAM disku a diskového obrazu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2056"/>
         <source>Sandboxie Support</source>
-        <translation>Podpora Sandboxie</translation>
+        <translation type="vanished">Podpora Sandboxie</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2145"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>Tento certifikát podporovatele vypršel; &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
+        <translation type="vanished">Tento certifikát podporovatele vypršel; &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;získejte prosím aktualizovaný certifikát&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2212"/>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
-        <translation>Podporovatelé projektu Sandboxie-Plus mohou získat &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;. Je to jako licenční klíč, ale pro skvělé lidi používající open-source software. :-)</translation>
+        <translation type="vanished">Podporovatelé projektu Sandboxie-Plus mohou získat &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;certifikát podporovatele&lt;/a&gt;. Je to jako licenční klíč, ale pro skvělé lidi používající open-source software. :-)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2093"/>
         <source>Get</source>
-        <translation>Získat</translation>
+        <translation type="vanished">Získat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2235"/>
         <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
-        <translation>Získat / upgradovat / obnovit certifikát pomocí sériového čísla</translation>
+        <translation type="vanished">Získat / upgradovat / obnovit certifikát pomocí sériového čísla</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2180"/>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
-        <translation>Udržovat Sandboxie aktuální s průběžnými vydáními Windows a kompatibilní se všemi webovými prohlížeči je nikdy nekončící úsilí. Vývoj můžete podpořit &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;přímým přispěním projektu&lt;/a&gt;, vyjádřením podpory &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;zakoupením certifikátu podporovatele&lt;/a&gt;, tím, že se stanete patronem &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;předplatným na Patreonu&lt;/a&gt;, nebo &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;příspěvkem přes PayPal&lt;/a&gt;.&lt;br /&gt;Vaše podpora hraje zásadní roli v dalším rozvoji a údržbě Sandboxie.</translation>
+        <translation type="vanished">Udržovat Sandboxie aktuální s průběžnými vydáními Windows a kompatibilní se všemi webovými prohlížeči je nikdy nekončící úsilí. Vývoj můžete podpořit &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;přímým přispěním projektu&lt;/a&gt;, vyjádřením podpory &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;zakoupením certifikátu podporovatele&lt;/a&gt;, tím, že se stanete patronem &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;předplatným na Patreonu&lt;/a&gt;, nebo &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;příspěvkem přes PayPal&lt;/a&gt;.&lt;br /&gt;Vaše podpora hraje zásadní roli v dalším rozvoji a údržbě Sandboxie.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2079"/>
         <source>SBIE_-_____-_____-_____-_____</source>
-        <translation>SBIE_-_____-_____-_____-_____</translation>
+        <translation type="vanished">SBIE_-_____-_____-_____-_____</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2245"/>
         <source>Eval Cert</source>
-        <translation>Zkušební cert.</translation>
+        <translation type="vanished">Zkušební cert.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2341"/>
         <source>Update Settings</source>
-        <translation>Nastavení aktualizací</translation>
+        <translation type="vanished">Nastavení aktualizací</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2498"/>
         <source>Update Check Interval</source>
-        <translation>Interval kontroly aktualizací</translation>
+        <translation type="vanished">Interval kontroly aktualizací</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2668"/>
+        <location filename="Forms/SettingsWindow.ui" line="2424"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registry root&lt;/a&gt;: </source>
         <translation>&lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;Kořen registru&lt;/a&gt; sandboxu: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2860"/>
+        <location filename="Forms/SettingsWindow.ui" line="2616"/>
         <source>Sandboxing features</source>
         <translation>Funkce sandboxování</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2932"/>
+        <location filename="Forms/SettingsWindow.ui" line="2688"/>
         <source>Change Password</source>
         <translation>Změnit heslo</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2959"/>
+        <location filename="Forms/SettingsWindow.ui" line="2715"/>
         <source>Password must be entered in order to make changes</source>
         <translation>Pro provádění změn musí být zadáno heslo</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2939"/>
+        <location filename="Forms/SettingsWindow.ui" line="2695"/>
         <source>Only Administrator user accounts can make changes</source>
         <translation>Změny mohou provádět pouze uživatelské účty správců</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3064"/>
+        <location filename="Forms/SettingsWindow.ui" line="2820"/>
         <source>Watch Sandboxie.ini for changes</source>
         <translation>Sledovat změny v Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3358"/>
+        <location filename="Forms/SettingsWindow.ui" line="3114"/>
         <source>App Templates</source>
         <translation>Šablony aplikací</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3368"/>
+        <location filename="Forms/SettingsWindow.ui" line="3124"/>
         <source>App Compatibility</source>
         <translation>Kompatibilita aplikací</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2998"/>
+        <location filename="Forms/SettingsWindow.ui" line="2754"/>
         <source>Only Administrator user accounts can use Pause Forcing Programs command</source>
         <oldsource>Only Administrator user accounts can use Pause Forced Programs Rules command</oldsource>
         <translation>Příkaz Pozastavit vynucování programů mohou používat pouze uživatelské účty správců</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2562"/>
         <source>Portable root folder</source>
         <translation>Kořenová složka přenosného režimu</translation>
     </message>
@@ -16967,17 +18730,17 @@ Jak ověřit, že to zafungovalo:
         <translation>Obecné možnosti</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="855"/>
+        <location filename="Forms/SettingsWindow.ui" line="1064"/>
         <source>Show Icon in Systray:</source>
         <translation>Zobrazovat ikonu v oznamovací oblasti (systray):</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2833"/>
+        <location filename="Forms/SettingsWindow.ui" line="2589"/>
         <source>Use Windows Filtering Platform to restrict network access</source>
         <translation>Používat platformu Windows Filtering Platform k omezení přístupu k síti</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2823"/>
+        <location filename="Forms/SettingsWindow.ui" line="2579"/>
         <source>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</source>
         <oldsource>Hook selected Win32k system calls to enable GPU acceleration (experimental)</oldsource>
         <translation>Zachytávat vybraná systémová volání Win32k pro povolení akcelerace GPU (vyžadováno pro Chrome, Firefox a další)</translation>
@@ -16989,52 +18752,52 @@ Jak ověřit, že to zafungovalo:
         <translation>Počítat a zobrazovat místo na disku obsazené každým sandboxem</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="913"/>
+        <location filename="Forms/SettingsWindow.ui" line="1122"/>
         <source>Use Compact Box List</source>
         <translation>Používat kompaktní seznam boxů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1175"/>
+        <location filename="Forms/SettingsWindow.ui" line="1384"/>
         <source>Interface Config</source>
         <translation>Konfigurace rozhraní</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1250"/>
+        <location filename="Forms/SettingsWindow.ui" line="1459"/>
         <source>Make Box Icons match the Border Color</source>
         <translation>Přizpůsobit ikony boxů barvě okraje</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1257"/>
+        <location filename="Forms/SettingsWindow.ui" line="1466"/>
         <source>Use a Page Tree in the Box Options instead of Nested Tabs *</source>
         <translation>Použít v Možnostech boxu strom stránek místo vnořených karet *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1298"/>
+        <location filename="Forms/SettingsWindow.ui" line="1507"/>
         <source>Use large icons in box list *</source>
         <translation>Používat velké ikony v seznamu boxů *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1388"/>
+        <location filename="Forms/SettingsWindow.ui" line="1597"/>
         <source>High DPI Scaling</source>
         <translation>Škálování pro vysoké DPI</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1308"/>
+        <location filename="Forms/SettingsWindow.ui" line="1517"/>
         <source>Don&apos;t show icons in menus *</source>
         <translation>Nezobrazovat ikony v nabídkách *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1216"/>
+        <location filename="Forms/SettingsWindow.ui" line="1425"/>
         <source>Use Dark Theme</source>
         <translation>Použít tmavý motiv</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1543"/>
+        <location filename="Forms/SettingsWindow.ui" line="1752"/>
         <source>Font Scaling</source>
         <translation>Škálování písma</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1579"/>
+        <location filename="Forms/SettingsWindow.ui" line="1788"/>
         <source>(Restart required)</source>
         <translation>(Vyžaduje restart)</translation>
     </message>
@@ -17044,67 +18807,67 @@ Jak ověřit, že to zafungovalo:
         <translation>Zobrazovat okno obnovení vždy navrchu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1193"/>
+        <location filename="Forms/SettingsWindow.ui" line="1402"/>
         <source>Show &quot;Pizza&quot; Background in box list *</source>
         <oldsource>Show &quot;Pizza&quot; Background in box list*</oldsource>
         <translation>Zobrazovat pozadí „Pizza“ v seznamu boxů *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1401"/>
+        <location filename="Forms/SettingsWindow.ui" line="1610"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1291"/>
+        <location filename="Forms/SettingsWindow.ui" line="1500"/>
         <source>Alternate row background in lists</source>
         <translation>Střídavé pozadí řádků v seznamech</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1226"/>
+        <location filename="Forms/SettingsWindow.ui" line="1435"/>
         <source>Use Fusion Theme</source>
         <translation>Použít motiv Fusion</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1045"/>
-        <location filename="Forms/SettingsWindow.ui" line="1875"/>
-        <location filename="Forms/SettingsWindow.ui" line="3186"/>
-        <location filename="Forms/SettingsWindow.ui" line="3399"/>
-        <location filename="Forms/SettingsWindow.ui" line="3569"/>
+        <location filename="Forms/SettingsWindow.ui" line="1254"/>
+        <location filename="Forms/SettingsWindow.ui" line="2100"/>
+        <location filename="Forms/SettingsWindow.ui" line="2942"/>
+        <location filename="Forms/SettingsWindow.ui" line="3155"/>
+        <location filename="Forms/SettingsWindow.ui" line="3325"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3191"/>
+        <location filename="Forms/SettingsWindow.ui" line="2947"/>
         <source>Path</source>
         <translation>Cesta</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3150"/>
+        <location filename="Forms/SettingsWindow.ui" line="2906"/>
         <source>Remove Program</source>
         <translation>Odebrat program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3171"/>
+        <location filename="Forms/SettingsWindow.ui" line="2927"/>
         <source>Add Program</source>
         <translation>Přidat program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3140"/>
+        <location filename="Forms/SettingsWindow.ui" line="2896"/>
         <source>When any of the following programs is launched outside any sandbox, Sandboxie will issue message SBIE1301.</source>
         <translation>Když je některý z následujících programů spuštěn mimo jakýkoli sandbox, Sandboxie vydá zprávu SBIE1301.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3164"/>
+        <location filename="Forms/SettingsWindow.ui" line="2920"/>
         <source>Add Folder</source>
         <translation>Přidat složku</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3120"/>
+        <location filename="Forms/SettingsWindow.ui" line="2876"/>
         <source>Prevent the listed programs from starting on this system</source>
         <translation>Zabránit spuštění uvedených programů v tomto systému</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3178"/>
+        <location filename="Forms/SettingsWindow.ui" line="2934"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>Vydat zprávu 1308, když se program nepodaří spustit</translation>
     </message>
@@ -17124,42 +18887,42 @@ Jak ověřit, že to zafungovalo:
         <translation>Zakázat vyskakovací okna zpráv SBIE (budou i nadále zaznamenávány na kartě Zprávy)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="775"/>
+        <location filename="Forms/SettingsWindow.ui" line="984"/>
         <source>Start Menu Integration</source>
         <translation>Integrace nabídky Start</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="703"/>
+        <location filename="Forms/SettingsWindow.ui" line="912"/>
         <source>Scan shell folders and offer links in run menu</source>
         <translation>Prohledávat složky prostředí (shell) a nabízet odkazy v nabídce spouštění</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="736"/>
+        <location filename="Forms/SettingsWindow.ui" line="945"/>
         <source>Integrate with Host Start Menu</source>
         <translation>Integrovat s nabídkou Start hostitele</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1337"/>
+        <location filename="Forms/SettingsWindow.ui" line="1546"/>
         <source>Use new config dialog layout *</source>
         <translation>Použít nové rozvržení dialogu konfigurace *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3102"/>
+        <location filename="Forms/SettingsWindow.ui" line="2858"/>
         <source>Program Control</source>
         <translation>Řízení programů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3112"/>
+        <location filename="Forms/SettingsWindow.ui" line="2868"/>
         <source>Program Alerts</source>
         <translation>Upozornění na programy</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3157"/>
+        <location filename="Forms/SettingsWindow.ui" line="2913"/>
         <source>Issue message 1301 when forced processes has been disabled</source>
         <translation>Vydat zprávu 1301, když byly zakázány vynucené procesy</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2660"/>
+        <location filename="Forms/SettingsWindow.ui" line="2416"/>
         <source>Sandboxie Config</source>
         <oldsource>Config Protection</oldsource>
         <translation>Konfigurace Sandboxie</translation>
@@ -17175,34 +18938,34 @@ Jak ověřit, že to zafungovalo:
         <translation>Potlačovat vyskakovací oznámení v herním / prezentačním režimu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1185"/>
+        <location filename="Forms/SettingsWindow.ui" line="1394"/>
         <source>User Interface</source>
         <translation>Uživatelské rozhraní</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1023"/>
+        <location filename="Forms/SettingsWindow.ui" line="1232"/>
         <source>Run Menu</source>
         <translation>Nabídka Spustit</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1070"/>
+        <location filename="Forms/SettingsWindow.ui" line="1279"/>
         <source>Add program</source>
         <translation>Přidat program</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1128"/>
+        <location filename="Forms/SettingsWindow.ui" line="1337"/>
         <source>You can configure custom entries for all sandboxes run menus.</source>
         <translation>Můžete konfigurovat vlastní položky pro nabídky spouštění všech sandboxů.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1150"/>
-        <location filename="Forms/SettingsWindow.ui" line="1854"/>
-        <location filename="Forms/SettingsWindow.ui" line="3589"/>
+        <location filename="Forms/SettingsWindow.ui" line="1359"/>
+        <location filename="Forms/SettingsWindow.ui" line="2079"/>
+        <location filename="Forms/SettingsWindow.ui" line="3345"/>
         <source>Remove</source>
         <translation>Odebrat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1050"/>
+        <location filename="Forms/SettingsWindow.ui" line="1259"/>
         <source>Command Line</source>
         <translation>Příkazový řádek</translation>
     </message>
@@ -17228,80 +18991,77 @@ Jak ověřit, že to zafungovalo:
         <translation>Při spuštění SandMan zkontrolovat stav automatického mazání sandboxů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <location filename="Forms/SettingsWindow.ui" line="889"/>
         <source>Integrate with Host Desktop</source>
         <translation>Integrovat s plochou hostitele</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="789"/>
+        <location filename="Forms/SettingsWindow.ui" line="998"/>
         <source>Add &apos;Set Force in Sandbox&apos; to the context menu</source>
         <oldsource>Add ‘Set Force in Sandbox&apos; to the context menu</oldsource>
         <translation>Přidat „Nastavit vynucení v sandboxu“ do místní nabídky</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="696"/>
+        <location filename="Forms/SettingsWindow.ui" line="905"/>
         <source>Add &apos;Set Open Path in Sandbox&apos; to context menu</source>
         <translation>Přidat „Nastavit otevření cesty v sandboxu“ do místní nabídky</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="831"/>
+        <location filename="Forms/SettingsWindow.ui" line="1040"/>
         <source>System Tray</source>
         <translation>Oznamovací oblast</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="943"/>
+        <location filename="Forms/SettingsWindow.ui" line="1152"/>
         <source>On main window close:</source>
         <translation>Při zavření hlavního okna:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="953"/>
+        <location filename="Forms/SettingsWindow.ui" line="1162"/>
         <source>Open/Close from/to tray with a single click</source>
         <translation>Otevřít/zavřít z/na hlavní panel jediným kliknutím</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="960"/>
+        <location filename="Forms/SettingsWindow.ui" line="1169"/>
         <source>Minimize to tray</source>
         <translation>Minimalizovat na hlavní panel</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1599"/>
+        <location filename="Forms/SettingsWindow.ui" line="1808"/>
         <source>Hide SandMan windows from screen capture (UI restart required)</source>
         <translation>Skrýt okna SandMan před zachycením obrazovky (vyžaduje restart UI)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1950"/>
+        <location filename="Forms/SettingsWindow.ui" line="2175"/>
         <source>Assign drive letter to Ram Disk</source>
         <translation>Přiřadit písmeno jednotky RAM disku</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2029"/>
+        <location filename="Forms/SettingsWindow.ui" line="2254"/>
         <source>When a Ram Disk is already mounted you need to unmount it for this option to take effect.</source>
         <translation>Když je RAM disk již připojen, musíte jej odpojit, aby se tato možnost projevila.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2032"/>
+        <location filename="Forms/SettingsWindow.ui" line="2257"/>
         <source>* takes effect on disk creation</source>
         <translation>* projeví se při vytvoření disku</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2046"/>
+        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Support &amp;&amp; Updates</source>
         <translation>Podpora a aktualizace</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2132"/>
         <source>Cert Options</source>
-        <translation>Možnosti certifikátu</translation>
+        <translation type="vanished">Možnosti certifikátu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2161"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Průvodce používáním certifikátu&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Průvodce používáním certifikátu&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2106"/>
         <source>HwId: 00000000-0000-0000-0000-000000000000</source>
-        <translation>HwId: 00000000-0000-0000-0000-000000000000</translation>
+        <translation type="vanished">HwId: 00000000-0000-0000-0000-000000000000</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="141"/>
@@ -17309,105 +19069,94 @@ Jak ověřit, že to zafungovalo:
         <translation>Při ukončení SandMan ukončit všechny procesy v boxech</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="802"/>
+        <location filename="Forms/SettingsWindow.ui" line="1011"/>
         <source>Sandboxed Desktop</source>
         <translation>Sandboxovaná plocha</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="809"/>
+        <location filename="Forms/SettingsWindow.ui" line="1018"/>
         <source>Switch to sandboxed desktop when starting a process</source>
         <translation>Při spuštění procesu přepnout na sandboxovanou plochu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="816"/>
+        <location filename="Forms/SettingsWindow.ui" line="1025"/>
         <source>Switch to sandboxed desktop with double click</source>
         <translation>Přepnout na sandboxovanou plochu dvojkliknutím</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1592"/>
+        <location filename="Forms/SettingsWindow.ui" line="1801"/>
         <source>Ini Editor Options</source>
         <translation>Možnosti editoru Ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Cert Info</source>
-        <translation>Informace o certifikátu</translation>
+        <translation type="vanished">Informace o certifikátu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2287"/>
         <source>Sandboxie-Plus Version: 0.0.0</source>
-        <translation>Verze Sandboxie-Plus: 0.0.0</translation>
+        <translation type="vanished">Verze Sandboxie-Plus: 0.0.0</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2297"/>
         <source>Sandboxie Updater</source>
-        <translation>Aktualizátor Sandboxie</translation>
+        <translation type="vanished">Aktualizátor Sandboxie</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2328"/>
         <source>Keep add-on list up to date</source>
-        <translation>Udržovat seznam doplňků aktuální</translation>
+        <translation type="vanished">Udržovat seznam doplňků aktuální</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2385"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
-        <translation>Kanál Insider nabízí včasný přístup k novým funkcím a opravám chyb, které budou nakonec vydány veřejně, a také všechna relevantní vylepšení ze stabilního kanálu.
+        <translation type="vanished">Kanál Insider nabízí včasný přístup k novým funkcím a opravám chyb, které budou nakonec vydány veřejně, a také všechna relevantní vylepšení ze stabilního kanálu.
 Na rozdíl od kanálu náhledu neobsahuje neotestované, potenciálně rozbíjející nebo experimentální změny, které nemusí být připraveny pro širší použití.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2389"/>
         <source>Search in the Insider channel</source>
-        <translation>Hledat v kanálu Insider</translation>
+        <translation type="vanished">Hledat v kanálu Insider</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2419"/>
         <source>New full installers from the selected release channel.</source>
-        <translation>Nové úplné instalační programy z vybraného vydavatelského kanálu.</translation>
+        <translation type="vanished">Nové úplné instalační programy z vybraného vydavatelského kanálu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2422"/>
         <source>Full Upgrades</source>
-        <translation>Úplné upgrady</translation>
+        <translation type="vanished">Úplné upgrady</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2432"/>
         <source>Check periodically for new Sandboxie-Plus versions</source>
-        <translation>Pravidelně kontrolovat nové verze Sandboxie-Plus</translation>
+        <translation type="vanished">Pravidelně kontrolovat nové verze Sandboxie-Plus</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2442"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation>Více o &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;kanálu Insider&lt;/a&gt;</translation>
+        <translation type="vanished">Více o &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;kanálu Insider&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2462"/>
         <source>Keep Troubleshooting scripts up to date</source>
-        <translation>Udržovat skripty řešení problémů aktuální</translation>
+        <translation type="vanished">Udržovat skripty řešení problémů aktuální</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2777"/>
+        <location filename="Forms/SettingsWindow.ui" line="2533"/>
         <source>Default sandbox:</source>
         <translation>Výchozí sandbox:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2847"/>
+        <location filename="Forms/SettingsWindow.ui" line="2603"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>Použít přihlášení Sandboxie místo anonymního tokenu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2684"/>
+        <location filename="Forms/SettingsWindow.ui" line="2440"/>
         <source>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token</source>
         <oldsource>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token (experimental)</oldsource>
         <translation>Přidat skupinu „Sandboxie\All Sandboxes“ do sandboxovaného tokenu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2813"/>
+        <location filename="Forms/SettingsWindow.ui" line="2569"/>
         <source>This feature protects the sandbox by restricting access, preventing other users from accessing the folder. Ensure the root folder path contains the %USER% macro so that each user gets a dedicated sandbox folder.</source>
         <translation>Tato funkce chrání sandbox omezením přístupu a brání ostatním uživatelům v přístupu ke složce. Ujistěte se, že cesta ke kořenové složce obsahuje makro %USER%, aby každý uživatel dostal vlastní složku sandboxu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2816"/>
+        <location filename="Forms/SettingsWindow.ui" line="2572"/>
         <source>Restrict box root folder access to the the user whom created that sandbox</source>
         <translation>Omezit přístup ke kořenové složce boxu na uživatele, který tento sandbox vytvořil</translation>
     </message>
@@ -17466,305 +19215,445 @@ Diagnostická data, která agent čte, mohou obsahovat text zapsaný programy uv
         <translation>Vyžadovat kód dříve, než se agent může podívat na tento počítač</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="823"/>
+        <location filename="Forms/SettingsWindow.ui" line="578"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="604"/>
+        <source>Documentation Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="619"/>
+        <source>Open documentation using:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="630"/>
+        <source>Online documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="635"/>
+        <source>Built-in documentation browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="640"/>
+        <source>Ask every time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="648"/>
+        <source>Online documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="658"/>
+        <source>Default uses the website selected for this build. Article availability and section links may differ between websites.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="662"/>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="667"/>
+        <source>Sandboxie-Plus Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="672"/>
+        <source>GitHub Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <source>Open online documentation when unavailable locally</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="687"/>
+        <source>Documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="697"/>
+        <source>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="701"/>
+        <source>Documentation and metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="706"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="711"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="718"/>
+        <source>Documentation language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="730"/>
+        <source>Automatic follows the interface language. Missing translations fall back to English.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="744"/>
+        <source>Package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="745"/>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="750"/>
+        <source>Reload Documentation Packages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="751"/>
+        <source>Reopen local documentation archives and refresh the browser without restarting SandMan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="756"/>
+        <source>Build search index in background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="757"/>
+        <source>Prepare searchable document text when the offline browser opens. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <source>Save search index between sessions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="763"/>
+        <source>Store extracted documentation text under Documentation/SearchCache in the configuration directory. Turning this off does not delete existing files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1032"/>
         <source>Remember last used box</source>
         <translation>Zapamatovat naposledy použitý box</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="936"/>
+        <location filename="Forms/SettingsWindow.ui" line="1145"/>
         <source>Show search box in tray menu</source>
         <translation>Zobrazovat vyhledávací pole v nabídce na hlavním panelu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="967"/>
+        <location filename="Forms/SettingsWindow.ui" line="1176"/>
         <source>Show custom box icons in tray list</source>
         <translation>Zobrazovat vlastní ikony boxů v seznamu na hlavním panelu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="974"/>
+        <location filename="Forms/SettingsWindow.ui" line="1183"/>
         <source>Show overlay icons for boxes in tray list</source>
         <translation>Zobrazovat překryvné ikony pro boxy v seznamu na hlavním panelu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="981"/>
+        <location filename="Forms/SettingsWindow.ui" line="1190"/>
         <source>Show box alias name instead of box name in tray list</source>
         <translation>Zobrazovat v seznamu na hlavním panelu název aliasu boxu místo názvu boxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="988"/>
+        <location filename="Forms/SettingsWindow.ui" line="1197"/>
         <source>Maximum displayed characters for compact tray aliases. Ignored when alias display is disabled (name limit is fixed to 32).</source>
         <translation>Maximální počet zobrazených znaků pro kompaktní aliasy na hlavním panelu. Ignorováno, když je zobrazení aliasů zakázáno (limit názvu je pevně 32).</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1004"/>
+        <location filename="Forms/SettingsWindow.ui" line="1213"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while Ctrl is held (default), checked = always.</source>
         <translation>Třífázové chování: nezaškrtnuto = nikdy, částečně zaškrtnuto = pouze při podržení Ctrl (výchozí), zaškrtnuto = vždy.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1007"/>
+        <location filename="Forms/SettingsWindow.ui" line="1216"/>
         <source>Show sandbox status as tooltip in tray list</source>
         <translation>Zobrazovat stav sandboxu jako nápovědu v seznamu na hlavním panelu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1236"/>
+        <location filename="Forms/SettingsWindow.ui" line="1445"/>
         <source>Controls whether display-only text uses the sandbox name, alias, or both. Compact views may show only the alias. Paths and internal sandbox identifiers always use the sandbox name.</source>
         <translation>Určuje, zda text určený pouze k zobrazení používá název sandboxu, alias nebo obojí. Kompaktní zobrazení mohou zobrazovat pouze alias. Cesty a interní identifikátory sandboxu vždy používají název sandboxu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1274"/>
+        <location filename="Forms/SettingsWindow.ui" line="1483"/>
         <source>Pause task list refresh during interaction</source>
         <translation>Pozastavit obnovování seznamu úloh během interakce</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1281"/>
+        <location filename="Forms/SettingsWindow.ui" line="1490"/>
         <source>Highlight unapplied changes in Options and Settings</source>
         <translation>Zvýrazňovat neaplikované změny v Možnostech a Nastavení</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1350"/>
+        <location filename="Forms/SettingsWindow.ui" line="1559"/>
         <source>Group state on start</source>
         <translation>Stav skupin při spuštění</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1357"/>
+        <location filename="Forms/SettingsWindow.ui" line="1566"/>
         <source>Sandbox name display:</source>
         <translation>Zobrazení názvu sandboxu:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1606"/>
+        <location filename="Forms/SettingsWindow.ui" line="1815"/>
         <source>UI Font</source>
         <translation>Písmo UI</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1628"/>
+        <location filename="Forms/SettingsWindow.ui" line="1837"/>
         <source>Select Font</source>
         <translation>Vybrat písmo</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1638"/>
+        <location filename="Forms/SettingsWindow.ui" line="1847"/>
         <source>Reset Font</source>
         <translation>Obnovit písmo</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1666"/>
+        <location filename="Forms/SettingsWindow.ui" line="1875"/>
         <source>Window Options</source>
         <translation>Možnosti oken</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1677"/>
+        <location filename="Forms/SettingsWindow.ui" line="1886"/>
         <source>Support Dialog:</source>
         <translation>Dialog podpory:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1690"/>
+        <location filename="Forms/SettingsWindow.ui" line="1899"/>
         <source>File Recovery:</source>
         <translation>Obnovení souborů:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1703"/>
+        <location filename="Forms/SettingsWindow.ui" line="1912"/>
         <source>Fallback:</source>
         <translation>Záložní režim (Fallback):</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1748"/>
+        <location filename="Forms/SettingsWindow.ui" line="1941"/>
+        <source>Documentation Browser:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1973"/>
         <source>Non-main:</source>
         <translation>Vedlejší okna (Non-main):</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1764"/>
+        <location filename="Forms/SettingsWindow.ui" line="1989"/>
         <source>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</source>
         <translation>Nápověda: Konkrétní nastavení oken přepisují nastavení vedlejších oken. Záložní režim se použije, když nelze použít cílový monitor; pokud je zakázán, každé okno se vrátí ke svému výchozímu chování na aktuálním monitoru.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1786"/>
+        <location filename="Forms/SettingsWindow.ui" line="2011"/>
         <source>Window Locations</source>
         <translation>Umístění oken</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1793"/>
+        <location filename="Forms/SettingsWindow.ui" line="2018"/>
         <source>Notifications:</source>
         <translation>Oznámení:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2031"/>
         <source>Main:</source>
         <translation>Hlavní okno:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2525"/>
+        <location filename="Forms/SettingsWindow.ui" line="2281"/>
         <source>Troubleshooting</source>
         <translation type="unfinished">Řešení problémů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2546"/>
+        <location filename="Forms/SettingsWindow.ui" line="2302"/>
         <source>Record Diagnsotic Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2566"/>
+        <location filename="Forms/SettingsWindow.ui" line="2322"/>
         <source>Show Event Notification</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2573"/>
+        <location filename="Forms/SettingsWindow.ui" line="2329"/>
         <source>Monitor diagnostic events for issues and offer known remediations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2576"/>
+        <location filename="Forms/SettingsWindow.ui" line="2332"/>
         <source>Enable Automated Troubleshooting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2596"/>
+        <location filename="Forms/SettingsWindow.ui" line="2352"/>
         <source>Submit with one click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2603"/>
+        <location filename="Forms/SettingsWindow.ui" line="2359"/>
         <source>Diagnostic Report Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2610"/>
+        <location filename="Forms/SettingsWindow.ui" line="2366"/>
         <source>Submit Reports Automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2623"/>
+        <location filename="Forms/SettingsWindow.ui" line="2379"/>
         <source>Diagnostic Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2909"/>
+        <location filename="Forms/SettingsWindow.ui" line="2665"/>
         <source>Use Sandboxie&apos;s own enhanced UAC prompt (recommended)</source>
         <oldsource>Use Sandboxie&apos;s own enhanced UAC prompt (experimental)</oldsource>
         <translation>Používat vlastní vylepšenou výzvu UAC Sandboxie (doporučeno)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2919"/>
+        <location filename="Forms/SettingsWindow.ui" line="2675"/>
         <source>Sandboxie.ini</source>
         <translation>Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2952"/>
+        <location filename="Forms/SettingsWindow.ui" line="2708"/>
         <source>Add Portable Box</source>
         <translation>Přidat přenosný box</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2982"/>
+        <location filename="Forms/SettingsWindow.ui" line="2738"/>
         <source>Remove Entry</source>
         <translation>Odebrat položku</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2990"/>
+        <location filename="Forms/SettingsWindow.ui" line="2746"/>
         <source>Import Path</source>
         <translation>Importovat cestu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3077"/>
+        <location filename="Forms/SettingsWindow.ui" line="2833"/>
         <source>Sandbox Configuration</source>
         <translation>Konfigurace sandboxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3024"/>
+        <location filename="Forms/SettingsWindow.ui" line="2780"/>
         <source>Create Portable Box</source>
         <translation>Vytvořit přenosný box</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2966"/>
+        <location filename="Forms/SettingsWindow.ui" line="2722"/>
         <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ochrana konfigurace se vztahuje pouze na Sandboxie.ini; konfigurace přenosných boxů není níže uvedenými mechanismy chráněna.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2925"/>
+        <location filename="Forms/SettingsWindow.ui" line="2681"/>
         <source>In the below list you can add paths to configuration inis of portable boxes</source>
         <translation>Do níže uvedeného seznamu můžete přidat cesty ke konfiguračním souborům ini přenosných boxů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3050"/>
+        <location filename="Forms/SettingsWindow.ui" line="2806"/>
         <source>Add Portable Root</source>
         <translation>Přidat kořen přenosného režimu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3199"/>
+        <location filename="Forms/SettingsWindow.ui" line="2955"/>
         <source>Issue message 1321 when a process has been forced into a sandbox</source>
         <oldsource>Issue message 1321 when a processes has been forced in to a sandbox</oldsource>
         <translation>Vydat zprávu 1321, když byl proces vynucen do sandboxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3209"/>
+        <location filename="Forms/SettingsWindow.ui" line="2965"/>
         <source>Force Process Options</source>
         <translation>Možnosti vynucování procesů</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3237"/>
+        <location filename="Forms/SettingsWindow.ui" line="2993"/>
         <source>Force programs opening files from a sandbox to run in that sandbox.</source>
         <translation>Vynutit spuštění programů otevírajících soubory ze sandboxu v daném sandboxu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3240"/>
+        <location filename="Forms/SettingsWindow.ui" line="2996"/>
         <source>Force programs opening boxed files into their sandbox</source>
         <translation>Vynutit spuštění programů otevírajících soubory v boxu do jejich sandboxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3247"/>
+        <location filename="Forms/SettingsWindow.ui" line="3003"/>
         <source>Force files with a Mark of The Web into a sandbox</source>
         <translation>Vynutit spuštění souborů se značkou Mark of The Web do sandboxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3267"/>
+        <location filename="Forms/SettingsWindow.ui" line="3023"/>
         <source>Sandbox for MoTW marked files</source>
         <translation>Sandbox pro soubory označené MoTW</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3286"/>
+        <location filename="Forms/SettingsWindow.ui" line="3042"/>
         <source>USB Drive Sandboxing</source>
         <translation>Sandboxování jednotek USB</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3302"/>
+        <location filename="Forms/SettingsWindow.ui" line="3058"/>
         <source>Volume</source>
         <translation>Svazek</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3307"/>
+        <location filename="Forms/SettingsWindow.ui" line="3063"/>
         <source>Information</source>
         <translation>Informace</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3315"/>
+        <location filename="Forms/SettingsWindow.ui" line="3071"/>
         <source>Sandbox for USB drives:</source>
         <translation>Sandbox pro jednotky USB:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3331"/>
+        <location filename="Forms/SettingsWindow.ui" line="3087"/>
         <source>Automatically sandbox all attached USB drives</source>
         <translation>Automaticky sandboxovat všechny připojené jednotky USB</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3388"/>
+        <location filename="Forms/SettingsWindow.ui" line="3144"/>
         <source>&lt;a href=&quot;sbie://templates&quot;&gt;update compatibility templates now&lt;/a&gt;</source>
         <oldsource>&lt;a href=&quot;sbie://templates&quot;&gt;update compatybility templates now&lt;/a&gt;</oldsource>
         <translation>&lt;a href=&quot;sbie://templates&quot;&gt;aktualizovat šablony kompatibility nyní&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3431"/>
+        <location filename="Forms/SettingsWindow.ui" line="3187"/>
         <source>Check software compatibility again.</source>
         <translation>Znovu zkontrolovat kompatibilitu softwaru.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3434"/>
+        <location filename="Forms/SettingsWindow.ui" line="3190"/>
         <source>Check</source>
         <translation>Zkontrolovat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3454"/>
+        <location filename="Forms/SettingsWindow.ui" line="3210"/>
         <source>In the future, don&apos;t check software compatibility</source>
         <translation>V budoucnu nekontrolovat kompatibilitu softwaru</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3629"/>
+        <location filename="Forms/SettingsWindow.ui" line="3385"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -17799,7 +19688,7 @@ Diagnostická data, která agent čte, mohou obsahovat text zapsaný programy uv
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3677"/>
+        <location filename="Forms/SettingsWindow.ui" line="3433"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -17865,77 +19754,77 @@ Diagnostická data, která agent čte, mohou obsahovat text zapsaný programy uv
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3700"/>
+        <location filename="Forms/SettingsWindow.ui" line="3456"/>
         <source>Complete</source>
         <translation>Dokončit</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3766"/>
+        <location filename="Forms/SettingsWindow.ui" line="3522"/>
         <source>Editor settings</source>
         <translation>Nastavení editoru</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3769"/>
+        <location filename="Forms/SettingsWindow.ui" line="3525"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3647"/>
+        <location filename="Forms/SettingsWindow.ui" line="3403"/>
         <source>Tooltips</source>
         <translation>Nápovědy</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3750"/>
+        <location filename="Forms/SettingsWindow.ui" line="3506"/>
         <source>Validate</source>
         <translation>Ověřit</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3424"/>
+        <location filename="Forms/SettingsWindow.ui" line="3180"/>
         <source>Enable</source>
         <translation>Povolit</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3407"/>
+        <location filename="Forms/SettingsWindow.ui" line="3163"/>
         <source>Disable</source>
         <translation>Zakázat</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3414"/>
+        <location filename="Forms/SettingsWindow.ui" line="3170"/>
         <source>Sandboxie has detected the following software applications in your system. Click OK to apply configuration settings, which will improve compatibility with these applications. These configuration settings will have effect in all existing sandboxes and in any new sandboxes.</source>
         <translation>Sandboxie ve vašem systému zjistilo následující softwarové aplikace. Kliknutím na OK použijete konfigurační nastavení, která zlepší kompatibilitu s těmito aplikacemi. Tato konfigurační nastavení se projeví ve všech stávajících sandboxech i ve všech nových sandboxech.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3477"/>
+        <location filename="Forms/SettingsWindow.ui" line="3233"/>
         <source>Local Templates</source>
         <translation>Místní šablony</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3545"/>
+        <location filename="Forms/SettingsWindow.ui" line="3301"/>
         <source>Add Template</source>
         <translation>Přidat šablonu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3513"/>
+        <location filename="Forms/SettingsWindow.ui" line="3269"/>
         <source>Text Filter</source>
         <translation>Textový filtr</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3523"/>
+        <location filename="Forms/SettingsWindow.ui" line="3279"/>
         <source>This list contains user created custom templates for sandbox options</source>
         <translation>Tento seznam obsahuje uživatelem vytvořené vlastní šablony pro možnosti sandboxu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3558"/>
+        <location filename="Forms/SettingsWindow.ui" line="3314"/>
         <source>Open Template</source>
         <translation>Otevřít šablonu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3616"/>
+        <location filename="Forms/SettingsWindow.ui" line="3372"/>
         <source>Edit ini Section</source>
         <translation>Upravit sekci ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3733"/>
+        <location filename="Forms/SettingsWindow.ui" line="3489"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -17981,60 +19870,52 @@ Diagnostická data, která agent čte, mohou obsahovat text zapsaný programy uv
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3713"/>
+        <location filename="Forms/SettingsWindow.ui" line="3469"/>
         <source>Save</source>
         <translation>Uložit</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3667"/>
+        <location filename="Forms/SettingsWindow.ui" line="3423"/>
         <source>Edit ini</source>
         <translation>Upravit ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3660"/>
+        <location filename="Forms/SettingsWindow.ui" line="3416"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2365"/>
         <source>Incremental Updates</source>
         <oldsource>Version Updates</oldsource>
-        <translation>Přírůstkové aktualizace</translation>
+        <translation type="vanished">Přírůstkové aktualizace</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2362"/>
         <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
-        <translation>Opravy hotpatch pro nainstalovanou verzi, aktualizace Templates.ini a překladů.</translation>
+        <translation type="vanished">Opravy hotpatch pro nainstalovanou verzi, aktualizace Templates.ini a překladů.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2375"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
-        <translation>Kanál náhledu obsahuje nejnovější předběžná vydání na GitHubu.</translation>
+        <translation type="vanished">Kanál náhledu obsahuje nejnovější předběžná vydání na GitHubu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2469"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
-        <translation>Stabilní kanál obsahuje nejnovější stabilní vydání na GitHubu.</translation>
+        <translation type="vanished">Stabilní kanál obsahuje nejnovější stabilní vydání na GitHubu.</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2472"/>
         <source>Search in the Stable channel</source>
-        <translation>Hledat ve stabilním kanálu</translation>
+        <translation type="vanished">Hledat ve stabilním kanálu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2378"/>
         <source>Search in the Preview channel</source>
-        <translation>Hledat v kanálu náhledu</translation>
+        <translation type="vanished">Hledat v kanálu náhledu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2086"/>
         <source>In the future, don&apos;t notify about certificate expiration</source>
-        <translation>V budoucnu neupozorňovat na vypršení certifikátu</translation>
+        <translation type="vanished">V budoucnu neupozorňovat na vypršení certifikátu</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>Enter the support certificate here</source>
-        <translation>Sem zadejte certifikát podpory</translation>
+        <translation type="vanished">Sem zadejte certifikát podpory</translation>
     </message>
 </context>
 <context>
@@ -18111,6 +19992,49 @@ Diagnostická data, která agent čte, mohou obsahovat text zapsaný programy uv
         <location filename="Forms/SnapshotsWindow.ui" line="163"/>
         <source>Take Snapshot</source>
         <translation>Pořídit snímek</translation>
+    </message>
+</context>
+<context>
+    <name>SupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="6"/>
+        <source>Support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="29"/>
+        <source>SBIE_-_____-_____-_____-_____</source>
+        <translation type="unfinished">SBIE_-_____-_____-_____-_____</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="43"/>
+        <source>Get</source>
+        <translation type="unfinished">Získat</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="56"/>
+        <source>HwId: 00000000-0000-0000-0000-000000000000</source>
+        <translation type="unfinished">HwId: 00000000-0000-0000-0000-000000000000</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="82"/>
+        <source>Cert Options</source>
+        <translation type="unfinished">Možnosti certifikátu</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="178"/>
+        <source>Enter the support certificate here</source>
+        <translation type="unfinished">Sem zadejte certifikát podpory</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="195"/>
+        <source>Eval Cert</source>
+        <translation type="unfinished">Zkušební cert.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="221"/>
+        <source>Cert Info</source>
+        <translation type="unfinished">Informace o certifikátu</translation>
     </message>
 </context>
 <context>
@@ -18241,6 +20165,76 @@ Diagnostická data, která agent čte, mohou obsahovat text zapsaný programy uv
         <location filename="Forms/TestProxyDialog.ui" line="457"/>
         <source>Increase ping count to improve the accuracy of the average latency calculation. More pings help to ensure that the average is representative of typical network conditions.</source>
         <translation>Zvýšením počtu pingů zlepšíte přesnost výpočtu průměrné odezvy. Více pingů pomáhá zajistit, aby průměr odpovídal typickým síťovým podmínkám.</translation>
+    </message>
+</context>
+<context>
+    <name>UpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="6"/>
+        <source>Updater</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="43"/>
+        <source>Update Settings</source>
+        <translation type="unfinished">Nastavení aktualizací</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="64"/>
+        <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
+        <translation type="unfinished">Opravy hotpatch pro nainstalovanou verzi, aktualizace Templates.ini a překladů.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="67"/>
+        <source>Incremental Updates</source>
+        <translation type="unfinished">Přírůstkové aktualizace</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="77"/>
+        <source>The preview channel contains the latest GitHub pre-releases.</source>
+        <translation type="unfinished">Kanál náhledu obsahuje nejnovější předběžná vydání na GitHubu.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="80"/>
+        <source>Search in the Preview channel</source>
+        <translation type="unfinished">Hledat v kanálu náhledu</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="87"/>
+        <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
+Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
+        <translation type="unfinished">Kanál Insider nabízí včasný přístup k novým funkcím a opravám chyb, které budou nakonec vydány veřejně, a také všechna relevantní vylepšení ze stabilního kanálu.
+Na rozdíl od kanálu náhledu neobsahuje neotestované, potenciálně rozbíjející nebo experimentální změny, které nemusí být připraveny pro širší použití.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="91"/>
+        <source>Search in the Insider channel</source>
+        <translation type="unfinished">Hledat v kanálu Insider</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="121"/>
+        <source>New full installers from the selected release channel.</source>
+        <translation type="unfinished">Nové úplné instalační programy z vybraného vydavatelského kanálu.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="124"/>
+        <source>Full Upgrades</source>
+        <translation type="unfinished">Úplné upgrady</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="164"/>
+        <source>The stable channel contains the latest stable GitHub releases.</source>
+        <translation type="unfinished">Stabilní kanál obsahuje nejnovější stabilní vydání na GitHubu.</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="167"/>
+        <source>Search in the Stable channel</source>
+        <translation type="unfinished">Hledat ve stabilním kanálu</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="193"/>
+        <source>Update Check Interval</source>
+        <translation type="unfinished">Interval kontroly aktualizací</translation>
     </message>
 </context>
 </TS>

@@ -42,9 +42,14 @@ HEADERS += ./stdafx.h \
     ./Windows/EditorSettingsWindow.h \
     ./Windows/SelectBoxWindow.h \
     ./Windows/ShellBoxSelector.h \
-    ./Windows/SupportDialog.h \
     ./Windows/TestProxyDialog.h \
-    ./OnlineUpdater.h \
+    ../Support/OnlineUpdater.h \
+    ../Support/SupportCert.h \
+    ../Support/SupportDialog.h \
+    ./SbieSupport.h \
+    ./SupportConfig.h \
+    ../Support/SupportPage.h \
+    ../Support/UpdaterPage.h \
     ./Wizards/NewBoxWizard.h \
     ./Wizards/TemplateWizard.h \
     ./Wizards/SetupWizard.h \
@@ -65,7 +70,10 @@ HEADERS += ./stdafx.h \
     ./Mcp/McpReport.h \
     ./Mcp/McpKnowledge.h \
     ./Mcp/McpConsent.h \
-    ./Mcp/McpDocs.h \
+    ./Helpers/Documentation.h \
+    ./Helpers/DocumentationSearch.h \
+    ./Helpers/IniValueTokenizer.h \
+    ./Windows/DocumentationWindow.h \
     ./Mcp/McpProtocol.h \
     ./Mcp/McpRedact.h \
     ./Mcp/McpTools.h \
@@ -125,9 +133,13 @@ SOURCES += ./main.cpp \
     ./Windows/SnapshotsWindow.cpp \
     ./Windows/SelectBoxWindow.cpp \
     ./Windows/ShellBoxSelector.cpp \
-    ./Windows/SupportDialog.cpp \
     ./Windows/TestProxyDialog.cpp \
-    ./OnlineUpdater.cpp \
+    ../Support/OnlineUpdater.cpp \
+    ../Support/SupportCert.cpp \
+    ../Support/SupportDialog.cpp \
+    ./SbieSupport.cpp \
+    ../Support/SupportPage.cpp \
+    ../Support/UpdaterPage.cpp \
     ./Wizards/NewBoxWizard.cpp \
     ./Wizards/TemplateWizard.cpp \
     ./Wizards/SetupWizard.cpp \
@@ -146,7 +158,9 @@ SOURCES += ./main.cpp \
     ./Mcp/McpOperate.cpp \
     ./Mcp/McpReport.cpp \
     ./Mcp/McpKnowledge.cpp \
-    ./Mcp/McpDocs.cpp \
+    ./Helpers/Documentation.cpp \
+    ./Helpers/DocumentationSearch.cpp \
+    ./Windows/DocumentationWindow.cpp \
     ./Mcp/McpProtocol.cpp \
     ./Mcp/McpRedact.cpp \
     ./Mcp/McpSession.cpp \
@@ -176,7 +190,9 @@ FORMS += ./Forms/EditorSettingsWindow.ui \
     ./Forms/CompressDialog.ui \
     ./Forms/ExtractDialog.ui \
     ./Forms/RenameSandboxDialog.ui \
-    ./Forms/TestProxyDialog.ui
+    ./Forms/TestProxyDialog.ui \
+    ../Support/SupportPage.ui \
+    ../Support/UpdaterPage.ui
 
 TRANSLATIONS += sandman_ar.ts \
     sandman_cs.ts \

@@ -78,29 +78,29 @@
         <translation>ऐड-ऑन नहीं मिला, कृपया वैश्विक सेटिंग्स में ऐड-ऑन सूची को अपडेट करने का प्रयास करें!</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="245"/>
+        <location filename="AddonManager.cpp" line="244"/>
         <source>Add-on Not Found</source>
         <translation>ऐड-ऑन नहीं मिला</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="246"/>
+        <location filename="AddonManager.cpp" line="245"/>
         <source>Add-on is not available for this platform</source>
         <oldsource>Addon is not available for this paltform</oldsource>
         <translation>इस प्लेटफ़ॉर्म के लिए ऐड-ऑन उपलब्ध नहीं है</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="247"/>
+        <location filename="AddonManager.cpp" line="246"/>
         <source>Missing installation instructions</source>
         <oldsource>Missing instalation instructions</oldsource>
         <translation>स्थापना निर्देश अनुपलब्ध</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="248"/>
+        <location filename="AddonManager.cpp" line="247"/>
         <source>Executing add-on setup failed</source>
         <translation>ऐड-ऑन सेटअप निष्पादित करना विफल रहा</translation>
     </message>
     <message>
-        <location filename="AddonManager.cpp" line="249"/>
+        <location filename="AddonManager.cpp" line="248"/>
         <source>Failed to delete a file during add-on removal</source>
         <translation>ऐड-ऑन हटाने के दौरान किसी फ़ाइल को हटाने में विफल</translation>
     </message>
@@ -135,44 +135,44 @@
 <context>
     <name>CAdvancedPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1097"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1213"/>
         <source>Advanced Sandbox options</source>
         <translation>उन्नत सैंडबॉक्स विकल्प</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1098"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1214"/>
         <source>On this page advanced sandbox options can be configured.</source>
         <translation>इस पृष्ठ पर उन्नत सैंडबॉक्स विकल्प कॉन्फ़िगर किए जा सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1110"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1226"/>
         <source>Prevent sandboxed programs on the host from loading sandboxed DLLs</source>
         <oldsource>Prevent sandboxed programs installed on the host from loading DLLs from the sandbox</oldsource>
         <translation>होस्ट पर सैंडबॉक्स्ड प्रोग्रामों को सैंडबॉक्स्ड डीएलएल लोड करने से रोकें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1111"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1227"/>
         <source>This feature may reduce compatibility as it also prevents box located processes from writing to host located ones and even starting them.</source>
         <oldsource>This feature may reduce compatybility as it also prevents box located processes from writing to host located once and even starting them.</oldsource>
         <translation>यह सुविधा अनुकूलता को कम कर सकती है क्योंकि यह बॉक्स स्थित प्रक्रियाओं को होस्ट स्थित प्रक्रियाओं को लिखने और यहां तक ​​कि उन्हें शुरू करने से भी रोकती है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1235"/>
         <source>This feature can cause a decline in the user experience because it also prevents normal screenshots.</source>
         <translation>यह सुविधा उपयोगकर्ता अनुभव में गिरावट का कारण बन सकती है क्योंकि यह सामान्य स्क्रीनशॉट को भी रोकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1123"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1241"/>
         <source>Shared Template</source>
         <translation>साझा टेम्पलेट</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1124"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1242"/>
         <source>Shared template mode</source>
         <translation>साझा टेम्पलेट मोड</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1125"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
         <source>This setting adds a local template or its settings to the sandbox configuration so that the settings in that template are shared between sandboxes.
 However, if &apos;use as a template&apos; option is selected as the sharing mode, some settings may not be reflected in the user interface.
 To change the template&apos;s settings, simply locate the &apos;%1&apos; template in the App Templates list under Sandbox Options, then double-click on it to edit it.
@@ -183,62 +183,62 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 सैंडबॉक्स के लिए इस टेम्पलेट को अक्षम करने के लिए, बस इसे टेम्पलेट सूची में अनचेक करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1131"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1249"/>
         <source>This option does not add any settings to the box configuration and does not remove the default box settings based on the removal settings within the template.</source>
         <translation>यह विकल्प बॉक्स कॉन्फ़िगरेशन में कोई सेटिंग नहीं जोड़ता है और टेम्पलेट के भीतर निष्कासन सेटिंग्स के आधार पर डिफ़ॉल्ट बॉक्स सेटिंग्स को नहीं हटाता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1132"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1250"/>
         <source>This option adds the shared template to the box configuration as a local template and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>यह विकल्प साझा टेम्पलेट को स्थानीय टेम्पलेट के रूप में बॉक्स कॉन्फ़िगरेशन में जोड़ता है और टेम्पलेट के भीतर निष्कासन सेटिंग्स के आधार पर डिफ़ॉल्ट बॉक्स सेटिंग्स को भी हटा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1133"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1251"/>
         <source>This option adds the settings from the shared template to the box configuration and may also remove the default box settings based on the removal settings within the template.</source>
         <translation>यह विकल्प साझा टेम्पलेट से बॉक्स कॉन्फ़िगरेशन में सेटिंग्स जोड़ता है और टेम्पलेट के भीतर निष्कासन सेटिंग्स के आधार पर डिफ़ॉल्ट बॉक्स सेटिंग्स को भी हटा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1134"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
         <source>This option does not add any settings to the box configuration, but may remove the default box settings based on the removal settings within the template.</source>
         <translation>यह विकल्प बॉक्स कॉन्फ़िगरेशन में कोई सेटिंग नहीं जोड़ता है, लेकिन टेम्पलेट के भीतर निष्कासन सेटिंग्स के आधार पर डिफ़ॉल्ट बॉक्स सेटिंग्स को हटा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1142"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1260"/>
         <source>Remove defaults if set</source>
         <translation>यदि सेट हो तो डिफ़ॉल्ट हटाएँ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1149"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1270"/>
         <source>Shared template selection</source>
         <translation>साझा टेम्पलेट चयन</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1171"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1292"/>
         <source>This option specifies the template to be used in shared template mode. (%1)</source>
         <translation>यह विकल्प साझा टेम्पलेट मोड में उपयोग किए जाने वाले टेम्पलेट को निर्दिष्ट करता है। (%1)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1254"/>
         <source>Disabled</source>
         <translation>अक्षम</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1103"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1219"/>
         <source>Advanced Options</source>
         <translation>उन्नत विकल्प</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1117"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1234"/>
         <source>Prevent sandboxed windows from being captured</source>
         <translation>सैंडबॉक्स वाली विंडो को कैप्चर होने से रोकें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1138"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1256"/>
         <source>Use as a template</source>
         <translation>टेम्पलेट के रूप में उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1140"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1258"/>
         <source>Append to the configuration</source>
         <translation>कॉन्फ़िगरेशन में जोड़ें</translation>
     </message>
@@ -246,23 +246,23 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBeginPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="261"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
         <source>Troubleshooting Wizard</source>
         <translation>समस्या निवारण विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="269"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="277"/>
         <source>Welcome to the Troubleshooting Wizard for Sandboxie-Plus. This interactive assistant is designed to help you in resolving sandboxing issues.</source>
         <translation>सैंडबॉक्सी-प्लस के लिए समस्या निवारण विज़ार्ड में आपका स्वागत है। यह इंटरैक्टिव सहायक सैंडबॉक्सिंग समस्याओं को हल करने में आपकी सहायता के लिए डिज़ाइन किया गया है।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="312"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="320"/>
         <source>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerful. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retrieve the latest troubleshooting instructions.</source>
         <oldsource>With a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; the wizard would be even more powerfull. It could access the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;online solution database&lt;/a&gt; to retriev the latest troubleshooting instructions.</oldsource>
         <translation>वैध &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; के साथ विज़ार्ड और भी अधिक शक्तिशाली होगा। यह नवीनतम समस्या निवारण निर्देशों को पुनः प्राप्त करने के लिए &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-issue-db&quot;&gt;ऑनलाइन समाधान डेटाबेस&lt;/a&gt; तक पहुंच सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="354"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="362"/>
         <source>Another issue</source>
         <translation>एक और मुद्दा</translation>
     </message>
@@ -270,39 +270,39 @@ To disable this template for a sandbox, simply uncheck it in the template list.<
 <context>
     <name>CBoxAssistant</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="34"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="36"/>
         <source>Troubleshooting Wizard</source>
         <translation>समस्या निवारण विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="40"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="42"/>
         <source>Toggle Debugger</source>
         <translation>डिबगर टॉगल करें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="134"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="142"/>
         <source>To debug troubleshooting scripts you need the V4 Script Debugger add-on, do you want to download and install it?</source>
         <translation>समस्या निवारण स्क्रिप्ट को डीबग करने के लिए आपको V4 स्क्रिप्ट डीबगर ऐड-ऑन की आवश्यकता है, क्या आप इसे डाउनलोड और इंस्टॉल करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="138"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="146"/>
         <source>Debugger Enabled</source>
         <translation>डिबगर सक्षम</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="193"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="201"/>
         <source>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debugger could not be opened.</source>
         <oldsource>V4ScriptDebuggerBackend could not be instantiated, probably V4ScriptDebugger.dll and or its dependencies are missing, script debuger could not be opened.</oldsource>
         <translation>V4ScriptDebuggerBackend को तत्काल चालू नहीं किया जा सका, शायद V4ScriptDebugger.dll और या इसकी निर्भरताएँ गायब हैं, स्क्रिप्ट डिबगर को खोला नहीं जा सका।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="243"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="251"/>
         <source>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an inconsistent state.</source>
         <oldsource>A troubleshooting procedure is in progress, canceling the wizard will abort it, this may leave the sandbox in an incosistent state.</oldsource>
         <translation>एक समस्या निवारण प्रक्रिया प्रगति पर है, विज़ार्ड को रद्द करने से यह निरस्त हो जाएगा, इससे सैंडबॉक्स असंगत स्थिति में रह सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="244"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="252"/>
         <source>Don&apos;t ask in future</source>
         <translation>भविष्य में मत पूछना</translation>
     </message>
@@ -722,70 +722,70 @@ Try submitting without the log attached.</source>
 <context>
     <name>CBoxTypePage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="389"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="473"/>
         <source>Create new Sandbox</source>
         <translation>नया सैंडबॉक्स बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="401"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="485"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. </source>
         <translation>एक सैंडबॉक्स आपके होस्ट सिस्टम को बॉक्स के भीतर चल रही प्रक्रियाओं से अलग करता है, यह उन्हें आपके कंप्यूटर में अन्य प्रोग्राम और डेटा में स्थायी परिवर्तन करने से रोकता है। </translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="404"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="488"/>
         <source>A sandbox isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. The level of isolation impacts your security as well as the compatibility with applications, hence there will be a different level of isolation depending on the selected Box Type. Sandboxie can also protect your personal data from being accessed by processes running under its supervision.</source>
         <translation>एक सैंडबॉक्स आपके होस्ट सिस्टम को बॉक्स के भीतर चल रही प्रक्रियाओं से अलग करता है, यह उन्हें आपके कंप्यूटर में अन्य प्रोग्राम और डेटा में स्थायी परिवर्तन करने से रोकता है। अलगाव का स्तर आपकी सुरक्षा के साथ-साथ अनुप्रयोगों के साथ संगतता को भी प्रभावित करता है, इसलिए चयनित बॉक्स प्रकार के आधार पर अलगाव का एक अलग स्तर होगा। सैंडबॉक्सी आपके व्यक्तिगत डेटा को उसकी देखरेख में चलने वाली प्रक्रियाओं द्वारा एक्सेस होने से भी बचा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="440"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="527"/>
         <source>Alias:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="426"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="513"/>
         <source>Enter box name:</source>
         <translation>बॉक्स का नाम दर्ज करें:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="413"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="500"/>
         <source>A box is a Wine prefix: a Windows installation of its own for the programs you put into it. The open box is just that; the other types also keep its programs away from your files, the network or your other programs, as their names say.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="435"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="522"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Use a random GUID as sandbox name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="436"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="523"/>
         <source>Generate a new GUID. A non-GUID name can be copied to the alias field. Uncheck to restore the previous name; alias edits are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="478"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="566"/>
         <source>Select box type:</source>
         <oldsource>Sellect box type:</oldsource>
         <translation>बॉक्स प्रकार चुनें:</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="530"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="621"/>
         <source>Open Box (a Wine prefix, no isolation)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="531"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="622"/>
         <source>A Wine prefix and nothing more. Its programs reach every file you can, through the Z: drive and the folders linked into the prefix. 
 This is what other prefix managers make. It needs no certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="535"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="626"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;सुरक्षा कठोर&lt;/a&gt; सैंडबॉक्स &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;डेटा सुरक्षा&lt;/a&gt; के साथ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="536"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="627"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes. 
 It strictly limits access to user data, allowing processes within this box to only access C:\Windows and C:\Program Files directories. 
 The entire user profile remains hidden, ensuring maximum security.</source>
@@ -794,64 +794,64 @@ The entire user profile remains hidden, ensuring maximum security.</source>
 अधिकतम सुरक्षा सुनिश्चित करते हुए संपूर्ण उपयोगकर्ता प्रोफ़ाइल छिपी रहती है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="539"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="630"/>
         <source>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;Security Hardened&lt;/a&gt; Sandbox</source>
         <translation>&lt;a href=&quot;sbie://docs/security-mode&quot;&gt;सुरक्षा कठोर&lt;/a&gt; सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="540"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="631"/>
         <source>This box type offers the highest level of protection by significantly reducing the attack surface exposed to sandboxed processes.</source>
         <translation>यह बॉक्स प्रकार सैंडबॉक्स प्रक्रियाओं के संपर्क में आने वाली हमले की सतह को महत्वपूर्ण रूप से कम करके उच्चतम स्तर की सुरक्षा प्रदान करता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="541"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="632"/>
         <source>Sandbox with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;डेटा प्रोटेक्शन&lt;/a&gt; के साथ सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="542"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="633"/>
         <source>In this box type, sandboxed processes are prevented from accessing any personal user files or data. The focus is on protecting user data, and as such, 
 only C:\Windows and C:\Program Files directories are accessible to processes running within this sandbox. This ensures that personal files remain secure.</source>
         <translation>इस बॉक्स प्रकार में, सैंडबॉक्स वाली प्रक्रियाओं को किसी भी व्यक्तिगत उपयोगकर्ता फ़ाइल या डेटा तक पहुंचने से रोका जाता है। ध्यान उपयोगकर्ता डेटा की सुरक्षा पर है, और इस प्रकार, 
 केवल C:\Windows और C:\Program Files निर्देशिकाएँ इस सैंडबॉक्स के भीतर चलने वाली प्रक्रियाओं के लिए पहुँच योग्य हैं। यह सुनिश्चित करता है कि व्यक्तिगत फ़ाइलें सुरक्षित रहें।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="544"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="635"/>
         <source>Standard Sandbox</source>
         <translation>मानक सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="545"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="636"/>
         <source>This box type offers the default behavior of Sandboxie classic. It provides users with a familiar and reliable sandboxing scheme. 
 Applications can be run within this sandbox, ensuring they operate within a controlled and isolated space.</source>
         <translation>यह बॉक्स प्रकार सैंडबॉक्सी क्लासिक का डिफ़ॉल्ट व्यवहार प्रदान करता है। यह उपयोगकर्ताओं को एक परिचित और विश्वसनीय सैंडबॉक्सिंग योजना प्रदान करता है। 
 एप्लिकेशन को इस सैंडबॉक्स के भीतर चलाया जा सकता है, यह सुनिश्चित करते हुए कि वे एक नियंत्रित और पृथक स्थान के भीतर काम करते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="547"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="638"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box with &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;Data Protection&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;एप्लिकेशन कम्पार्टमेंट&lt;/a&gt; बॉक्स &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;डेटा सुरक्षा&lt;/a&gt; के साथ</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="548"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="551"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="639"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="642"/>
         <source>This box type prioritizes compatibility while still providing a good level of isolation. It is designed for running trusted applications within separate compartments. 
 While the level of isolation is reduced compared to other box types, it offers improved compatibility with a wide range of applications, ensuring smooth operation within the sandboxed environment.</source>
         <translation>यह बॉक्स प्रकार अलगाव का अच्छा स्तर प्रदान करते हुए अनुकूलता को प्राथमिकता देता है। इसे अलग-अलग डिब्बों में विश्वसनीय एप्लिकेशन चलाने के लिए डिज़ाइन किया गया है। 
 जबकि अलगाव का स्तर अन्य बॉक्स प्रकारों की तुलना में कम हो जाता है, यह सैंडबॉक्स वाले वातावरण में सुचारू संचालन सुनिश्चित करते हुए, अनुप्रयोगों की एक विस्तृत श्रृंखला के साथ बेहतर अनुकूलता प्रदान करता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="550"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="641"/>
         <source>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;Application Compartment&lt;/a&gt; Box</source>
         <translation>&lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;एप्लिकेशन कम्पार्टमेंट&lt;/a&gt; बॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="559"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="650"/>
         <source>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Encrypt&lt;/a&gt; Box content and set &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Confidential&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;Encrypt&lt;/a&gt; बॉक्स सामग्री और सेट &lt;a href=&quot;sbie://docs/black-box&quot;&gt;Confidential&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="560"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="651"/>
         <source>In this box type the sandbox uses an encrypted disk image as its root folder. This provides an additional layer of privacy and security. 
 Access to the virtual disk when mounted is restricted to programs running within the sandbox. Sandboxie prevents other processes on the host system from accessing the sandboxed processes. 
 This ensures the utmost level of privacy and data protection within the confidential sandbox environment.</source>
@@ -860,72 +860,72 @@ This ensures the utmost level of privacy and data protection within the confiden
 यह गोपनीय सैंडबॉक्स वातावरण में उच्चतम स्तर की गोपनीयता और डेटा सुरक्षा सुनिश्चित करता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="586"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="677"/>
         <source>Hardened Sandbox with Data Protection</source>
         <translation>डेटा सुरक्षा के साथ कठोर सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="587"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="678"/>
         <source>Security Hardened Sandbox</source>
         <translation>सुरक्षा कठोर सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="588"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="679"/>
         <source>Sandbox with Data Protection</source>
         <translation>डेटा सुरक्षा के साथ सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="589"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
         <source>Standard Isolation Sandbox (Default)</source>
         <translation>मानक अलगाव सैंडबॉक्स (डिफ़ॉल्ट)</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="591"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="682"/>
         <source>Application Compartment with Data Protection</source>
         <translation>डेटा सुरक्षा के साथ एप्लिकेशन कम्पार्टमेंट</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="592"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="683"/>
         <source>Application Compartment Box</source>
         <translation>एप्लीकेशन कम्पार्टमेंट बॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="593"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="684"/>
         <source>Confidential Encrypted Box</source>
         <translation>गोपनीय एन्क्रिप्टेड बॉक्स</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="611"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="706"/>
         <source>Remove after use</source>
         <translation>उपयोग के बाद हटा दें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="612"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="707"/>
         <source>After the last process in the box terminates, all data in the box will be deleted and the box itself will be removed.</source>
         <translation>बॉक्स में अंतिम प्रक्रिया समाप्त होने के बाद, बॉक्स का सारा डेटा हटा दिया जाएगा और बॉक्स स्वयं हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="617"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="713"/>
         <source>Configure advanced options</source>
         <translation>उन्नत विकल्प कॉन्फ़िगर करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="672"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="768"/>
         <source>Generate a new GUID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="680"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="776"/>
         <source>Replace alias?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="681"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
         <source>The alias field is not empty. Replace it with the current sandbox name?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="753"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="849"/>
         <source>To use encrypted boxes you need to install the ImDisk driver, do you want to download and install it?</source>
         <oldsource>To use ancrypted boxes you need to install the ImDisk driver, do you want to download and install it?</oldsource>
         <translation>एन्क्रिप्टेड बॉक्स का उपयोग करने के लिए आपको ImDisk ड्राइवर इंस्टॉल करना होगा, क्या आप इसे डाउनलोड और इंस्टॉल करना चाहते हैं?</translation>
@@ -934,62 +934,62 @@ This ensures the utmost level of privacy and data protection within the confiden
 <context>
     <name>CBrowserOptionsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="849"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="914"/>
         <source>Create Web Browser Template</source>
         <translation>वेब ब्राउज़र टेम्प्लेट बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="850"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="915"/>
         <source>Configure web browser template options.</source>
         <translation>वेब ब्राउज़र टेम्पलेट विकल्प कॉन्फ़िगर करें.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="860"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="925"/>
         <source>Force the Web Browser to run in this sandbox</source>
         <translation>वेब ब्राउज़र को इस सैंडबॉक्स में चलने के लिए बाध्य करें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="864"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="929"/>
         <source>Allow direct access to the entire Web Browser profile folder</source>
         <translation>संपूर्ण वेब ब्राउज़र प्रोफ़ाइल फ़ोल्डर तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="868"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="933"/>
         <source>Allow direct access to Web Browser&apos;s phishing database</source>
         <translation>वेब ब्राउज़र के फ़िशिंग डेटाबेस तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="872"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="937"/>
         <source>Allow direct access to Web Browser&apos;s session management</source>
         <translation>वेब ब्राउज़र के सत्र प्रबंधन तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="876"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
         <source>Allow direct access to Web Browser&apos;s sync data</source>
         <translation>वेब ब्राउज़र के सिंक डेटा तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="945"/>
         <source>Allow direct access to Web Browser&apos;s preferences</source>
         <translation>वेब ब्राउज़र की प्राथमिकताओं तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="884"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="949"/>
         <source>Allow direct access to Web Browser&apos;s passwords</source>
         <translation>वेब ब्राउज़र के पासवर्ड तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="888"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="953"/>
         <source>Allow direct access to Web Browser&apos;s cookies</source>
         <translation>वेब ब्राउज़र की कुकीज़ तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="892"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="957"/>
         <source>Allow direct access to Web Browser&apos;s bookmarks</source>
         <translation>वेब ब्राउज़र के बुकमार्क तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="896"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="961"/>
         <source>Allow direct access to Web Browser&apos;s bookmark and history database</source>
         <translation>वेब ब्राउज़र के बुकमार्क और इतिहास डेटाबेस तक सीधी पहुंच की अनुमति दें</translation>
     </message>
@@ -997,48 +997,48 @@ This ensures the utmost level of privacy and data protection within the confiden
 <context>
     <name>CBrowserPathsPage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="585"/>
         <source>Create Web Browser Template</source>
         <translation>वेब ब्राउज़र टेम्प्लेट बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="523"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="586"/>
         <source>Configure your Web Browser&apos;s profile directories.</source>
         <oldsource>Configure your Web Browsers profile directories.</oldsource>
         <translation>अपने वेब ब्राउज़र की प्रोफ़ाइल निर्देशिकाओं को कॉन्फ़िगर करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="531"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="594"/>
         <source>User profile(s) directory:</source>
         <translation>उपयोगकर्ता प्रोफ़ाइल निर्देशिका:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="533"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="596"/>
         <source>Show also imperfect matches</source>
         <translation>अपूर्ण मिलान भी दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="539"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="602"/>
         <source>Browser Executable (*.exe)</source>
         <translation>ब्राउज़र निष्पादन योग्य (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="556"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="621"/>
         <source>Continue without browser profile</source>
         <translation>ब्राउज़र प्रोफ़ाइल के बिना जारी रखें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="717"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="782"/>
         <source>Configure your Gecko based Browsers profile directories.</source>
         <translation>अपनी गेको आधारित ब्राउज़र्स प्रोफ़ाइल निर्देशिकाओं को कॉन्फ़िगर करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="721"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="786"/>
         <source>Configure your Chromium based Browsers profile directories.</source>
         <translation>अपनी क्रोमियम आधारित ब्राउज़र प्रोफ़ाइल निर्देशिकाओं को कॉन्फ़िगर करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="801"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="866"/>
         <source>No suitable folders have been found.
 Note: you need to run the browser unsandboxed for them to get created.
 Please browse to the correct user profile directory.</source>
@@ -1050,22 +1050,22 @@ Please browse to the correct user profile directory.</oldsource>
 कृपया सही उपयोगकर्ता प्रोफ़ाइल निर्देशिका ब्राउज़ करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="806"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="871"/>
         <source>Please choose the correct user profile directory, if it is not listed you may need to browse to it.</source>
         <translation>कृपया सही उपयोगकर्ता प्रोफ़ाइल निर्देशिका चुनें, यदि यह सूचीबद्ध नहीं है तो आपको इसे ब्राउज़ करने की आवश्यकता हो सकती है।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="812"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="877"/>
         <source>Please ensure the selected directory is correct, the wizard is not confident in all the presented options.</source>
         <translation>कृपया सुनिश्चित करें कि चयनित निर्देशिका सही है, विज़ार्ड प्रस्तुत सभी विकल्पों में आश्वस्त नहीं है।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="815"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="880"/>
         <source>Please ensure the selected directory is correct.</source>
         <translation>कृपया सुनिश्चित करें कि चयनित निर्देशिका सही है।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="820"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="885"/>
         <source>This path does not look like a valid profile directory.</source>
         <translation>यह पथ एक वैध प्रोफ़ाइल निर्देशिका की तरह नहीं दिखता है.</translation>
     </message>
@@ -1073,50 +1073,50 @@ Please browse to the correct user profile directory.</oldsource>
 <context>
     <name>CBrowserTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="390"/>
         <source>Create Web Browser Template</source>
         <translation>वेब ब्राउज़र टेम्प्लेट बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="331"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="391"/>
         <source>Select your Web Browsers main executable, this will allow Sandboxie to identify the browser.</source>
         <oldsource>Select your Web Browsers main executable, this will allow sandboxie to identify the browser.</oldsource>
         <translation>अपने वेब ब्राउज़र के मुख्य निष्पादन योग्य का चयन करें, इससे सैंडबॉक्सी को ब्राउज़र की पहचान करने की अनुमति मिल जाएगी।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="341"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="401"/>
         <source>Enter browser name:</source>
         <translation>ब्राउज़र का नाम दर्ज करें:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="352"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="413"/>
         <source>Main executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</source>
         <oldsource>Mein executable (eg. firefox.exe, chrome.exe, msedge.exe, etc...):</oldsource>
         <translation>मुख्य निष्पादन योग्य (उदाहरण के लिए फ़ायरफ़ॉक्स.exe, chrome.exe, msedge.exe, आदि...):</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="356"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="417"/>
         <source>Browser executable (*.exe)</source>
         <oldsource>Browser Executable (*.exe)</oldsource>
         <translation>ब्राउज़र निष्पादन योग्य (*.exe)</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="456"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="519"/>
         <source>The browser appears to be Gecko based, like Mozilla Firefox and its derivatives.</source>
         <translation>ऐसा प्रतीत होता है कि ब्राउज़र मोज़िला फ़ायरफ़ॉक्स और उसके डेरिवेटिव की तरह गेको आधारित है।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="459"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="522"/>
         <source>The browser appears to be Chromium based, like Microsoft Edge or Google Chrome and its derivatives.</source>
         <translation>ऐसा प्रतीत होता है कि ब्राउज़र Microsoft Edge या Google Chrome और उसके डेरिवेटिव की तरह क्रोमियम आधारित है।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="462"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="525"/>
         <source>Browser could not be recognized, template cannot be created.</source>
         <translation>ब्राउज़र पहचाना नहीं जा सका, टेम्पलेट नहीं बनाया जा सका.</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="509"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="572"/>
         <source>This browser name is already in use, please choose an other one.</source>
         <oldsource>This browser name is already in use, please chooe an other one.</oldsource>
         <translation>यह ब्राउज़र नाम पहले से ही उपयोग में है, कृपया कोई दूसरा नाम चुनें।</translation>
@@ -1125,61 +1125,61 @@ Please browse to the correct user profile directory.</oldsource>
 <context>
     <name>CCertificatePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="352"/>
+        <location filename="Wizards/SetupWizard.cpp" line="400"/>
         <source>Install your &lt;b&gt;Sandboxie-Plus&lt;/b&gt; support certificate</source>
         <translation>अपना &lt;b&gt;Sandboxie-Plus&lt;/b&gt; समर्थन प्रमाणपत्र स्थापित करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="353"/>
+        <location filename="Wizards/SetupWizard.cpp" line="401"/>
         <source>If you have a supporter certificate, please fill it into the field below.</source>
         <translation>यदि आपके पास कोई समर्थक प्रमाणपत्र है, तो कृपया इसे नीचे दिए गए फ़ील्ड में भरें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="380"/>
+        <location filename="Wizards/SetupWizard.cpp" line="429"/>
         <source>Retrieve certificate using Serial Number:</source>
         <translation>सीरियल नंबर का उपयोग करके प्रमाणपत्र प्राप्त करें:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="386"/>
+        <location filename="Wizards/SetupWizard.cpp" line="436"/>
         <source>Start evaluation without a certificate for a limited period of time.</source>
         <translation>सीमित समय के लिए बिना प्रमाण पत्र के मूल्यांकन प्रारंभ करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="395"/>
+        <location filename="Wizards/SetupWizard.cpp" line="446"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt;Get a free evaluation certificate&lt;/font&gt;&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
         <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;&lt;font color=&apos;red&apos;&gt; एक निःशुल्क मूल्यांकन प्रमाणपत्र प्राप्त करें&lt;/font&gt;&lt;/a&gt; और %1 दिनों के लिए सभी प्रीमियम सुविधाओं का आनंद लें।&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="396"/>
+        <location filename="Wizards/SetupWizard.cpp" line="447"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <oldsource>You can request a free %1-day evaluation certificate up to %2 times for any one Hardware ID</oldsource>
         <translation>आप प्रति हार्डवेयर आईडी पर %2 बार तक निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र का अनुरोध कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="421"/>
+        <location filename="Wizards/SetupWizard.cpp" line="472"/>
         <source>To use &lt;b&gt;Sandboxie-Plus&lt;/b&gt; in a business setting, an appropriate &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt; for business use is required. If you do not yet have the required certificate(s), you can get those from the &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com web shop&lt;/a&gt;.</source>
         <translation>व्यावसायिक सेटिंग में &lt;b&gt;Sandboxie-Plus&lt;/b&gt; का उपयोग करने के लिए, व्यावसायिक उपयोग के लिए एक उपयुक्त &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support प्रमाणपत्र&lt;/a&gt; आवश्यक है। यदि आपके पास अभी तक आवश्यक प्रमाणपत्र नहीं हैं, तो आप उन्हें &lt;a href=&quot;https://xanasoft.com/shop/&quot;&gt;xanasoft.com वेब शॉप&lt;/a&gt; से प्राप्त कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="435"/>
+        <location filename="Wizards/SetupWizard.cpp" line="486"/>
         <source>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; provides additional features and box types exclusively to &lt;u&gt;project supporters&lt;/u&gt;. Boxes like the Privacy Enhanced boxes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;protect user data from illicit access&lt;/font&gt;&lt;/b&gt; by the sandboxed programs. If you are not yet a supporter, then please consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; to ensure further development of Sandboxie and to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; विशेष रूप से &lt;u&gt;प्रोजेक्ट समर्थकों&lt;/u&gt; को अतिरिक्त सुविधाएं और बॉक्स प्रकार प्रदान करता है। गोपनीयता संवर्धित बॉक्स &lt;b&gt;&lt;font color=&apos;red&apos;&gt; जैसे बॉक्स उपयोगकर्ता डेटा को सैंडबॉक्स प्रोग्राम द्वारा अवैध पहुंच&lt;/font&gt;&lt;/b&gt; से सुरक्षित रखते हैं। यदि आप अभी तक समर्थक नहीं हैं, तो सैंडबॉक्सी के आगे के विकास को सुनिश्चित करने और &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; प्राप्त करने के लिए कृपया &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt; प्रोजेक्ट&lt;/a&gt; का समर्थन करने पर विचार करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="472"/>
+        <location filename="Wizards/SetupWizard.cpp" line="523"/>
         <source>Failed to retrieve the certificate.</source>
         <oldsource>Failed to retrive the certificate.</oldsource>
         <translation>प्रमाणपत्र पुनः प्राप्त करने में विफल.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="473"/>
+        <location filename="Wizards/SetupWizard.cpp" line="524"/>
         <source>
 Error: %1</source>
         <translation>
 त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="493"/>
+        <location filename="Wizards/SetupWizard.cpp" line="542"/>
         <source>Retrieving certificate...</source>
         <oldsource>Retreiving certificate...</oldsource>
         <translation>प्रमाणपत्र पुनर्प्राप्त किया जा रहा है...</translation>
@@ -1188,17 +1188,15 @@ Error: %1</source>
 <context>
     <name>CCheckableComboBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableComboBox.cpp" line="12"/>
         <source>Select Items...</source>
-        <translation>वस्तुएं चुनें...</translation>
+        <translation type="vanished">वस्तुएं चुनें...</translation>
     </message>
 </context>
 <context>
     <name>CCheckableMessageBox</name>
     <message>
-        <location filename="../MiscHelpers/Common/CheckableMessageBox.cpp" line="52"/>
         <source>Do not ask again</source>
-        <translation>फिर मत पूछो</translation>
+        <translation type="vanished">फिर मत पूछो</translation>
     </message>
 </context>
 <context>
@@ -1212,35 +1210,29 @@ Error: %1</source>
 <context>
     <name>CCodeEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1422"/>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>Find</source>
-        <translation>खोजो</translation>
+        <translation type="vanished">खोजो</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1427"/>
         <source>FindNext</source>
-        <translation>दूसरा खोजो</translation>
+        <translation type="vanished">दूसरा खोजो</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1437"/>
         <source>GoTo</source>
-        <translation>जाओ</translation>
+        <translation type="vanished">जाओ</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1855"/>
         <source>Did you mean: %1? (Press Ctrl+R to replace)</source>
-        <translation>क्या आपका मतलब था: %1? (बदलने के लिए Ctrl+R दबाएँ)</translation>
+        <translation type="vanished">क्या आपका मतलब था: %1? (बदलने के लिए Ctrl+R दबाएँ)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
         <source>F3: Find Next
 + Shift: Backward
 + Ctrl: Case Sensitively
 + Alt: Whole Words
 
 Find String:</source>
-        <translation>F3: अगला खोजें
+        <translation type="vanished">F3: अगला खोजें
 + शिफ्ट: पिछड़ा
 + Ctrl: केस सेंसिटिवली
 + Alt: संपूर्ण शब्द
@@ -1248,25 +1240,24 @@ Find String:</source>
 स्ट्रिंग खोजें:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
         <source>Go to Line:</source>
-        <translation>लाइन पर जाएँ:</translation>
+        <translation type="vanished">लाइन पर जाएँ:</translation>
     </message>
     <message>
         <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
         <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
 </context>
 <context>
     <name>CCompletePage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1009"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1059"/>
         <source>Troubleshooting Completed</source>
         <translation>समस्या निवारण पूर्ण हुआ</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="1019"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="1069"/>
         <source>Thank you for using the Troubleshooting Wizard for Sandboxie-Plus. We apologize for any inconvenience you experienced during the process. If you have any additional questions or need further assistance, please don&apos;t hesitate to reach out. We&apos;re here to help. Thank you for your understanding and cooperation. 
 
 You can click Finish to close this wizard.</source>
@@ -1335,6 +1326,1002 @@ You can click Finish to close this wizard.</source>
     <message>
         <location filename="Windows/CompressDialog.cpp" line="45"/>
         <source>The copies of Wine&apos;s DLLs and programs in the prefix carry Wine&apos;s mark; the programs installed in it and their files are kept. The archive is smaller, and the box gets the files of the Wine it runs with after the import.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationSearch</name>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="319"/>
+        <source>Search language: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="321"/>
+        <source>Disk cache disabled. Indexing in memory only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="325"/>
+        <source>Documentation packages changed during indexing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="353"/>
+        <source>Loaded from disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="360"/>
+        <location filename="Helpers/DocumentationSearch.cpp" line="368"/>
+        <source>Cannot open package: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="412"/>
+        <source>Cannot read page: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="429"/>
+        <source>Index size limit reached at: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="455"/>
+        <source>Not saved. First extraction failure: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="463"/>
+        <source>Cannot serialize the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="465"/>
+        <source>Cache size limit exceeded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="467"/>
+        <source>Cannot create the cache directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="469"/>
+        <source>Cannot write cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="471"/>
+        <source>Cache write interrupted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="473"/>
+        <source>Cannot commit cache: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/DocumentationSearch.cpp" line="475"/>
+        <source>Saved to disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CDocumentationWindow</name>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="132"/>
+        <source>Footnotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="211"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="278"/>
+        <source>Box Preset Comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="285"/>
+        <source>Virtualization Scheme V1 and V2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="955"/>
+        <source>Image Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="961"/>
+        <source>Zoom Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="962"/>
+        <source>Zoom In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="963"/>
+        <source>Actual Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="964"/>
+        <source>Fit to Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="965"/>
+        <source>Resize Window to Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1115"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1139"/>
+        <source>Copy code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1118"/>
+        <source>Copy this code block to the clipboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1364"/>
+        <source>[Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1365"/>
+        <source>[%1: Image unavailable offline]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1409"/>
+        <source>1 missing image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1410"/>
+        <source>%1 missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1541"/>
+        <source>Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1681"/>
+        <source>Automatic (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1682"/>
+        <source>English</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1688"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1322"/>
+        <source>%1 (unavailable)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1714"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Sandboxie-Plus Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1717"/>
+        <source>Navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1732"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2338"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1735"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2339"/>
+        <source>Forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1752"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2132"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2494"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3721"/>
+        <source>Home</source>
+        <translation type="unfinished">घर</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1754"/>
+        <source>SBIE Messages</source>
+        <translation type="unfinished">एसबीआईई संदेश</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1756"/>
+        <source>The SBIE message index is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1760"/>
+        <source>Search documentation (Ctrl+K)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1763"/>
+        <source>Recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1764"/>
+        <source>Recent searches (Down Arrow)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1766"/>
+        <source>Search by page title, path, heading, setting, description or syntax. Once indexed, page content is also searched and all words must match.
+
+Whole word or phrase: &quot;Port&quot; or &quot;Block Port&quot;
+Include the quotation marks: &quot;&quot;Program Files&quot;&quot;
+Exclude a word or phrase: Internet -Firewall or Internet -&quot;Block Port&quot;
+Literal command-line switch: &quot;-autorun&quot;
+
+Enter a message code such as SBIE1321 to open its offline page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1774"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="1800"/>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1775"/>
+        <source>Search scope and index management</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1801"/>
+        <source>Titles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1802"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1803"/>
+        <source>Content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1809"/>
+        <source>Rebuild search index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1810"/>
+        <source>Clear disk cache...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Index disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
+        <source>Indexing...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Index unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
+        <source>Indexed pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
+        <source>Disk cache off: %1 files, %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1835"/>
+        <source>Clear search cache</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1836"/>
+        <source>Remove cached documentation indexes for all languages? The current in-memory index will remain available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1847"/>
+        <source>Could not remove %1 cache files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1848"/>
+        <source>Documentation disk cache cleared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1868"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1885"/>
+        <source>Clear recent searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
+        <source>Search:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1905"/>
+        <source>Documentation source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Combined</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1939"/>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1943"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4510"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4515"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4557"/>
+        <source>Documentation language. Automatic follows the SandMan interface language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1948"/>
+        <source>English fallback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1949"/>
+        <source>This page has no usable translation in the requested language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1967"/>
+        <source>Contents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1968"/>
+        <source>Jump to a heading on the current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1973"/>
+        <source>Show Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1978"/>
+        <source>Show Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1987"/>
+        <source>Collapse All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1988"/>
+        <source>Expand All Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="1995"/>
+        <source>Top of Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2014"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3694"/>
+        <source>No headings on this page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2017"/>
+        <source>Bookmarks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2022"/>
+        <source>Bookmarks and recently visited pages. Ctrl+D toggles the current bookmark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2027"/>
+        <source>Recently Visited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2028"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Remove Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2033"/>
+        <source>Follow Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2035"/>
+        <source>Preview settings, wizard guides and documentation links offline after a short pause. Press F1 for help.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2043"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3427"/>
+        <source>Open Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2044"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3435"/>
+        <source>Copy Online Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2060"/>
+        <source>Missing images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2061"/>
+        <source>Some images are unavailable offline. Click to open this article online.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2079"/>
+        <source>Document Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2091"/>
+        <source>Breadcrumbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2138"/>
+        <source>New tab (Ctrl+T). You can also double-click empty space on the tab bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2139"/>
+        <source>New tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2159"/>
+        <source>Ctrl+1 to Ctrl+8: select tab. Ctrl+9: last tab. Ctrl+W: close tab or return to Home on the last tab. Ctrl+Shift+T: reopen closed tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2243"/>
+        <source>Zoom (%1%):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2248"/>
+        <source>Out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2254"/>
+        <source>In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2260"/>
+        <source>Reset</source>
+        <translation type="unfinished">रीसेट करें</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2277"/>
+        <source>Find in page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2281"/>
+        <source>Find in current page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2282"/>
+        <source>Enter or F3: next match. Shift+Enter or Shift+F3: previous match. Esc: close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2295"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2296"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2297"/>
+        <source>Close</source>
+        <translation type="unfinished">बंद करना</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2312"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="2345"/>
+        <source>Find in Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2318"/>
+        <source>Customize Navigation Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2319"/>
+        <source>Customize View Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2342"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2343"/>
+        <source>Documentation Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2347"/>
+        <source>Documentation Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2350"/>
+        <source>Zoom Controls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2356"/>
+        <source>Comfortable Reading Width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2358"/>
+        <source>Center the article and limit its width on wide windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2365"/>
+        <source>Remember Reading Positions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2367"/>
+        <source>Resume up to 50 recent pages. Turning this off clears saved page positions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2378"/>
+        <source>Restore Tabs on Startup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2381"/>
+        <source>Remember open documentation pages, searches and reading positions between sessions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2387"/>
+        <source>Load Offline Images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2390"/>
+        <source>Display images included in the offline documentation pack.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2399"/>
+        <source>Show Missing Image Placeholders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2407"/>
+        <source>Restore Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2492"/>
+        <source>Search: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
+        <source>Bookmark added.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <source>Remove Current Bookmark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark This Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Move Bookmark to Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
+        <source>Bookmark in Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2564"/>
+        <source>Bookmark Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2565"/>
+        <source>Select or type a folder name. Leave blank for the top level:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2593"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3460"/>
+        <source>This page is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2607"/>
+        <source>Clear Recent Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="2752"/>
+        <source>No matches on this page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3148"/>
+        <source>New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3156"/>
+        <source>Duplicate Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3170"/>
+        <source>Close Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3171"/>
+        <source>Close Other Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3178"/>
+        <source>Close Tabs to the Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3185"/>
+        <source>Reopen Closed Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3189"/>
+        <source>Recently Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3203"/>
+        <source>Clear Closed Tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
+        <source>Open Current Page Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3340"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="3432"/>
+        <source>Copy Online URL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3343"/>
+        <source>Copy Markdown Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3346"/>
+        <source>Copy Link to Current Section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
+        <source>Bookmark Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3361"/>
+        <source>Markdown link copied.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3426"/>
+        <source>Open in New Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3431"/>
+        <source>Open in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Expand section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
+        <source>Collapse section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3678"/>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Setting metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3907"/>
+        <source>Section: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="3914"/>
+        <source>Setting: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4034"/>
+        <source>Offline documentation is unavailable. Place a valid docs.7z next to SandMan.exe or in the configuration directory, then reopen Offline Documentation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
+        <source>Search results for “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4090"/>
+        <source>Browse the index or press Ctrl+K to search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4092"/>
+        <source>The documentation package is unavailable. Showing setting metadata.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4094"/>
+        <source>Select Combined or Documentation only to search pages.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4097"/>
+        <source>Enable background indexing in Documentation settings to search page content.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4098"/>
+        <source>Content results will appear when indexing finishes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4099"/>
+        <source>The content index is unavailable. Check the documentation packages or rebuild the search index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4105"/>
+        <source>Matching pages: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie Plus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
+        <source>Sandboxie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4155"/>
+        <source>%1 is not available offline. Showing the SBIE message index.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4272"/>
+        <source>Setting metadata is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
+        <source>Matching settings: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4388"/>
+        <source>No metadata is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4425"/>
+        <source>Related documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4427"/>
+        <source>No documentation is available for %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4516"/>
+        <source>Search index ready in memory. Disk cache disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4536"/>
+        <source>Indexing documentation...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4540"/>
+        <source>Indexing documentation: %1 / %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4556"/>
+        <source>The search index is out of date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4562"/>
+        <source>Documentation indexing stopped. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4570"/>
+        <source>Search index ready in memory. Cache not saved. Hover over the language selector for details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4571"/>
+        <source>Search index ready: %1 pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4716"/>
+        <source>Press F1 on the control for all related topics.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4763"/>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4764"/>
+        <source>Tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4765"/>
+        <source>Important</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4766"/>
+        <source>Warning</source>
+        <translation type="unfinished">चेतावनी</translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4767"/>
+        <source>Caution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4768"/>
+        <source>Danger</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4959"/>
+        <source>Open in web browser: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4969"/>
+        <source>Go to footnote %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/DocumentationWindow.cpp" line="4971"/>
+        <source>Return to reference %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1452,63 +2439,75 @@ You can click Finish to close this wizard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="61"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="52"/>
+        <source>Hide INI Tooltips While Following Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
+        <source>On (default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="64"/>
         <source>Editor Settings</source>
         <translation>संपादक सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="81"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="84"/>
         <source>Reset All to Defaults</source>
         <translation>सभी को डिफ़ॉल्ट पर रीसेट करें</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="82"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="85"/>
         <source>Reset all settings to their default values and remove custom config entries.</source>
         <translation>सभी सेटिंग्स को उनके डिफ़ॉल्ट मानों पर रीसेट करें और कस्टम कॉन्फ़िगरेशन प्रविष्टियाँ हटा दें।</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Setting</source>
         <translation>सेटिंग</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>State</source>
         <translation>राज्य</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Unchecked</source>
         <translation>अनियंत्रित</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Partial</source>
         <translation>आंशिक</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
         <source>Checked</source>
         <translation>चेक किए गए</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="181"/>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="215"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="186"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="222"/>
         <source>Reset</source>
         <translation>रीसेट करें</translation>
     </message>
     <message>
-        <location filename="Windows/EditorSettingsWindow.cpp" line="216"/>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="200"/>
+        <source>Hide INI hover tooltips when Follow Documentation is enabled and the documentation window is visible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/EditorSettingsWindow.cpp" line="223"/>
         <source>Reset this setting to default value</source>
         <translation>इस सेटिंग को डिफ़ॉल्ट मान पर रीसेट करें</translation>
-    </message>
-</context>
-<context>
-    <name>CExitDialog</name>
-    <message>
-        <location filename="../MiscHelpers/Common/ExitDialog.h" line="55"/>
-        <source>Yes (%1)</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1532,7 +2531,7 @@ You can click Finish to close this wizard.</source>
 <context>
     <name>CFileBrowserWindow</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1598"/>
+        <location filename="Views/FileView.cpp" line="1610"/>
         <source>%1 - Files</source>
         <translation>%1 - फ़ाइलें</translation>
     </message>
@@ -1540,27 +2539,27 @@ You can click Finish to close this wizard.</source>
 <context>
     <name>CFileFilterProxyModel</name>
     <message>
-        <location filename="Views/FileView.cpp" line="224"/>
+        <location filename="Views/FileView.cpp" line="225"/>
         <source>%1 was deleted by a program of this box. What the box had of it before is hidden, not gone: Restore brings it back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="228"/>
+        <location filename="Views/FileView.cpp" line="229"/>
         <source>Deleted in this box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="231"/>
+        <location filename="Views/FileView.cpp" line="232"/>
         <source>%1 was deleted and made again by a program of this box: what it held before is hidden.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="233"/>
+        <location filename="Views/FileView.cpp" line="234"/>
         <source>Folder (replaces the one before)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="240"/>
+        <location filename="Views/FileView.cpp" line="241"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1568,129 +2567,129 @@ You can click Finish to close this wizard.</source>
 <context>
     <name>CFileView</name>
     <message>
-        <location filename="Views/FileView.cpp" line="1019"/>
-        <location filename="Views/FileView.cpp" line="1432"/>
+        <location filename="Views/FileView.cpp" line="1027"/>
+        <location filename="Views/FileView.cpp" line="1440"/>
         <source>Create Shortcut</source>
         <translation>शॉर्टकट बनाएं</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1042"/>
-        <location filename="Views/FileView.cpp" line="1429"/>
+        <location filename="Views/FileView.cpp" line="1050"/>
+        <location filename="Views/FileView.cpp" line="1437"/>
         <source>Pin to Box Run Menu</source>
         <translation>बॉक्स रन मेनू पर पिन करें</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1049"/>
-        <location filename="Views/FileView.cpp" line="1417"/>
+        <location filename="Views/FileView.cpp" line="1057"/>
+        <location filename="Views/FileView.cpp" line="1425"/>
         <source>Recover to Any Folder</source>
         <translation>किसी भी फ़ोल्डर में पुनर्प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1051"/>
-        <location filename="Views/FileView.cpp" line="1416"/>
+        <location filename="Views/FileView.cpp" line="1059"/>
+        <location filename="Views/FileView.cpp" line="1424"/>
         <source>Recover to Same Folder</source>
         <translation>समान फ़ोल्डर में पुनर्प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1055"/>
-        <location filename="Views/FileView.cpp" line="1422"/>
+        <location filename="Views/FileView.cpp" line="1063"/>
+        <location filename="Views/FileView.cpp" line="1430"/>
         <source>Run Recovery Checks</source>
         <translation>पुनर्प्राप्ति जाँच चलाएँ</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1187"/>
-        <location filename="Views/FileView.cpp" line="1462"/>
+        <location filename="Views/FileView.cpp" line="1195"/>
+        <location filename="Views/FileView.cpp" line="1470"/>
         <source>Select Directory</source>
         <translation>निर्देशिका का चयन करें</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1275"/>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1283"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>Delete Failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1276"/>
+        <location filename="Views/FileView.cpp" line="1284"/>
         <source>The selected files could not be deleted.
 
 Error: 0x%1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1305"/>
+        <location filename="Views/FileView.cpp" line="1313"/>
         <source>Create Shortcut to sandbox %1</source>
         <translation>सैंडबॉक्स %1 के लिए शॉर्टकट बनाएं</translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore (Take the Deletion Back)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1361"/>
+        <location filename="Views/FileView.cpp" line="1369"/>
         <source>Restore %1 Items (Take the Deletions Back)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1364"/>
+        <location filename="Views/FileView.cpp" line="1372"/>
         <source>Deleted before the snapshot was taken: a snapshot is not changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1366"/>
-        <location filename="Views/FileView.cpp" line="1435"/>
+        <location filename="Views/FileView.cpp" line="1374"/>
+        <location filename="Views/FileView.cpp" line="1443"/>
         <source>Copy Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1373"/>
+        <location filename="Views/FileView.cpp" line="1381"/>
         <source>A deletion cannot be taken back while programs of the box run. End them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1383"/>
+        <location filename="Views/FileView.cpp" line="1391"/>
         <source>These could not be restored:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1412"/>
+        <location filename="Views/FileView.cpp" line="1420"/>
         <source>Run in Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1413"/>
+        <location filename="Views/FileView.cpp" line="1421"/>
         <source>Open with the System&apos;s Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1414"/>
+        <location filename="Views/FileView.cpp" line="1422"/>
         <source>Show in File Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1436"/>
+        <location filename="Views/FileView.cpp" line="1444"/>
         <source>Move to Trash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1518"/>
+        <location filename="Views/FileView.cpp" line="1526"/>
         <source>Files of a box cannot be deleted from here while its programs run. End them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1522"/>
+        <location filename="Views/FileView.cpp" line="1530"/>
         <source>Move &quot;%1&quot; to the trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1523"/>
+        <location filename="Views/FileView.cpp" line="1531"/>
         <source>Move the %1 selected items to the trash?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/FileView.cpp" line="1539"/>
+        <location filename="Views/FileView.cpp" line="1547"/>
         <source>The selected files could not be deleted.
 
 %1</source>
@@ -1700,13 +2699,13 @@ Error: 0x%1</source>
 <context>
     <name>CFilesPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="771"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="867"/>
         <source>Sandbox location and behavior</source>
         <oldsource>Sandbox location and behavioure</oldsource>
         <translation>सैंडबॉक्स स्थान और व्यवहार</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="772"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="868"/>
         <source>On this page the sandbox location and its behavior can be customized.
 You can use %USER% to save each users sandbox to an own folder.</source>
         <oldsource>On this page the sandbox location and its behaviorue can be customized.
@@ -1715,81 +2714,81 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 आप प्रत्येक उपयोगकर्ता के सैंडबॉक्स को अपने फ़ोल्डर में सहेजने के लिए %USER% का उपयोग कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="777"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="873"/>
         <source>Sandboxed Files</source>
         <translation>सैंडबॉक्स वाली फ़ाइलें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="800"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="899"/>
         <source>Select Directory</source>
         <translation>निर्देशिका का चयन करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="808"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
         <source>Virtualization scheme</source>
         <translation>वर्चुअलाइजेशन योजना</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="812"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
         <source>Version 1</source>
         <translation>संस्करण 1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="813"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="912"/>
         <source>Version 2</source>
         <translation>संस्करण 2</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="819"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="919"/>
         <source>Separate user folders</source>
         <translation>उपयोगकर्ता फ़ोल्डर अलग करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="824"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="925"/>
         <source>Use volume serial numbers for drives</source>
         <translation>ड्राइव के लिए वॉल्यूम सीरियल नंबर का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="829"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="931"/>
         <source>Auto delete content when last process terminates</source>
         <translation>अंतिम प्रक्रिया समाप्त होने पर सामग्री स्वतः हटा दें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="836"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="939"/>
         <source>Enable Immediate Recovery of files from recovery locations</source>
         <translation>पुनर्प्राप्ति स्थानों से फ़ाइलों की तत्काल पुनर्प्राप्ति सक्षम करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="845"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="949"/>
         <source>Where the box&apos;s Wine prefix is kept, and whether what its programs write is deleted when they end.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="903"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1007"/>
         <source>A sandbox cannot be located at the root of a partition, please select a folder.</source>
         <translation>सैंडबॉक्स किसी पार्टीशन के मूल में स्थित नहीं हो सकता, कृपया एक फ़ोल्डर चुनें।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="907"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1011"/>
         <source>A sandbox cannot be located on a network share, please select a local folder.</source>
         <translation>सैंडबॉक्स को नेटवर्क शेयर पर स्थित नहीं किया जा सकता, कृपया एक स्थानीय फ़ोल्डर का चयन करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="889"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="911"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1015"/>
         <source>The selected box location is not a valid path.</source>
         <oldsource>The sellected box location is not a valid path.</oldsource>
         <translation>चयनित बॉक्स स्थान मान्य पथ नहीं है.</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="894"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="916"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="998"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1020"/>
         <source>The selected box location exists and is not empty, it is recommended to pick a new or empty folder. Are you sure you want to use an existing folder?</source>
         <oldsource>The sellected box location exists and is not empty, it is recomended to pick a new or empty folder. Are you sure you want to use an existing folder?</oldsource>
         <translation>चयनित बॉक्स स्थान मौजूद है और खाली नहीं है, एक नया या खाली फ़ोल्डर चुनने की अनुशंसा की जाती है। क्या आप वाकई किसी मौजूदा फ़ोल्डर का उपयोग करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="921"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1025"/>
         <source>The selected box location is not placed on a currently available drive.</source>
         <oldsource>The selected box location not placed on a currently available drive.</oldsource>
         <translation>चयनित बॉक्स स्थान वर्तमान में उपलब्ध ड्राइव पर नहीं रखा गया है।</translation>
@@ -1798,30 +2797,23 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CFinder</name>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="52"/>
-        <source>Clear search</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="127"/>
         <source>Expand all</source>
-        <translation>सभी का विस्तार</translation>
+        <translation type="vanished">सभी का विस्तार</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/Finder.cpp" line="133"/>
         <source>Collapse all</source>
-        <translation>सभी को संकुचित करें</translation>
+        <translation type="vanished">सभी को संकुचित करें</translation>
     </message>
 </context>
 <context>
     <name>CFinishPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="880"/>
+        <location filename="Wizards/SetupWizard.cpp" line="945"/>
         <source>Complete your configuration</source>
         <translation>अपना कॉन्फ़िगरेशन पूरा करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="890"/>
+        <location filename="Wizards/SetupWizard.cpp" line="955"/>
         <source>Almost complete, click Finish to apply all selected options and conclude the wizard.</source>
         <translation>लगभग पूरा होने पर, सभी चयनित विकल्पों को लागू करने और विज़ार्ड को समाप्त करने के लिए समाप्त पर क्लिक करें।</translation>
     </message>
@@ -1829,24 +2821,24 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CFinishTemplatePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="941"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1025"/>
         <source>Create Web Browser Template</source>
         <translation>वेब ब्राउज़र टेम्प्लेट बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="952"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1036"/>
         <source>Almost complete, click Finish to create a new  Web Browser Template and conclude the wizard.</source>
         <translation>लगभग पूरा हो चुका है, एक नया वेब ब्राउज़र टेम्पलेट बनाने और विज़ार्ड समाप्त करने के लिए समाप्त पर क्लिक करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="970"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1054"/>
         <source>Browser name: %1
 </source>
         <translation>ब्राउज़र का नाम: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="974"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1058"/>
         <source>Browser Type: Gecko (Mozilla Firefox)
 </source>
         <oldsource>Browser Type: Gecko (Mozilla firefox)
@@ -1855,28 +2847,28 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="975"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1059"/>
         <source>Browser Type: Chromium (Google Chrome)
 </source>
         <translation>ब्राउज़र प्रकार: क्रोमियम (Google Chrome)
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="977"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1061"/>
         <source>
 </source>
         <translation>
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="978"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1062"/>
         <source>Browser executable path: %1
 </source>
         <translation>ब्राउज़र निष्पादन योग्य पथ: %1
 </translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="988"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="1072"/>
         <source>Browser profile path: %1
 </source>
         <translation>ब्राउज़र प्रोफ़ाइल पथ: %1
@@ -1886,9 +2878,9 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CGetFileJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="266"/>
-        <location filename="OnlineUpdater.cpp" line="285"/>
-        <location filename="OnlineUpdater.cpp" line="320"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="306"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="325"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="359"/>
         <source>Failed to download file from: %1</source>
         <translation>%1 से फ़ाइल डाउनलोड करने में विफल</translation>
     </message>
@@ -1896,7 +2888,7 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CGetUpdatesJob</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="178"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="250"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -1904,201 +2896,90 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CGroupPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="367"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="375"/>
         <source>Select issue from group</source>
         <translation>समूह से मुद्दा चुनें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="376"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="384"/>
         <source>Please specify the exact issue:</source>
         <translation>कृपया सटीक मुद्दा निर्दिष्ट करें:</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="429"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="437"/>
         <source>Another issue</source>
         <translation>एक और मुद्दा</translation>
     </message>
 </context>
 <context>
-    <name>CHttpServer</name>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="25"/>
-        <source>empty endpoint name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="37"/>
-        <source>&apos;%1&apos; looks like a bracketed IPv6 endpoint but is not one</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="66"/>
-        <source>&apos;%1&apos; is not a valid port</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="73"/>
-        <source>&apos;%1&apos; is not a valid IP address</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="92"/>
-        <source>empty local socket name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="100"/>
-        <source>local socket name is too long (%1 characters, 247 max)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="105"/>
-        <source>local socket name must not contain a path separator</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="110"/>
-        <source>&apos;%1&apos; is not a usable local socket name</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="117"/>
-        <source>local socket name must not contain control characters</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="135"/>
-        <source>Failed to listen on %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="143"/>
-        <source>Invalid local socket name &apos;%1&apos;: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="150"/>
-        <source>Invalid endpoint &apos;%1&apos;: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="213"/>
-        <source>Failed to listen on local socket %1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpServer.cpp" line="342"/>
-        <source>received new request, before the previous response was completely sent</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>CHttpSocket</name>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="78"/>
-        <source>received invalid HTTP request</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="99"/>
-        <source>received unsupported HTTP request %1 from %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="127"/>
-        <source>received invalid POST request %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="146"/>
-        <source>received POST/PUT request without Content-Length !!!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="176"/>
-        <source>received GET request with attached data ?!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="292"/>
-        <source>received a POST payload before any part header</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/HttpServer/HttpSocket.cpp" line="429"/>
-        <source>Error While Sending response</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>CIniHighlighter</name>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1123"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1103"/>
         <source>Validate (Failed)</source>
         <translation>मान्य करें (असफल)</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1496"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1485"/>
         <source>Added in version</source>
         <translation>संस्करण में जोड़ा गया</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1497"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2842"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1486"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2758"/>
         <source>Removed in version</source>
         <translation>संस्करण में हटा दिया गया</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1498"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1487"/>
         <source>Re-added in version</source>
         <translation>संस्करण में पुनः जोड़ा गया</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1499"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2841"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1488"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2757"/>
         <source>Renamed in version</source>
         <translation>संस्करण में नाम बदला गया</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="1500"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2843"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="1489"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2759"/>
         <source>Superseded by</source>
         <translation>द्वारा अधिक्रमण किया गया</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2132"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2039"/>
         <source>Category</source>
         <translation>वर्ग</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2133"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2040"/>
         <source>Context</source>
         <translation>प्रसंग</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2134"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2041"/>
         <source>Requirements</source>
         <translation>आवश्यकताएं</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2344"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2868"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2251"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2784"/>
         <source>Syntax</source>
         <translation>सिंटेक्स</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2345"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2863"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2252"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2779"/>
         <source>Description</source>
         <translation>विवरण</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2654"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2567"/>
         <source>Line %1: Semicolons (;) are not supported as comment markers. Use # instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2883"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2799"/>
         <source>Attention</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2106,52 +2987,52 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CIntroPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="188"/>
+        <location filename="Wizards/SetupWizard.cpp" line="234"/>
         <source>Introduction</source>
         <translation>परिचय</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="200"/>
+        <location filename="Wizards/SetupWizard.cpp" line="246"/>
         <source>Welcome to &lt;b&gt;Wineboxie&lt;/b&gt;, a manager for Wine prefixes. Each Windows program gets a box of its own: a prefix with what it needs, which can be set up for it alone, saved in snapshots, moved to another computer, or removed without a trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="205"/>
+        <location filename="Wizards/SetupWizard.cpp" line="251"/>
         <source>&lt;b&gt;Note:&lt;/b&gt; Wine does not protect your files. A program in Wine can read, change and delete everything you can, and use the network freely. A plain prefix - an &lt;b&gt;open box&lt;/b&gt; - only keeps programs apart from each other.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="210"/>
+        <location filename="Wizards/SetupWizard.cpp" line="256"/>
         <source>For programs you trust less, Wineboxie offers &lt;b&gt;box types with isolation&lt;/b&gt;: no changes to your files, an empty home folder, no network or only what firewall rules allow.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="215"/>
+        <location filename="Wizards/SetupWizard.cpp" line="261"/>
         <source>You can start this wizard again from Winebox → Maintenance.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="220"/>
+        <location filename="Wizards/SetupWizard.cpp" line="266"/>
         <source>Welcome to the Setup Wizard. This wizard will help you to configure your copy of &lt;b&gt;Sandboxie-Plus&lt;/b&gt;. You can start this wizard at any time from the Sandbox-&gt;Maintenance menu if you do not wish to complete it now.</source>
         <translation>सेटअप विज़ार्ड में आपका स्वागत है. यह विज़ार्ड आपको &lt;b&gt;Sandboxie-Plus&lt;/b&gt; की अपनी कॉपी कॉन्फ़िगर करने में मदद करेगा। यदि आप इसे अभी पूरा नहीं करना चाहते हैं तो आप इस विज़ार्ड को सैंडबॉक्स-&gt;रखरखाव मेनू से किसी भी समय प्रारंभ कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="229"/>
+        <location filename="Wizards/SetupWizard.cpp" line="275"/>
         <source>Select how you would like to use Sandboxie-Plus</source>
         <translation>चुनें कि आप सैंडबॉक्सी-प्लस का उपयोग कैसे करना चाहेंगे</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="232"/>
+        <location filename="Wizards/SetupWizard.cpp" line="278"/>
         <source>&amp;Personally, for private non-commercial use</source>
         <translation>&amp;व्यक्तिगत रूप से, निजी गैर-व्यावसायिक उपयोग के लिए</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="237"/>
+        <location filename="Wizards/SetupWizard.cpp" line="284"/>
         <source>&amp;Commercially, for business or enterprise use</source>
         <translation>&amp;व्यावसायिक रूप से, व्यवसाय या उद्यम उपयोग के लिए</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="242"/>
+        <location filename="Wizards/SetupWizard.cpp" line="290"/>
         <source>Note: this option is persistent</source>
         <translation>नोट: यह विकल्प स्थायी है</translation>
     </message>
@@ -2159,93 +3040,93 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CIsolationPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="937"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1041"/>
         <source>Sandbox Isolation options</source>
         <translation>सैंडबॉक्स अलगाव विकल्प</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="938"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1042"/>
         <source>On this page sandbox isolation options can be configured.</source>
         <translation>इस पृष्ठ पर सैंडबॉक्स अलगाव विकल्पों को कॉन्फ़िगर किया जा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="943"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1047"/>
         <source>Network Access</source>
         <translation>नेटवर्क एक्सेस</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="952"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1056"/>
         <source>Allow network/internet access</source>
         <translation>नेटवर्क/इंटरनेट एक्सेस की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="954"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1058"/>
         <source>Block network/internet access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="956"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1060"/>
         <source>Block network/internet by denying access to Network devices</source>
         <translation>नेटवर्क उपकरणों तक पहुंच से इनकार करके नेटवर्क/इंटरनेट को ब्लॉक करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="958"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1062"/>
         <source>Block network/internet using Windows Filtering Platform</source>
         <translation>विंडोज़ फ़िल्टरिंग प्लेटफ़ॉर्म का उपयोग करके नेटवर्क/इंटरनेट को ब्लॉक करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="965"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1075"/>
         <source>Allow access to network files and folders</source>
         <translation>नेटवर्क फ़ाइलों और फ़ोल्डरों तक पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="966"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="993"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1076"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1107"/>
         <source>This option is not recommended for Hardened boxes</source>
         <translation>कठोर बक्सों के लिए यह विकल्प अनुशंसित नहीं है</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="971"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1082"/>
         <source>Prompt user whether to allow an exemption from the blockade</source>
         <translation>उपयोगकर्ता को संकेत दें कि नाकाबंदी से छूट की अनुमति दी जाए या नहीं</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="977"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1089"/>
         <source>Admin Options</source>
         <translation>व्यवस्थापक विकल्प</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="981"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1093"/>
         <source>Drop rights from Administrators and Power Users groups</source>
         <translation>प्रशासकों और पावर उपयोगकर्ता समूहों से अधिकार हटाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="987"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1100"/>
         <source>Make applications think they are running elevated</source>
         <translation>एप्लिकेशन को यह सोचने पर मजबूर करें कि वे ऊंचे स्तर पर चल रहे हैं</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="992"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1106"/>
         <source>Allow MSIServer to run with a sandboxed system token</source>
         <translation>MSIServer को सैंडबॉक्स्ड सिस्टम टोकन के साथ चलने की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="999"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1114"/>
         <source>Box Options</source>
         <translation>बॉक्स विकल्प</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1003"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1118"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>अनाम टोकन के बजाय सैंडबॉक्सी लॉगिन का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1004"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1119"/>
         <source>Using a custom Sandboxie Token allows to isolate individual sandboxes from each other better, and it shows in the user column of task managers the name of the box a process belongs to. Some 3rd party security solutions may however have problems with custom tokens.</source>
         <translation>कस्टम सैंडबॉक्सी टोकन का उपयोग करने से अलग-अलग सैंडबॉक्स को एक-दूसरे से बेहतर ढंग से अलग किया जा सकता है, और यह कार्य प्रबंधकों के उपयोगकर्ता कॉलम में उस बॉक्स का नाम दिखाता है जिससे प्रक्रिया संबंधित है। हालाँकि, कुछ तृतीय पक्ष सुरक्षा समाधानों में कस्टम टोकन के साथ समस्याएँ हो सकती हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1014"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1130"/>
         <source>Rules for single addresses, ports and host names are in the box&apos;s options, under Network Options, once it is created.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2253,58 +3134,44 @@ You can use %USER% to save each users sandbox to an own fodler.</oldsource>
 <context>
     <name>CItemChooser</name>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="7"/>
         <source>Item Chooser</source>
-        <translation>आइटम चयनकर्ता</translation>
+        <translation type="vanished">आइटम चयनकर्ता</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="12"/>
         <source>Select items that will be used.</source>
-        <translation>उन वस्तुओं का चयन करें जिनका उपयोग किया जाएगा।</translation>
+        <translation type="vanished">उन वस्तुओं का चयन करें जिनका उपयोग किया जाएगा।</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="29"/>
         <source>Add &gt;</source>
-        <translation>&gt;जोड़ें</translation>
+        <translation type="vanished">&gt;जोड़ें</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="33"/>
         <source>&lt; Remove</source>
-        <translation>&lt;निकालें</translation>
+        <translation type="vanished">&lt;निकालें</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="47"/>
         <source>Move Up</source>
-        <translation>बढ़ाना</translation>
+        <translation type="vanished">बढ़ाना</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/ItemChooser.cpp" line="51"/>
         <source>Move Down</source>
-        <translation>नीचे की ओर</translation>
-    </message>
-</context>
-<context>
-    <name>CKbpsEdit</name>
-    <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.h" line="49"/>
-        <source>Unlimited</source>
-        <translation type="unfinished"></translation>
+        <translation type="vanished">नीचे की ओर</translation>
     </message>
 </context>
 <context>
     <name>CListPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="490"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="498"/>
         <source>Select issue from full list</source>
         <translation>पूरी सूची से मुद्दा चुनें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="504"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="512"/>
         <source>Search filter</source>
         <translation>फ़िल्टर खोजें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="562"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="570"/>
         <source>None of the above</source>
         <translation>इनमे से कोई भी नहीं</translation>
     </message>
@@ -2627,158 +3494,158 @@ Warning: at least one of these is not a setting Sandboxie recognises. Unknown se
 <context>
     <name>CMcpServer</name>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="94"/>
+        <location filename="Mcp/McpServer.cpp" line="93"/>
         <source>released a session whose client exited, discarding its test copies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="98"/>
+        <location filename="Mcp/McpServer.cpp" line="97"/>
         <source>the agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="100"/>
+        <location filename="Mcp/McpServer.cpp" line="99"/>
         <source>disconnected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="103"/>
+        <location filename="Mcp/McpServer.cpp" line="102"/>
         <source>%1 exited; its test copies were discarded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="104"/>
+        <location filename="Mcp/McpServer.cpp" line="103"/>
         <source>%1 exited</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="142"/>
+        <location filename="Mcp/McpServer.cpp" line="141"/>
         <source>refusing to listen on &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="153"/>
+        <location filename="Mcp/McpServer.cpp" line="152"/>
         <source>MCP server could not listen on &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="163"/>
+        <location filename="Mcp/McpServer.cpp" line="161"/>
         <source>documentation pack mounted: %1 pages from %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="166"/>
+        <location filename="Mcp/McpServer.cpp" line="164"/>
         <source>no documentation pack found - docs lookups will be unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="180"/>
+        <location filename="Mcp/McpServer.cpp" line="177"/>
         <source>knowledge base: %1 entries from %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="183"/>
+        <location filename="Mcp/McpServer.cpp" line="180"/>
         <source>no troubleshooting knowledge base found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="192"/>
+        <location filename="Mcp/McpServer.cpp" line="189"/>
         <source>audit log: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="203"/>
+        <location filename="Mcp/McpServer.cpp" line="200"/>
         <source>MCP server listening on &apos;%1%2&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="272"/>
+        <location filename="Mcp/McpServer.cpp" line="265"/>
         <source>the connecting process could not be identified</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="301"/>
+        <location filename="Mcp/McpServer.cpp" line="294"/>
         <source>process %1 is sandboxed, in box &apos;%2&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="285"/>
-        <location filename="Mcp/McpServer.cpp" line="306"/>
+        <location filename="Mcp/McpServer.cpp" line="278"/>
+        <location filename="Mcp/McpServer.cpp" line="299"/>
         <source>box membership of process %1 could not be established</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="289"/>
+        <location filename="Mcp/McpServer.cpp" line="282"/>
         <source>process %1 runs isolated from this system, as the programs of a box do</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="315"/>
+        <location filename="Mcp/McpServer.cpp" line="308"/>
         <source>refused an MCP connection: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="317"/>
+        <location filename="Mcp/McpServer.cpp" line="310"/>
         <source>Refused: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="325"/>
+        <location filename="Mcp/McpServer.cpp" line="318"/>
         <source>refused an MCP connection from origin &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="326"/>
+        <location filename="Mcp/McpServer.cpp" line="319"/>
         <source>Origin not allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="333"/>
+        <location filename="Mcp/McpServer.cpp" line="326"/>
         <source>The MCP endpoint accepts POST only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="362"/>
+        <location filename="Mcp/McpServer.cpp" line="355"/>
         <source>rejected an MCP message: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="432"/>
+        <location filename="Mcp/McpServer.cpp" line="425"/>
         <source>authorised without a code, because asking for one is turned off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="466"/>
+        <location filename="Mcp/McpServer.cpp" line="459"/>
         <source>asked for %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="485"/>
+        <location filename="Mcp/McpServer.cpp" line="478"/>
         <source>Your write-up is now out of date - this is not in it. Call report_compose again so that what the user is offered describes what you have actually done.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="487"/>
+        <location filename="Mcp/McpServer.cpp" line="480"/>
         <source>You have changed something on this machine and nothing is written up yet. Call report_compose now, with what you know so far - the symptom and what you have ruled out is already worth having - and again as you learn more. The user is offered whatever you composed last, and they may close the agent window at any moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="510"/>
+        <location filename="Mcp/McpServer.cpp" line="503"/>
         <source>Method not found: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="548"/>
+        <location filename="Mcp/McpServer.cpp" line="541"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, box_diagnostics for what Sandboxie itself objected to, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="556"/>
+        <location filename="Mcp/McpServer.cpp" line="549"/>
         <source>When something does not work in a sandbox, the order that pays off is: box_processes to see whether it is even running, then log_query for what Sandboxie itself reported, then trace_query filtered to that box for the accesses that were denied. If tracing is off, trace_query says so - ask the user to enable it and reproduce the problem rather than reasoning from an empty trace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="565"/>
+        <location filename="Mcp/McpServer.cpp" line="558"/>
         <source>This server exposes the local Sandboxie-Plus installation on this machine.
 
 You can read the documentation and the settings schema straight away - those tools need no authorisation, because they return what Sandboxie ships rather than anything about this machine.
@@ -2827,67 +3694,67 @@ Fill in what you ruled out, not only what you concluded. A cause is made identif
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="813"/>
+        <location filename="Mcp/McpServer.cpp" line="806"/>
         <source>That needs authorisation: it reads this machine rather than the documentation. Call the pair tool, read the code Sandboxie-Plus displays to the user, and submit it. The documentation and schema tools work without it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="832"/>
+        <location filename="Mcp/McpServer.cpp" line="825"/>
         <source>Unknown tool: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="842"/>
+        <location filename="Mcp/McpServer.cpp" line="835"/>
         <source>This connection is already authorised.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="850"/>
+        <location filename="Mcp/McpServer.cpp" line="843"/>
         <source>Sandboxie-Plus is now showing a six-digit code. Ask the user to read it to you, then call pair again with that code. It is valid for five minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="860"/>
+        <location filename="Mcp/McpServer.cpp" line="853"/>
         <source>an agent was authorised: %1 (process %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="861"/>
+        <location filename="Mcp/McpServer.cpp" line="854"/>
         <source>unidentified client</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="868"/>
+        <location filename="Mcp/McpServer.cpp" line="861"/>
         <source>Authorised. Every tool you can see will now answer, including the ones that were refusing. Changes still need the user to confirm them one at a time.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="873"/>
+        <location filename="Mcp/McpServer.cpp" line="866"/>
         <source>No code has been requested. Call pair with no arguments first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="877"/>
+        <location filename="Mcp/McpServer.cpp" line="870"/>
         <source>That code has expired. Call pair with no arguments to request a new one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="881"/>
+        <location filename="Mcp/McpServer.cpp" line="874"/>
         <source>Too many incorrect attempts; the code has been invalidated. Call pair with no arguments to request a new one, and ask the user to read it again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="886"/>
+        <location filename="Mcp/McpServer.cpp" line="879"/>
         <source>That code is not correct. Ask the user to read it again from the Sandboxie-Plus window.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="931"/>
+        <location filename="Mcp/McpServer.cpp" line="924"/>
         <source>the user allowed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="932"/>
+        <location filename="Mcp/McpServer.cpp" line="925"/>
         <source>the user refused: %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3286,41 +4153,46 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
 <context>
     <name>CNewBoxWizard</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="47"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="30"/>
+        <source>Shared Templates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/NewBoxWizard.cpp" line="56"/>
         <source>New Box Wizard</source>
         <translation>नया बॉक्स विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="90"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="174"/>
         <source>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently inaccessible. Corruption can occur as a result of a BSOD, a storage hardware failure, or a malicious application overwriting random files. This feature is provided under a strict &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</source>
         <oldsource>This sandbox content will be placed in an encrypted container file, please note that any corruption of the container&apos;s header will render all its content permanently innaccessible. Corruption can occur as a result of a BSOD, a storage hadrware failure, or a maliciouse application overwriting random files. This feature is provided under a strickt &lt;b&gt;No Backup No Mercy&lt;/b&gt; policy, YOU the user are responsible for the data you put into an encrypted box. &lt;br /&gt;&lt;br /&gt;IF YOU AGREE TO TAKE FULL RESPONSIBILITY FOR YOUR DATA PRESS [YES], OTHERWISE PRESS [NO].</oldsource>
         <translation>यह सैंडबॉक्स सामग्री एक एन्क्रिप्टेड कंटेनर फ़ाइल में रखी जाएगी, कृपया ध्यान दें कि कंटेनर के हेडर में कोई भी खराबी इसकी सभी सामग्री को स्थायी रूप से पहुंच से बाहर कर देगी। भ्रष्टाचार बीएसओडी, स्टोरेज हार्डवेयर विफलता, या किसी दुर्भावनापूर्ण एप्लिकेशन द्वारा यादृच्छिक फ़ाइलों को ओवरराइट करने के परिणामस्वरूप हो सकता है। यह सुविधा सख्त &lt;b&gt;No बैकअप नो मर्सी&lt;/b&gt; नीति के तहत प्रदान की जाती है, एन्क्रिप्टेड बॉक्स में डाले गए डेटा के लिए आप उपयोगकर्ता जिम्मेदार हैं। &lt;br /&gt;&lt;br /&gt;यदि आप अपने डेटा प्रेस के लिए पूरी ज़िम्मेदारी लेने के लिए सहमत हैं [हाँ], अन्यथा [नहीं] दबाएँ।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="119"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="203"/>
         <source>The new box &apos;%1&apos; could not be found after creation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="136"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="220"/>
         <source>Add your settings after this line.</source>
         <translation>इस पंक्ति के बाद अपनी सेटिंग्स जोड़ें।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="138"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="139"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="222"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="223"/>
         <source>Shared Template</source>
         <translation>साझा टेम्पलेट</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="354"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="438"/>
         <source>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you experience any unexpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure group.</source>
         <oldsource>The new sandbox has been created using the new &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt;Virtualization Scheme Version 2&lt;/a&gt;, if you expirience any unecpected issues with this box, please switch to the Virtualization Scheme to Version 1 and report the issue, the option to change this preset can be found in the Box Options in the Box Structure groupe.</oldsource>
         <translation>नया सैंडबॉक्स नए &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-delete-v2&quot;&gt; वर्चुअलाइजेशन स्कीम संस्करण 2&lt;/a&gt; का उपयोग करके बनाया गया है, यदि आप इस बॉक्स के साथ किसी अप्रत्याशित समस्या का अनुभव करते हैं, तो कृपया वर्चुअलाइजेशन स्कीम को संस्करण 1 पर स्विच करें और समस्या की रिपोर्ट करें, इस प्रीसेट को बदलने का विकल्प बॉक्स संरचना समूह में बॉक्स विकल्प में पाया जा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="96"/>
-        <location filename="Wizards/NewBoxWizard.cpp" line="357"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="180"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="441"/>
         <source>Don&apos;t show this message again.</source>
         <translation>यह संदेश दोबारा न दिखाएं.</translation>
     </message>
@@ -3362,174 +4234,221 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
 <context>
     <name>COnlineUpdater</name>
     <message>
-        <location filename="OnlineUpdater.cpp" line="537"/>
         <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
-        <translation>क्या आप जांचना चाहते हैं कि सैंडबॉक्सी-प्लस का कोई नया संस्करण है या नहीं?</translation>
+        <translation type="vanished">क्या आप जांचना चाहते हैं कि सैंडबॉक्सी-प्लस का कोई नया संस्करण है या नहीं?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="538"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
         <source>Don&apos;t show this message again.</source>
         <translation>यह संदेश दोबारा न दिखाएं.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="565"/>
         <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
-        <translation>आपके सॉफ़्टवेयर के साथ इष्टतम अनुकूलता सुनिश्चित करने के लिए, सैंडबॉक्सी को अपने अनुकूलता टेम्पलेट्स को अद्यतन करने की आवश्यकता है। क्या आपकी आगे बढ़ने की इच्छा है?</translation>
+        <translation type="vanished">आपके सॉफ़्टवेयर के साथ इष्टतम अनुकूलता सुनिश्चित करने के लिए, सैंडबॉक्सी को अपने अनुकूलता टेम्पलेट्स को अद्यतन करने की आवश्यकता है। क्या आपकी आगे बढ़ने की इच्छा है?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="566"/>
         <source>Enable auto template updates</source>
-        <translation>ऑटो टेम्प्लेट अपडेट सक्षम करें</translation>
+        <translation type="vanished">ऑटो टेम्प्लेट अपडेट सक्षम करें</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="615"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
         <source>Checking for updates...</source>
         <translation>अपडेट के लिए जांच कर रहा है...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="622"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
         <source>server not reachable</source>
         <translation>सर्वर पहुंच योग्य नहीं है</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="623"/>
-        <location filename="OnlineUpdater.cpp" line="625"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="639"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>अद्यतनों की जाँच करने में विफल, त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="650"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
         <source>Update Check completed, no new updates</source>
         <translation>अपडेट जांच पूरी हुई, कोई नया अपडेट नहीं</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="795"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;क्या आप इंस्टॉलर डाउनलोड करना चाहते हैं?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="799"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;क्या आप अपडेट डाउनलोड करना चाहते हैं?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="803"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;क्या आप &lt;a href=&quot;%1&quot;&gt;डाउनलोड पेज&lt;/a&gt; पर जाना चाहते हैं?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="812"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>अब यह अपडेट न दिखाएं.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="944"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
         <source>Downloading updates...</source>
         <translation>अद्यतन को डाउनलोड किया जा रहा हैं...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="970"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
         <source>invalid parameter</source>
         <translation>अमान्य पैरामीटर</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="971"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
         <source>failed to download updated information</source>
         <oldsource>failed to download update informations</oldsource>
         <translation>अद्यतन जानकारी डाउनलोड करने में विफल</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="972"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>failed to load updated json file</source>
         <oldsource>failed to load update json file</oldsource>
         <translation>अद्यतन json फ़ाइल लोड करने में विफल</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="973"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download a particular file</source>
         <translation>किसी विशेष फ़ाइल को डाउनलोड करने में विफल</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="974"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to scan existing installation</source>
         <translation>मौजूदा इंस्टॉलेशन को स्कैन करने में विफल</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="975"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>updated signature is invalid !!!</source>
         <oldsource>update signature is invalid !!!</oldsource>
         <translation>अद्यतन हस्ताक्षर अमान्य है!!!</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="976"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>downloaded file is corrupted</source>
         <translation>डाउनलोड की गई फ़ाइल दूषित है</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="977"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>internal error</source>
         <translation>आंतरिक त्रुटि</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="978"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>unknown error</source>
         <translation>अज्ञात त्रुटि</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1003"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>सर्वर से अपडेट डाउनलोड करने में विफल, त्रुटि %1</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1027"/>
-        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;सैंडबॉक्सी-प्लस के लिए अपडेट डाउनलोड कर दिए गए हैं।&lt;/p&gt;&lt;p&gt;क्या आप ये अपडेट लागू करना चाहते हैं? यदि कोई प्रोग्राम सैंडबॉक्स में चल रहा है, तो उन्हें समाप्त कर दिया जाएगा।&lt;/p&gt;</translation>
+        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
+
+The new installer is here:
+%2
+
+Run it as root, for example:
+sudo sh &quot;%2&quot; -- --silent</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1144"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <source>Failed to start the installer: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <source>the setup ended unexpectedly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <source>administrator rights were not granted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <source>the installer&apos;s signature is not valid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <source>the installer file could not be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <source>the installer failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <source>error %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <source>The update was not installed: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <source>Installing the update...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="vanished">&lt;p&gt;सैंडबॉक्सी-प्लस के लिए अपडेट डाउनलोड कर दिए गए हैं।&lt;/p&gt;&lt;p&gt;क्या आप ये अपडेट लागू करना चाहते हैं? यदि कोई प्रोग्राम सैंडबॉक्स में चल रहा है, तो उन्हें समाप्त कर दिया जाएगा।&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
         <source>Downloading installer...</source>
         <translation>इंस्टॉलर डाउनलोड हो रहा है...</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1191"/>
         <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;A नया सैंडबॉक्सी-प्लस इंस्टॉलर निम्नलिखित स्थान पर डाउनलोड किया गया है:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;क्या आप इंस्टॉलेशन शुरू करना चाहते हैं? यदि कोई प्रोग्राम सैंडबॉक्स में चल रहा है, तो उन्हें समाप्त कर दिया जाएगा।&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;A नया सैंडबॉक्सी-प्लस इंस्टॉलर निम्नलिखित स्थान पर डाउनलोड किया गया है:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;क्या आप इंस्टॉलेशन शुरू करना चाहते हैं? यदि कोई प्रोग्राम सैंडबॉक्स में चल रहा है, तो उन्हें समाप्त कर दिया जाएगा।&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1253"/>
         <source>There is a new Templates.ini available, do you want to download it?</source>
-        <translation>एक नया Templates.ini उपलब्ध है, क्या आप इसे डाउनलोड करना चाहते हैं?</translation>
+        <translation type="vanished">एक नया Templates.ini उपलब्ध है, क्या आप इसे डाउनलोड करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1307"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;क्या आप &lt;a href=&quot;%1&quot;&gt;info पेज&lt;/a&gt; पर जाना चाहते हैं?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="1327"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>भविष्य में यह घोषणा न दिखाएं.</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="781"/>
         <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt; सैंडबॉक्सी-प्लस का एक नया संस्करण उपलब्ध है।</translation>
+        <translation type="vanished">&lt;p&gt; सैंडबॉक्सी-प्लस का एक नया संस्करण उपलब्ध है।</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="505"/>
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
-        <translation>आपका सैंडबॉक्सी-प्लस समर्थक प्रमाणपत्र समाप्त हो गया है, हालाँकि आप जिस वर्तमान बिल्ड का उपयोग कर रहे हैं उसके लिए यह सक्रिय रहता है, जब आप किसी नए बिल्ड में अपडेट करते हैं तो विशेष समर्थक सुविधाएँ अक्षम हो जाएंगी।
+        <translation type="vanished">आपका सैंडबॉक्सी-प्लस समर्थक प्रमाणपत्र समाप्त हो गया है, हालाँकि आप जिस वर्तमान बिल्ड का उपयोग कर रहे हैं उसके लिए यह सक्रिय रहता है, जब आप किसी नए बिल्ड में अपडेट करते हैं तो विशेष समर्थक सुविधाएँ अक्षम हो जाएंगी।
 
 क्या आप अब भी अपडेट करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="OnlineUpdater.cpp" line="654"/>
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
-        <translation>कोई नया अपडेट नहीं मिला, आपका सैंडबॉक्सी-प्लस अद्यतित है।
+        <translation type="vanished">कोई नया अपडेट नहीं मिला, आपका सैंडबॉक्सी-प्लस अद्यतित है।
 
 ध्यान दें: अद्यतन जाँच अक्सर नवीनतम GitHub रिलीज़ के पीछे होती है ताकि यह सुनिश्चित किया जा सके कि केवल परीक्षण किए गए अपडेट ही पेश किए जाते हैं।</translation>
     </message>
@@ -3537,256 +4456,256 @@ Note: The update check is often behind the latest GitHub release to ensure that 
 <context>
     <name>COptionsWindow</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="536"/>
-        <location filename="Windows/OptionsWindow.cpp" line="542"/>
-        <location filename="Windows/OptionsWindow.cpp" line="557"/>
-        <location filename="Windows/OptionsAccess.cpp" line="26"/>
+        <location filename="Windows/OptionsWindow.cpp" line="541"/>
+        <location filename="Windows/OptionsWindow.cpp" line="547"/>
+        <location filename="Windows/OptionsWindow.cpp" line="562"/>
+        <location filename="Windows/OptionsAccess.cpp" line="38"/>
         <source>Browse for File</source>
         <translation>फ़ाइल के लिए ब्राउज़ करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="27"/>
+        <location filename="Windows/OptionsAccess.cpp" line="39"/>
         <source>Browse for Folder</source>
         <translation>फ़ोल्डर के लिए ब्राउज़</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="330"/>
+        <location filename="Windows/OptionsAccess.cpp" line="342"/>
         <source>Closed</source>
         <translation>बंद किया हुआ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="331"/>
+        <location filename="Windows/OptionsAccess.cpp" line="343"/>
         <source>Closed RT</source>
         <translation>बंद आरटी</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="333"/>
+        <location filename="Windows/OptionsAccess.cpp" line="345"/>
         <source>Read Only</source>
         <translation>केवल पढ़ने के लिए</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="326"/>
+        <location filename="Windows/OptionsAccess.cpp" line="338"/>
         <source>Normal</source>
         <translation>सामान्य</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="327"/>
+        <location filename="Windows/OptionsAccess.cpp" line="339"/>
         <source>Open</source>
         <translation>खुला</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="328"/>
+        <location filename="Windows/OptionsAccess.cpp" line="340"/>
         <source>Open for All</source>
         <translation>सभी के लिए खुला</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="329"/>
+        <location filename="Windows/OptionsAccess.cpp" line="341"/>
         <source>No Rename</source>
         <translation>कोई नाम बदलें नहीं</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="332"/>
+        <location filename="Windows/OptionsAccess.cpp" line="344"/>
         <source>Open RT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only (Write Only)</source>
         <translation>केवल बॉक्स (केवल लिखें)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="334"/>
+        <location filename="Windows/OptionsAccess.cpp" line="346"/>
         <source>Box Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="335"/>
+        <location filename="Windows/OptionsAccess.cpp" line="347"/>
         <source>Ignore UIPI</source>
         <translation>यूआईपीआई पर ध्यान न दें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="337"/>
-        <location filename="Windows/OptionsAccess.cpp" line="355"/>
-        <location filename="Windows/OptionsAccess.cpp" line="368"/>
+        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="367"/>
+        <location filename="Windows/OptionsAccess.cpp" line="380"/>
         <source>Unknown</source>
         <translation>अज्ञात</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="344"/>
+        <location filename="Windows/OptionsAccess.cpp" line="356"/>
         <source>Regular Sandboxie behavior - allow read and also copy on write.</source>
         <translation>नियमित सैंडबॉक्सी व्यवहार - पढ़ने की अनुमति दें और लिखने पर कॉपी भी करें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="345"/>
+        <location filename="Windows/OptionsAccess.cpp" line="357"/>
         <source>Allow write-access outside the sandbox.</source>
         <translation>सैंडबॉक्स के बाहर लिखने की अनुमति दें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="346"/>
+        <location filename="Windows/OptionsAccess.cpp" line="358"/>
         <source>Allow write-access outside the sandbox, also for applications installed inside the sandbox.</source>
         <translation>सैंडबॉक्स के बाहर, सैंडबॉक्स के अंदर इंस्टॉल किए गए एप्लिकेशन के लिए भी लेखन-पहुंच की अनुमति दें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="347"/>
+        <location filename="Windows/OptionsAccess.cpp" line="359"/>
         <source>Don&apos;t rename window classes.</source>
         <translation>विंडो कक्षाओं का नाम न बदलें.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="348"/>
+        <location filename="Windows/OptionsAccess.cpp" line="360"/>
         <source>Deny access to host location and prevent creation of sandboxed copies.</source>
         <translation>होस्ट स्थान तक पहुंच से इनकार करें और सैंडबॉक्स वाली प्रतियों के निर्माण को रोकें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="349"/>
+        <location filename="Windows/OptionsAccess.cpp" line="361"/>
         <source>Block access to WinRT class.</source>
         <translation>WinRT क्लास तक पहुंच को ब्लॉक करें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="350"/>
+        <location filename="Windows/OptionsAccess.cpp" line="362"/>
         <source>Allow access to a WinRT class through an unsandboxed host process.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="351"/>
+        <location filename="Windows/OptionsAccess.cpp" line="363"/>
         <source>Allow read-only access only.</source>
         <translation>केवल पढ़ने योग्य पहुंच की अनुमति दें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="352"/>
+        <location filename="Windows/OptionsAccess.cpp" line="364"/>
         <source>Hide host files, folders or registry keys from sandboxed processes.</source>
         <translation>होस्ट फ़ाइलों, फ़ोल्डरों या रजिस्ट्री कुंजियों को सैंडबॉक्स वाली प्रक्रियाओं से छिपाएँ।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="353"/>
+        <location filename="Windows/OptionsAccess.cpp" line="365"/>
         <source>Ignore UIPI restrictions for processes.</source>
         <translation>प्रक्रियाओं के लिए यूआईपीआई प्रतिबंधों पर ध्यान न दें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="362"/>
+        <location filename="Windows/OptionsAccess.cpp" line="374"/>
         <source>File/Folder</source>
         <translation>फ़ाइल/फ़ोल्डर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="363"/>
+        <location filename="Windows/OptionsAccess.cpp" line="375"/>
         <source>Registry</source>
         <translation>रजिस्ट्री</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="364"/>
+        <location filename="Windows/OptionsAccess.cpp" line="376"/>
         <source>IPC Path</source>
         <translation>आईपीसी पथ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="365"/>
+        <location filename="Windows/OptionsAccess.cpp" line="377"/>
         <source>Wnd Class</source>
         <translation>Wnd क्लास</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="366"/>
+        <location filename="Windows/OptionsAccess.cpp" line="378"/>
         <source>COM Object</source>
         <translation>COM ऑब्जेक्ट</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>Select File</source>
         <translation>फ़ाइल चुनें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="373"/>
+        <location filename="Windows/OptionsAccess.cpp" line="385"/>
         <source>All Files (*.*)</source>
         <translation>सभी फाइलें (*।*)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="386"/>
-        <location filename="Windows/OptionsForce.cpp" line="311"/>
-        <location filename="Windows/OptionsForce.cpp" line="322"/>
+        <location filename="Windows/OptionsAccess.cpp" line="398"/>
+        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="346"/>
         <location filename="Windows/OptionsRecovery.cpp" line="130"/>
         <location filename="Windows/OptionsRecovery.cpp" line="144"/>
         <source>Select Directory</source>
         <translation>निर्देशिका का चयन करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1479"/>
-        <location filename="Windows/OptionsAccess.cpp" line="427"/>
-        <location filename="Windows/OptionsAccess.cpp" line="662"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1081"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1156"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1236"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1339"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="683"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="790"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="912"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1118"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1869"/>
+        <location filename="Windows/OptionsAccess.cpp" line="439"/>
+        <location filename="Windows/OptionsAccess.cpp" line="674"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1117"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1192"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1238"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1344"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="690"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="797"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="919"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1125"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1407"/>
         <source>All Programs</source>
         <translation>सभी कार्यक्रम</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1477"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1495"/>
-        <location filename="Windows/OptionsAccess.cpp" line="432"/>
-        <location filename="Windows/OptionsAccess.cpp" line="666"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1241"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1343"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1867"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1885"/>
+        <location filename="Windows/OptionsAccess.cpp" line="444"/>
+        <location filename="Windows/OptionsAccess.cpp" line="678"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1243"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1348"/>
         <location filename="Windows/OptionsNetwork.cpp" line="400"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="688"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="794"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="695"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="801"/>
         <source>Group: %1</source>
         <translation>समूह: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="566"/>
+        <location filename="Windows/OptionsAccess.cpp" line="578"/>
         <source>COM objects must be specified by their GUID, like: {00000000-0000-0000-0000-000000000000}</source>
         <translation>COM ऑब्जेक्ट को उनके GUID द्वारा निर्दिष्ट किया जाना चाहिए, जैसे: {00000000-0000-0000-0000-00000000000}</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="573"/>
+        <location filename="Windows/OptionsAccess.cpp" line="585"/>
         <source>RT interfaces must be specified by their name.</source>
         <translation>आरटी इंटरफेस को उनके नाम से निर्दिष्ट किया जाना चाहिए।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="587"/>
+        <location filename="Windows/OptionsAccess.cpp" line="599"/>
         <source>Opening all IPC access also opens COM access, do you still want to restrict COM to the sandbox?</source>
         <translation>सभी आईपीसी एक्सेस खोलने से COM एक्सेस भी खुल जाता है, क्या आप अभी भी COM को सैंडबॉक्स तक सीमित रखना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="588"/>
+        <location filename="Windows/OptionsAccess.cpp" line="600"/>
         <source>Don&apos;t ask in future</source>
         <translation>भविष्य में मत पूछना</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="597"/>
+        <location filename="Windows/OptionsAccess.cpp" line="609"/>
         <source>&apos;OpenWinClass=program.exe,#&apos; is not supported, use &apos;NoRenameWinClass=program.exe,*&apos; instead</source>
         <translation>&apos;OpenWinClass=program.exe,#&apos; समर्थित नहीं है, इसके बजाय &apos;NoRenameWinClass=program.exe,*&apos; का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="641"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1132"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1309"/>
+        <location filename="Windows/OptionsAccess.cpp" line="653"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1168"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1311"/>
         <location filename="Windows/OptionsGrouping.cpp" line="236"/>
         <location filename="Windows/OptionsGrouping.cpp" line="260"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="763"/>
-        <location filename="Windows/OptionsStop.cpp" line="102"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="770"/>
+        <location filename="Windows/OptionsStop.cpp" line="106"/>
         <source>Template values can not be edited.</source>
         <translation>टेम्प्लेट मान संपादित नहीं किए जा सकते.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAccess.cpp" line="708"/>
+        <location filename="Windows/OptionsAccess.cpp" line="723"/>
         <source>Template values can not be removed.</source>
         <translation>टेम्प्लेट मानों को हटाया नहीं जा सकता.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="96"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
         <source>Enable the use of win32 hooks for selected processes. Note: You need to enable win32k syscall hook support globally first.</source>
         <translation>चयनित प्रक्रियाओं के लिए Win32 हुक का उपयोग सक्षम करें। नोट: आपको पहले वैश्विक स्तर पर win32k syscall हुक समर्थन सक्षम करना होगा।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="97"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
         <source>Enable crash dump creation in the sandbox folder</source>
         <translation>सैंडबॉक्स फ़ोल्डर में क्रैश डंप निर्माण सक्षम करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="98"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
         <source>Always use ElevateCreateProcess fix, as sometimes applied by the Program Compatibility Assistant.</source>
         <translation>हमेशा ElevateCreateProcess फ़िक्स का उपयोग करें, जैसा कि कभी-कभी प्रोग्राम संगतता सहायक द्वारा लागू किया जाता है।</translation>
     </message>
@@ -3797,236 +4716,236 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <location filename="Windows/OptionsAdvanced.cpp" line="108"/>
         <location filename="Windows/OptionsNetwork.cpp" line="382"/>
         <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="100"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="112"/>
         <source>Enable special inconsistent PreferExternalManifest behaviour, as needed for some Edge fixes</source>
         <oldsource>Enable special inconsistent PreferExternalManifest behavioure, as neede for some edge fixes</oldsource>
         <translation>कुछ एज सुधारों के लिए आवश्यकतानुसार विशेष असंगत PreferExternalManifest व्यवहार सक्षम करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="101"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="113"/>
         <source>Set RpcMgmtSetComTimeout usage for specific processes</source>
         <translation>विशिष्ट प्रक्रियाओं के लिए RpcMgmtSetComTimeout उपयोग सेट करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="114"/>
         <source>Makes a write open call to a file that won&apos;t be copied fail instead of turning it read-only.</source>
         <translation>जिस फ़ाइल की प्रतिलिपि नहीं बनाई जाएगी, उसे केवल-पढ़ने के लिए बदलने के बजाय राइट ओपन कॉल करना विफल हो जाता है।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="105"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="117"/>
         <source>Override &apos;Drop rights from Administrators and Power Users groups&apos; for specified processes. A process can only keep admin rights if the process starting it has them too, hence when a program is set to &apos;n&apos;, start.exe is set to &apos;n&apos; as well, as it starts programs launched from SandMan or the context menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="106"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="118"/>
         <source>Make specified processes think they have admin permissions.</source>
         <oldsource>Make specified processes think thay have admin permissions.</oldsource>
         <translation>निर्दिष्ट प्रक्रियाओं को यह सोचें कि उनके पास व्यवस्थापकीय अनुमतियाँ हैं।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="107"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="119"/>
         <source>Force specified processes to wait for a debugger to attach.</source>
         <translation>डिबगर संलग्न होने की प्रतीक्षा करने के लिए निर्दिष्ट प्रक्रियाओं को बाध्य करें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="109"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="121"/>
         <source>Sandbox file system root</source>
         <translation>सैंडबॉक्स फ़ाइल सिस्टम रूट</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="110"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="122"/>
         <source>Sandbox registry root</source>
         <translation>सैंडबॉक्स रजिस्ट्री रूट</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="111"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="123"/>
         <source>Sandbox ipc root</source>
         <translation>सैंडबॉक्स आईपीसी रूट</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="197"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="218"/>
         <source>Name|Type|Value</source>
         <translation>नाम|प्रकार|मूल्य</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="877"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="888"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="911"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="922"/>
         <source>bytes (unlimited)</source>
         <translation>बाइट्स (असीमित)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="880"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="891"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="914"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="925"/>
         <source>bytes (%1)</source>
         <translation>बाइट्स (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="897"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="906"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="931"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="940"/>
         <source>unlimited</source>
         <translation>असीमित</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="909"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="943"/>
         <source>%</source>
         <translation type="unfinished">%</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1102"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1138"/>
         <source>Add special option:</source>
         <translation>विशेष विकल्प जोड़ें:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1251"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1255"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1288"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1293"/>
         <source>On Start</source>
         <translation>प्रारंभ पर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1252"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1260"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1264"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1268"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1272"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1289"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1299"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1304"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1309"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1314"/>
         <source>Run Command</source>
         <translation>आदेश चलाएँ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1256"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1294"/>
         <source>Start Service</source>
         <translation>सेवा प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1259"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1298"/>
         <source>On Init</source>
         <translation>Init पर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1263"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1303"/>
         <source>On File Recovery</source>
         <translation>फ़ाइल पुनर्प्राप्ति पर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1267"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1308"/>
         <source>On Delete Content</source>
         <translation>सामग्री हटाएँ पर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1271"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1313"/>
         <source>On Terminate</source>
         <translation>समाप्त पर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1285"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1305"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1315"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1325"/>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1335"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1327"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1347"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1357"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1367"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1377"/>
         <source>Please enter the command line to be executed</source>
         <translation>कृपया निष्पादित करने के लिए कमांड लाइन दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1369"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1411"/>
         <source>Please enter a program file name to allow access to this sandbox</source>
         <translation>कृपया इस सैंडबॉक्स तक पहुंच की अनुमति देने के लिए एक प्रोग्राम फ़ाइल नाम दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1380"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1422"/>
         <source>Please enter a program file name to deny access to this sandbox</source>
         <translation>कृपया इस सैंडबॉक्स तक पहुंच से इनकार करने के लिए एक प्रोग्राम फ़ाइल नाम दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <source>Deny</source>
         <translation>अस्वीकार करना</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1573"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1615"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1628"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1673"/>
         <source>Global</source>
         <translation>वैश्विक</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1629"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1674"/>
         <source>Template</source>
         <translation>खाका</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1685"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1730"/>
         <source>Failed to retrieve firmware table information.</source>
         <translation>फ़र्मवेयर तालिका जानकारी पुनर्प्राप्त करने में विफल।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1693"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1738"/>
         <source>Firmware table saved successfully to host registry: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;you can copy it to the sandboxed registry to have a different value for each box.</source>
         <translation>फ़र्मवेयर तालिका होस्ट रजिस्ट्री में सफलतापूर्वक सहेजी गई: HKEY_CURRENT_USER\System\SbieCustom&lt;br /&gt;आप प्रत्येक बॉक्स के लिए एक अलग मान रखने के लिए इसे सैंडबॉक्स वाली रजिस्ट्री में कॉपी कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="133"/>
-        <location filename="Windows/OptionsForce.cpp" line="153"/>
+        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="176"/>
         <source>Process</source>
         <translation>प्रक्रिया</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="134"/>
-        <location filename="Windows/OptionsForce.cpp" line="154"/>
+        <location filename="Windows/OptionsForce.cpp" line="156"/>
+        <location filename="Windows/OptionsForce.cpp" line="177"/>
         <source>Folder</source>
         <translation>फ़ोल्डर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="135"/>
+        <location filename="Windows/OptionsForce.cpp" line="157"/>
         <source>Children</source>
         <translation>बच्चे</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="155"/>
+        <location filename="Windows/OptionsForce.cpp" line="178"/>
         <source>Document</source>
         <translation>दस्तावेज़</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Select Executable File</source>
         <translation>निष्पादन योग्य फ़ाइल का चयन करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="269"/>
-        <location filename="Windows/OptionsForce.cpp" line="280"/>
-        <location filename="Windows/OptionsForce.cpp" line="300"/>
+        <location filename="Windows/OptionsForce.cpp" line="293"/>
+        <location filename="Windows/OptionsForce.cpp" line="304"/>
+        <location filename="Windows/OptionsForce.cpp" line="324"/>
         <source>Executable Files (*.exe)</source>
         <translation>निष्पादन योग्य फ़ाइलें (*.exe)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="331"/>
+        <location filename="Windows/OptionsForce.cpp" line="355"/>
         <source>Select Document Directory</source>
         <translation>दस्तावेज़ निर्देशिका चुनें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="335"/>
+        <location filename="Windows/OptionsForce.cpp" line="359"/>
         <source>Please enter Document File Extension.</source>
         <translation>कृपया दस्तावेज़ फ़ाइल एक्सटेंशन दर्ज करें।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="345"/>
+        <location filename="Windows/OptionsForce.cpp" line="369"/>
         <source>For security reasons it is not permitted to create entirely wildcard BreakoutDocument presets.</source>
         <oldsource>For security reasons it it not permitted to create entirely wildcard BreakoutDocument presets.</oldsource>
         <translation>सुरक्षा कारणों से इसे पूरी तरह से वाइल्डकार्ड ब्रेकआउट डॉक्यूमेंट प्रीसेट बनाने की अनुमति नहीं है।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="355"/>
+        <location filename="Windows/OptionsForce.cpp" line="379"/>
         <source>For security reasons the specified extension %1 should not be broken out.</source>
         <translation>सुरक्षा कारणों से निर्दिष्ट एक्सटेंशन %1 को तोड़ा नहीं जाना चाहिए।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsForce.cpp" line="412"/>
+        <location filename="Windows/OptionsForce.cpp" line="436"/>
         <source>Forcing the specified entry will most likely break Windows, are you sure you want to proceed?</source>
         <oldsource>Forcing the specified folder will most likely break Windows, are you sure you want to proceed?</oldsource>
         <translation>निर्दिष्ट प्रविष्टि को बाध्य करने से संभवतः विंडोज़ टूट जाएगी, क्या आप वाकई आगे बढ़ना चाहते हैं?</translation>
@@ -4516,121 +5435,121 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1207"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1314"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
         <source>Always copy</source>
         <translation>हमेशा कॉपी करें</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1208"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1315"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
         <source>Don&apos;t copy</source>
         <translation>नकल मत करो</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1209"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1316"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1318"/>
         <source>Copy empty</source>
         <translation>खाली कॉपी करें</translation>
     </message>
     <message>
         <location filename="Windows/OptionsGeneral.cpp" line="1210"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1317"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1319"/>
         <source>Copy newer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1456"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1461"/>
         <source>Select the font, native style, writing system and point size.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1457"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1462"/>
         <source>Default: Segoe UI Bold; legacy sizing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1544"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1549"/>
         <source>kilobytes (%1)</source>
         <translation>किलोबाइट (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1661"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1666"/>
         <source>Select color</source>
         <translation>रंग चुनो</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Select Program</source>
         <translation>प्रोग्राम चुनें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1987"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1992"/>
         <source>The image file does not exist</source>
         <translation>छवि फ़ाइल मौजूद नहीं है</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1988"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1993"/>
         <source>The password is wrong</source>
         <translation>पासवर्ड ग़लत है</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1989"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1994"/>
         <source>Unexpected error: %1</source>
         <translation>अनपेक्षित त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2021"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2026"/>
         <source>Image Password Changed</source>
         <translation>छवि पासवर्ड बदला गया</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2023"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2028"/>
         <source>Failed to Change Password</source>
         <translation>पासवर्ड बदलने में विफल</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2033"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2038"/>
         <source>Backup Image Header for %1</source>
         <translation>%1 के लिए बैकअप इमेज हेडर</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2041"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2046"/>
         <source>Image Header Backuped</source>
         <translation>छवि शीर्षलेख का बैकअप लिया गया</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2048"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2053"/>
         <source>Restore Image Header for %1</source>
         <translation>%1 के लिए छवि शीर्षलेख पुनर्स्थापित करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2056"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2061"/>
         <source>Image Header Restored</source>
         <translation>छवि शीर्षलेख पुनर्स्थापित किया गया</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="2123"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="2128"/>
         <source>Wineboxie puts no programs into the menu or onto the desktop (global settings, Shell Integration), so Wine&apos;s menu builder runs in every box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1295"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1337"/>
         <source>Please enter a service identifier</source>
         <translation>कृपया एक सेवा पहचानकर्ता दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1755"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1760"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>निष्पादनयोग्य (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1759"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1802"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1764"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1807"/>
         <source>Please enter a menu title</source>
         <translation>कृपया एक मेनू शीर्षक दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsGeneral.cpp" line="1798"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1803"/>
         <source>Please enter a command</source>
         <translation>कृपया एक आदेश दर्ज करें</translation>
     </message>
@@ -4646,14 +5565,14 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="120"/>
-        <location filename="Windows/OptionsGeneral.cpp" line="1501"/>
+        <location filename="Windows/OptionsGeneral.cpp" line="1506"/>
         <source>Border label font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="Windows/BorderFontDialog.cpp" line="125"/>
         <location filename="Windows/OptionsNetwork.cpp" line="66"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="825"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="832"/>
         <source>Any</source>
         <translation>कोई</translation>
     </message>
@@ -4734,19 +5653,19 @@ Note: The update check is often behind the latest GitHub release to ensure that 
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="67"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="826"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="833"/>
         <source>TCP</source>
         <translation>टीसीपी</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="68"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="827"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="834"/>
         <source>UDP</source>
         <translation>यूडीपी</translation>
     </message>
     <message>
         <location filename="Windows/OptionsNetwork.cpp" line="69"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="828"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="835"/>
         <source>ICMP</source>
         <translation>आईसीएमपी</translation>
     </message>
@@ -4776,50 +5695,50 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <translation>नेटवर्क उपकरणों तक पहुंच से इनकार करके ब्लॉक करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="697"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="704"/>
         <source>This rule names a program. Rules are for the box as a whole here: one that blocks holds for all its programs, one that allows is not used. Editing the rule makes it one for the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>Please enter a domain to be filtered</source>
         <translation>कृपया फ़िल्टर करने के लिए एक डोमेन दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1007"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1014"/>
         <source>The host name to block or to answer differently (* for any run of characters):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1037"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1044"/>
         <source>Yes</source>
         <translation>हाँ</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1038"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1045"/>
         <source>No</source>
         <translation>नहीं</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1062"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1069"/>
         <source>Please enter IP and Port.</source>
         <translation>कृपया आईपी और पोर्ट दर्ज करें.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1264"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1271"/>
         <source>Entry %1 : IP or Port cannot be empty</source>
         <oldsource> entry: IP or Port cannot be empty</oldsource>
         <translation>प्रविष्टि %1: आईपी या पोर्ट खाली नहीं हो सकता</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="1298"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="1305"/>
         <source>A box has one proxy. Entry %1 is kept, switched off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsAdvanced.cpp" line="1460"/>
+        <location filename="Windows/OptionsAdvanced.cpp" line="1502"/>
         <location filename="Windows/OptionsNetwork.cpp" line="378"/>
-        <location filename="Windows/OptionsNetwork.cpp" line="811"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="818"/>
         <source>Allow</source>
         <translation>अनुमति दें</translation>
     </message>
@@ -4834,12 +5753,12 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <translation>ब्लॉक (NDev)</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="488"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="495"/>
         <source>A non empty program name is required.</source>
         <translation>एक गैर रिक्त प्रोग्राम नाम आवश्यक है.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsNetwork.cpp" line="812"/>
+        <location filename="Windows/OptionsNetwork.cpp" line="819"/>
         <source>Block</source>
         <translation>अवरोध पैदा करना</translation>
     </message>
@@ -4996,94 +5915,104 @@ Please select a folder which contains this file.</source>
 कृपया उस फ़ोल्डर का चयन करें जिसमें यह फ़ाइल है।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="191"/>
+        <location filename="Windows/OptionsWindow.cpp" line="194"/>
         <source>Sandboxie Plus - &apos;%1&apos; Options</source>
         <translation>सैंडबॉक्सी प्लस - &apos;%1&apos; विकल्प</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="298"/>
+        <location filename="Windows/OptionsWindow.cpp" line="302"/>
         <source>File Options</source>
         <translation>फ़ाइल विकल्प</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="320"/>
+        <location filename="Windows/OptionsWindow.cpp" line="324"/>
         <source>Grouping</source>
         <translation>समूहन</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="616"/>
+        <location filename="Windows/OptionsWindow.cpp" line="621"/>
         <source>Add %1 Template</source>
         <translation>%1 टेम्पलेट जोड़ें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="747"/>
+        <location filename="Windows/OptionsWindow.cpp" line="758"/>
         <source>Search for options</source>
         <translation>विकल्प खोजें</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1072"/>
+        <location filename="Windows/OptionsWindow.cpp" line="896"/>
+        <source>Open Documentation: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="1448"/>
         <source>Box: %1</source>
         <translation>बॉक्स: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1073"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
         <source>Template: %1</source>
         <translation>टेम्पलेट: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1074"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1450"/>
         <source>Global: %1</source>
         <translation>वैश्विक: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1075"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
         <source>Default: %1</source>
         <translation>डिफ़ॉल्ट: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1333"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1709"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>यह सैंडबॉक्स हटा दिया गया है इसलिए कॉन्फ़िगरेशन सहेजा नहीं जा सकता.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1398"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1787"/>
         <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
 
 End the programs of the box now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1399"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1788"/>
         <source>End Them Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1400"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1789"/>
         <source>Later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1439"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1829"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>कुछ परिवर्तन अभी तक सहेजे नहीं गए हैं, क्या आप सचमुच इस विकल्प विंडो को बंद करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1488"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1878"/>
         <source>Enter program:</source>
         <translation>प्रोग्राम दर्ज करें:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1942"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2257"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="2358"/>
         <source>Autocomplete Consent Required</source>
         <translation>स्वत: पूर्ण सहमति आवश्यक है</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1944"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2360"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>स्वत: पूर्ण सुविधा को आगे बढ़ने के लिए आपकी सहमति की आवश्यकता है।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1946"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2362"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -5096,70 +6025,70 @@ Choose autocomplete mode:
 टाइप करते समय %1: टाइप करते समय स्वत: पूर्ण सुझाव।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1954"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2370"/>
         <source>Manual</source>
         <translation>नियमावली</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1955"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2371"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>%1 के साथ स्वत: पूर्ण सुझावों को ट्रिगर करता है।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1957"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2373"/>
         <source>While Typing</source>
         <translation>टाइप करते समय</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1958"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2374"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>टाइप करते समय स्वत: पूर्ण सुझावों को ट्रिगर करता है।</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1961"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2377"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>स्वतः पूर्ण सुझावों को अक्षम रखता है.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1960"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2376"/>
         <source>Cancel</source>
         <translation>रद्द करना</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="26"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="27"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Leader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="27"/>
-        <location filename="Windows/OptionsStop.cpp" line="170"/>
+        <location filename="Windows/OptionsStop.cpp" line="28"/>
+        <location filename="Windows/OptionsStop.cpp" line="174"/>
         <source>Lingering</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="66"/>
+        <location filename="Windows/OptionsStop.cpp" line="70"/>
         <source>A custom %1 entry already exists for %2. Review the existing entry before changing this type.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="87"/>
+        <location filename="Windows/OptionsStop.cpp" line="91"/>
         <source>Leader Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="88"/>
+        <location filename="Windows/OptionsStop.cpp" line="92"/>
         <source>Lingering Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="246"/>
-        <location filename="Windows/OptionsStop.cpp" line="309"/>
+        <location filename="Windows/OptionsStop.cpp" line="250"/>
+        <location filename="Windows/OptionsStop.cpp" line="313"/>
         <source>Could not read %1 from %2 (error 0x%3).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="341"/>
+        <location filename="Windows/OptionsStop.cpp" line="345"/>
         <source>The following programs are enabled as both Leader and Lingering:
 
 %1
@@ -5168,34 +6097,34 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="345"/>
+        <location filename="Windows/OptionsStop.cpp" line="349"/>
         <source>This check includes the selected templates and global rules, even when template entries are hidden.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="350"/>
+        <location filename="Windows/OptionsStop.cpp" line="354"/>
         <source>Unable to check all Stop Behaviour rules:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="353"/>
+        <location filename="Windows/OptionsStop.cpp" line="357"/>
         <source>This check covers this template only, not other rules in sandboxes that use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="355"/>
+        <location filename="Windows/OptionsStop.cpp" line="359"/>
         <source>Stop Behaviour</source>
         <translation type="unfinished">व्यवहार बंद करो</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="357"/>
+        <location filename="Windows/OptionsStop.cpp" line="361"/>
         <source>Review entries</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsStop.cpp" line="358"/>
+        <location filename="Windows/OptionsStop.cpp" line="362"/>
         <source>Save anyway</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5691,70 +6620,67 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPathEdit</name>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="31"/>
         <source>Any File (*.*)</source>
-        <translation>कोई फ़ाइल (*.*)</translation>
+        <translation type="vanished">कोई फ़ाइल (*.*)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="37"/>
         <source>Select Directory</source>
-        <translation>निर्देशिका का चयन करें</translation>
+        <translation type="vanished">निर्देशिका का चयन करें</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/SettingsWidgets.cpp" line="38"/>
         <source>Browse</source>
-        <translation>ब्राउज़</translation>
+        <translation type="vanished">ब्राउज़</translation>
     </message>
 </context>
 <context>
     <name>CPopUpDiagPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="461"/>
+        <location filename="Windows/PopUpWindow.h" line="455"/>
         <source>Submit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="463"/>
+        <location filename="Windows/PopUpWindow.h" line="457"/>
         <source>Review and Submit an issue report with diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="466"/>
+        <location filename="Windows/PopUpWindow.h" line="460"/>
         <source>Submit an issue report without review.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="470"/>
+        <location filename="Windows/PopUpWindow.h" line="464"/>
         <source>Submit an issue report with diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="473"/>
+        <location filename="Windows/PopUpWindow.h" line="467"/>
         <source>Review and Submit an issue report using the wizard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="480"/>
+        <location filename="Windows/PopUpWindow.h" line="474"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="481"/>
+        <location filename="Windows/PopUpWindow.h" line="475"/>
         <source>Discard the collected diagnostic data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="486"/>
+        <location filename="Windows/PopUpWindow.h" line="480"/>
         <source>Dismiss</source>
         <translation type="unfinished">नकार देना</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="487"/>
+        <location filename="Windows/PopUpWindow.h" line="481"/>
         <source>Dismiss this notification, you will be prompted again later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="490"/>
+        <location filename="Windows/PopUpWindow.h" line="484"/>
         <source>Disable collection of diagnostic data (not recomended)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5762,42 +6688,46 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpMessage</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="53"/>
+        <location filename="Windows/PopUpWindow.h" line="49"/>
         <source>?</source>
         <translation>?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="54"/>
         <source>Visit %1 for a detailed explanation.</source>
-        <translation>विस्तृत विवरण के लिए %1 पर जाएँ।</translation>
+        <translation type="vanished">विस्तृत विवरण के लिए %1 पर जाएँ।</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="65"/>
+        <location filename="Windows/PopUpWindow.h" line="50"/>
+        <source>Open Documentation (F1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/PopUpWindow.h" line="60"/>
         <source>Troubleshooting</source>
         <translation>समस्या निवारण</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="66"/>
+        <location filename="Windows/PopUpWindow.h" line="61"/>
         <source>Start troubleshooting wizard</source>
         <translation>समस्या निवारण विज़ार्ड प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="71"/>
+        <location filename="Windows/PopUpWindow.h" line="66"/>
         <source>Dismiss</source>
         <translation>नकार देना</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="72"/>
+        <location filename="Windows/PopUpWindow.h" line="67"/>
         <source>Remove this message from the list</source>
         <translation>इस संदेश को सूची से हटा दें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="75"/>
+        <location filename="Windows/PopUpWindow.h" line="70"/>
         <source>Hide all such messages</source>
         <translation>ऐसे सभी मैसेज छुपाएं</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="89"/>
+        <location filename="Windows/PopUpWindow.h" line="88"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
@@ -5805,12 +6735,12 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpProgress</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="387"/>
+        <location filename="Windows/PopUpWindow.h" line="381"/>
         <source>Dismiss</source>
         <translation>नकार देना</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="388"/>
+        <location filename="Windows/PopUpWindow.h" line="382"/>
         <source>Remove this progress indicator from the list</source>
         <translation>इस प्रगति सूचक को सूची से हटा दें</translation>
     </message>
@@ -5818,42 +6748,42 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpPrompt</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="129"/>
+        <location filename="Windows/PopUpWindow.h" line="123"/>
         <source>Remember for this process</source>
         <translation>इस प्रक्रिया के लिए याद रखें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="139"/>
+        <location filename="Windows/PopUpWindow.h" line="133"/>
         <source>Yes</source>
         <translation>हाँ</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="144"/>
+        <location filename="Windows/PopUpWindow.h" line="138"/>
         <source>No</source>
         <translation>नहीं</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="149"/>
+        <location filename="Windows/PopUpWindow.h" line="143"/>
         <source>Terminate</source>
         <translation>बर्खास्त</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="170"/>
+        <location filename="Windows/PopUpWindow.h" line="164"/>
         <source>Yes and add to allowed programs</source>
         <translation>हाँ और अनुमत कार्यक्रमों में जोड़ें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="205"/>
+        <location filename="Windows/PopUpWindow.h" line="199"/>
         <source>Requesting process terminated</source>
         <translation>अनुरोध प्रक्रिया समाप्त कर दी गई</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="210"/>
+        <location filename="Windows/PopUpWindow.h" line="204"/>
         <source>Request will time out in %1 sec</source>
         <translation>अनुरोध का समय %1 सेकंड में समाप्त हो जाएगा</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="212"/>
+        <location filename="Windows/PopUpWindow.h" line="206"/>
         <source>Request timed out</source>
         <translation>अनुरोध का समय समाप्त हो गया</translation>
     </message>
@@ -5861,67 +6791,67 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
 <context>
     <name>CPopUpRecovery</name>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="266"/>
+        <location filename="Windows/PopUpWindow.h" line="260"/>
         <source>Recover to:</source>
         <translation>इसे पुनर्प्राप्त करें:</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="271"/>
+        <location filename="Windows/PopUpWindow.h" line="265"/>
         <source>Browse</source>
         <translation>ब्राउज़</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="272"/>
+        <location filename="Windows/PopUpWindow.h" line="266"/>
         <source>Clear folder list</source>
         <translation>फ़ोल्डर सूची साफ़ करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="280"/>
+        <location filename="Windows/PopUpWindow.h" line="274"/>
         <source>Recover</source>
         <translation>वापस पाना</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="281"/>
+        <location filename="Windows/PopUpWindow.h" line="275"/>
         <source>Recover the file to original location</source>
         <translation>फ़ाइल को मूल स्थान पर पुनर्प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="284"/>
+        <location filename="Windows/PopUpWindow.h" line="278"/>
         <source>Recover &amp;&amp; Explore</source>
         <translation>पुनर्प्राप्त करें &amp;&amp; अन्वेषण करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="285"/>
+        <location filename="Windows/PopUpWindow.h" line="279"/>
         <source>Recover &amp;&amp; Open/Run</source>
         <translation>पुनर्प्राप्त करें &amp;&amp; खोलें/चलाएँ</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="287"/>
+        <location filename="Windows/PopUpWindow.h" line="281"/>
         <source>Open file recovery for this box</source>
         <translation>इस बॉक्स के लिए फ़ाइल पुनर्प्राप्ति खोलें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="295"/>
+        <location filename="Windows/PopUpWindow.h" line="289"/>
         <source>Dismiss</source>
         <translation>नकार देना</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="296"/>
+        <location filename="Windows/PopUpWindow.h" line="290"/>
         <source>Don&apos;t recover this file right now</source>
         <translation>अभी इस फ़ाइल को पुनर्प्राप्त न करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="299"/>
+        <location filename="Windows/PopUpWindow.h" line="293"/>
         <source>Dismiss all from this box</source>
         <translation>इस बॉक्स से सभी को ख़ारिज करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="300"/>
+        <location filename="Windows/PopUpWindow.h" line="294"/>
         <source>Disable quick recovery until the box restarts</source>
         <translation>बॉक्स पुनः प्रारंभ होने तक त्वरित पुनर्प्राप्ति अक्षम करें</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.h" line="324"/>
+        <location filename="Windows/PopUpWindow.h" line="318"/>
         <source>Select Directory</source>
         <translation>निर्देशिका का चयन करें</translation>
     </message>
@@ -5934,72 +6864,64 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
         <translation>सैंडबॉक्सी-प्लस सूचनाएं</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="340"/>
+        <location filename="Windows/PopUpWindow.cpp" line="348"/>
         <source>Do you want to allow the print spooler to write outside the sandbox for %1 (%2)?</source>
         <translation>क्या आप प्रिंट स्पूलर को %1 (%2) के लिए सैंडबॉक्स के बाहर लिखने की अनुमति देना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="523"/>
+        <location filename="Windows/PopUpWindow.cpp" line="531"/>
         <source>Do you want to allow %4 (%5) to copy a %1 large file into sandbox: %2?
 File name: %3</source>
         <translation>क्या आप %4 (%5) को %1 बड़ी फ़ाइल को सैंडबॉक्स में कॉपी करने की अनुमति देना चाहते हैं: %2?
 फ़ाइल का नाम: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="529"/>
+        <location filename="Windows/PopUpWindow.cpp" line="537"/>
         <source>Do you want to allow %1 (%2) access to the internet?
 Full path: %3</source>
         <translation>क्या आप %1 (%2) को इंटरनेट तक पहुंच की अनुमति देना चाहते हैं?
 पूरा पथ: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="596"/>
+        <location filename="Windows/PopUpWindow.cpp" line="604"/>
         <source>%1 is eligible for quick recovery from %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="598"/>
-        <location filename="Windows/PopUpWindow.cpp" line="600"/>
+        <location filename="Windows/PopUpWindow.cpp" line="606"/>
+        <location filename="Windows/PopUpWindow.cpp" line="608"/>
         <source>%1 is eligible for quick recovery from %2.
 The file was written by: %3</source>
         <translation>%1, %2 से त्वरित पुनर्प्राप्ति के लिए पात्र है।
 फ़ाइल इसके द्वारा लिखी गई थी: %3</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>an UNKNOWN process.</source>
         <translation>एक अज्ञात प्रक्रिया.</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="603"/>
+        <location filename="Windows/PopUpWindow.cpp" line="611"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="693"/>
-        <location filename="Windows/PopUpWindow.cpp" line="695"/>
+        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="703"/>
         <source>UNKNOWN</source>
         <translation>अज्ञात</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="701"/>
+        <location filename="Windows/PopUpWindow.cpp" line="709"/>
         <source>Migrating a large file %1 into the sandbox %2, %3 left.
 Full path: %4</source>
         <translation>एक बड़ी फ़ाइल %1 को सैंडबॉक्स %2 में स्थानांतरित किया जा रहा है, %3 बाएँ।
 पूरा पथ: %4</translation>
     </message>
     <message>
-        <location filename="Windows/PopUpWindow.cpp" line="749"/>
+        <location filename="Windows/PopUpWindow.cpp" line="757"/>
         <source>%1 recorded %2 relevant diagnostic events.
 This data can help improving sandboxie and aid in its developement.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>CProgressDialog</name>
-    <message>
-        <location filename="../MiscHelpers/Common/ProgressDialog.h" line="136"/>
-        <source>Close (%1)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6030,94 +6952,109 @@ This data can help improving sandboxie and aid in its developement.</source>
 <context>
     <name>CRecoveryWindow</name>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="495"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="499"/>
+        <source>File Recovery</source>
+        <translation type="unfinished">फ़ाइल पुनर्प्राप्ति</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="501"/>
+        <source>Immediate Recovery</source>
+        <translation type="unfinished">तत्काल पुनर्प्राप्ति</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="502"/>
+        <source>Quick Recovery</source>
+        <translation type="unfinished">जल्दी ठीक होना</translation>
+    </message>
+    <message>
+        <location filename="Windows/RecoveryWindow.cpp" line="508"/>
         <source>%1 - File Recovery</source>
         <translation>%1 - फ़ाइल पुनर्प्राप्ति</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="528"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="541"/>
         <source>File Name</source>
         <translation>फ़ाइल का नाम</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="529"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="542"/>
         <source>File Size</source>
         <translation>फ़ाइल का साइज़</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="530"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="543"/>
         <source>Full Path</source>
         <translation>पूर्ण पथ</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="576"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="589"/>
         <source>Remember target selection</source>
         <translation>लक्ष्य चयन याद रखें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="582"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="595"/>
         <source>Delete everything, including all snapshots</source>
         <translation>सभी स्नैपशॉट सहित सब कुछ हटा दें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="627"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="640"/>
         <source>Original location</source>
         <translation>मूल स्थान</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="628"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="641"/>
         <source>Browse for location</source>
         <translation>स्थान के लिए ब्राउज़ करें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="629"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="642"/>
         <source>Clear folder list</source>
         <translation>फ़ोल्डर सूची साफ़ करें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="669"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="698"/>
-        <location filename="Windows/RecoveryWindow.cpp" line="1361"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="682"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="711"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1374"/>
         <source>Select Directory</source>
         <translation>निर्देशिका का चयन करें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="743"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="756"/>
         <source>No Files selected!</source>
         <translation>कोई फ़ाइल चयनित नहीं!</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="747"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="760"/>
         <source>Do you really want to delete %1 selected files?</source>
         <translation>क्या आप सचमुच %1 चयनित फ़ाइलें हटाना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="804"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="817"/>
         <source>Close until all programs stop in this box</source>
         <translation>इस बॉक्स में सभी प्रोग्राम बंद होने तक बंद रखें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="805"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="818"/>
         <source>Close and Disable Immediate Recovery for this box</source>
         <translation>इस बॉक्स के लिए तत्काल पुनर्प्राप्ति को बंद करें और अक्षम करें</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="861"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="874"/>
         <source>There are %1 new files available to recover.</source>
         <translation>पुनर्प्राप्ति के लिए %1 नई फ़ाइलें उपलब्ध हैं।</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1035"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1048"/>
         <source>%1 file(s) hidden by AutoRecoverIgnore</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1391"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1404"/>
         <source>Recovering File(s)...</source>
         <translation>फ़ाइलें पुनर्प्राप्त की जा रही हैं...</translation>
     </message>
     <message>
-        <location filename="Windows/RecoveryWindow.cpp" line="1397"/>
+        <location filename="Windows/RecoveryWindow.cpp" line="1410"/>
         <source>There are %1 files and %2 folders in the sandbox, occupying %3 of disk space.</source>
         <translation>सैंडबॉक्स में %1 फ़ाइलें और %2 फ़ोल्डर हैं, जो डिस्क स्थान के %3 पर कब्जा कर रहे हैं।</translation>
     </message>
@@ -6189,28 +7126,33 @@ Changes already saved with OK will be kept.</source>
 <context>
     <name>CRunPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="628"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="636"/>
         <source>Troubleshooting ...</source>
         <translation>समस्या निवारण ...</translation>
     </message>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="629"/>
         <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="Wizards/BoxAssistant.cpp" line="668"/>
+        <source>SBIE%1 Documentation (F1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="651"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="687"/>
         <source>This troubleshooting procedure could not be initialized. You can click on next to submit an issue report.</source>
         <translation>यह समस्या निवारण प्रक्रिया प्रारंभ नहीं की जा सकी. आप समस्या रिपोर्ट सबमिट करने के लिए अगला पर क्लिक कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="764"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="814"/>
         <source>Something failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</source>
         <oldsource>Somethign failed internally this troubleshooting procedure can not continue. You can click on next to submit an issue report.</oldsource>
         <translation>आंतरिक रूप से कुछ विफल होने पर यह समस्या निवारण प्रक्रिया जारी नहीं रह सकती। आप समस्या रिपोर्ट सबमिट करने के लिए अगला पर क्लिक कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="765"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="815"/>
         <source>
 
 Error: </source>
@@ -6222,122 +7164,122 @@ Error: </source>
 <context>
     <name>CSBUpdate</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="739"/>
+        <location filename="Wizards/SetupWizard.cpp" line="796"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; updater</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; अपडेटर कॉन्फ़िगर करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="740"/>
+        <location filename="Wizards/SetupWizard.cpp" line="797"/>
         <source>Like with any other security product, it&apos;s important to keep your Sandboxie-Plus up to date.</source>
         <oldsource>Like with any other security product it&apos;s important to keep your Sandboxie-Plus up to date.</oldsource>
         <translation>किसी भी अन्य सुरक्षा उत्पाद की तरह, अपने सैंडबॉक्सी-प्लस को अद्यतन रखना महत्वपूर्ण है।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="748"/>
+        <location filename="Wizards/SetupWizard.cpp" line="805"/>
         <source>Regularly check for all updates to Sandboxie-Plus and optional components</source>
         <oldsource>Regularly Check for all updates to Sandboxie-Plus and optional components</oldsource>
         <translation>सैंडबॉक्सी-प्लस और वैकल्पिक घटकों के सभी अपडेट की नियमित जांच करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="749"/>
+        <location filename="Wizards/SetupWizard.cpp" line="807"/>
         <source>Let Sandboxie regularly check for latest updates.</source>
         <oldsource>Let sandboxie regularly check for latest updates.</oldsource>
         <translation>सैंडबॉक्सी को नवीनतम अपडेट के लिए नियमित रूप से जाँच करने दें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="759"/>
+        <location filename="Wizards/SetupWizard.cpp" line="817"/>
         <source>Check for new Sandboxie-Plus versions:</source>
         <translation>नए सैंडबॉक्सी-प्लस संस्करणों की जाँच करें:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="760"/>
+        <location filename="Wizards/SetupWizard.cpp" line="819"/>
         <source>Check for new Sandboxie-Plus builds.</source>
         <translation>नए सैंडबॉक्सी-प्लस बिल्ड की जाँच करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="766"/>
+        <location filename="Wizards/SetupWizard.cpp" line="825"/>
         <source>Select in which update channel to look for new Sandboxie-Plus builds:</source>
         <oldsource>Sellect in which update channel to look for new Sandboxie-Plus builds:</oldsource>
         <translation>नए सैंडबॉक्सी-प्लस बिल्ड को देखने के लिए किस अपडेट चैनल में चयन करें:</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="775"/>
+        <location filename="Wizards/SetupWizard.cpp" line="834"/>
         <source>In the Stable Channel</source>
         <translation>स्थिर चैनल में</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="776"/>
+        <location filename="Wizards/SetupWizard.cpp" line="836"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
         <translation>स्थिर चैनल में नवीनतम स्थिर GitHub रिलीज़ शामिल हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="780"/>
+        <location filename="Wizards/SetupWizard.cpp" line="840"/>
         <source>In the Preview Channel - with newest experimental changes</source>
         <translation>पूर्वावलोकन चैनल में - नवीनतम प्रयोगात्मक परिवर्तनों के साथ</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="781"/>
+        <location filename="Wizards/SetupWizard.cpp" line="842"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
         <translation>पूर्वावलोकन चैनल में नवीनतम GitHub प्री-रिलीज़ शामिल हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="785"/>
+        <location filename="Wizards/SetupWizard.cpp" line="846"/>
         <source>In the Insider Channel - exclusive features</source>
         <translation>इनसाइडर चैनल में - विशेष सुविधाएँ</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="786"/>
+        <location filename="Wizards/SetupWizard.cpp" line="848"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <translation>इनसाइडर चैनल नई सुविधाओं और बगफिक्स तक शीघ्र पहुंच प्रदान करता है जो अंततः जनता के लिए जारी किए जाएंगे, साथ ही स्थिर चैनल से सभी प्रासंगिक सुधार भी होंगे। 
 पूर्वावलोकन चैनल के विपरीत, इसमें परीक्षण न किए गए, संभावित रूप से टूटने वाले, या प्रयोगात्मक परिवर्तन शामिल नहीं हैं जो व्यापक उपयोग के लिए तैयार नहीं हो सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="791"/>
+        <location filename="Wizards/SetupWizard.cpp" line="853"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider चैनल&lt;/a&gt; के बारे में अधिक जानकारी</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="800"/>
+        <location filename="Wizards/SetupWizard.cpp" line="862"/>
         <source>Keep Compatibility Templates up to date and apply hotfixes</source>
         <oldsource>Keep Compatybility Templates up to date and apply hotfixes</oldsource>
         <translation>संगतता टेम्प्लेट को अद्यतन रखें और हॉटफ़िक्स लागू करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="801"/>
+        <location filename="Wizards/SetupWizard.cpp" line="864"/>
         <source>Check for latest compatibility templates and hotfixes.</source>
         <oldsource>Check for latest compatybility tempaltes and hotfixes.</oldsource>
         <translation>नवीनतम संगतता टेम्प्लेट और हॉटफ़िक्स की जाँच करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="805"/>
+        <location filename="Wizards/SetupWizard.cpp" line="868"/>
         <source>Get the latest Scripts for the Troubleshooting Wizard</source>
         <translation>समस्या निवारण विज़ार्ड के लिए नवीनतम स्क्रिप्ट प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="806"/>
+        <location filename="Wizards/SetupWizard.cpp" line="870"/>
         <source>Check for latest troubleshooting scripts for the troubleshooting wizard.</source>
         <oldsource>Check for latest troubleshooting scripts for the troubleshooting wizars.</oldsource>
         <translation>समस्या निवारण विज़ार्ड के लिए नवीनतम समस्या निवारण स्क्रिप्ट की जाँच करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="810"/>
+        <location filename="Wizards/SetupWizard.cpp" line="874"/>
         <source>Keep the list of optional Add-on components up to date</source>
         <translation>वैकल्पिक ऐड-ऑन घटकों की सूची अद्यतन रखें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="811"/>
+        <location filename="Wizards/SetupWizard.cpp" line="876"/>
         <source>Check for latest available add-ons.</source>
         <oldsource>Check for latest avaialble addons.</oldsource>
         <translation>नवीनतम उपलब्ध ऐड-ऑन की जाँच करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="820"/>
+        <location filename="Wizards/SetupWizard.cpp" line="885"/>
         <source>Sandboxie-Plus applies strict application restrictions, which can lead to compatibility issues. Stay updated with Sandboxie-Plus, including compatibility templates and troubleshooting, to ensure smooth operation amid Windows updates and application changes.</source>
         <translation>सैंडबॉक्सी-प्लस सख्त एप्लिकेशन प्रतिबंध लागू करता है, जिससे संगतता समस्याएं पैदा हो सकती हैं। विंडोज़ अपडेट और एप्लिकेशन परिवर्तनों के बीच सुचारू संचालन सुनिश्चित करने के लिए, संगतता टेम्प्लेट और समस्या निवारण सहित सैंडबॉक्सी-प्लस के साथ अपडेट रहें।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="826"/>
+        <location filename="Wizards/SetupWizard.cpp" line="891"/>
         <source>Access to the latest compatibility templates and the online troubleshooting database requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
         <translation>नवीनतम संगतता टेम्प्लेट और ऑनलाइन समस्या निवारण डेटाबेस तक पहुंच के लिए एक वैध &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; की आवश्यकता होती है।</translation>
     </message>
@@ -6345,22 +7287,22 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandBox</name>
     <message>
-        <location filename="SandMan.cpp" line="6676"/>
+        <location filename="SandMan.cpp" line="7049"/>
         <source>Waiting for folder: %1</source>
         <translation>फ़ोल्डर की प्रतीक्षा की जा रही है: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6677"/>
+        <location filename="SandMan.cpp" line="7050"/>
         <source>Deleting folder: %1</source>
         <translation>फ़ोल्डर हटाना: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6678"/>
+        <location filename="SandMan.cpp" line="7051"/>
         <source>Merging folders: %1 &amp;gt;&amp;gt; %2</source>
         <translation>फ़ोल्डरों को मर्ज करना: %1 &amp;gt;&amp;gt; %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6679"/>
+        <location filename="SandMan.cpp" line="7052"/>
         <source>Finishing Snapshot Merge...</source>
         <translation>स्नैपशॉट मर्ज समाप्त हो रहा है...</translation>
     </message>
@@ -6461,43 +7403,43 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
 <context>
     <name>CSandMan</name>
     <message>
-        <location filename="SandMan.cpp" line="616"/>
-        <location filename="SandMan.cpp" line="3558"/>
+        <location filename="SandMan.cpp" line="706"/>
+        <location filename="SandMan.cpp" line="3684"/>
         <source>Sandboxie-Plus v%1</source>
         <translation>सैंडबॉक्सी-प्लस v%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6494"/>
+        <location filename="SandMan.cpp" line="6860"/>
         <source>Reset Columns</source>
         <translation>कॉलम रीसेट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6495"/>
+        <location filename="SandMan.cpp" line="6861"/>
         <source>Copy Cell</source>
         <translation>कॉपी सेल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6496"/>
+        <location filename="SandMan.cpp" line="6862"/>
         <source>Copy Row</source>
         <translation>पंक्ति कॉपी करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6497"/>
+        <location filename="SandMan.cpp" line="6863"/>
         <source>Copy Panel</source>
         <translation>पैनल कॉपी करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1872"/>
+        <location filename="SandMan.cpp" line="2004"/>
         <source>Time|Message</source>
         <translation>समय|संदेश</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1889"/>
+        <location filename="SandMan.cpp" line="2025"/>
         <source>Sbie Messages</source>
         <translation>एसबीआई संदेश</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1914"/>
+        <location filename="SandMan.cpp" line="2040"/>
         <source>Trace Log</source>
         <translation>ट्रेस लॉग</translation>
     </message>
@@ -6507,319 +7449,319 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <translation>छिपा हुया दिखाओ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1145"/>
-        <location filename="SandMan.cpp" line="1147"/>
-        <location filename="SandMan.cpp" line="1215"/>
-        <location filename="SandMan.cpp" line="1217"/>
+        <location filename="SandMan.cpp" line="1250"/>
+        <location filename="SandMan.cpp" line="1252"/>
+        <location filename="SandMan.cpp" line="1320"/>
+        <location filename="SandMan.cpp" line="1322"/>
         <source>Pause Forcing Programs</source>
         <translation>जबरदस्ती प्रोग्राम रोकें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1014"/>
-        <location filename="SandMan.cpp" line="1303"/>
+        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1408"/>
         <source>&amp;Sandbox</source>
         <translation>&amp;सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1018"/>
-        <location filename="SandMan.cpp" line="1618"/>
-        <location filename="SandMan.cpp" line="1619"/>
+        <location filename="SandMan.cpp" line="1123"/>
+        <location filename="SandMan.cpp" line="1723"/>
+        <location filename="SandMan.cpp" line="1724"/>
         <source>Create New Box</source>
         <translation>नया बॉक्स बनाएं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1019"/>
+        <location filename="SandMan.cpp" line="1124"/>
         <source>Create Box Group</source>
         <translation>बॉक्स ग्रुप बनाएं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1031"/>
-        <location filename="SandMan.cpp" line="1210"/>
+        <location filename="SandMan.cpp" line="1136"/>
+        <location filename="SandMan.cpp" line="1315"/>
         <source>Terminate All Processes</source>
         <translation>सभी प्रक्रियाएँ समाप्त करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1156"/>
+        <location filename="SandMan.cpp" line="1261"/>
         <source>Disable File Recovery</source>
         <translation>फ़ाइल पुनर्प्राप्ति अक्षम करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="921"/>
+        <location filename="SandMan.cpp" line="1023"/>
         <source>&amp;Maintenance</source>
         <translation>&amp;रखरखाव</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="922"/>
+        <location filename="SandMan.cpp" line="1024"/>
         <source>Connect</source>
         <translation>जोड़ना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="923"/>
+        <location filename="SandMan.cpp" line="1025"/>
         <source>Disconnect</source>
         <translation>डिस्कनेक्ट</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="925"/>
+        <location filename="SandMan.cpp" line="1027"/>
         <source>Stop All</source>
         <translation>सभी को रोकें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="926"/>
+        <location filename="SandMan.cpp" line="1028"/>
         <source>&amp;Advanced</source>
         <translation>&amp;उन्नत</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="927"/>
+        <location filename="SandMan.cpp" line="1029"/>
         <source>Install Driver</source>
         <translation>ड्राइवर स्थापित करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="928"/>
+        <location filename="SandMan.cpp" line="1030"/>
         <source>Start Driver</source>
         <translation>ड्राइवर प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="929"/>
+        <location filename="SandMan.cpp" line="1031"/>
         <source>Stop Driver</source>
         <translation>ड्राइवर बंद करो</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="930"/>
+        <location filename="SandMan.cpp" line="1032"/>
         <source>Uninstall Driver</source>
         <translation>ड्राइवर को अनइंस्टॉल करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="932"/>
+        <location filename="SandMan.cpp" line="1034"/>
         <source>Install Service</source>
         <translation>सेवा स्थापित करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="933"/>
+        <location filename="SandMan.cpp" line="1035"/>
         <source>Start Service</source>
         <translation>सेवा प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="934"/>
+        <location filename="SandMan.cpp" line="1036"/>
         <source>Stop Service</source>
         <translation>सेवा रोकें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="935"/>
+        <location filename="SandMan.cpp" line="1037"/>
         <source>Uninstall Service</source>
         <translation>सेवा अनइंस्टॉल करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="966"/>
+        <location filename="SandMan.cpp" line="1068"/>
         <source>Setup Wizard</source>
         <translation>स्थापना विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="969"/>
+        <location filename="SandMan.cpp" line="1071"/>
         <source>Uninstall All</source>
         <translation>सभी को अनइंस्टॉल करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1074"/>
-        <location filename="SandMan.cpp" line="1271"/>
+        <location filename="SandMan.cpp" line="1179"/>
+        <location filename="SandMan.cpp" line="1376"/>
         <source>Exit</source>
         <translation>बाहर निकलना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1077"/>
-        <location filename="SandMan.cpp" line="1273"/>
+        <location filename="SandMan.cpp" line="1182"/>
+        <location filename="SandMan.cpp" line="1378"/>
         <source>&amp;View</source>
         <translation>&amp;देखें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="975"/>
+        <location filename="SandMan.cpp" line="1077"/>
         <source>Simple View</source>
         <translation>सरल दृश्य</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="976"/>
+        <location filename="SandMan.cpp" line="1078"/>
         <source>Advanced View</source>
         <translation>उन्नत दृश्य</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="981"/>
+        <location filename="SandMan.cpp" line="1083"/>
         <source>Always on Top</source>
         <translation>हमेशा ऊपर</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1084"/>
+        <location filename="SandMan.cpp" line="1189"/>
         <source>Show Hidden Boxes</source>
         <translation>छिपे हुए बक्से दिखाएँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1086"/>
+        <location filename="SandMan.cpp" line="1191"/>
         <source>Show All Sessions</source>
         <translation>सभी सत्र दिखाएँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1103"/>
+        <location filename="SandMan.cpp" line="1208"/>
         <source>Refresh View</source>
         <translation>दृश्य ताज़ा करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1109"/>
+        <location filename="SandMan.cpp" line="1214"/>
         <source>Clean Up</source>
         <translation>साफ - सफाई</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1110"/>
+        <location filename="SandMan.cpp" line="1215"/>
         <source>Cleanup Processes</source>
         <translation>सफ़ाई प्रक्रियाएँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1112"/>
+        <location filename="SandMan.cpp" line="1217"/>
         <source>Cleanup Message Log</source>
         <translation>सफ़ाई संदेश लॉग</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1113"/>
+        <location filename="SandMan.cpp" line="1218"/>
         <source>Cleanup Trace Log</source>
         <translation>क्लीनअप ट्रेस लॉग</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1114"/>
+        <location filename="SandMan.cpp" line="1219"/>
         <source>Cleanup Recovery Log</source>
         <translation>क्लीनअप रिकवरी लॉग</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1116"/>
+        <location filename="SandMan.cpp" line="1221"/>
         <source>Keep terminated</source>
         <translation>समाप्त रखें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1141"/>
+        <location filename="SandMan.cpp" line="1246"/>
         <source>&amp;Options</source>
         <translation>&amp;विकल्प</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1142"/>
-        <location filename="SandMan.cpp" line="1334"/>
+        <location filename="SandMan.cpp" line="1247"/>
+        <location filename="SandMan.cpp" line="1439"/>
         <source>Global Settings</source>
         <translation>वैश्विक सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1190"/>
-        <location filename="SandMan.cpp" line="1344"/>
+        <location filename="SandMan.cpp" line="1295"/>
+        <location filename="SandMan.cpp" line="1449"/>
         <source>Reset all hidden messages</source>
         <translation>सभी छिपे हुए संदेशों को रीसेट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1191"/>
-        <location filename="SandMan.cpp" line="1345"/>
+        <location filename="SandMan.cpp" line="1296"/>
+        <location filename="SandMan.cpp" line="1450"/>
         <source>Reset all GUI options</source>
         <translation>सभी GUI विकल्प रीसेट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1239"/>
         <source>Trace Logging</source>
         <translation>लॉगिंग का पता लगाएं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="987"/>
+        <location filename="SandMan.cpp" line="1089"/>
         <source>&amp;Help</source>
         <translation>&amp;सहायता</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1001"/>
+        <location filename="SandMan.cpp" line="1106"/>
         <source>Visit Support Forum</source>
         <translation>सहायता फ़ोरम पर जाएँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1000"/>
+        <location filename="SandMan.cpp" line="1105"/>
         <source>Online Documentation</source>
         <translation>ऑनलाइन दस्तावेज़ीकरण</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1003"/>
+        <location filename="SandMan.cpp" line="1108"/>
         <source>Check for Updates</source>
         <translation>अद्यतन के लिए जाँच</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1005"/>
+        <location filename="SandMan.cpp" line="1110"/>
         <source>About the Qt Framework</source>
         <translation>Qt फ्रेमवर्क के बारे में</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1006"/>
-        <location filename="SandMan.cpp" line="6614"/>
+        <location filename="SandMan.cpp" line="1111"/>
+        <location filename="SandMan.cpp" line="6987"/>
         <source>About Sandboxie-Plus</source>
         <translation>सैंडबॉक्सी-प्लस के बारे में</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1311"/>
+        <location filename="SandMan.cpp" line="1416"/>
         <source>Create New Sandbox</source>
         <translation>नया सैंडबॉक्स बनाएं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1312"/>
+        <location filename="SandMan.cpp" line="1417"/>
         <source>Create New Group</source>
         <translation>नया समूह बनाएं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1423"/>
-        <location filename="SandMan.cpp" line="1606"/>
-        <location filename="SandMan.cpp" line="1607"/>
+        <location filename="SandMan.cpp" line="1528"/>
+        <location filename="SandMan.cpp" line="1711"/>
+        <location filename="SandMan.cpp" line="1712"/>
         <source>Cleanup</source>
         <translation>साफ - सफाई</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1690"/>
+        <location filename="SandMan.cpp" line="1795"/>
         <source>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus release %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/installer&quot; style=&quot;color: red;&quot;&gt;एक नया सैंडबॉक्सी-प्लस रिलीज़ है %1 तैयार&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1694"/>
+        <location filename="SandMan.cpp" line="1799"/>
         <source>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update %1 ready&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/apply&quot; style=&quot;color: red;&quot;&gt;एक नया सैंडबॉक्सी-प्लस अपडेट %1 तैयार है&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1698"/>
+        <location filename="SandMan.cpp" line="1803"/>
         <source>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;There is a new Sandboxie-Plus update v%1 available&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://update/check&quot; style=&quot;color: red;&quot;&gt;एक नया सैंडबॉक्सी-प्लस अपडेट v%1 उपलब्ध है&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1709"/>
+        <location filename="SandMan.cpp" line="1814"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Support Sandboxie-Plus on Patreon&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon&lt;/a&gt; पर सैंडबॉक्सी-प्लस का समर्थन करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1710"/>
+        <location filename="SandMan.cpp" line="1815"/>
         <source>Click to open web browser</source>
         <translation>वेब ब्राउज़र खोलने के लिए क्लिक करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1924"/>
+        <location filename="SandMan.cpp" line="2050"/>
         <source>Time|Box Name|File Path</source>
         <translation>समय|बॉक्स नाम|फ़ाइल पथ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1138"/>
-        <location filename="SandMan.cpp" line="1284"/>
-        <location filename="SandMan.cpp" line="1940"/>
+        <location filename="SandMan.cpp" line="1243"/>
+        <location filename="SandMan.cpp" line="1389"/>
+        <location filename="SandMan.cpp" line="2068"/>
         <source>Recovery Log</source>
         <translation>पुनर्प्राप्ति लॉग</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1691"/>
+        <location filename="SandMan.cpp" line="1796"/>
         <source>Click to run installer</source>
         <translation>इंस्टॉलर चलाने के लिए क्लिक करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1695"/>
+        <location filename="SandMan.cpp" line="1800"/>
         <source>Click to apply update</source>
         <translation>अद्यतन लागू करने के लिए क्लिक करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2031"/>
+        <location filename="SandMan.cpp" line="2157"/>
         <source>Do you want to close Sandboxie Manager?</source>
         <translation>क्या आप सैंडबॉक्सी मैनेजर को बंद करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2047"/>
+        <location filename="SandMan.cpp" line="2173"/>
         <source>Sandboxie-Plus was running in portable mode, now it has to clean up the created services. This will prompt for administrative privileges.
 
 Do you want to do the clean up?</source>
@@ -6828,34 +7770,34 @@ Do you want to do the clean up?</source>
 क्या आप सफ़ाई करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2048"/>
-        <location filename="SandMan.cpp" line="2911"/>
-        <location filename="SandMan.cpp" line="3602"/>
-        <location filename="SandMan.cpp" line="5363"/>
-        <location filename="SandMan.cpp" line="5857"/>
-        <location filename="SandMan.cpp" line="5873"/>
+        <location filename="SandMan.cpp" line="2174"/>
+        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3728"/>
+        <location filename="SandMan.cpp" line="5441"/>
+        <location filename="SandMan.cpp" line="5935"/>
+        <location filename="SandMan.cpp" line="5951"/>
         <source>Don&apos;t show this message again.</source>
         <translation>यह संदेश दोबारा न दिखाएं.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2288"/>
+        <location filename="SandMan.cpp" line="2414"/>
         <source>This box provides &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enhanced security isolation&lt;/a&gt;, it is suitable to test untrusted software.</source>
         <oldsource>This box provides enhanced security isolation, it is suitable to test untrusted software.</oldsource>
         <translation>यह बॉक्स &lt;a href=&quot;sbie://docs/security-mode&quot;&gt;enउन्नत सुरक्षा अलगाव प्रदान करता है&lt;/a&gt;, यह अविश्वसनीय सॉफ़्टवेयर का परीक्षण करने के लिए उपयुक्त है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2292"/>
+        <location filename="SandMan.cpp" line="2418"/>
         <source>This box provides standard isolation, it is suitable to run your software to enhance security.</source>
         <translation>यह बॉक्स मानक अलगाव प्रदान करता है, सुरक्षा बढ़ाने के लिए यह आपके सॉफ़्टवेयर को चलाने के लिए उपयुक्त है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2296"/>
+        <location filename="SandMan.cpp" line="2422"/>
         <source>This box does not enforce isolation, it is intended to be used as an &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;application compartment&lt;/a&gt; for software virtualization only.</source>
         <oldsource>This box does not enforce isolation, it is intended to be used as an application compartment for software virtualization only.</oldsource>
         <translation>यह बॉक्स अलगाव को लागू नहीं करता है, इसका उद्देश्य केवल सॉफ्टवेयर वर्चुअलाइजेशन के लिए &lt;a href=&quot;sbie://docs/compartment-mode&quot;&gt;एप्लिकेशन कम्पार्टमेंट&lt;/a&gt; के रूप में उपयोग करना है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2304"/>
+        <location filename="SandMan.cpp" line="2430"/>
         <source>&lt;br /&gt;&lt;br /&gt;This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to all user data&lt;/a&gt; locations, except explicitly granted in the Resource Access options.</source>
         <oldsource>
 
@@ -6863,7 +7805,7 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
         <translation>&lt;br /&gt;&lt;br /&gt;यह बॉक्स &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;सभी उपयोगकर्ता डेटा&lt;/a&gt; स्थानों तक पहुंच को रोकता है, सिवाय संसाधन पहुंच विकल्पों में स्पष्ट रूप से दिए गए।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2570"/>
+        <location filename="SandMan.cpp" line="2696"/>
         <source>Unknown operation &apos;%1&apos; requested via command line</source>
         <translation>कमांड लाइन के माध्यम से अज्ञात ऑपरेशन &apos;%1&apos; का अनुरोध किया गया</translation>
     </message>
@@ -6945,74 +7887,74 @@ This box &lt;a href=&quot;sbie://docs/privacy-mode&quot;&gt;prevents access to a
     </translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3205"/>
+        <location filename="SandMan.cpp" line="3331"/>
         <source>Executing OnBoxDelete: %1</source>
         <translation>ऑनबॉक्सडिलीट निष्पादित करना: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3248"/>
+        <location filename="SandMan.cpp" line="3374"/>
         <source>Auto Deleting %1 Content</source>
         <translation>%1 सामग्री को स्वतः हटाना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3532"/>
+        <location filename="SandMan.cpp" line="3658"/>
         <source>Auto deleting content of %1</source>
         <translation>%1 की सामग्री को स्वतः हटाना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>%1 Directory: %2</source>
         <translation>%1 निर्देशिका: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Application</source>
         <translation>आवेदन</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3570"/>
+        <location filename="SandMan.cpp" line="3696"/>
         <source>Installation</source>
         <translation>इंस्टालेशन</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3572"/>
+        <location filename="SandMan.cpp" line="3698"/>
         <source>Current Config: %1</source>
         <translation>वर्तमान कॉन्फ़िगरेशन: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3781"/>
+        <location filename="SandMan.cpp" line="3907"/>
         <source>Do you want the setup wizard to be omitted?</source>
         <translation>क्या आप चाहते हैं कि सेटअप विज़ार्ड छोड़ दिया जाए?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
-        <location filename="SandMan.cpp" line="5511"/>
-        <location filename="SandMan.cpp" line="6215"/>
+        <location filename="SandMan.cpp" line="5587"/>
+        <location filename="SandMan.cpp" line="5589"/>
+        <location filename="SandMan.cpp" line="6293"/>
         <source>Sandboxie-Plus - Error</source>
         <translation>सैंडबॉक्सी-प्लस - त्रुटि</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5509"/>
+        <location filename="SandMan.cpp" line="5587"/>
         <source>Failed to stop all Sandboxie components</source>
         <translation>सभी सैंडबॉक्सी घटकों को रोकने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5511"/>
+        <location filename="SandMan.cpp" line="5589"/>
         <source>Failed to start required Sandboxie components</source>
         <translation>आवश्यक सैंडबॉक्सी घटकों को प्रारंभ करने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="564"/>
+        <location filename="SandMan.cpp" line="654"/>
         <source>WARNING: Sandboxie-Plus.ini in %1 cannot be written to, settings will not be saved.</source>
         <translation>चेतावनी: %1 में Sandboxie-Plus.ini को नहीं लिखा जा सकता, सेटिंग्स सहेजी नहीं जाएंगी।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2939"/>
+        <location filename="SandMan.cpp" line="3065"/>
         <source>Cleaned up removed templates...</source>
         <translation>हटाए गए टेम्पलेट साफ़ किए गए...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3599"/>
+        <location filename="SandMan.cpp" line="3725"/>
         <source>Sandboxie-Plus was started in portable mode, do you want to put the Sandbox folder into its parent directory?
 Yes will choose: %1
 No will choose: %2</source>
@@ -7021,19 +7963,18 @@ No will choose: %2</source>
 नहीं चुनेंगे: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3702"/>
+        <location filename="SandMan.cpp" line="3828"/>
         <source>Default sandbox not found; creating: %1</source>
         <translation>डिफ़ॉल्ट सैंडबॉक्स नहीं मिला; निर्माण: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3798"/>
+        <location filename="SandMan.cpp" line="3924"/>
         <source>   -   NOT connected</source>
         <translation>   -   जुड़े नहीं हैं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5021"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>चयनित सुविधा सेट केवल परियोजना समर्थकों के लिए उपलब्ध है। समर्थक प्रमाणपत्र के बिना सक्षम इस सुविधा सेट के साथ एक बॉक्स में शुरू की गई प्रक्रियाएं 5 मिनट के बाद समाप्त हो जाएंगी।</translation>
+        <translation type="vanished">चयनित सुविधा सेट केवल परियोजना समर्थकों के लिए उपलब्ध है। समर्थक प्रमाणपत्र के बिना सक्षम इस सुविधा सेट के साथ एक बॉक्स में शुरू की गई प्रक्रियाएं 5 मिनट के बाद समाप्त हो जाएंगी।</translation>
     </message>
     <message>
         <location filename="SandManRecovery.cpp" line="250"/>
@@ -7096,513 +8037,518 @@ No will choose: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5202"/>
+        <location filename="SandMan.cpp" line="5280"/>
         <source>Only Administrators can change the config.</source>
         <translation>केवल प्रशासक ही कॉन्फिगरेशन बदल सकते हैं।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5212"/>
+        <location filename="SandMan.cpp" line="5290"/>
         <source>Please enter the configuration password.</source>
         <translation>कृपया कॉन्फ़िगरेशन पासवर्ड दर्ज करें.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5220"/>
+        <location filename="SandMan.cpp" line="5298"/>
         <source>Login Failed: %1</source>
         <translation>लॉगिन विफल: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5259"/>
+        <location filename="SandMan.cpp" line="5337"/>
         <source>Do you want to terminate all processes in all sandboxes?</source>
         <translation>क्या आप सभी सैंडबॉक्स में सभी प्रक्रियाओं को समाप्त करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5362"/>
+        <location filename="SandMan.cpp" line="5440"/>
         <source>Sandboxie-Plus was started in portable mode and it needs to create necessary services. This will prompt for administrative privileges.</source>
         <translation>सैंडबॉक्सी-प्लस को पोर्टेबल मोड में शुरू किया गया था और इसे आवश्यक सेवाएँ बनाने की आवश्यकता है। यह प्रशासनिक विशेषाधिकारों के लिए संकेत देगा.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5400"/>
+        <location filename="SandMan.cpp" line="5478"/>
         <source>CAUTION: Another agent (probably SbieCtrl.exe) is already managing this Sandboxie session, please close it first and reconnect to take over.</source>
         <translation>सावधानी: एक अन्य एजेंट (संभवतः SbieCtrl.exe) पहले से ही इस सैंडबॉक्सी सत्र का प्रबंधन कर रहा है, कृपया पहले इसे बंद करें और कार्यभार संभालने के लिए पुनः कनेक्ट करें।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5541"/>
+        <location filename="SandMan.cpp" line="5619"/>
         <source>Executing maintenance operation, please wait...</source>
         <translation>रखरखाव कार्य निष्पादित हो रहा है, कृपया प्रतीक्षा करें...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5754"/>
+        <location filename="SandMan.cpp" line="5832"/>
         <source>Do you also want to reset hidden message boxes (yes), or only all log messages (no)?</source>
         <translation>क्या आप भी छिपे हुए संदेश बॉक्स रीसेट करना चाहते हैं (हाँ), या केवल सभी लॉग संदेश रीसेट करना चाहते हैं (नहीं)?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5871"/>
+        <location filename="SandMan.cpp" line="5949"/>
         <source>The changes will be applied automatically whenever the file gets saved.</source>
         <translation>जब भी फ़ाइल सहेजी जाएगी तो परिवर्तन स्वचालित रूप से लागू हो जाएंगे।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5872"/>
+        <location filename="SandMan.cpp" line="5950"/>
         <source>The changes will be applied automatically as soon as the editor is closed.</source>
         <translation>संपादक बंद होते ही परिवर्तन स्वचालित रूप से लागू हो जाएंगे।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6138"/>
+        <location filename="SandMan.cpp" line="6216"/>
         <source>Error Status: 0x%1 (%2)</source>
         <translation>त्रुटि स्थिति: 0x%1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6139"/>
+        <location filename="SandMan.cpp" line="6217"/>
         <source>Unknown</source>
         <translation>अज्ञात</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6159"/>
+        <location filename="SandMan.cpp" line="6237"/>
         <source>A sandbox must be emptied before it can be deleted.</source>
         <translation>सैंडबॉक्स को हटाने से पहले उसे खाली करना होगा।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6164"/>
+        <location filename="SandMan.cpp" line="6242"/>
         <source>Failed to copy box data files</source>
         <translation>बॉक्स डेटा फ़ाइलों की प्रतिलिपि बनाने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6169"/>
+        <location filename="SandMan.cpp" line="6247"/>
         <source>Failed to remove old box data files</source>
         <translation>पुरानी बॉक्स डेटा फ़ाइलें निकालने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6187"/>
+        <location filename="SandMan.cpp" line="6265"/>
         <source>Unknown Error Status: 0x%1</source>
         <translation>अज्ञात त्रुटि स्थिति: 0x%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6306"/>
+        <location filename="SandMan.cpp" line="6662"/>
         <source>Do you want to open %1 in a sandboxed or unsandboxed Web browser?</source>
         <translation>क्या आप %1 को सैंडबॉक्स्ड या अनसैंडबॉक्स्ड वेब ब्राउज़र में खोलना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6310"/>
+        <location filename="SandMan.cpp" line="6666"/>
         <source>Sandboxed</source>
         <translation>सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6311"/>
+        <location filename="SandMan.cpp" line="6667"/>
         <source>Unsandboxed</source>
         <translation>सैंडबॉक्स नहीं किए गए</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6498"/>
+        <location filename="SandMan.cpp" line="6864"/>
         <source>Case Sensitive</source>
         <translation>अक्षर संवेदनशील</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6499"/>
+        <location filename="SandMan.cpp" line="6865"/>
         <source>RegExp</source>
         <translation>रेगुलर एक्सप्रेशन</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6500"/>
+        <location filename="SandMan.cpp" line="6866"/>
         <source>Highlight</source>
         <translation>प्रमुखता से दिखाना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6501"/>
+        <location filename="SandMan.cpp" line="6867"/>
         <source>Close</source>
         <translation>बंद करना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6502"/>
+        <location filename="SandMan.cpp" line="6868"/>
         <source>&amp;Find ...</source>
         <translation>&amp;ढूंढें...</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6503"/>
+        <location filename="SandMan.cpp" line="6869"/>
         <source>All columns</source>
         <translation>सभी कॉलम</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6141"/>
+        <location filename="SandMan.cpp" line="6219"/>
         <source>Administrator rights are required for this operation.</source>
         <translation>इस कार्रवाई के लिए व्यवस्थापक अधिकार आवश्यक हैं.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="977"/>
+        <location filename="SandMan.cpp" line="1079"/>
         <source>Vintage View (like SbieCtrl)</source>
         <translation>विंटेज व्यू (SbieCtrl की तरह)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="994"/>
+        <location filename="SandMan.cpp" line="1096"/>
         <source>Contribute to Sandboxie-Plus</source>
         <translation>सैंडबॉक्सी-प्लस में योगदान करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1029"/>
-        <location filename="SandMan.cpp" line="1208"/>
+        <location filename="SandMan.cpp" line="1134"/>
+        <location filename="SandMan.cpp" line="1313"/>
         <source>Run Sandboxed</source>
         <translation>सैंडबॉक्स्ड चलाएँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1159"/>
+        <location filename="SandMan.cpp" line="1264"/>
         <source>Disable Message Popup</source>
         <translation>संदेश पॉपअप अक्षम करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1037"/>
-        <location filename="SandMan.cpp" line="1232"/>
+        <location filename="SandMan.cpp" line="1142"/>
+        <location filename="SandMan.cpp" line="1337"/>
         <source>Is Window Sandboxed?</source>
         <oldsource>Is Window Sandboxed</oldsource>
         <translation>क्या विंडो सैंडबॉक्स्ड है?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="593"/>
+        <location filename="SandMan.cpp" line="683"/>
         <source>Something is about to be installed into box %1. Take a snapshot of the box first, so that the installation can be gone back on (Snapshots Manager)?
 
 Yes turns this on for all boxes; it can be turned off again in the global settings, on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="595"/>
+        <location filename="SandMan.cpp" line="685"/>
         <source>Don&apos;t ask again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="614"/>
-        <location filename="SandMan.cpp" line="3556"/>
+        <location filename="SandMan.cpp" line="704"/>
+        <location filename="SandMan.cpp" line="3682"/>
         <source>Sandboxie-Plus Insider [%1]</source>
         <translation>सैंडबॉक्सी-प्लस इनसाइडर [%1]</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="723"/>
+        <location filename="SandMan.cpp" line="822"/>
         <source>%1: setup: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="736"/>
+        <location filename="SandMan.cpp" line="835"/>
         <source>%1: templates suggested for what is in this box: %2. They can be turned on in the box&apos;s options under App Templates.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="738"/>
+        <location filename="SandMan.cpp" line="837"/>
         <source>%1: templates of this box that are not meant for its version of Wine: %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="749"/>
+        <location filename="SandMan.cpp" line="848"/>
         <source>%1: setup finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="751"/>
+        <location filename="SandMan.cpp" line="850"/>
         <source>%1: setup incomplete, the program was not started; it is tried again with the next start. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="946"/>
+        <location filename="SandMan.cpp" line="1048"/>
         <source>Start the Wineboxie service so that it stays until it is stopped. Without this it is started when it is needed and leaves when no box is running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="995"/>
+        <location filename="SandMan.cpp" line="1097"/>
         <source>Troubleshooting Wizard</source>
         <translation>समस्या निवारण विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="997"/>
+        <location filename="SandMan.cpp" line="1099"/>
         <source>Troubleshoot with an AI Agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="998"/>
+        <location filename="SandMan.cpp" line="1100"/>
         <source>Set up an AI agent to look at a sandbox with you - which clients are supported, and the exact configuration each one needs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1016"/>
-        <location filename="SandMan.cpp" line="1305"/>
+        <location filename="SandMan.cpp" line="1102"/>
+        <source>Offline Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="1121"/>
+        <location filename="SandMan.cpp" line="1410"/>
         <source>&amp;Winebox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1021"/>
-        <location filename="SandMan.cpp" line="1314"/>
+        <location filename="SandMan.cpp" line="1126"/>
+        <location filename="SandMan.cpp" line="1419"/>
         <source>Import Wine Prefixes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1022"/>
-        <location filename="SandMan.cpp" line="1315"/>
+        <location filename="SandMan.cpp" line="1127"/>
+        <location filename="SandMan.cpp" line="1420"/>
         <source>Install a Program...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1063"/>
-        <location filename="SandMan.cpp" line="1261"/>
+        <location filename="SandMan.cpp" line="1168"/>
+        <location filename="SandMan.cpp" line="1366"/>
         <source>Return to Default Desktop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1095"/>
+        <location filename="SandMan.cpp" line="1200"/>
         <source>Show File Panel</source>
         <translation>फ़ाइल पैनल दिखाएँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1170"/>
+        <location filename="SandMan.cpp" line="1275"/>
         <source>AI Agent Connection (MCP)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1172"/>
-        <location filename="SandMan.cpp" line="4196"/>
+        <location filename="SandMan.cpp" line="1277"/>
+        <location filename="SandMan.cpp" line="4337"/>
         <source>Let a local AI agent inspect this Sandboxie installation. Off until you turn it on, and unreachable from inside a sandbox.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1279"/>
         <source>AI Agent Session Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1175"/>
+        <location filename="SandMan.cpp" line="1280"/>
         <source>Everything the agent has asked for and what you answered. Opens on its own when an agent connects.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1178"/>
-        <location filename="SandMan.cpp" line="1352"/>
-        <location filename="SandMan.cpp" line="1634"/>
-        <location filename="SandMan.cpp" line="1635"/>
+        <location filename="SandMan.cpp" line="1283"/>
+        <location filename="SandMan.cpp" line="1457"/>
+        <location filename="SandMan.cpp" line="1739"/>
+        <location filename="SandMan.cpp" line="1740"/>
         <source>Edit Sandboxie.ini</source>
         <translation>Sandboxie.ini संपादित करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1181"/>
+        <location filename="SandMan.cpp" line="1286"/>
         <source>Edit Templates.ini</source>
         <translation>Templates.ini संपादित करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1183"/>
+        <location filename="SandMan.cpp" line="1288"/>
         <source>Edit Sandboxie-Plus.ini</source>
         <translation>Sandboxie-Plus.ini संपादित करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1187"/>
-        <location filename="SandMan.cpp" line="1355"/>
+        <location filename="SandMan.cpp" line="1292"/>
+        <location filename="SandMan.cpp" line="1460"/>
         <source>Reload configuration</source>
         <translation>कॉन्फ़िगरेशन पुनः लोड करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1207"/>
+        <location filename="SandMan.cpp" line="1312"/>
         <source>&amp;File</source>
         <translation>&amp;फ़ाइल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1236"/>
+        <location filename="SandMan.cpp" line="1341"/>
         <source>Resource Access Monitor</source>
         <translation>संसाधन पहुंच मॉनिटर</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1279"/>
+        <location filename="SandMan.cpp" line="1384"/>
         <source>Programs</source>
         <translation>कार्यक्रमों</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1280"/>
+        <location filename="SandMan.cpp" line="1385"/>
         <source>Files and Folders</source>
         <translation>फ़ाइलें और फ़ोल्डर्स</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1322"/>
+        <location filename="SandMan.cpp" line="1427"/>
         <source>Set Container Folder</source>
         <translation>कंटेनर फ़ोल्डर सेट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1325"/>
+        <location filename="SandMan.cpp" line="1430"/>
         <source>Set Layout and Groups</source>
         <translation>लेआउट और समूह सेट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1327"/>
+        <location filename="SandMan.cpp" line="1432"/>
         <source>Reveal Hidden Boxes</source>
         <translation>छिपे हुए बक्सों को प्रकट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1333"/>
+        <location filename="SandMan.cpp" line="1438"/>
         <source>&amp;Configure</source>
         <translation>&amp;कॉन्फ़िगर करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1337"/>
+        <location filename="SandMan.cpp" line="1442"/>
         <source>Program Alerts</source>
         <translation>प्रोग्राम अलर्ट</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1339"/>
+        <location filename="SandMan.cpp" line="1444"/>
         <source>Windows Shell Integration</source>
         <translation>विंडोज़ शैल एकीकरण</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1341"/>
+        <location filename="SandMan.cpp" line="1446"/>
         <source>Software Compatibility</source>
         <translation>सॉफ्टवेयर अनुकूलता</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1350"/>
+        <location filename="SandMan.cpp" line="1455"/>
         <source>Lock Configuration</source>
         <translation>कॉन्फ़िगरेशन लॉक करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1369"/>
+        <location filename="SandMan.cpp" line="1474"/>
         <source>Sandbox %1</source>
         <translation>सैंडबॉक्स %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1412"/>
+        <location filename="SandMan.cpp" line="1517"/>
         <source>New-Box Menu</source>
         <translation>न्यू-बॉक्स मेनू</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1432"/>
+        <location filename="SandMan.cpp" line="1537"/>
         <source>Edit-ini Menu</source>
         <translation>संपादन-इन मेनू</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1450"/>
+        <location filename="SandMan.cpp" line="1555"/>
         <source>AI Agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1481"/>
+        <location filename="SandMan.cpp" line="1586"/>
         <source>Toolbar Items</source>
         <translation>टूलबार आइटम</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1483"/>
+        <location filename="SandMan.cpp" line="1588"/>
         <source>Reset Toolbar</source>
         <translation>टूलबार रीसेट करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1699"/>
+        <location filename="SandMan.cpp" line="1804"/>
         <source>Click to download update</source>
         <translation>अपडेट डाउनलोड करने के लिए क्लिक करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2248"/>
+        <location filename="SandMan.cpp" line="2374"/>
         <source>&lt;b&gt;Open box.&lt;/b&gt; A Wine prefix and nothing more: a Windows installation of its own for its programs, apart from the other boxes but not from your system. Its programs can read and change every file you can (the whole system is their drive Z:), use the network, and see your other programs. For software you trust and that needs no confinement. It is the one type that needs no certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2253"/>
+        <location filename="SandMan.cpp" line="2379"/>
         <source>&lt;b&gt;Application compartment.&lt;/b&gt; It keeps a program&apos;s changes together without confining the program. The box&apos;s programs see your files, but what they change or create in your home folder is written into the box and not into the real files; there it can be looked at, recovered, or deleted with the box. Processes, devices, the network and your session are shared with the system, so this is no protection from a program that means harm. For software you trust but do not want writing into your home folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2260"/>
+        <location filename="SandMan.cpp" line="2386"/>
         <source>&lt;b&gt;Standard isolated box.&lt;/b&gt; For software you want to keep at a distance. Its programs see your files but cannot change them: what they write to your home folder stays in the box. They run apart from your other programs and can neither see nor signal them, reach only the graphics and sound devices, have no access to your session&apos;s services (D-Bus), and are refused what a program has no business asking of the system, such as mounting or loading kernel modules. The network is there unless you block it or give the box firewall rules.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2268"/>
+        <location filename="SandMan.cpp" line="2394"/>
         <source>&lt;b&gt;Security hardened box.&lt;/b&gt; For software you do not trust. All that a standard isolated box does, and stricter: no network unless you allow it, more requests to the system refused, and no access to the X11 display where your session offers Wayland, so that its programs cannot watch your other windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2276"/>
+        <location filename="SandMan.cpp" line="2402"/>
         <source>&lt;b&gt;With data protection&lt;/b&gt; your files are not shown to the box at all: not your home folder, not the folders of other users, and not the drives mounted under /media, /mnt and /run/media. Its programs see the Wine prefix, a home folder of the box&apos;s own, and the folders you give the box on the Resource Access page. For software that should not be able to read your documents.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2279"/>
+        <location filename="SandMan.cpp" line="2405"/>
         <source>A box&apos;s rules are put in place when it starts and hold until it stops. Under X11 a program in any box can see your other windows and what is typed into them. A Windows program under Wine can also act as a Linux program, so no box here is as tight as a driver-based sandbox on Windows.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2554"/>
+        <location filename="SandMan.cpp" line="2680"/>
         <source>MCP: %1 requested via command line, now %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2555"/>
+        <location filename="SandMan.cpp" line="2681"/>
         <source>off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>Desktop test command &apos;%1&apos; %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>ok</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2565"/>
+        <location filename="SandMan.cpp" line="2691"/>
         <source>FAILED</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2617"/>
+        <location filename="SandMan.cpp" line="2743"/>
         <source>Run in box %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2618"/>
+        <location filename="SandMan.cpp" line="2744"/>
         <source>Windows programs (*.exe *.msi *.bat *.cmd *.lnk *.EXE *.MSI);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2835"/>
+        <location filename="SandMan.cpp" line="2961"/>
         <source>No Force Process</source>
         <translation>कोई बल प्रक्रिया नहीं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3333"/>
+        <location filename="SandMan.cpp" line="3459"/>
         <source>Removed Shortcut: %1</source>
         <translation>हटाया गया शॉर्टकट: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3428"/>
+        <location filename="SandMan.cpp" line="3554"/>
         <source>Updated Shortcut to: %1</source>
         <translation>अद्यतन शॉर्टकट: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3430"/>
+        <location filename="SandMan.cpp" line="3556"/>
         <source>Added Shortcut to: %1</source>
         <translation>इसमें शॉर्टकट जोड़ा गया: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3546"/>
+        <location filename="SandMan.cpp" line="3672"/>
         <source>Auto removing sandbox %1</source>
         <translation>सैंडबॉक्स को स्वतः हटाना %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3571"/>
+        <location filename="SandMan.cpp" line="3697"/>
         <source>Sandboxie-Plus Version: %1 (%2)</source>
         <translation>सैंडबॉक्सी-प्लस संस्करण: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3574"/>
-        <location filename="SandMan.cpp" line="3576"/>
+        <location filename="SandMan.cpp" line="3700"/>
+        <location filename="SandMan.cpp" line="3702"/>
         <source>Data Directory: %1</source>
         <translation>डेटा निर्देशिका: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3645"/>
+        <location filename="SandMan.cpp" line="3771"/>
         <source> for Personal use</source>
         <translation> व्यक्तिगत उपयोग के लिए</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3647"/>
+        <location filename="SandMan.cpp" line="3773"/>
         <source>   -   for Non-Commercial use ONLY</source>
         <translation>   - केवल गैर-व्यावसायिक उपयोग के लिए</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3741"/>
+        <location filename="SandMan.cpp" line="3867"/>
         <source>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.
 Please check if there is an update for sandboxie.</source>
         <oldsource>Your Windows build %1 exceeds the current support capabilities of your Sandboxie version, resulting in the disabling of token-based security isolation. Consequently, all applications will operate in application compartment mode without secure isolation.<byte value="xd"/>
@@ -7611,101 +8557,179 @@ Please check if there is an update for sandboxie.</oldsource>
 कृपया जांचें कि क्या सैंडबॉक्सी के लिए कोई अपडेट है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3750"/>
+        <location filename="SandMan.cpp" line="3876"/>
         <source>Don&apos;t show this message again for the current build.</source>
         <translation>मौजूदा बिल्ड के लिए यह संदेश दोबारा न दिखाएं.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3757"/>
+        <location filename="SandMan.cpp" line="3883"/>
         <source>Your Windows build %1 exceeds the current known support capabilities of your Sandboxie version, Sandboxie will attempt to use the last-known offsets which may cause system instability.</source>
         <translation>आपका विंडोज़ बिल्ड %1 आपके सैंडबॉक्सी संस्करण की वर्तमान ज्ञात समर्थन क्षमताओं से अधिक है, सैंडबॉक्सी अंतिम-ज्ञात ऑफसेट का उपयोग करने का प्रयास करेगा जो सिस्टम अस्थिरता का कारण बन सकता है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4558"/>
-        <location filename="SandMan.cpp" line="4562"/>
-        <location filename="SandMan.cpp" line="4568"/>
-        <location filename="SandMan.cpp" line="4570"/>
+        <location filename="SandMan.cpp" line="4702"/>
+        <location filename="SandMan.cpp" line="4712"/>
         <source> (%1)</source>
         <translation> (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4793"/>
+        <location filename="SandMan.cpp" line="4745"/>
+        <location filename="SandMan.cpp" line="4826"/>
+        <location filename="SandMan.cpp" line="6670"/>
+        <source>Troubleshoot...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4746"/>
+        <source>Open Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4751"/>
+        <source>Message Details...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4752"/>
+        <source>Copy Full Message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4768"/>
+        <source>Select a message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4769"/>
+        <source>Select a single message to troubleshoot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4770"/>
+        <location filename="SandMan.cpp" line="4830"/>
+        <source>No troubleshooting procedure is available for this message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4771"/>
+        <source>Troubleshoot the selected message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4802"/>
+        <source>Message Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4805"/>
+        <source>Time: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4807"/>
+        <source>Message: SBIE%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4809"/>
+        <source>Sandbox: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4811"/>
+        <source>Process: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4822"/>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="4824"/>
+        <location filename="SandMan.cpp" line="6482"/>
+        <location filename="SandMan.cpp" line="6491"/>
+        <location filename="SandMan.cpp" line="6614"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="5046"/>
         <source>The program %1 started in box %2 will be terminated in 5 minutes because the box was configured to use features exclusively available to project supporters.</source>
         <translation>प्रोग्राम %1 बॉक्स %2 में शुरू हुआ, 5 मिनट में समाप्त हो जाएगा क्योंकि बॉक्स को प्रोजेक्ट समर्थकों के लिए विशेष रूप से उपलब्ध सुविधाओं का उपयोग करने के लिए कॉन्फ़िगर किया गया था।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4795"/>
+        <location filename="SandMan.cpp" line="5048"/>
         <source>The box %1 is configured to use features exclusively available to project supporters, these presets will be ignored.</source>
         <translation>बॉक्स %1 को विशेष रूप से प्रोजेक्ट समर्थकों के लिए उपलब्ध सुविधाओं का उपयोग करने के लिए कॉन्फ़िगर किया गया है, इन प्रीसेट को नजरअंदाज कर दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4776"/>
-        <location filename="SandMan.cpp" line="4784"/>
-        <location filename="SandMan.cpp" line="4796"/>
-        <location filename="SandMan.cpp" line="5010"/>
+        <location filename="SandMan.cpp" line="5029"/>
+        <location filename="SandMan.cpp" line="5037"/>
+        <location filename="SandMan.cpp" line="5049"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;एक प्रोजेक्ट समर्थक बनें&lt;/a&gt;, और एक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र प्राप्त करें&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="619"/>
+        <location filename="SandMan.cpp" line="709"/>
         <source> (Administrator)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="953"/>
+        <location filename="SandMan.cpp" line="1055"/>
         <source>Virtual Disks</source>
         <translation>आभासी डिस्क</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1024"/>
+        <location filename="SandMan.cpp" line="1129"/>
         <source>Import Boxes</source>
         <translation>बक्से आयात करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1026"/>
+        <location filename="SandMan.cpp" line="1131"/>
         <source>Export Boxes</source>
         <translation>निर्यात बक्से</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1030"/>
-        <location filename="SandMan.cpp" line="1209"/>
+        <location filename="SandMan.cpp" line="1135"/>
+        <location filename="SandMan.cpp" line="1314"/>
         <source>Suspend All Processes</source>
         <translation>सभी प्रक्रियाओं को निलंबित करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1032"/>
-        <location filename="SandMan.cpp" line="1211"/>
+        <location filename="SandMan.cpp" line="1137"/>
+        <location filename="SandMan.cpp" line="1316"/>
         <source>Lock All Encrypted Boxes</source>
         <translation>सभी एन्क्रिप्टेड बॉक्स लॉक करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1069"/>
-        <location filename="SandMan.cpp" line="1266"/>
+        <location filename="SandMan.cpp" line="1174"/>
+        <location filename="SandMan.cpp" line="1371"/>
         <source>Restart As Admin</source>
         <translation>व्यवस्थापक के रूप में पुनः आरंभ करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1119"/>
+        <location filename="SandMan.cpp" line="1224"/>
         <source>Auto Expand Tree</source>
         <translation>ऑटो एक्सपैंड ट्री</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1317"/>
+        <location filename="SandMan.cpp" line="1422"/>
         <source>Import Sandboxes</source>
         <translation>सैंडबॉक्स आयात करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1319"/>
+        <location filename="SandMan.cpp" line="1424"/>
         <source>Export Sandboxes</source>
         <translation>सैंडबॉक्स निर्यात करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="1791"/>
+        <location filename="SandMan.cpp" line="1896"/>
         <source>Boxes: %1 (%2 active)  |  Processes: %3  |  Memory: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2299"/>
+        <location filename="SandMan.cpp" line="2425"/>
         <source>This box will be &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; and &lt;a href=&quot;sbie://docs/black-box&quot;&gt;access to sandboxed processes will be guarded&lt;/a&gt;.</source>
         <translation>यह बॉक्स &lt;a href=&quot;sbie://docs/boxencryption&quot;&gt;encrypted&lt;/a&gt; और &lt;a href=&quot;sbie://docs/black-box&quot;&gt; होगा, सैंडबॉक्स वाली प्रक्रियाओं तक पहुंच की सुरक्षा की जाएगी&lt;/a&gt;।</translation>
     </message>
@@ -7729,7 +8753,7 @@ Please check if there is an update for sandboxie.</oldsource>
         <translation type="vanished">वह बॉक्स नाम टाइप करें जिसे आप सेट करने जा रहे हैं:</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="52"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="89"/>
         <location filename="Windows/ShellBoxSelector.cpp" line="105"/>
@@ -7738,7 +8762,7 @@ Please check if there is an update for sandboxie.</oldsource>
         <translation>सैंडबॉक्सी-प्लस चेतावनी</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2454"/>
+        <location filename="SandMan.cpp" line="2580"/>
         <source>The value is not an existing directory or executable.</source>
         <translation>मान कोई मौजूदा निर्देशिका या निष्पादन योग्य नहीं है.</translation>
     </message>
@@ -7753,68 +8777,68 @@ Please check if there is an update for sandboxie.</oldsource>
         <translation>उपयोगकर्ता ने यह कार्रवाई रद्द कर दी.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="2909"/>
+        <location filename="SandMan.cpp" line="3035"/>
         <source>Some compatibility templates are missing:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;Probably deleted, do you want to remove them from all boxes?</source>
         <translation>कुछ अनुकूलता टेम्प्लेट गायब हैं:&lt;br /&gt;&lt;br /&gt;%1&lt;br /&gt;संभवतः हटा दिए गए हैं, क्या आप उन्हें सभी बक्सों से हटाना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3024"/>
+        <location filename="SandMan.cpp" line="3150"/>
         <source>The box %1 is for %2, not for Wine&apos;s default prefix %3, and could not be renamed: %4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3028"/>
+        <location filename="SandMan.cpp" line="3154"/>
         <source>The box %1 was for %2; it is %3 now, as %1 is Wine&apos;s default prefix %4.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3037"/>
+        <location filename="SandMan.cpp" line="3163"/>
         <source>The box %1 is Wine&apos;s default prefix %2 as well, as the box %3 is.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3043"/>
+        <location filename="SandMan.cpp" line="3169"/>
         <source>The box %1, Wine&apos;s default prefix %2, was added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3050"/>
+        <location filename="SandMan.cpp" line="3176"/>
         <source>The box %1 runs with the system&apos;s Wine again: it is Wine&apos;s default prefix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3054"/>
+        <location filename="SandMan.cpp" line="3180"/>
         <source>The box %1 is an open box again: it is Wine&apos;s default prefix.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3058"/>
+        <location filename="SandMan.cpp" line="3184"/>
         <source>The box %1 is no portable box: it is Wine&apos;s default prefix, Wineboxie&apos;s settings are not kept in it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3073"/>
+        <location filename="SandMan.cpp" line="3199"/>
         <source>USB sandbox not found; creating: %1</source>
         <translation>यूएसबी सैंडबॉक्स नहीं मिला; निर्माण: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3486"/>
-        <location filename="SandMan.cpp" line="3494"/>
+        <location filename="SandMan.cpp" line="3612"/>
+        <location filename="SandMan.cpp" line="3620"/>
         <source>Executing OnBoxTerminate: %1</source>
         <translation>ऑनबॉक्सटर्मिनेट निष्पादित करना: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3536"/>
+        <location filename="SandMan.cpp" line="3662"/>
         <source>The content of %1 could not be deleted: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3683"/>
+        <location filename="SandMan.cpp" line="3809"/>
         <source>Removed %1 leftover sandbox configuration copies from an interrupted troubleshooting session</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="3788"/>
+        <location filename="SandMan.cpp" line="3914"/>
         <source>Sandman did not finish enumerating installed windows updates last time, it probably hangs.
 Do you want to disable Windows Updates scanning from the software compatibility detection?</source>
         <oldsource>Sandman die not finish enumerating installed windows updates last time, it probably hang.
@@ -7823,99 +8847,99 @@ Do you want to disable Windows Updates scanning from the the software compatibil
 क्या आप सॉफ़्टवेयर संगतता पहचान से Windows अद्यतन स्कैनिंग को अक्षम करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4015"/>
+        <location filename="SandMan.cpp" line="4141"/>
         <source>Failed to configure hotkey %1, error: %2</source>
         <translation>हॉटकी %1 को कॉन्फ़िगर करने में विफल, त्रुटि: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4102"/>
+        <location filename="SandMan.cpp" line="4243"/>
         <source>The AI agent connection is turned off in the settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4114"/>
+        <location filename="SandMan.cpp" line="4255"/>
         <source>The AI agent connection is disabled by AllowAiAgent=n in Sandboxie.ini</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4135"/>
+        <location filename="SandMan.cpp" line="4276"/>
         <source>An AI agent can now connect to Sandboxie on %1%2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4146"/>
+        <location filename="SandMan.cpp" line="4287"/>
         <source>The AI agent connection is closed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4190"/>
-        <location filename="SandMan.cpp" line="4224"/>
+        <location filename="SandMan.cpp" line="4331"/>
+        <location filename="SandMan.cpp" line="4365"/>
         <source>Turned off for this machine by AllowAiAgent=n in Sandboxie.ini.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4192"/>
+        <location filename="SandMan.cpp" line="4333"/>
         <source>Turned off in Settings, under General Config, AI Agent.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4194"/>
+        <location filename="SandMan.cpp" line="4335"/>
         <source>An AI agent can connect. Click to close the connection.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4233"/>
-        <location filename="SandMan.cpp" line="4332"/>
+        <location filename="SandMan.cpp" line="4374"/>
+        <location filename="SandMan.cpp" line="4473"/>
         <source>The AI agent connection could not be opened. The message log has the reason.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4256"/>
+        <location filename="SandMan.cpp" line="4397"/>
         <source>An unidentified program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4263"/>
+        <location filename="SandMan.cpp" line="4404"/>
         <source>connected, waiting to be authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4264"/>
+        <location filename="SandMan.cpp" line="4405"/>
         <source>%1 connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4285"/>
+        <location filename="SandMan.cpp" line="4426"/>
         <source>MCP: ignored a connection request from %1 (asked too recently)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4286"/>
+        <location filename="SandMan.cpp" line="4427"/>
         <source>an unidentified application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4290"/>
+        <location filename="SandMan.cpp" line="4431"/>
         <source>An application</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4293"/>
+        <location filename="SandMan.cpp" line="4434"/>
         <source>asking to connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4294"/>
+        <location filename="SandMan.cpp" line="4435"/>
         <source>%1 is asking to connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4298"/>
+        <location filename="SandMan.cpp" line="4439"/>
         <source>%1 is asking to connect an AI agent to Sandboxie-Plus.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4299"/>
+        <location filename="SandMan.cpp" line="4440"/>
         <source>Allowing this lets the agent read Sandboxie&apos;s own documentation straight away.
 
 To look at YOUR sandboxes - what exists, what is running, what was blocked - it then has to ask you for a code, which this window will show you. To change anything, start anything or stop anything, it has to ask you again, every time.
@@ -7926,234 +8950,224 @@ If you did not just ask an AI assistant to look at Sandboxie, refuse this.</sour
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4305"/>
+        <location filename="SandMan.cpp" line="4446"/>
         <source>Allow the Connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4315"/>
+        <location filename="SandMan.cpp" line="4456"/>
         <source>the connection was refused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4316"/>
+        <location filename="SandMan.cpp" line="4457"/>
         <source>not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4319"/>
+        <location filename="SandMan.cpp" line="4460"/>
         <source>MCP: declined a connection request from %1 (%2 in a row - further requests ignored for a minute)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4323"/>
+        <location filename="SandMan.cpp" line="4464"/>
         <source>MCP: declined a connection request from %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4329"/>
+        <location filename="SandMan.cpp" line="4470"/>
         <source>the connection was allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4358"/>
+        <location filename="SandMan.cpp" line="4499"/>
         <source>An AI agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4360"/>
+        <location filename="SandMan.cpp" line="4501"/>
         <source>waiting for the code below to be read to it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4361"/>
+        <location filename="SandMan.cpp" line="4502"/>
         <source>%1 asked to be authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4366"/>
+        <location filename="SandMan.cpp" line="4507"/>
         <source>MCP: %1 is asking to connect; a pairing code is displayed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4371"/>
-        <location filename="SandMan.cpp" line="4392"/>
-        <location filename="SandMan.cpp" line="4400"/>
+        <location filename="SandMan.cpp" line="4512"/>
+        <location filename="SandMan.cpp" line="4533"/>
+        <location filename="SandMan.cpp" line="4541"/>
         <source>an AI agent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4378"/>
+        <location filename="SandMan.cpp" line="4519"/>
         <source>this program will be authorised without asking from now on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4379"/>
+        <location filename="SandMan.cpp" line="4520"/>
         <source>MCP: %1 will be authorised without asking from now on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4385"/>
+        <location filename="SandMan.cpp" line="4526"/>
         <source>authorised - it can read freely, and must ask for anything else</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4386"/>
+        <location filename="SandMan.cpp" line="4527"/>
         <source>%1 is now authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4387"/>
+        <location filename="SandMan.cpp" line="4528"/>
         <source>MCP: %1 is now authorised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4394"/>
+        <location filename="SandMan.cpp" line="4535"/>
         <source>%1 failed to authorise (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4395"/>
+        <location filename="SandMan.cpp" line="4536"/>
         <source>MCP: %1 failed to authorise (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4402"/>
+        <location filename="SandMan.cpp" line="4543"/>
         <source>suspended after an hour idle - it must be authorised again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4403"/>
+        <location filename="SandMan.cpp" line="4544"/>
         <source>the session for %1 was suspended after an hour idle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4404"/>
+        <location filename="SandMan.cpp" line="4545"/>
         <source>MCP: the session for %1 was suspended after an hour idle; it can be resumed by authorising again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4412"/>
+        <location filename="SandMan.cpp" line="4553"/>
         <source>MCP: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4775"/>
+        <location filename="SandMan.cpp" line="5028"/>
         <source>The box %1 is configured to use features exclusively available to project supporters.</source>
         <translation>बॉक्स %1 को विशेष रूप से प्रोजेक्ट समर्थकों के लिए उपलब्ध सुविधाओं का उपयोग करने के लिए कॉन्फ़िगर किया गया है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4780"/>
+        <location filename="SandMan.cpp" line="5033"/>
         <source>The box %1 is configured to use features which require an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation>बॉक्स %1 को उन सुविधाओं का उपयोग करने के लिए कॉन्फ़िगर किया गया है जिनके लिए &lt;b&gt;advanced&lt;/b&gt; समर्थक प्रमाणपत्र की आवश्यकता होती है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="4782"/>
-        <location filename="SandMan.cpp" line="5008"/>
+        <location filename="SandMan.cpp" line="5035"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;उन्नत सुविधाओं को अनलॉक करने के लिए अपना प्रमाणपत्र&lt;/a&gt; अपग्रेड करें।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5004"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
-        <translation>चयनित सुविधा के लिए &lt;b&gt;advanced&lt;/b&gt; समर्थक प्रमाणपत्र की आवश्यकता है।</translation>
+        <translation type="vanished">चयनित सुविधा के लिए &lt;b&gt;advanced&lt;/b&gt; समर्थक प्रमाणपत्र की आवश्यकता है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5006"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
-        <translation>&lt;br /&gt;इस सुविधा को अनलॉक करने के लिए आपको ग्रेट पैट्रियन स्तर या उच्चतर पर होना चाहिए।</translation>
+        <translation type="vanished">&lt;br /&gt;इस सुविधा को अनलॉक करने के लिए आपको ग्रेट पैट्रियन स्तर या उच्चतर पर होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5018"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation>चयनित सुविधा सेट केवल प्रोजेक्ट समर्थकों के लिए उपलब्ध है।</translation>
+        <translation type="vanished">चयनित सुविधा सेट केवल प्रोजेक्ट समर्थकों के लिए उपलब्ध है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5064"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
-        <translation>आप जिस प्रमाणपत्र का उपयोग करने का प्रयास कर रहे हैं उसे अवरुद्ध कर दिया गया है, जिसका अर्थ है कि इसे किसी कारण से अमान्य कर दिया गया है। इसका उपयोग करने का कोई भी प्रयास इसके उपयोग की शर्तों का उल्लंघन है!</translation>
+        <translation type="vanished">आप जिस प्रमाणपत्र का उपयोग करने का प्रयास कर रहे हैं उसे अवरुद्ध कर दिया गया है, जिसका अर्थ है कि इसे किसी कारण से अमान्य कर दिया गया है। इसका उपयोग करने का कोई भी प्रयास इसके उपयोग की शर्तों का उल्लंघन है!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5076"/>
         <source>The Certificate Signature is invalid!</source>
-        <translation>प्रमाणपत्र हस्ताक्षर अमान्य है!</translation>
+        <translation type="vanished">प्रमाणपत्र हस्ताक्षर अमान्य है!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5077"/>
         <source>The Certificate is not suitable for this product.</source>
-        <translation>प्रमाणपत्र इस उत्पाद के लिए उपयुक्त नहीं है.</translation>
+        <translation type="vanished">प्रमाणपत्र इस उत्पाद के लिए उपयुक्त नहीं है.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5078"/>
         <source>The Certificate is node locked.</source>
-        <translation>प्रमाणपत्र नोड लॉक है.</translation>
+        <translation type="vanished">प्रमाणपत्र नोड लॉक है.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5082"/>
         <source>The support certificate is not valid.
 Error: %1</source>
-        <translation>समर्थन प्रमाणपत्र मान्य नहीं है.
+        <translation type="vanished">समर्थन प्रमाणपत्र मान्य नहीं है.
 त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5146"/>
         <source>The evaluation period has expired!!!</source>
         <oldsource>The evaluation periode has expired!!!</oldsource>
-        <translation>मूल्यांकन अवधि समाप्त हो गई है!!!</translation>
+        <translation type="vanished">मूल्यांकन अवधि समाप्त हो गई है!!!</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5260"/>
-        <location filename="SandMan.cpp" line="5291"/>
+        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5369"/>
         <source>Don&apos;t ask in future</source>
         <translation>भविष्य में मत पूछना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5290"/>
+        <location filename="SandMan.cpp" line="5368"/>
         <source>Do you want to terminate all processes in encrypted sandboxes, and unmount them?</source>
         <translation>क्या आप एन्क्रिप्टेड सैंडबॉक्स में सभी प्रक्रियाओं को समाप्त करना चाहते हैं, और उन्हें अनमाउंट करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5317"/>
+        <location filename="SandMan.cpp" line="5395"/>
         <source>Please enter the duration, in seconds, for disabling Forced Programs rules.</source>
         <translation>कृपया जबरन प्रोग्राम नियमों को अक्षम करने की अवधि, सेकंड में दर्ज करें।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5338"/>
+        <location filename="SandMan.cpp" line="5416"/>
         <source>No Recovery</source>
         <translation>कोई पुनर्प्राप्ति नहीं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5344"/>
+        <location filename="SandMan.cpp" line="5422"/>
         <source>No Messages</source>
         <translation>कोई संदेश नहीं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5404"/>
+        <location filename="SandMan.cpp" line="5482"/>
         <source>&lt;b&gt;ERROR:&lt;/b&gt; The Sandboxie-Plus Manager (SandMan.exe) does not have a valid signature (SandMan.exe.sig). Please download a trusted release from the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;official Download page&lt;/a&gt;.</source>
         <translation>&lt;b&gt;ERROR:&lt;/b&gt; सैंडबॉक्सी-प्लस मैनेजर (SandMan.exe) के पास वैध हस्ताक्षर (SandMan.exe.sig) नहीं है। कृपया &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get&quot;&gt;आधिकारिक डाउनलोड पेज&lt;/a&gt; से एक विश्वसनीय रिलीज़ डाउनलोड करें।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5513"/>
+        <location filename="SandMan.cpp" line="5591"/>
         <source>Maintenance operation failed (%1)</source>
         <translation>रखरखाव कार्रवाई विफल (%1)</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5520"/>
+        <location filename="SandMan.cpp" line="5598"/>
         <source>Maintenance operation completed</source>
         <translation>रखरखाव कार्य पूरा हो गया</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5685"/>
+        <location filename="SandMan.cpp" line="5763"/>
         <source>In the Plus UI, this functionality has been integrated into the main sandbox list view.</source>
         <translation>प्लस यूआई में, इस कार्यक्षमता को मुख्य सैंडबॉक्स सूची दृश्य में एकीकृत किया गया है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5686"/>
+        <location filename="SandMan.cpp" line="5764"/>
         <source>Using the box/group context menu, you can move boxes and groups to other groups. You can also use drag and drop to move the items around. Alternatively, you can also use the arrow keys while holding ALT down to move items up and down within their group.&lt;br /&gt;You can create new boxes and groups from the Sandbox menu.</source>
         <translation>बॉक्स/समूह संदर्भ मेनू का उपयोग करके, आप बॉक्स और समूहों को अन्य समूहों में ले जा सकते हैं। आप वस्तुओं को इधर-उधर ले जाने के लिए ड्रैग और ड्रॉप का भी उपयोग कर सकते हैं। वैकल्पिक रूप से, आप आइटम को उनके समूह में ऊपर और नीचे ले जाने के लिए ALT को दबाए रखते हुए तीर कुंजियों का भी उपयोग कर सकते हैं।&lt;br /&gt;आप सैंडबॉक्स मेनू से नए बॉक्स और समूह बना सकते हैं।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5855"/>
+        <location filename="SandMan.cpp" line="5933"/>
         <source>You are about to edit the Templates.ini, this is generally not recommended.
 This file is part of Sandboxie and all change done to it will be reverted next time Sandboxie is updated.</source>
         <oldsource>You are about to edit the Templates.ini, thsi is generally not recommeded.
@@ -8162,262 +9176,288 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 यह फ़ाइल सैंडबॉक्सी का हिस्सा है और अगली बार सैंडबॉक्सी अपडेट होने पर इसमें किए गए सभी बदलाव वापस कर दिए जाएंगे।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5941"/>
+        <location filename="SandMan.cpp" line="6019"/>
         <source>No editor could be started for %1. Set one in the settings, under General Config.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5983"/>
+        <location filename="SandMan.cpp" line="6061"/>
         <source>Sandboxie config has been reloaded</source>
         <translation>सैंडबॉक्सी कॉन्फिगरेशन पुनः लोड किया गया है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6142"/>
+        <location filename="SandMan.cpp" line="6220"/>
         <source>Failed to execute: %1</source>
         <translation>निष्पादित करने में विफल: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6143"/>
+        <location filename="SandMan.cpp" line="6221"/>
         <source>Failed to connect to the driver</source>
         <translation>ड्राइवर से कनेक्ट करने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6144"/>
+        <location filename="SandMan.cpp" line="6222"/>
         <source>Failed to communicate with Sandboxie Service: %1</source>
         <translation>सैंडबॉक्सी सेवा के साथ संचार करने में विफल: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6145"/>
+        <location filename="SandMan.cpp" line="6223"/>
         <source>An incompatible Sandboxie %1 was found. Compatible versions: %2</source>
         <translation>एक असंगत सैंडबॉक्सी %1 पाया गया। संगत संस्करण: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6146"/>
+        <location filename="SandMan.cpp" line="6224"/>
         <source>Can&apos;t find Sandboxie installation path.</source>
         <translation>सैंडबॉक्सी स्थापना पथ नहीं मिल सका।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6147"/>
+        <location filename="SandMan.cpp" line="6225"/>
         <source>Failed to copy configuration from sandbox %1: %2</source>
         <translation>सैंडबॉक्स %1 से कॉन्फ़िगरेशन कॉपी करने में विफल: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6148"/>
+        <location filename="SandMan.cpp" line="6226"/>
         <source>A sandbox of the name %1 already exists</source>
         <translation>%1 नाम का एक सैंडबॉक्स पहले से मौजूद है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6149"/>
+        <location filename="SandMan.cpp" line="6227"/>
         <source>Failed to delete sandbox %1: %2</source>
         <translation>सैंडबॉक्स %1 हटाने में विफल: %2</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6150"/>
+        <location filename="SandMan.cpp" line="6228"/>
         <source>The sandbox name can not be longer than 32 characters.</source>
         <translation>सैंडबॉक्स नाम 32 अक्षरों से अधिक लंबा नहीं हो सकता.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6151"/>
+        <location filename="SandMan.cpp" line="6229"/>
         <source>The sandbox name can not be a device name.</source>
         <translation>सैंडबॉक्स नाम डिवाइस का नाम नहीं हो सकता.</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6152"/>
+        <location filename="SandMan.cpp" line="6230"/>
         <source>The sandbox name can contain only letters, digits and underscores which are displayed as spaces.</source>
         <translation>सैंडबॉक्स नाम में केवल अक्षर, अंक और अंडरस्कोर हो सकते हैं जो रिक्त स्थान के रूप में प्रदर्शित होते हैं।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6153"/>
+        <location filename="SandMan.cpp" line="6231"/>
         <source>Failed to terminate all processes</source>
         <translation>सभी प्रक्रियाएं समाप्त करने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6154"/>
+        <location filename="SandMan.cpp" line="6232"/>
         <source>Delete protection is enabled for the sandbox</source>
         <translation>सैंडबॉक्स के लिए डिलीट प्रोटेक्शन सक्षम है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6155"/>
+        <location filename="SandMan.cpp" line="6233"/>
         <source>All sandbox processes must be stopped before the box content can be deleted</source>
         <translation>बॉक्स सामग्री को हटाने से पहले सभी सैंडबॉक्स प्रक्रियाओं को रोका जाना चाहिए</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6156"/>
+        <location filename="SandMan.cpp" line="6234"/>
         <source>Error deleting sandbox folder: %1</source>
         <translation>सैंडबॉक्स फ़ोल्डर हटाने में त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6157"/>
+        <location filename="SandMan.cpp" line="6235"/>
         <source>All processes in a sandbox must be stopped before it can be renamed.</source>
         <oldsource>A all processes in a sandbox must be stopped before it can be renamed.</oldsource>
         <translation>सैंडबॉक्स का नाम बदलने से पहले उसकी सभी प्रक्रियाओं को रोका जाना चाहिए।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6160"/>
+        <location filename="SandMan.cpp" line="6238"/>
         <source>Failed to move directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>निर्देशिका &apos;%1&apos; को &apos;%2&apos; में स्थानांतरित करने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6161"/>
+        <location filename="SandMan.cpp" line="6239"/>
         <source>Failed to move box image &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>बॉक्स छवि &apos;%1&apos; को &apos;%2&apos; पर ले जाने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6162"/>
+        <location filename="SandMan.cpp" line="6240"/>
         <source>This Snapshot operation can not be performed while processes are still running in the box.</source>
         <translation>यह स्नैपशॉट ऑपरेशन तब निष्पादित नहीं किया जा सकता जब बॉक्स में प्रक्रियाएं अभी भी चल रही हों।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6163"/>
+        <location filename="SandMan.cpp" line="6241"/>
         <source>Failed to create directory for new snapshot</source>
         <translation>नए स्नैपशॉट के लिए निर्देशिका बनाने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6165"/>
+        <location filename="SandMan.cpp" line="6243"/>
         <source>Snapshot not found</source>
         <translation>स्नैपशॉट नहीं मिला</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6166"/>
+        <location filename="SandMan.cpp" line="6244"/>
         <source>Error merging snapshot directories &apos;%1&apos; with &apos;%2&apos;, the snapshot has not been fully merged.</source>
         <translation>स्नैपशॉट निर्देशिकाओं &apos;%1&apos; को &apos;%2&apos; के साथ मर्ज करने में त्रुटि, स्नैपशॉट को पूरी तरह से मर्ज नहीं किया गया है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6167"/>
+        <location filename="SandMan.cpp" line="6245"/>
         <source>Failed to remove old snapshot directory &apos;%1&apos;</source>
         <translation>पुरानी स्नैपशॉट निर्देशिका &apos;%1&apos; को हटाने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6168"/>
+        <location filename="SandMan.cpp" line="6246"/>
         <source>Can&apos;t remove a snapshot that is shared by multiple later snapshots</source>
         <translation>कई बाद के स्नैपशॉट द्वारा साझा किए गए स्नैपशॉट को हटाया नहीं जा सकता</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6170"/>
+        <location filename="SandMan.cpp" line="6248"/>
         <source>You are not authorized to update configuration in section &apos;%1&apos;</source>
         <translation>आप अनुभाग &apos;%1&apos; में कॉन्फ़िगरेशन अद्यतन करने के लिए अधिकृत नहीं हैं</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6171"/>
+        <location filename="SandMan.cpp" line="6249"/>
         <source>Failed to set configuration setting %1 in section %2: %3</source>
         <translation>अनुभाग %2 में कॉन्फ़िगरेशन सेटिंग %1 सेट करने में विफल: %3</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6172"/>
+        <location filename="SandMan.cpp" line="6250"/>
         <source>Can not create snapshot of an empty sandbox</source>
         <translation>खाली सैंडबॉक्स का स्नैपशॉट नहीं बनाया जा सकता</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6173"/>
+        <location filename="SandMan.cpp" line="6251"/>
         <source>A sandbox with that name already exists</source>
         <translation>इस नाम का एक सैंडबॉक्स पहले से मौजूद है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6174"/>
+        <location filename="SandMan.cpp" line="6252"/>
         <source>The config password must not be longer than 64 characters</source>
         <translation>कॉन्फिग पासवर्ड 64 अक्षरों से अधिक लंबा नहीं होना चाहिए</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6175"/>
+        <location filename="SandMan.cpp" line="6253"/>
         <source>The operation was canceled by the user</source>
         <translation>उपयोगकर्ता द्वारा कार्रवाई रद्द कर दी गई थी</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6176"/>
+        <location filename="SandMan.cpp" line="6254"/>
         <source>The content of an unmounted sandbox can not be deleted</source>
         <oldsource>The content of an un mounted sandbox can not be deleted</oldsource>
         <translation>अनमाउंट किए गए सैंडबॉक्स की सामग्री को हटाया नहीं जा सकता</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6178"/>
+        <location filename="SandMan.cpp" line="6256"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6180"/>
+        <location filename="SandMan.cpp" line="6258"/>
         <source>Import/Export not available, 7z.dll could not be loaded</source>
         <translation>आयात/निर्यात उपलब्ध नहीं है, 7z.dll लोड नहीं किया जा सका</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6181"/>
+        <location filename="SandMan.cpp" line="6259"/>
         <source>Failed to create the box archive</source>
         <translation>बॉक्स संग्रह बनाने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6182"/>
+        <location filename="SandMan.cpp" line="6260"/>
         <source>Failed to open the 7z archive</source>
         <translation>7z संग्रह खोलने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6183"/>
+        <location filename="SandMan.cpp" line="6261"/>
         <source>Failed to unpack the box archive</source>
         <translation>बॉक्स संग्रह को अनपैक करने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6184"/>
+        <location filename="SandMan.cpp" line="6262"/>
         <source>The selected 7z file is NOT a box archive</source>
         <translation>चयनित 7z फ़ाइल एक बॉक्स संग्रह नहीं है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6185"/>
+        <location filename="SandMan.cpp" line="6263"/>
         <source>Failed to copy directory &apos;%1&apos; to &apos;%2&apos;</source>
         <translation>निर्देशिका &apos;%1&apos; को &apos;%2&apos; में कॉपी करने में विफल</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6217"/>
+        <location filename="SandMan.cpp" line="6295"/>
         <source>Operation failed for %1 item(s).</source>
         <translation>%1 आइटम के लिए ऑपरेशन विफल रहा।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6307"/>
+        <location filename="SandMan.cpp" line="6483"/>
+        <source>This documentation is not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6491"/>
+        <source>Where do you want to open this documentation?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6493"/>
+        <source>Built-in Browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6494"/>
+        <source>Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6615"/>
+        <source>%1 and the SBIE message index are not available offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6616"/>
+        <source>The offline documentation package is unavailable. Cannot open %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="SandMan.cpp" line="6663"/>
         <source>Remember choice for later.</source>
         <translation>चुनाव बाद के लिए याद रखें।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6569"/>
+        <location filename="SandMan.cpp" line="6942"/>
         <source>&lt;h3&gt;About Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;</source>
         <translation>&lt;h3&gt;Sandboxie-Plus&lt;/h3&gt;&lt;p&gt;संस्करण %1&lt;/p&gt;&lt;p&gt; के बारे में</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6577"/>
+        <location filename="SandMan.cpp" line="6950"/>
         <source>This copy of Sandboxie-Plus is certified for: %1</source>
         <translation>सैंडबॉक्सी-प्लस की यह प्रति इसके लिए प्रमाणित है: %1</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6579"/>
+        <location filename="SandMan.cpp" line="6952"/>
         <source>Sandboxie-Plus is free for personal and non-commercial use.</source>
         <translation>सैंडबॉक्सी-प्लस व्यक्तिगत और गैर-व्यावसायिक उपयोग के लिए निःशुल्क है।</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6585"/>
+        <location filename="SandMan.cpp" line="6958"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6596"/>
+        <location filename="SandMan.cpp" line="6969"/>
         <source>Sandboxie-Plus is an open source continuation of Sandboxie.&lt;br /&gt;Visit &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; for more information.&lt;br /&gt;&lt;br /&gt;%2&lt;br /&gt;&lt;br /&gt;Features: %3&lt;br /&gt;&lt;br /&gt;Installation: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;Icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;</source>
         <translation>सैंडबॉक्सी-प्लस सैंडबॉक्सी की एक ओपन सोर्स निरंतरता है।&lt;br /&gt; अधिक जानकारी के लिए &lt;a href=&quot;https://sandboxie-plus.com&quot;&gt;sandboxie-plus.com&lt;/a&gt; पर जाएं। %3&lt;br /&gt;&lt;br /&gt;स्थापना: %1&lt;br /&gt;SbieDrv.sys: %4&lt;br /&gt; SbieSvc.exe: %5&lt;br /&gt; SbieDll.dll: %6&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; से प्रतीक</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5151"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
-        <translation>समर्थक प्रमाणपत्र इस निर्माण के लिए मान्य नहीं है, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
+        <translation type="vanished">समर्थक प्रमाणपत्र इस निर्माण के लिए मान्य नहीं है, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5154"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
         <oldsource>The supporter certificate is expired %1 days ago, please get an updated certificate</oldsource>
-        <translation>समर्थक प्रमाणपत्र समाप्त हो गया है%1, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
+        <translation type="vanished">समर्थक प्रमाणपत्र समाप्त हो गया है%1, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5155"/>
         <source>, but it remains valid for the current build</source>
-        <translation>, लेकिन यह वर्तमान निर्माण के लिए मान्य है</translation>
+        <translation type="vanished">, लेकिन यह वर्तमान निर्माण के लिए मान्य है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="5157"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
-        <translation>समर्थक प्रमाणपत्र %1 दिनों में समाप्त हो जाएगा, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
+        <translation type="vanished">समर्थक प्रमाणपत्र %1 दिनों में समाप्त हो जाएगा, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
     </message>
     <message>
         <location filename="SbieFindWnd.cpp" line="88"/>
@@ -8443,6 +9483,357 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <location filename="main.cpp" line="350"/>
         <source>Sandboxie Manager can not be run sandboxed!</source>
         <translation>सैंडबॉक्सी मैनेजर को सैंडबॉक्स करके नहीं चलाया जा सकता!</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieCert</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="315"/>
+        <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
+        <translation type="unfinished">यह प्रमाणपत्र जैसा नहीं दिखता. कृपया संपूर्ण प्रमाणपत्र दर्ज करें, न कि उसका केवल एक भाग।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="316"/>
+        <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
+        <translation type="unfinished">दुर्भाग्य से यह प्रमाणपत्र वर्तमान बिल्ड के लिए मान्य नहीं है, आपको एक नया प्रमाणपत्र प्राप्त करना होगा या पुराने बिल्ड में डाउनग्रेड करना होगा।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="317"/>
+        <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">हालाँकि यह प्रमाणपत्र समाप्त हो चुका है, वर्तमान में स्थापित संस्करण के लिए प्लस सुविधाएँ सक्षम रहेंगी। हालाँकि, अब आपके पास संगतता अद्यतन और ऑनलाइन समस्या निवारण डेटाबेस सहित सैंडबॉक्सी-लाइव सेवाओं तक पहुंच नहीं होगी।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="318"/>
+        <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
+        <translation type="unfinished">यह प्रमाणपत्र दुर्भाग्य से समाप्त हो गया है, आपको एक नया प्रमाणपत्र प्राप्त करना होगा।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="319"/>
+        <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
+        <translation type="unfinished">मूल्यांकन प्रमाणपत्र सफलतापूर्वक लागू कर दिया गया है. अपने निःशुल्क परीक्षण का आनंद लें!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="320"/>
+        <source>Thank you for supporting the development of Sandboxie-Plus.</source>
+        <translation type="unfinished">सैंडबॉक्सी-प्लस के विकास का समर्थन करने के लिए धन्यवाद।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="321"/>
+        <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
+        <translation type="unfinished">आपके सैंडबॉक्सी-प्लस सपोर्टर प्रमाणपत्र के लिए एक अनिवार्य सुरक्षा अद्यतन आवश्यक है। क्या आप अब अद्यतन प्रमाणपत्र डाउनलोड करना चाहेंगे?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="322"/>
+        <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
+        <translation type="unfinished">सैंडबॉक्सी-प्लस - मूल्यांकन प्रमाणपत्र प्राप्त करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="323"/>
+        <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
+You can request up to %3 evaluation certificates for each unique hardware ID.</source>
+        <translation type="unfinished">कृपया निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र प्राप्त करने के लिए अपना ईमेल पता दर्ज करें, जो %2 को जारी किया जाएगा और वर्तमान हार्डवेयर पर लॉक किया जाएगा।
+आप प्रत्येक अद्वितीय हार्डवेयर आईडी के लिए %3 मूल्यांकन प्रमाणपत्र तक का अनुरोध कर सकते हैं।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="325"/>
+        <source>The support certificate is not valid.
+Error: %1</source>
+        <translation type="unfinished">समर्थन प्रमाणपत्र मान्य नहीं है.
+त्रुटि: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="326"/>
+        <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
+        <translation type="unfinished">आप जिस प्रमाणपत्र का उपयोग करने का प्रयास कर रहे हैं उसे अवरुद्ध कर दिया गया है, जिसका अर्थ है कि इसे किसी कारण से अमान्य कर दिया गया है। इसका उपयोग करने का कोई भी प्रयास इसके उपयोग की शर्तों का उल्लंघन है!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="328"/>
+        <source>The evaluation period has expired!!!</source>
+        <translation type="unfinished">मूल्यांकन अवधि समाप्त हो गई है!!!</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="329"/>
+        <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
+        <translation type="unfinished">समर्थक प्रमाणपत्र इस निर्माण के लिए मान्य नहीं है, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="330"/>
+        <source>The supporter certificate has expired%1, please get an updated certificate</source>
+        <translation type="unfinished">समर्थक प्रमाणपत्र समाप्त हो गया है%1, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="331"/>
+        <source>, but it remains valid for the current build</source>
+        <translation type="unfinished">, लेकिन यह वर्तमान निर्माण के लिए मान्य है</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="332"/>
+        <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
+        <translation type="unfinished">समर्थक प्रमाणपत्र %1 दिनों में समाप्त हो जाएगा, कृपया एक अद्यतन प्रमाणपत्र प्राप्त करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="334"/>
+        <source>Sandboxie Support</source>
+        <translation type="unfinished">सैंडबॉक्सी समर्थन</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="335"/>
+        <source>Sandboxie-Plus Version: %1</source>
+        <translation type="unfinished">सैंडबॉक्सी-प्लस संस्करण: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="336"/>
+        <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
+        <translation type="unfinished">यह सैंडबॉक्सी-प्लस सीरियल नंबर जैसा नहीं दिखता है।&lt;br /&gt;यदि आपने किसी प्रमाणपत्र से अपडेटकी या हस्ताक्षर दर्ज करने का प्रयास किया है, तो यह सही नहीं है, कृपया इसके बजाय पूरे प्रमाणपत्र को ऊपर के टेक्स्ट क्षेत्र में दर्ज करें।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="339"/>
+        <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
+        <translation type="unfinished">आप पहले से मौजूद समर्थक प्रमाणपत्र दर्ज किए बिना अपग्रेड-कुंजी सुविधा का उपयोग करने का प्रयास कर रहे हैं। कृपया ध्यान दें कि इस प्रकार की कुंजी (&lt;b&gt;जैसा कि वेबसाइट पर बोल्ड में स्पष्ट रूप से बताया गया है&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;यदि आप उन्नत सुविधाओं का उपयोग करना चाहते हैं, तो आपको उन्नत कार्यक्षमता को अनलॉक करने के लिए एक मानक प्रमाणपत्र और फीचर अपग्रेड कुंजी दोनों प्राप्त करने की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="342"/>
+        <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
+        <translation type="unfinished">आप पहले से मौजूद समर्थक प्रमाणपत्र दर्ज किए बिना रिन्यू-कुंजी का उपयोग करने का प्रयास कर रहे हैं। कृपया ध्यान दें कि इस प्रकार की कुंजी (&lt;b&gt;जैसा कि वेबसाइट पर बोल्ड में स्पष्ट रूप से कहा गया है&lt;/b) के लिए आपके पास पहले से मौजूद वैध समर्थक प्रमाणपत्र होना आवश्यक है; इसके बिना यह बेकार है.</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="344"/>
+        <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">यह समर्थक प्रमाणपत्र समाप्त हो गया है, कृपया &lt;a href=&quot;%1&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="345"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;वर्तमान बिल्ड के लिए प्लस सुविधाएं सक्षम रहती हैं&lt;/font&gt;, लेकिन अब आपके पास संगतता अपडेट और ऑनलाइन समस्या निवारण डेटाबेस सहित सैंडबॉक्सी-लाइव सेवाओं तक पहुंच नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="346"/>
+        <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">यह समर्थक प्रमाणपत्र &lt;font color=&apos;red&apos;&gt;%1 दिनों&lt;/font&gt; में समाप्त हो जाएगा, कृपया &lt;a href=&quot;%2&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="347"/>
+        <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;आपने %1/%2 मूल्यांकन प्रमाणपत्रों का उपयोग किया है। कोई और निःशुल्क प्रमाणपत्र उत्पन्न नहीं किया जा सकता.&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="348"/>
+        <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
+        <translation type="unfinished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt; एक निःशुल्क मूल्यांकन प्रमाणपत्र प्राप्त करें&lt;/a&gt; और %1 दिनों के लिए सभी प्रीमियम सुविधाओं का आनंद लें।&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="349"/>
+        <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
+        <translation type="unfinished">आप प्रति हार्डवेयर आईडी पर %2 बार तक निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र का अनुरोध कर सकते हैं।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="350"/>
+        <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
+        <translation type="unfinished">सैंडबॉक्सी को विंडोज़ की आगामी रिलीज़ों के साथ अद्यतन रखना और सभी वेब ब्राउज़रों के साथ संगत रखना एक कभी न ख़त्म होने वाला प्रयास है। आप &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt; द्वारा विकास का समर्थन कर सकते हैं, सीधे प्रोजेक्ट&lt;/a&gt; में योगदान कर सकते हैं, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; द्वारा अपना समर्थन दिखा सकते हैं, एक समर्थक प्रमाणपत्र &lt;/a&gt; खरीद सकते हैं, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt; द्वारा संरक्षक बन सकते हैं, Patreon&lt;/a&gt; पर सदस्यता ले सकते हैं, या &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal के माध्यम से दान&lt;/a&gt;.&lt;br /&gt;आपका समर्थन सैंडबॉक्सी की उन्नति और रखरखाव में महत्वपूर्ण भूमिका निभाता है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="351"/>
+        <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
+        <translation type="unfinished">सैंडबॉक्सी-प्लस प्रोजेक्ट के समर्थक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; प्राप्त कर सकते हैं। यह एक लाइसेंस कुंजी की तरह है लेकिन ओपन सोर्स सॉफ़्टवेयर का उपयोग करने वाले अद्भुत लोगों के लिए है। :-)</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="352"/>
+        <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;प्रमाणपत्र उपयोग मार्गदर्शिका&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="353"/>
+        <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
+        <translation type="unfinished">सीरियल नंबर का उपयोग करके प्रमाणपत्र पुनः प्राप्त/अपग्रेड/नवीनीकृत करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="354"/>
+        <source>In the future, don&apos;t notify about certificate expiration</source>
+        <translation type="unfinished">भविष्य में प्रमाणपत्र की समाप्ति के बारे में सूचित न करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="356"/>
+        <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider चैनल&lt;/a&gt; के बारे में अधिक जानकारी</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="358"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">सैंडबॉक्सी अपडेटर</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="359"/>
+        <source>Check periodically for new Sandboxie-Plus versions</source>
+        <translation type="unfinished">नए सैंडबॉक्सी-प्लस संस्करणों के लिए समय-समय पर जाँच करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="360"/>
+        <source>Supporter certificate required for access</source>
+        <translation type="unfinished">पहुंच के लिए समर्थक प्रमाणपत्र आवश्यक है</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="361"/>
+        <source>Supporter certificate required for automation</source>
+        <translation type="unfinished">स्वचालन के लिए समर्थक प्रमाणपत्र आवश्यक है</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="364"/>
+        <source>Sandboxie-Plus - Support Reminder</source>
+        <translation type="unfinished">सैंडबॉक्सी-प्लस - समर्थन अनुस्मारक</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
+        <translation type="unfinished">सुरक्षा/गोपनीयता उन्नत और ऐप बॉक्स (एसबॉक्स): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Enabled</source>
+        <translation type="unfinished">सक्रिय</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Disabled</source>
+        <translation type="unfinished">अक्षम</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="456"/>
+        <source>Encrypted Sandboxes (EBox): %1</source>
+        <translation type="unfinished">एन्क्रिप्टेड सैंडबॉक्स (ईबॉक्स): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="457"/>
+        <source>Network Interception (NetI): %1</source>
+        <translation type="unfinished">नेटवर्क इंटरसेप्शन (नेटी): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="458"/>
+        <source>Sandboxie Desktop (Desk): %1</source>
+        <translation type="unfinished">सैंडबॉक्सी डेस्कटॉप (डेस्क): %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="462"/>
+        <source>Options: %1</source>
+        <translation type="unfinished">विकल्प: %1</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="490"/>
+        <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
+        <translation type="unfinished">चयनित सुविधा के लिए &lt;b&gt;advanced&lt;/b&gt; समर्थक प्रमाणपत्र की आवश्यकता है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="492"/>
+        <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
+        <translation type="unfinished">&lt;br /&gt;इस सुविधा को अनलॉक करने के लिए आपको ग्रेट पैट्रियन स्तर या उच्चतर पर होना चाहिए।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="494"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;उन्नत सुविधाओं को अनलॉक करने के लिए अपना प्रमाणपत्र&lt;/a&gt; अपग्रेड करें।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="496"/>
+        <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;एक प्रोजेक्ट समर्थक बनें&lt;/a&gt;, और एक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र प्राप्त करें&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="504"/>
+        <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">चयनित सुविधा सेट केवल प्रोजेक्ट समर्थकों के लिए उपलब्ध है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="507"/>
+        <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
+        <translation type="unfinished">चयनित सुविधा सेट केवल परियोजना समर्थकों के लिए उपलब्ध है। समर्थक प्रमाणपत्र के बिना सक्षम इस सुविधा सेट के साथ एक बॉक्स में शुरू की गई प्रक्रियाएं 5 मिनट के बाद समाप्त हो जाएंगी।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="744"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
+If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
+        <translation type="unfinished">इस इनसाइडर बिल्ड के लिए GREAT_PATREON, PERSONAL-HUGE, या CONTRIBUTOR प्रकार के एक विशेष प्रमाणपत्र की आवश्यकता होती है।
+यदि आप पहले से ही पैट्रियन के महान समर्थक हैं, तो सैंडबॉक्सी आपके प्रमाणपत्र के अपडेट के लिए ऑनलाइन जांच कर सकता है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="752"/>
+        <location filename="SbieSupport.cpp" line="946"/>
+        <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
+        <translation type="unfinished">इस इनसाइडर बिल्ड के लिए GREAT_PATREON, PERSONAL-HUGE, या CONTRIBUTOR प्रकार के एक विशेष प्रमाणपत्र की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="773"/>
+        <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
+        <translation type="unfinished">इस सिस्टम पर अवरुद्ध प्रमाणपत्र का उपयोग करने का प्रयास किया गया था. यह कार्रवाई समर्थन प्रमाणपत्र के उपयोग की शर्तों का उल्लंघन करती है। अब आपको एक वैध प्रमाणपत्र खरीदना होगा, क्योंकि मुफ़्त संस्करण का उपयोग प्रतिबंधित कर दिया गया है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="861"/>
+        <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
+        <translation type="unfinished">यह सैंडबॉक्सी-प्लस का एक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;एक्सक्लूसिव इनसाइडर बिल्ड&lt;/a&gt; है, यह केवल उच्च स्तरों पर &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon समर्थकों&lt;/a&gt; के साथ-साथ परियोजना योगदानकर्ताओं और एक विशाल समर्थक प्रमाणपत्र के मालिकों के लिए उपलब्ध है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="867"/>
+        <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt;%1 सीटों&lt;/b&gt; को सक्रिय होने की अनुमति देता है।&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="869"/>
+        <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;हालांकि ऐसा प्रतीत होता है कि आपके नेटवर्क पर %1 सैंडबॉक्सी-प्लस उदाहरण हैं, &lt;font color=&apos;red&apos;&gt;आपको अतिरिक्त &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;समर्थन प्रमाणपत्र&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt; प्राप्त करने की आवश्यकता है</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="876"/>
+        <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt;%1 दिन पहले समाप्त हो गया है&lt;/b&gt; और &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; को नवीनीकृत किया जाना चाहिए&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="878"/>
+        <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;आपने सैंडबॉक्सी-प्लस को %1 से अधिक दिन पहले इंस्टॉल किया है।&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="880"/>
+        <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
+        <translation type="unfinished">&lt;u&gt;मूल्यांकन अवधि के बाद सैंडबॉक्सी के व्यावसायिक उपयोग&lt;/u&gt; के लिए एक वैध &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;समर्थन प्रमाणपत्र&lt;/a&gt; की आवश्यकता होती है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="887"/>
+        <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt;आउटडेटेड&lt;/b&gt; है और यह &lt;u&gt;Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt; के इस संस्करण&lt;/b&gt;&lt;/u&gt; के लिए मान्य नहीं है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="889"/>
+        <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt; समाप्त हो गया है&lt;/b&gt; और &lt;u&gt; को नवीनीकृत किया जाना चाहिए&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="891"/>
+        <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">&lt;b&gt;आप सैंडबॉक्सी-प्लस का उपयोग %1 दिनों से अधिक समय से कर रहे हैं।&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="894"/>
+        <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">ARM64 पर सैंडबॉक्सी को निरंतर उपयोग के लिए एक वैध समर्थक प्रमाणपत्र की आवश्यकता है।&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="896"/>
+        <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
+        <translation type="unfinished">सैंडबॉक्सी का व्यक्तिगत उपयोग x86/x64 पर निःशुल्क है, हालाँकि कुछ कार्यक्षमता केवल प्रोजेक्ट समर्थकों के लिए उपलब्ध है।&lt;br /&gt;&lt;br /&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="899"/>
+        <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
+        <translation type="unfinished">कृपया अपने &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; को नवीनीकृत करके &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; प्रोजेक्ट&lt;/a&gt; का समर्थन जारी रखें और नए बिल्ड में &lt;b&gt;enउन्नत कार्यक्षमता&lt;/b&gt; का उपयोग जारी रखें।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="902"/>
+        <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
+        <translation type="unfinished">Sandboxie &lt;u&gt;बिना&lt;/u&gt; एक वैध समर्थक प्रमाणपत्र कभी-कभी &lt;b&gt;&lt;font color=&apos;red&apos;&gt;कुछ सेकंड के लिए रुक जाएगा&lt;/font&gt;&lt;/b&gt;। यह ठहराव आपको प्रोजेक्ट में &lt;/a&gt; का योगदान देकर एक समर्थक प्रमाणपत्र &lt;/a&gt; या &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt; सीखने पर &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; खरीदने पर विचार करने की अनुमति देता है। &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; न केवल इस अनुस्मारक को हटाता है, बल्कि &lt;b&gt;विशेष उन्नत कार्यक्षमता को भी सक्षम बनाता है&lt;/b&gt; बेहतर सुरक्षा और अनुकूलता प्रदान करता है।</translation>
     </message>
 </context>
 <context>
@@ -8688,7 +10079,7 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <location filename="SbieProcess.cpp" line="61"/>
         <location filename="SbieProcess.cpp" line="93"/>
         <source></source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="SbieProcess.cpp" line="112"/>
@@ -8753,6 +10144,72 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <location filename="SbiePlusAPI_win.cpp" line="322"/>
         <source>Failed to get update count</source>
         <translation>अद्यतन संख्या प्राप्त करने में विफल</translation>
+    </message>
+</context>
+<context>
+    <name>CSbieUpdater</name>
+    <message>
+        <location filename="SbieSupport.cpp" line="38"/>
+        <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
+        <translation type="unfinished">क्या आप जांचना चाहते हैं कि सैंडबॉक्सी-प्लस का कोई नया संस्करण है या नहीं?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="39"/>
+        <source>No new updates found, your Sandboxie-Plus is up-to-date.
+
+Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
+        <translation type="unfinished">कोई नया अपडेट नहीं मिला, आपका सैंडबॉक्सी-प्लस अद्यतित है।
+
+ध्यान दें: अद्यतन जाँच अक्सर नवीनतम GitHub रिलीज़ के पीछे होती है ताकि यह सुनिश्चित किया जा सके कि केवल परीक्षण किए गए अपडेट ही पेश किए जाते हैं।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="41"/>
+        <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt; सैंडबॉक्सी-प्लस का एक नया संस्करण उपलब्ध है।</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="42"/>
+        <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;A नया सैंडबॉक्सी-प्लस इंस्टॉलर निम्नलिखित स्थान पर डाउनलोड किया गया है:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;क्या आप इंस्टॉलेशन शुरू करना चाहते हैं? यदि कोई प्रोग्राम सैंडबॉक्स में चल रहा है, तो उन्हें समाप्त कर दिया जाएगा।&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="43"/>
+        <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
+        <translation type="unfinished">&lt;p&gt;सैंडबॉक्सी-प्लस के लिए अपडेट डाउनलोड कर दिए गए हैं।&lt;/p&gt;&lt;p&gt;क्या आप ये अपडेट लागू करना चाहते हैं? यदि कोई प्रोग्राम सैंडबॉक्स में चल रहा है, तो उन्हें समाप्त कर दिया जाएगा।&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="44"/>
+        <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
+
+Do you still want to update?</source>
+        <translation type="unfinished">आपका सैंडबॉक्सी-प्लस समर्थक प्रमाणपत्र समाप्त हो गया है, हालाँकि आप जिस वर्तमान बिल्ड का उपयोग कर रहे हैं उसके लिए यह सक्रिय रहता है, जब आप किसी नए बिल्ड में अपडेट करते हैं तो विशेष समर्थक सुविधाएँ अक्षम हो जाएंगी।
+
+क्या आप अब भी अपडेट करना चाहते हैं?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="211"/>
+        <source>Keep Troubleshooting scripts up to date</source>
+        <translation type="unfinished">समस्या निवारण स्क्रिप्ट को अद्यतित रखें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="212"/>
+        <source>Keep add-on list up to date</source>
+        <translation type="unfinished">ऐड-ऑन सूची को अद्यतन रखें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="257"/>
+        <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
+        <translation type="unfinished">आपके सॉफ़्टवेयर के साथ इष्टतम अनुकूलता सुनिश्चित करने के लिए, सैंडबॉक्सी को अपने अनुकूलता टेम्पलेट्स को अद्यतन करने की आवश्यकता है। क्या आपकी आगे बढ़ने की इच्छा है?</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="258"/>
+        <source>Enable auto template updates</source>
+        <translation type="unfinished">ऑटो टेम्प्लेट अपडेट सक्षम करें</translation>
+    </message>
+    <message>
+        <location filename="SbieSupport.cpp" line="299"/>
+        <source>There is a new Templates.ini available, do you want to download it?</source>
+        <translation type="unfinished">एक नया Templates.ini उपलब्ध है, क्या आप इसे डाउनलोड करना चाहते हैं?</translation>
     </message>
 </context>
 <context>
@@ -9500,33 +10957,33 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2936"/>
+        <location filename="Views/SbieView.cpp" line="2942"/>
         <source>Starts the program stopped, with Wine&apos;s debugger waiting for gdb or an IDE.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2937"/>
+        <location filename="Views/SbieView.cpp" line="2943"/>
         <source>The box has a network of its own (blocked, or with firewall rules): the port Wine&apos;s debugger waits on cannot be reached from here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="2982"/>
+        <location filename="Views/SbieView.cpp" line="2988"/>
         <source>No free port was found for the debugger.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3084"/>
-        <location filename="Views/SbieView.cpp" line="3158"/>
+        <location filename="Views/SbieView.cpp" line="3090"/>
+        <location filename="Views/SbieView.cpp" line="3164"/>
         <source>Unable to refresh Start Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3114"/>
+        <location filename="Views/SbieView.cpp" line="3120"/>
         <source>Refreshing…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/SbieView.cpp" line="3162"/>
+        <location filename="Views/SbieView.cpp" line="3168"/>
         <source>No sandbox Start Menu entries</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9606,17 +11063,17 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 <context>
     <name>CScriptManager</name>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="85"/>
+        <location filename="Engine/ScriptManager.cpp" line="96"/>
         <source>Fatal error, failed to load troubleshooting instructions!</source>
         <translation>गंभीर त्रुटि, समस्या निवारण निर्देश लोड करने में विफल!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="159"/>
+        <location filename="Engine/ScriptManager.cpp" line="170"/>
         <source>Error, troubleshooting instructions duplicated %1 (%2 &lt;-&gt; %3)!</source>
         <translation>त्रुटि, समस्या निवारण निर्देश दोहराए गए %1 (%2 &lt;-&gt; %3)!</translation>
     </message>
     <message>
-        <location filename="Engine/ScriptManager.cpp" line="245"/>
+        <location filename="Engine/ScriptManager.cpp" line="256"/>
         <source>Downloaded troubleshooting instructions are corrupted!</source>
         <translation>डाउनलोड किए गए समस्या निवारण निर्देश दूषित हैं!</translation>
     </message>
@@ -9642,365 +11099,433 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="214"/>
+        <location filename="Windows/SettingsWindow.cpp" line="229"/>
         <source>Sandboxie Plus - Global Settings</source>
         <oldsource>Sandboxie Plus - Settings</oldsource>
         <translation>सैंडबॉक्सी प्लस - वैश्विक सेटिंग्स</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="328"/>
+        <location filename="Windows/SettingsWindow.cpp" line="343"/>
         <source>Auto Detection</source>
         <translation>ऑटो डिटेक्शन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="349"/>
-        <location filename="Windows/SettingsWindow.cpp" line="353"/>
+        <location filename="Windows/SettingsWindow.cpp" line="364"/>
+        <location filename="Windows/SettingsWindow.cpp" line="368"/>
         <source>Don&apos;t integrate links</source>
         <translation>लिंक एकीकृत न करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="350"/>
-        <location filename="Windows/SettingsWindow.cpp" line="354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="369"/>
         <source>As sub group</source>
         <translation>उप समूह के रूप में</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="351"/>
-        <location filename="Windows/SettingsWindow.cpp" line="355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="366"/>
+        <location filename="Windows/SettingsWindow.cpp" line="370"/>
         <source>Fully integrate</source>
         <translation>पूरी तरह से एकीकृत करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="357"/>
+        <location filename="Windows/SettingsWindow.cpp" line="372"/>
         <source>Don&apos;t show any icon</source>
         <oldsource>Don&apos;t integrate links</oldsource>
         <translation>कोई आइकन न दिखाएं</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="358"/>
+        <location filename="Windows/SettingsWindow.cpp" line="373"/>
         <source>Show Plus icon</source>
         <translation>प्लस आइकन दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="359"/>
+        <location filename="Windows/SettingsWindow.cpp" line="374"/>
         <source>Show Classic icon</source>
         <translation>क्लासिक आइकन दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="361"/>
+        <location filename="Windows/SettingsWindow.cpp" line="376"/>
         <source>All Boxes</source>
         <translation>सभी बक्से</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="362"/>
+        <location filename="Windows/SettingsWindow.cpp" line="377"/>
         <source>Active + Pinned</source>
         <translation>सक्रिय + पिन किया गया</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="363"/>
+        <location filename="Windows/SettingsWindow.cpp" line="378"/>
         <source>Pinned Only</source>
         <translation>केवल पिन किया गया</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="367"/>
+        <location filename="Windows/SettingsWindow.cpp" line="382"/>
         <source>Close to Tray</source>
         <translation>ट्रे के करीब</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="368"/>
+        <location filename="Windows/SettingsWindow.cpp" line="383"/>
         <source>Prompt before Close</source>
         <translation>बंद करने से पहले संकेत दें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="369"/>
+        <location filename="Windows/SettingsWindow.cpp" line="384"/>
         <source>Close</source>
         <translation>बंद करना</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="370"/>
+        <location filename="Windows/SettingsWindow.cpp" line="385"/>
         <source>Hide (Run invisible in Background)</source>
         <translation>छिपाएँ (पृष्ठभूमि में अदृश्य चलाएँ)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="474"/>
+        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>None</source>
         <translation>कोई नहीं</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="475"/>
+        <location filename="Windows/SettingsWindow.cpp" line="492"/>
         <source>Native</source>
         <translation>देशी</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="476"/>
+        <location filename="Windows/SettingsWindow.cpp" line="493"/>
         <source>Qt</source>
         <translation>क्यूटी</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="478"/>
         <source>Every Day</source>
-        <translation>रोज रोज</translation>
+        <translation type="vanished">रोज रोज</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="479"/>
         <source>Every Week</source>
-        <translation>हर हफ्ते</translation>
+        <translation type="vanished">हर हफ्ते</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="480"/>
         <source>Every 2 Weeks</source>
-        <translation>प्रत्येक 2 हफ्ते</translation>
+        <translation type="vanished">प्रत्येक 2 हफ्ते</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="481"/>
         <source>Every 30 days</source>
-        <translation>हर 30 दिन में</translation>
+        <translation type="vanished">हर 30 दिन में</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="483"/>
         <source>Ignore</source>
-        <translation>अनदेखा करना</translation>
+        <translation type="vanished">अनदेखा करना</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="495"/>
+        <location filename="Windows/SettingsWindow.cpp" line="497"/>
         <source>%1</source>
         <oldsource>%1 %</oldsource>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4003"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3404"/>
+        <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="3541"/>
         <source>Autocomplete Consent Required</source>
         <translation>स्वत: पूर्ण सहमति आवश्यक है</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3462"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3471"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
-        <translation>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+        <translation type="vanished">HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3467"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
-        <translation>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(कॉपी)&lt;/a&gt;</translation>
+        <translation type="vanished">HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(कॉपी)&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3480"/>
         <source>Sandboxie-Plus Version: %1</source>
-        <translation>सैंडबॉक्सी-प्लस संस्करण: %1</translation>
+        <translation type="vanished">सैंडबॉक्सी-प्लस संस्करण: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="996"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1017"/>
         <source>Search for settings</source>
         <translation>सेटिंग्स खोजें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1400"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1407"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1408"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1418"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1571"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1578"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1579"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1589"/>
         <source>Run &amp;Sandboxed</source>
         <translation>&amp;Sandboxed चलाएँ</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1921"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2085"/>
         <source>kilobytes (%1)</source>
         <translation>किलोबाइट (%1)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2010"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2174"/>
         <source>Volume not attached</source>
         <translation>वॉल्यूम संलग्न नहीं है</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3555"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>यह समर्थक प्रमाणपत्र समाप्त हो गया है, कृपया &lt;a href=&quot;%1&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
+        <translation type="vanished">यह समर्थक प्रमाणपत्र समाप्त हो गया है, कृपया &lt;a href=&quot;%1&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3635"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;आपने %1/%2 मूल्यांकन प्रमाणपत्रों का उपयोग किया है। कोई और निःशुल्क प्रमाणपत्र उत्पन्न नहीं किया जा सकता.&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;आपने %1/%2 मूल्यांकन प्रमाणपत्रों का उपयोग किया है। कोई और निःशुल्क प्रमाणपत्र उत्पन्न नहीं किया जा सकता.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3637"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt; एक निःशुल्क मूल्यांकन प्रमाणपत्र प्राप्त करें&lt;/a&gt; और %1 दिनों के लिए सभी प्रीमियम सुविधाओं का आनंद लें।&lt;/b&gt;</translation>
+        <translation type="vanished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt; एक निःशुल्क मूल्यांकन प्रमाणपत्र प्राप्त करें&lt;/a&gt; और %1 दिनों के लिए सभी प्रीमियम सुविधाओं का आनंद लें।&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3568"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
         <oldsource>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</oldsource>
-        <translation>यह समर्थक प्रमाणपत्र &lt;font color=&apos;red&apos;&gt;%1 दिनों&lt;/font&gt; में समाप्त हो जाएगा, कृपया &lt;a href=&quot;%2&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
+        <translation type="vanished">यह समर्थक प्रमाणपत्र &lt;font color=&apos;red&apos;&gt;%1 दिनों&lt;/font&gt; में समाप्त हो जाएगा, कृपया &lt;a href=&quot;%2&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="470"/>
+        <location filename="Windows/SettingsWindow.cpp" line="487"/>
         <source>Remember previous state</source>
         <oldsource>Remember previouse state</oldsource>
         <translation>पिछली स्थिति याद रखें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="471"/>
+        <location filename="Windows/SettingsWindow.cpp" line="488"/>
         <source>Expand all groups</source>
         <translation>सभी समूहों का विस्तार करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="472"/>
+        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Collapse all groups</source>
         <translation>सभी समूहों को संक्षिप्त करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3459"/>
         <source>Click to reveal</source>
-        <translation>प्रकट करने के लिए क्लिक करें</translation>
+        <translation type="vanished">प्रकट करने के लिए क्लिक करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3460"/>
         <source>Click to hide</source>
         <oldsource>Click to hide
 Right-click to copy</oldsource>
-        <translation>छिपाने के लिए क्लिक करें</translation>
+        <translation type="vanished">छिपाने के लिए क्लिक करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3603"/>
         <source>Expires in: %1 days</source>
         <oldsource>Expires: %1 Days ago</oldsource>
-        <translation>समाप्ति तिथि: %1 दिन</translation>
+        <translation type="vanished">समाप्ति तिथि: %1 दिन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3607"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
-        <translation>; पात्र संरक्षक हमेशा xanasoft.com से &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;&lt;/a&gt; अद्यतन प्रमाणपत्र प्राप्त कर सकते हैं</translation>
+        <translation type="vanished">; पात्र संरक्षक हमेशा xanasoft.com से &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;&lt;/a&gt; अद्यतन प्रमाणपत्र प्राप्त कर सकते हैं</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3619"/>
         <source>Options: %1</source>
-        <translation>विकल्प: %1</translation>
+        <translation type="vanished">विकल्प: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
-        <translation>सुरक्षा/गोपनीयता उन्नत और ऐप बॉक्स (एसबॉक्स): %1</translation>
+        <translation type="vanished">सुरक्षा/गोपनीयता उन्नत और ऐप बॉक्स (एसबॉक्स): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Enabled</source>
-        <translation>सक्रिय</translation>
+        <translation type="vanished">सक्रिय</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="404"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3622"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
+        <location filename="Windows/SettingsWindow.cpp" line="420"/>
         <source>Disabled</source>
         <translation>अक्षम</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="345"/>
+        <location filename="Windows/SettingsWindow.cpp" line="360"/>
         <source>Arabic (Morocco) - LTR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="364"/>
-        <location filename="Windows/SettingsWindow.cpp" line="619"/>
+        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="651"/>
         <source>Ctrl</source>
         <translation>Ctrl</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="365"/>
+        <location filename="Windows/SettingsWindow.cpp" line="380"/>
         <source>Shift</source>
         <translation>बदलाव</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="371"/>
+        <location filename="Windows/SettingsWindow.cpp" line="386"/>
         <source>Sandbox name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="372"/>
+        <location filename="Windows/SettingsWindow.cpp" line="387"/>
         <source>Sandbox alias</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="373"/>
+        <location filename="Windows/SettingsWindow.cpp" line="388"/>
         <source>Sandbox alias and name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="376"/>
+        <location filename="Windows/SettingsWindow.cpp" line="391"/>
         <source>Same as main</source>
         <translation>मुख्य के समान</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="377"/>
+        <location filename="Windows/SettingsWindow.cpp" line="392"/>
         <source>Keep current monitor</source>
         <translation>वर्तमान मॉनिटर रखें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="378"/>
+        <location filename="Windows/SettingsWindow.cpp" line="393"/>
         <source>Active monitor</source>
         <translation>सक्रिय मॉनिटर</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="379"/>
+        <location filename="Windows/SettingsWindow.cpp" line="394"/>
         <source>Primary monitor</source>
         <translation>प्राथमिक मॉनिटर</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="446"/>
+        <location filename="Windows/SettingsWindow.cpp" line="462"/>
         <source>Unknown Display</source>
         <translation>अज्ञात प्रदर्शन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="448"/>
+        <location filename="Windows/SettingsWindow.cpp" line="464"/>
         <source>Display %1: %2</source>
         <translation>प्रदर्शन %1: %2</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="450"/>
+        <location filename="Windows/SettingsWindow.cpp" line="466"/>
         <source> (Primary)</source>
         <translation> (प्राथमिक)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="620"/>
+        <location filename="Windows/SettingsWindow.cpp" line="652"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while %1 is held (default), checked = always.</source>
         <translation>त्रि-स्थिति व्यवहार: अनचेक = कभी नहीं, आंशिक रूप से चेक किया गया = केवल तब जबकि %1 रखा गया है (डिफ़ॉल्ट), चेक किया गया = हमेशा।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1508"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1227"/>
+        <source>Global Settings</source>
+        <translation type="unfinished">वैश्विक सेटिंग्स</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1231"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1236"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">शैल एकीकरण</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1238"/>
+        <source>User Interface</source>
+        <translation type="unfinished">प्रयोक्ता इंटरफ़ेस</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1240"/>
+        <source>Sandbox Storage Locations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1241"/>
+        <source>Software Compatibility</source>
+        <translation type="unfinished">सॉफ्टवेयर अनुकूलता</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1243"/>
+        <source>Sandboxie Updater</source>
+        <translation type="unfinished">सैंडबॉक्सी अपडेटर</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1245"/>
+        <source>Add-Ons Manager</source>
+        <translation type="unfinished">ऐड-ऑन मैनेजर</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1257"/>
+        <source>Configuration Protection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Not installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1337"/>
+        <source>Unreadable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1344"/>
+        <source>Status: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1346"/>
+        <source>Location: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
+        <source>Size: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1348"/>
+        <source>Modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1349"/>
+        <source>Not specified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1679"/>
         <source>The desktop&apos;s text editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1880"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2035"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1885"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2040"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2045"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2536"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2642"/>
         <source>This change may affect multiple existing sandboxes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2537"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2643"/>
         <source>This change affects an existing sandbox.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2538"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2644"/>
         <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
 
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
@@ -10009,148 +11534,123 @@ Continue changing FileRootPath?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2864"/>
         <source>Checking software compatibility...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3623"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
-        <translation>एन्क्रिप्टेड सैंडबॉक्स (ईबॉक्स): %1</translation>
+        <translation type="vanished">एन्क्रिप्टेड सैंडबॉक्स (ईबॉक्स): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3624"/>
         <source>Network Interception (NetI): %1</source>
-        <translation>नेटवर्क इंटरसेप्शन (नेटी): %1</translation>
+        <translation type="vanished">नेटवर्क इंटरसेप्शन (नेटी): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3625"/>
         <source>Sandboxie Desktop (Desk): %1</source>
-        <translation>सैंडबॉक्सी डेस्कटॉप (डेस्क): %1</translation>
+        <translation type="vanished">सैंडबॉक्सी डेस्कटॉप (डेस्क): %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3657"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
-        <translation>यह सैंडबॉक्सी-प्लस सीरियल नंबर जैसा नहीं दिखता है।&lt;br /&gt;यदि आपने किसी प्रमाणपत्र से अपडेटकी या हस्ताक्षर दर्ज करने का प्रयास किया है, तो यह सही नहीं है, कृपया इसके बजाय पूरे प्रमाणपत्र को ऊपर के टेक्स्ट क्षेत्र में दर्ज करें।</translation>
+        <translation type="vanished">यह सैंडबॉक्सी-प्लस सीरियल नंबर जैसा नहीं दिखता है।&lt;br /&gt;यदि आपने किसी प्रमाणपत्र से अपडेटकी या हस्ताक्षर दर्ज करने का प्रयास किया है, तो यह सही नहीं है, कृपया इसके बजाय पूरे प्रमाणपत्र को ऊपर के टेक्स्ट क्षेत्र में दर्ज करें।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3664"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
         <oldsource>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</oldsource>
-        <translation type="unfinished">आप पहले से मौजूद समर्थक प्रमाणपत्र दर्ज किए बिना अपग्रेड-कुंजी सुविधा का उपयोग करने का प्रयास कर रहे हैं। कृपया ध्यान दें कि इस प्रकार की कुंजी (&lt;b&gt;जैसा कि वेबसाइट पर बोल्ड में स्पष्ट रूप से बताया गया है&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;यदि आप उन्नत सुविधाओं का उपयोग करना चाहते हैं, तो आपको उन्नत कार्यक्षमता को अनलॉक करने के लिए एक मानक प्रमाणपत्र और फीचर अपग्रेड कुंजी दोनों प्राप्त करने की आवश्यकता है।</translation>
+        <translation type="obsolete">आप पहले से मौजूद समर्थक प्रमाणपत्र दर्ज किए बिना अपग्रेड-कुंजी सुविधा का उपयोग करने का प्रयास कर रहे हैं। कृपया ध्यान दें कि इस प्रकार की कुंजी (&lt;b&gt;जैसा कि वेबसाइट पर बोल्ड में स्पष्ट रूप से बताया गया है&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;यदि आप उन्नत सुविधाओं का उपयोग करना चाहते हैं, तो आपको उन्नत कार्यक्षमता को अनलॉक करने के लिए एक मानक प्रमाणपत्र और फीचर अपग्रेड कुंजी दोनों प्राप्त करने की आवश्यकता है।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3670"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
         <oldsource>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b) requires you to have a pre-existing valid supporter certificate; it is useless without one.</oldsource>
-        <translation type="unfinished">आप पहले से मौजूद समर्थक प्रमाणपत्र दर्ज किए बिना रिन्यू-कुंजी का उपयोग करने का प्रयास कर रहे हैं। कृपया ध्यान दें कि इस प्रकार की कुंजी (&lt;b&gt;जैसा कि वेबसाइट पर बोल्ड में स्पष्ट रूप से कहा गया है&lt;/b) के लिए आपके पास पहले से मौजूद वैध समर्थक प्रमाणपत्र होना आवश्यक है; इसके बिना यह बेकार है.</translation>
+        <translation type="obsolete">आप पहले से मौजूद समर्थक प्रमाणपत्र दर्ज किए बिना रिन्यू-कुंजी का उपयोग करने का प्रयास कर रहे हैं। कृपया ध्यान दें कि इस प्रकार की कुंजी (&lt;b&gt;जैसा कि वेबसाइट पर बोल्ड में स्पष्ट रूप से कहा गया है&lt;/b) के लिए आपके पास पहले से मौजूद वैध समर्थक प्रमाणपत्र होना आवश्यक है; इसके बिना यह बेकार है.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3675"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <oldsource>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and got this key by mistake, please contact us by email (provided on our website) to resolve this issue.&lt;/u&gt;</oldsource>
-        <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;यदि आपने उत्पाद विवरण नहीं पढ़ा है और गलती से यह कुंजी प्राप्त कर ली है, तो कृपया इस समस्या को हल करने के लिए ईमेल (हमारी वेबसाइट पर उपलब्ध) के माध्यम से हमसे संपर्क करें।&lt;/u&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;यदि आपने उत्पाद विवरण नहीं पढ़ा है और गलती से यह कुंजी प्राप्त कर ली है, तो कृपया इस समस्या को हल करने के लिए ईमेल (हमारी वेबसाइट पर उपलब्ध) के माध्यम से हमसे संपर्क करें।&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
-        <translation>सैंडबॉक्सी-प्लस - मूल्यांकन प्रमाणपत्र प्राप्त करें</translation>
+        <translation type="vanished">सैंडबॉक्सी-प्लस - मूल्यांकन प्रमाणपत्र प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3707"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
-        <translation>कृपया निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र प्राप्त करने के लिए अपना ईमेल पता दर्ज करें, जो %2 को जारी किया जाएगा और वर्तमान हार्डवेयर पर लॉक किया जाएगा।
+        <translation type="vanished">कृपया निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र प्राप्त करने के लिए अपना ईमेल पता दर्ज करें, जो %2 को जारी किया जाएगा और वर्तमान हार्डवेयर पर लॉक किया जाएगा।
 आप प्रत्येक अद्वितीय हार्डवेयर आईडी के लिए %3 मूल्यांकन प्रमाणपत्र तक का अनुरोध कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Error retrieving certificate: %1</source>
         <oldsource>Error retriving certificate: %1</oldsource>
-        <translation>प्रमाणपत्र पुनर्प्राप्त करने में त्रुटि: %1</translation>
+        <translation type="vanished">प्रमाणपत्र पुनर्प्राप्त करने में त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3733"/>
         <source>Unknown Error (probably a network issue)</source>
-        <translation>अज्ञात त्रुटि (संभवतः एक नेटवर्क समस्या)</translation>
+        <translation type="vanished">अज्ञात त्रुटि (संभवतः एक नेटवर्क समस्या)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3788"/>
         <source>Contributor</source>
-        <translation>योगदानकर्ता</translation>
+        <translation type="vanished">योगदानकर्ता</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3790"/>
         <source>Eternal</source>
-        <translation>शाश्वत</translation>
+        <translation type="vanished">शाश्वत</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3792"/>
         <source>Developer</source>
-        <translation>डेवलपर</translation>
+        <translation type="vanished">डेवलपर</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3794"/>
         <source>Business</source>
-        <translation>व्यापार</translation>
+        <translation type="vanished">व्यापार</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3796"/>
         <source>Personal</source>
-        <translation>निजी</translation>
+        <translation type="vanished">निजी</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3798"/>
         <source>Great Patreon</source>
-        <translation>महान पैट्रियन</translation>
+        <translation type="vanished">महान पैट्रियन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3800"/>
         <source>Patreon</source>
-        <translation>पैट्रियन</translation>
+        <translation type="vanished">पैट्रियन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3802"/>
         <source>Family</source>
-        <translation>परिवार</translation>
+        <translation type="vanished">परिवार</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3806"/>
         <source>Evaluation</source>
-        <translation>मूल्यांकन</translation>
+        <translation type="vanished">मूल्यांकन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3808"/>
         <source>Type %1</source>
-        <translation>%1 टाइप करें</translation>
+        <translation type="vanished">%1 टाइप करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3838"/>
         <source>Advanced</source>
-        <translation>विकसित</translation>
+        <translation type="vanished">विकसित</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3840"/>
         <source>Advanced (L)</source>
-        <translation>उन्नत (एल)</translation>
+        <translation type="vanished">उन्नत (एल)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3842"/>
         <source>Max Level</source>
-        <translation>अधिकतम स्तर</translation>
+        <translation type="vanished">अधिकतम स्तर</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3844"/>
         <source>Level %1</source>
-        <translation>स्तर %1</translation>
+        <translation type="vanished">स्तर %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4005"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3543"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>स्वत: पूर्ण सुविधा को आगे बढ़ने के लिए आपकी सहमति की आवश्यकता है।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4007"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3545"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -10163,338 +11663,310 @@ Choose autocomplete mode:
 टाइप करते समय %1: टाइप करते समय स्वत: पूर्ण सुझाव।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4015"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3553"/>
         <source>Manual</source>
         <translation>नियमावली</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4016"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3554"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>%1 के साथ स्वत: पूर्ण सुझावों को ट्रिगर करता है।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4018"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3556"/>
         <source>While Typing</source>
         <translation>टाइप करते समय</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4019"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3557"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>टाइप करते समय स्वत: पूर्ण सुझावों को ट्रिगर करता है।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4022"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>स्वतः पूर्ण सुझावों को अक्षम रखता है.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="4021"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3559"/>
         <source>Cancel</source>
         <translation>रद्द करना</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2039"/>
         <source>Supporter certificate required for access</source>
-        <translation>पहुंच के लिए समर्थक प्रमाणपत्र आवश्यक है</translation>
+        <translation type="vanished">पहुंच के लिए समर्थक प्रमाणपत्र आवश्यक है</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2056"/>
         <source>Supporter certificate required for automation</source>
-        <translation>स्वचालन के लिए समर्थक प्रमाणपत्र आवश्यक है</translation>
+        <translation type="vanished">स्वचालन के लिए समर्थक प्रमाणपत्र आवश्यक है</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3885"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
-        <translation>दुर्भाग्य से यह प्रमाणपत्र वर्तमान बिल्ड के लिए मान्य नहीं है, आपको एक नया प्रमाणपत्र प्राप्त करना होगा या पुराने बिल्ड में डाउनग्रेड करना होगा।</translation>
+        <translation type="vanished">दुर्भाग्य से यह प्रमाणपत्र वर्तमान बिल्ड के लिए मान्य नहीं है, आपको एक नया प्रमाणपत्र प्राप्त करना होगा या पुराने बिल्ड में डाउनग्रेड करना होगा।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3887"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>हालाँकि यह प्रमाणपत्र समाप्त हो चुका है, वर्तमान में स्थापित संस्करण के लिए प्लस सुविधाएँ सक्षम रहेंगी। हालाँकि, अब आपके पास संगतता अद्यतन और ऑनलाइन समस्या निवारण डेटाबेस सहित सैंडबॉक्सी-लाइव सेवाओं तक पहुंच नहीं होगी।</translation>
+        <translation type="vanished">हालाँकि यह प्रमाणपत्र समाप्त हो चुका है, वर्तमान में स्थापित संस्करण के लिए प्लस सुविधाएँ सक्षम रहेंगी। हालाँकि, अब आपके पास संगतता अद्यतन और ऑनलाइन समस्या निवारण डेटाबेस सहित सैंडबॉक्सी-लाइव सेवाओं तक पहुंच नहीं होगी।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3889"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
-        <translation>यह प्रमाणपत्र दुर्भाग्य से समाप्त हो गया है, आपको एक नया प्रमाणपत्र प्राप्त करना होगा।</translation>
+        <translation type="vanished">यह प्रमाणपत्र दुर्भाग्य से समाप्त हो गया है, आपको एक नया प्रमाणपत्र प्राप्त करना होगा।</translation>
     </message>
     <message>
         <location filename="Engine/BoxObject.cpp" line="110"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1443"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1614"/>
         <source>Sandboxed Web Browser</source>
         <translation>सैंडबॉक्स्ड वेब ब्राउज़र</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="484"/>
-        <location filename="Windows/SettingsWindow.cpp" line="489"/>
         <source>Notify</source>
-        <translation>सूचित करें</translation>
+        <translation type="vanished">सूचित करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="485"/>
-        <location filename="Windows/SettingsWindow.cpp" line="490"/>
         <source>Download &amp; Notify</source>
-        <translation>डाउनलोड करें और सूचित करें</translation>
+        <translation type="vanished">डाउनलोड करें और सूचित करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="486"/>
-        <location filename="Windows/SettingsWindow.cpp" line="491"/>
         <source>Download &amp; Install</source>
-        <translation>डाउनलोड करें और इंस्टॉल करें</translation>
+        <translation type="vanished">डाउनलोड करें और इंस्टॉल करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="677"/>
+        <location filename="Windows/SettingsWindow.cpp" line="710"/>
         <source>Browse for Program</source>
         <translation>प्रोग्राम के लिए ब्राउज़ करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="807"/>
+        <location filename="Windows/SettingsWindow.cpp" line="840"/>
         <source>Add %1 Template</source>
         <translation>%1 टेम्पलेट जोड़ें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="662"/>
-        <location filename="Windows/SettingsWindow.cpp" line="865"/>
+        <location filename="Windows/SettingsWindow.cpp" line="695"/>
+        <location filename="Windows/SettingsWindow.cpp" line="879"/>
         <source>Select font</source>
         <translation>फ़ॉन्ट चुनें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="664"/>
-        <location filename="Windows/SettingsWindow.cpp" line="867"/>
+        <location filename="Windows/SettingsWindow.cpp" line="697"/>
+        <location filename="Windows/SettingsWindow.cpp" line="881"/>
         <source>Reset font</source>
         <translation>फ़ॉन्ट रीसेट करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1014"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1035"/>
         <source>%0, %1 pt</source>
         <translation>%0, %1 पीटी</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1281"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1452"/>
         <source>Please enter message</source>
         <translation>कृपया संदेश दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Select Program</source>
         <translation>प्रोग्राम चुनें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1313"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1484"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>निष्पादनयोग्य (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1317"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1333"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1488"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1504"/>
         <source>Please enter a menu title</source>
         <translation>कृपया एक मेनू शीर्षक दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1329"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1500"/>
         <source>Please enter a command</source>
         <translation>कृपया एक आदेश दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;वर्तमान बिल्ड के लिए प्लस सुविधाएं सक्षम रहती हैं&lt;/font&gt;, लेकिन अब आपके पास संगतता अपडेट और ऑनलाइन समस्या निवारण डेटाबेस सहित सैंडबॉक्सी-लाइव सेवाओं तक पहुंच नहीं है।</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;वर्तमान बिल्ड के लिए प्लस सुविधाएं सक्षम रहती हैं&lt;/font&gt;, लेकिन अब आपके पास संगतता अपडेट और ऑनलाइन समस्या निवारण डेटाबेस सहित सैंडबॉक्सी-लाइव सेवाओं तक पहुंच नहीं है।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3638"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
-        <translation>आप प्रति हार्डवेयर आईडी पर %2 बार तक निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र का अनुरोध कर सकते हैं।</translation>
+        <translation type="vanished">आप प्रति हार्डवेयर आईडी पर %2 बार तक निःशुल्क %1-दिन मूल्यांकन प्रमाणपत्र का अनुरोध कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3558"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
-        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;प्लस सुविधाएं %1 दिनों में अक्षम कर दी जाएंगी।&lt;/font&gt;</translation>
+        <translation type="vanished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;प्लस सुविधाएं %1 दिनों में अक्षम कर दी जाएंगी।&lt;/font&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
-        <translation>&lt;br /&gt;Plus सुविधाएँ अब सक्षम नहीं हैं।</translation>
+        <translation type="vanished">&lt;br /&gt;Plus सुविधाएँ अब सक्षम नहीं हैं।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3605"/>
         <source>Expired: %1 days ago</source>
-        <translation>समाप्त: %1 दिन पहले</translation>
+        <translation type="vanished">समाप्त: %1 दिन पहले</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3690"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3719"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3951"/>
         <source>Retrieving certificate...</source>
-        <translation>प्रमाणपत्र पुनर्प्राप्त किया जा रहा है...</translation>
+        <translation type="vanished">प्रमाणपत्र पुनर्प्राप्त किया जा रहा है...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3804"/>
         <source>Home</source>
-        <translation>घर</translation>
+        <translation type="vanished">घर</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2180"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2296"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>&amp;Un-सैंडबॉक्स्ड चलाएँ</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2188"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2304"/>
         <source>Set Force in Sandbox</source>
         <translation>सैंडबॉक्स में फोर्स सेट करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2197"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2313"/>
         <source>Set Open Path in Sandbox</source>
         <translation>सैंडबॉक्स में ओपन पाथ सेट करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3868"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
-        <translation>यह प्रमाणपत्र जैसा नहीं दिखता. कृपया संपूर्ण प्रमाणपत्र दर्ज करें, न कि उसका केवल एक भाग।</translation>
+        <translation type="vanished">यह प्रमाणपत्र जैसा नहीं दिखता. कृपया संपूर्ण प्रमाणपत्र दर्ज करें, न कि उसका केवल एक भाग।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3893"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
-        <translation>मूल्यांकन प्रमाणपत्र सफलतापूर्वक लागू कर दिया गया है. अपने निःशुल्क परीक्षण का आनंद लें!</translation>
+        <translation type="vanished">मूल्यांकन प्रमाणपत्र सफलतापूर्वक लागू कर दिया गया है. अपने निःशुल्क परीक्षण का आनंद लें!</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3896"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
-        <translation>सैंडबॉक्सी-प्लस के विकास का समर्थन करने के लिए धन्यवाद।</translation>
+        <translation type="vanished">सैंडबॉक्सी-प्लस के विकास का समर्थन करने के लिए धन्यवाद।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3898"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
-        <translation>
+        <translation type="vanished">
 यह एक अस्थायी पैट्रियन प्रमाणपत्र है, जो 3 महीने के लिए वैध है। एक बार जब यह समाप्ति के करीब आ जाए, तो आप ऑनलाइन एक नया प्रमाणपत्र प्राप्त कर सकते हैं जो पूरी अवधि के लिए वैध होगा।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3937"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
-        <translation>आपके सैंडबॉक्सी-प्लस सपोर्टर प्रमाणपत्र के लिए एक अनिवार्य सुरक्षा अद्यतन आवश्यक है। क्या आप अब अद्यतन प्रमाणपत्र डाउनलोड करना चाहेंगे?</translation>
+        <translation type="vanished">आपके सैंडबॉक्सी-प्लस सपोर्टर प्रमाणपत्र के लिए एक अनिवार्य सुरक्षा अद्यतन आवश्यक है। क्या आप अब अद्यतन प्रमाणपत्र डाउनलोड करना चाहेंगे?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3938"/>
         <source>Auto update in future</source>
-        <translation>भविष्य में स्वतः अद्यतन</translation>
+        <translation type="vanished">भविष्य में स्वतः अद्यतन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2616"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2736"/>
         <source>Update Available</source>
         <translation>उपलब्ध अद्यतन</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2618"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2738"/>
         <source>Installed</source>
         <translation>स्थापित</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2623"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2743"/>
         <source>by %1</source>
         <translation>%1 द्वारा</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2631"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2751"/>
         <source>(info website)</source>
         <translation>(जानकारी वेबसाइट)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2658"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2778"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>यह ऐड-ऑन अनिवार्य है और इसे हटाया नहीं जा सकता.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2667"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2673"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2958"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2787"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2793"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3071"/>
         <source>Select Directory</source>
         <translation>निर्देशिका का चयन करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2706"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;check&quot;&gt;अभी जांचें&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;check&quot;&gt;अभी जांचें&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
         <source>Select Portable Box ini</source>
         <translation>पोर्टेबल बॉक्स ini का चयन करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2848"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2961"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Ini Files (*.ini)</source>
         <translation>आईएनआई फ़ाइलें (*.आईएनआई)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2858"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
         <source>Save new Portable Box ini</source>
         <translation>नया पोर्टेबल बॉक्स सहेजें ini</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2863"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2976"/>
         <source>File already exists, please select a different file name.</source>
         <translation>फ़ाइल पहले से मौजूद है, कृपया कोई भिन्न फ़ाइल नाम चुनें।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2869"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2982"/>
         <source>Invalid box name</source>
         <translation>अमान्य बॉक्स नाम</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2890"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3003"/>
         <source>Select Root Folder</source>
         <translation>रूट फ़ोल्डर का चयन करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2918"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3031"/>
         <source>Please enter the new configuration password.</source>
         <translation>कृपया नया कॉन्फ़िगरेशन पासवर्ड दर्ज करें.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2922"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3035"/>
         <source>Please re-enter the new configuration password.</source>
         <translation>कृपया नया कॉन्फ़िगरेशन पासवर्ड पुनः दर्ज करें.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2927"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3040"/>
         <source>Passwords did not match, please retry.</source>
         <translation>पासवर्ड मेल नहीं खाते, कृपया पुनः प्रयास करें।</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Process</source>
         <translation>प्रक्रिया</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2939"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3052"/>
         <source>Folder</source>
         <translation>फ़ोल्डर</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2949"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
         <source>Please enter a program file name</source>
         <translation>कृपया प्रोग्राम फ़ाइल नाम दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3017"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3130"/>
         <source>Please enter the template identifier</source>
         <translation>कृपया टेम्प्लेट पहचानकर्ता दर्ज करें</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3025"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3138"/>
         <source>Error: %1</source>
         <translation>त्रुटि: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3057"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3170"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>क्या आप सचमुच चयनित स्थानीय टेम्पलेट हटाना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3373"/>
         <source>%1 (Current)</source>
-        <translation>%1 (वर्तमान)</translation>
+        <translation type="vanished">%1 (वर्तमान)</translation>
     </message>
     <message>
         <location filename="Windows/SettingsPlatform.cpp" line="114"/>
@@ -10540,81 +12012,97 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
 <context>
     <name>CSetupWizard</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="51"/>
+        <location filename="Wizards/SetupWizard.cpp" line="72"/>
         <source>Setup Wizard</source>
         <translation>स्थापना विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="62"/>
+        <location filename="Wizards/SetupWizard.cpp" line="104"/>
+        <source>Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="107"/>
+        <source>Applying a Supporter Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="111"/>
+        <source>Shell Integration</source>
+        <translation type="unfinished">शैल एकीकरण</translation>
+    </message>
+    <message>
+        <location filename="Wizards/SetupWizard.cpp" line="114"/>
+        <source>Restrict Configuration Changes to Administrators</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The decision you make here will affect which page you get to see next.</source>
-        <translation>यहां आपके द्वारा लिया गया निर्णय इस बात को प्रभावित करेगा कि आपको अगला पृष्ठ कौन सा देखने को मिलेगा।</translation>
+        <translation type="vanished">यहां आपके द्वारा लिया गया निर्णय इस बात को प्रभावित करेगा कि आपको अगला पृष्ठ कौन सा देखने को मिलेगा।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="65"/>
         <source>This help is likely not to be of any help.</source>
-        <translation>इस मदद से संभवतः कोई मदद नहीं मिलेगी.</translation>
+        <translation type="vanished">इस मदद से संभवतः कोई मदद नहीं मिलेगी.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="69"/>
         <source>Sorry, I already gave all the help I could.</source>
-        <translation>क्षमा करें, मैं पहले ही वह सारी सहायता दे चुका हूँ जो मैं कर सकता था।</translation>
+        <translation type="vanished">क्षमा करें, मैं पहले ही वह सारी सहायता दे चुका हूँ जो मैं कर सकता था।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="71"/>
         <source>Setup Wizard Help</source>
-        <translation>सेटअप विज़ार्ड सहायता</translation>
+        <translation type="vanished">सेटअप विज़ार्ड सहायता</translation>
     </message>
 </context>
 <context>
     <name>CShellPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="639"/>
+        <location filename="Wizards/SetupWizard.cpp" line="692"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; shell integration</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; शेल एकीकरण कॉन्फ़िगर करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="640"/>
+        <location filename="Wizards/SetupWizard.cpp" line="693"/>
         <source>Configure how Sandboxie-Plus should integrate with your system.</source>
         <translation>कॉन्फ़िगर करें कि सैंडबॉक्सी-प्लस को आपके सिस्टम के साथ कैसे एकीकृत होना चाहिए।</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="644"/>
+        <location filename="Wizards/SetupWizard.cpp" line="697"/>
         <source>Start UI with Windows</source>
         <translation>विंडोज़ के साथ यूआई प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="649"/>
+        <location filename="Wizards/SetupWizard.cpp" line="703"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>एक्सप्लोरर संदर्भ मेनू में &apos;रन सैंडबॉक्स्ड&apos; जोड़ें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="654"/>
+        <location filename="Wizards/SetupWizard.cpp" line="709"/>
         <source>Add desktop shortcut for starting Web browser under Sandboxie</source>
         <translation>सैंडबॉक्सी के अंतर्गत वेब ब्राउज़र शुरू करने के लिए डेस्कटॉप शॉर्टकट जोड़ें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="659"/>
+        <location filename="Wizards/SetupWizard.cpp" line="715"/>
         <source>Only applications with admin rights can change configuration</source>
         <oldsource>Only applications with administrator token can change ini setting.</oldsource>
         <translation>केवल व्यवस्थापक अधिकारों वाले एप्लिकेशन ही कॉन्फ़िगरेशन बदल सकते हैं</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="666"/>
+        <location filename="Wizards/SetupWizard.cpp" line="723"/>
         <source>Start Wineboxie when you log in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="667"/>
+        <location filename="Wizards/SetupWizard.cpp" line="724"/>
         <source>Add &apos;Run Sandboxed&apos; to the file manager&apos;s context menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Warning</source>
         <translation>चेतावनी</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="680"/>
+        <location filename="Wizards/SetupWizard.cpp" line="737"/>
         <source>Enabling this option prevents changes to the Sandboxie.ini configuration from the user interface without admin rights. Be careful, as using Sandboxie Manager with normal user rights may result in a lockout. To make changes to the configuration, you must restart Sandboxie Manager as an admin by clicking &apos;Restart as Admin&apos; in the &apos;Sandbox&apos; menu in the main window.</source>
         <translation>इस विकल्प को सक्षम करने से व्यवस्थापक अधिकारों के बिना उपयोगकर्ता इंटरफ़ेस से Sandboxie.ini कॉन्फ़िगरेशन में परिवर्तन को रोका जा सकता है। सावधान रहें, क्योंकि सामान्य उपयोगकर्ता अधिकारों के साथ सैंडबॉक्सी मैनेजर का उपयोग करने से लॉकआउट हो सकता है। कॉन्फ़िगरेशन में परिवर्तन करने के लिए, आपको मुख्य विंडो में &apos;सैंडबॉक्स&apos; मेनू में &apos;एडमिन के रूप में पुनरारंभ करें&apos; पर क्लिक करके सैंडबॉक्सी मैनेजर को एक व्यवस्थापक के रूप में पुनरारंभ करना होगा।</translation>
     </message>
@@ -10622,53 +12110,53 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
 <context>
     <name>CSnapshotsWindow</name>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="23"/>
-        <location filename="Windows/SnapshotsWindow.cpp" line="97"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="24"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="106"/>
         <source>%1 - Snapshots</source>
         <translation>%1 - स्नैपशॉट</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="37"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="46"/>
         <source>Snapshot</source>
         <translation>स्नैपशॉट</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="38"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="47"/>
         <source>Creation Time</source>
         <translation>रचना समय</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="57"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="66"/>
         <source>Revert to empty box</source>
         <translation>खाली बॉक्स पर वापस लौटें</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="112"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="121"/>
         <source> (default)</source>
         <translation> (गलती करना)</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>Please enter a name for the new Snapshot.</source>
         <translation>कृपया नए स्नैपशॉट के लिए एक नाम दर्ज करें.</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="208"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="217"/>
         <source>New Snapshot</source>
         <translation>नया स्नैपशॉट</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="231"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="240"/>
         <source>Do you really want to switch the active snapshot? Doing so will delete the current state!</source>
         <translation>क्या आप सचमुच सक्रिय स्नैपशॉट स्विच करना चाहते हैं? ऐसा करने से वर्तमान स्थिति हट जायेगी!</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="265"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="274"/>
         <source>Do you really want to delete the selected snapshot?</source>
         <translation>क्या आप सचमुच चयनित स्नैपशॉट को हटाना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Windows/SnapshotsWindow.cpp" line="280"/>
+        <location filename="Windows/SnapshotsWindow.cpp" line="289"/>
         <source>Performing Snapshot operation...</source>
         <translation>स्नैपशॉट ऑपरेशन निष्पादित किया जा रहा है...</translation>
     </message>
@@ -10684,32 +12172,32 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
 <context>
     <name>CSubmitPage</name>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="849"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
         <source>Submit Issue Report</source>
         <translation>समस्या रिपोर्ट सबमिट करें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="863"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="913"/>
         <source>Detailed issue description</source>
         <translation>विस्तृत मुद्दे का विवरण</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="867"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="917"/>
         <source>Attach Sandboxie.ini</source>
         <translation>Sandboxie.ini संलग्न करें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="868"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="918"/>
         <source>Sandboxing compatibility is reliant on the configuration, hence attaching the Sandboxie.ini file helps a lot with finding the issue.</source>
         <translation>सैंडबॉक्सिंग अनुकूलता कॉन्फ़िगरेशन पर निर्भर है, इसलिए Sandboxie.ini फ़ाइल संलग्न करने से समस्या का पता लगाने में बहुत मदद मिलती है।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="871"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="921"/>
         <source>Attach Logs</source>
         <translation>लॉग संलग्न करें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="873"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
         <source>Selecting partially checked state sends only the message log, but not the trace log.
 Before sending, you can review the logs in the main window.</source>
         <oldsource>Select partially checked state to sends only message log but no trace log.
@@ -10718,53 +12206,53 @@ Before sending you can review the logs in the main window.</oldsource>
 भेजने से पहले, आप मुख्य विंडो में लॉग की समीक्षा कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="876"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="926"/>
         <source>Attach Crash Dumps</source>
         <translation>क्रैश डंप संलग्न करें</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="877"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="927"/>
         <source>An application crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</source>
         <oldsource>An applicatin crashed during the troubleshooting procedure, attaching a crash dump can help with the debugging.</oldsource>
         <translation>समस्या निवारण प्रक्रिया के दौरान कोई एप्लिकेशन क्रैश हो जाता है, क्रैश डंप संलग्न करने से डिबगिंग में मदद मिल सकती है।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="882"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="932"/>
         <source>Email address</source>
         <translation>मेल पता</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="883"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="933"/>
         <source>You have the option to provide an email address to receive a notification once a solution for your issue has been identified.</source>
         <translation>आपकी समस्या का समाधान पहचाने जाने के बाद आपके पास अधिसूचना प्राप्त करने के लिए एक ईमेल पता प्रदान करने का विकल्प होता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="896"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="946"/>
         <source>Submit Diagnostic Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="897"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="947"/>
         <source>%1 has collected some valuable diagnostic data. Thank you for taking the time to review and submit this information, as it helps improve Sandboxie for everyone! :-) </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="899"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="949"/>
         <source>We apologize for the inconvenience you are currently facing with Sandboxie-Plus. </source>
         <translation>सैंडबॉक्सी-प्लस के साथ आपको वर्तमान में हो रही असुविधा के लिए हमें खेद है। </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="906"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="956"/>
         <source>Unfortunately, the automated troubleshooting procedure failed. </source>
         <translation>दुर्भाग्य से, स्वचालित समस्या निवारण प्रक्रिया विफल रही। </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="915"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="965"/>
         <source>Regrettably, there is no automated troubleshooting procedure available for the specific issue you have described. </source>
         <translation>अफसोस की बात है कि आपके द्वारा वर्णित विशिष्ट समस्या के लिए कोई स्वचालित समस्या निवारण प्रक्रिया उपलब्ध नहीं है। </translation>
     </message>
     <message>
-        <location filename="Wizards/BoxAssistant.cpp" line="923"/>
+        <location filename="Wizards/BoxAssistant.cpp" line="973"/>
         <source>If you wish to submit an issue report, please review the report below and click &apos;Finish&apos;.</source>
         <translation>यदि आप कोई समस्या रिपोर्ट सबमिट करना चाहते हैं, तो कृपया नीचे दी गई रिपोर्ट की समीक्षा करें और &apos;समाप्त&apos; पर क्लिक करें।</translation>
     </message>
@@ -10795,41 +12283,41 @@ Try submitting without the log attached.</source>
 <context>
     <name>CSummaryPage</name>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1232"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1356"/>
         <source>Create the new Sandbox</source>
         <translation>नया सैंडबॉक्स बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1243"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1367"/>
         <source>Almost complete, click Finish to create a new sandbox and conclude the wizard.</source>
         <translation>लगभग पूरा हो चुका है, एक नया सैंडबॉक्स बनाने और विज़ार्ड समाप्त करने के लिए समाप्त पर क्लिक करें।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1252"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1376"/>
         <source>Save options as new defaults</source>
         <translation>विकल्पों को नए डिफ़ॉल्ट के रूप में सहेजें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1263"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1387"/>
         <source>Skip this summary page when advanced options are not set</source>
         <oldsource>Don&apos;t show the summary page in future (unless advanced options were set)</oldsource>
         <translation>जब उन्नत विकल्प सेट न हों तो इस सारांश पृष्ठ को छोड़ दें</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1280"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1404"/>
         <source>
 The actual sandbox name is: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1285"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1409"/>
         <source>
 This Sandbox will be saved to: %1</source>
         <translation>
 यह सैंडबॉक्स यहां सहेजा जाएगा: %1</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1288"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1412"/>
         <source>
 This box&apos;s content will be DISCARDED when it&apos;s closed, and the box will be removed.</source>
         <oldsource>
@@ -10838,7 +12326,7 @@ This box&apos;s content will be DISCARDED when its closed, and the box will be r
 इस बॉक्स के बंद होने पर इसकी सामग्री हटा दी जाएगी और बॉक्स हटा दिया जाएगा।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1290"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1414"/>
         <source>
 This box will DISCARD its content when it&apos;s closed, it&apos;s suitable only for temporary data.</source>
         <oldsource>
@@ -10847,70 +12335,70 @@ This box will DISCARD its content when its closed, its suitable only for tempora
 यह बॉक्स बंद होने पर अपनी सामग्री त्याग देगा, यह केवल अस्थायी डेटा के लिए उपयुक्त है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1302"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1426"/>
         <source>
 No Wine was found to run its programs with: install one in the global settings on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>
 Its programs run with the Wine %1%2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1304"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1428"/>
         <source>of this system</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>, in a %1 prefix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>32-bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1305"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1429"/>
         <source>64-bit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1308"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1432"/>
         <source>
 Its programs are told they run on %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1313"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1437"/>
         <source>
 Before its first program starts, these are installed into it: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1315"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1439"/>
         <source>
 Programs in this box will not be able to access the internet or the local network.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1317"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1441"/>
         <source>
 Next: to install a program, right-click the box and choose Run &gt; Run Program, then pick its setup file. Installed programs are then in Run &gt; Run from Start Menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1325"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1449"/>
         <source>
 Processes in this box will not be able to access the internet or the local network, this ensures all accessed data to stay confidential.</source>
         <translation>
 इस बॉक्स की प्रक्रियाएँ इंटरनेट या स्थानीय नेटवर्क तक नहीं पहुँच पाएंगी, यह सुनिश्चित करता है कि सभी एक्सेस किया गया डेटा गोपनीय रहेगा।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1327"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1451"/>
         <source>
 This box will run the MSIServer (*.msi installer service) with a system token, this improves the compatibility but reduces the security isolation.</source>
         <oldsource>
@@ -10919,14 +12407,14 @@ This box will run the MSIServer (*.msi installer service) with a system token, t
 यह बॉक्स सिस्टम टोकन के साथ MSIServer (*.msi इंस्टॉलर सेवा) चलाएगा, इससे अनुकूलता में सुधार होता है लेकिन सुरक्षा अलगाव कम हो जाता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1329"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1453"/>
         <source>
 Processes in this box will think they are run with administrative privileges, without actually having them, hence installers can be used even in a security hardened box.</source>
         <translation>
 इस बॉक्स में प्रक्रियाएँ सोचती हैं कि वे प्रशासनिक विशेषाधिकारों के साथ चल रही हैं, वास्तव में उनके बिना, इसलिए इंस्टॉलर का उपयोग सुरक्षा कठोर बॉक्स में भी किया जा सकता है।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1331"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1455"/>
         <source>
 Processes in this box will be running with a custom process token indicating the sandbox they belong to.</source>
         <oldsource>
@@ -10935,147 +12423,309 @@ Processes in this box will be running with a custom process token indicating the
 इस बॉक्स में प्रक्रियाएँ एक कस्टम प्रोसेस टोकन के साथ चलेंगी जो यह दर्शाता है कि वे किस सैंडबॉक्स से संबंधित हैं।</translation>
     </message>
     <message>
-        <location filename="Wizards/NewBoxWizard.cpp" line="1375"/>
+        <location filename="Wizards/NewBoxWizard.cpp" line="1499"/>
         <source>Failed to create new box: %1</source>
         <translation>नया बॉक्स बनाने में विफल: %1</translation>
     </message>
 </context>
 <context>
+    <name>CSupportCert</name>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="66"/>
+        <source>The Certificate Signature is invalid!</source>
+        <translation type="unfinished">प्रमाणपत्र हस्ताक्षर अमान्य है!</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="67"/>
+        <source>The Certificate is not suitable for this product.</source>
+        <translation type="unfinished">प्रमाणपत्र इस उत्पाद के लिए उपयुक्त नहीं है.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="68"/>
+        <source>The Certificate is node locked.</source>
+        <translation type="unfinished">प्रमाणपत्र नोड लॉक है.</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="205"/>
+        <location filename="../Support/SupportCert.cpp" line="374"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">प्रमाणपत्र पुनर्प्राप्त किया जा रहा है...</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="212"/>
+        <source>Contributor</source>
+        <translation type="unfinished">योगदानकर्ता</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="214"/>
+        <source>Eternal</source>
+        <translation type="unfinished">शाश्वत</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="216"/>
+        <source>Developer</source>
+        <translation type="unfinished">डेवलपर</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="218"/>
+        <source>Business</source>
+        <translation type="unfinished">व्यापार</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="220"/>
+        <source>Personal</source>
+        <translation type="unfinished">निजी</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="222"/>
+        <source>Great Patreon</source>
+        <translation type="unfinished">महान पैट्रियन</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="224"/>
+        <source>Patreon</source>
+        <translation type="unfinished">पैट्रियन</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="226"/>
+        <source>Family</source>
+        <translation type="unfinished">परिवार</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="228"/>
+        <source>Home</source>
+        <translation type="unfinished">घर</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="230"/>
+        <source>Evaluation</source>
+        <translation type="unfinished">मूल्यांकन</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="232"/>
+        <source>Type %1</source>
+        <translation type="unfinished">%1 टाइप करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="262"/>
+        <source>Advanced</source>
+        <translation type="unfinished">विकसित</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="264"/>
+        <source>Advanced (L)</source>
+        <translation type="unfinished">उन्नत (एल)</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="266"/>
+        <source>Max Level</source>
+        <translation type="unfinished">अधिकतम स्तर</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="268"/>
+        <source>Level %1</source>
+        <translation type="unfinished">स्तर %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="323"/>
+        <source>
+This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
+        <translation type="unfinished">
+यह एक अस्थायी पैट्रियन प्रमाणपत्र है, जो 3 महीने के लिए वैध है। एक बार जब यह समाप्ति के करीब आ जाए, तो आप ऑनलाइन एक नया प्रमाणपत्र प्राप्त कर सकते हैं जो पूरी अवधि के लिए वैध होगा।</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportCert.cpp" line="362"/>
+        <source>Auto update in future</source>
+        <translation type="unfinished">भविष्य में स्वतः अद्यतन</translation>
+    </message>
+</context>
+<context>
     <name>CSupportDialog</name>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="50"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
-        <translation>इस इनसाइडर बिल्ड के लिए GREAT_PATREON, PERSONAL-HUGE, या CONTRIBUTOR प्रकार के एक विशेष प्रमाणपत्र की आवश्यकता होती है।
+        <translation type="vanished">इस इनसाइडर बिल्ड के लिए GREAT_PATREON, PERSONAL-HUGE, या CONTRIBUTOR प्रकार के एक विशेष प्रमाणपत्र की आवश्यकता होती है।
 यदि आप पहले से ही पैट्रियन के महान समर्थक हैं, तो सैंडबॉक्सी आपके प्रमाणपत्र के अपडेट के लिए ऑनलाइन जांच कर सकता है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="58"/>
-        <location filename="Windows/SupportDialog.cpp" line="362"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
-        <translation>इस इनसाइडर बिल्ड के लिए GREAT_PATREON, PERSONAL-HUGE, या CONTRIBUTOR प्रकार के एक विशेष प्रमाणपत्र की आवश्यकता होती है।</translation>
+        <translation type="vanished">इस इनसाइडर बिल्ड के लिए GREAT_PATREON, PERSONAL-HUGE, या CONTRIBUTOR प्रकार के एक विशेष प्रमाणपत्र की आवश्यकता होती है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="79"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
-        <translation>इस सिस्टम पर अवरुद्ध प्रमाणपत्र का उपयोग करने का प्रयास किया गया था. यह कार्रवाई समर्थन प्रमाणपत्र के उपयोग की शर्तों का उल्लंघन करती है। अब आपको एक वैध प्रमाणपत्र खरीदना होगा, क्योंकि मुफ़्त संस्करण का उपयोग प्रतिबंधित कर दिया गया है।</translation>
+        <translation type="vanished">इस सिस्टम पर अवरुद्ध प्रमाणपत्र का उपयोग करने का प्रयास किया गया था. यह कार्रवाई समर्थन प्रमाणपत्र के उपयोग की शर्तों का उल्लंघन करती है। अब आपको एक वैध प्रमाणपत्र खरीदना होगा, क्योंकि मुफ़्त संस्करण का उपयोग प्रतिबंधित कर दिया गया है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="175"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
-        <translation>यह सैंडबॉक्सी-प्लस का एक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;एक्सक्लूसिव इनसाइडर बिल्ड&lt;/a&gt; है, यह केवल उच्च स्तरों पर &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon समर्थकों&lt;/a&gt; के साथ-साथ परियोजना योगदानकर्ताओं और एक विशाल समर्थक प्रमाणपत्र के मालिकों के लिए उपलब्ध है।</translation>
+        <translation type="vanished">यह सैंडबॉक्सी-प्लस का एक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;एक्सक्लूसिव इनसाइडर बिल्ड&lt;/a&gt; है, यह केवल उच्च स्तरों पर &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon समर्थकों&lt;/a&gt; के साथ-साथ परियोजना योगदानकर्ताओं और एक विशाल समर्थक प्रमाणपत्र के मालिकों के लिए उपलब्ध है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="181"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>स्थापित समर्थक प्रमाणपत्र &lt;b&gt;%1 सीटों&lt;/b&gt; को सक्रिय होने की अनुमति देता है।&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt;%1 सीटों&lt;/b&gt; को सक्रिय होने की अनुमति देता है।&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="183"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>&lt;b&gt;There seams to be howeever %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>&lt;b&gt;हालांकि ऐसा प्रतीत होता है कि आपके नेटवर्क पर %1 सैंडबॉक्सी-प्लस उदाहरण हैं, &lt;font color=&apos;red&apos;&gt;आपको अतिरिक्त &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;समर्थन प्रमाणपत्र&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt; प्राप्त करने की आवश्यकता है</translation>
+        <translation type="vanished">&lt;b&gt;हालांकि ऐसा प्रतीत होता है कि आपके नेटवर्क पर %1 सैंडबॉक्सी-प्लस उदाहरण हैं, &lt;font color=&apos;red&apos;&gt;आपको अतिरिक्त &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;समर्थन प्रमाणपत्र&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt; प्राप्त करने की आवश्यकता है</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="190"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>स्थापित समर्थक प्रमाणपत्र &lt;b&gt;%1 दिन पहले समाप्त हो गया है&lt;/b&gt; और &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; को नवीनीकृत किया जाना चाहिए&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt;%1 दिन पहले समाप्त हो गया है&lt;/b&gt; और &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; को नवीनीकृत किया जाना चाहिए&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="192"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;आपने सैंडबॉक्सी-प्लस को %1 से अधिक दिन पहले इंस्टॉल किया है।&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;आपने सैंडबॉक्सी-प्लस को %1 से अधिक दिन पहले इंस्टॉल किया है।&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="194"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <oldsource>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;support certificate&lt;/a&gt;.</oldsource>
-        <translation>&lt;u&gt;मूल्यांकन अवधि के बाद सैंडबॉक्सी के व्यावसायिक उपयोग&lt;/u&gt; के लिए एक वैध &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;समर्थन प्रमाणपत्र&lt;/a&gt; की आवश्यकता होती है।</translation>
+        <translation type="vanished">&lt;u&gt;मूल्यांकन अवधि के बाद सैंडबॉक्सी के व्यावसायिक उपयोग&lt;/u&gt; के लिए एक वैध &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;समर्थन प्रमाणपत्र&lt;/a&gt; की आवश्यकता होती है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="201"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>स्थापित समर्थक प्रमाणपत्र &lt;b&gt;आउटडेटेड&lt;/b&gt; है और यह &lt;u&gt;Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt; के इस संस्करण&lt;/b&gt;&lt;/u&gt; के लिए मान्य नहीं है।</translation>
+        <translation type="vanished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt;आउटडेटेड&lt;/b&gt; है और यह &lt;u&gt;Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt; के इस संस्करण&lt;/b&gt;&lt;/u&gt; के लिए मान्य नहीं है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="203"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <oldsource>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should to be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</oldsource>
-        <translation>स्थापित समर्थक प्रमाणपत्र &lt;b&gt; समाप्त हो गया है&lt;/b&gt; और &lt;u&gt; को नवीनीकृत किया जाना चाहिए&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">स्थापित समर्थक प्रमाणपत्र &lt;b&gt; समाप्त हो गया है&lt;/b&gt; और &lt;u&gt; को नवीनीकृत किया जाना चाहिए&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="205"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;आप सैंडबॉक्सी-प्लस का उपयोग %1 दिनों से अधिक समय से कर रहे हैं।&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">&lt;b&gt;आप सैंडबॉक्सी-प्लस का उपयोग %1 दिनों से अधिक समय से कर रहे हैं।&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="208"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>ARM64 पर सैंडबॉक्सी को निरंतर उपयोग के लिए एक वैध समर्थक प्रमाणपत्र की आवश्यकता है।&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">ARM64 पर सैंडबॉक्सी को निरंतर उपयोग के लिए एक वैध समर्थक प्रमाणपत्र की आवश्यकता है।&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="210"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation>सैंडबॉक्सी का व्यक्तिगत उपयोग x86/x64 पर निःशुल्क है, हालाँकि कुछ कार्यक्षमता केवल प्रोजेक्ट समर्थकों के लिए उपलब्ध है।&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation type="vanished">सैंडबॉक्सी का व्यक्तिगत उपयोग x86/x64 पर निःशुल्क है, हालाँकि कुछ कार्यक्षमता केवल प्रोजेक्ट समर्थकों के लिए उपलब्ध है।&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="213"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <oldsource>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</oldsource>
-        <translation>कृपया अपने &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; को नवीनीकृत करके &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; प्रोजेक्ट&lt;/a&gt; का समर्थन जारी रखें और नए बिल्ड में &lt;b&gt;enउन्नत कार्यक्षमता&lt;/b&gt; का उपयोग जारी रखें।</translation>
+        <translation type="vanished">कृपया अपने &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; को नवीनीकृत करके &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; प्रोजेक्ट&lt;/a&gt; का समर्थन जारी रखें और नए बिल्ड में &lt;b&gt;enउन्नत कार्यक्षमता&lt;/b&gt; का उपयोग जारी रखें।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="216"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <oldsource>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;, to give you time to contemplate the option of &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;supporting the project&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</oldsource>
-        <translation>Sandboxie &lt;u&gt;बिना&lt;/u&gt; एक वैध समर्थक प्रमाणपत्र कभी-कभी &lt;b&gt;&lt;font color=&apos;red&apos;&gt;कुछ सेकंड के लिए रुक जाएगा&lt;/font&gt;&lt;/b&gt;। यह ठहराव आपको प्रोजेक्ट में &lt;/a&gt; का योगदान देकर एक समर्थक प्रमाणपत्र &lt;/a&gt; या &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt; सीखने पर &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; खरीदने पर विचार करने की अनुमति देता है। &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; न केवल इस अनुस्मारक को हटाता है, बल्कि &lt;b&gt;विशेष उन्नत कार्यक्षमता को भी सक्षम बनाता है&lt;/b&gt; बेहतर सुरक्षा और अनुकूलता प्रदान करता है।</translation>
+        <translation type="vanished">Sandboxie &lt;u&gt;बिना&lt;/u&gt; एक वैध समर्थक प्रमाणपत्र कभी-कभी &lt;b&gt;&lt;font color=&apos;red&apos;&gt;कुछ सेकंड के लिए रुक जाएगा&lt;/font&gt;&lt;/b&gt;। यह ठहराव आपको प्रोजेक्ट में &lt;/a&gt; का योगदान देकर एक समर्थक प्रमाणपत्र &lt;/a&gt; या &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt; सीखने पर &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; खरीदने पर विचार करने की अनुमति देता है। &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; न केवल इस अनुस्मारक को हटाता है, बल्कि &lt;b&gt;विशेष उन्नत कार्यक्षमता को भी सक्षम बनाता है&lt;/b&gt; बेहतर सुरक्षा और अनुकूलता प्रदान करता है।</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="252"/>
         <source>Sandboxie-Plus - Support Reminder</source>
-        <translation>सैंडबॉक्सी-प्लस - समर्थन अनुस्मारक</translation>
+        <translation type="vanished">सैंडबॉक्सी-प्लस - समर्थन अनुस्मारक</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="327"/>
+        <location filename="../Support/SupportDialog.cpp" line="112"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="334"/>
+        <location filename="../Support/SupportDialog.cpp" line="118"/>
         <source>Quit</source>
         <translation>छोड़ना</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="335"/>
+        <location filename="../Support/SupportDialog.cpp" line="119"/>
         <source>Continue</source>
         <translation>जारी रखना</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="336"/>
+        <location filename="../Support/SupportDialog.cpp" line="120"/>
         <source>Get Certificate</source>
         <translation>प्रमाणपत्र प्राप्त करें</translation>
     </message>
     <message>
-        <location filename="Windows/SupportDialog.cpp" line="337"/>
+        <location filename="../Support/SupportDialog.cpp" line="121"/>
         <source>Enter Certificate</source>
         <translation>प्रमाणपत्र दर्ज करें</translation>
     </message>
 </context>
 <context>
+    <name>CSupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="83"/>
+        <source>Click to reveal</source>
+        <translation type="unfinished">प्रकट करने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="84"/>
+        <source>Click to hide</source>
+        <translation type="unfinished">छिपाने के लिए क्लिक करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="86"/>
+        <location filename="../Support/SupportPage.cpp" line="95"/>
+        <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
+        <translation type="unfinished">HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="91"/>
+        <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
+        <translation type="unfinished">HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(कॉपी)&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="236"/>
+        <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;प्लस सुविधाएं %1 दिनों में अक्षम कर दी जाएंगी।&lt;/font&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="240"/>
+        <source>&lt;br /&gt;Plus features are no longer enabled.</source>
+        <translation type="unfinished">&lt;br /&gt;Plus सुविधाएँ अब सक्षम नहीं हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="255"/>
+        <source>Expires in: %1 days</source>
+        <translation type="unfinished">समाप्ति तिथि: %1 दिन</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="257"/>
+        <source>Expired: %1 days ago</source>
+        <translation type="unfinished">समाप्त: %1 दिन पहले</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="259"/>
+        <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
+        <translation type="unfinished">; पात्र संरक्षक हमेशा xanasoft.com से &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;&lt;/a&gt; अद्यतन प्रमाणपत्र प्राप्त कर सकते हैं</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
+        <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;यदि आपने उत्पाद विवरण नहीं पढ़ा है और गलती से यह कुंजी प्राप्त कर ली है, तो कृपया इस समस्या को हल करने के लिए ईमेल (हमारी वेबसाइट पर उपलब्ध) के माध्यम से हमसे संपर्क करें।&lt;/u&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <source>Retrieving certificate...</source>
+        <translation type="unfinished">प्रमाणपत्र पुनर्प्राप्त किया जा रहा है...</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Error retrieving certificate: %1</source>
+        <translation type="unfinished">प्रमाणपत्र पुनर्प्राप्त करने में त्रुटि: %1</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <source>Unknown Error (probably a network issue)</source>
+        <translation type="unfinished">अज्ञात त्रुटि (संभवतः एक नेटवर्क समस्या)</translation>
+    </message>
+</context>
+<context>
     <name>CTemplateTypePage</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="260"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="318"/>
         <source>Create new Template</source>
         <translation>नया टेम्प्लेट बनाएं</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="272"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="330"/>
         <source>Select template type:</source>
         <translation>टेम्प्लेट प्रकार चुनें:</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="276"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="336"/>
         <source>%1 template</source>
         <translation>%1 टेम्पलेट</translation>
     </message>
@@ -11083,72 +12733,77 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CTemplateWizard</name>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="39"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="48"/>
         <source>Compatibility Template Wizard</source>
         <oldsource>Compatybility Template Wizard</oldsource>
         <translation>संगतता टेम्पलेट विज़ार्ड</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="50"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="72"/>
+        <source>Template Architecture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Wizards/TemplateWizard.cpp" line="108"/>
         <source>Custom</source>
         <translation>रिवाज़</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="51"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="109"/>
         <source>Web Browser</source>
         <translation>वेब ब्राउज़र</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="84"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="142"/>
         <source>Force %1 to run in this sandbox</source>
         <translation>इस सैंडबॉक्स में चलने के लिए %1 को बाध्य करें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="102"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="160"/>
         <source>Allow direct access to the entire %1 profile folder</source>
         <translation>संपूर्ण %1 प्रोफ़ाइल फ़ोल्डर तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="115"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="170"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="173"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="228"/>
         <source>Allow direct access to %1 phishing database</source>
         <translation>%1 फ़िशिंग डेटाबेस तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="129"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="187"/>
         <source>Allow direct access to %1 session management</source>
         <translation>%1 सत्र प्रबंधन तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="138"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="201"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="196"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="259"/>
         <source>Allow direct access to %1 passwords</source>
         <translation>%1 पासवर्ड तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="148"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="210"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="206"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="268"/>
         <source>Allow direct access to %1 cookies</source>
         <translation>%1 कुकीज़ तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="157"/>
-        <location filename="Wizards/TemplateWizard.cpp" line="229"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="215"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="287"/>
         <source>Allow direct access to %1 bookmark and history database</source>
         <translation>%1 बुकमार्क और इतिहास डेटाबेस तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="182"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="240"/>
         <source>Allow direct access to %1 sync data</source>
         <translation>%1 सिंक डेटा तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="192"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="250"/>
         <source>Allow direct access to %1 preferences</source>
         <translation>%1 प्राथमिकताओं तक सीधी पहुंच की अनुमति दें</translation>
     </message>
     <message>
-        <location filename="Wizards/TemplateWizard.cpp" line="219"/>
+        <location filename="Wizards/TemplateWizard.cpp" line="277"/>
         <source>Allow direct access to %1 bookmarks</source>
         <translation>%1 बुकमार्क तक सीधी पहुंच की अनुमति दें</translation>
     </message>
@@ -11391,78 +13046,78 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CTraceView</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="261"/>
+        <location filename="Views/TraceView.cpp" line="270"/>
         <source>Show as task tree</source>
         <translation>कार्य वृक्ष के रूप में दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="265"/>
+        <location filename="Views/TraceView.cpp" line="274"/>
         <source>Show NT Object Tree</source>
         <translation>एनटी ऑब्जेक्ट ट्री दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="272"/>
+        <location filename="Views/TraceView.cpp" line="281"/>
         <source>PID:</source>
         <translation>पीआईडी:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="274"/>
-        <location filename="Views/TraceView.cpp" line="281"/>
+        <location filename="Views/TraceView.cpp" line="283"/>
         <location filename="Views/TraceView.cpp" line="290"/>
-        <location filename="Views/TraceView.cpp" line="291"/>
+        <location filename="Views/TraceView.cpp" line="299"/>
         <location filename="Views/TraceView.cpp" line="300"/>
-        <location filename="Views/TraceView.cpp" line="584"/>
-        <location filename="Views/TraceView.cpp" line="707"/>
+        <location filename="Views/TraceView.cpp" line="309"/>
+        <location filename="Views/TraceView.cpp" line="597"/>
+        <location filename="Views/TraceView.cpp" line="720"/>
         <source>[All]</source>
         <translation>[सभी]</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="279"/>
+        <location filename="Views/TraceView.cpp" line="288"/>
         <source>TID:</source>
         <translation>टीआईडी:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="287"/>
+        <location filename="Views/TraceView.cpp" line="296"/>
         <source>Type:</source>
         <translation>प्रकार:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="298"/>
+        <location filename="Views/TraceView.cpp" line="307"/>
         <source>Status:</source>
         <translation>स्थिति:</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="301"/>
+        <location filename="Views/TraceView.cpp" line="310"/>
         <source>Open</source>
         <translation>खुला</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="302"/>
+        <location filename="Views/TraceView.cpp" line="311"/>
         <source>Closed</source>
         <translation>बंद किया हुआ</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="303"/>
+        <location filename="Views/TraceView.cpp" line="312"/>
         <source>Trace</source>
         <translation>पता लगाना</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="304"/>
+        <location filename="Views/TraceView.cpp" line="313"/>
         <source>Other</source>
         <translation>अन्य</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="312"/>
+        <location filename="Views/TraceView.cpp" line="321"/>
         <source>Show All Boxes</source>
         <translation>सभी बॉक्स दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="316"/>
+        <location filename="Views/TraceView.cpp" line="325"/>
         <source>Show Stack Trace</source>
         <translation>स्टैक ट्रेस दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="321"/>
+        <location filename="Views/TraceView.cpp" line="332"/>
         <source>Save to file</source>
         <translation>फाइल को बचाएं</translation>
     </message>
@@ -11482,42 +13137,42 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="339"/>
+        <location filename="Views/TraceView.cpp" line="351"/>
         <source>Cleanup Trace Log</source>
         <translation>क्लीनअप ट्रेस लॉग</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="388"/>
+        <location filename="Views/TraceView.cpp" line="401"/>
         <source>To use the stack traces feature the DbgHelp.dll and SymSrv.dll are required, do you want to download and install them?</source>
         <translation>स्टैक ट्रेस सुविधा का उपयोग करने के लिए DbgHelp.dll और SymSrv.dll आवश्यक हैं, क्या आप उन्हें डाउनलोड और इंस्टॉल करना चाहते हैं?</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="750"/>
+        <location filename="Views/TraceView.cpp" line="763"/>
         <source>Save trace log to file</source>
         <translation>ट्रेस लॉग को फ़ाइल में सहेजें</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="756"/>
+        <location filename="Views/TraceView.cpp" line="769"/>
         <source>Failed to open log file for writing</source>
         <translation>लिखने के लिए लॉग फ़ाइल खोलने में विफल</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="776"/>
+        <location filename="Views/TraceView.cpp" line="789"/>
         <source>Saving TraceLog...</source>
         <translation>ट्रेसलॉग सहेजा जा रहा है...</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="660"/>
+        <location filename="Views/TraceView.cpp" line="673"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="257"/>
+        <location filename="Views/TraceView.cpp" line="266"/>
         <source>Monitor mode</source>
         <translation>मॉनिटर मोड</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="673"/>
+        <location filename="Views/TraceView.cpp" line="686"/>
         <source>%1</source>
         <translation>%1</translation>
     </message>
@@ -11525,27 +13180,27 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CTraceWindow</name>
     <message>
-        <location filename="Views/TraceView.cpp" line="844"/>
+        <location filename="Views/TraceView.cpp" line="857"/>
         <source>Sandboxie-Plus - Trace Monitor</source>
         <translation>सैंडबॉक्सी-प्लस - ट्रेस मॉनिटर</translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="873"/>
+        <location filename="Views/TraceView.cpp" line="886"/>
         <source>Trace Logging is still active. What do you want to do?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="876"/>
+        <location filename="Views/TraceView.cpp" line="889"/>
         <source>Stop and Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="878"/>
+        <location filename="Views/TraceView.cpp" line="891"/>
         <source>Disable, Keep Logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Views/TraceView.cpp" line="880"/>
+        <location filename="Views/TraceView.cpp" line="893"/>
         <source>Keep Logging</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11553,70 +13208,128 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
 <context>
     <name>CUIPage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="522"/>
+        <location filename="Wizards/SetupWizard.cpp" line="570"/>
         <source>Configure &lt;b&gt;Sandboxie-Plus&lt;/b&gt; UI</source>
         <translation>&lt;b&gt;Sandboxie-Plus&lt;/b&gt; UI कॉन्फ़िगर करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="523"/>
+        <location filename="Wizards/SetupWizard.cpp" line="571"/>
         <source>Select the user interface style you prefer.</source>
         <translation>अपनी पसंद की उपयोगकर्ता इंटरफ़ेस शैली चुनें.</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="527"/>
+        <location filename="Wizards/SetupWizard.cpp" line="575"/>
         <source>&amp;Advanced UI for experts</source>
         <translation>&amp;विशेषज्ञों के लिए उन्नत यूआई</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="532"/>
+        <location filename="Wizards/SetupWizard.cpp" line="581"/>
         <source>&amp;Simple UI for beginners</source>
         <translation>&amp;शुरुआती लोगों के लिए सरल यूआई</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="537"/>
+        <location filename="Wizards/SetupWizard.cpp" line="587"/>
         <source>&amp;Vintage SbieCtrl.exe UI</source>
         <translation>&amp;Vintage SbieCtrl.exe यूआई</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="564"/>
+        <location filename="Wizards/SetupWizard.cpp" line="615"/>
         <source>Use Bright Mode</source>
         <translation>ब्राइट मोड का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="568"/>
+        <location filename="Wizards/SetupWizard.cpp" line="620"/>
         <source>Use Dark Mode</source>
         <translation>डार्क मोड का उपयोग करें</translation>
     </message>
 </context>
 <context>
+    <name>CUpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="47"/>
+        <source>Every Day</source>
+        <translation type="unfinished">रोज रोज</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="48"/>
+        <source>Every Week</source>
+        <translation type="unfinished">हर हफ्ते</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="49"/>
+        <source>Every 2 Weeks</source>
+        <translation type="unfinished">प्रत्येक 2 हफ्ते</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="50"/>
+        <source>Every 30 days</source>
+        <translation type="unfinished">हर 30 दिन में</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="52"/>
+        <location filename="../Support/UpdaterPage.cpp" line="63"/>
+        <source>Ignore</source>
+        <translation type="unfinished">अनदेखा करना</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="53"/>
+        <location filename="../Support/UpdaterPage.cpp" line="59"/>
+        <location filename="../Support/UpdaterPage.cpp" line="64"/>
+        <source>Notify</source>
+        <translation type="unfinished">सूचित करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="54"/>
+        <location filename="../Support/UpdaterPage.cpp" line="60"/>
+        <source>Download &amp; Notify</source>
+        <translation type="unfinished">डाउनलोड करें और सूचित करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="55"/>
+        <location filename="../Support/UpdaterPage.cpp" line="61"/>
+        <source>Download &amp; Install</source>
+        <translation type="unfinished">डाउनलोड करें और इंस्टॉल करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="208"/>
+        <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
+        <translation type="unfinished">&lt;a href=&quot;check&quot;&gt;अभी जांचें&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.cpp" line="290"/>
+        <source>%1 (Current)</source>
+        <translation type="unfinished">%1 (वर्तमान)</translation>
+    </message>
+</context>
+<context>
     <name>CWinePage</name>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="298"/>
+        <location filename="Wizards/SetupWizard.cpp" line="346"/>
         <source>Choose the &lt;b&gt;Wine&lt;/b&gt; to run Windows programs with</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="299"/>
+        <location filename="Wizards/SetupWizard.cpp" line="347"/>
         <source>Wineboxie runs Windows programs with Wine. These are the Wines found on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="314"/>
+        <location filename="Wizards/SetupWizard.cpp" line="362"/>
         <source>Please wait until the Wine is installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="316"/>
+        <location filename="Wizards/SetupWizard.cpp" line="364"/>
         <source>There is no Wine to run programs with yet. Press &lt;b&gt;Install a Wine...&lt;/b&gt;: Wine-Plus is recommended, and needs no administrator&apos;s password when installed for you only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="318"/>
+        <location filename="Wizards/SetupWizard.cpp" line="366"/>
         <source>The one marked as default is what new boxes run with. More can be installed, and the default changed, at any time in the global settings on the Wine page.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Wizards/SetupWizard.cpp" line="341"/>
+        <location filename="Wizards/SetupWizard.cpp" line="389"/>
         <source>No Wine is installed. Without one no Windows program can be run.
 
 Continue anyway? A Wine can be installed later in the global settings on the Wine page.</source>
@@ -14287,7 +16000,7 @@ These protections do not prevent termination after the last leader exits.</sourc
 <context>
     <name>ProgramsDelegate</name>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="59"/>
+        <location filename="Windows/OptionsWindow.cpp" line="61"/>
         <source>Group: %1</source>
         <translation>समूह: %1</translation>
     </message>
@@ -14300,23 +16013,22 @@ These protections do not prevent termination after the last leader exits.</sourc
         <translation>%1 ड्राइव करें</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/FlexError.h" line="21"/>
         <source>Error</source>
-        <translation>गलती</translation>
+        <translation type="vanished">गलती</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="96"/>
+        <location filename="Windows/SettingsWindow.cpp" line="103"/>
         <source>default</source>
         <translation>गलती करना</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="98"/>
+        <location filename="Windows/SettingsWindow.cpp" line="105"/>
         <source>fallback</source>
         <translation>मैदान छोड़ना</translation>
     </message>
@@ -14436,17 +16148,18 @@ These protections do not prevent termination after the last leader exits.</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="151"/>
+        <location filename="Helpers/Documentation.cpp" line="520"/>
         <source>the documentation pack is not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="159"/>
+        <location filename="Helpers/Documentation.cpp" line="528"/>
         <source>&apos;%1&apos; is not a page in the documentation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpDocs.cpp" line="165"/>
+        <location filename="Helpers/Documentation.cpp" line="513"/>
+        <location filename="Helpers/Documentation.cpp" line="534"/>
         <source>&apos;%1&apos; could not be read from the pack</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15472,17 +17185,17 @@ Nothing is submitted by opening it - you still have to press the button on the s
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="722"/>
+        <location filename="Mcp/McpServer.cpp" line="715"/>
         <source>The six-digit code shown in Sandboxie-Plus. Omit it on the first call and Sandboxie-Plus will display one; then ask the user to read it to you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="737"/>
+        <location filename="Mcp/McpServer.cpp" line="730"/>
         <source>Connect to Sandboxie-Plus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Mcp/McpServer.cpp" line="738"/>
+        <location filename="Mcp/McpServer.cpp" line="731"/>
         <source>Authorises this connection to look at this machine. Call with no arguments and Sandboxie-Plus shows a six-digit code on the user&apos;s screen; ask the user for it and call again with code set.
 
 You do not need this to read the documentation or the settings schema - those work now. You do need it before anything that reads the user&apos;s sandboxes, and before anything that changes them. Do not guess the code: a handful of wrong attempts invalidates it and a new one has to be requested.</source>
@@ -16138,86 +17851,31 @@ How to confirm it worked:
         <source>Sandboxie is not running or SandMan is not connected to the driver.</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../MiscHelpers/Common/CredentialStore.cpp" line="137"/>
-        <source>no location for the key store was set</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="639"/>
-        <source>libsecret is not installed on this machine.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="660"/>
-        <source>The libsecret on this machine is not the one this expects.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="703"/>
-        <source>The keyring did not answer. It is most likely waiting for a prompt that this session cannot show; saved connections still work and ask for the password each time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/Crypto.cpp" line="720"/>
-        <source>No keyring service is running, so there is nowhere to keep the key. Saved connections still work; they ask for the password each time.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="225"/>
-        <source>No daemon answered as &quot;%1&quot; on this machine. (%2)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="240"/>
-        <source>No transport key for this machine.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="247"/>
-        <source>This build has no TLS support.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="309"/>
-        <source>The machine did not accept this identity and key. (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="324"/>
-        <source>%1:%2 did not answer within %3 seconds. Either nothing is listening on that port, or a firewall is discarding the connection rather than refusing it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../MiscHelpers/Common/IPC/IPCSocket.cpp" line="331"/>
-        <source>Could not reach %1:%2: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="SandMan.cpp" line="6666"/>
+        <location filename="SandMan.cpp" line="7039"/>
         <source>OK</source>
         <translation>ठीक है</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6667"/>
+        <location filename="SandMan.cpp" line="7040"/>
         <source>Apply</source>
         <translation>आवेदन करना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6668"/>
+        <location filename="SandMan.cpp" line="7041"/>
         <source>Cancel</source>
         <translation>रद्द करना</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6669"/>
+        <location filename="SandMan.cpp" line="7042"/>
         <source>&amp;Yes</source>
         <translation>&amp;हाँ</translation>
     </message>
     <message>
-        <location filename="SandMan.cpp" line="6670"/>
+        <location filename="SandMan.cpp" line="7043"/>
         <source>&amp;No</source>
         <translation>&amp;No</translation>
     </message>
@@ -16410,7 +18068,7 @@ How to confirm it worked:
         <translation>इस यूआई सैंडबॉक्स से यूआरएल खोलें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="880"/>
+        <location filename="Forms/SettingsWindow.ui" line="1089"/>
         <source>Systray options</source>
         <translation>सिस्ट्रे विकल्प</translation>
     </message>
@@ -16420,32 +18078,32 @@ How to confirm it worked:
         <translation>यूआई भाषा:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="582"/>
+        <location filename="Forms/SettingsWindow.ui" line="791"/>
         <source>Shell Integration</source>
         <translation>शैल एकीकरण</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="729"/>
+        <location filename="Forms/SettingsWindow.ui" line="938"/>
         <source>Run Sandboxed - Actions</source>
         <translation>सैंडबॉक्स्ड चलाएँ - क्रियाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="611"/>
+        <location filename="Forms/SettingsWindow.ui" line="820"/>
         <source>Start Sandbox Manager</source>
         <translation>सैंडबॉक्स प्रबंधक प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="752"/>
+        <location filename="Forms/SettingsWindow.ui" line="961"/>
         <source>Start UI when a sandboxed process is started</source>
         <translation>सैंडबॉक्स प्रक्रिया शुरू होने पर यूआई प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <location filename="Forms/SettingsWindow.ui" line="971"/>
         <source>Start UI with Windows</source>
         <translation>विंडोज़ के साथ यूआई प्रारंभ करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="598"/>
+        <location filename="Forms/SettingsWindow.ui" line="807"/>
         <source>Add &apos;Run Sandboxed&apos; to the explorer context menu</source>
         <translation>एक्सप्लोरर संदर्भ मेनू में &apos;रन सैंडबॉक्स्ड&apos; जोड़ें</translation>
     </message>
@@ -16460,67 +18118,67 @@ How to confirm it worked:
         <translation>सभी बॉक्सिंग प्रक्रियाओं को समाप्त करने के लिए हॉटकी:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="839"/>
+        <location filename="Forms/SettingsWindow.ui" line="1048"/>
         <source>Show boxes in tray list:</source>
         <translation>ट्रे सूची में बॉक्स दिखाएँ:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="647"/>
+        <location filename="Forms/SettingsWindow.ui" line="856"/>
         <source>Always use DefaultBox</source>
         <translation>हमेशा डिफॉल्टबॉक्स का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="782"/>
+        <location filename="Forms/SettingsWindow.ui" line="991"/>
         <source>Add &apos;Run Un-Sandboxed&apos; to the context menu</source>
         <translation>संदर्भ मेनू में &apos;रन अन-सैंडबॉक्स्ड&apos; जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="929"/>
+        <location filename="Forms/SettingsWindow.ui" line="1138"/>
         <source>Show a tray notification when automatic box operations are started</source>
         <translation>स्वचालित बॉक्स संचालन प्रारंभ होने पर एक ट्रे अधिसूचना दिखाएं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1367"/>
+        <location filename="Forms/SettingsWindow.ui" line="1576"/>
         <source>* a partially checked checkbox will leave the behavior to be determined by the view mode.</source>
         <translation>* आंशिक रूप से चेक किया गया चेकबॉक्स व्यवहार को दृश्य मोड द्वारा निर्धारित करने के लिए छोड़ देगा।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2650"/>
+        <location filename="Forms/SettingsWindow.ui" line="2406"/>
         <source>Advanced Config</source>
         <translation>उन्नत कॉन्फिग</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2770"/>
+        <location filename="Forms/SettingsWindow.ui" line="2526"/>
         <source>Activate Kernel Mode Object Filtering</source>
         <translation>कर्नेल मोड ऑब्जेक्ट फ़िल्टरिंग सक्रिय करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2790"/>
+        <location filename="Forms/SettingsWindow.ui" line="2546"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;file system root&lt;/a&gt;: </source>
         <translation>सैंडबॉक्स &lt;a href=&quot;sbie://docs/filerootpath&quot;&gt;फ़ाइल सिस्टम रूट&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3057"/>
+        <location filename="Forms/SettingsWindow.ui" line="2813"/>
         <source>Clear password when main window becomes hidden</source>
         <translation>मुख्य विंडो छुप जाने पर पासवर्ड साफ़ करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2867"/>
+        <location filename="Forms/SettingsWindow.ui" line="2623"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc root&lt;/a&gt;: </source>
         <translation>सैंडबॉक्स &lt;a href=&quot;sbie://docs/ipcrootpath&quot;&gt;ipc रूट&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2723"/>
+        <location filename="Forms/SettingsWindow.ui" line="2479"/>
         <source>Sandbox default</source>
         <translation>सैंडबॉक्स डिफ़ॉल्ट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3090"/>
+        <location filename="Forms/SettingsWindow.ui" line="2846"/>
         <source>Config protection</source>
         <translation>कॉन्फ़िगरेशन सुरक्षा</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2889"/>
+        <location filename="Forms/SettingsWindow.ui" line="2645"/>
         <source>...</source>
         <translation>...</translation>
     </message>
@@ -16570,238 +18228,228 @@ How to confirm it worked:
         <translation>अधिसूचना विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="592"/>
+        <location filename="Forms/SettingsWindow.ui" line="801"/>
         <source>Windows Shell</source>
         <translation>विंडोज़ शैल</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1102"/>
+        <location filename="Forms/SettingsWindow.ui" line="1311"/>
         <source>Move Up</source>
         <translation>बढ़ाना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1121"/>
+        <location filename="Forms/SettingsWindow.ui" line="1330"/>
         <source>Move Down</source>
         <translation>नीचे की ओर</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1243"/>
+        <location filename="Forms/SettingsWindow.ui" line="1452"/>
         <source>Show overlay icons for boxes and processes</source>
         <translation>बक्सों और प्रक्रियाओं के लिए ओवरले आइकन दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1267"/>
+        <location filename="Forms/SettingsWindow.ui" line="1476"/>
         <source>Hide Sandboxie&apos;s own processes from the task list</source>
         <oldsource>Hide sandboxie&apos;s own processes from the task list</oldsource>
         <translation>सैंडबॉक्सी की अपनी प्रक्रियाओं को कार्य सूची से छिपाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1330"/>
-        <location filename="Forms/SettingsWindow.ui" line="1380"/>
+        <location filename="Forms/SettingsWindow.ui" line="1539"/>
+        <location filename="Forms/SettingsWindow.ui" line="1589"/>
         <source>Interface Options</source>
         <oldsource>Display Options</oldsource>
         <translation>इंटरफ़ेस विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1421"/>
+        <location filename="Forms/SettingsWindow.ui" line="1630"/>
         <source>Ini Editor Font</source>
         <translation>आईएनआई संपादक फ़ॉन्ट</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="545"/>
-        <location filename="Forms/SettingsWindow.ui" line="1510"/>
+        <location filename="Forms/SettingsWindow.ui" line="1719"/>
         <source>Graphic Options</source>
         <translation>ग्राफ़िक विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1453"/>
+        <location filename="Forms/SettingsWindow.ui" line="1662"/>
         <source>Select font</source>
         <translation>फ़ॉन्ट चुनें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1463"/>
+        <location filename="Forms/SettingsWindow.ui" line="1672"/>
         <source>Reset font</source>
         <translation>फ़ॉन्ट रीसेट करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1556"/>
-        <location filename="Forms/SettingsWindow.ui" line="1619"/>
+        <location filename="Forms/SettingsWindow.ui" line="1765"/>
+        <location filename="Forms/SettingsWindow.ui" line="1828"/>
         <source>#</source>
         <translation>#</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1408"/>
+        <location filename="Forms/SettingsWindow.ui" line="1617"/>
         <source>External Ini Editor</source>
         <translation>बाहरी आईएनआई संपादक</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1826"/>
+        <location filename="Forms/SettingsWindow.ui" line="2051"/>
         <source>Add-Ons Manager</source>
         <translation>ऐड-ऑन मैनेजर</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1836"/>
+        <location filename="Forms/SettingsWindow.ui" line="2061"/>
         <source>Optional Add-Ons</source>
         <translation>वैकल्पिक ऐड-ऑन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1844"/>
+        <location filename="Forms/SettingsWindow.ui" line="2069"/>
         <source>Sandboxie-Plus offers numerous options and supports a wide range of extensions. On this page, you can configure the integration of add-ons, plugins, and other third-party components. Optional components can be downloaded from the web, and certain installations may require administrative privileges.</source>
         <translation>सैंडबॉक्सी-प्लस कई विकल्प प्रदान करता है और एक्सटेंशन की एक विस्तृत श्रृंखला का समर्थन करता है। इस पृष्ठ पर, आप ऐड-ऑन, प्लगइन्स और अन्य तृतीय-पक्ष घटकों के एकीकरण को कॉन्फ़िगर कर सकते हैं। वैकल्पिक घटकों को वेब से डाउनलोड किया जा सकता है, और कुछ इंस्टॉलेशन के लिए प्रशासनिक विशेषाधिकारों की आवश्यकता हो सकती है।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1880"/>
+        <location filename="Forms/SettingsWindow.ui" line="2105"/>
         <source>Status</source>
         <translation>स्थिति</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1885"/>
+        <location filename="Forms/SettingsWindow.ui" line="2110"/>
         <source>Version</source>
         <translation>संस्करण</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1890"/>
+        <location filename="Forms/SettingsWindow.ui" line="2115"/>
         <source>Description</source>
         <translation>विवरण</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1898"/>
+        <location filename="Forms/SettingsWindow.ui" line="2123"/>
         <source>&lt;a href=&quot;sbie://addons&quot;&gt;update add-on list now&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;sbie://addons&quot;&gt;ऐड-ऑन सूची को अभी अपडेट करें&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1908"/>
+        <location filename="Forms/SettingsWindow.ui" line="2133"/>
         <source>Install</source>
         <translation>स्थापित करना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1918"/>
+        <location filename="Forms/SettingsWindow.ui" line="2143"/>
         <source>Add-On Configuration</source>
         <translation>ऐड-ऑन कॉन्फ़िगरेशन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1926"/>
+        <location filename="Forms/SettingsWindow.ui" line="2151"/>
         <source>Enable Ram Disk creation</source>
         <translation>राम डिस्क निर्माण सक्षम करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1933"/>
+        <location filename="Forms/SettingsWindow.ui" line="2158"/>
         <source>kilobytes</source>
         <translation>किलोबाइट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1986"/>
+        <location filename="Forms/SettingsWindow.ui" line="2211"/>
         <source>Disk Image Support</source>
         <translation>डिस्क छवि समर्थन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2003"/>
+        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>RAM Limit</source>
         <translation>रैम सीमा</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1970"/>
+        <location filename="Forms/SettingsWindow.ui" line="2195"/>
         <source>&lt;a href=&quot;addon://ImDisk&quot;&gt;Install ImDisk&lt;/a&gt; driver to enable Ram Disk and Disk Image support.</source>
         <translation>&lt;a href=&quot;addon://ImDisk&quot;&gt; रैम डिस्क और डिस्क छवि समर्थन को सक्षम करने के लिए ImDisk&lt;/a&gt; ड्राइवर स्थापित करें।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2056"/>
         <source>Sandboxie Support</source>
-        <translation>सैंडबॉक्सी समर्थन</translation>
+        <translation type="vanished">सैंडबॉक्सी समर्थन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2145"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation>यह समर्थक प्रमाणपत्र समाप्त हो गया है, कृपया &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
+        <translation type="vanished">यह समर्थक प्रमाणपत्र समाप्त हो गया है, कृपया &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt; एक अद्यतन प्रमाणपत्र प्राप्त करें&lt;/a&gt;।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2212"/>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
-        <translation>सैंडबॉक्सी-प्लस प्रोजेक्ट के समर्थक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; प्राप्त कर सकते हैं। यह एक लाइसेंस कुंजी की तरह है लेकिन ओपन सोर्स सॉफ़्टवेयर का उपयोग करने वाले अद्भुत लोगों के लिए है। :-)</translation>
+        <translation type="vanished">सैंडबॉक्सी-प्लस प्रोजेक्ट के समर्थक &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;समर्थक प्रमाणपत्र&lt;/a&gt; प्राप्त कर सकते हैं। यह एक लाइसेंस कुंजी की तरह है लेकिन ओपन सोर्स सॉफ़्टवेयर का उपयोग करने वाले अद्भुत लोगों के लिए है। :-)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2093"/>
         <source>Get</source>
-        <translation>पाना</translation>
+        <translation type="vanished">पाना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2235"/>
         <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
-        <translation>सीरियल नंबर का उपयोग करके प्रमाणपत्र पुनः प्राप्त/अपग्रेड/नवीनीकृत करें</translation>
+        <translation type="vanished">सीरियल नंबर का उपयोग करके प्रमाणपत्र पुनः प्राप्त/अपग्रेड/नवीनीकृत करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2180"/>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
-        <translation>सैंडबॉक्सी को विंडोज़ की आगामी रिलीज़ों के साथ अद्यतन रखना और सभी वेब ब्राउज़रों के साथ संगत रखना एक कभी न ख़त्म होने वाला प्रयास है। आप &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt; द्वारा विकास का समर्थन कर सकते हैं, सीधे प्रोजेक्ट&lt;/a&gt; में योगदान कर सकते हैं, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; द्वारा अपना समर्थन दिखा सकते हैं, एक समर्थक प्रमाणपत्र &lt;/a&gt; खरीद सकते हैं, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt; द्वारा संरक्षक बन सकते हैं, Patreon&lt;/a&gt; पर सदस्यता ले सकते हैं, या &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal के माध्यम से दान&lt;/a&gt;.&lt;br /&gt;आपका समर्थन सैंडबॉक्सी की उन्नति और रखरखाव में महत्वपूर्ण भूमिका निभाता है।</translation>
+        <translation type="vanished">सैंडबॉक्सी को विंडोज़ की आगामी रिलीज़ों के साथ अद्यतन रखना और सभी वेब ब्राउज़रों के साथ संगत रखना एक कभी न ख़त्म होने वाला प्रयास है। आप &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt; द्वारा विकास का समर्थन कर सकते हैं, सीधे प्रोजेक्ट&lt;/a&gt; में योगदान कर सकते हैं, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; द्वारा अपना समर्थन दिखा सकते हैं, एक समर्थक प्रमाणपत्र &lt;/a&gt; खरीद सकते हैं, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt; द्वारा संरक्षक बन सकते हैं, Patreon&lt;/a&gt; पर सदस्यता ले सकते हैं, या &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal के माध्यम से दान&lt;/a&gt;.&lt;br /&gt;आपका समर्थन सैंडबॉक्सी की उन्नति और रखरखाव में महत्वपूर्ण भूमिका निभाता है।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2079"/>
         <source>SBIE_-_____-_____-_____-_____</source>
-        <translation>एसबीआईई_-_____-_____-_____-_____</translation>
+        <translation type="vanished">एसबीआईई_-_____-_____-_____-_____</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2245"/>
         <source>Eval Cert</source>
-        <translation>इवल सर्टिफिकेट</translation>
+        <translation type="vanished">इवल सर्टिफिकेट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2341"/>
         <source>Update Settings</source>
-        <translation>सेटिंग्स अपडेट करें</translation>
+        <translation type="vanished">सेटिंग्स अपडेट करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2498"/>
         <source>Update Check Interval</source>
-        <translation>जाँच अंतराल अद्यतन करें</translation>
+        <translation type="vanished">जाँच अंतराल अद्यतन करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2668"/>
+        <location filename="Forms/SettingsWindow.ui" line="2424"/>
         <source>Sandbox &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;registry root&lt;/a&gt;: </source>
         <translation>सैंडबॉक्स &lt;a href=&quot;sbie://docs/keyrootpath&quot;&gt;रजिस्ट्री रूट&lt;/a&gt;: </translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2860"/>
+        <location filename="Forms/SettingsWindow.ui" line="2616"/>
         <source>Sandboxing features</source>
         <translation>सैंडबॉक्सिंग सुविधाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2932"/>
+        <location filename="Forms/SettingsWindow.ui" line="2688"/>
         <source>Change Password</source>
         <translation>पासवर्ड बदलें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2959"/>
+        <location filename="Forms/SettingsWindow.ui" line="2715"/>
         <source>Password must be entered in order to make changes</source>
         <translation>परिवर्तन करने के लिए पासवर्ड दर्ज करना होगा</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2939"/>
+        <location filename="Forms/SettingsWindow.ui" line="2695"/>
         <source>Only Administrator user accounts can make changes</source>
         <translation>केवल प्रशासक उपयोगकर्ता खाते ही परिवर्तन कर सकते हैं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3064"/>
+        <location filename="Forms/SettingsWindow.ui" line="2820"/>
         <source>Watch Sandboxie.ini for changes</source>
         <translation>परिवर्तनों के लिए Sandboxie.ini देखें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3358"/>
+        <location filename="Forms/SettingsWindow.ui" line="3114"/>
         <source>App Templates</source>
         <translation>ऐप टेम्प्लेट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3368"/>
+        <location filename="Forms/SettingsWindow.ui" line="3124"/>
         <source>App Compatibility</source>
         <translation>ऐप अनुकूलता</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2998"/>
+        <location filename="Forms/SettingsWindow.ui" line="2754"/>
         <source>Only Administrator user accounts can use Pause Forcing Programs command</source>
         <oldsource>Only Administrator user accounts can use Pause Forced Programs Rules command</oldsource>
         <translation>केवल प्रशासक उपयोगकर्ता खाते ही पॉज़ फ़ोर्सिंग प्रोग्राम कमांड का उपयोग कर सकते हैं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2562"/>
         <source>Portable root folder</source>
         <translation>पोर्टेबल रूट फ़ोल्डर</translation>
     </message>
@@ -16816,17 +18464,17 @@ How to confirm it worked:
         <translation>आम विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="855"/>
+        <location filename="Forms/SettingsWindow.ui" line="1064"/>
         <source>Show Icon in Systray:</source>
         <translation>सिस्ट्रे में चिह्न दिखाएँ:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2833"/>
+        <location filename="Forms/SettingsWindow.ui" line="2589"/>
         <source>Use Windows Filtering Platform to restrict network access</source>
         <translation>नेटवर्क एक्सेस को प्रतिबंधित करने के लिए विंडोज फ़िल्टरिंग प्लेटफ़ॉर्म का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2823"/>
+        <location filename="Forms/SettingsWindow.ui" line="2579"/>
         <source>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</source>
         <oldsource>Hook selected Win32k system calls to enable GPU acceleration (experimental)</oldsource>
         <translation>GPU त्वरण को सक्षम करने के लिए हुक ने Win32k सिस्टम कॉल का चयन किया (क्रोम, फ़ायरफ़ॉक्स और अधिक के लिए आवश्यक)</translation>
@@ -16838,52 +18486,52 @@ How to confirm it worked:
         <translation>प्रत्येक सैंडबॉक्स द्वारा व्याप्त डिस्क स्थान की गणना करें और प्रदर्शित करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="913"/>
+        <location filename="Forms/SettingsWindow.ui" line="1122"/>
         <source>Use Compact Box List</source>
         <translation>कॉम्पैक्ट बॉक्स सूची का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1175"/>
+        <location filename="Forms/SettingsWindow.ui" line="1384"/>
         <source>Interface Config</source>
         <translation>इंटरफ़ेस कॉन्फ़िग</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1250"/>
+        <location filename="Forms/SettingsWindow.ui" line="1459"/>
         <source>Make Box Icons match the Border Color</source>
         <translation>बॉक्स आइकन को बॉर्डर के रंग से मेल कराएं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1257"/>
+        <location filename="Forms/SettingsWindow.ui" line="1466"/>
         <source>Use a Page Tree in the Box Options instead of Nested Tabs *</source>
         <translation>नेस्टेड टैब्स के बजाय बॉक्स विकल्प में पेज ट्री का उपयोग करें *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1298"/>
+        <location filename="Forms/SettingsWindow.ui" line="1507"/>
         <source>Use large icons in box list *</source>
         <translation>बॉक्स सूची में बड़े आइकन का उपयोग करें*</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1388"/>
+        <location filename="Forms/SettingsWindow.ui" line="1597"/>
         <source>High DPI Scaling</source>
         <translation>उच्च डीपीआई स्केलिंग</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1308"/>
+        <location filename="Forms/SettingsWindow.ui" line="1517"/>
         <source>Don&apos;t show icons in menus *</source>
         <translation>मेनू में आइकन न दिखाएं*</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1216"/>
+        <location filename="Forms/SettingsWindow.ui" line="1425"/>
         <source>Use Dark Theme</source>
         <translation>डार्क थीम का प्रयोग करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1543"/>
+        <location filename="Forms/SettingsWindow.ui" line="1752"/>
         <source>Font Scaling</source>
         <translation>फ़ॉन्ट स्केलिंग</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1579"/>
+        <location filename="Forms/SettingsWindow.ui" line="1788"/>
         <source>(Restart required)</source>
         <translation>(पुनरारंभ करना आवश्यक है)</translation>
     </message>
@@ -16893,67 +18541,67 @@ How to confirm it worked:
         <translation>पुनर्प्राप्ति विंडो को हमेशा शीर्ष पर दिखाएं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1193"/>
+        <location filename="Forms/SettingsWindow.ui" line="1402"/>
         <source>Show &quot;Pizza&quot; Background in box list *</source>
         <oldsource>Show &quot;Pizza&quot; Background in box list*</oldsource>
         <translation>बॉक्स सूची में &quot;पिज्जा&quot; पृष्ठभूमि दिखाएं *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1401"/>
+        <location filename="Forms/SettingsWindow.ui" line="1610"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1291"/>
+        <location filename="Forms/SettingsWindow.ui" line="1500"/>
         <source>Alternate row background in lists</source>
         <translation>सूचियों में वैकल्पिक पंक्ति पृष्ठभूमि</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1226"/>
+        <location filename="Forms/SettingsWindow.ui" line="1435"/>
         <source>Use Fusion Theme</source>
         <translation>फ़्यूज़न थीम का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1045"/>
-        <location filename="Forms/SettingsWindow.ui" line="1875"/>
-        <location filename="Forms/SettingsWindow.ui" line="3186"/>
-        <location filename="Forms/SettingsWindow.ui" line="3399"/>
-        <location filename="Forms/SettingsWindow.ui" line="3569"/>
+        <location filename="Forms/SettingsWindow.ui" line="1254"/>
+        <location filename="Forms/SettingsWindow.ui" line="2100"/>
+        <location filename="Forms/SettingsWindow.ui" line="2942"/>
+        <location filename="Forms/SettingsWindow.ui" line="3155"/>
+        <location filename="Forms/SettingsWindow.ui" line="3325"/>
         <source>Name</source>
         <translation>नाम</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3191"/>
+        <location filename="Forms/SettingsWindow.ui" line="2947"/>
         <source>Path</source>
         <translation>पथ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3150"/>
+        <location filename="Forms/SettingsWindow.ui" line="2906"/>
         <source>Remove Program</source>
         <translation>प्रोग्राम हटाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3171"/>
+        <location filename="Forms/SettingsWindow.ui" line="2927"/>
         <source>Add Program</source>
         <translation>प्रोग्राम जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3140"/>
+        <location filename="Forms/SettingsWindow.ui" line="2896"/>
         <source>When any of the following programs is launched outside any sandbox, Sandboxie will issue message SBIE1301.</source>
         <translation>जब निम्नलिखित में से कोई भी प्रोग्राम किसी सैंडबॉक्स के बाहर लॉन्च किया जाता है, तो सैंडबॉक्सी SBIE1301 संदेश जारी करेगा।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3164"/>
+        <location filename="Forms/SettingsWindow.ui" line="2920"/>
         <source>Add Folder</source>
         <translation>फ़ोल्डर जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3120"/>
+        <location filename="Forms/SettingsWindow.ui" line="2876"/>
         <source>Prevent the listed programs from starting on this system</source>
         <translation>सूचीबद्ध प्रोग्रामों को इस सिस्टम पर प्रारंभ होने से रोकें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3178"/>
+        <location filename="Forms/SettingsWindow.ui" line="2934"/>
         <source>Issue message 1308 when a program fails to start</source>
         <translation>जब कोई प्रोग्राम प्रारंभ होने में विफल रहता है तो संदेश 1308 जारी करें</translation>
     </message>
@@ -16973,42 +18621,42 @@ How to confirm it worked:
         <translation>SBIE संदेश पॉपअप अक्षम करें (वे अभी भी संदेश टैब पर लॉग इन रहेंगे)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="775"/>
+        <location filename="Forms/SettingsWindow.ui" line="984"/>
         <source>Start Menu Integration</source>
         <translation>प्रारंभ मेनू एकीकरण</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="703"/>
+        <location filename="Forms/SettingsWindow.ui" line="912"/>
         <source>Scan shell folders and offer links in run menu</source>
         <translation>शेल फ़ोल्डरों को स्कैन करें और रन मेनू में लिंक प्रदान करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="736"/>
+        <location filename="Forms/SettingsWindow.ui" line="945"/>
         <source>Integrate with Host Start Menu</source>
         <translation>होस्ट स्टार्ट मेनू के साथ एकीकृत करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1337"/>
+        <location filename="Forms/SettingsWindow.ui" line="1546"/>
         <source>Use new config dialog layout *</source>
         <translation>नए कॉन्फ़िगरेशन संवाद लेआउट का उपयोग करें *</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3102"/>
+        <location filename="Forms/SettingsWindow.ui" line="2858"/>
         <source>Program Control</source>
         <translation>कार्यक्रम नियंत्रण</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3112"/>
+        <location filename="Forms/SettingsWindow.ui" line="2868"/>
         <source>Program Alerts</source>
         <translation>प्रोग्राम अलर्ट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3157"/>
+        <location filename="Forms/SettingsWindow.ui" line="2913"/>
         <source>Issue message 1301 when forced processes has been disabled</source>
         <translation>जब बलपूर्वक प्रक्रियाएँ अक्षम कर दी गई हों तो संदेश 1301 जारी करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2660"/>
+        <location filename="Forms/SettingsWindow.ui" line="2416"/>
         <source>Sandboxie Config</source>
         <oldsource>Config Protection</oldsource>
         <translation>सैंडबॉक्सी कॉन्फिग</translation>
@@ -17024,34 +18672,34 @@ How to confirm it worked:
         <translation>गेम/प्रेजेंटेशन मोड में होने पर पॉप-अप नोटिफिकेशन दबाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1185"/>
+        <location filename="Forms/SettingsWindow.ui" line="1394"/>
         <source>User Interface</source>
         <translation>प्रयोक्ता इंटरफ़ेस</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1023"/>
+        <location filename="Forms/SettingsWindow.ui" line="1232"/>
         <source>Run Menu</source>
         <translation>मेनू चलाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1070"/>
+        <location filename="Forms/SettingsWindow.ui" line="1279"/>
         <source>Add program</source>
         <translation>प्रोग्राम जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1128"/>
+        <location filename="Forms/SettingsWindow.ui" line="1337"/>
         <source>You can configure custom entries for all sandboxes run menus.</source>
         <translation>आप सभी सैंडबॉक्स रन मेनू के लिए कस्टम प्रविष्टियाँ कॉन्फ़िगर कर सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1150"/>
-        <location filename="Forms/SettingsWindow.ui" line="1854"/>
-        <location filename="Forms/SettingsWindow.ui" line="3589"/>
+        <location filename="Forms/SettingsWindow.ui" line="1359"/>
+        <location filename="Forms/SettingsWindow.ui" line="2079"/>
+        <location filename="Forms/SettingsWindow.ui" line="3345"/>
         <source>Remove</source>
         <translation>निकालना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1050"/>
+        <location filename="Forms/SettingsWindow.ui" line="1259"/>
         <source>Command Line</source>
         <translation>कमांड लाइन</translation>
     </message>
@@ -17077,80 +18725,77 @@ How to confirm it worked:
         <translation>सैंडमैन प्रारंभ होने पर सैंडबॉक्स की ऑटो-डिलीट स्थिति जांचें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <location filename="Forms/SettingsWindow.ui" line="889"/>
         <source>Integrate with Host Desktop</source>
         <translation>होस्ट डेस्कटॉप के साथ एकीकृत करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="789"/>
+        <location filename="Forms/SettingsWindow.ui" line="998"/>
         <source>Add &apos;Set Force in Sandbox&apos; to the context menu</source>
         <oldsource>Add ‘Set Force in Sandbox&apos; to the context menu</oldsource>
         <translation>संदर्भ मेनू में &apos;सैंडबॉक्स में बल सेट करें&apos; जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="696"/>
+        <location filename="Forms/SettingsWindow.ui" line="905"/>
         <source>Add &apos;Set Open Path in Sandbox&apos; to context menu</source>
         <translation>संदर्भ मेनू में &apos;सैंडबॉक्स में ओपन पाथ सेट करें&apos; जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="831"/>
+        <location filename="Forms/SettingsWindow.ui" line="1040"/>
         <source>System Tray</source>
         <translation>सिस्टम ट्रे</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="943"/>
+        <location filename="Forms/SettingsWindow.ui" line="1152"/>
         <source>On main window close:</source>
         <translation>मुख्य विंडो पर बंद करें:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="953"/>
+        <location filename="Forms/SettingsWindow.ui" line="1162"/>
         <source>Open/Close from/to tray with a single click</source>
         <translation>एक क्लिक से ट्रे को/से खोलें/बंद करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="960"/>
+        <location filename="Forms/SettingsWindow.ui" line="1169"/>
         <source>Minimize to tray</source>
         <translation>ट्रे पर छोटा करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1599"/>
+        <location filename="Forms/SettingsWindow.ui" line="1808"/>
         <source>Hide SandMan windows from screen capture (UI restart required)</source>
         <translation>स्क्रीन कैप्चर से सैंडमैन विंडो छुपाएं (यूआई पुनरारंभ आवश्यक)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1950"/>
+        <location filename="Forms/SettingsWindow.ui" line="2175"/>
         <source>Assign drive letter to Ram Disk</source>
         <translation>रैम डिस्क को ड्राइव लेटर असाइन करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2029"/>
+        <location filename="Forms/SettingsWindow.ui" line="2254"/>
         <source>When a Ram Disk is already mounted you need to unmount it for this option to take effect.</source>
         <translation>जब रैम डिस्क पहले से ही माउंट हो तो आपको इस विकल्प को प्रभावी करने के लिए इसे अनमाउंट करना होगा।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2032"/>
+        <location filename="Forms/SettingsWindow.ui" line="2257"/>
         <source>* takes effect on disk creation</source>
         <translation>* डिस्क निर्माण पर प्रभाव डालता है</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2046"/>
+        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Support &amp;&amp; Updates</source>
         <translation>&amp;&amp; अपडेट का समर्थन करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2132"/>
         <source>Cert Options</source>
-        <translation>प्रमाणपत्र विकल्प</translation>
+        <translation type="vanished">प्रमाणपत्र विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2161"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;प्रमाणपत्र उपयोग मार्गदर्शिका&lt;/a&gt;</translation>
+        <translation type="vanished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;प्रमाणपत्र उपयोग मार्गदर्शिका&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2106"/>
         <source>HwId: 00000000-0000-0000-0000-000000000000</source>
-        <translation>HwId: 00000000-0000-0000-0000-00000000000</translation>
+        <translation type="vanished">HwId: 00000000-0000-0000-0000-00000000000</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="141"/>
@@ -17158,105 +18803,94 @@ How to confirm it worked:
         <translation>सैंडमैन के बाहर निकलने पर सभी बॉक्सिंग प्रक्रियाएँ समाप्त कर दें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="802"/>
+        <location filename="Forms/SettingsWindow.ui" line="1011"/>
         <source>Sandboxed Desktop</source>
         <translation>सैंडबॉक्स्ड डेस्कटॉप</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="809"/>
+        <location filename="Forms/SettingsWindow.ui" line="1018"/>
         <source>Switch to sandboxed desktop when starting a process</source>
         <translation>प्रक्रिया शुरू करते समय सैंडबॉक्स वाले डेस्कटॉप पर स्विच करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="816"/>
+        <location filename="Forms/SettingsWindow.ui" line="1025"/>
         <source>Switch to sandboxed desktop with double click</source>
         <translation>डबल क्लिक के साथ सैंडबॉक्स वाले डेस्कटॉप पर स्विच करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1592"/>
+        <location filename="Forms/SettingsWindow.ui" line="1801"/>
         <source>Ini Editor Options</source>
         <translation>आईएनआई संपादक विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2271"/>
         <source>Cert Info</source>
-        <translation>प्रमाणित जानकारी</translation>
+        <translation type="vanished">प्रमाणित जानकारी</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2287"/>
         <source>Sandboxie-Plus Version: 0.0.0</source>
-        <translation>सैंडबॉक्सी-प्लस संस्करण: 0.0.0</translation>
+        <translation type="vanished">सैंडबॉक्सी-प्लस संस्करण: 0.0.0</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2297"/>
         <source>Sandboxie Updater</source>
-        <translation>सैंडबॉक्सी अपडेटर</translation>
+        <translation type="vanished">सैंडबॉक्सी अपडेटर</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2328"/>
         <source>Keep add-on list up to date</source>
-        <translation>ऐड-ऑन सूची को अद्यतन रखें</translation>
+        <translation type="vanished">ऐड-ऑन सूची को अद्यतन रखें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2385"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
-        <translation>इनसाइडर चैनल नई सुविधाओं और बगफिक्स तक शीघ्र पहुंच प्रदान करता है जो अंततः जनता के लिए जारी किए जाएंगे, साथ ही स्थिर चैनल से सभी प्रासंगिक सुधार भी होंगे। 
+        <translation type="vanished">इनसाइडर चैनल नई सुविधाओं और बगफिक्स तक शीघ्र पहुंच प्रदान करता है जो अंततः जनता के लिए जारी किए जाएंगे, साथ ही स्थिर चैनल से सभी प्रासंगिक सुधार भी होंगे। 
 पूर्वावलोकन चैनल के विपरीत, इसमें परीक्षण न किए गए, संभावित रूप से टूटने वाले, या प्रयोगात्मक परिवर्तन शामिल नहीं हैं जो व्यापक उपयोग के लिए तैयार नहीं हो सकते हैं।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2389"/>
         <source>Search in the Insider channel</source>
-        <translation>इनसाइडर चैनल में खोजें</translation>
+        <translation type="vanished">इनसाइडर चैनल में खोजें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2419"/>
         <source>New full installers from the selected release channel.</source>
-        <translation>चयनित रिलीज़ चैनल से नए पूर्ण इंस्टॉलर।</translation>
+        <translation type="vanished">चयनित रिलीज़ चैनल से नए पूर्ण इंस्टॉलर।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2422"/>
         <source>Full Upgrades</source>
-        <translation>पूर्ण उन्नयन</translation>
+        <translation type="vanished">पूर्ण उन्नयन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2432"/>
         <source>Check periodically for new Sandboxie-Plus versions</source>
-        <translation>नए सैंडबॉक्सी-प्लस संस्करणों के लिए समय-समय पर जाँच करें</translation>
+        <translation type="vanished">नए सैंडबॉक्सी-प्लस संस्करणों के लिए समय-समय पर जाँच करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2442"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider चैनल&lt;/a&gt; के बारे में अधिक जानकारी</translation>
+        <translation type="vanished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider चैनल&lt;/a&gt; के बारे में अधिक जानकारी</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2462"/>
         <source>Keep Troubleshooting scripts up to date</source>
-        <translation>समस्या निवारण स्क्रिप्ट को अद्यतित रखें</translation>
+        <translation type="vanished">समस्या निवारण स्क्रिप्ट को अद्यतित रखें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2777"/>
+        <location filename="Forms/SettingsWindow.ui" line="2533"/>
         <source>Default sandbox:</source>
         <translation>डिफ़ॉल्ट सैंडबॉक्स:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2847"/>
+        <location filename="Forms/SettingsWindow.ui" line="2603"/>
         <source>Use a Sandboxie login instead of an anonymous token</source>
         <translation>अनाम टोकन के बजाय सैंडबॉक्सी लॉगिन का उपयोग करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2684"/>
+        <location filename="Forms/SettingsWindow.ui" line="2440"/>
         <source>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token</source>
         <oldsource>Add &quot;Sandboxie\All Sandboxes&quot; group to the sandboxed token (experimental)</oldsource>
         <translation>सैंडबॉक्स वाले टोकन में &quot;सैंडबॉक्सी\ऑल सैंडबॉक्स&quot; समूह जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2813"/>
+        <location filename="Forms/SettingsWindow.ui" line="2569"/>
         <source>This feature protects the sandbox by restricting access, preventing other users from accessing the folder. Ensure the root folder path contains the %USER% macro so that each user gets a dedicated sandbox folder.</source>
         <translation>यह सुविधा अन्य उपयोगकर्ताओं को फ़ोल्डर तक पहुंचने से रोककर, पहुंच को प्रतिबंधित करके सैंडबॉक्स की सुरक्षा करती है। सुनिश्चित करें कि रूट फ़ोल्डर पथ में %USER% मैक्रो शामिल है ताकि प्रत्येक उपयोगकर्ता को एक समर्पित सैंडबॉक्स फ़ोल्डर मिल सके।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2816"/>
+        <location filename="Forms/SettingsWindow.ui" line="2572"/>
         <source>Restrict box root folder access to the the user whom created that sandbox</source>
         <translation>बॉक्स रूट फ़ोल्डर की पहुंच उस उपयोगकर्ता तक सीमित करें जिसने वह सैंडबॉक्स बनाया है</translation>
     </message>
@@ -17313,208 +18947,348 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="823"/>
+        <location filename="Forms/SettingsWindow.ui" line="578"/>
+        <source>Documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="604"/>
+        <source>Documentation Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="619"/>
+        <source>Open documentation using:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="630"/>
+        <source>Online documentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="635"/>
+        <source>Built-in documentation browser</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="640"/>
+        <source>Ask every time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="648"/>
+        <source>Online documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="658"/>
+        <source>Default uses the website selected for this build. Article availability and section links may differ between websites.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="662"/>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="667"/>
+        <source>Sandboxie-Plus Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="672"/>
+        <source>GitHub Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="680"/>
+        <source>Open online documentation when unavailable locally</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="687"/>
+        <source>Documentation source:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="697"/>
+        <source>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="701"/>
+        <source>Documentation and metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="706"/>
+        <source>Documentation only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="711"/>
+        <source>Metadata only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="718"/>
+        <source>Documentation language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="730"/>
+        <source>Automatic follows the interface language. Missing translations fall back to English.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="744"/>
+        <source>Package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="745"/>
+        <source>Location</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="750"/>
+        <source>Reload Documentation Packages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="751"/>
+        <source>Reopen local documentation archives and refresh the browser without restarting SandMan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="756"/>
+        <source>Build search index in background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="757"/>
+        <source>Prepare searchable document text when the offline browser opens. Existing search remains available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="762"/>
+        <source>Save search index between sessions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="763"/>
+        <source>Store extracted documentation text under Documentation/SearchCache in the configuration directory. Turning this off does not delete existing files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1032"/>
         <source>Remember last used box</source>
         <translation>आखिरी बार इस्तेमाल किया गया बॉक्स याद रखें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="936"/>
+        <location filename="Forms/SettingsWindow.ui" line="1145"/>
         <source>Show search box in tray menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="967"/>
+        <location filename="Forms/SettingsWindow.ui" line="1176"/>
         <source>Show custom box icons in tray list</source>
         <translation>ट्रे सूची में कस्टम बॉक्स आइकन दिखाएं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="974"/>
+        <location filename="Forms/SettingsWindow.ui" line="1183"/>
         <source>Show overlay icons for boxes in tray list</source>
         <translation>ट्रे सूची में बक्सों के लिए ओवरले आइकन दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="981"/>
+        <location filename="Forms/SettingsWindow.ui" line="1190"/>
         <source>Show box alias name instead of box name in tray list</source>
         <translation>ट्रे सूची में बॉक्स नाम के बजाय बॉक्स उपनाम नाम दिखाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="988"/>
+        <location filename="Forms/SettingsWindow.ui" line="1197"/>
         <source>Maximum displayed characters for compact tray aliases. Ignored when alias display is disabled (name limit is fixed to 32).</source>
         <translation>कॉम्पैक्ट ट्रे उपनामों के लिए अधिकतम प्रदर्शित वर्ण। उपनाम प्रदर्शन अक्षम होने पर अनदेखा किया जाता है (नाम सीमा 32 पर निर्धारित है)।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1004"/>
+        <location filename="Forms/SettingsWindow.ui" line="1213"/>
         <source>Tri-state behavior: unchecked = never, partially checked = only while Ctrl is held (default), checked = always.</source>
         <translation>त्रि-स्थिति व्यवहार: अनचेक = कभी नहीं, आंशिक रूप से चेक किया गया = केवल Ctrl दबाए रखने पर (डिफ़ॉल्ट), चेक किया गया = हमेशा।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1007"/>
+        <location filename="Forms/SettingsWindow.ui" line="1216"/>
         <source>Show sandbox status as tooltip in tray list</source>
         <translation>ट्रे सूची में टूलटिप के रूप में सैंडबॉक्स स्थिति दिखाएं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1236"/>
+        <location filename="Forms/SettingsWindow.ui" line="1445"/>
         <source>Controls whether display-only text uses the sandbox name, alias, or both. Compact views may show only the alias. Paths and internal sandbox identifiers always use the sandbox name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1274"/>
+        <location filename="Forms/SettingsWindow.ui" line="1483"/>
         <source>Pause task list refresh during interaction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1281"/>
+        <location filename="Forms/SettingsWindow.ui" line="1490"/>
         <source>Highlight unapplied changes in Options and Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1350"/>
+        <location filename="Forms/SettingsWindow.ui" line="1559"/>
         <source>Group state on start</source>
         <translation>प्रारंभ में समूह स्थिति</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1357"/>
+        <location filename="Forms/SettingsWindow.ui" line="1566"/>
         <source>Sandbox name display:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1606"/>
+        <location filename="Forms/SettingsWindow.ui" line="1815"/>
         <source>UI Font</source>
         <translation>यूआई फ़ॉन्ट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1628"/>
+        <location filename="Forms/SettingsWindow.ui" line="1837"/>
         <source>Select Font</source>
         <translation>फ़ॉन्ट चुनें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1638"/>
+        <location filename="Forms/SettingsWindow.ui" line="1847"/>
         <source>Reset Font</source>
         <translation>फ़ॉन्ट रीसेट करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1666"/>
+        <location filename="Forms/SettingsWindow.ui" line="1875"/>
         <source>Window Options</source>
         <translation>विंडो विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1677"/>
+        <location filename="Forms/SettingsWindow.ui" line="1886"/>
         <source>Support Dialog:</source>
         <translation>समर्थन संवाद:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1690"/>
+        <location filename="Forms/SettingsWindow.ui" line="1899"/>
         <source>File Recovery:</source>
         <translation>फ़ाइल पुनर्प्राप्ति:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1703"/>
+        <location filename="Forms/SettingsWindow.ui" line="1912"/>
         <source>Fallback:</source>
         <translation>मैदान छोड़ना:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1748"/>
+        <location filename="Forms/SettingsWindow.ui" line="1941"/>
+        <source>Documentation Browser:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Forms/SettingsWindow.ui" line="1973"/>
         <source>Non-main:</source>
         <translation>गैर-मुख्य:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1764"/>
+        <location filename="Forms/SettingsWindow.ui" line="1989"/>
         <source>Hint: Specific window settings override non-main settings. Fallback is used when the target monitor cannot be used; when disabled, each window falls back to its default current-monitor behavior.</source>
         <translation>संकेत: विशिष्ट विंडो सेटिंग्स गैर-मुख्य सेटिंग्स को ओवरराइड करती हैं। फ़ॉलबैक का उपयोग तब किया जाता है जब लक्ष्य मॉनिटर का उपयोग नहीं किया जा सकता है; अक्षम होने पर, प्रत्येक विंडो अपने डिफ़ॉल्ट वर्तमान-मॉनीटर व्यवहार पर वापस आ जाती है।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1786"/>
+        <location filename="Forms/SettingsWindow.ui" line="2011"/>
         <source>Window Locations</source>
         <translation>विंडो स्थान</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1793"/>
+        <location filename="Forms/SettingsWindow.ui" line="2018"/>
         <source>Notifications:</source>
         <translation>सूचनाएं:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="1806"/>
+        <location filename="Forms/SettingsWindow.ui" line="2031"/>
         <source>Main:</source>
         <translation>मुख्य:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2525"/>
+        <location filename="Forms/SettingsWindow.ui" line="2281"/>
         <source>Troubleshooting</source>
         <translation type="unfinished">समस्या निवारण</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2546"/>
+        <location filename="Forms/SettingsWindow.ui" line="2302"/>
         <source>Record Diagnsotic Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2566"/>
+        <location filename="Forms/SettingsWindow.ui" line="2322"/>
         <source>Show Event Notification</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2573"/>
+        <location filename="Forms/SettingsWindow.ui" line="2329"/>
         <source>Monitor diagnostic events for issues and offer known remediations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2576"/>
+        <location filename="Forms/SettingsWindow.ui" line="2332"/>
         <source>Enable Automated Troubleshooting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2596"/>
+        <location filename="Forms/SettingsWindow.ui" line="2352"/>
         <source>Submit with one click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2603"/>
+        <location filename="Forms/SettingsWindow.ui" line="2359"/>
         <source>Diagnostic Report Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2610"/>
+        <location filename="Forms/SettingsWindow.ui" line="2366"/>
         <source>Submit Reports Automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2623"/>
+        <location filename="Forms/SettingsWindow.ui" line="2379"/>
         <source>Diagnostic Events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2909"/>
+        <location filename="Forms/SettingsWindow.ui" line="2665"/>
         <source>Use Sandboxie&apos;s own enhanced UAC prompt (recommended)</source>
         <oldsource>Use Sandboxie&apos;s own enhanced UAC prompt (experimental)</oldsource>
         <translation>सैंडबॉक्सी के स्वयं के उन्नत यूएसी प्रॉम्प्ट का उपयोग करें (अनुशंसित)</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2919"/>
+        <location filename="Forms/SettingsWindow.ui" line="2675"/>
         <source>Sandboxie.ini</source>
         <translation>Sandboxie.ini</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2952"/>
+        <location filename="Forms/SettingsWindow.ui" line="2708"/>
         <source>Add Portable Box</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2982"/>
+        <location filename="Forms/SettingsWindow.ui" line="2738"/>
         <source>Remove Entry</source>
         <translation>प्रविष्टि हटाएँ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2990"/>
+        <location filename="Forms/SettingsWindow.ui" line="2746"/>
         <source>Import Path</source>
         <translation>आयात पथ</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3077"/>
+        <location filename="Forms/SettingsWindow.ui" line="2833"/>
         <source>Sandbox Configuration</source>
         <translation>सैंडबॉक्स कॉन्फ़िगरेशन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3024"/>
+        <location filename="Forms/SettingsWindow.ui" line="2780"/>
         <source>Create Portable Box</source>
         <translation>पोर्टेबल बॉक्स बनाएं</translation>
     </message>
@@ -17523,99 +19297,99 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <translation type="vanished">पोर्टेबल बॉक्स आयात करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2966"/>
+        <location filename="Forms/SettingsWindow.ui" line="2722"/>
         <source>&lt;b&gt;Config protection applies only to Sandboxie.ini; portable box configuration is not protected by the below mechanisms.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Config सुरक्षा केवल Sandboxie.ini पोर्टेबल बॉक्स कॉन्फ़िगरेशन पर लागू होती है जो नीचे दिए गए तंत्र द्वारा संरक्षित नहीं है&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2925"/>
+        <location filename="Forms/SettingsWindow.ui" line="2681"/>
         <source>In the below list you can add paths to configuration inis of portable boxes</source>
         <translation>नीचे दी गई सूची में आप पोर्टेबल बॉक्स के कॉन्फ़िगरेशन इनिस में पथ जोड़ सकते हैं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3050"/>
+        <location filename="Forms/SettingsWindow.ui" line="2806"/>
         <source>Add Portable Root</source>
         <translation>पोर्टेबल रूट जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3199"/>
+        <location filename="Forms/SettingsWindow.ui" line="2955"/>
         <source>Issue message 1321 when a process has been forced into a sandbox</source>
         <oldsource>Issue message 1321 when a processes has been forced in to a sandbox</oldsource>
         <translation>जब किसी प्रक्रिया को सैंडबॉक्स में डाला गया हो तो संदेश 1321 जारी करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3209"/>
+        <location filename="Forms/SettingsWindow.ui" line="2965"/>
         <source>Force Process Options</source>
         <translation>बलपूर्वक प्रक्रिया विकल्प</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3237"/>
+        <location filename="Forms/SettingsWindow.ui" line="2993"/>
         <source>Force programs opening files from a sandbox to run in that sandbox.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3240"/>
+        <location filename="Forms/SettingsWindow.ui" line="2996"/>
         <source>Force programs opening boxed files into their sandbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3247"/>
+        <location filename="Forms/SettingsWindow.ui" line="3003"/>
         <source>Force files with a Mark of The Web into a sandbox</source>
         <translation>वेब के चिह्न वाली फ़ाइलों को सैंडबॉक्स में बाध्य करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3267"/>
+        <location filename="Forms/SettingsWindow.ui" line="3023"/>
         <source>Sandbox for MoTW marked files</source>
         <translation>MoTW चिह्नित फ़ाइलों के लिए सैंडबॉक्स</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3286"/>
+        <location filename="Forms/SettingsWindow.ui" line="3042"/>
         <source>USB Drive Sandboxing</source>
         <translation>यूएसबी ड्राइव सैंडबॉक्सिंग</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3302"/>
+        <location filename="Forms/SettingsWindow.ui" line="3058"/>
         <source>Volume</source>
         <translation>आयतन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3307"/>
+        <location filename="Forms/SettingsWindow.ui" line="3063"/>
         <source>Information</source>
         <translation>जानकारी</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3315"/>
+        <location filename="Forms/SettingsWindow.ui" line="3071"/>
         <source>Sandbox for USB drives:</source>
         <translation>यूएसबी ड्राइव के लिए सैंडबॉक्स:</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3331"/>
+        <location filename="Forms/SettingsWindow.ui" line="3087"/>
         <source>Automatically sandbox all attached USB drives</source>
         <translation>सभी संलग्न USB ड्राइव को स्वचालित रूप से सैंडबॉक्स करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3388"/>
+        <location filename="Forms/SettingsWindow.ui" line="3144"/>
         <source>&lt;a href=&quot;sbie://templates&quot;&gt;update compatibility templates now&lt;/a&gt;</source>
         <oldsource>&lt;a href=&quot;sbie://templates&quot;&gt;update compatybility templates now&lt;/a&gt;</oldsource>
         <translation>&lt;a href=&quot;sbie://templates&quot;&gt;संगतता टेम्प्लेट अभी अपडेट करें&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3431"/>
+        <location filename="Forms/SettingsWindow.ui" line="3187"/>
         <source>Check software compatibility again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3434"/>
+        <location filename="Forms/SettingsWindow.ui" line="3190"/>
         <source>Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3454"/>
+        <location filename="Forms/SettingsWindow.ui" line="3210"/>
         <source>In the future, don&apos;t check software compatibility</source>
         <translation>भविष्य में, सॉफ़्टवेयर अनुकूलता की जाँच न करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3629"/>
+        <location filename="Forms/SettingsWindow.ui" line="3385"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         Displays detailed tooltips when hovering over settings.&lt;br&gt;
@@ -17650,7 +19424,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3677"/>
+        <location filename="Forms/SettingsWindow.ui" line="3433"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;b&gt;Auto-Completion &amp; Case Correction&lt;/b&gt;&lt;br&gt;
@@ -17716,77 +19490,77 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3700"/>
+        <location filename="Forms/SettingsWindow.ui" line="3456"/>
         <source>Complete</source>
         <translation>पूरा</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3766"/>
+        <location filename="Forms/SettingsWindow.ui" line="3522"/>
         <source>Editor settings</source>
         <translation>संपादक सेटिंग</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3769"/>
+        <location filename="Forms/SettingsWindow.ui" line="3525"/>
         <source>⚙</source>
         <translation>⚙</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3647"/>
+        <location filename="Forms/SettingsWindow.ui" line="3403"/>
         <source>Tooltips</source>
         <translation>टूलटिप्स</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3750"/>
+        <location filename="Forms/SettingsWindow.ui" line="3506"/>
         <source>Validate</source>
         <translation>मान्य</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3424"/>
+        <location filename="Forms/SettingsWindow.ui" line="3180"/>
         <source>Enable</source>
         <translation>सक्षम</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3407"/>
+        <location filename="Forms/SettingsWindow.ui" line="3163"/>
         <source>Disable</source>
         <translation>अक्षम करना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3414"/>
+        <location filename="Forms/SettingsWindow.ui" line="3170"/>
         <source>Sandboxie has detected the following software applications in your system. Click OK to apply configuration settings, which will improve compatibility with these applications. These configuration settings will have effect in all existing sandboxes and in any new sandboxes.</source>
         <translation>सैंडबॉक्सी ने आपके सिस्टम में निम्नलिखित सॉफ़्टवेयर एप्लिकेशन का पता लगाया है। कॉन्फ़िगरेशन सेटिंग्स लागू करने के लिए ओके पर क्लिक करें, जिससे इन अनुप्रयोगों के साथ संगतता में सुधार होगा। ये कॉन्फ़िगरेशन सेटिंग्स सभी मौजूदा सैंडबॉक्स और किसी भी नए सैंडबॉक्स में प्रभावी होंगी।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3477"/>
+        <location filename="Forms/SettingsWindow.ui" line="3233"/>
         <source>Local Templates</source>
         <translation>स्थानीय टेम्पलेट</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3545"/>
+        <location filename="Forms/SettingsWindow.ui" line="3301"/>
         <source>Add Template</source>
         <translation>टेम्प्लेट जोड़ें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3513"/>
+        <location filename="Forms/SettingsWindow.ui" line="3269"/>
         <source>Text Filter</source>
         <translation>पाठ फ़िल्टर</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3523"/>
+        <location filename="Forms/SettingsWindow.ui" line="3279"/>
         <source>This list contains user created custom templates for sandbox options</source>
         <translation>इस सूची में सैंडबॉक्स विकल्पों के लिए उपयोगकर्ता द्वारा बनाए गए कस्टम टेम्पलेट शामिल हैं</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3558"/>
+        <location filename="Forms/SettingsWindow.ui" line="3314"/>
         <source>Open Template</source>
         <translation>टेम्प्लेट खोलें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3616"/>
+        <location filename="Forms/SettingsWindow.ui" line="3372"/>
         <source>Edit ini Section</source>
         <translation>आईएनआई अनुभाग संपादित करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3733"/>
+        <location filename="Forms/SettingsWindow.ui" line="3489"/>
         <source>&lt;html&gt;
     &lt;body&gt;
         &lt;p&gt;When enabled, settings will be checked and highlighted based on the INI file. Turn off to disable checking and highlighting.&lt;/p&gt;
@@ -17832,60 +19606,52 @@ Diagnostic data an agent reads can contain text written by programs inside a san
 &lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3713"/>
+        <location filename="Forms/SettingsWindow.ui" line="3469"/>
         <source>Save</source>
         <translation>बचाना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3667"/>
+        <location filename="Forms/SettingsWindow.ui" line="3423"/>
         <source>Edit ini</source>
         <translation>ini संपादित करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="3660"/>
+        <location filename="Forms/SettingsWindow.ui" line="3416"/>
         <source>Cancel</source>
         <translation>रद्द करना</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2365"/>
         <source>Incremental Updates</source>
         <oldsource>Version Updates</oldsource>
-        <translation>वृद्धिशील अद्यतन</translation>
+        <translation type="vanished">वृद्धिशील अद्यतन</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2362"/>
         <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
-        <translation>स्थापित संस्करण के लिए हॉटपैच, Templates.ini के अपडेट और अनुवाद।</translation>
+        <translation type="vanished">स्थापित संस्करण के लिए हॉटपैच, Templates.ini के अपडेट और अनुवाद।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2375"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
-        <translation>पूर्वावलोकन चैनल में नवीनतम GitHub प्री-रिलीज़ शामिल हैं।</translation>
+        <translation type="vanished">पूर्वावलोकन चैनल में नवीनतम GitHub प्री-रिलीज़ शामिल हैं।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2469"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
-        <translation>स्थिर चैनल में नवीनतम स्थिर GitHub रिलीज़ शामिल हैं।</translation>
+        <translation type="vanished">स्थिर चैनल में नवीनतम स्थिर GitHub रिलीज़ शामिल हैं।</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2472"/>
         <source>Search in the Stable channel</source>
-        <translation>स्थिर चैनल में खोजें</translation>
+        <translation type="vanished">स्थिर चैनल में खोजें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2378"/>
         <source>Search in the Preview channel</source>
-        <translation>पूर्वावलोकन चैनल में खोजें</translation>
+        <translation type="vanished">पूर्वावलोकन चैनल में खोजें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2086"/>
         <source>In the future, don&apos;t notify about certificate expiration</source>
-        <translation>भविष्य में प्रमाणपत्र की समाप्ति के बारे में सूचित न करें</translation>
+        <translation type="vanished">भविष्य में प्रमाणपत्र की समाप्ति के बारे में सूचित न करें</translation>
     </message>
     <message>
-        <location filename="Forms/SettingsWindow.ui" line="2228"/>
         <source>Enter the support certificate here</source>
-        <translation>यहां समर्थन प्रमाणपत्र दर्ज करें</translation>
+        <translation type="vanished">यहां समर्थन प्रमाणपत्र दर्ज करें</translation>
     </message>
 </context>
 <context>
@@ -17962,6 +19728,49 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <location filename="Forms/SnapshotsWindow.ui" line="163"/>
         <source>Take Snapshot</source>
         <translation>आशुचित्र लें</translation>
+    </message>
+</context>
+<context>
+    <name>SupportPage</name>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="6"/>
+        <source>Support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="29"/>
+        <source>SBIE_-_____-_____-_____-_____</source>
+        <translation type="unfinished">एसबीआईई_-_____-_____-_____-_____</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="43"/>
+        <source>Get</source>
+        <translation type="unfinished">पाना</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="56"/>
+        <source>HwId: 00000000-0000-0000-0000-000000000000</source>
+        <translation type="unfinished">HwId: 00000000-0000-0000-0000-00000000000</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="82"/>
+        <source>Cert Options</source>
+        <translation type="unfinished">प्रमाणपत्र विकल्प</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="178"/>
+        <source>Enter the support certificate here</source>
+        <translation type="unfinished">यहां समर्थन प्रमाणपत्र दर्ज करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="195"/>
+        <source>Eval Cert</source>
+        <translation type="unfinished">इवल सर्टिफिकेट</translation>
+    </message>
+    <message>
+        <location filename="../Support/SupportPage.ui" line="221"/>
+        <source>Cert Info</source>
+        <translation type="unfinished">प्रमाणित जानकारी</translation>
     </message>
 </context>
 <context>
@@ -18092,6 +19901,76 @@ Diagnostic data an agent reads can contain text written by programs inside a san
         <location filename="Forms/TestProxyDialog.ui" line="457"/>
         <source>Increase ping count to improve the accuracy of the average latency calculation. More pings help to ensure that the average is representative of typical network conditions.</source>
         <translation>औसत विलंबता गणना की सटीकता में सुधार के लिए पिंग गिनती बढ़ाएँ। अधिक पिंग यह सुनिश्चित करने में मदद करते हैं कि औसत विशिष्ट नेटवर्क स्थितियों का प्रतिनिधि है।</translation>
+    </message>
+</context>
+<context>
+    <name>UpdaterPage</name>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="6"/>
+        <source>Updater</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="43"/>
+        <source>Update Settings</source>
+        <translation type="unfinished">सेटिंग्स अपडेट करें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="64"/>
+        <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
+        <translation type="unfinished">स्थापित संस्करण के लिए हॉटपैच, Templates.ini के अपडेट और अनुवाद।</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="67"/>
+        <source>Incremental Updates</source>
+        <translation type="unfinished">वृद्धिशील अद्यतन</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="77"/>
+        <source>The preview channel contains the latest GitHub pre-releases.</source>
+        <translation type="unfinished">पूर्वावलोकन चैनल में नवीनतम GitHub प्री-रिलीज़ शामिल हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="80"/>
+        <source>Search in the Preview channel</source>
+        <translation type="unfinished">पूर्वावलोकन चैनल में खोजें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="87"/>
+        <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
+Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
+        <translation type="unfinished">इनसाइडर चैनल नई सुविधाओं और बगफिक्स तक शीघ्र पहुंच प्रदान करता है जो अंततः जनता के लिए जारी किए जाएंगे, साथ ही स्थिर चैनल से सभी प्रासंगिक सुधार भी होंगे। 
+पूर्वावलोकन चैनल के विपरीत, इसमें परीक्षण न किए गए, संभावित रूप से टूटने वाले, या प्रयोगात्मक परिवर्तन शामिल नहीं हैं जो व्यापक उपयोग के लिए तैयार नहीं हो सकते हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="91"/>
+        <source>Search in the Insider channel</source>
+        <translation type="unfinished">इनसाइडर चैनल में खोजें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="121"/>
+        <source>New full installers from the selected release channel.</source>
+        <translation type="unfinished">चयनित रिलीज़ चैनल से नए पूर्ण इंस्टॉलर।</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="124"/>
+        <source>Full Upgrades</source>
+        <translation type="unfinished">पूर्ण उन्नयन</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="164"/>
+        <source>The stable channel contains the latest stable GitHub releases.</source>
+        <translation type="unfinished">स्थिर चैनल में नवीनतम स्थिर GitHub रिलीज़ शामिल हैं।</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="167"/>
+        <source>Search in the Stable channel</source>
+        <translation type="unfinished">स्थिर चैनल में खोजें</translation>
+    </message>
+    <message>
+        <location filename="../Support/UpdaterPage.ui" line="193"/>
+        <source>Update Check Interval</source>
+        <translation type="unfinished">जाँच अंतराल अद्यतन करें</translation>
     </message>
 </context>
 </TS>

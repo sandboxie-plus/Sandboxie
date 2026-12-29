@@ -1591,7 +1591,7 @@ void COptionsWindow::UpdateBoxSecurity()
 void COptionsWindow::OnSecurityMode()
 {
 	if (ui.chkSecurityMode->isChecked() || (ui.chkLockDown->isEnabled() && ui.chkLockDown->isChecked()) || (ui.chkRestrictDevices->isEnabled() && ui.chkRestrictDevices->isChecked()))
-		theGUI->CheckCertificate(this, 0);
+		CSbieCert::CheckCertificate(this, 0);
 
 	UpdateBoxSecurity();
 
@@ -1958,7 +1958,7 @@ void COptionsWindow::OnDiskChanged()
 {
 	if (sender() == ui.chkEncrypt) {
 		if (ui.chkEncrypt->isChecked())
-			theGUI->CheckCertificate(this, 1);
+			CSbieCert::CheckCertificate(this, 1);
 	}
 
 	if (ui.chkRamBox->isChecked()) {

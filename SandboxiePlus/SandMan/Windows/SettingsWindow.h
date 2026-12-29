@@ -54,17 +54,7 @@ public:
 	static void RemoveContextMenu();
 	static bool AddBrowserIcon();
 
-	static bool ApplyCertificate(const QByteArray &Certificate, QWidget* widget);
-	static void LoadCertificate(QString CertPath = QString());
-	static bool	TryRefreshCert(QWidget* parent, QObject* receiver, const char* member);
-	static bool	CertRefreshRequired();
-
-	static QString GetCertType();
-	static QColor GetCertColor();
-	static QString GetCertLevel();
 	static bool ConfirmFileRootPathChange(QWidget* Parent, bool MultipleBoxes);
-
-	static void StartEval(QWidget* parent, QObject* receiver, const char* member);
 
 	void LoadCompletionConsent();
 	void SaveCompletionConsent();
@@ -160,19 +150,6 @@ private slots:
 	void OnCancelEdit();
 
 
-	void CertChanged();
-	void KeyChanged();
-	void UpdateCert();
-	void OnGetCert();
-	void OnCertData(const QByteArray& Certificate, const QVariantMap& Params);
-	void ApplyCert();
-	void UpdateUpdater();
-	void OnStartEval();
-
-	void GetUpdates();
-	void OnUpdateData(const QVariantMap& Data, const QVariantMap& Params);
-	void OnUpdate(const QString& Channel);
-
 #ifdef SBIE_HAS_DIAG_EVENTS
 	void OnDiagChanged();
 #endif
@@ -213,8 +190,6 @@ protected:
 	void UpdateAutoCompletion();
 	void ApplyAutoCompletionMode(int state);
 
-	void	InitSupport();
-
 	bool	m_bRebuildUI;
 	bool	m_HoldChange;
 	CPendingChanges m_PendingChanges{this, &m_HoldChange, -1, true};
@@ -232,8 +207,6 @@ protected:
 	bool	m_ProtectionChanged;
 	bool	m_GeneralChanged;
 	bool	m_FeaturesChanged;
-	bool	m_CertChanged;
-	QVariantMap m_UpdateData;
 	QString m_OriginalFileRootPath;
 
 private:
@@ -253,6 +226,9 @@ private:
 	int m_AutoPackageWidth = -1;
 	Ui::SettingsWindow ui;
 
+	class CSupportPage* m_pSupportPage = nullptr;	// "Support && Updates": the certificate
+	class CUpdaterPage* m_pUpdaterPage = nullptr;	// and the updater (SandboxiePlus\Support)
+
 	class CCodeEdit* m_pCodeEdit = nullptr;
 	class CIniHighlighter* m_pIniHighlighter = nullptr;
 
@@ -270,15 +246,5 @@ void WindowsMoveFile(const QString& from, const QString& to);
 
 extern quint32 g_FeatureFlags;
 
-extern QByteArray g_Certificate;
-
-#ifdef _WIN32
-#include "../../Sandboxie/core/drv/verify.h"
-#else
-#include "../../QBoxBase/BoxCert.h" // the same, for the other backends
-#endif
-
-extern SCertInfo g_CertInfo;
-
-#define EVAL_MAX 3		// for UI only actual limits enforced on server
-#define EVAL_DAYS 10	
+// the certificate (g_Certificate, g_CertInfo, CSupportCert, CSbieCert), for the files that include this one
+#include "../SbieSupport.h"	

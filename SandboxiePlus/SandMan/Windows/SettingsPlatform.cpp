@@ -84,7 +84,7 @@ void CSettingsWindow::ApplyPlatform()
 		// Interface
 		{ ui.chkHideCore, Sbie }, { ui.chkHide, Sbie },
 		// Updater
-		{ ui.chkUpdateAddons, Sbie }, { ui.chkUpdateIssues, Sbie },
+		{ m_pUpdaterPage->Option("Options/CheckForAddons"), Sbie }, { m_pUpdaterPage->Option("Options/CheckForIssues"), Sbie },
 		// Advanced: where the registry and the objects of a box are kept, and what the driver does
 		{ ui.label_16, Sbie }, { ui.regRoot, Sbie }, { ui.label_17, Sbie }, { ui.ipcRoot, Sbie }, { ui.chkAutoRoot, Sbie },
 		{ ui.lblBoxFeatures, Sbie }, { ui.chkSbieAll, Sbie }, { ui.chkObjCb, Sbie }, { ui.chkLockBox, Sbie }, { ui.chkWin32k, Sbie },

@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
 #endif
 
 	if (QFile::exists(AppDir + "/Certificate.dat"))
-		CSettingsWindow::LoadCertificate(AppDir + "/Certificate.dat");
+		CSupportCert::LoadCertificate(AppDir + "/Certificate.dat");
 
 	// use AppFolder/PlusData when present, else fallback to AppFolder
 	QString ConfDir = AppDir + "/PlusData";

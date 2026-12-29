@@ -250,10 +250,30 @@
     <ClCompile Include="Models\NtObjectModel.cpp" />
     <ClCompile Include="Models\TraceModel.cpp" />
     <ClCompile Include="Models\SbieModel.cpp" />
-    <ClCompile Include="OnlineUpdater.cpp" />
     <ClCompile Include="AddonManager.cpp" />
     <ClCompile Include="BoxTransfer.cpp" />
     <ClCompile Include="SandMan.cpp" />
+    <ClCompile Include="..\Support\OnlineUpdater.cpp">
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\Support\SupportCert.cpp">
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\Support\SupportDialog.cpp">
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\Support\SupportPage.cpp">
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\Support\UpdaterPage.cpp">
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>stdafx.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="SbieSupport.cpp" />
     <ClCompile Include="SandManRecovery.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">true</ExcludedFromBuild>
@@ -407,7 +427,6 @@
     <ClCompile Include="Windows\ShellBoxSelector.cpp" />
     <ClCompile Include="Windows\SettingsWindow.cpp" />
     <ClCompile Include="Windows\SnapshotsWindow.cpp" />
-    <ClCompile Include="Windows\SupportDialog.cpp" />
     <ClCompile Include="Wizards\BoxAssistant.cpp" />
     <ClCompile Include="Wizards\NewBoxWizard.cpp" />
     <ClCompile Include="Wizards\SetupWizard.cpp" />
@@ -425,9 +444,13 @@
     <QtMoc Include="Views\StackView.h" />
     <QtMoc Include="Wizards\TemplateWizard.h" />
     <QtMoc Include="Wizards\NewBoxWizard.h" />
-    <QtMoc Include="OnlineUpdater.h" />
+    <QtMoc Include="..\Support\OnlineUpdater.h" />
     <QtMoc Include="Views\FileView.h" />
-    <QtMoc Include="Windows\SupportDialog.h" />
+    <QtMoc Include="SbieSupport.h" />
+    <QtMoc Include="..\Support\SupportCert.h" />
+    <QtMoc Include="..\Support\SupportDialog.h" />
+    <QtMoc Include="..\Support\SupportPage.h" />
+    <QtMoc Include="..\Support\UpdaterPage.h" />
     <QtMoc Include="Wizards\SetupWizard.h" />
     <QtMoc Include="Windows\SelectBoxWindow.h" />
     <QtMoc Include="Views\TraceView.h" />
@@ -454,6 +477,7 @@
     <QtMoc Include="Engine\JSEngineExt.h" />
     <QtMoc Include="Engine\ScriptManager.h" />
     <ClInclude Include="CustomStyles.h" />
+    <ClInclude Include="SupportConfig.h" />
     <ClInclude Include="Mcp\McpClientSetup.h" />
     <QtMoc Include="Mcp\McpConnectDialog.h" />
     <QtMoc Include="Mcp\McpSessionWindow.h" />
@@ -522,6 +546,8 @@
     <QtUic Include="Forms\SelectBoxWindow.ui" />
     <QtUic Include="Forms\ShellBoxSelector.ui" />
     <QtUic Include="Forms\SettingsWindow.ui" />
+    <QtUic Include="..\Support\SupportPage.ui" />
+    <QtUic Include="..\Support\UpdaterPage.ui" />
     <QtUic Include="Forms\SnapshotsWindow.ui" />
     <QtUic Include="Forms\TestProxyDialog.ui" />
   </ItemGroup>

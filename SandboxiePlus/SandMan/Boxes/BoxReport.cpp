@@ -4,7 +4,7 @@
 #include "../SandMan.h"
 #include "SbiePlusAPI.h"
 #include "../Views/TraceView.h"
-#include "../OnlineUpdater.h"
+#include "../SbieSupport.h"
 #include "../../MiscHelpers/Archive/Archive.h"
 #include "../../MiscHelpers/Common/NetworkAccessManager.h"
 #include <QHttpMultiPart>

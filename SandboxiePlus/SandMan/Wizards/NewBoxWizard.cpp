@@ -757,7 +757,7 @@ void CBoxTypePage::OnBoxTypChanged()
 #else
     if(BoxType != CSandBoxPlus::eOpen) // every isolated type
 #endif
-		theGUI->CheckCertificate(this, BlackBox ? 1 : 0);
+		CSbieCert::CheckCertificate(this, BlackBox ? 1 : 0);
 
     emit completeChanged();
 }

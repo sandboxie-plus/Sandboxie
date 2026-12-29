@@ -30,9 +30,13 @@ add_executable(SandMan WIN32
     Windows/SnapshotsWindow.cpp
     Windows/SelectBoxWindow.cpp
     Windows/ShellBoxSelector.cpp
-    Windows/SupportDialog.cpp
     Windows/TestProxyDialog.cpp
-    OnlineUpdater.cpp
+    ../Support/OnlineUpdater.cpp
+    ../Support/SupportCert.cpp
+    ../Support/SupportDialog.cpp
+    SbieSupport.cpp
+    ../Support/SupportPage.cpp
+    ../Support/UpdaterPage.cpp
     Wizards/NewBoxWizard.cpp
     Wizards/TemplateWizard.cpp
     Wizards/SetupWizard.cpp
@@ -109,9 +113,14 @@ add_executable(SandMan WIN32
     Windows/EditorSettingsWindow.h
     Windows/SelectBoxWindow.h
     Windows/ShellBoxSelector.h
-    Windows/SupportDialog.h
     Windows/TestProxyDialog.h
-    OnlineUpdater.h
+    ../Support/OnlineUpdater.h
+    ../Support/SupportCert.h
+    ../Support/SupportDialog.h
+    SbieSupport.h
+    SupportConfig.h
+    ../Support/SupportPage.h
+    ../Support/UpdaterPage.h
     Wizards/NewBoxWizard.h
     Wizards/TemplateWizard.h
     Wizards/SetupWizard.h
@@ -163,6 +172,8 @@ add_executable(SandMan WIN32
     Forms/ExtractDialog.ui
     Forms/RenameSandboxDialog.ui
     Forms/TestProxyDialog.ui
+    ../Support/SupportPage.ui
+    ../Support/UpdaterPage.ui
 
     Resources/SandMan.qrc
 )

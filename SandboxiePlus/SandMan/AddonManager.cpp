@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "AddonManager.h"
 #include "SandMan.h"
-#include "OnlineUpdater.h"
+#include "SbieSupport.h"
 #include "../MiscHelpers/Common/Common.h"
 #include "../MiscHelpers/Common/OtherFunctions.h"
 #include <QUrlQuery>
@@ -236,7 +236,6 @@ SB_PROGRESS CAddonManager::RemoveAddon(const QString& Id)
 	return SB_PROGRESS(OP_ASYNC, pAddon->pProgress);
 }
 
-QString GetUpdErrorStr(int exitCode);
 
 QString GetUpdErrorStr2(int exitCode)
 {
@@ -247,22 +246,23 @@ QString GetUpdErrorStr2(int exitCode)
 	case ERROR_BAD_ADDON: return CAddonManager::tr("Missing installation instructions");
 	case ERROR_BAD_ADDON2: return CAddonManager::tr("Executing add-on setup failed");
 	case ERROR_DELETE: return CAddonManager::tr("Failed to delete a file during add-on removal");
-	default: return GetUpdErrorStr(exitCode);
+	default: return COnlineUpdater::GetUpdErrorStr(exitCode);
 	}
 }
 
 void CAddonManager::RunUpdaterAsync(CAddonPtr pAddon, const QStringList& Params)
 {
+	int ExitCode = 0;
 #ifdef _DEBUG
-	CSbieResult<int> Status = COnlineUpdater::RunUpdater(Params, false, true);
+	bool bStarted = COnlineUpdater::RunUpdater(Params, false, true, &ExitCode);
 #else
-	CSbieResult<int> Status = COnlineUpdater::RunUpdater(Params, true, true);
+	bool bStarted = COnlineUpdater::RunUpdater(Params, true, true, &ExitCode);
 #endif
 
-	if(Status.IsError())
+	if(!bStarted)
 		pAddon->pProgress->Finish(SB_ERR(SB_OtherError, QVariantList() << tr("Updater failed to perform add-on operation")));
-	else if(Status.GetValue() < 0)
-		pAddon->pProgress->Finish(SB_ERR(SB_OtherError, QVariantList() << tr("Updater failed to perform add-on operation, error: %1").arg(GetUpdErrorStr2(Status.GetValue()))));
+	else if(ExitCode < 0)
+		pAddon->pProgress->Finish(SB_ERR(SB_OtherError, QVariantList() << tr("Updater failed to perform add-on operation, error: %1").arg(GetUpdErrorStr2(ExitCode))));
 	else
 		pAddon->pProgress->Finish(SB_OK);
 	pAddon->pProgress.clear();

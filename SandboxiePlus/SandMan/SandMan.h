@@ -7,6 +7,7 @@
 #include "../MiscHelpers/Common/PanelView.h"
 #include "../MiscHelpers/Common/ProgressDialog.h"
 #include <QTranslator>
+#include <QUrl>
 
 #include "../version.h"
 
@@ -21,6 +22,8 @@ class CFileView;
 class CBoxBorder;
 class CSbieTemplatesEx;
 class CMcpServer;
+class CDocumentation;
+class CDocumentationWindow;
 class CMcpSessionWindow;
 class CTraceView;
 class CLogAutoScroll;
@@ -71,6 +74,11 @@ public:
 		QString ProcessName;
 		QString BoxName;
 		EKind Kind = eSbieMessage;
+
+		bool SameContext(const SSbieMsg& other) const {
+			return Kind == other.Kind && MsgCode == other.MsgCode && MsgData == other.MsgData
+				&& ProcessName == other.ProcessName && BoxName == other.BoxName;
+		}
 	};
 
 	// Bounded, because this takes diagnostic events and notices as well and a
@@ -81,6 +89,19 @@ public:
 	// Read-only, and deliberately not a copy: both the engine and the MCP
 	// server read this list in place.
 	const QVector<SSbieMsg>& GetMessageLog() const { return m_MessageLog; }
+
+	CDocumentation*		GetDocumentation(bool refresh = false);
+	static bool			DocumentationName(const QUrl& url, QString& name);
+	static QUrl			OnlineDocumentationUrl(const QString& path, const QString& fragment, const QString& setting = QString());
+	void				OpenOnlineDocumentation(const QString& path, const QString& fragment, const QString& setting = QString());
+	void				OpenSettingDocumentation(const QString& name, char context, bool activate = true);
+	enum DocumentationSource { CombinedSource, DocumentationOnly, MetadataOnly };
+	DocumentationSource GetDocumentationSource() const;
+	void				SetDocumentationSource(int source);
+	bool				LoadTranslation(QTranslator& translator, const QString& Lang, const QString& Module, QString* pLangDir = nullptr);
+	void				SetDocumentationLanguage(const QString& language, bool interfaceChanged = false);
+	void				ReloadDocumentation();
+	bool				IsFollowingDocumentation() const;
 
 	// NULL until armed. The endpoint is configured, the arming is deliberate.
 	CMcpServer*			GetMcpServer() { return m_pMcpServerImpl; }
@@ -149,6 +170,8 @@ public:
 
 	QString				FormatSbieMessage(quint32 MsgCode, const QStringList& MsgData, QString ProcessName, QString* pLink = NULL);
 	QString				MakeSbieMsgLink(quint32 MsgCode, const QStringList& MsgData, QString ProcessName);
+	void				OpenMessageDocumentation(const SSbieMsg& msg);
+	void				OpenWizardMessageDocumentation(quint32 code, QString link);
 
 	static void			SafeShow(QWidget* pWidget);
 	int					SafeExec(QDialog* pDialog);
@@ -201,6 +224,9 @@ public:
 	static void			Restart(bool AsAdmin = false);
 
 signals:
+	void				DocumentationSourceChanged(int source);
+	void				DocumentationChanged(bool reloaded);
+	void				DocumentationIndexChanged();
 	void				CompatCheckChanged();
 
 	void				DrivesChanged();
@@ -219,8 +245,19 @@ protected:
 	static void			RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam, const QString& BoxName, const QList<QPair<QString, QString>>& FileList, const QStringList& Checkers, int Action = 0);
 	static void			CheckFilesAsync(const CSbieProgressPtr& pProgress, const QString& BoxName, const QStringList &Files, const QStringList& Checkers);
 
-	void				AddLogMessage(const QDateTime& TimeStamp, const QString& Message, const QString& Link = QString());
-	void				AddLogMessageNow(const QDateTime& TimeStamp, const QString& Message, const QString& Link, int Count);
+	void				QueueMessage(const SSbieMsg& msg);
+	void				AddLogMessageNow(const SSbieMsg& msg, const QString& Message, const QString& Link, int Count);
+	void				SetupMessageActions();
+	void				ShowMessageDetails(QTreeWidgetItem* item);
+	void				OpenMessageLink(QString link, SSbieMsg msg);
+	bool				HandleMessageDocumentation(quint32 code);
+	void				OpenBrowser(QUrl url, const SSbieMsg* msg);
+	bool				RouteDocumentation(const QUrl& url);
+	enum class DocumentationTarget { Online, Offline, Cancel };
+	DocumentationTarget ChooseDocumentationTarget();
+	CDocumentationWindow* GetDocumentationWindow();
+	void				TroubleshootMessage(const SSbieMsg& msg);
+	void				ShowMessageAssistant(quint32 code, const QStringList& data, const QString& process, const QString& box);
 	void				ScheduleMessageLogFlush();
 	
 #ifdef SBIE_HAS_DIAG_EVENTS
@@ -247,6 +284,9 @@ protected:
 	QString				m_BoxDesktop;
 	CSbieTemplatesEx*	m_SbieTemplates;
 	int					m_CompatChecks = 0;
+	QScopedPointer<CDocumentation> m_Documentation;
+	QPointer<CDocumentationWindow> m_pDocumentationWindow;
+	QUrl				m_OnlineDocumentationTarget;
 	CMcpServer*         m_pMcpServerImpl;
 	// Rate limiting for the doorbell: a client that retries in a loop must not
 	// be able to put a prompt on screen repeatedly, and a declined prompt is a
@@ -276,7 +316,7 @@ protected:
 	QVector<SSbieMsg>	m_MessageLog;
 
 	struct SPendingMessageLogEntry {
-		QDateTime TimeStamp;
+		SSbieMsg Context;
 		QString Message;
 		QString Link;
 		int Count;

@@ -10,7 +10,8 @@ public:
 	Q_INVOKABLE QString GetScript(const QString& Name);
 
 	void LoadIssues();
-	void LoadIssues(const QString& IssueDir);
+	void LoadIssues(const QString& IssueDir, bool silent = false);
+	void PrepareMessageIssues();
 
 	QMap<QString, QList<QVariantMap>> GetIssues() { return m_GroupedIssues; }
 
@@ -26,6 +27,7 @@ private slots:
     void OnDownload(const QString& Path, const QVariantMap& Params);
 
 private:
+	bool m_MessageIssuesChecked = false;
 	QMap<QString,QList<QVariantMap>> m_GroupedIssues;
 
 	QDateTime m_IssueDate;

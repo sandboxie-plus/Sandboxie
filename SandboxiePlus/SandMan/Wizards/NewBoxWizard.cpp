@@ -2,6 +2,8 @@
 #include "../Brand.h"
 
 #include "NewBoxWizard.h"
+#include "../Windows/DocumentationWindow.h"
+#include <QKeyEvent>
 #ifdef PRODUCT_WINEBOXIE
 #include "WineBoxPages.h"
 #endif
@@ -23,7 +25,17 @@ CNewBoxWizard::CNewBoxWizard(bool bAlowTemp, QWidget *parent)
     : QWizard(parent)
 {
     BrandFitSideLogo(this); // the picture at the side: as high as the wizard, whatever the fonts make of it
-    setPage(Page_Type, new CBoxTypePage(bAlowTemp));
+    m_pHelp = new CControlHelp(this, 's');
+    m_pHelp->EnableFollowing();
+    m_pSharedTemplateHelp = new QAction(tr("Shared Templates"), this);
+    m_pSharedTemplateHelp->setData(QStringLiteral("sbie://docs/PlusContent/shared-templates/"));
+    connect(m_pSharedTemplateHelp, &QAction::triggered, this, [this]() {
+        theGUI->OpenUrl(m_pSharedTemplateHelp->data().toUrl());
+    });
+    setPage(Page_Type, new CBoxTypePage(bAlowTemp, m_pHelp));
+    setPage(Page_Files, new CFilesPage(m_pHelp));
+    setPage(Page_Isolation, new CIsolationPage(m_pHelp));
+    setPage(Page_Advanced, new CAdvancedPage(m_pHelp, m_pSharedTemplateHelp));
 #ifdef PRODUCT_WINEBOXIE
     // a Wine box: which Wine and what kind of prefix, then what to install into it
     if (theAPI->GetTarget() == CBoxAPI::eTargetWine) {
@@ -31,15 +43,12 @@ CNewBoxWizard::CNewBoxWizard(bool bAlowTemp, QWidget *parent)
         setPage(Page_Components, new CWineComponentsPage);
     }
 #endif
-    setPage(Page_Files, new CFilesPage);
-    setPage(Page_Isolation, new CIsolationPage);
-    setPage(Page_Advanced, new CAdvancedPage);
     setPage(Page_Summary, new CSummaryPage);
 
     m_bAdvanced = theConf->GetBool("Options/AdvancedBoxWizard", false);
 
     setWizardStyle(ModernStyle);
-    //setOption(HaveHelpButton, true);
+    setOption(HaveHelpButton, true);
     setPixmap(QWizard::LogoPixmap, QPixmap(BrandAppIcon()).scaled(64, 64, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     connect(this, &QWizard::helpRequested, this, &CNewBoxWizard::showHelp);
@@ -49,9 +58,84 @@ CNewBoxWizard::CNewBoxWizard(bool bAlowTemp, QWidget *parent)
     setMinimumWidth(600 * theConf->GetInt("Options/FontScaling", 100) / 100);
 }
 
+static QStringList BoxTypeTopics(int type)
+{
+    switch (type) {
+    case CSandBoxPlus::eHardenedPlus: return { "UseSecurityMode", "UsePrivacyMode" };
+    case CSandBoxPlus::eHardened: return { "UseSecurityMode" };
+    case CSandBoxPlus::eDefaultPlus: return { "UsePrivacyMode" };
+    case CSandBoxPlus::eAppBoxPlus: return { "NoSecurityIsolation", "UsePrivacyMode", "Template_RpcPortBindingsExt" };
+    case CSandBoxPlus::eAppBox: return { "NoSecurityIsolation", "Template_RpcPortBindingsExt" };
+    case CSandBoxPlus::ePrivate: return { "UseFileImage", "ConfidentialBox" };
+    default: return { "UseSecurityMode", "UsePrivacyMode", "NoSecurityIsolation" };
+    }
+}
+
+void CNewBoxWizard::keyPressEvent(QKeyEvent* event)
+{
+    // CControlHelp handles bound controls first. Unbound controls use page help.
+    if (event->key() == Qt::Key_F1 && event->modifiers() == Qt::NoModifier) {
+        event->accept();
+        if (!event->isAutoRepeat())
+            showHelp();
+        return;
+    }
+    QWizard::keyPressEvent(event);
+}
+
 void CNewBoxWizard::showHelp()
 {
-
+    const bool summary = currentId() == Page_Summary;
+    QStringList topics;
+    if (currentId() == Page_Type || summary) {
+        const int type = field("boxType").toInt();
+        // Standard mode has no preset flags. Offer comparisons only on the type page.
+        if (!summary || type != CSandBoxPlus::eDefault)
+            topics = BoxTypeTopics(type);
+#ifndef USE_COMBO
+        if (field("blackBox").toBool())
+            topics << BoxTypeTopics(CSandBoxPlus::ePrivate);
+#endif
+        if (!summary || !field("boxNameAlias").toString().isEmpty())
+            topics << "BoxAlias";
+        if (field("autoRemove").toBool())
+            topics << "AutoRemove" << "AutoDelete";
+    }
+    if (currentId() == Page_Files || summary) {
+        topics << "FileRootPath";
+        const int version = field("boxVersion").toInt();
+        if (!summary || version == 1)
+            topics << "UseFileDeleteV2" << "UseRegDeleteV2";
+        if (!summary || !field("separateUser").toBool()) topics << "SeparateUserFolders";
+        if (!summary || field("useVolumeSN").toBool()) topics << "UseVolumeSerialNumbers";
+        if (!summary || field("autoDelete").toBool()) topics << "AutoDelete";
+        if (!summary || field("autoRecover").toBool()) topics << "AutoRecover";
+    }
+    if (currentId() == Page_Isolation || summary) {
+        const int network = field("blockNetwork").toInt();
+        if (!summary || network == 1) topics << "ClosedFilePath";
+        if (!summary || network == 2) topics << "AllowNetworkAccess";
+        if (!summary || !field("shareAccess").toBool()) topics << "BlockNetworkFiles";
+        if (!summary || (network && field("promptAccess").toBool())) topics << "PromptForInternetAccess";
+        if (!summary || field("dropAdmin").toBool()) topics << "DropAdminRights";
+        if (!summary || field("fakeAdmin").toBool()) topics << "FakeAdminRights";
+        if (!summary || field("msiServer").toBool()) topics << "MsiInstallerExemptions";
+        if (!summary || field("boxToken").toBool()) topics << "SandboxieLogon";
+    }
+    if (currentId() == Page_Advanced || summary) {
+        if (!summary || field("imagesProtection").toBool()) topics << "ProtectHostImages";
+        if (!summary || field("coverBoxedWindows").toBool()) topics << "CoverBoxedWindows";
+        if (!summary || field("sharedTemplate").toInt()) topics << "Template";
+    }
+    topics.removeDuplicates();
+    auto* anchor = button(HelpButton);
+    const bool shared = currentId() == Page_Advanced || (summary && field("sharedTemplate").toInt());
+    QAction* guide = shared ? m_pSharedTemplateHelp : nullptr;
+    if (currentId() == Page_Type)
+        guide = m_pHelp->BoxPresetGuide();
+    else if (currentId() == Page_Files)
+        guide = m_pHelp->VirtualizationGuide();
+    m_pHelp->ShowTopics(topics, anchor->mapToGlobal(anchor->rect().bottomLeft()), 0, guide);
 }
 
 QString CNewBoxWizard::CreateNewBox(bool bAlowTemp, QWidget* pParent)
@@ -383,7 +467,7 @@ QString CNewBoxWizard::GetDefaultLocation()
 // CBoxTypePage
 // 
 
-CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
+CBoxTypePage::CBoxTypePage(bool bAlowTemp, CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Create new Sandbox"));
@@ -407,6 +491,9 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
         "hence there will be a different level of isolation depending on the selected Box Type. "
         "Sandboxie can also protect your personal data from being accessed by processes running under its supervision."));
 #endif
+    const QString guide = QStringLiteral("sbie://docs/PlusContent/SandboxManagement/");
+    setProperty("documentationGuide", guide);
+    pTopLabel->setProperty("documentationGuide", guide);
 #ifdef PRODUCT_WINEBOXIE
     // a box here is a Wine prefix first; isolating it is what the types other than the open box add
     if (theAPI->GetTarget() != CBoxAPI::eTargetWindows)
@@ -464,6 +551,7 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
 
     registerField("boxName", m_pBoxName);
     registerField("boxNameAlias", m_pAlias);
+    help->Bind(m_pAlias, "BoxAlias");
     registerField("useGuidName", m_pUseGuidName);
     connect(m_pBoxName, &QLineEdit::textChanged, this, &CBoxTypePage::OnBoxNameChanged);
     connect(m_pUseGuidName, &QCheckBox::toggled, this, &CBoxTypePage::OnGuidNameToggled);
@@ -503,6 +591,8 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
         pC->setSizePolicy(QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed));
         pLayout->addWidget(pC);
         QLabel* pLabel = new QLabel(label);
+        help->BindTopics(pC, BoxTypeTopics(Type), 0, help->BoxPresetGuide());
+        help->BindTopics(pLabel, BoxTypeTopics(Type), 0, help->BoxPresetGuide());
         pLabel->setToolTip(tip);
         pLayout->addWidget(pLabel);
         connect(pLabel, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
@@ -511,6 +601,7 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
         layout->addWidget(pW, row, 1, 1, 2);
         if (Type != -1) {
             QLabel* pIcon = new QLabel();
+            help->BindTopics(pIcon, BoxTypeTopics(Type), 0, help->BoxPresetGuide());
             pIcon->setPixmap(theGUI->GetBoxIcon(Type).pixmap(16, 16));
             pIcon->setAlignment(Qt::AlignRight);
             pIcon->setContentsMargins(0, 2, 4, 0);
@@ -594,6 +685,10 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
     connect(m_pBoxType, SIGNAL(currentIndexChanged(int)), this, SLOT(OnBoxTypChanged()));
     layout->addWidget(m_pBoxType, row++, 1, 1, 2);
     registerField("boxType", m_pBoxType, "currentData", "currentIndexChanged");
+    connect(m_pBoxType, qOverload<int>(&QComboBox::currentIndexChanged), this, [this, help]() {
+        help->BindTopics(m_pBoxType, BoxTypeTopics(m_pBoxType->currentData().toInt()), 0, help->BoxPresetGuide());
+    });
+    help->BindTopics(m_pBoxType, BoxTypeTopics(m_pBoxType->currentData().toInt()), 0, help->BoxPresetGuide());
 
     m_pInfoLabel = new QLabel();
     m_pInfoLabel->setWordWrap(true);
@@ -613,6 +708,7 @@ CBoxTypePage::CBoxTypePage(bool bAlowTemp, QWidget *parent)
     layout->addWidget(pTemp, row, 0, 1, 2);
     pTemp->setVisible(bAlowTemp);
     registerField("autoRemove", pTemp);
+    help->BindTopics(pTemp, { "AutoRemove", "AutoDelete" });
 
     m_pAdvanced = new QCheckBox(tr("Configure advanced options"));
     if (theGUI->m_DarkTheme) {
@@ -765,7 +861,7 @@ bool CBoxTypePage::validatePage()
 // CFilesPage
 // 
 
-CFilesPage::CFilesPage(QWidget *parent)
+CFilesPage::CFilesPage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Sandbox location and behavior"));
@@ -793,9 +889,12 @@ CFilesPage::CFilesPage(QWidget *parent)
 	pLayout->setContentsMargins(0,0,0,0);
 	m_pBoxLocation = new QComboBox();
     m_pBoxLocation->setEditable(true);
+    help->Bind(m_pBoxLocation, "FileRootPath");
+    help->BindCombo(m_pBoxLocation, [](int) { return QStringList{ "FileRootPath" }; });
 	pLayout->addWidget(m_pBoxLocation);
 	QPushButton* pButton = new QPushButton("...");
 	pButton->setMaximumWidth(25);
+    help->Bind(pButton, "FileRootPath");
     connect(pButton, &QPushButton::clicked, [&]() {
         QString FilePath = QFileDialog::getExistingDirectory(this, tr("Select Directory"));
 	    if (!FilePath.isEmpty())
@@ -815,16 +914,19 @@ CFilesPage::CFilesPage(QWidget *parent)
     pVersion->setCurrentIndex(theConf->GetInt("BoxDefaults/BoxScheme", 2) - 1); // V2 default
     layout->addItem(new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum), 0, 3, 1, 1);
     registerField("boxVersion", pVersion);
+    help->BindVirtualizationScheme(pVersion, pVersionLbl);
 
     QCheckBox* pUserFolders = new QCheckBox(tr("Separate user folders"));
     pUserFolders->setChecked(theConf->GetBool("BoxDefaults/SeparateUser", true));
     layout->addWidget(pUserFolders, row++, 2, 1, 2);
     registerField("separateUser", pUserFolders);
+    help->Bind(pUserFolders, "SeparateUserFolders");
 
     QCheckBox* pUseVolumeSN = new QCheckBox(tr("Use volume serial numbers for drives"));
     pUseVolumeSN->setChecked(theConf->GetBool("BoxDefaults/UseVolumeSN", false));
     layout->addWidget(pUseVolumeSN, row++, 2, 1, 2);
     registerField("useVolumeSN", pUseVolumeSN);
+    help->Bind(pUseVolumeSN, "UseVolumeSerialNumbers");
 
     QCheckBox* pAutoDelete = new QCheckBox(tr("Auto delete content when last process terminates"));
     pAutoDelete->setChecked(theConf->GetBool("BoxDefaults/AutoDelete", false));
@@ -832,11 +934,13 @@ CFilesPage::CFilesPage(QWidget *parent)
     if (field("autoRemove").toBool())
         pAutoDelete->setEnabled(false);
     registerField("autoDelete", pAutoDelete);
+    help->Bind(pAutoDelete, "AutoDelete");
 
     QCheckBox* pAutoRecover = new QCheckBox(tr("Enable Immediate Recovery of files from recovery locations"));
     pAutoRecover->setChecked(theConf->GetBool("BoxDefaults/AutoRecover", true));
     layout->addWidget(pAutoRecover, row++, 1, 1, 3);
     registerField("autoRecover", pAutoRecover);
+    help->Bind(pAutoRecover, "AutoRecover");
 
     if (theAPI->GetTarget() != CBoxAPI::eTargetWindows) {
         // how Sandboxie keeps a box's files, and its immediate recovery: not what a prefix has
@@ -931,7 +1035,7 @@ bool CFilesPage::validatePage()
 // CIsolationPage
 // 
 
-CIsolationPage::CIsolationPage(QWidget *parent)
+CIsolationPage::CIsolationPage(CControlHelp* help, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Sandbox Isolation options"));
@@ -961,17 +1065,25 @@ CIsolationPage::CIsolationPage(QWidget *parent)
     layout->addWidget(pNetAccess, row++, 1, 1, 3);
     connect(pNetAccess, SIGNAL(currentIndexChanged(int)), this, SLOT(OnBlockNetworkChanged(int)));
     registerField("blockNetwork", pNetAccess);
+    help->BindTopics(pNetAccess, { "ClosedFilePath", "AllowNetworkAccess" });
+    help->BindCombo(pNetAccess, [](int row) {
+        if (row == 1) return QStringList{ "ClosedFilePath" };
+        if (row == 2) return QStringList{ "AllowNetworkAccess" };
+        return QStringList();
+    });
 
     m_pShareAccess = new QCheckBox(tr("Allow access to network files and folders"));
     m_pShareAccess->setToolTip(tr("This option is not recommended for Hardened boxes"));
     m_pShareAccess->setChecked(theConf->GetBool("BoxDefaults/ShareAccess", false));
     layout->addWidget(m_pShareAccess, row++, 1, 1, 3);
     registerField("shareAccess", m_pShareAccess);
+    help->Bind(m_pShareAccess, "BlockNetworkFiles");
 
     m_pPromptAccess = new QCheckBox(tr("Prompt user whether to allow an exemption from the blockade"));
     m_pPromptAccess->setChecked(theConf->GetBool("BoxDefaults/PromptAccess", false));
     layout->addWidget(m_pPromptAccess, row++, 1, 1, 3);
     registerField("promptAccess", m_pPromptAccess);
+    help->Bind(m_pPromptAccess, "PromptForInternetAccess");
 
 
     QLabel* pAdminLabel = new QLabel(tr("Admin Options"), this);
@@ -983,11 +1095,13 @@ CIsolationPage::CIsolationPage(QWidget *parent)
     layout->addWidget(m_pDropAdmin, row++, 1, 1, 3);
     connect(m_pDropAdmin, &QCheckBox::stateChanged, this, &CIsolationPage::OnDropAdminChanged);
     registerField("dropAdmin", m_pDropAdmin);
+    help->Bind(m_pDropAdmin, "DropAdminRights");
 
     QCheckBox* pFakeAdmin = new QCheckBox(tr("Make applications think they are running elevated"));
     pFakeAdmin->setChecked(theConf->GetBool("BoxDefaults/FakeAdmin", false));
     layout->addWidget(pFakeAdmin, row++, 1, 1, 3);
     registerField("fakeAdmin", pFakeAdmin);
+    help->Bind(pFakeAdmin, "FakeAdminRights");
 
     m_pMSIServer = new QCheckBox(tr("Allow MSIServer to run with a sandboxed system token"));
     m_pMSIServer->setToolTip(tr("This option is not recommended for Hardened boxes"));
@@ -995,6 +1109,7 @@ CIsolationPage::CIsolationPage(QWidget *parent)
         m_pMSIServer->setChecked(theConf->GetBool("BoxDefaults/MsiExemptions", false));
     layout->addWidget(m_pMSIServer, row++, 1, 1, 3);
     registerField("msiServer", m_pMSIServer);
+    help->Bind(m_pMSIServer, "MsiInstallerExemptions");
 
     QLabel* pBoxLabel = new QLabel(tr("Box Options"), this);
     pBoxLabel->setFont(fnt);
@@ -1005,6 +1120,7 @@ CIsolationPage::CIsolationPage(QWidget *parent)
     m_pBoxToken->setChecked(theConf->GetBool("BoxDefaults/BoxToken", false));
     layout->addWidget(m_pBoxToken, row++, 1, 1, 3);
     registerField("boxToken", m_pBoxToken);
+    help->Bind(m_pBoxToken, "SandboxieLogon");
 
     if (!bSbie) {
         // Windows' shares, administrators and tokens: none of it is a prefix's
@@ -1091,7 +1207,7 @@ void CIsolationPage::OnBlockNetworkChanged(int index) {
 // CAdvancedPage
 // 
 
-CAdvancedPage::CAdvancedPage(QWidget *parent)
+CAdvancedPage::CAdvancedPage(CControlHelp* help, QAction* guide, QWidget *parent)
     : QWizardPage(parent)
 {
     setTitle(tr("Advanced Sandbox options"));
@@ -1113,12 +1229,14 @@ CAdvancedPage::CAdvancedPage(QWidget *parent)
     pImageProtection->setEnabled(g_CertInfo.active);
     layout->addWidget(pImageProtection, row++, 1, 1, 3);
     registerField("imagesProtection", pImageProtection);
+    help->Bind(pImageProtection, "ProtectHostImages");
 
 	QCheckBox* pWindowCover = new QCheckBox(tr("Prevent sandboxed windows from being captured"));
 	pWindowCover->setToolTip(tr("This feature can cause a decline in the user experience because it also prevents normal screenshots."));
 	pWindowCover->setChecked(theConf->GetBool("BoxDefaults/CoverBoxedWindows", false));
 	layout->addWidget(pWindowCover, row++, 1, 1, 3);
 	registerField("coverBoxedWindows", pWindowCover);
+    help->Bind(pWindowCover, "CoverBoxedWindows");
 
 	QString SharedTemplateName = tr("Shared Template");
 	QLabel* pSharedTemplateLbl = new QLabel(tr("Shared template mode"), this);
@@ -1145,6 +1263,9 @@ CAdvancedPage::CAdvancedPage(QWidget *parent)
     m_pSharedTemplate->setCurrentIndex(theConf->GetInt("BoxDefaults/SharedTemplate", 0));
     layout->addItem(new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum), 0, 4, 1, 1);
     registerField("sharedTemplate", m_pSharedTemplate);
+    help->BindTopics(pSharedTemplateLbl, {}, 0, guide);
+    help->BindTopics(m_pSharedTemplate, {}, 0, guide);
+    help->BindCombo(m_pSharedTemplate, [](int) { return QStringList(); });
 
     QLabel* pSharedTemplateIndexLbl = new QLabel(tr("Shared template selection"), this);
     layout->addWidget(pSharedTemplateIndexLbl, row, 1);
@@ -1183,6 +1304,9 @@ CAdvancedPage::CAdvancedPage(QWidget *parent)
     layout->addWidget(m_pSharedTemplateIndex, row++, 2);
     m_pSharedTemplateIndex->setCurrentIndex(theConf->GetInt("BoxDefaults/SharedTemplateIndex", 0));
     registerField("sharedTemplateIndex", m_pSharedTemplateIndex);
+    help->BindTopics(pSharedTemplateIndexLbl, {}, 0, guide);
+    help->BindTopics(m_pSharedTemplateIndex, {}, 0, guide);
+    help->BindCombo(m_pSharedTemplateIndex, [](int) { return QStringList(); });
 
 
     setLayout(layout);

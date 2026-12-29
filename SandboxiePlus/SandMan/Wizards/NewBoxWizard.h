@@ -12,6 +12,8 @@ QT_END_NAMESPACE
 
 //#define USE_COMBO
 
+class CControlHelp;
+
 class CNewBoxWizard : public QWizard
 {
     Q_OBJECT
@@ -36,6 +38,9 @@ protected:
     friend class CSummaryPage;
 
     SB_STATUS TryToCreateBox();
+    void keyPressEvent(QKeyEvent* event) override;
+    CControlHelp* m_pHelp;
+    QAction* m_pSharedTemplateHelp;
 
     bool m_bAdvanced;
 };
@@ -54,7 +59,7 @@ class CBoxTypePage : public QWizardPage
     Q_PROPERTY(int currentType READ currentType WRITE setCurrentType NOTIFY typeChanged USER true)
 
 public:
-    CBoxTypePage(bool bAlowTemp, QWidget *parent = nullptr);
+    CBoxTypePage(bool bAlowTemp, CControlHelp* help, QWidget *parent = nullptr);
 
     void initializePage() override;
 
@@ -99,7 +104,7 @@ class CFilesPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CFilesPage(QWidget *parent = nullptr);
+    CFilesPage(CControlHelp* help, QWidget *parent = nullptr);
 
     int nextId() const override;
     void initializePage() override;
@@ -119,7 +124,7 @@ class CIsolationPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CIsolationPage(QWidget *parent = nullptr);
+    CIsolationPage(CControlHelp* help, QWidget *parent = nullptr);
 
     int nextId() const override;
     void initializePage() override;
@@ -147,7 +152,7 @@ class CAdvancedPage : public QWizardPage
     Q_OBJECT
 
 public:
-    CAdvancedPage(QWidget *parent = nullptr);
+    CAdvancedPage(CControlHelp* help, QAction* guide, QWidget *parent = nullptr);
 
     int nextId() const override;
     void initializePage() override;

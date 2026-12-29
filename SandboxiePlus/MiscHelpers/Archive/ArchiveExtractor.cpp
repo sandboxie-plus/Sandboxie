@@ -4,9 +4,10 @@
 
 #ifdef USE_7Z
 
-CArchiveExtractor::CArchiveExtractor(CArchive* pArchive, const QMap<int,CArchiveIO*>& Files)
+CArchiveExtractor::CArchiveExtractor(CArchive* pArchive, const QMap<int,CArchiveIO*>& Files, int target)
 {
 	m_pArchive = pArchive;
+	m_Target = target;
 	m_Index = -1;
 	m_Files = Files;
 }
@@ -51,6 +52,22 @@ Z7_COM7F_IMF(CArchiveExtractor::PrepareOperation(Int32 askExtractMode))
 Z7_COM7F_IMF(CArchiveExtractor::GetStream(UInt32 index, ISequentialOutStream **outStream, Int32 askExtractMode))
 {
 	*outStream = NULL;
+	if (m_Target >= 0) {
+		// Solid blocks may visit other members before delivering the requested one.
+		m_Index = -1;
+		if (index != UInt32(m_Target) || askExtractMode != NArchive::NExtract::NAskMode::kExtract)
+			return S_OK;
+		m_Index = m_Target;
+		CArchiveIO* file = m_Files.value(m_Target);
+		if (!file || !file->Open(QIODevice::WriteOnly)) {
+			m_Failed = true;
+			return E_FAIL;
+		}
+		CMyComPtr<IOutStream> stream = m_Files.take(m_Target);
+		*outStream = stream.Detach();
+		m_Delivered = true;
+		return S_OK;
+	}
 	Q_ASSERT(index < m_pArchive->m_Files.count());
 	m_Index = index;
 	//TRACE(L"Archive Item '%S'", QS2CS(m_pArchive->FileProperty(m_Index, "Path").toString()));
@@ -67,6 +84,13 @@ Z7_COM7F_IMF(CArchiveExtractor::GetStream(UInt32 index, ISequentialOutStream **o
 
 Z7_COM7F_IMF(CArchiveExtractor::SetOperationResult(Int32 operationResult))
 {
+	if (m_Target >= 0) {
+		if (operationResult != NArchive::NExtract::NOperationResult::kOK)
+			m_Failed = true;
+		if (m_Index == m_Target && m_Delivered)
+			m_Completed = true;
+		return S_OK;
+	}
 	switch(operationResult)
 	{
 		case NArchive::NExtract::NOperationResult::kOK:					
@@ -100,4 +124,4 @@ Z7_COM7F_IMF(CArchiveExtractor::CryptoGetTextPassword(BSTR *password))
 	return StringToBstr(Password.toStdWString().c_str(), password);
 }
 
-#endif
+#endif

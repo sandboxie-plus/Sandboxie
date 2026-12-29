@@ -217,7 +217,9 @@
     <ClCompile Include="Mcp\McpStream.cpp" />
     <ClCompile Include="Mcp\McpConsent.cpp" />
     <ClCompile Include="Mcp\McpOperate.cpp" />
-    <ClCompile Include="Mcp\McpDocs.cpp" />
+    <ClCompile Include="Helpers\Documentation.cpp" />
+    <ClCompile Include="Helpers\DocumentationSearch.cpp" />
+    <ClCompile Include="Windows\DocumentationWindow.cpp" />
     <ClCompile Include="Mcp\McpProtocol.cpp" />
     <ClCompile Include="Mcp\McpRedact.cpp" />
     <ClCompile Include="Mcp\McpSession.cpp" />
@@ -462,7 +464,10 @@
     <ClInclude Include="Mcp\McpReport.h" />
     <ClInclude Include="Mcp\McpKnowledge.h" />
     <QtMoc Include="Mcp\McpConsent.h" />
-    <ClInclude Include="Mcp\McpDocs.h" />
+    <ClInclude Include="Helpers\Documentation.h" />
+    <ClInclude Include="Helpers\DocumentationSearch.h" />
+    <QtMoc Include="Windows\DocumentationWindow.h" />
+    <ClInclude Include="Helpers\IniValueTokenizer.h" />
     <ClInclude Include="Mcp\McpProtocol.h" />
     <ClInclude Include="Mcp\McpRedact.h" />
     <ClInclude Include="Mcp\McpTools.h" />

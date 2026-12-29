@@ -64,6 +64,27 @@ CPopUpWindow::CPopUpWindow(QWidget* parent) : QMainWindow(parent)
 	m_pActionCopy->setShortcutContext(Qt::WidgetWithChildrenShortcut);
 	this->addAction(m_pActionCopy);
 
+	auto* help = new QAction(ui.table);
+	help->setShortcut(QKeySequence(Qt::Key_F1));
+	help->setShortcutContext(Qt::WidgetWithChildrenShortcut);
+	help->setAutoRepeat(false);
+	ui.table->addAction(help);
+	connect(help, &QAction::triggered, this, [this]() {
+		// A focused row button can belong to a different entry than the selection.
+		for (QWidget* widget = QApplication::focusWidget(); widget && widget != ui.table; widget = widget->parentWidget()) {
+			if (auto* entry = qobject_cast<CPopUpEntry*>(widget)) {
+				if (auto* message = qobject_cast<CPopUpMessage*>(entry))
+					theGUI->OpenMessageDocumentation(message->GetContext());
+				return;
+			}
+		}
+		const auto selected = ui.table->selectionModel()->selectedIndexes();
+		if (selected.size() == 1) {
+			if (auto* message = qobject_cast<CPopUpMessage*>(ui.table->cellWidget(selected.first().row(), 0)))
+				theGUI->OpenMessageDocumentation(message->GetContext());
+		}
+	});
+
 	m_iTopMost = 0;
 	m_EntryFlushPending = false;
 	m_FlushingPendingEntries = false;
@@ -91,7 +112,7 @@ void CPopUpWindow::AddEntry(CPopUpEntry* pEntry)
 	CPopUpMessage* pNewMessage = qobject_cast<CPopUpMessage*>(pEntry);
 	if (pNewMessage && !m_PendingEntries.isEmpty()) {
 		CPopUpMessage* pLastMessage = qobject_cast<CPopUpMessage*>(m_PendingEntries.last());
-		if (pLastMessage && pLastMessage->GetMsgString() == pNewMessage->GetMsgString()) {
+		if (pLastMessage && pLastMessage->Matches(pNewMessage->GetMessageText(), pNewMessage->GetContext())) {
 			pLastMessage->Repeat();
 			delete pEntry;
 			return;
@@ -292,30 +313,17 @@ void CPopUpWindow::timerEvent(QTimerEvent* pEvent)
 	}
 }
 
-void CPopUpWindow::AddLogMessage(quint32 MsgCode, const QStringList& MsgData, quint32 ProcessId)
+void CPopUpWindow::AddLogMessage(const CSandMan::SSbieMsg& context, const CBoxedProcessPtr& pProcess)
 {
+	const quint32 MsgCode = context.MsgCode;
+	const QStringList& MsgData = context.MsgData;
 	if (IsMessageHidden(MsgCode, MsgData))
 		return;
 
-	CBoxedProcessPtr pProcess;
-	QString ProcessName;
-	QString BoxName;
-	if (ProcessId == 4)
-		ProcessName = "System";
-	else {
-		pProcess = theAPI->GetProcessById(ProcessId);
-		if (!pProcess.isNull()) {
-			ProcessName = pProcess->GetProcessName();
-			BoxName = pProcess->GetBoxName();
-		}
-		else
-			ProcessName = QString("PID %1").arg(ProcessId);
-	}
+	// Service messages may identify the sandbox by registry root rather than PID.
+	QString Message = theGUI->FormatSbieMessage(MsgCode, MsgData, context.ProcessName);
 
-	QString Message = theGUI->FormatSbieMessage(MsgCode, MsgData, ProcessName);
-	QString Link = theGUI->MakeSbieMsgLink(MsgCode, MsgData, ProcessName);
-
-	CPopUpMessage* pExistingEntry = FindMessageEntry(Message);
+	CPopUpMessage* pExistingEntry = FindMessageEntry(Message, context);
 	if (pExistingEntry) {
 		pExistingEntry->Repeat();
 		return;
@@ -327,7 +335,7 @@ void CPopUpWindow::AddLogMessage(quint32 MsgCode, const QStringList& MsgData, qu
 			break;
 	}
 
-	CPopUpMessage* pEntry = new CPopUpMessage(Message, Link, MsgCode, MsgData, ProcessName, BoxName, this);
+	CPopUpMessage* pEntry = new CPopUpMessage(Message, context, this);
 	QObject::connect(pEntry, SIGNAL(Dismiss()), this, SLOT(OnDismissMessage()));
 	QObject::connect(pEntry, SIGNAL(Hide()), this, SLOT(OnHideMessage()));
 	AddEntry(pEntry);
@@ -437,7 +445,7 @@ bool CPopUpWindow::IsMessageHidden(quint32 MsgCode, const QStringList& MsgData)
 	return false;
 }
 
-CPopUpMessage* CPopUpWindow::FindMessageEntry(const QString& Message)
+CPopUpMessage* CPopUpWindow::FindMessageEntry(const QString& Message, const CSandMan::SSbieMsg& context)
 {
 	const int MaxDuplicateLookupEntries = 200;
 	int LookupCount = 0;
@@ -445,14 +453,14 @@ CPopUpMessage* CPopUpWindow::FindMessageEntry(const QString& Message)
 	for (int i = m_PendingEntries.count() - 1; i >= 0 && LookupCount < MaxDuplicateLookupEntries; i--, LookupCount++)
 	{
 		CPopUpMessage* pEntry = qobject_cast<CPopUpMessage*>(m_PendingEntries[i]);
-		if (pEntry && pEntry->GetMsgString() == Message)
+		if (pEntry && pEntry->Matches(Message, context))
 			return pEntry;
 	}
 
 	for (int i = ui.table->rowCount() - 1; i >= 0 && LookupCount < MaxDuplicateLookupEntries; i--, LookupCount++)
 	{
 		CPopUpMessage* pEntry = qobject_cast<CPopUpMessage*>(ui.table->cellWidget(i, 0));
-		if (pEntry && pEntry->GetMsgString() == Message)
+		if (pEntry && pEntry->Matches(Message, context))
 			return pEntry;
 	}
 

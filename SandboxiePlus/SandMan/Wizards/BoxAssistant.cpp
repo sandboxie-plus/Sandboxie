@@ -9,6 +9,8 @@
 #include "../SandMan.h"
 #include "Helpers/WinAdmin.h"
 #include <QButtonGroup>
+#include <QToolButton>
+#include <QRegularExpression>
 #include <QListWidget>
 #include "../QSbieAPI/SbieUtils.h"
 #include "../Engine/BoxEngine.h"
@@ -62,7 +64,7 @@ CBoxAssistant::~CBoxAssistant()
 {
 }
 
-void CBoxAssistant::TryFix(quint32 MsgCode, const QStringList& MsgData, const QString& ProcessName, const QString& BoxName)
+QVariantMap CBoxAssistant::FindMessageIssue(quint32 MsgCode)
 {
     QString Msg = QString("SBIE%1").arg(MsgCode & 0xFFFF);
     QMap<QString, QList<QVariantMap>> GroupedIssues = theGUI->GetScripts()->GetIssues();
@@ -79,6 +81,12 @@ void CBoxAssistant::TryFix(quint32 MsgCode, const QStringList& MsgData, const QS
                 Issue = *J;
         }
     }
+    return Issue;
+}
+
+void CBoxAssistant::TryFix(quint32 MsgCode, const QStringList& MsgData, const QString& ProcessName, const QString& BoxName)
+{
+    const QVariantMap Issue = FindMessageIssue(MsgCode);
     if (!Issue.isEmpty()) {
         PushIssue(Issue);
         m_Params["sbieMsg"] = theGUI->FormatSbieMessage(MsgCode, MsgData, ProcessName);
@@ -630,17 +638,45 @@ CRunPage::CRunPage(QWidget *parent)
 
     m_pLayout = new QGridLayout;
     m_pTopLabel = new QLabel();
-    connect(m_pTopLabel, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
+    connect(m_pTopLabel, &QLabel::linkActivated, theGUI, [this](const QString& link) {
+        if (m_DocumentationCode && link == m_DocumentationLink)
+            theGUI->OpenWizardMessageDocumentation(m_DocumentationCode, link);
+        else
+            theGUI->OpenUrl(link);
+    });
     m_pTopLabel->setWordWrap(true);
     m_pLayout->addWidget(m_pTopLabel, 0, 0, 1, 2);
+    m_pDocumentation = new QToolButton(this);
+    m_pDocumentation->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    m_pDocumentation->hide();
+    m_pLayout->addWidget(m_pDocumentation, 2, 0, 1, 2, Qt::AlignLeft);
+    connect(m_pDocumentation, &QToolButton::clicked, this, [this]() {
+        theGUI->OpenWizardMessageDocumentation(m_DocumentationCode, m_DocumentationLink);
+    });
     m_pForm = NULL;
 
     setLayout(m_pLayout);
 }
 
+void CRunPage::SetDocumentation(quint32 code, const QString& link)
+{
+    m_DocumentationCode = code;
+    m_DocumentationLink = link;
+    const bool hasMessage = code && !link.isEmpty();
+    m_pDocumentation->setVisible(hasMessage);
+    if (hasMessage) {
+        m_pDocumentation->setText(tr("SBIE%1 Documentation (F1)").arg(code));
+        m_pDocumentation->setShortcut(QKeySequence(Qt::Key_F1));
+    }
+}
+
 void CRunPage::initializePage()
 {
-    QVariantMap Issue = ((CBoxAssistant*)wizard())->CurrentIssue();
+    auto* assistant = static_cast<CBoxAssistant*>(wizard());
+    QVariantMap Issue = assistant->CurrentIssue();
+    const auto& params = assistant->m_Params;
+    m_ManualMessage = !params.contains("msgCode") && Issue.value("id").toString().compare("SBIEMSG", Qt::CaseInsensitive) == 0;
+    SetDocumentation(params.value("msgCode").toUInt(), params.value("docLink").toString());
     setTitle(theGUI->GetScripts()->Tr(Issue["name"].toString()));
     setSubTitle(theGUI->GetScripts()->Tr(Issue["description"].toString()));
 
@@ -715,6 +751,20 @@ void CRunPage::OnStateChanged(int state, const QString& Text)
                     pEdit->setText(value.toString());
                     pEdit->setPlaceholderText(hint);
                     pForm->addRow(name, pEdit);
+                    if (m_ManualMessage && Entry.value("id").toString() == "code") {
+                        // Keep only the topic, not the form widget or the user's process and sandbox.
+                        auto updateTopic = [this](const QString& text) {
+                            // SBIEMSG strips the optional prefix but otherwise uses the input verbatim.
+                            static const QRegularExpression pattern("^(?:SBIE)?([1-9][0-9]{3,4})\\z", QRegularExpression::CaseInsensitiveOption);
+                            const uint code = pattern.match(text).captured(1).toUInt();
+                            if (!code || code > 0xFFFF)
+                                SetDocumentation(0, QString());
+                            else
+                                SetDocumentation(code, theGUI->MakeSbieMsgLink(code, QStringList(), QString()));
+                        };
+                        connect(pEdit, &QLineEdit::textChanged, this, updateTopic);
+                        updateTopic(pEdit->text());
+                    }
                 } 
                 else if (type.compare("check", Qt::CaseInsensitive) == 0) {
                     QCheckBox* pCheck = new QCheckBox(name);

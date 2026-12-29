@@ -22,6 +22,11 @@
 #include "Helpers/TabOrder.h"
 #include "../MiscHelpers/Common/CodeEdit.h"
 #include "Helpers/IniHighlighter.h"
+#include "DocumentationWindow.h"
+#include <QTabBar>
+#include "../Helpers/Documentation.h"
+#include <QHeaderView>
+#include <QDateTime>
 #include "../MiscHelpers/Common/CheckableMessageBox.h"
 #include <QFileIconProvider>
 #include <QScreen>
@@ -211,6 +216,10 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, theGUI->IsAlwaysOnTop());
 
 	ui.setupUi(this);
+	// Let the tab background show through the frameless documentation scroll area.
+	ui.scrollDocumentation->viewport()->setAutoFillBackground(false);
+	ui.documentationContents->setAutoFillBackground(false);
+	BindSettingHelp();
 	this->setWindowTitle(tr("Sandboxie Plus - Global Settings"));
 
 	if (theConf->GetBool("Options/AltRowColors", false)) {
@@ -237,6 +246,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsGeneral->setTabIcon(0, CSandMan::GetIcon("Presets"));
 	ui.tabsGeneral->setTabIcon(1, CSandMan::GetIcon("Notification"));
 	ui.tabsGeneral->setTabIcon(2, CSandMan::GetIcon("ChatBot"));
+	ui.tabsGeneral->setTabIcon(ui.tabsGeneral->indexOf(ui.tabDocumentation), CSandMan::GetIcon("Help"));
 
 	ui.tabsShell->setCurrentIndex(0);
 	ui.tabsShell->setTabIcon(0, CSandMan::GetIcon("Windows"));
@@ -283,6 +293,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	AddIconToLabel(ui.lblMessages, CSandMan::GetIcon("Email").pixmap(size,size));
 	//AddIconToLabel(ui.lblMessages, CSandMan::GetIcon("Filter").pixmap(size,size));
 	AddIconToLabel(ui.lblAI, CSandMan::GetIcon("ChatBot").pixmap(size,size));
+	AddIconToLabel(ui.lblDocumentationHeader, CSandMan::GetIcon("Help").pixmap(size,size));
 
 	AddIconToLabel(ui.lblStartUp, CSandMan::GetIcon("Start").pixmap(size,size));
 	AddIconToLabel(ui.lblRunBoxed, CSandMan::GetIcon("Run").pixmap(size,size));
@@ -400,6 +411,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	addWindowMonitorOptions(ui.cmbRecoveryLaunchMonitor, true);
 	addWindowMonitorOptions(ui.cmbNotificationLaunchMonitor, true);
 	addWindowMonitorOptions(ui.cmbSupportDialogLaunchMonitor, true);
+	addWindowMonitorOptions(ui.cmbDocumentationLaunchMonitor, true);
 
 	CAddMonitorComboItem(ui.cmbFallbackActiveMonitor, tr("Disabled"), -4);
 	CAddMonitorComboItem(ui.cmbFallbackActiveMonitor, sameAsMainLabel, -2);
@@ -465,6 +477,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 		CAddMonitorComboItem(ui.cmbRecoveryLaunchMonitor, entry.label, entry.monitorSettingData);
 		CAddMonitorComboItem(ui.cmbNotificationLaunchMonitor, entry.label, entry.monitorSettingData);
 		CAddMonitorComboItem(ui.cmbSupportDialogLaunchMonitor, entry.label, entry.monitorSettingData);
+		CAddMonitorComboItem(ui.cmbDocumentationLaunchMonitor, entry.label, entry.monitorSettingData);
 	}
 
 	ui.cmbGrouping->addItem(tr("Remember previous state"), 0);
@@ -534,6 +547,36 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.uiLang, SIGNAL(currentIndexChanged(int)), this, SLOT(OnChangeGUI()));
 
 	connect(ui.chkSandboxUrls, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationOnlineSource, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationMode, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationMode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int mode) {
+		ui.chkDocumentationFallback->setEnabled(mode > 0);
+	});
+	connect(ui.chkDocumentationFallback, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationSource, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	ui.tabDocumentation->installEventFilter(this);
+	connect(ui.chkDocumentationIndex, &QCheckBox::toggled, ui.chkDocumentationCache, &QWidget::setEnabled);
+	connect(ui.chkDocumentationIndex, &QCheckBox::toggled, this, &CSettingsWindow::OnOptChanged);
+	connect(ui.chkDocumentationCache, &QCheckBox::toggled, this, &CSettingsWindow::OnOptChanged);
+	auto* packageHeader = ui.treeDocumentationPackages->header();
+	packageHeader->setStretchLastSection(true);
+	packageHeader->setMinimumSectionSize(48);
+	packageHeader->setSectionResizeMode(QHeaderView::Interactive);
+	ui.treeDocumentationPackages->setTextElideMode(Qt::ElideMiddle);
+	connect(ui.cmbDocumentationLanguage, &QComboBox::currentIndexChanged, this, &CSettingsWindow::RefreshDocumentationPackages);
+	connect(ui.cmbDocumentationLanguage, &QComboBox::currentIndexChanged, this, &CSettingsWindow::OnOptChanged);
+	connect(ui.btnReloadDocumentation, &QPushButton::clicked, theGUI, &CSandMan::ReloadDocumentation);
+	connect(theGUI, &CSandMan::DocumentationChanged, this, [this](bool reloaded) {
+		if (reloaded || ui.tabDocumentation->isVisible() || ui.cmbDocumentationLanguage->count())
+			RefreshDocumentationLanguages(reloaded);
+	});
+	connect(theGUI, &CSandMan::DocumentationSourceChanged, this, [this](int source) {
+		QSignalBlocker blocker(ui.cmbDocumentationSource);
+		ui.cmbDocumentationSource->setCurrentIndex(source);
+		m_PendingChanges.CaptureValueBaseline(ui.cmbDocumentationSource, source);
+		m_DocumentationSourcePending = false;
+		ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings() || m_IniHelpPending);
+	});
 	connect(ui.chkAutoTerminate, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkMonitorSize, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkPanic, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
@@ -650,6 +693,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.cmbRecoveryLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbNotificationLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbSupportDialogLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbFallbackActiveMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 
 
@@ -891,6 +935,8 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	// Create initial highlighter and editor
 	m_pIniHighlighter = new CIniHighlighter(theGUI->m_DarkTheme, nullptr, m_IniValidationEnabled);
 	m_pCodeEdit = new CCodeEdit(m_pIniHighlighter);
+	m_pCodeEdit->GetTextEdit()->setReadOnly(!ui.btnEditIni->isEnabled());
+	m_pControlHelp->AttachEditor(m_pCodeEdit->GetTextEdit());
 	m_pCodeEdit->SetLineNumbersVisible(theConf->GetBool("Options/ShowIniLineNumbers", true));
 	m_pCodeEdit->installEventFilter(this);
 	ui.txtIniSection->parentWidget()->layout()->replaceWidget(ui.txtIniSection, m_pCodeEdit);
@@ -967,10 +1013,16 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	restoreGeometry(theConf->GetBlob("SettingsWindow/Window_Geometry"));
 
 	foreach(QTreeWidget * pTree, this->findChildren<QTreeWidget*>()) {
+		// Package columns always follow the viewport, not previously saved path widths.
+		if (pTree == ui.treeDocumentationPackages)
+			continue;
 		QByteArray Columns = theConf->GetBlob("SettingsWindow/" + pTree->objectName() + "_Columns");
 		if (!Columns.isEmpty()) 
 			pTree->header()->restoreState(Columns);
 		}
+
+	for (auto* bar : ui.tabs->findChildren<QTabBar*>())
+		bar->installEventFilter(m_pControlHelp);
 
 	int iOptionTree = theConf->GetInt("Options/OptionTree", 2);
 	if (iOptionTree == 2)
@@ -1088,6 +1140,7 @@ void CSettingsWindow::OnSetTree()
 {
 	if (!ui.tabs) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
+	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
 	ui.tabs->deleteLater();
 	ui.tabs = NULL;
@@ -1097,8 +1150,10 @@ CSettingsWindow::~CSettingsWindow()
 {
 	theConf->SetBlob("SettingsWindow/Window_Geometry",saveGeometry());
 
-	foreach(QTreeWidget * pTree, this->findChildren<QTreeWidget*>()) 
-		theConf->SetBlob("SettingsWindow/" + pTree->objectName() + "_Columns", pTree->header()->saveState());
+	foreach(QTreeWidget * pTree, this->findChildren<QTreeWidget*>()) {
+		if (pTree != ui.treeDocumentationPackages)
+			theConf->SetBlob("SettingsWindow/" + pTree->objectName() + "_Columns", pTree->header()->saveState());
+	}
 }
 
 void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
@@ -1156,8 +1211,190 @@ void CSettingsWindow::closeEvent(QCloseEvent *e)
 	this->deleteLater();
 }
 
+void CSettingsWindow::BindSettingHelp()
+{
+	auto* help = new CControlHelp(this, 'g');
+	m_pControlHelp = help;
+	help->EnableFollowing();
+	// Apply stays enabled after saving. Track the two edit sources independently.
+	help->SetPendingCheck([this]() { return HasPendingSettings() || m_IniHelpPending; });
+
+	auto setGuide = [](const QString& path, std::initializer_list<QWidget*> widgets) {
+		const QString url = QStringLiteral("sbie://docs/") + path;
+		for (QWidget* widget : widgets)
+			widget->setProperty("documentationGuide", url);
+	};
+	setGuide("PlusContent/GlobalSettings/", { ui.tabGeneral, ui.tab_3 });
+	setGuide("PlusContent/OfflineDocumentation/", { ui.tabDocumentation });
+	setGuide("PlusContent/ShellIntegration/", { ui.tabShell, ui.tabWindows });
+	setGuide("PlusContent/SystemTray/", { ui.tabTray });
+	setGuide("PlusContent/UserInterface/", { ui.tabGUI, ui.tabUI });
+	setGuide("PlusContent/UserInterface/#interface-options", { ui.tab });
+	setGuide("PlusContent/UserInterface/#window-options", { ui.tabWindowLocation });
+	setGuide("PlusContent/GlobalSettings/#sandboxie-config", { ui.tabSandbox });
+	setGuide("Content/ConfigurationProtection/", { ui.tabLock });
+	setGuide("PlusContent/SoftwareCompatibility/", { ui.tabCompat, ui.tabAppCompat, ui.tabLocalTemplates });
+	setGuide("PlusContent/Updates/", { ui.tabUpdate });
+	setGuide("PlusContent/AddOnsManager/", { ui.tabAddons, ui.tabAddonList });
+	setGuide("PlusContent/GlobalSettings/#notifications", { ui.tab_4 });
+	setGuide("PlusContent/ai-agent-administration/", { ui.tab_2 });
+	setGuide("Content/RunCommand/", { ui.tabRun });
+	setGuide("PlusContent/RamDiskSupport/", { ui.tabAddonConfig });
+	setGuide("PlusContent/supporter-certificate/", { ui.tabCert });
+	setGuide("Content/ProgramForcingControls/", { ui.tabAlert, ui.tabForce });
+	setGuide("PlusContent/USBSandboxing/", { ui.tabUSB });
+	setGuide("Content/SandboxieIni/", { ui.tabEdit });
+
+	// Manager preferences have a page guide rather than an INI setting name.
+	auto bindGuide = [help](const QString& title, const QString& path, std::initializer_list<QWidget*> controls) {
+		auto* guide = help->CreateGuide(title, path);
+		for (auto* control : controls) {
+			help->BindTopics(control, {}, 0, guide);
+			if (auto* combo = qobject_cast<QComboBox*>(control))
+				help->BindCombo(combo, [](int) { return QStringList(); });
+		}
+		return guide;
+	};
+	bindGuide(tr("Global Settings"), "PlusContent/GlobalSettings", { ui.uiLang });
+	auto* monitorGuide = bindGuide(ui.lblWindowLocation->text(), "PlusContent/UserInterface",
+		{ ui.lblDocumentationLaunchMonitor, ui.cmbDocumentationLaunchMonitor });
+	monitorGuide->setData(ui.tabWindowLocation->property("documentationGuide"));
+	bindGuide(tr("Documentation"), "PlusContent/OfflineDocumentation", { ui.lblDocumentationHeader,
+		ui.cmbDocumentationMode, ui.lblDocumentationOnlineSource, ui.cmbDocumentationOnlineSource,
+		ui.chkDocumentationFallback, ui.cmbDocumentationSource,
+		ui.cmbDocumentationLanguage, ui.treeDocumentationPackages, ui.btnReloadDocumentation,
+		ui.chkDocumentationIndex, ui.chkDocumentationCache });
+	auto* shellGuide = bindGuide(tr("Shell Integration"), "PlusContent/ShellIntegration",
+		{ ui.chkAutoStart, ui.cmbSysTray, ui.cmbOnClose });
+	bindGuide(tr("User Interface"), "PlusContent/UserInterface",
+		{ ui.chkOptTree, ui.chkDarkTheme, ui.chkLargeIcons, ui.chkColorIcons });
+	bindGuide(tr("Sandbox Storage Locations"), "PlusContent/SandboxStorageLocations", { ui.lblIni });
+	bindGuide(tr("Software Compatibility"), "PlusContent/SoftwareCompatibility",
+		{ ui.btnCheckCompat, ui.chkNoCompat, ui.btnAddTemplate });
+	bindGuide(tr("Sandboxie Updater"), "PlusContent/Updates", { ui.cmbUpdate, ui.cmbRelease, ui.cmbInterval,
+		ui.chkAutoUpdate, ui.chkUpdateIssues, ui.chkUpdateAddons });
+	bindGuide(tr("Add-Ons Manager"), "PlusContent/AddOnsManager", { ui.btnInstallAddon, ui.treeAddons });
+
+	// Portable imports and configuration protection share the same page.
+	help->Bind(ui.treeImport, "ImportBox");
+	help->Bind(ui.btnAddBox, "ImportBox");
+	help->Bind(ui.btnMkBox, "ImportBox");
+	help->Bind(ui.btnAddRoot, "ImportBox");
+	help->BindTopics(ui.btnAddMessage, { "SbieCtrl_HideMessage" }, 'u');
+	help->Bind(ui.btnAddCmd, "RunCommand");
+	help->Bind(ui.btnAddWarnProg, "AlertProcess");
+	help->Bind(ui.btnAddWarnFolder, "AlertFolder");
+	help->Bind(ui.btnAddCompat, "Template");
+	help->BindTopics(ui.lblProtection, {}, 0, help->CreateGuide(tr("Configuration Protection"), "Content/ConfigurationProtection"));
+
+	help->BindTree(ui.treeMessages, [](QTreeWidgetItem*) { return "SbieCtrl_HideMessage"; }, 'u');
+	help->BindTree(ui.treeRun, [](QTreeWidgetItem*) { return "RunCommand"; });
+	help->BindTree(ui.treeImport, [](QTreeWidgetItem*) { return "ImportBox"; });
+	help->BindTree(ui.treeVolumes, [](QTreeWidgetItem*) { return "DisabledForceVolume"; });
+	help->BindTree(ui.treeTemplates, [](QTreeWidgetItem*) { return "Template"; });
+	help->BindTree(ui.treeCompat, [](QTreeWidgetItem* item) {
+		return item->checkState(0) == Qt::Unchecked ? "TemplateReject" : "Template";
+	});
+	help->BindTree(ui.treeWarnProgs, [](QTreeWidgetItem* item) -> QString {
+		switch (item->data(0, Qt::UserRole).toInt()) {
+		case 1: return "AlertProcess";
+		case 2: return "AlertFolder";
+		default: return QString();
+		}
+	});
+	help->BindTopics(ui.chkSvcStart, { "SbieCtrl_EnableAutoStart", "SbieCtrl_AutoStartAgent" }, 'u', shellGuide);
+	// These lists select values of one setting, not different settings per row.
+	auto bindValues = [help](QComboBox* combo, const QString& setting) {
+		help->Bind(combo, setting);
+		help->BindCombo(combo, [setting](int) { return QStringList{ setting }; });
+	};
+	bindValues(ui.cmbBoxAliasDisplayMode, "BoxAliasDisplayMode");
+	help->Bind(ui.chkSbieAll, "SandboxieAllGroup");
+	bindValues(ui.ipcRoot, "IpcRootPath");
+	bindValues(ui.fileRoot, "FileRootPath");
+	help->Bind(ui.chkObjCb, "EnableObjectFiltering");
+	help->Bind(ui.chkLockBox, "LockBoxToUser");
+	help->Bind(ui.chkWin32k, "EnableWin32kHooks");
+	bindValues(ui.cmbDefault, "DefaultBox");
+	help->Bind(ui.chkWFP, "NetworkEnableWFP");
+	bindValues(ui.regRoot, "KeyRootPath");
+	help->Bind(ui.chkSbieLogon, "SandboxieLogon");
+
+	help->Bind(ui.chkSbieUAC, "UseSandboxieUAC");
+	help->Bind(ui.chkAdminOnly, "EditAdminOnly");
+	help->Bind(ui.chkPassRequired, "EditPassword");
+	help->Bind(ui.chkAdminOnlyFP, "ForceDisableAdminOnly");
+	help->Bind(ui.chkClearPass, "ForgetPassword");
+
+	help->Bind(ui.chkStartBlock, "StartRunAlertDenied");
+	help->Bind(ui.chkNotForcedMsg, "NotifyForceProcessDisabled");
+	help->Bind(ui.chkStartBlockMsg, "AlertStartRunAccessDenied");
+	help->Bind(ui.chkForcedMsg, "NotifyForceProcessEnabled");
+	bindValues(ui.cmbMoTWSandbox, "MarkOfTheWebBox");
+	help->Bind(ui.chkForceBoxDocs, "ForceBoxDocs");
+	help->Bind(ui.chkSandboxMoTW, "ForceMarkOfTheWeb");
+	bindValues(ui.cmbUsbSandbox, "UsbSandbox");
+	help->Bind(ui.chkSandboxUsb, "ForceUsbDrives");
+
+	help->Bind(ui.chkRamDisk, "RamDiskSizeKb");
+	help->Bind(ui.txtRamLimit, "RamDiskSizeKb");
+	bindValues(ui.cmbRamLetter, "RamDiskLetter");
+	help->Bind(ui.chkRamLetter, "RamDiskLetter");
+}
+
+void CSettingsWindow::RefreshDocumentationLanguages(bool preserveSelection)
+{
+	auto* combo = ui.cmbDocumentationLanguage;
+	const QString saved = theConf->GetString("Options/DocumentationLanguage");
+	const QString selected = preserveSelection && combo->count() ? combo->currentData().toString() : saved;
+	CDocumentationWindow::FillLanguages(combo, selected);
+	// Reload can remove the saved language while another selection is pending.
+	if (combo->findData(saved) < 0)
+		combo->addItem(CDocumentationWindow::tr("%1 (unavailable)").arg(saved), saved);
+	m_PendingChanges.CaptureValueBaseline(combo, combo->findData(saved));
+	RefreshDocumentationPackages();
+}
+
+void CSettingsWindow::RefreshDocumentationPackages()
+{
+	const QString selected = ui.cmbDocumentationLanguage->currentData().toString();
+	m_DocumentationLanguagePending = selected != theConf->GetString("Options/DocumentationLanguage");
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings() || m_IniHelpPending);
+	auto* tree = ui.treeDocumentationPackages;
+	tree->clear();
+	const QLocale locale;
+	for (const auto& pack : theGUI->GetDocumentation()->BrowserPackages(selected)) {
+		const QFileInfo file(pack.path);
+		const QString status = pack.available ? tr("Available") : (pack.path.isEmpty() ? tr("Not installed") : tr("Unreadable"));
+		const QString path = QDir::toNativeSeparators(pack.path);
+		auto* row = new QTreeWidgetItem(tree, QStringList{ pack.name, path.isEmpty() ? status : path });
+		const auto icon = pack.available ? QStyle::SP_DialogApplyButton
+			: (path.isEmpty() ? QStyle::SP_DialogCancelButton : QStyle::SP_MessageBoxWarning);
+		row->setIcon(0, style()->standardIcon(icon));
+		row->setData(0, Qt::AccessibleDescriptionRole, status);
+		QString details = pack.name + "\n" + tr("Status: %1").arg(status);
+		if (!path.isEmpty()) {
+			details += "\n" + tr("Location: %1").arg(path);
+			details += "\n" + tr("Size: %1").arg(locale.formattedDataSize(file.size()));
+			details += "\n" + tr("Modified: %1").arg(locale.toString(file.lastModified(), QLocale::ShortFormat));
+			details += "\n" + tr("Version: %1").arg(pack.version.isEmpty() ? tr("Not specified") : pack.version);
+		}
+		row->setToolTip(0, details);
+		row->setToolTip(1, details);
+	}
+	// Package status is read-only, even when previewing an unsaved language.
+	m_PendingChanges.CaptureItemBaselines(m_pTree, tree);
+	// Follow package name changes until the user resizes the column.
+	if (m_AutoPackageWidth < 0 || tree->columnWidth(0) == m_AutoPackageWidth) {
+		tree->resizeColumnToContents(0);
+		m_AutoPackageWidth = tree->columnWidth(0);
+	}
+}
+
 bool CSettingsWindow::eventFilter(QObject *source, QEvent *event)
 {
+	if (source == ui.tabDocumentation && event->type() == QEvent::Show)
+		RefreshDocumentationLanguages();
 	if (event->type() == QEvent::KeyPress && ((QKeyEvent*)event)->key() == Qt::Key_Escape 
 		&& ((QKeyEvent*)event)->modifiers() == Qt::NoModifier
 		&& source == m_pCodeEdit)
@@ -1514,6 +1751,18 @@ void CSettingsWindow::LoadSettings()
 	ui.chkNoMessages->setChecked(!theConf->GetBool("Options/ShowNotifications", true));
 
 	ui.chkSandboxUrls->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/OpenUrlsSandboxed", 2)));
+	const int onlineSource = theConf->GetInt("Options/DocumentationOnlineSource", 0);
+	ui.cmbDocumentationOnlineSource->setCurrentIndex(onlineSource == 1 || onlineSource == 2 ? onlineSource : 0);
+	const int documentationMode = theConf->GetInt("Options/DocumentationMode", 0);
+	ui.cmbDocumentationMode->setCurrentIndex(documentationMode == 1 || documentationMode == 2 ? documentationMode : 0);
+	ui.chkDocumentationFallback->setEnabled(ui.cmbDocumentationMode->currentIndex() > 0);
+	ui.chkDocumentationFallback->setChecked(theConf->GetBool("Options/DocumentationOnlineFallback", true));
+	ui.cmbDocumentationSource->setCurrentIndex(theGUI->GetDocumentationSource());
+	ui.chkDocumentationIndex->setChecked(theConf->GetBool("Options/DocumentationIndex", false));
+	ui.chkDocumentationCache->setChecked(theConf->GetBool("Options/DocumentationCache", false));
+	ui.chkDocumentationCache->setEnabled(ui.chkDocumentationIndex->isChecked());
+	if (ui.cmbDocumentationLanguage->count())
+		RefreshDocumentationLanguages(false);
 	ui.chkAutoTerminate->setChecked(theConf->GetBool("Options/TerminateWhenExit"));
 
 	ui.chkShowRecovery->setChecked(theConf->GetBool("Options/ShowRecovery", false));
@@ -1581,6 +1830,7 @@ void CSettingsWindow::LoadSettings()
 	int recoveryMonitorSetting = theConf->GetInt("Options/RecoveryWindowTargetMonitor", nonMainMonitorSetting);
 	int notificationMonitorSetting = theConf->GetInt("Options/NotificationWindowTargetMonitor", nonMainMonitorSetting);
 	int supportDialogMonitorSetting = theConf->GetInt("Options/SupportDialogWindowTargetMonitor", nonMainMonitorSetting);
+	int documentationMonitorSetting = theConf->GetInt("Options/DocumentationWindowTargetMonitor", nonMainMonitorSetting);
 	int fallbackSetting = theConf->GetInt("Options/WindowMonitorFallback", -3);
 	if (fallbackSetting != -4 && fallbackSetting != -2 && fallbackSetting != -3 && fallbackSetting != 0)
 		fallbackSetting = -3;
@@ -1609,6 +1859,7 @@ void CSettingsWindow::LoadSettings()
 	loadMonitorSetting(ui.cmbRecoveryLaunchMonitor, recoveryMonitorSetting, nonMainFallbackSetting);
 	loadMonitorSetting(ui.cmbNotificationLaunchMonitor, notificationMonitorSetting, nonMainFallbackSetting);
 	loadMonitorSetting(ui.cmbSupportDialogLaunchMonitor, supportDialogMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbDocumentationLaunchMonitor, documentationMonitorSetting, nonMainFallbackSetting);
 
 	int fallbackIndex = ui.cmbFallbackActiveMonitor->findData(fallbackSetting);
 	if (fallbackIndex < 0)
@@ -1806,6 +2057,8 @@ void CSettingsWindow::LoadSettings()
 		ui.btnAddTemplate->setEnabled(false);
 		ui.btnDelTemplate->setEnabled(false);
 		ui.btnEditIni->setEnabled(false);
+		if (m_pCodeEdit)
+			m_pCodeEdit->GetTextEdit()->setReadOnly(true);
 	}
 
 
@@ -1902,6 +2155,15 @@ void CSettingsWindow::LoadSettings()
 	OnDiagChanged();
 	m_HoldChange = false;
 #endif
+
+	m_PendingChanges.CaptureItemBaselines(m_pTree);
+	m_PendingChanges.CaptureCheckboxBaselines();
+	m_PendingChanges.CaptureRadioButtonBaselines();
+	m_PendingChanges.CaptureValueBaselines();
+	m_SettingsHelpPending = false;
+	m_DocumentationSourcePending = false;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(m_IniHelpPending);
+
 }
 
 void CSettingsWindow::OnRamDiskChange()
@@ -2110,6 +2372,7 @@ void CSettingsWindow::WriteTextList(const QString& Setting, const QStringList& L
 void CSettingsWindow::SaveSettings()
 {
 	QString Lang = ui.uiLang->currentData().toString();
+	const bool interfaceChanged = Lang != theConf->GetString("Options/UiLanguage");
 	theConf->SetValue("Options/UiLanguage", Lang);
 #ifdef _WIN32
 	quint32 LangId = LocaleNameToLCID(Lang.toStdWString().c_str(), 0);
@@ -2208,6 +2471,21 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/ShowNotifications", !ui.chkNoMessages->isChecked());
 
 	theConf->SetValue("Options/OpenUrlsSandboxed", CSettingsWindow__Chk2Int(ui.chkSandboxUrls->checkState()));
+	theConf->SetValue("Options/DocumentationOnlineSource", ui.cmbDocumentationOnlineSource->currentIndex());
+	theConf->SetValue("Options/DocumentationMode", ui.cmbDocumentationMode->currentIndex());
+	theConf->SetValue("Options/DocumentationOnlineFallback", ui.chkDocumentationFallback->isChecked());
+	theGUI->SetDocumentationSource(ui.cmbDocumentationSource->currentIndex());
+	const QString documentationLanguage = ui.cmbDocumentationLanguage->count()
+		? ui.cmbDocumentationLanguage->currentData().toString() : theConf->GetString("Options/DocumentationLanguage");
+	theGUI->SetDocumentationLanguage(documentationLanguage, interfaceChanged);
+	const bool indexDocs = ui.chkDocumentationIndex->isChecked();
+	const bool cacheDocs = ui.chkDocumentationCache->isChecked();
+	if (indexDocs != theConf->GetBool("Options/DocumentationIndex", false)
+		|| cacheDocs != theConf->GetBool("Options/DocumentationCache", false)) {
+		theConf->SetValue("Options/DocumentationIndex", indexDocs);
+		theConf->SetValue("Options/DocumentationCache", cacheDocs);
+		emit theGUI->DocumentationIndexChanged();
+	}
 	theConf->SetValue("Options/TerminateWhenExit", ui.chkAutoTerminate->isChecked());
 
 	theConf->SetValue("Options/ShowRecovery", ui.chkShowRecovery->isChecked());
@@ -2273,11 +2551,13 @@ void CSettingsWindow::SaveSettings()
 	int recoveryMonitorSetting = getPersistedMonitorSetting(ui.cmbRecoveryLaunchMonitor);
 	int notificationMonitorSetting = getPersistedMonitorSetting(ui.cmbNotificationLaunchMonitor);
 	int supportDialogMonitorSetting = getPersistedMonitorSetting(ui.cmbSupportDialogLaunchMonitor);
+	int documentationMonitorSetting = getPersistedMonitorSetting(ui.cmbDocumentationLaunchMonitor);
 	theConf->SetValue("Options/WindowTargetMonitor", mainMonitorSetting);
 	theConf->SetValue("Options/NonMainWindowTargetMonitor", nonMainMonitorSetting);
 	theConf->SetValue("Options/RecoveryWindowTargetMonitor", recoveryMonitorSetting);
 	theConf->SetValue("Options/NotificationWindowTargetMonitor", notificationMonitorSetting);
 	theConf->SetValue("Options/SupportDialogWindowTargetMonitor", supportDialogMonitorSetting);
+	theConf->SetValue("Options/DocumentationWindowTargetMonitor", documentationMonitorSetting);
 	theConf->SetValue("Options/WindowMonitorFallback", ui.cmbFallbackActiveMonitor->currentData().toInt());
 	theConf->SetValue("Options/TraySingleClick", ui.chkSingleShow->isChecked());
 
@@ -2552,18 +2832,27 @@ static QString NormalizeFileRootSetting(QString Value)
 
 bool CSettingsWindow::apply()
 {
-	if (m_GeneralChanged &&
+	if (m_IniEditing && !m_IniHelpPending && !HasPendingSettings()) {
+		SetIniEdit(false);
+		return true;
+	}
+
+	if (!m_IniHelpPending && m_GeneralChanged &&
 		NormalizeFileRootSetting(ui.fileRoot->currentText()) != NormalizeFileRootSetting(m_OriginalFileRootPath) &&
 		!ConfirmFileRootPathChange(this, true))
 		return false;
 
-	if (!ui.btnEditIni->isEnabled()) {
+	if (m_IniHelpPending) {
 		if (!SaveIniSection())
 			return false;
 	}
 	else
 		SaveSettings();
+	if (m_IniEditing)
+		SetIniEdit(false);
 	LoadSettings();
+	if (ui.tabEdit->isVisible())
+		LoadIniSection();
 	return true;
 }
 
@@ -2598,7 +2887,12 @@ void CSettingsWindow::OnOptChanged()
 
 	if (m_HoldChange)
 		return;
-	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
+	// Browser changes can replace either choice independently of other edits.
+	if (sender() == ui.cmbDocumentationSource)
+		m_DocumentationSourcePending = ui.cmbDocumentationSource->currentIndex() != theGUI->GetDocumentationSource();
+	else if (sender() != ui.cmbDocumentationLanguage)
+		m_SettingsHelpPending = true;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings() || m_IniHelpPending);
 }
 
 void CSettingsWindow::OnLoadAddon()
@@ -2713,7 +3007,7 @@ void CSettingsWindow::OnTab(QWidget* pTab)
 			theGUI->GetAddonManager()->UpdateAddonsWhenNotCached();
 		}
 	}
-	else if (pTab == ui.tabEdit)
+	else if (pTab == ui.tabEdit && !m_IniHelpPending)
 	{
 		LoadIniSection();
 		//ui.txtIniSection->setReadOnly(true);
@@ -3116,6 +3410,7 @@ void CSettingsWindow::LoadTemplates()
 
 void CSettingsWindow::SetIniEdit(bool bEnable)
 {
+	m_IniEditing = bEnable;
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}
@@ -3229,6 +3524,10 @@ void CSettingsWindow::OnAutoCompletionToggled(int state)
 
 void CSettingsWindow::OnSaveIni()
 {
+	if (!m_IniHelpPending) {
+		SetIniEdit(false);
+		return;
+	}
 	if (!SaveIniSection())
 		return;
 	SetIniEdit(false);
@@ -3239,8 +3538,12 @@ void CSettingsWindow::OnIniChanged()
 {
 	if (m_HoldChange)
 		return;
-	if(ui.btnEditIni->isEnabled())
+	if (!m_IniEditing) {
+		if (!ui.btnEditIni->isEnabled())
+			return;
 		SetIniEdit(true);
+	}
+	m_IniHelpPending = true;
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
 }
 
@@ -3248,6 +3551,8 @@ void CSettingsWindow::OnCancelEdit()
 {
 	SetIniEdit(false);
 	LoadIniSection();
+	m_IniHelpPending = false;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings());
 }
 
 void CSettingsWindow::LoadIniSection()
@@ -3274,15 +3579,31 @@ bool CSettingsWindow::SaveIniSection()
 	if (!theAPI->IsConnected())
 		return false;
 
-	//theAPI->SbieIniSet("GlobalSettings", "", ui.txtIniSection->toPlainText());
+	const bool discardForm = HasPendingSettings();
+	if (discardForm
+		&& QMessageBox::warning(this, "Sandboxie-Plus",
+			tr("Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?"),
+			QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes)
+		return false;
 	SB_STATUS Status = theAPI->SbieIniSet("GlobalSettings", "", Section);
 	if (Status.IsError()) {
 		theGUI->CheckResults(QList<SB_STATUS>() << Status, this);
 		return false;
 	}
+	if (discardForm) {
+		// Reloading controls alone does not discard drafts kept outside the form.
+		m_NewPassword.clear();
+		if (m_CertChanged) {
+			QSignalBlocker blocker(ui.txtCertificate);
+			ui.txtCertificate->clear();
+			ui.txtCertificate->setProperty("modified", false);
+			ui.txtCertificate->setProperty("hidden", false);
+			m_CertChanged = false;
+		}
+	}
+	m_IniHelpPending = false;
 	LoadCompat(false, true);
 
-	//LoadIniSection();
 	return true;
 }
 
@@ -4065,9 +4386,7 @@ void CSettingsWindow::OnEditorSettings()
 		// - ValidateIniKeys (ui.chkValidateIniKeys)
 		// - EnableIniTooltips (ui.chkEnableTooltips)
 		// - EnableAutoCompletion (ui.chkEnableAutoCompletion)
-		// The other 5 settings (EnablePopupTooltips, EnableFuzzyMatching, AutoCompletionConsent,
-		// ShowFutureSettings, ShowIniLineNumbers)
-		// are managed by EditorSettings but don't have corresponding UI in SettingsWindow
+		// The remaining preferences are managed only in Editor Settings.
 		
 		// Block signals while updating checkboxes to prevent toggle handlers from being called prematurely
 		ui.chkValidateIniKeys->blockSignals(true);

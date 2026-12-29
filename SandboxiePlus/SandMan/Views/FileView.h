@@ -102,6 +102,7 @@ class CFileView : public QWidget
 public:
 	CFileView(QWidget *parent = Q_NULLPTR);
 	~CFileView();
+	static QString DocumentationUrl();
 
 	virtual void				SaveState();
 

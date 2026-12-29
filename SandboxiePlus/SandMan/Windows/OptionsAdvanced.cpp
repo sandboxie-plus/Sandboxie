@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include <QRegularExpression>
 #include "OptionsWindow.h"
+#include "DocumentationWindow.h"
+#include "../Helpers/IniHighlighter.h"
 #include "SandMan.h"
 #include "SettingsWindow.h"
 #include "../MiscHelpers/Common/Settings.h"
@@ -9,6 +11,16 @@
 #include "../MiscHelpers/Common/SettingsWidgets.h"
 #include "../AddonManager.h"
 #include "Helpers/WinAdmin.h"
+
+static const int OptionHelpRole = Qt::UserRole + 104;
+
+static QString KnownSettingName(const QString& name)
+{
+	SettingInfo info;
+	if (!name.isEmpty() && CIniHighlighter::EnsureSettingsLoaded() && CIniHighlighter::GetSettingInfo(name, &info))
+		return info.name;
+	return QString();
+}
 
 // A size as it is typed: a number of bytes, or one with a unit - 512M, 8G, "1.5 GB" (K, M, G, T,
 // each 1024 of the one before). What is no size is none.
@@ -116,6 +128,15 @@ void COptionsWindow::CreateAdvanced()
 	connect(ui.chkShowOptionsTmpl, SIGNAL(clicked(bool)), this, SLOT(OnShowOptionTmpl()));
 	connect(ui.btnDelOption, SIGNAL(clicked(bool)), this, SLOT(OnDelOption()));
 
+	m_pControlHelp->BindTree(ui.treeOptions, [](QTreeWidgetItem* item) {
+		return item->data(0, OptionHelpRole).toString();
+	});
+	m_pControlHelp->BindTree(ui.treeTriggers, [](QTreeWidgetItem* item) {
+		return item->data(0, OptionHelpRole).toString();
+	});
+	m_pControlHelp->BindTreeTopics(ui.treeInjectDll, [](QTreeWidgetItem* item) {
+		return item->data(0, OptionHelpRole).toStringList();
+	});
 	//connect(ui.treeOptions, SIGNAL(itemClicked(QTreeWidgetItem*, int)), this, SLOT(OnOptionItemClicked(QTreeWidgetItem*, int)));
 	connect(ui.treeOptions, SIGNAL(itemDoubleClicked(QTreeWidgetItem*, int)), this, SLOT(OnOptionItemDoubleClicked(QTreeWidgetItem*, int)));
 	connect(ui.treeOptions, SIGNAL(itemSelectionChanged()), this, SLOT(OnOptionSelectionChanged()));
@@ -199,6 +220,9 @@ void COptionsWindow::CreateAdvanced()
 	pOldCfgDumpTree->hide();
 	pOldCfgDumpTree->deleteLater();
 	ui.treeCfgDump = pCfgDump->GetTree();
+	m_pControlHelp->BindTree(ui.treeCfgDump, [](QTreeWidgetItem* item) {
+		return KnownSettingName(item->text(0));
+	});
 
 	ui.tabsDebug->setCurrentIndex(0);
 	connect(ui.tabsDebug, &QTabWidget::currentChanged, this, [&](int tab) { if(ui.tabsDebug->widget(tab) == ui.tabConfigDump) OnDumpConfig(); });
@@ -309,6 +333,16 @@ void COptionsWindow::LoadAdvanced()
 
 			QTreeWidgetItem* pItem = new QTreeWidgetItem();
 			pItem->setData(0, Qt::UserRole, pAddon->Id);
+			QStringList topics;
+			if (InjectDlls.contains("x86"))
+				topics.append("InjectDll");
+			if (InjectDlls.contains("x64"))
+				topics.append("InjectDll64");
+#ifdef _M_ARM64
+			if (InjectDlls.contains("a64"))
+				topics.append("InjectDllARM64");
+#endif
+			pItem->setData(0, OptionHelpRole, topics);
 			pItem->setText(0, pAddon->GetLocalizedEntry("name"));
 			if (Found == Count) {
 				pItem->setCheckState(0, Qt::Checked);
@@ -1074,6 +1108,8 @@ void COptionsWindow::AddOptionEntry(const QString& Name, QString Program, const 
 
 	pItem->setText(0, Name + (Template.isEmpty() ? "" : " (" + Template + ")"));
 	pItem->setData(0, Qt::UserRole, !Template.isEmpty() ? "" : Name);
+	// The editable name is empty for inherited entries.
+	pItem->setData(0, OptionHelpRole, Name);
 
 	pItem->setData(1, Qt::UserRole, Program);
 	bool bAll = Program.isEmpty();
@@ -1248,26 +1284,32 @@ void COptionsWindow::AddTriggerItem(const QString& Value, ETriggerAction Type, b
 	switch (Type)
 	{
 		case eOnStartCmd:
+			pItem->setData(0, OptionHelpRole, "StartProgram");
 			pItem->setText(0, tr("On Start"));
 			pItem->setText(1, tr("Run Command"));
 			break;
 		case eOnStartSvc:
+			pItem->setData(0, OptionHelpRole, "StartService");
 			pItem->setText(0, tr("On Start"));
 			pItem->setText(1, tr("Start Service"));
 			break;
 		case eAutoExec:
+			pItem->setData(0, OptionHelpRole, "AutoExec");
 			pItem->setText(0, tr("On Init"));
 			pItem->setText(1, tr("Run Command"));
 			break;
 		case eRecoveryCheck:
+			pItem->setData(0, OptionHelpRole, "OnFileRecovery");
 			pItem->setText(0, tr("On File Recovery"));
 			pItem->setText(1, tr("Run Command"));
 			break;
 		case eDeleteCmd:
+			pItem->setData(0, OptionHelpRole, "OnBoxDelete");
 			pItem->setText(0, tr("On Delete Content"));
 			pItem->setText(1, tr("Run Command"));
 			break;
 		case eTerminateCmd:
+			pItem->setData(0, OptionHelpRole, "OnBoxTerminate");
 			pItem->setText(0, tr("On Terminate"));
 			pItem->setText(1, tr("Run Command"));
 	}
@@ -1578,6 +1620,9 @@ void COptionsWindow::CreateDebug()
 
 			connect(pCheck, SIGNAL(clicked(bool)), this, SLOT(OnDebugChanged()));
 			m_DebugOptions.insert(pCheck, DbgOption);
+			const QString setting = KnownSettingName(DbgOption.Name);
+			if (!setting.isEmpty())
+				m_pControlHelp->Bind(pCheck, setting);
 		}
 
 		for(int i=0; i < 10; i++)

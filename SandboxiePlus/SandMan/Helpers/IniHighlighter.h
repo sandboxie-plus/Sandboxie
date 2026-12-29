@@ -6,8 +6,6 @@
 #include <QHash>
 #include <QStringListModel>
 
-#define INI_WITH_JSON
-
 struct HighlightRule {
 	QRegularExpression pattern;
 	QTextCharFormat format;
@@ -37,6 +35,7 @@ struct DisabledSettingRule {
 };
 
 class QWidget;
+class QTranslator;
 
 class CIniHighlighter : public QSyntaxHighlighter
 {
@@ -58,7 +57,7 @@ public:
 	void setCurrentVersion(const QString& version);
 
 	static QString BuildPopupTooltip(const QString& settingName, bool basic, const QString& settingValue = QString(), char currentContext = '\0');
-	static QString BuildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize = 2048, bool preferDescriptionFirst = true, const QString& settingValue = QString(), char currentContext = '\0');
+	static QString BuildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize = 2048, bool preferDescriptionFirst = true, const QString& settingValue = QString(), char currentContext = '\0', bool softWrapDescription = false, const QString& language = QString(), const QTranslator* labels = nullptr);
 	static QString GetBasicSettingTooltip(const QString& settingName, const QString& settingValue = QString(), char currentContext = '\0');
 	static QString GetSettingTooltip(const QString& settingName, const QString& settingValue = QString(), char currentContext = '\0');
 	static QString GetSettingTooltipForPopup(const QString& settingName, const QString& settingValue = QString(), char currentContext = '\0');
@@ -78,6 +77,7 @@ public:
 	static bool IsValidSetting(const QString& settingName);
 	static QStringList GetSettingNames();
 	static bool GetSettingInfo(const QString& settingName, SettingInfo* pInfo);
+	static QString DocumentationKey(const QString& settingName, const QString& value = QString());
 	static bool IsCommentLine(const QString& line);
 	static bool ValidateIniComments(const QString& section, QWidget* parent);
 
@@ -87,6 +87,10 @@ public:
 	static void SetTooltipMode(int checkState);
 	static TooltipMode GetTooltipMode();
 	static QString getCurrentLanguage();
+	static QString normalizeLanguage(const QString& language);
+	static QString selectLocalizedContentOptimized(const QString& defaultContent,
+		const QMap<QString, QString>& localizedMap,
+		const QString& currentLang);
 
 	// Autocompletion support
 	static QStringList GetCompletionCandidates();
@@ -130,26 +134,17 @@ private:
     QTextCharFormat valueFormat;
     QTextCharFormat commentFormat;
     QTextCharFormat equalsFormat; // New format for '=' character
-    QTextCharFormat valuePrefixFormat; // Format for text before first comma in value
-    QTextCharFormat firstCommaFormat;  // Format for the first comma in value
+    QTextCharFormat valuePrefixFormat; // Process selectors and numeric values
+    QTextCharFormat separatorFormat;   // Value grammar delimiters
 	QTextCharFormat futureKeyFormat;   // Format for future keys
 	QTextCharFormat removedKeyFormat;  // Format for removed keys
 	QTextCharFormat renamedKeyFormat;  // Format for renamed keys
 	QTextCharFormat unknownKeyFormat;  // Format for unknown keys
 
-#ifdef INI_WITH_JSON
-    // JSON-specific formats
-    QTextCharFormat jsonKeyFormat;
-    QTextCharFormat jsonStringFormat;
-    QTextCharFormat jsonNumberFormat;
-    QTextCharFormat jsonBoolNullFormat;
-    QTextCharFormat jsonBracesFormat;
-    QTextCharFormat jsonColonFormat;
-    QTextCharFormat jsonCommaFormat;
-
-    // JSON highlighting rules
-    QVector<HighlightRule> jsonHighlightRules;
-#endif
+    QTextCharFormat valueFieldFormat;
+    QTextCharFormat valueActionFormat;
+    QTextCharFormat valueLiteralFormat;
+    QTextCharFormat valueBracketFormat;
 
 	// Settings validation, tooltip handling and auto completion
 	QVersionNumber m_currentVersion;
@@ -176,12 +171,11 @@ private:
 	static QHash<QString, SettingInfo> templateMetadata;
 
 	static QVersionNumber getCurrentVersion();
-	static QString normalizeLanguage(const QString& language);
 	static QString sanitizeHtmlInput(const QString& input);
 	static bool isValidForTooltip(const QString& settingName);
 	static QString makeTooltipCacheKey(const QString& prefix, const QString& settingName, const QString& settingValue, char currentContext);
 	static QString buildPopupTooltipCore(const QString& settingName, bool basic, const QString& settingValue, char currentContext);
-	static QString buildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext);
+	static QString buildTooltipCore(const QString& settingName, bool includeMappings, bool includeContent, int reserveSize, bool preferDescriptionFirst, const QString& settingValue, char currentContext, bool softWrapDescription = false, const QString& language = QString(), const QTranslator* labels = nullptr);
 	static bool findDisabledSettingRule(const QString& settingName, DisabledSettingRule& rule);
 	static void ensureDisabledSettingAliases();
 	static SettingInfo resolveSettingInfo(const QString& settingName, const QString& settingValue);
@@ -199,16 +193,13 @@ private:
 	template<typename ContainerType, typename FunctionType>
 	static void processContainer(const ContainerType& container, FunctionType&& func);
 	
-	static void addVersionRows(QString& tooltip, const SettingInfo& info, const QString& labelStyle);
+	static void addVersionRows(QString& tooltip, const SettingInfo& info, const QString& labelStyle, const QTranslator* labels);
 	static void processMappingsOptimized(QString& tooltip, const SettingInfo& info,
-		const QString& currentLang, const QString& labelStyle);
+		const QString& currentLang, const QString& labelStyle, const QTranslator* labels);
 	static void processContentOptimized(QString& tooltip, const SettingInfo& info,
 		const QString& currentLang, const QString& settingName,
-		const QString& labelStyle);
+		const QString& labelStyle, bool softWrapDescription, const QTranslator* labels);
 	static QString processTextLineOptimized(const QString& text, const QString& settingName);
-	static QString selectLocalizedContentOptimized(const QString& defaultContent,
-		const QMap<QString, QString>& localizedMap,
-		const QString& currentLang);
 
 	static QString extractLanguageCode(const QString& key, const QString& prefix);
 

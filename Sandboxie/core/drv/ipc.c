@@ -1054,6 +1054,7 @@ _FX NTSTATUS Ipc_CheckGenericObject(
     if (! IsBoxedPath) {
 
         const WCHAR *pattern;
+        BOOLEAN is_known_dll = FALSE;
 #ifdef USE_MATCH_PATH_EX
         ULONG mp_flags;
 #else
@@ -1065,6 +1066,9 @@ _FX NTSTATUS Ipc_CheckGenericObject(
         // - if unsandboxed path matches a closed path
         // - if unsandboxed path does not match an open path
         //
+
+        KeEnterCriticalRegion();
+        ExAcquireResourceSharedLite(proc->ipc_lock, TRUE);
 
 #ifdef USE_MATCH_PATH_EX
         mp_flags = Process_MatchPathEx(proc, 
@@ -1093,12 +1097,17 @@ _FX NTSTATUS Ipc_CheckGenericObject(
 
             if (GrantedAccess & (DELETE | SECTION_EXTEND_SIZE))
                 status = STATUS_ACCESS_DENIED;
+            is_known_dll = TRUE;
         }
 
+        ExReleaseResourceLite(proc->ipc_lock);
+        KeLeaveCriticalRegion();
+
+        if (!is_known_dll &&
 #ifdef USE_MATCH_PATH_EX
-        else if (((mp_flags & TRUE_PATH_MASK) != TRUE_PATH_OPEN_FLAG) && ((mp_flags & COPY_PATH_MASK) == COPY_PATH_OPEN_FLAG))
+            (((mp_flags & TRUE_PATH_MASK) != TRUE_PATH_OPEN_FLAG) && ((mp_flags & COPY_PATH_MASK) == COPY_PATH_OPEN_FLAG)))
 #else
-        else if (!is_open && !is_closed)
+            (!is_open && !is_closed))
 #endif
         {
             
@@ -1802,6 +1811,7 @@ _FX NTSTATUS Ipc_CheckDuplicateObjectPolicy(
 {
     ULONG_PTR idProcess = (ULONG_PTR)ProcessId;
     BOOLEAN writeAccess;
+    NTSTATUS policyStatus = STATUS_SUCCESS;
 
     //
     // Only unnamed Section objects convey memory across the boundary, so only
@@ -1827,10 +1837,6 @@ _FX NTSTATUS Ipc_CheckDuplicateObjectPolicy(
     // An explicit ClosedIpcPath=$:ProcessName.exe rule always denies.
     //
 
-    if (Process_CheckProcessName(
-            proc, &proc->closed_ipc_paths, idProcess, NULL))
-        return STATUS_ACCESS_DENIED;
-
     //
     // The final duplication re-applies the caller's Options, so a request with
     // DUPLICATE_SAME_ACCESS (or DesiredAccess==MAXIMUM_ALLOWED) can still yield
@@ -1844,7 +1850,15 @@ _FX NTSTATUS Ipc_CheckDuplicateObjectPolicy(
                            GENERIC_WRITE | GENERIC_EXECUTE | GENERIC_ALL |
                            MAXIMUM_ALLOWED)) != 0);
 
-    if (writeAccess) {
+    KeEnterCriticalRegion();
+    ExAcquireResourceSharedLite(proc->ipc_lock, TRUE);
+
+    if (Process_CheckProcessName(
+            proc, &proc->closed_ipc_paths, idProcess, NULL)) {
+
+        policyStatus = STATUS_ACCESS_DENIED;
+
+    } else if (writeAccess) {
 
         //
         // Writable/executable cross-boundary Section requires an explicit
@@ -1853,7 +1867,7 @@ _FX NTSTATUS Ipc_CheckDuplicateObjectPolicy(
 
         if (! Process_CheckProcessName(
                 proc, &proc->open_ipc_paths, idProcess, NULL))
-            return STATUS_ACCESS_DENIED;
+            policyStatus = STATUS_ACCESS_DENIED;
 
     } else {
 
@@ -1865,10 +1879,13 @@ _FX NTSTATUS Ipc_CheckDuplicateObjectPolicy(
                 proc, &proc->open_ipc_paths, idProcess, NULL) &&
             ! Process_CheckProcessName(
                 proc, &proc->read_ipc_paths, idProcess, NULL))
-            return STATUS_ACCESS_DENIED;
+            policyStatus = STATUS_ACCESS_DENIED;
     }
 
-    return STATUS_SUCCESS;
+    ExReleaseResourceLite(proc->ipc_lock);
+    KeLeaveCriticalRegion();
+
+    return policyStatus;
 }
 
 

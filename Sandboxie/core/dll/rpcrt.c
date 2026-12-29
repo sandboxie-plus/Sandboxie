@@ -611,6 +611,12 @@ static RPC_STATUS RpcRt_ResolveOnDemand(const WCHAR* portId, const RPC_IF_ID* id
     EPMAPPER_RESOLVE_ON_DEMAND_REQ req = {0};
     if (wcslen(portId) >= ARRAYSIZE(req.wszPortId))
         return RPC_S_INVALID_ARG;
+
+    // SbieSvc independently checks the filter before granting access.
+    WCHAR filter[CONF_LINE_LEN];
+    if (SbieDll_GetStringForStringList(portId, Dll_BoxName, L"RpcPortFilter", filter, sizeof(filter)))
+        return RPC_S_ACCESS_DENIED;
+
     req.h.length = sizeof(req);
     req.h.msgid = MSGID_EPMAPPER_RESOLVE_ON_DEMAND;
     req.interfaceId = *id;
@@ -650,23 +656,30 @@ static RPC_STATUS RpcRt_ResolveOnDemand(const WCHAR* portId, const RPC_IF_ID* id
 
 _FX BOOLEAN RpcRt_IsDynamicPortOpen(const WCHAR* wszPortName)
 {
-    EnterCriticalSection(&Ipc_DynamicPortLock);
-    IPC_DYNAMIC_PORT* port = List_Head(&Ipc_DynamicPortNames);
-    while (port) 
-    {    
-        if (_wcsicmp(wszPortName, port->wstrPortName) == 0)
-        {
-            // see also RpcBindingFromStringBindingW in core/dll/rpcrt.c
-            // and core/drv/ipc_spl.c
-            LeaveCriticalSection(&Ipc_DynamicPortLock);
-            return TRUE;
-        }
+    if (!wszPortName)
+        return FALSE;
 
-        port = List_Next(port);
+    BOOLEAN open = FALSE;
+    EnterCriticalSection(&Ipc_DynamicPortLock);
+    __try {
+        IPC_DYNAMIC_PORT* port = List_Head(&Ipc_DynamicPortNames);
+        while (port)
+        {
+            if (_wcsicmp(wszPortName, port->wstrPortName) == 0)
+            {
+                // see also RpcBindingFromStringBindingW in core/dll/rpcrt.c
+                // and core/drv/ipc_spl.c
+                open = TRUE;
+                break;
+            }
+
+            port = List_Next(port);
+        }
+    } __finally {
+        LeaveCriticalSection(&Ipc_DynamicPortLock);
     }
 
-    LeaveCriticalSection(&Ipc_DynamicPortLock);
-    return FALSE;
+    return open;
 }
 
 

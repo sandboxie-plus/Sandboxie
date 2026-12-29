@@ -71,12 +71,15 @@ namespace
     };
 
     const DWORD ResolveOnDemandTimeoutMs = 5000;
+    const DWORD ResolveOnDemandCancelGraceMs = 500;
     const LONG MaxResolveOnDemandWorkers = 2;
     volatile LONG ActiveResolveOnDemandWorkers = 0;
 
     struct HostEndpointLookup
     {
         volatile LONG references;
+        volatile LONG cancelled;
+        volatile LONG inRpc;
         HANDLE callerToken;
         RPC_IF_ID interfaceId;
         NTSTATUS status;
@@ -167,13 +170,13 @@ namespace
         return resolved;
     }
 
-    NTSTATUS ResolveHostEndpoint(const RPC_IF_ID &interfaceId, WCHAR *port)
+    NTSTATUS ResolveHostEndpoint(HostEndpointLookup *lookup, WCHAR *port)
     {
         RPC_CLIENT_INTERFACE spec = {};
         spec.Length = sizeof(spec);
-        spec.InterfaceId.SyntaxGUID = interfaceId.Uuid;
-        spec.InterfaceId.SyntaxVersion.MajorVersion = interfaceId.VersMajor;
-        spec.InterfaceId.SyntaxVersion.MinorVersion = interfaceId.VersMinor;
+        spec.InterfaceId.SyntaxGUID = lookup->interfaceId.Uuid;
+        spec.InterfaceId.SyntaxVersion.MajorVersion = lookup->interfaceId.VersMajor;
+        spec.InterfaceId.SyntaxVersion.MinorVersion = lookup->interfaceId.VersMinor;
         spec.TransferSyntax = NdrTransferSyntax;
 
         RPC_BINDING_HANDLE binding = NULL;
@@ -181,12 +184,23 @@ namespace
         if (status != RPC_S_OK)
             return STATUS_UNSUCCESSFUL;
 
+        // Ordered with ResolveOnDemandHandler: either we see cancelled before
+        // entering the call, or the handler sees inRpc and cancels this thread.
+        InterlockedExchange(&lookup->inRpc, 1);
+        if (InterlockedCompareExchange(&lookup->cancelled, 0, 0)) {
+            InterlockedExchange(&lookup->inRpc, 0);
+            RpcBindingFree(&binding);
+            return STATUS_IO_TIMEOUT;
+        }
         status = RpcEpResolveBinding(binding, &spec);
+        InterlockedExchange(&lookup->inRpc, 0);
         RPC_WSTR stringBinding = NULL;
         if (status == RPC_S_OK)
             status = RpcBindingToStringBindingW(binding, &stringBinding);
         RpcBindingFree(&binding);
 
+        if (status == RPC_S_CALL_CANCELLED)
+            return STATUS_IO_TIMEOUT;
         if (status == EPT_S_NOT_REGISTERED)
             return STATUS_NOT_FOUND;
         if (status == ERROR_ACCESS_DENIED)
@@ -203,8 +217,9 @@ namespace
     {
         HostEndpointLookup *lookup = (HostEndpointLookup *)parameter;
         lookup->status = STATUS_ACCESS_DENIED;
+        RpcMgmtSetCancelTimeout(0);
         if (SetThreadToken(NULL, lookup->callerToken)) {
-            lookup->status = ResolveHostEndpoint(lookup->interfaceId, lookup->port);
+            lookup->status = ResolveHostEndpoint(lookup, lookup->port);
             RevertToSelf();
         }
         ReleaseHostEndpointLookup(lookup);
@@ -233,8 +248,8 @@ MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
         return SHORT_REPLY(STATUS_ACCESS_DENIED);
 
     WCHAR box[BOXNAME_COUNT];
-    WCHAR image[96];
-    if (!NT_SUCCESS(SbieApi_QueryProcess((HANDLE)(ULONG_PTR)processId, box, image, NULL, NULL)))
+    WCHAR image[256];
+    if (!NT_SUCCESS(SbieApi_QueryProcessEx((HANDLE)(ULONG_PTR)processId, ARRAYSIZE(image), box, image, NULL, NULL)))
         return SHORT_REPLY(STATUS_ACCESS_DENIED);
 
     WCHAR rule[CONF_LINE_LEN];
@@ -318,9 +333,16 @@ MSG_HEADER *EpMapperServer::ResolveOnDemandHandler(MSG_HEADER *msg)
     }
 
     const DWORD wait = WaitForSingleObject(worker, ResolveOnDemandTimeoutMs);
-    CloseHandle(worker);
-    if (wait == WAIT_TIMEOUT)
+    if (wait == WAIT_TIMEOUT) {
+        InterlockedExchange(&lookup->cancelled, 1);
+        if (InterlockedCompareExchange(&lookup->inRpc, 0, 0)) {
+            RpcCancelThreadEx(worker, 0);
+            WaitForSingleObject(worker, ResolveOnDemandCancelGraceMs);
+        }
+        CloseHandle(worker);
         return SHORT_REPLY(STATUS_IO_TIMEOUT);
+    }
+    CloseHandle(worker);
     if (wait != WAIT_OBJECT_0)
         return SHORT_REPLY(STATUS_UNSUCCESSFUL);
     if (lookup->status != STATUS_SUCCESS)

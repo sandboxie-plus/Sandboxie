@@ -3275,7 +3275,7 @@ void CSandMan::OnBoxAdded(const CSandBoxPtr& pBox)
 
 void CSandMan::EnumBoxLinks(QMap<QString, QMap<QString,SBoxLink> > &BoxLinks, const QString& Prefix, const QString& Folder, bool bWithSubDirs)
 {
-	QRegularExpression exp("(^|/)\\[[0-9Sa-zA-Z_]+\\] ");
+	QRegularExpression exp("(?:^|/)(\\[([0-9Sa-zA-Z_]+)\\] )");
 
 	QStringList	Files = ListDir(Folder, QStringList() << "*.lnk" << "*.url", bWithSubDirs);
 	foreach(QString File, Files)
@@ -3284,9 +3284,9 @@ void CSandMan::EnumBoxLinks(QMap<QString, QMap<QString,SBoxLink> > &BoxLinks, co
 		if(!result.hasMatch())
 			continue;
 
-		int pos = result.capturedStart() + 1;
-		int len = result.capturedLength() - 1;
-		QString BoxName = File.mid(pos + 1, len - 3);
+		int pos = result.capturedStart(1);
+		int len = result.capturedLength(1);
+		QString BoxName = result.captured(2);
 
 		SBoxLink BoxLink;
 		BoxLink.RelPath = (Prefix + "/" + QString(File).remove(pos, len));

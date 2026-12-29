@@ -1684,9 +1684,28 @@ ULONG GuiServer::CreateConsoleSlave(SlaveArgs *args)
     sa.lpSecurityDescriptor = NULL;
     sa.bInheritHandle = FALSE;
 
+    static volatile LONG consoleSequence = 0;
     WCHAR evtname[96];
-    wsprintf(evtname, SANDBOXIE L"_ConsoleReadyEvent_%08X:%s", GetTickCount(), boxname);
-    hEvent = CreateEvent(&sa, TRUE, FALSE, evtname);
+
+    for (ULONG i = 0; i < 16; ++i) {
+        wsprintf(evtname, SANDBOXIE L"_ConsoleReadyEvent_%08X_%08X:%s",
+                 GetCurrentProcessId(),
+                 (ULONG)InterlockedIncrement(&consoleSequence), boxname);
+
+        SetLastError(ERROR_SUCCESS);
+        hEvent = CreateEvent(&sa, TRUE, FALSE, evtname);
+        if (! hEvent) {
+            status = STATUS_UNSUCCESSFUL;
+            goto finish;
+        }
+
+        if (GetLastError() != ERROR_ALREADY_EXISTS)
+            break;
+
+        CloseHandle(hEvent);
+        hEvent = NULL;
+    }
+
     if (! hEvent) {
         status = STATUS_OBJECT_NAME_COLLISION;
         goto finish;

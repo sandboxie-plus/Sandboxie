@@ -258,7 +258,7 @@ _FX WCHAR* File_FindSnapshotPath(WCHAR* CopyPath)
 //---------------------------------------------------------------------------
 
 
-_FX ULONG File_GetPathFlagsEx(const WCHAR *TruePath, const WCHAR *CopyPath, WCHAR** pRelocation, FILE_SNAPSHOT* lastSnapshot)
+_FX ULONG File_GetPathFlagsEx(const WCHAR *TruePath, const WCHAR *CopyPath, WCHAR** pRelocation, FILE_SNAPSHOT* lastSnapshot, FILE_SNAPSHOT** foundSnapshot)
 {
 	ULONG Flags = 0;
     WCHAR* Relocation = NULL;
@@ -359,6 +359,7 @@ _FX ULONG File_GetPathFlagsEx(const WCHAR *TruePath, const WCHAR *CopyPath, WCHA
 			if (!(status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND)) 
 			{
 				Flags |= FILE_INSNAPSHOT_FLAG;
+                if (foundSnapshot) *foundSnapshot = Cur_Snapshot;
 				Relocation = TmplName;
 				goto complete;
 			}
@@ -412,7 +413,7 @@ finish:
 _FX WCHAR* File_ResolveTruePath(WCHAR *TruePath, WCHAR *CopyPath, ULONG* pFlags)
 {
 	WCHAR* Relocation = NULL;
-	ULONG Flags = File_GetPathFlagsEx(TruePath, CopyPath, &Relocation, NULL);
+	ULONG Flags = File_GetPathFlagsEx(TruePath, CopyPath, &Relocation, NULL, NULL);
 
 	if (pFlags) *pFlags = Flags;
 	return Relocation;
@@ -426,7 +427,7 @@ _FX WCHAR* File_ResolveTruePath(WCHAR *TruePath, WCHAR *CopyPath, ULONG* pFlags)
 
 _FX ULONG File_IsDeletedEx(const WCHAR* TruePath, const WCHAR* CopyPath, FILE_SNAPSHOT* snapshot)
 {
-	ULONG Flags = File_GetPathFlagsEx(TruePath, CopyPath, NULL, snapshot);
+	ULONG Flags = File_GetPathFlagsEx(TruePath, CopyPath, NULL, snapshot, NULL);
 
 	return (Flags & FILE_DELETED_MASK);
 }

@@ -833,7 +833,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(theAPI, &CBoxAPI::StatusChanged, this, &CSettingsWindow::UpdateCompatStatus);
 	connect(theGUI, &CSandMan::CompatCheckChanged, this, [this]() {
 		UpdateCompatStatus();
-		if (!theGUI->IsCompatCheckRunning())
+		if (theGUI && theAPI && !theGUI->IsCompatCheckRunning())
 			OnCompat();
 	});
 
@@ -2866,6 +2866,10 @@ void CSettingsWindow::OnCheckCompat()
 
 void CSettingsWindow::UpdateCompatStatus()
 {
+	// The API can emit StatusChanged after SandMan clears both globals during shutdown.
+	if (!theGUI || !theAPI)
+		return;
+
 	bool bChecking = theGUI->IsCompatCheckRunning();
 	ui.lblUpdateTemplates->setText(bChecking ? tr("Checking software compatibility...") : m_UpdateTemplatesText);
 	ui.lblUpdateTemplates->setVisible(true);

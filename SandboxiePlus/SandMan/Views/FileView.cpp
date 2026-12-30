@@ -87,6 +87,169 @@ void CFileSearchThread::searchDirectory(const QString& dirPath, double baseProgr
 ////////////////////////////////////////////////////////////////////////////////////////
 // CFileFilterProxyModel
 
+#ifdef _WIN32
+#include <windows.h>
+#include <winternl.h>
+#include <QtConcurrent/QtConcurrentRun>
+#include <QWinEventNotifier>
+
+using TFolderSizes = QHash<QString, qint64>;
+
+// Open children relative to the directory we enumerated. A folder may have
+// been replaced with a junction since we read its entry.
+static NTSTATUS OpenSubFolder(HANDLE Parent, const QString& Name, HANDLE& Handle)
+{
+	UNICODE_STRING FileName;
+	RtlInitUnicodeString(&FileName, (PCWSTR)Name.utf16());
+	OBJECT_ATTRIBUTES Object;
+	InitializeObjectAttributes(&Object, &FileName, 0, Parent, NULL);
+	IO_STATUS_BLOCK IoStatus;
+	return NtOpenFile(&Handle, FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES | SYNCHRONIZE, &Object, &IoStatus,
+		FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, FILE_DIRECTORY_FILE | FILE_OPEN_REPARSE_POINT | FILE_SYNCHRONOUS_IO_NONALERT);
+}
+
+static qint64 ScanFolder(HANDLE Directory, const QString& Path, TFolderSizes& Sizes, QPromise<TFolderSizes>& Scan, const TFolderSizes& Previous, int Depth = 0, bool Retry = false)
+{
+	FILE_ATTRIBUTE_TAG_INFO Attributes;
+	if (Depth > 256 || !GetFileInformationByHandleEx(Directory, FileAttributeTagInfo, &Attributes, sizeof(Attributes))
+		|| (Attributes.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT))
+		return -1;
+
+	qint64 Total = 0;
+	auto AddSize = [&Total](qint64 Size) {
+		if (Size < 0 || Total < 0 || Size > LLONG_MAX - Total)
+			Total = -1;
+		else
+			Total += Size;
+	};
+
+	// Finish enumerating this directory before spending time in its children.
+	QStringList Folders;
+	QByteArray Buffer(16384, Qt::Uninitialized);
+	auto Info = FileIdBothDirectoryRestartInfo;
+	while (!Scan.isCanceled()) {
+		if (!GetFileInformationByHandleEx(Directory, Info, Buffer.data(), (DWORD)Buffer.size())) {
+			if (GetLastError() != ERROR_NO_MORE_FILES)
+				return -1;
+			break;
+		}
+		Info = FileIdBothDirectoryInfo;
+		FILE_ID_BOTH_DIR_INFO* Next = (FILE_ID_BOTH_DIR_INFO*)Buffer.data();
+		while (Next) {
+			auto Entry = Next;
+			Next = Entry->NextEntryOffset ? (FILE_ID_BOTH_DIR_INFO*)((BYTE*)Entry + Entry->NextEntryOffset) : NULL;
+			if (Entry->FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)
+				continue;
+			if (Entry->FileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+				QString Name = QString::fromWCharArray(Entry->FileName, Entry->FileNameLength / sizeof(WCHAR));
+				if (Name != "." && Name != "..")
+					Folders.append(Name);
+			} else
+				AddSize(Entry->EndOfFile.QuadPart);
+		}
+	}
+
+	for (const QString& Name : std::as_const(Folders)) {
+		if (Scan.isCanceled())
+			return -1;
+		QString Child = Path + "/" + Name;
+		qint64 Size = Sizes.value(Child, -1);
+		if (Size >= 0) {
+			AddSize(Size);
+			continue;
+		}
+		HANDLE Handle;
+		NTSTATUS Status = OpenSubFolder(Directory, Name, Handle);
+		if (NT_SUCCESS(Status)) {
+			Size = ScanFolder(Handle, Child, Sizes, Scan, Previous, Depth + 1);
+			CloseHandle(Handle);
+		} else {
+			ULONG Error = RtlNtStatusToDosError(Status);
+			if (Error == ERROR_FILE_NOT_FOUND || Error == ERROR_PATH_NOT_FOUND || Error == ERROR_DELETE_PENDING) {
+				// A child moved while we were opening the folders. Retry this level once.
+				if (Retry)
+					return Total < 0 ? -1 : Previous.value(Path, -1);
+				return ScanFolder(Directory, Path, Sizes, Scan, Previous, Depth, true);
+			}
+		}
+		Sizes.insert(Child, Size);
+		AddSize(Size);
+	}
+	return Scan.isCanceled() ? -1 : Total;
+}
+
+static void ScanFolderSizes(QPromise<TFolderSizes>& Scan, const QString& Root, const TFolderSizes& Previous)
+{
+	TFolderSizes Sizes;
+	HANDLE Directory = CreateFileW((LPCWSTR)QDir::toNativeSeparators(Root).utf16(), FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES,
+		FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING,
+		FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT, NULL);
+	if (Directory != INVALID_HANDLE_VALUE) {
+		ScanFolder(Directory, Root, Sizes, Scan, Previous);
+		CloseHandle(Directory);
+	}
+	if (Sizes != Previous)
+		Scan.addResult(std::move(Sizes));
+}
+
+static void WatchFolderSizes(QTreeView* pView, CFileFilterProxyModel* pModel, const QString& Root)
+{
+	auto pTimer = new QTimer(pModel);
+	pTimer->setSingleShot(true);
+	QObject::connect(pTimer, &QTimer::timeout, pView, [pView, pModel, pTimer, Root]() {
+		if (!pView->isVisible() || pView->isColumnHidden(1)) {
+			pTimer->start(1000);
+			return;
+		}
+
+		// Arm the watch before scanning, but process changes only after the scan.
+		HANDLE Changes = FindFirstChangeNotificationW((LPCWSTR)QDir::toNativeSeparators(Root).utf16(), TRUE,
+			FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE);
+		QWinEventNotifier* pChanges = NULL;
+		if (Changes != INVALID_HANDLE_VALUE) {
+			pChanges = new QWinEventNotifier(pModel);
+			pChanges->setHandle(Changes);
+			QObject::connect(pChanges, &QObject::destroyed, [Changes]() { FindCloseChangeNotification(Changes); });
+			QObject::connect(pChanges, &QWinEventNotifier::activated, pTimer, [pChanges, pTimer]() {
+				pChanges->setEnabled(false);
+				pChanges->deleteLater();
+				pTimer->start();
+			});
+		}
+
+		auto pScan = new QFutureWatcher<TFolderSizes>(pModel);
+		QObject::connect(pModel, &QObject::destroyed, pScan, &QFutureWatcher<TFolderSizes>::cancel);
+		QObject::connect(pScan, &QFutureWatcher<TFolderSizes>::finished, pModel, [pModel, pTimer, pScan, pChanges, Start = GetCurTick()]() {
+			pScan->deleteLater();
+			quint64 Delay = pChanges ? 3000 : 30000;
+			pTimer->setInterval((int)qBound(Delay, (GetCurTick() - Start) * 10, 300000ULL));
+			if (pChanges)
+				pChanges->setEnabled(true);
+			else
+				pTimer->start();
+			if (pScan->future().resultCount())
+				pModel->SetFolderSizes(pScan->result());
+		});
+		pScan->setFuture(QtConcurrent::run(ScanFolderSizes, Root, pModel->GetFolderSizes()));
+	});
+	pTimer->start(350);
+}
+
+QVariant CFileFilterProxyModel::data(const QModelIndex& index, int role) const
+{
+	if (index.column() == 1 && role == Qt::DisplayRole) {
+		auto pModel = qobject_cast<QFileSystemModel*>(sourceModel());
+		QModelIndex Source = mapToSource(index);
+		if (pModel && pModel->isDir(Source)) {
+			qint64 Size = m_FolderSizes.value(pModel->filePath(Source), -1);
+			if (Size >= 0)
+				return QLocale().formattedDataSize(Size);
+		}
+	}
+	return QSortFilterProxyModel::data(index, role);
+}
+#endif
+
 CFileFilterProxyModel::CFileFilterProxyModel(QObject* parent)
 	: QSortFilterProxyModel(parent)
 {
@@ -320,6 +483,15 @@ bool CFileFilterProxyModel::lessThan(const QModelIndex &source_left, const QMode
         bool rightIsDir = fileModel->isDir(source_right);
         if (leftIsDir != rightIsDir)
             return sortOrder() == Qt::AscendingOrder ? leftIsDir : !leftIsDir;
+#ifdef _WIN32
+        if (source_left.column() == 1) {
+            qint64 Left = leftIsDir ? m_FolderSizes.value(fileModel->filePath(source_left), -1) : fileModel->size(source_left);
+            qint64 Right = rightIsDir ? m_FolderSizes.value(fileModel->filePath(source_right), -1) : fileModel->size(source_right);
+            if (Left != Right)
+                return Left < Right;
+            return fileModel->fileName(source_left) < fileModel->fileName(source_right);
+        }
+#endif
     }
 
     return QSortFilterProxyModel::lessThan(source_left, source_right);
@@ -739,6 +911,9 @@ void CFileView::SetBox(const CSandBoxPtr& pBox)
     {
 		m_RootPath = Root;
 		m_pProxyModel->SetRootPath(Root);
+#ifdef _WIN32
+		WatchFolderSizes(m_pTreeView, m_pProxyModel, QDir::cleanPath(Root));
+#endif
 		QModelIndex rootIndex = m_pFileModel->setRootPath(Root);
         m_pTreeView->setRootIndex(m_pProxyModel->mapFromSource(rootIndex));
 

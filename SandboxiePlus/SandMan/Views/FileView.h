@@ -67,16 +67,19 @@ public slots:
 	void AddPathFilter(const QString& path);
 	void SetSearchInProgress(bool inProgress) { m_bSearchInProgress = inProgress; }
 
-protected:
-	bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const override;
-#ifndef _WIN32
 public:
-	// a prefix's drive letters are links: shown as what they are, "z: -> /", and not gone into
 	QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+#ifdef _WIN32
+	const QHash<QString, qint64>& GetFolderSizes() const { return m_FolderSizes; }
+	void SetFolderSizes(const QHash<QString, qint64>& Sizes) { m_FolderSizes = Sizes; invalidate(); }
+#else
+	// a prefix's drive letters are links: shown as what they are, "z: -> /", and not gone into
 	bool hasChildren(const QModelIndex& parent = QModelIndex()) const override;
 	bool canFetchMore(const QModelIndex& parent) const override;
-protected:
 #endif
+
+protected:
+	bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const override;
 	bool lessThan(const QModelIndex &source_left, const QModelIndex &source_right) const override;
 
 private:
@@ -88,6 +91,9 @@ private:
 	bool m_bSearchInProgress = false;
 	QString m_RootPath;
 
+#ifdef _WIN32
+	QHash<QString, qint64> m_FolderSizes;
+#endif
 	QSet<QString> m_PathFilter;
 	bool m_bUpdatePending = false;
 };

@@ -17,6 +17,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added an offline documentation browser with search, bookmarks, localized help and contextual F1 and hover previews
 
 ### Changed
+- use the system date and time format in Sbie Messages, Trace Log and Recovery Log [#5764](https://github.com/sandboxie-plus/Sandboxie/issues/5764)
 - reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
 - Sandboxie-Plus can now also be built with CMake
 - MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll, and the code shared by both products was moved out of QSbieAPI.dll into QBoxAPI.dll

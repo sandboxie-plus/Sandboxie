@@ -1888,6 +1888,15 @@ void CSandMan::UpdateLabel()
 	m_pLabel->setToolTip(LabelTip);
 }
 
+static void InitLogTimeColumn(QTreeView* pView)
+{
+	const QFontMetrics Metrics = pView->fontMetrics();
+	const QDate Date(2000, 12, 31);
+	int AM = Metrics.horizontalAdvance(CSandMan::FormatLogTime(QDateTime(Date, QTime(11, 59, 59, 999))));
+	int PM = Metrics.horizontalAdvance(CSandMan::FormatLogTime(QDateTime(Date, QTime(23, 59, 59, 999))));
+	pView->setColumnWidth(0, qMax(AM, PM) + pView->indentation() + 8);
+}
+
 void CSandMan::CreateView(int iViewMode)
 {
 	m_pMessageAutoScroll = NULL;
@@ -2007,6 +2016,7 @@ void CSandMan::CreateView(int iViewMode)
 
 		//m_pMessageLog->GetView()->setItemDelegate(theGUI->GetItemDelegate());
 		((QTreeWidgetEx*)m_pMessageLog->GetView())->setHeaderLabels(tr("Time|Message").split("|"));
+		InitLogTimeColumn(m_pMessageLog->GetView());
 		((QTreeWidgetEx*)m_pMessageLog->GetView())->setColumnFixed(1, true);
 
 		m_pMessageAutoScroll = new CLogAutoScroll(m_pMessageLog->GetView(), m_pMessageLog->GetMenu(),
@@ -2053,6 +2063,7 @@ void CSandMan::CreateView(int iViewMode)
 
 		//m_pRecoveryLog->GetView()->setItemDelegate(theGUI->GetItemDelegate());
 		((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setHeaderLabels(tr("Time|Box Name|File Path").split("|"));
+		InitLogTimeColumn(m_pRecoveryLog->GetView());
 		((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setColumnFixed(1, true);
 		((QTreeWidgetEx*)m_pRecoveryLog->GetView())->setColumnFixed(2, true);
 
@@ -4676,6 +4687,52 @@ void CSandMan::OnFlushMessageLog()
 		ScheduleMessageLogFlush();
 }
 
+static QString GetLogTimeFormat(QString Format)
+{
+	// Insert seconds before AM/PM and leave quoted text alone.
+	int Hour = -1, Minute = -1, Second = -1;
+	QChar Separator = ':';
+	bool bQuoted = false;
+	for (int i = 0; i < Format.size(); ++i) {
+		const QChar Ch = Format.at(i);
+		if (Ch == '\'')
+			bQuoted = !bQuoted;
+		if (bQuoted)
+			continue;
+		if (Ch == 'h' || Ch == 'H')
+			Hour = i;
+		else if (Ch == 'm') {
+			if (Hour >= 0 && i == Hour + 2 && Format.at(i - 1).isPunct())
+				Separator = Format.at(i - 1);
+			Minute = i;
+		}
+		else if (Ch == 's')
+			Second = i;
+		else if (Ch == 'z') {
+			int End = i + 1;
+			while (End < Format.size() && Format.at(End) == 'z')
+				++End;
+			return Format.replace(i, End - i, "zzz");
+		}
+	}
+
+	if (Second >= 0)
+		return Format.insert(Second + 1, ".zzz");
+	if (Minute >= 0)
+		return Format.insert(Minute + 1, Separator + QString("ss.zzz"));
+	if (Hour >= 0)
+		return Format.insert(Hour + 1, ":mm:ss.zzz");
+	return "HH:mm:ss.zzz";
+}
+
+QString CSandMan::FormatLogTime(const QDateTime& TimeStamp, bool bDate)
+{
+	static const QLocale Locale = QLocale::system();
+	static const QString TimeFormat = GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat));
+	static const QString DateTimeFormat = Locale.dateFormat(QLocale::ShortFormat) + " " + TimeFormat;
+	return Locale.toString(TimeStamp, bDate ? DateTimeFormat : TimeFormat);
+}
+
 void CSandMan::AddLogMessageNow(const SSbieMsg& msg, const QString& Message, const QString& Link, int Count)
 {
 	QString TextMessage = Message;
@@ -4717,7 +4774,7 @@ void CSandMan::AddLogMessageNow(const SSbieMsg& msg, const QString& Message, con
 	QString DisplayTextMessage = Count > 1 ? TextMessage + tr(" (%1)").arg(Count) : TextMessage;
 
 	QTreeWidgetItem* pItem = new QTreeWidgetItem(); // Time|Message
-	pItem->setText(0, msg.TimeStamp.toString("dd.MM.yyyy hh:mm:ss.zzz"));
+	pItem->setText(0, FormatLogTime(msg.TimeStamp));
 	pItem->setData(1, Qt::UserRole, Message);
 	pItem->setData(1, Qt::UserRole + 1, Link);
 	pItem->setData(1, MessageContextRole, QVariant::fromValue(msg));

@@ -134,6 +134,8 @@ CTraceTree::CTraceTree(QWidget* parent)
 	QByteArray Columns = theConf->GetBlob("MainWindow/TraceLog_Columns");
 	if (!Columns.isEmpty())
 		((QTreeViewEx*)GetView())->restoreState(Columns);
+	else
+		m_pTreeList->setColumnWidth(CTraceModel::eProcess, 340); // process, PID, TID and time
 
 	QByteArray Split = theConf->GetBlob("MainWindow/TraceSplitter");
 	if(!Split.isEmpty())

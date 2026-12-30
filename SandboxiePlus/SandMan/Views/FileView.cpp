@@ -178,13 +178,50 @@ static qint64 ScanFolder(HANDLE Directory, const QString& Path, TFolderSizes& Si
 	return Scan.isCanceled() ? -1 : Total;
 }
 
-static void ScanFolderSizes(QPromise<TFolderSizes>& Scan, const QString& Root, const TFolderSizes& Previous)
+// Drop the changed paths and their parents. A moved directory also takes
+// its cached children with it.
+static TFolderSizes ReuseFolderSizes(const QString& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
 {
-	TFolderSizes Sizes;
+	if (Changes.isEmpty())
+		return {};
+
+	TFolderSizes Sizes = Previous;
+	bool CheckChildren = false;
+	for (QString Path : Changes) {
+		CheckChildren |= Previous.contains(Path);
+		while (Path.size() > Root.size()) {
+			Sizes.remove(Path);
+			Path.truncate(Path.lastIndexOf('/'));
+		}
+	}
+	if (CheckChildren) {
+		Sizes.removeIf([&](TFolderSizes::iterator it) {
+			QString Path = it.key();
+			while (Path.size() > Root.size()) {
+				Path.truncate(Path.lastIndexOf('/'));
+				if (Changes.contains(Path))
+					return true;
+			}
+			return false;
+		});
+	}
+	return Sizes;
+}
+
+static HANDLE OpenRootFolder(const QString& Root, DWORD Flags = 0)
+{
 	HANDLE Directory = CreateFileW((LPCWSTR)QDir::toNativeSeparators(Root).utf16(), FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES,
 		FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING,
-		FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT, NULL);
-	if (Directory != INVALID_HANDLE_VALUE) {
+		FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT | Flags, NULL);
+	return Directory == INVALID_HANDLE_VALUE ? NULL : Directory;
+}
+
+static void ScanFolderSizes(QPromise<TFolderSizes>& Scan, const QString& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
+{
+	TFolderSizes Sizes;
+	HANDLE Directory = OpenRootFolder(Root);
+	if (Directory) {
+		Sizes = ReuseFolderSizes(Root, Previous, Changes);
 		ScanFolder(Directory, Root, Sizes, Scan, Previous);
 		CloseHandle(Directory);
 	}
@@ -192,45 +229,108 @@ static void ScanFolderSizes(QPromise<TFolderSizes>& Scan, const QString& Root, c
 		Scan.addResult(std::move(Sizes));
 }
 
+class CFolderChanges : public QWinEventNotifier
+{
+public:
+	CFolderChanges(const QString& Root, QObject* parent) : QWinEventNotifier(parent)
+	{
+		m_Directory = OpenRootFolder(Root, FILE_FLAG_OVERLAPPED);
+		m_IO.hEvent = CreateEventW(NULL, TRUE, FALSE, NULL);
+		if (m_Directory && m_IO.hEvent) {
+			setHandle(m_IO.hEvent);
+			Read();
+		}
+	}
+
+	~CFolderChanges()
+	{
+		setEnabled(false);
+		if (m_Directory) {
+			DWORD Bytes;
+			if (Watching && CancelIoEx(m_Directory, &m_IO))
+				GetOverlappedResult(m_Directory, &m_IO, &Bytes, TRUE);
+			CloseHandle(m_Directory);
+		}
+		if (m_IO.hEvent)
+			CloseHandle(m_IO.hEvent);
+	}
+
+	void Collect(const QString& Root)
+	{
+		DWORD Bytes = 0;
+		if (!GetOverlappedResult(m_Directory, &m_IO, &Bytes, FALSE) || !Bytes)
+			FullScan = true;
+		for (DWORD Offset = 0; !FullScan && Offset < Bytes; ) {
+			auto Entry = (FILE_NOTIFY_INFORMATION*)(m_Buffer + Offset);
+			QString Name = QString::fromWCharArray(Entry->FileName, Entry->FileNameLength / sizeof(WCHAR));
+			Paths.insert(Root + "/" + QDir::fromNativeSeparators(Name));
+			// Fall back on bursts or possible short names.
+			if (Paths.size() > 1024 || Name.contains('~'))
+				FullScan = true;
+			if (!Entry->NextEntryOffset)
+				break;
+			Offset += Entry->NextEntryOffset;
+		}
+		Read();
+	}
+
+	QSet<QString> Paths;
+	bool FullScan = true;
+	bool Scanning = false;
+	bool Watching = false;
+
+private:
+	void Read()
+	{
+		ResetEvent(m_IO.hEvent);
+		Watching = ReadDirectoryChangesW(m_Directory, m_Buffer, sizeof(m_Buffer), TRUE,
+			FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE, NULL, &m_IO, NULL);
+		setEnabled(Watching);
+	}
+
+	::HANDLE m_Directory;
+	OVERLAPPED m_IO = {};
+	alignas(DWORD) BYTE m_Buffer[65536];
+};
+
 static void WatchFolderSizes(QTreeView* pView, CFileFilterProxyModel* pModel, const QString& Root)
 {
 	auto pTimer = new QTimer(pModel);
 	pTimer->setSingleShot(true);
-	QObject::connect(pTimer, &QTimer::timeout, pView, [pView, pModel, pTimer, Root]() {
+	auto pChanges = new CFolderChanges(Root, pModel);
+	QObject::connect(pChanges, &QWinEventNotifier::activated, pTimer, [pChanges, pTimer, Root]() {
+		// Let Windows batch the next changes instead of waking the view for each file.
+		pChanges->setEnabled(false);
+		QTimer::singleShot(100, pChanges, [pChanges, pTimer, Root]() {
+			pChanges->Collect(Root);
+			if (!pTimer->isActive() && !pChanges->Scanning)
+				pTimer->start();
+		});
+	});
+	QObject::connect(pTimer, &QTimer::timeout, pView, [pView, pModel, pTimer, pChanges, Root]() {
 		if (!pView->isVisible() || pView->isColumnHidden(1)) {
 			pTimer->start(1000);
 			return;
 		}
-
-		// Arm the watch before scanning, but process changes only after the scan.
-		HANDLE Changes = FindFirstChangeNotificationW((LPCWSTR)QDir::toNativeSeparators(Root).utf16(), TRUE,
-			FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE);
-		QWinEventNotifier* pChanges = NULL;
-		if (Changes != INVALID_HANDLE_VALUE) {
-			pChanges = new QWinEventNotifier(pModel);
-			pChanges->setHandle(Changes);
-			QObject::connect(pChanges, &QObject::destroyed, [Changes]() { FindCloseChangeNotification(Changes); });
-			QObject::connect(pChanges, &QWinEventNotifier::activated, pTimer, [pChanges, pTimer]() {
-				pChanges->setEnabled(false);
-				pChanges->deleteLater();
-				pTimer->start();
-			});
-		}
-
 		auto pScan = new QFutureWatcher<TFolderSizes>(pModel);
 		QObject::connect(pModel, &QObject::destroyed, pScan, &QFutureWatcher<TFolderSizes>::cancel);
 		QObject::connect(pScan, &QFutureWatcher<TFolderSizes>::finished, pModel, [pModel, pTimer, pScan, pChanges, Start = GetCurTick()]() {
 			pScan->deleteLater();
-			quint64 Delay = pChanges ? 3000 : 30000;
+			pChanges->Scanning = false;
+			quint64 Delay = pChanges->Watching ? 3000 : 30000;
 			pTimer->setInterval((int)qBound(Delay, (GetCurTick() - Start) * 10, 300000ULL));
-			if (pChanges)
-				pChanges->setEnabled(true);
-			else
+			if (!pChanges->Watching || pChanges->FullScan || !pChanges->Paths.isEmpty())
 				pTimer->start();
 			if (pScan->future().resultCount())
 				pModel->SetFolderSizes(pScan->result());
 		});
-		pScan->setFuture(QtConcurrent::run(ScanFolderSizes, Root, pModel->GetFolderSizes()));
+		pChanges->Scanning = true;
+		QSet<QString> Changes;
+		Changes.swap(pChanges->Paths);
+		if (pChanges->FullScan || !pChanges->Watching)
+			Changes.clear();
+		pChanges->FullScan = false;
+		pScan->setFuture(QtConcurrent::run(ScanFolderSizes, Root, pModel->GetFolderSizes(), Changes));
 	});
 	pTimer->start(350);
 }

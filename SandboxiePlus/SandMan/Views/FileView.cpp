@@ -95,6 +95,13 @@ void CFileSearchThread::searchDirectory(const QString& dirPath, double baseProgr
 
 using TFolderSizes = QHash<QString, qint64>;
 
+struct SFolderScan
+{
+	TFolderSizes Sizes;
+	QSet<QString> Locked;
+	bool Changed = false;
+};
+
 // Open children relative to the directory we enumerated. A folder may have
 // been replaced with a junction since we read its entry.
 static NTSTATUS OpenSubFolder(HANDLE Parent, const QString& Name, HANDLE& Handle)
@@ -108,7 +115,7 @@ static NTSTATUS OpenSubFolder(HANDLE Parent, const QString& Name, HANDLE& Handle
 		FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, FILE_DIRECTORY_FILE | FILE_OPEN_REPARSE_POINT | FILE_SYNCHRONOUS_IO_NONALERT);
 }
 
-static qint64 ScanFolder(HANDLE Directory, const QString& Path, TFolderSizes& Sizes, QPromise<TFolderSizes>& Scan, const TFolderSizes& Previous, int Depth = 0, bool Retry = false)
+static qint64 ScanFolder(HANDLE Directory, const QString& Path, SFolderScan& Result, QPromise<SFolderScan>& Scan, const TFolderSizes& Previous, int Depth = 0, bool Retry = false)
 {
 	FILE_ATTRIBUTE_TAG_INFO Attributes;
 	if (Depth > 256 || !GetFileInformationByHandleEx(Directory, FileAttributeTagInfo, &Attributes, sizeof(Attributes))
@@ -153,7 +160,7 @@ static qint64 ScanFolder(HANDLE Directory, const QString& Path, TFolderSizes& Si
 		if (Scan.isCanceled())
 			return -1;
 		QString Child = Path + "/" + Name;
-		qint64 Size = Sizes.value(Child, -1);
+		qint64 Size = Result.Sizes.value(Child, -1);
 		if (Size >= 0) {
 			AddSize(Size);
 			continue;
@@ -161,7 +168,7 @@ static qint64 ScanFolder(HANDLE Directory, const QString& Path, TFolderSizes& Si
 		HANDLE Handle;
 		NTSTATUS Status = OpenSubFolder(Directory, Name, Handle);
 		if (NT_SUCCESS(Status)) {
-			Size = ScanFolder(Handle, Child, Sizes, Scan, Previous, Depth + 1);
+			Size = ScanFolder(Handle, Child, Result, Scan, Previous, Depth + 1);
 			CloseHandle(Handle);
 		} else {
 			ULONG Error = RtlNtStatusToDosError(Status);
@@ -169,10 +176,14 @@ static qint64 ScanFolder(HANDLE Directory, const QString& Path, TFolderSizes& Si
 				// A child moved while we were opening the folders. Retry this level once.
 				if (Retry)
 					return Total < 0 ? -1 : Previous.value(Path, -1);
-				return ScanFolder(Directory, Path, Sizes, Scan, Previous, Depth, true);
+				return ScanFolder(Directory, Path, Result, Scan, Previous, Depth, true);
 			}
+			if (Error == ERROR_SHARING_VIOLATION)
+				Result.Locked.insert(Child);
 		}
-		Sizes.insert(Child, Size);
+		if (Size < 0)
+			continue;
+		Result.Sizes.insert(Child, Size);
 		AddSize(Size);
 	}
 	return Scan.isCanceled() ? -1 : Total;
@@ -216,17 +227,17 @@ static HANDLE OpenRootFolder(const QString& Root, DWORD Flags = 0)
 	return Directory == INVALID_HANDLE_VALUE ? NULL : Directory;
 }
 
-static void ScanFolderSizes(QPromise<TFolderSizes>& Scan, const QString& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
+static void ScanFolderSizes(QPromise<SFolderScan>& Scan, const QString& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
 {
-	TFolderSizes Sizes;
+	SFolderScan Result;
 	HANDLE Directory = OpenRootFolder(Root);
 	if (Directory) {
-		Sizes = ReuseFolderSizes(Root, Previous, Changes);
-		ScanFolder(Directory, Root, Sizes, Scan, Previous);
+		Result.Sizes = ReuseFolderSizes(Root, Previous, Changes);
+		ScanFolder(Directory, Root, Result, Scan, Previous);
 		CloseHandle(Directory);
 	}
-	if (Sizes != Previous)
-		Scan.addResult(std::move(Sizes));
+	Result.Changed = Result.Sizes != Previous;
+	Scan.addResult(std::move(Result));
 }
 
 class CFolderChanges : public QWinEventNotifier
@@ -293,11 +304,11 @@ private:
 	alignas(DWORD) BYTE m_Buffer[65536];
 };
 
-static void WatchFolderSizes(QTreeView* pView, CFileFilterProxyModel* pModel, const QString& Root)
+static CFolderChanges* StartFolderWatch(QTreeView* pView, CFileFilterProxyModel* pModel, const QString& Root)
 {
-	auto pTimer = new QTimer(pModel);
-	pTimer->setSingleShot(true);
 	auto pChanges = new CFolderChanges(Root, pModel);
+	auto pTimer = new QTimer(pChanges);
+	pTimer->setSingleShot(true);
 	QObject::connect(pChanges, &QWinEventNotifier::activated, pTimer, [pChanges, pTimer, Root]() {
 		// Let Windows batch the next changes instead of waking the view for each file.
 		pChanges->setEnabled(false);
@@ -308,21 +319,24 @@ static void WatchFolderSizes(QTreeView* pView, CFileFilterProxyModel* pModel, co
 		});
 	});
 	QObject::connect(pTimer, &QTimer::timeout, pView, [pView, pModel, pTimer, pChanges, Root]() {
-		if (!pView->isVisible() || pView->isColumnHidden(1)) {
+		if (!pView->isVisible()) {
 			pTimer->start(1000);
 			return;
 		}
-		auto pScan = new QFutureWatcher<TFolderSizes>(pModel);
-		QObject::connect(pModel, &QObject::destroyed, pScan, &QFutureWatcher<TFolderSizes>::cancel);
-		QObject::connect(pScan, &QFutureWatcher<TFolderSizes>::finished, pModel, [pModel, pTimer, pScan, pChanges, Start = GetCurTick()]() {
+		auto pScan = new QFutureWatcher<SFolderScan>(pChanges);
+		QObject::connect(pChanges, &QObject::destroyed, pScan, &QFutureWatcher<SFolderScan>::cancel);
+		QObject::connect(pScan, &QFutureWatcher<SFolderScan>::finished, pChanges, [pModel, pTimer, pScan, pChanges, Start = GetCurTick()]() {
 			pScan->deleteLater();
 			pChanges->Scanning = false;
+			const auto Result = pScan->result();
+			// Releasing a sharing lock doesn't trigger a directory notification.
+			pChanges->Paths.unite(Result.Locked);
 			quint64 Delay = pChanges->Watching ? 3000 : 30000;
 			pTimer->setInterval((int)qBound(Delay, (GetCurTick() - Start) * 10, 300000ULL));
 			if (!pChanges->Watching || pChanges->FullScan || !pChanges->Paths.isEmpty())
 				pTimer->start();
-			if (pScan->future().resultCount())
-				pModel->SetFolderSizes(pScan->result());
+			if (Result.Changed)
+				pModel->SetFolderSizes(Result.Sizes);
 		});
 		pChanges->Scanning = true;
 		QSet<QString> Changes;
@@ -333,6 +347,22 @@ static void WatchFolderSizes(QTreeView* pView, CFileFilterProxyModel* pModel, co
 		pScan->setFuture(QtConcurrent::run(ScanFolderSizes, Root, pModel->GetFolderSizes(), Changes));
 	});
 	pTimer->start(350);
+	return pChanges;
+}
+
+static void WatchFolderSizes(QTreeViewEx* pView, CFileFilterProxyModel* pModel, const QString& Root)
+{
+	auto pChanges = pView->isColumnHidden(1) ? nullptr : StartFolderWatch(pView, pModel, Root);
+	QObject::connect(pView, &QTreeViewEx::ColumnChanged, pModel, [pView, pModel, Root, pChanges](int Column, bool Visible) mutable {
+		if (Column != 1)
+			return;
+		if (Visible && !pChanges)
+			pChanges = StartFolderWatch(pView, pModel, Root);
+		else if (!Visible) {
+			delete pChanges;
+			pChanges = nullptr;
+		}
+	});
 }
 
 QVariant CFileFilterProxyModel::data(const QModelIndex& index, int role) const

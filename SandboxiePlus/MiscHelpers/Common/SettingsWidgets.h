@@ -466,8 +466,11 @@ protected:
 	QWidget* m_pCurrentTab;
 
 private:
+	void SetSearchHighlight(QWidget* pWidget);
+	void SelectSearchPage();
+	QTimer m_SearchTimer;
 	int m_SearchI;
 	int m_SearchJ;
 	int m_SearchP;
-	QWidget* m_LastFound;
+	QPointer<QWidget> m_LastFound;
 };

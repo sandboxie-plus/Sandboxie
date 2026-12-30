@@ -1010,13 +1010,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	if (iOptionTree) 
 		OnSetTree();
 	else {
-		QWidget* pSearch = AddConfigSearch(ui.tabs);
-		ui.horizontalLayout->insertWidget(0, pSearch);
-		// use this as context, so the deferred call is dropped if the window gets destroyed first
-		QTimer::singleShot(0, this, [this]() {
-			if (m_pSearch && ui.tabs) // ui.tabs is gone once OnSetTree switched to the tree view
-				m_pSearch->setMaximumWidth(ui.tabs->tabBar()->width());
-		});
+		ui.horizontalLayout->insertWidget(0, AddConfigSearch(ui.tabs), 0, Qt::AlignLeft);
 
 		QAction* pSetTree = new QAction();
 		connect(pSetTree, SIGNAL(triggered()), this, SLOT(OnSetTree()));

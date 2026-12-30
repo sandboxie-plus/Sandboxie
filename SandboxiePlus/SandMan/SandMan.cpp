@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "SandMan.h"
+#include <atomic>
 #include <QHelpEvent>
 #include <QToolTip>
 #include <QPlainTextEdit>
@@ -956,9 +957,13 @@ QIcon CSandMan::GetIcon(const QString& Name, int iAction)
 	return QIcon((iAction == 1 ? ":/Actions/" : ":/") + Name + ".png");
 }
 
+// Proxy tests also format timestamps on a worker thread.
+static std::atomic_bool g_UseSystemDateTime{true};
+
 void CSandMan::CreateUI()
 {
 	SetUITheme();
+	g_UseSystemDateTime = theConf->GetBool("Options/UseSystemDateTime", true);
 
 	// Clear old ToolBar references.
 	m_pNewBoxButton = nullptr;
@@ -4687,8 +4692,9 @@ void CSandMan::OnFlushMessageLog()
 		ScheduleMessageLogFlush();
 }
 
-static QString GetLogTimeFormat(QString Format)
+static QString GetLogTimeFormat(QString Format, bool bMilliseconds = true)
 {
+	const QString Fraction = bMilliseconds ? ".zzz" : "";
 	// Insert seconds before AM/PM and leave quoted text alone.
 	int Hour = -1, Minute = -1, Second = -1;
 	QChar Separator = ':';
@@ -4712,21 +4718,47 @@ static QString GetLogTimeFormat(QString Format)
 			int End = i + 1;
 			while (End < Format.size() && Format.at(End) == 'z')
 				++End;
-			return Format.replace(i, End - i, "zzz");
+			if (!bMilliseconds && i > 0 && (Format.at(i - 1) == '.' || Format.at(i - 1) == ','))
+				--i;
+			return Format.replace(i, End - i, bMilliseconds ? "zzz" : "");
 		}
 	}
 
 	if (Second >= 0)
-		return Format.insert(Second + 1, ".zzz");
+		return Format.insert(Second + 1, Fraction);
 	if (Minute >= 0)
-		return Format.insert(Minute + 1, Separator + QString("ss.zzz"));
+		return Format.insert(Minute + 1, Separator + QString("ss") + Fraction);
 	if (Hour >= 0)
-		return Format.insert(Hour + 1, ":mm:ss.zzz");
-	return "HH:mm:ss.zzz";
+		return Format.insert(Hour + 1, ":mm:ss" + Fraction);
+	return "HH:mm:ss" + Fraction;
+}
+
+QString CSandMan::FormatTime(const QTime& Time)
+{
+	if (!g_UseSystemDateTime)
+		return Time.toString("hh:mm:ss");
+
+	static const QLocale Locale = QLocale::system();
+	static const QString Format = GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat), false);
+	return Locale.toString(Time, Format);
+}
+
+QString CSandMan::FormatDateTime(const QDateTime& TimeStamp, bool bSeconds)
+{
+	if (!g_UseSystemDateTime)
+		return TimeStamp.toString(bSeconds ? "yyyy-MM-dd hh:mm:ss" : "yyyy-MM-dd hh:mm");
+
+	static const QLocale Locale = QLocale::system();
+	if (!bSeconds || !TimeStamp.isValid())
+		return Locale.toString(TimeStamp, QLocale::ShortFormat);
+	return Locale.toString(TimeStamp.date(), QLocale::ShortFormat) + " " + FormatTime(TimeStamp.time());
 }
 
 QString CSandMan::FormatLogTime(const QDateTime& TimeStamp, bool bDate)
 {
+	if (!g_UseSystemDateTime)
+		return TimeStamp.toString(bDate ? "dd.MM.yyyy hh:mm:ss.zzz" : "hh:mm:ss.zzz");
+
 	static const QLocale Locale = QLocale::system();
 	static const QString TimeFormat = GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat));
 	static const QString DateTimeFormat = Locale.dateFormat(QLocale::ShortFormat) + " " + TimeFormat;
@@ -5869,6 +5901,10 @@ void CSandMan::RebuildUI()
 	if(m_pMenuBrowse) this->removeAction(m_pMenuBrowse);
 	if(m_pMenuResetGUI) this->removeAction(m_pMenuResetGUI);
 
+	// The recovery log, unlike the message log, only lives in the view.
+	auto RecoveryTree = [this]() { return (m_pRecoveryLog ? m_pRecoveryLog : m_pRecoveryLogWnd->m_pRecoveryLog)->GetTree(); };
+	const auto Recovered = RecoveryTree()->invisibleRootItem()->takeChildren();
+
 	m_pMainWidget->deleteLater();
 	m_pMainWidget = new QWidget(this);
 	setCentralWidget(m_pMainWidget);
@@ -5876,6 +5912,10 @@ void CSandMan::RebuildUI()
 	m_pLabel->deleteLater();
 
 	CreateUI();
+
+	for (auto pItem : Recovered)
+		pItem->setText(0, FormatLogTime(pItem->data(0, Qt::UserRole).toDateTime()));
+	RecoveryTree()->addTopLevelItems(Recovered);
 
 	m_pTrayMenu->deleteLater();
 	CreateTrayMenu();

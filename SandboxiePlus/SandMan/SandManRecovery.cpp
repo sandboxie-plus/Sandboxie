@@ -334,7 +334,9 @@ void CSandMan::AddFileRecovered(const QString& BoxName, const QString& FilePath)
 	const bool bFollowTail = pAutoScroll->ShouldFollow();
 
 	QTreeWidgetItem* pItem = new QTreeWidgetItem(); // Time|Box|FilePath
-	pItem->setText(0, FormatLogTime(QDateTime::currentDateTime()));
+	const QDateTime TimeStamp = QDateTime::currentDateTime();
+	pItem->setData(0, Qt::UserRole, TimeStamp);
+	pItem->setText(0, FormatLogTime(TimeStamp));
 	QString BoxDisplayName = GetBoxDisplayName(BoxName);
 	pItem->setText(1, BoxDisplayName);
 	pItem->setData(1, Qt::UserRole, BoxName);

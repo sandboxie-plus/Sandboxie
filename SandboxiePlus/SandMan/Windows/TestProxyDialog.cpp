@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TestProxyDialog.h"
+#include "../SandMan.h"
 #include <QtConcurrent>
 
 constexpr auto TestProgressMax = 90;
@@ -92,7 +93,7 @@ void CTestProxyDialog::RunTest1(bool& failed, int& progress, int segment)
 	const constexpr int pollInterval = 1000;
 
 	QThread::msleep(500);
-	QString time = QTime::currentTime().toString("hh:mm:ss");
+	QString time = CSandMan::FormatTime();
 	emit emitTestMessage(tr("[%1] Starting Test 1: Connection to the Proxy Server").arg(time));
 	emit emitTestMessage(tr("[%1] IP Address: %2").arg(time).arg(m_ProxyIP));
 
@@ -106,7 +107,7 @@ void CTestProxyDialog::RunTest1(bool& failed, int& progress, int segment)
 		if (m_TestShouldCancel.loadAcquire()) return;
 	}
 
-	time = QTime::currentTime().toString("hh:mm:ss");
+	time = CSandMan::FormatTime();
 	if (success)
 	{
 		emit emitUpdateProgress(progress += segment);
@@ -126,7 +127,7 @@ void CTestProxyDialog::RunTest2(bool& failed, int& progress, int segment, bool l
 	const constexpr int pollInterval = 1000;
 
 	QThread::msleep(500);
-	QString time = QTime::currentTime().toString("hh:mm:ss");
+	QString time = CSandMan::FormatTime();
 	emit emitTestMessage(tr("[%1] Starting Test 2: Connection through the Proxy Server").arg(time));
 
 	QNetworkProxy proxy;
@@ -149,7 +150,7 @@ void CTestProxyDialog::RunTest2(bool& failed, int& progress, int segment, bool l
 		if (m_TestShouldCancel.loadAcquire()) return;
 	}
 
-	time = QTime::currentTime().toString("hh:mm:ss");
+	time = CSandMan::FormatTime();
 	if (success)
 	{
 		segment /= loadPage + 1;
@@ -201,7 +202,7 @@ void CTestProxyDialog::RunTest2LoadPage(const QNetworkProxy& proxy, bool& failed
 	});
 
 	connect(reply, &QNetworkReply::finished, &loop, [&]() {
-		QString time = QTime::currentTime().toString("hh:mm:ss");
+		QString time = CSandMan::FormatTime();
 		if (reply->error() == QNetworkReply::NoError)
 		{
 			emit emitTestMessage(tr("[%1] Web page loaded successfully.").arg(time));
@@ -226,7 +227,7 @@ void CTestProxyDialog::RunTest3(bool& failed, int& progress, int segment)
 	const int totalTimeout = m_TestTimeout * m_TestPingCount;
 
 	QThread::msleep(500);
-	QString time = QTime::currentTime().toString("hh:mm:ss");
+	QString time = CSandMan::FormatTime();
 	emit emitTestMessage(tr("[%1] Starting Test 3: Proxy Server latency").arg(time));
 
 	bool finished = false;
@@ -257,7 +258,7 @@ void CTestProxyDialog::RunTest3(bool& failed, int& progress, int segment)
 	}
 
 	QString pingOutput = pingProc.readAllStandardOutput();
-	time = QTime::currentTime().toString("hh:mm:ss");
+	time = CSandMan::FormatTime();
 	if (pingProc.exitStatus() == QProcess::NormalExit && pingProc.exitCode() == 0)
 	{
 #ifdef _WIN32
@@ -321,7 +322,7 @@ void CTestProxyDialog::TestProxy()
 		if (test2 && !failed && !m_TestShouldCancel.loadAcquire()) RunTest2(failed, progress, segment, test2LoadPage);
 		if (test3 && !failed && !m_TestShouldCancel.loadAcquire()) RunTest3(failed, progress, segment);
 
-		emit emitTestMessage(tr("[%1] Test Finished.").arg(QTime::currentTime().toString("hh:mm:ss")));
+		emit emitTestMessage(tr("[%1] Test Finished.").arg(CSandMan::FormatTime()));
 		return !failed;
 	});
 
@@ -351,7 +352,7 @@ void CTestProxyDialog::OnRetry()
 			"\tAddress:\t\t%2\n"
 			"\tProtocol:\t\t%3\n"
 			"\tAuthentication:\t%4%5")
-		.arg(QTime::currentTime().toString("hh:mm:ss"))
+		.arg(CSandMan::FormatTime())
 		.arg(m_ProxyIP + ":" + m_ProxyPort)
 		.arg(m_bWebProxy ? "HTTP" : "SOCKS 5")
 		.arg(COptionsWindow::GetAuthModeStr(m_AuthMode).toUpper())

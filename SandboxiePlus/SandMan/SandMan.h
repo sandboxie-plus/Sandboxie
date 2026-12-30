@@ -150,6 +150,8 @@ public:
 
 	SB_STATUS			AddAsyncOp(const CSbieProgressPtr& pProgress, bool bWait = false, const QString& InitialMsg = QString(), QWidget* pParent = NULL);
 	static QString		FormatError(const SB_STATUS& Error);
+	static QString		FormatTime(const QTime& Time = QTime::currentTime());
+	static QString		FormatDateTime(const QDateTime& TimeStamp, bool bSeconds = true);
 	static QString		FormatLogTime(const QDateTime& TimeStamp, bool bDate = true);
 	void				CheckResults(QList<SB_STATUS> Results, QWidget* pParent, bool bAsync = false);
 

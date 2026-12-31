@@ -1,5 +1,6 @@
 #pragma once
 #include <QObject>
+#include <QSharedPointer>
 
 #include "../qboxbase_global.h"
 
@@ -30,6 +31,8 @@ public:
 	// Status-aware reads return no partial values on failure; a missing list is not an error.
 	QStringList GetTextList(const QString &Setting, bool withTemplates, bool bExpand, bool bWithGlobal, qint32* pStatus) const;
 	virtual SB_STATUS	UpdateTextList(const QString &Setting, const QStringList& List, bool withTemplates);
+	SB_STATUS			RestoreTextList(const QString& setting, const QStringList& values);
+	static void			CollectTemplateNames(const QSharedPointer<CSbieIni>& pIni, QMap<QString, QString>& names);
 	virtual QStringList GetTemplates() const;
 	virtual QStringList GetTextListTmpl(const QString &Setting, const QString& Template) const;
 	// Reads a literal template name; global rules use the global section's GetTextList.

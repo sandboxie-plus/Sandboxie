@@ -124,6 +124,7 @@ public:
 	virtual SB_PROGRESS		BoxSelectSnapshot(CSandBox* pBox, const QString& ID) override;
 	virtual SB_STATUS		BoxSetSnapshotInfo(CSandBox* pBox, const QString& ID, const QString& Name, const QString& Description) override;
 	virtual void			BoxCommitIniChanges(CSandBox* pBox) override;
+	virtual SB_STATUS	BoxCommitIniChangesEx(CSandBox* pBox) override;
 	virtual SB_STATUS		BoxSbieIniSet(CSandBox* pBox, const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode, bool bRefresh) override;
 	virtual QString			BoxSbieIniGetEx(CSandBox* pBox, const QString& Section, const QString& Setting) override;
 

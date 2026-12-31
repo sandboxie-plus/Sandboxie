@@ -36,6 +36,14 @@ enum {
     USER_MAX_REQUEST_CODE
 };
 
+enum {
+
+    // rpl_buf[1] flags for USER_SHELL_EXEC.
+    USER_DOCUMENT_FALLBACK_TO_SOURCE = 0x00000001,
+    USER_DOCUMENT_FALLBACK_DENY_BREAKOUT = 0x00000002,
+    USER_DOCUMENT_FALLBACK_DISABLED_TARGET = 0x00000004
+};
+
 
 //---------------------------------------------------------------------------
 // Open File
@@ -81,6 +89,8 @@ struct tagUSER_SHELL_EXEC_REQ
     ULONG msgid;
     
     ULONG FileNameOffset;
+    ULONG ImageNameOffset; // optional image basename for explicit exe+document launches
+    ULONG LaunchPathOffset; // optional host-validated executable path
 };
 
 

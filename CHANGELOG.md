@@ -15,6 +15,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
   - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
 - added an offline documentation browser with search, bookmarks, localized help and contextual F1 and hover previews
+- added Force/Breakout rule extensions for priority, folder recursion and target sandbox routing, with a combined priority manager
 
 ### Changed
 - reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
@@ -36,6 +37,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed INI saves silently discarding pending form edits and Sandbox Options accepting failed INI writes
 - fixed separated user folders missing from directory listings in privacy mode or with write-only access rules
 - fixed a SandMan crash when choosing Quit in the certificate reminder while Global Settings was open
+- fixed incomplete Force/Breakout policy evaluation allowing unintended unboxed routing
 
 ### Removed
 - removed support for building Sandboxie-Plus with Qt 5

@@ -46,6 +46,9 @@ public:
 	CSettingsWindow(QWidget *parent = Q_NULLPTR);
 	~CSettingsWindow();
 
+	bool HasPendingPriorityChanges() const { return HasPendingSettings() || m_IniHelpPending; }
+	void RefreshPrioritySettings();
+
 	virtual void accept() {}
 	virtual void reject();
 
@@ -122,6 +125,7 @@ private slots:
 	void OnDelWarnProg();
 
 	void OnMoTWChange();
+	void OnRuleExtensionsGlobalToggled(bool checked);
 	void OnVolumeChanged();
 	void UpdateDrives();
 

@@ -217,6 +217,7 @@ CSelectBoxWindow::CSelectBoxWindow(const QStringList& Commands, const QString& B
 	ui.radUnBoxed->setVisible(false);
 	ui.chkAdmin->setVisible(false);
 #endif
+	ui.chkIgnoreBreakout->setChecked(true);
 
 	connect(ui.buttonBox, SIGNAL(accepted()), SLOT(OnRun()));
 	connect(ui.buttonBox, SIGNAL(rejected()), SLOT(reject()));
@@ -253,6 +254,7 @@ void CSelectBoxWindow::closeEvent(QCloseEvent *e)
 void CSelectBoxWindow::OnBoxType()
 {
 	ui.chkFCP->setEnabled(ui.radUnBoxed->isChecked());
+	ui.chkIgnoreBreakout->setEnabled(!ui.radUnBoxed->isChecked());
 	m_pBoxPicker->setEnabled(ui.radBoxed->isChecked() || (ui.chkFCP->isEnabled() && ui.chkFCP->isChecked()));
 }
 
@@ -267,6 +269,8 @@ void CSelectBoxWindow::OnRun()
 	int Flags = CBoxAPI::eStartDefault;
 	if (ui.chkAdmin->isChecked())
 		Flags |= CBoxAPI::eStartElevated;
+	if (ui.chkIgnoreBreakout->isChecked() && !ui.radUnBoxed->isChecked())
+		Flags |= CBoxAPI::eStartIgnoreBreakout;
 	if (ui.radUnBoxed->isChecked())
 	{
 		int Ret = QMessageBox("Sandboxie-Plus", tr("Are you sure you want to run the program outside the sandbox?"), QMessageBox::Question, QMessageBox::Yes, QMessageBox::No | QMessageBox::Default | QMessageBox::Escape, QMessageBox::NoButton, this).exec();

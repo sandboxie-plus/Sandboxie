@@ -695,6 +695,23 @@ void CSbieAPI::BoxCommitIniChanges(CSandBox* pBox)
 	pBox->CSbieIni::CommitIniChanges();
 }
 
+SB_STATUS CSbieAPI::BoxCommitIniChangesEx(CSandBox* pBox)
+{
+	if (pBox->m_pIniFile)
+	{
+		NTSTATUS status = pBox->m_pIniFile->SaveIni((WCHAR*)pBox->m_PortablePath.utf16());
+		if (!NT_SUCCESS(status))
+			return SB_ERR(status);
+		SB_STATUS reloadStatus = this->ReloadConfig();
+		if (!reloadStatus)
+			return reloadStatus;
+		pBox->m_pIniFile.reset();
+
+		return SB_OK;
+	}
+	return this->CommitIniChangesEx();
+}
+
 SB_STATUS CSbieAPI::BoxSbieIniSet(CSandBox* pBox, const QString& Section, const QString& Setting, const QString& Value, CSbieIni::ESetMode Mode, bool bRefresh)
 {
 	if (!pBox->m_IsVirtual && !pBox->m_PortablePath.isEmpty())

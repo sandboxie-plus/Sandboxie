@@ -402,9 +402,11 @@ void CSbieView::CreateMenu()
 		m_pMenuPresetsRecovery->setCheckable(true);
 		m_pMenuPresetsForce = m_pMenuPresets->addAction(tr("Disable Force Rules"), this, SLOT(OnSandBoxAction()));
 		m_pMenuPresetsForce->setCheckable(true);
+		m_pMenuPresetsBreakout = m_pMenuPresets->addAction(tr("Disable Breakout Rules"), this, SLOT(OnSandBoxAction()));
+		m_pMenuPresetsBreakout->setCheckable(true);
 		if (theAPI->GetTarget() == CBoxAPI::eTargetWine) {
 			// Windows' administrator rights, its shares and forced programs are not a Wine box's
-			foreach(QAction* pAction, QList<QAction*>({ m_pMenuPresetsShowUAC, m_pMenuPresetsNoAdmin, m_pMenuPresetsFakeAdmin, m_pMenuPresetsShares, m_pMenuPresetsForce }))
+			foreach(QAction* pAction, QList<QAction*>({ m_pMenuPresetsShowUAC, m_pMenuPresetsNoAdmin, m_pMenuPresetsFakeAdmin, m_pMenuPresetsShares, m_pMenuPresetsForce, m_pMenuPresetsBreakout }))
 				pAction->setVisible(false);
 		}
 	
@@ -616,6 +618,7 @@ void CSbieView::CreateOldMenu()
 
 		m_pMenuPresetsRecovery = NULL;
 		m_pMenuPresetsForce = NULL;
+		m_pMenuPresetsBreakout = NULL;
 		
 
 	// Process Menu
@@ -934,6 +937,7 @@ bool CSbieView::UpdateMenu(bool bAdvanced, const CSandBoxPtr &pBox, int iSandBox
 			m_pMenuPresetsRecovery->setEnabled(!(pBox && theAPI->GetTarget() == CBoxAPI::eTargetWine && !pBox->GetBool("Isolated", false)));
 #endif
 			m_pMenuPresetsForce->setChecked(pBox && pBox->GetBool("DisableForceRules", false));
+			m_pMenuPresetsBreakout->setChecked(pBox && pBox->GetBool("DisableBreakoutRules", false));
 		}
 	}
 
@@ -1816,6 +1820,8 @@ void CSbieView::OnSandBoxAction(QAction* Action, const QList<CSandBoxPtr>& SandB
 		m_pMenuPresetsRecovery->setChecked(SandBoxes.first()->SetBoolSafe("AutoRecover", m_pMenuPresetsRecovery->isChecked()));
 	else if (Action == m_pMenuPresetsForce)
 		m_pMenuPresetsForce->setChecked(SandBoxes.first()->SetBoolSafe("DisableForceRules", m_pMenuPresetsForce->isChecked()));
+	else if (Action == m_pMenuPresetsBreakout)
+		m_pMenuPresetsBreakout->setChecked(SandBoxes.first()->SetBoolSafe("DisableBreakoutRules", m_pMenuPresetsBreakout->isChecked()));
 	else if (Action == m_pMenuOptions)
 		ShowOptions(SandBoxes.first());
 	else if (Action == m_pMenuBrowse)

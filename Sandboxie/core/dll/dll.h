@@ -53,6 +53,8 @@ extern __declspec(dllexport) int __CRTDECL Sbie_snprintf(char *_Buffer, size_t C
 #define NAME_BUFFER_COUNT       12
 #define NAME_BUFFER_DEPTH       16
 
+#define DLL_RESTARTED_ENV       ENV_VAR_PFX L"FORCE_RESTARTED"
+
 
 #ifdef _WIN64
 #define Dll_IsWin64 1
@@ -206,6 +208,7 @@ typedef struct _THREAD_DATA {
     WCHAR          *proc_command_line;
 
     ULONG           sh32_shell_execute;
+    BOOLEAN         sh32_deny_breakout;
 
     //
     // shell module: notification trace de-duplication
@@ -508,6 +511,8 @@ void *File_AllocAndInitEnvironment(
     void *Environment, BOOLEAN IsUnicode, BOOLEAN AddDeviceMap,
     ULONG *OutLengthInBytes);
 
+NTSTATUS File_QueryFileAttributes(const WCHAR *NtPath, ULONG64 *size, ULONG64 *date, ULONG *attrs);
+
 WCHAR *File_TranslateDosToNtPath(const WCHAR *DosPath);
 
 WCHAR *File_GetTruePathForBoxedPath(const WCHAR *Path, BOOLEAN IsDosPath);
@@ -614,6 +619,11 @@ void Gui_ResetClipCursor(void);
 //---------------------------------------------------------------------------
 
 
+BOOL SbieDll_RunSandboxedEx(
+    const WCHAR *box_name, const WCHAR *cmd, const WCHAR *dir,
+    ULONG creation_flags, STARTUPINFO *si, PROCESS_INFORMATION *pi,
+    BOOLEAN clean_restart);
+
 BOOLEAN AdvApi_EnableDisableSRP(BOOLEAN Enable);
 
 void Com_Trace_Guid(WCHAR *text, REFGUID guid, WCHAR *subkey);
@@ -627,7 +637,9 @@ ULONG_PTR ProtectCall4(
     void *CallAddress,
     ULONG_PTR Arg1, ULONG_PTR Arg2, ULONG_PTR Arg3, ULONG_PTR Arg4);
 
-BOOL SH32_BreakoutDocument(const WCHAR* path, ULONG len);
+BOOL SH32_BreakoutDocumentEx(const WCHAR* path, ULONG len, const WCHAR *createdImage, const WCHAR *launchPath, ULONG *fallbackFlags);
+
+BOOL SH32_BreakoutDocument(const WCHAR* path, ULONG len, const WCHAR *createdImage, const WCHAR *launchPath);
 
 BOOL SH32_DoRunAs(
     const WCHAR *CmdLine, const WCHAR *WorkDir,

@@ -42,6 +42,26 @@
 //---------------------------------------------------------------------------
 
 
+// Fixed slots identify machine registry sources, not expanded variable names.
+// SystemDrive and SystemRoot share the source, not their derived output.
+typedef enum _CONF_EXPAND_CACHE_SOURCE {
+    ConfCacheProgramFiles, ConfCacheProgramFilesX86,
+    ConfCacheCommonFiles, ConfCacheCommonFilesX86,
+    ConfCacheSystemRoot, ConfCacheSystemTemp, ConfCacheSpooler,
+    ConfCacheSourceCount
+} CONF_EXPAND_CACHE_SOURCE;
+
+typedef struct _CONF_EXPAND_CACHE_ENTRY {
+    WCHAR *value;
+    ULONG value_bytes;
+    BOOLEAN store_failed;
+} CONF_EXPAND_CACHE_ENTRY;
+
+// Zero-initialized, request-private successful raw machine-value snapshots.
+// The owner frees every value after all cached expansion calls have returned.
+typedef struct _CONF_EXPAND_CACHE {
+    CONF_EXPAND_CACHE_ENTRY entries[ConfCacheSourceCount];
+} CONF_EXPAND_CACHE;
 struct _CONF_EXPAND_ARGS {
 
     POOL *pool;
@@ -105,9 +125,18 @@ WCHAR *Conf_Expand(
     CONF_EXPAND_ARGS *args, const WCHAR *model_value,
     const WCHAR *setting_name);
 
+WCHAR *Conf_ExpandWithCache(
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value,
+    const WCHAR *setting_name, CONF_EXPAND_CACHE *cache);
+
 WCHAR *Conf_ExpandEx(
     CONF_EXPAND_ARGS *args, const WCHAR *model_value,
     const WCHAR *setting_name, BOOLEAN *out_suppress_log);
+
+WCHAR *Conf_ExpandExWithCache(
+    CONF_EXPAND_ARGS *args, const WCHAR *model_value,
+    const WCHAR *setting_name, BOOLEAN *out_suppress_log,
+    CONF_EXPAND_CACHE *cache);
 
 
 //---------------------------------------------------------------------------

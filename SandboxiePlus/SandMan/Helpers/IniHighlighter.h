@@ -79,6 +79,7 @@ public:
 	static bool GetSettingInfo(const QString& settingName, SettingInfo* pInfo);
 	static QString DocumentationKey(const QString& settingName, const QString& value = QString());
 	static bool IsCommentLine(const QString& line);
+	static bool ConfirmIniEditing(QWidget* parent = nullptr);
 	static bool ValidateIniComments(const QString& section, QWidget* parent);
 
 	static void ClearLanguageCache();

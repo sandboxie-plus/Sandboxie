@@ -220,6 +220,7 @@ private:
 	bool HasPendingSettings() const { return m_SettingsHelpPending || m_DocumentationLanguagePending || m_DocumentationSourcePending; }
 	bool m_SettingsHelpPending = false;
 	bool m_DocumentationSourcePending = false;
+	bool m_IniReadOnly = false;
 	bool m_IniEditing = false;
 	bool m_DocumentationLanguagePending = false;
 	bool m_IniHelpPending = false;

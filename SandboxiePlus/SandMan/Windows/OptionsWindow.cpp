@@ -166,7 +166,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	m_pBox = pBox;
 
 	m_Template = pBox->GetName().left(9).compare("Template_", Qt::CaseInsensitive) == 0;
-	bool ReadOnly = /*pBox->GetAPI()->IsConfigLocked() ||*/ (m_Template && pBox->GetName().mid(9, 6).compare("Local_", Qt::CaseInsensitive) != 0);
+	m_IniReadOnly = /*pBox->GetAPI()->IsConfigLocked() ||*/ (m_Template && pBox->GetName().mid(9, 6).compare("Local_", Qt::CaseInsensitive) != 0);
 	
 	m_HoldChange = false;
 	m_SkipSaveOnToggle = false;
@@ -644,7 +644,11 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	connect(ui.buttonBox->button(QDialogButtonBox::Apply), SIGNAL(clicked(bool)), this, SLOT(apply()));
 	connect(ui.buttonBox, SIGNAL(rejected()), this, SLOT(close()));
 
-	if (ReadOnly)
+	if (!m_IniReadOnly && !CIniHighlighter::ConfirmIniEditing()) {
+		m_pCodeEdit->GetTextEdit()->setReadOnly(true);
+		ui.btnEditIni->setText(tr("Enable Editing"));
+	}
+	if (m_IniReadOnly)
 	{
 		ui.btnEditIni->setEnabled(false);
 		m_pCodeEdit->GetTextEdit()->setReadOnly(true);
@@ -1710,7 +1714,7 @@ bool COptionsWindow::apply()
 		return false;
 	}
 
-	if (m_pCodeEdit->GetTextEdit()->isReadOnly())
+	if (m_IniReadOnly)
 		return false;
 
 	if (m_IniEditing && !m_IniHelpPending && !m_SettingsHelpPending) {
@@ -1997,11 +2001,16 @@ void COptionsWindow::SetIniEdit(bool bEnable)
 	ui.btnSaveIni->setEnabled(bEnable);
 	ui.btnCancelEdit->setEnabled(bEnable);
 	//ui.txtIniSection->setReadOnly(!bEnable);
-	ui.btnEditIni->setEnabled(!bEnable);
+	ui.btnEditIni->setEnabled(!bEnable && !m_IniReadOnly);
 }
 
 void COptionsWindow::OnEditIni()
 {
+	if (!ui.btnEditIni->isEnabled() || !CIniHighlighter::ConfirmIniEditing(this) || m_IniReadOnly)
+		return;
+
+	m_pCodeEdit->GetTextEdit()->setReadOnly(false);
+	ui.btnEditIni->setText(tr("Edit ini"));
 	SetIniEdit(true);
 }
 
@@ -2193,7 +2202,7 @@ void COptionsWindow::OnIniChanged()
 	if (m_HoldChange)
 		return;
 	if (!m_IniEditing) {
-		if (!ui.btnEditIni->isEnabled())
+		if (m_pCodeEdit->GetTextEdit()->isReadOnly() || !ui.btnEditIni->isEnabled())
 			return;
 		SetIniEdit(true);
 	}

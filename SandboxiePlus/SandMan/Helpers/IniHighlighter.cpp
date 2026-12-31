@@ -2558,6 +2558,28 @@ bool CIniHighlighter::IsCommentLine(const QString& line)
 	return trimmed.startsWith('#') || (trimmed.startsWith(';') && trimmed.contains('='));
 }
 
+bool CIniHighlighter::ConfirmIniEditing(QWidget* parent)
+{
+	if (theConf->GetBool("Options/IniEditingAcknowledged", false))
+		return true;
+	if (!parent)
+		return false;
+
+	QMessageBox warning(QMessageBox::Warning, tr("Enable Direct INI Editing?"),
+		tr("Directly modifying configuration settings may cause unexpected behavior, "
+			"prevent applications from working correctly, or weaken sandbox protection.\n\n"
+			"Only make changes if you understand their purpose and potential consequences.\n\n"
+			"Do you want to enable direct INI editing?"), QMessageBox::Cancel, parent);
+	QPushButton* enable = warning.addButton(tr("Enable Editing"), QMessageBox::AcceptRole);
+	warning.setDefaultButton(QMessageBox::Cancel);
+	warning.exec();
+	if (warning.clickedButton() != enable)
+		return false;
+
+	theConf->SetValue("Options/IniEditingAcknowledged", true);
+	return true;
+}
+
 bool CIniHighlighter::ValidateIniComments(const QString& section, QWidget* parent)
 {
 	const QStringList lines = section.split('\n');

@@ -915,7 +915,11 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	// Create initial highlighter and editor
 	m_pIniHighlighter = new CIniHighlighter(theGUI->m_DarkTheme, nullptr, m_IniValidationEnabled);
 	m_pCodeEdit = new CCodeEdit(m_pIniHighlighter);
-	m_pCodeEdit->GetTextEdit()->setReadOnly(!ui.btnEditIni->isEnabled());
+	m_pCodeEdit->GetTextEdit()->setReadOnly(m_IniReadOnly);
+	if (!m_IniReadOnly && !CIniHighlighter::ConfirmIniEditing()) {
+		m_pCodeEdit->GetTextEdit()->setReadOnly(true);
+		ui.btnEditIni->setText(tr("Enable Editing"));
+	}
 	m_pControlHelp->AttachEditor(m_pCodeEdit->GetTextEdit());
 	m_pCodeEdit->SetLineNumbersVisible(theConf->GetBool("Options/ShowIniLineNumbers", true));
 	m_pCodeEdit->installEventFilter(this);
@@ -1996,6 +2000,7 @@ void CSettingsWindow::LoadSettings()
 		ui.treeTemplates->setEnabled(false);
 		ui.btnAddTemplate->setEnabled(false);
 		ui.btnDelTemplate->setEnabled(false);
+		m_IniReadOnly = true;
 		ui.btnEditIni->setEnabled(false);
 		if (m_pCodeEdit)
 			m_pCodeEdit->GetTextEdit()->setReadOnly(true);
@@ -3253,11 +3258,16 @@ void CSettingsWindow::SetIniEdit(bool bEnable)
 	ui.btnSaveIni->setEnabled(bEnable);
 	ui.btnCancelEdit->setEnabled(bEnable);
 	//ui.txtIniSection->setReadOnly(!bEnable);
-	ui.btnEditIni->setEnabled(!bEnable);
+	ui.btnEditIni->setEnabled(!bEnable && !m_IniReadOnly);
 }
 
 void CSettingsWindow::OnEditIni()
 {
+	if (!ui.btnEditIni->isEnabled() || !CIniHighlighter::ConfirmIniEditing(this) || m_IniReadOnly)
+		return;
+
+	m_pCodeEdit->GetTextEdit()->setReadOnly(false);
+	ui.btnEditIni->setText(tr("Edit ini"));
 	SetIniEdit(true);
 }
 
@@ -3368,7 +3378,7 @@ void CSettingsWindow::OnIniChanged()
 	if (m_HoldChange)
 		return;
 	if (!m_IniEditing) {
-		if (!ui.btnEditIni->isEnabled())
+		if (m_pCodeEdit->GetTextEdit()->isReadOnly() || !ui.btnEditIni->isEnabled())
 			return;
 		SetIniEdit(true);
 	}

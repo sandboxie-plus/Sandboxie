@@ -625,6 +625,7 @@ protected:
 	bool m_ConfigDirty;
 	bool m_SettingsHelpPending = false;
 	bool m_IniHelpPending = false;
+	bool m_IniReadOnly = false;
 	bool m_IniEditing = false;
 	bool m_StartRadioBaselineLoaded;
 	CPendingChanges m_PendingChanges{this, &m_HoldChange, PendingItemTemplateRole, false};

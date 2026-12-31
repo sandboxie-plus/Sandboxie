@@ -1995,6 +1995,9 @@ void CCodeEdit::HandleCompletion(const QString& prefix, int debounceMs, bool hid
 
 bool CCodeEdit::RefreshCompletionPopup(const QString& prefix)
 {
+	if (m_pSourceCode->isReadOnly())
+		return false;
+
 	if (!m_pCompleter || !ShouldTriggerAutoCompletion()
 		|| prefix.length() < AUTO_COMPLETE_MIN_LENGTH)
 	{
@@ -2109,6 +2112,9 @@ void CCodeEdit::HandleCaseCorrectionForDelimiter(QChar delimiter, bool wasPopupV
 
 bool CCodeEdit::eventFilter(QObject* obj, QEvent* event)
 {
+	if (event->type() == QEvent::KeyPress && m_pSourceCode->isReadOnly())
+		return QWidget::eventFilter(obj, event);
+
 	// Handle events from both the text edit and the popup
 	if (obj != m_pSourceCode && (!m_pCompleter || obj != m_pCompleter->popup()))
 		return QWidget::eventFilter(obj, event);
@@ -2599,6 +2605,9 @@ bool CCodeEdit::HandleDeleteForCompletion(QKeyEvent* keyEvent)
 
 void CCodeEdit::OnInsertCompletion(const QString& completion)
 {
+	if (m_pSourceCode->isReadOnly())
+		return;
+
 	if (!m_pCompleter || GetAutoCompletionMode() == AutoCompletionMode::Disabled)
 		return;
 
@@ -2743,6 +2752,9 @@ void CCodeEdit::OnGoTo()
 
 void CCodeEdit::ReplaceLastCorrection()
 {
+	if (m_pSourceCode->isReadOnly())
+		return;
+
 	// Ensure autocompletion is enabled
 	if (GetAutoCompletionMode() == AutoCompletionMode::Disabled)
 		return;
@@ -2908,6 +2920,9 @@ void CCodeEdit::OnTextChanged()
 // Determines if autocompletion can be triggered based on the current state
 bool CCodeEdit::CanTriggerCompletion() const
 {
+	if (m_pSourceCode->isReadOnly())
+		return false;
+
 	QTextCursor cursor = m_pSourceCode->textCursor();
 	// Prevent popup if cursor is at position 0
 	if (cursor.position() == 0)

@@ -15,6 +15,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
   - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
 - added an offline documentation browser with search, bookmarks, localized help and contextual F1 and hover previews
+- added a one-time warning before enabling direct INI editing in Sandbox Options and Global Settings
 
 ### Changed
 - reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
@@ -36,6 +37,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - fixed INI saves silently discarding pending form edits and Sandbox Options accepting failed INI writes
 - fixed separated user folders missing from directory listings in privacy mode or with write-only access rules
 - fixed a SandMan crash when choosing Quit in the certificate reminder while Global Settings was open
+- fixed installer URLs being split across lines in the generated WinGet manifest [#5795](https://github.com/sandboxie-plus/Sandboxie/pull/5795) (thanks isaak654)
+- fixed the INI syntax help for `AllowAiAgent` to show the correct default of `y` [#5815](https://github.com/sandboxie-plus/Sandboxie/pull/5815) (thanks supremeLarping)
+- fixed SandMan deleting valid shortcuts at the root of the Start Menu during synchronization [#5821](https://github.com/sandboxie-plus/Sandboxie/pull/5821) (thanks xfqwdsj)
+- fixed SBIE1231 (A4) omitting the process name and reporting the same status for path initialization failures, missing Windows Filtering Platform entries and denied read access to the executable [#5810](https://github.com/sandboxie-plus/Sandboxie/pull/5810) (thanks mihomoQ)
+- fixed intermittent SBIE2205 ConsoleInit errors when launching multiple console applications simultaneously in the same sandbox [#5807](https://github.com/sandboxie-plus/Sandboxie/pull/5807) (thanks mihomoQ)
 
 ### Removed
 - removed support for building Sandboxie-Plus with Qt 5

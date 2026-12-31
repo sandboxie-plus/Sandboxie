@@ -3529,7 +3529,7 @@ void CSbieView::ShowSnapshots(const CSandBoxPtr& pBox)
 	if (pBox.isNull())
 		return;
 
-	static QMap<void*, CSnapshotsWindow*> SnapshotWindows;
+	static QMap<void*, QPointer<CSnapshotsWindow>> SnapshotWindows;
 	CSnapshotsWindow* pSnapshotsWindow = SnapshotWindows.value(pBox.data());
 	if (pSnapshotsWindow == NULL) {
 		pSnapshotsWindow = new CSnapshotsWindow(pBox, this);

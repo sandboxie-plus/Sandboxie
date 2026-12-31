@@ -50,6 +50,8 @@ public:
 	void			AddEntry(EKind Kind, const QString& Text, const QString& Detail = QString(),
 						bool bDetailInLog = true);
 
+	void			RefreshTimestamps();
+
 	// The history as plain text, for the report. This is the half of the
 	// account that nobody has to be trusted for: it is what Sandboxie-Plus
 	// itself saw happen, in order, including what the user allowed and

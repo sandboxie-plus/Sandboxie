@@ -959,11 +959,14 @@ QIcon CSandMan::GetIcon(const QString& Name, int iAction)
 
 // Proxy tests also format timestamps on a worker thread.
 static std::atomic_bool g_UseSystemDateTime{true};
+// Shared by the message, recovery and trace views on the UI thread.
+static QString g_LogTimeFormat;
 
 void CSandMan::CreateUI()
 {
 	SetUITheme();
 	g_UseSystemDateTime = theConf->GetBool("Options/UseSystemDateTime", true);
+	g_LogTimeFormat.clear();
 
 	// Clear old ToolBar references.
 	m_pNewBoxButton = nullptr;
@@ -2223,6 +2226,9 @@ void CSandMan::closeEvent(QCloseEvent *e)
 
 void CSandMan::changeEvent(QEvent* e)
 {
+	if (e->type() == QEvent::LocaleChange)
+		g_LogTimeFormat.clear();
+
 	if (e->type() == QEvent::WindowStateChange)
 	{
         if (isMinimized())
@@ -4738,9 +4744,8 @@ QString CSandMan::FormatTime(const QTime& Time)
 	if (!g_UseSystemDateTime)
 		return Time.toString("hh:mm:ss");
 
-	static const QLocale Locale = QLocale::system();
-	static const QString Format = GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat), false);
-	return Locale.toString(Time, Format);
+	const QLocale Locale = QLocale::system();
+	return Locale.toString(Time, GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat), false));
 }
 
 QString CSandMan::FormatDateTime(const QDateTime& TimeStamp, bool bSeconds)
@@ -4748,7 +4753,7 @@ QString CSandMan::FormatDateTime(const QDateTime& TimeStamp, bool bSeconds)
 	if (!g_UseSystemDateTime)
 		return TimeStamp.toString(bSeconds ? "yyyy-MM-dd hh:mm:ss" : "yyyy-MM-dd hh:mm");
 
-	static const QLocale Locale = QLocale::system();
+	const QLocale Locale = QLocale::system();
 	if (!bSeconds || !TimeStamp.isValid())
 		return Locale.toString(TimeStamp, QLocale::ShortFormat);
 	return Locale.toString(TimeStamp.date(), QLocale::ShortFormat) + " " + FormatTime(TimeStamp.time());
@@ -4759,10 +4764,14 @@ QString CSandMan::FormatLogTime(const QDateTime& TimeStamp, bool bDate)
 	if (!g_UseSystemDateTime)
 		return TimeStamp.toString(bDate ? "dd.MM.yyyy hh:mm:ss.zzz" : "hh:mm:ss.zzz");
 
-	static const QLocale Locale = QLocale::system();
-	static const QString TimeFormat = GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat));
-	static const QString DateTimeFormat = Locale.dateFormat(QLocale::ShortFormat) + " " + TimeFormat;
-	return Locale.toString(TimeStamp, bDate ? DateTimeFormat : TimeFormat);
+	if (!TimeStamp.isValid())
+		return QString();
+
+	const QLocale Locale = QLocale::system();
+	if (g_LogTimeFormat.isEmpty())
+		g_LogTimeFormat = GetLogTimeFormat(Locale.timeFormat(QLocale::ShortFormat));
+	const QString Time = Locale.toString(TimeStamp.time(), g_LogTimeFormat);
+	return bDate ? Locale.toString(TimeStamp.date(), QLocale::ShortFormat) + " " + Time : Time;
 }
 
 void CSandMan::AddLogMessageNow(const SSbieMsg& msg, const QString& Message, const QString& Link, int Count)
@@ -5916,6 +5925,9 @@ void CSandMan::RebuildUI()
 	for (auto pItem : Recovered)
 		pItem->setText(0, FormatLogTime(pItem->data(0, Qt::UserRole).toDateTime()));
 	RecoveryTree()->addTopLevelItems(Recovered);
+
+	if (m_pMcpWindow)
+		m_pMcpWindow->RefreshTimestamps();
 
 	m_pTrayMenu->deleteLater();
 	CreateTrayMenu();

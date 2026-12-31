@@ -287,6 +287,14 @@ void CMcpSessionWindow::SetStatus(const QString& Text, const QString& Client)
 	m_pStatus->setText(Client.isEmpty() ? Text : QString("%1 - %2").arg(Client).arg(Text));
 }
 
+void CMcpSessionWindow::RefreshTimestamps()
+{
+	for (int i = 0; i < m_pHistory->topLevelItemCount(); i++) {
+		QTreeWidgetItem* pItem = m_pHistory->topLevelItem(i);
+		pItem->setText(0, CSandMan::FormatTime(pItem->data(0, Qt::UserRole).toTime()));
+	}
+}
+
 QString CMcpSessionWindow::GetActionLog() const
 {
 	QString Log;

@@ -116,7 +116,7 @@ static NTSTATUS File_NtQueryDirectoryFile(
     UNICODE_STRING *FileMask,
     BOOLEAN RestartScan);
 
-static NTSTATUS File_NtQueryDirectoryFileEx(
+static NTSTATUS File_QueryDirectoryFile(
     HANDLE FileHandle,
     HANDLE Event,
     PIO_APC_ROUTINE ApcRoutine,
@@ -126,16 +126,31 @@ static NTSTATUS File_NtQueryDirectoryFileEx(
     ULONG Length,
     FILE_INFORMATION_CLASS FileInformationClass,
     BOOLEAN ReturnSingleEntry,
+    UNICODE_STRING *FileMask,
+    BOOLEAN RestartScan, BOOLEAN IsEx);
+
+static NTSTATUS File_NtQueryDirectoryFileEx(
+    HANDLE FileHandle,
+    HANDLE Event,
+    PIO_APC_ROUTINE ApcRoutine,
+    void *ApcContext,
+    IO_STATUS_BLOCK *IoStatusBlock,
+    void *FileInformation,
+    ULONG Length,
+    FILE_INFORMATION_CLASS FileInformationClass,
+    ULONG QueryFlags,
     UNICODE_STRING *FileMask);
 
 static void File_ApcStub(ULONG_PTR context);
 
 static NTSTATUS File_Merge(
     HANDLE FileHandle, WCHAR *TruePath, WCHAR *CopyPath,
-    BOOLEAN RestartScan, WCHAR **FileMask, FILE_MERGE **out_merge);
+    BOOLEAN RestartScan, WCHAR **FileMask, FILE_MERGE **out_merge,
+    WCHAR **users, ULONG user_count, BOOLEAN write_only);
 
 static NTSTATUS File_OpenForMerge(
-    FILE_MERGE *merge, WCHAR *TruePath, WCHAR *CopyPath);
+    FILE_MERGE *merge, WCHAR *TruePath, WCHAR *CopyPath,
+    WCHAR **users, ULONG user_count, BOOLEAN write_only);
 
 static NTSTATUS File_MergeCache(
     FILE_MERGE_FILE *qfile, UNICODE_STRING *FileMask, BOOLEAN ForceCache);
@@ -214,8 +229,7 @@ static CRITICAL_SECTION File_DirHandles_CritSec;
 //---------------------------------------------------------------------------
 // File_NtQueryDirectoryFileEx
 // Function added to Windows 10 RS4 build 17035
-// Takes one less argument than the non Ex version:  The last argument "RestartScan" has been removed.
-// At the dispatch level "RestartScan" is a "don't care" so calling the non-Ex hook is safe.
+// The Ex entry point combines restart and single-entry requests in QueryFlags.
 //---------------------------------------------------------------------------
 
 _FX NTSTATUS File_NtQueryDirectoryFileEx(
@@ -227,10 +241,11 @@ _FX NTSTATUS File_NtQueryDirectoryFileEx(
     void *FileInformation,
     ULONG Length,
     FILE_INFORMATION_CLASS FileInformationClass,
-    BOOLEAN ReturnSingleEntry,
+    ULONG QueryFlags,
     UNICODE_STRING *FileMask)
 {
-    return File_NtQueryDirectoryFile(FileHandle, Event, ApcRoutine, ApcContext, IoStatusBlock, FileInformation, Length, FileInformationClass, ReturnSingleEntry, FileMask, 0);
+    return File_QueryDirectoryFile(FileHandle, Event, ApcRoutine, ApcContext,
+        IoStatusBlock, FileInformation, Length, FileInformationClass, (BOOLEAN)QueryFlags, FileMask, FALSE, TRUE);
 }
 
 //---------------------------------------------------------------------------
@@ -251,6 +266,24 @@ _FX NTSTATUS File_NtQueryDirectoryFile(
     UNICODE_STRING *FileMask,
     BOOLEAN RestartScan)
 {
+    return File_QueryDirectoryFile(FileHandle, Event, ApcRoutine, ApcContext,
+        IoStatusBlock, FileInformation, Length, FileInformationClass, ReturnSingleEntry, FileMask, RestartScan, FALSE);
+}
+
+
+_FX NTSTATUS File_QueryDirectoryFile(
+    HANDLE FileHandle,
+    HANDLE Event,
+    PIO_APC_ROUTINE ApcRoutine,
+    void *ApcContext,
+    IO_STATUS_BLOCK *IoStatusBlock,
+    void *FileInformation,
+    ULONG Length,
+    FILE_INFORMATION_CLASS FileInformationClass,
+    BOOLEAN ReturnSingleEntry,
+    UNICODE_STRING *FileMask,
+    BOOLEAN RestartScan, BOOLEAN IsEx)
+{
     ULONG LastError;
     THREAD_DATA *TlsData = Dll_GetTlsData(&LastError);
 
@@ -262,6 +295,9 @@ _FX NTSTATUS File_NtQueryDirectoryFile(
     WCHAR *file_mask;
     ULONG FileFlags;
     BOOLEAN merge_lock;
+    BOOLEAN write_only = FALSE;
+    WCHAR *users[] = { File_AllUsers, File_CurrentUser, File_PublicUser };
+    ULONG user_count = 0;
 
     //
     // not a recursive invocation, handle the call here
@@ -313,11 +349,26 @@ _FX NTSTATUS File_NtQueryDirectoryFile(
         if (PATH_IS_CLOSED(mp_flags))
             status = STATUS_ACCESS_DENIED;
 
-        else if (PATH_IS_WRITE(mp_flags) && !use_rule_specificity) 
-            status = STATUS_BAD_INITIAL_PC;
-
         else if (PATH_IS_OPEN(mp_flags))
             status = STATUS_BAD_INITIAL_PC;
+        else {
+            ULONG len = wcslen(TruePath);
+            if (len && TruePath[len - 1] == L'\\')
+                --len;
+            for (ULONG i = 0; i < ARRAYSIZE(users); ++i) {
+                WCHAR *path = users[i];
+                if (path && !_wcsnicmp(path, TruePath, len) && path[len] == L'\\' &&
+                    path[len + 1] && !wcschr(path + len + 1, L'\\'))
+                    users[user_count++] = path;
+            }
+            if (IsEx && user_count) {
+                RestartScan = (ReturnSingleEntry & 0x01) != 0; // FILE_QUERY_RESTART_SCAN
+                ReturnSingleEntry = (ReturnSingleEntry & 0x02) != 0; // FILE_QUERY_RETURN_SINGLE_ENTRY
+            }
+            write_only = PATH_IS_WRITE(mp_flags);
+            if (write_only && !use_rule_specificity && !user_count)
+                status = STATUS_BAD_INITIAL_PC;
+        }
     }
 
     //
@@ -361,7 +412,8 @@ _FX NTSTATUS File_NtQueryDirectoryFile(
     //    RestartScan = FALSE;
 
     status = File_Merge(
-        FileHandle, TruePath, CopyPath, RestartScan, &file_mask, &merge);
+        FileHandle, TruePath, CopyPath, RestartScan, &file_mask, &merge,
+        users, user_count, write_only);
 
     if (! NT_SUCCESS(status)) {
 
@@ -449,7 +501,8 @@ _FX void File_ApcStub(ULONG_PTR context)
 
 _FX NTSTATUS File_Merge(
     HANDLE FileHandle, WCHAR *TruePath, WCHAR *CopyPath,
-    BOOLEAN RestartScan, WCHAR **FileMask, FILE_MERGE **out_merge)
+    BOOLEAN RestartScan, WCHAR **FileMask, FILE_MERGE **out_merge,
+    WCHAR **users, ULONG user_count, BOOLEAN write_only)
 {
     static const WCHAR *_tsclient = L"\\device\\mup\\tsclient\\";
     NTSTATUS status;
@@ -460,6 +513,8 @@ _FX NTSTATUS File_Merge(
     // if we have information cached for this handle, return it
     //
 
+    BOOLEAN restarting = FALSE;
+    BOOLEAN initializing = FALSE;
     TruePath_len = wcslen(TruePath) * sizeof(WCHAR);
 
     EnterCriticalSection(&File_DirHandles_CritSec);
@@ -484,6 +539,14 @@ _FX NTSTATUS File_Merge(
 
             } else {
 
+                if (RestartScan && user_count &&
+                    merge->name_len == TruePath_len && !_wcsicmp(merge->name, TruePath)) {
+                    restarting = TRUE;
+                    if (!*FileMask) {
+                        *FileMask = merge->file_mask.Buffer;
+                        merge->file_mask.Buffer = NULL;
+                    }
+                }
                 Handle_UnRegisterHandler(merge->handle, File_NtCloseDir, NULL);
                 List_Remove(&File_DirHandles, merge);
                 File_MergeFree(merge);
@@ -502,14 +565,25 @@ _FX NTSTATUS File_Merge(
     if (! merge) {
 
         merge = Dll_Alloc(sizeof(FILE_MERGE) + TruePath_len + sizeof(WCHAR));
+        if (!merge) {
+            LeaveCriticalSection(&File_DirHandles_CritSec);
+            return STATUS_INSUFFICIENT_RESOURCES;
+        }
         memzero(merge, sizeof(FILE_MERGE));
 
-		merge->files = Dll_Alloc(sizeof(FILE_MERGE_FILE) * (2 + File_Snapshot_Count));
-		memzero(merge->files, sizeof(FILE_MERGE_FILE) * (2 + File_Snapshot_Count));
+        ULONG capacity = 2 + File_Snapshot_Count + user_count;
+        merge->files = Dll_Alloc(sizeof(FILE_MERGE_FILE) * capacity);
+        if (!merge->files) {
+            Dll_Free(merge);
+            LeaveCriticalSection(&File_DirHandles_CritSec);
+            return STATUS_INSUFFICIENT_RESOURCES;
+        }
+        memzero(merge->files, sizeof(FILE_MERGE_FILE) * capacity);
+        initializing = TRUE;
 
         merge->handle = FileHandle;
         merge->cant_merge = FALSE;
-        merge->first_request = TRUE;
+        merge->first_request = !restarting;
 
         if (*FileMask) {
             RtlInitUnicodeString(&merge->file_mask, *FileMask);
@@ -544,18 +618,20 @@ _FX NTSTATUS File_Merge(
 
         status = STATUS_BAD_INITIAL_PC;
 
-    } else if (!merge->files[0].handle) {
+    } else if (initializing || (!user_count && !merge->files[0].handle)) {
 
-        //
-        // open the true and copy directories, if we haven't already.
-        // we don't check for merge->true_file.handle, because it is
-        // a possible scenario that only merge->copy_file.handle exists
-        //
-
-        status = File_OpenForMerge(merge, TruePath, CopyPath);
+        // A write-only parent can have no visible sources or only mapped entries.
+        status = File_OpenForMerge(merge, TruePath, CopyPath, users, user_count, write_only);
 
         if (status == STATUS_BAD_INITIAL_PC)
             merge->cant_merge = TRUE;
+        else if (!NT_SUCCESS(status) && user_count) {
+            // A failed initialization may have already inserted mapped entries.
+            List_Remove(&File_DirHandles, merge);
+            Handle_UnRegisterHandler(merge->handle, File_NtCloseDir, NULL);
+            File_MergeFree(merge);
+            merge = NULL;
+        }
 
     } else
 
@@ -574,12 +650,122 @@ _FX NTSTATUS File_Merge(
 
 
 //---------------------------------------------------------------------------
+// File_MergeUserFolder
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_MergeUserFolder(FILE_MERGE *merge, WCHAR *path)
+{
+    UNICODE_STRING name, objname;
+    OBJECT_ATTRIBUTES attrs;
+    FILE_NETWORK_OPEN_INFORMATION data;
+    FILE_SNAPSHOT *snapshot = NULL;
+    WCHAR *copy;
+    ULONG flags = 0;
+    NTSTATUS status;
+
+    RtlInitUnicodeString(&name, wcsrchr(path, L'\\') + 1);
+    if (merge->file_mask.Length && !wcspbrk(merge->file_mask.Buffer, L"*?<>\"")) {
+        if (RtlCompareUnicodeString(&merge->file_mask, &name, TRUE))
+            return STATUS_SUCCESS;
+    } else if (merge->file_mask.Length && wcscmp(merge->file_mask.Buffer, L"*") != 0) {
+        // Native masks can contain DOS wildcard characters translated by FindFirstFile.
+        typedef BOOLEAN (NTAPI *P_MatchName)(UNICODE_STRING *, UNICODE_STRING *, BOOLEAN, WCHAR *);
+        P_MatchName match = (P_MatchName)GetProcAddress(Dll_Ntdll, "RtlIsNameInUnUpcasedExpression");
+        if (match) {
+            if (!match(&merge->file_mask, &name, TRUE, NULL))
+                return STATUS_SUCCESS;
+        } else {
+            typedef NTSTATUS (NTAPI *P_Upcase)(UNICODE_STRING *, UNICODE_STRING *, BOOLEAN);
+            P_Upcase upcase = (P_Upcase)GetProcAddress(Dll_Ntdll, "RtlUpcaseUnicodeString");
+            UNICODE_STRING upper;
+            match = (P_MatchName)GetProcAddress(Dll_Ntdll, "RtlIsNameInExpression");
+            if (!match || !upcase)
+                return STATUS_SUCCESS;
+            status = upcase(&upper, &merge->file_mask, TRUE);
+            if (!NT_SUCCESS(status))
+                return status;
+            BOOLEAN matched = match(&upper, &name, TRUE, NULL);
+            RtlFreeUnicodeString(&upper);
+            if (!matched)
+                return STATUS_SUCCESS;
+        }
+    }
+
+    ULONG policy = File_MatchPath(path, &flags);
+    if (PATH_IS_CLOSED(policy) || PATH_IS_OPEN(policy))
+        return STATUS_SUCCESS;
+
+    // Only the boxed directory or its resolved snapshot can supply an entry.
+    // A relocation to a host path is never a source of profile metadata.
+    if (!NT_SUCCESS(File_GetCopyPath(path, &copy)) ||
+        (!File_Delete_v2 && File_CheckDeletedParent(copy)))
+        return STATUS_SUCCESS;
+
+    InitializeObjectAttributes(&attrs, &objname, OBJ_CASE_INSENSITIVE, NULL, NULL);
+    RtlInitUnicodeString(&objname, copy);
+    status = __sys_NtQueryFullAttributesFile(&attrs, &data);
+    if (File_Snapshot && (status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND)) {
+        WCHAR *resolved = NULL;
+        flags = File_GetPathFlagsEx(path, copy, &resolved, NULL, &snapshot);
+        if (!(flags & FILE_INSNAPSHOT_FLAG) || !snapshot || !resolved || FILE_PATH_DELETED(flags))
+            return STATUS_SUCCESS;
+        RtlInitUnicodeString(&objname, resolved);
+        status = __sys_NtQueryFullAttributesFile(&attrs, &data);
+    }
+    if (!NT_SUCCESS(status) || !(data.FileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+        return STATUS_SUCCESS;
+
+    // Each mapping is a one-entry stream. Keep real entries first within a
+    // layer, ahead of older snapshots, and let the normal merge consume ties.
+    ULONG index = 0;
+    FILE_SNAPSHOT *layer = NULL;
+    for (;;) {
+        while (index < merge->files_count && merge->files[index].snapshot == layer)
+            ++index;
+        if (layer == snapshot)
+            break;
+        layer = layer ? layer->Parent : File_Snapshot;
+        if (!layer)
+            return STATUS_SUCCESS;
+    }
+
+    ULONG size = sizeof(FILE_ID_BOTH_DIR_INFORMATION) + name.Length;
+    FILE_ID_BOTH_DIR_INFORMATION *info = Dll_Alloc(size);
+    if (!info)
+        return STATUS_INSUFFICIENT_RESOURCES;
+    memzero(info, size);
+    info->CreationTime = data.CreationTime;
+    info->LastAccessTime = data.LastAccessTime;
+    info->LastWriteTime = data.LastWriteTime;
+    info->ChangeTime = data.ChangeTime;
+    info->AllocationSize = data.AllocationSize;
+    info->EndOfFile = data.EndOfFile;
+    info->FileAttributes = data.FileAttributes;
+    info->FileNameLength = name.Length;
+    memcpy(info->FileName, name.Buffer, name.Length);
+
+    FILE_MERGE_FILE *file = &merge->files[index];
+    memmove(file + 1, file, (merge->files_count - index) * sizeof(*file));
+    memzero(file, sizeof(*file));
+    file->info = info;
+    file->name_uni = name;
+    file->name_uni.Buffer = info->FileName;
+    file->snapshot = snapshot;
+    file->have_entry = TRUE;
+    ++merge->files_count;
+    return STATUS_SUCCESS;
+}
+
+
+//---------------------------------------------------------------------------
 // File_OpenForMerge
 //---------------------------------------------------------------------------
 
 
 _FX NTSTATUS File_OpenForMerge(
-	FILE_MERGE *merge, WCHAR *TruePath, WCHAR *CopyPath)
+	FILE_MERGE *merge, WCHAR *TruePath, WCHAR *CopyPath,
+    WCHAR **users, ULONG user_count, BOOLEAN write_only)
 {
 	NTSTATUS status;
 	OBJECT_ATTRIBUTES objattrs;
@@ -836,12 +1022,33 @@ _FX NTSTATUS File_OpenForMerge(
 	}
 
 	//
-	// if there is no copy file, we don't need to merge anything,
-	// and can let the system work directly on the true file
-	//
+    // The separated user tree lives outside the physical drive directory.
+    //
+    BOOLEAN mapped = FALSE;
+    BOOLEAN boxed_parent = write_only && user_count;
+    if (user_count) {
+        ULONG count = merge->files_count;
+        Dll_PushTlsNameBuffer(TlsData);
+        __try {
+            for (ULONG i = 0; i < user_count; ++i) {
+                status = File_MergeUserFolder(merge, users[i]);
+                if (!NT_SUCCESS(status))
+                    __leave;
+            }
+        } __finally {
+            Dll_PopTlsNameBuffer(TlsData);
+        }
+        if (!NT_SUCCESS(status))
+            goto finish;
+        mapped = merge->files_count != count;
+        if (boxed_parent && !(Dll_ProcessFlags & SBIE_FLAG_RULE_SPECIFICITY))
+            goto skip_true_file;
+    }
+
+    // With no copy source, the system can enumerate the true file directly.
 
     if ((TruePathFlags & FILE_CHILDREN_DELETED_FLAG) == 0) // we need to do full merge if children ar marked deleted
-    if (merge->files_count == 0) {
+    if (merge->files_count == 0 && !boxed_parent) {
 
 		status = STATUS_BAD_INITIAL_PC;
 
@@ -885,7 +1092,11 @@ _FX NTSTATUS File_OpenForMerge(
 
 	merge->true_ptr = &merge->files[merge->files_count];
 
-	status = __sys_NtCreateFile(
+    // A write-only parent can contribute readable rule entries, never a host listing.
+    if (boxed_parent)
+        status = STATUS_ACCESS_DENIED;
+    else
+        status = __sys_NtCreateFile(
 		&merge->true_ptr->handle,
 		FILE_GENERIC_READ,              // DesiredAccess
 		&objattrs,
@@ -923,10 +1134,18 @@ _FX NTSTATUS File_OpenForMerge(
 
         if (use_rule_specificity) {
 
-            if (File_MergeDummy(TruePath, merge->true_ptr, &merge->file_mask) == STATUS_SUCCESS) {
-
+            NTSTATUS dummy = File_MergeDummy(TruePath, merge->true_ptr, &merge->file_mask);
+            if (dummy == STATUS_SUCCESS) {
                 merge->true_ptr->handle = NULL;
                 status = STATUS_SUCCESS;
+            } else if (user_count && dummy != STATUS_NO_MORE_ENTRIES) {
+                // The dummy slot is not yet counted by File_MergeFree.
+                if (merge->true_ptr->cache_pool) {
+                    Pool_Delete(merge->true_ptr->cache_pool);
+                    merge->true_ptr->cache_pool = NULL;
+                }
+                status = dummy;
+                goto finish;
             }
         }
     }
@@ -936,12 +1155,14 @@ _FX NTSTATUS File_OpenForMerge(
 		merge->true_ptr->handle = NULL;
 		merge->true_ptr = NULL;
 
-		if (status != STATUS_NOT_A_DIRECTORY &&
+		if (!((mapped || boxed_parent) && status == STATUS_ACCESS_DENIED) &&
+            status != STATUS_NOT_A_DIRECTORY &&
 			status != STATUS_OBJECT_NAME_NOT_FOUND &&
 			status != STATUS_OBJECT_PATH_NOT_FOUND) {
 
 			for (ULONG i = 0; i < merge->files_count; i++) {
-				__sys_NtClose(merge->files[i].handle);
+				if (merge->files[i].handle)
+					__sys_NtClose(merge->files[i].handle);
 				merge->files[i].handle = NULL;
 			}
 
@@ -979,7 +1200,7 @@ skip_true_file:
 	// versa: if the copy path is cached, make sure the true path is cached
 	//
 
-	if (merge->true_ptr) {
+	if (merge->true_ptr || mapped) {
 
         BOOLEAN ForceCache = FALSE;
         if (merge->name_len >= File_MupLen * sizeof(WCHAR)
@@ -998,7 +1219,7 @@ skip_true_file:
         // true dir may be actually a dummy dir 
         //
 
-        if (merge->true_ptr->handle) {
+        if (merge->true_ptr && merge->true_ptr->handle) {
 
             status = File_MergeCache(
                 merge->true_ptr, &merge->file_mask, ForceCache);
@@ -1006,10 +1227,12 @@ skip_true_file:
         
         if (NT_SUCCESS(status)) {
 
-            BOOLEAN HaveTrueCache = (merge->true_ptr->cache_pool != NULL);
+            BOOLEAN HaveTrueCache = (merge->true_ptr && merge->true_ptr->cache_pool != NULL);
 			BOOLEAN HaveCopyCache = FALSE;
 
-			for (ULONG i = 0; i < merge->files_count - 1; i++) {
+			for (ULONG i = 0; i < merge->files_count && NT_SUCCESS(status); i++) {
+                if (!merge->files[i].handle || &merge->files[i] == merge->true_ptr)
+                    continue;
 
 				status = File_MergeCache(
 					&merge->files[i], &merge->file_mask, HaveTrueCache);
@@ -1018,7 +1241,7 @@ skip_true_file:
 					HaveCopyCache = TRUE;
 			}
 
-            if (!HaveTrueCache && HaveCopyCache) {
+            if (NT_SUCCESS(status) && merge->true_ptr && !HaveTrueCache && HaveCopyCache) {
 
                 status = File_MergeCache(
                             merge->true_ptr, &merge->file_mask, TRUE);
@@ -1391,6 +1614,11 @@ _FX NTSTATUS File_MergeDummy(
     if (FileMask->Buffer) 
         mask = Pattern_Create(qfile->cache_pool, FileMask->Buffer, TRUE, 0);
     WCHAR* test_buf = Pool_Alloc(qfile->cache_pool, 0x1000);
+    if ((FileMask->Buffer && !mask) || !test_buf) {
+        Pool_Delete(qfile->cache_pool);
+        qfile->cache_pool = NULL;
+        return STATUS_INSUFFICIENT_RESOURCES;
+    }
 
     LIST* lists[4];
     SbieDll_GetReadablePaths(L'f', lists);
@@ -1719,7 +1947,7 @@ _FX NTSTATUS File_GetMergedInformation(
 			}
 		}
 
-		if (best->have_entry) {
+		if (merge->files_count && best->have_entry) {
             ptr_info = best->info;
 			best->have_entry = FALSE;
         }
@@ -1746,7 +1974,7 @@ _FX NTSTATUS File_GetMergedInformation(
         if (File_Delete_v2) {
 
             if ((merge->true_ptr && ptr_info == merge->true_ptr->info) // is in true path
-                || ptr_info != merge->files[0].info) { // is in template
+                || (best->handle && ptr_info != merge->files[0].info)) { // mapped entries were resolved separately
 
                 WCHAR* TruePath2 = Dll_GetTlsNameBuffer(TlsData, TRUE_NAME_BUFFER, ((TruePathLen + 1) * sizeof(WCHAR) + ptr_info->FileNameLength + sizeof(WCHAR)));
                 WCHAR* ptr = TruePath2;

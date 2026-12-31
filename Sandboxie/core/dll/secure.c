@@ -726,6 +726,63 @@ _FX NTSTATUS Secure_NtOpenThread(
 //---------------------------------------------------------------------------
 
 
+//
+// de-duplication cache for the duplicate-object diagnostic below: handle
+// scanners (e.g. System Informer) invoke the broker hundreds of times per
+// second, so each distinct "source|target" pair is reported only once per
+// process lifetime instead of flooding the message log (the racy access is
+// harmless - a lost update at worst re-logs a pair)
+//
+
+#define SECURE_DUP_LOG_CACHE 16
+static WCHAR Secure_DupLogCache[SECURE_DUP_LOG_CACHE][160];
+static ULONG Secure_DupLogNext = 0;
+
+
+//
+// resolve a process handle to a short image name for the duplicate-object
+// diagnostic below; the sandboxed caller is named from Dll_ImageName (no
+// syscall), the other process from its handle, falling back to its pid
+//
+
+static const WCHAR *Secure_DupObjProcName(
+    HANDLE ProcessHandle, WCHAR *buf, ULONG bufChars)
+{
+    extern P_NtQueryInformationProcess __sys_NtQueryInformationProcess;
+    P_NtQueryInformationProcess query = __sys_NtQueryInformationProcess
+        ? __sys_NtQueryInformationProcess : NtQueryInformationProcess;
+    union {
+        UNICODE_STRING us;
+        UCHAR raw[sizeof(UNICODE_STRING) + MAX_PATH * sizeof(WCHAR)];
+    } info;
+    ULONG required = 0;
+
+    if (ProcessHandle == NtCurrentProcess())
+        return Dll_ImageName ? Dll_ImageName : L"(self)";
+
+    if (NT_SUCCESS(query(ProcessHandle, ProcessImageFileName,
+                         &info, sizeof(info), &required)) &&
+            info.us.Buffer && info.us.Length) {
+
+        ULONG n = info.us.Length / sizeof(WCHAR);
+        WCHAR *p = info.us.Buffer;
+        WCHAR *name = p + n;                        // take the base name only
+        while (name > p && name[-1] != L'\\')
+            --name;
+        n = (ULONG)((p + n) - name);
+        if (n >= bufChars)
+            n = bufChars - 1;
+        memcpy(buf, name, n * sizeof(WCHAR));
+        buf[n] = L'\0';
+        return buf;
+    }
+
+    Sbie_snwprintf(buf, bufChars, L"pid:%u",
+                   (unsigned)GetProcessId(ProcessHandle));
+    return buf;
+}
+
+
 _FX NTSTATUS Secure_NtDuplicateObject(
     HANDLE SourceProcessHandle,
     HANDLE SourceHandle,
@@ -852,6 +909,53 @@ _FX NTSTATUS Secure_NtDuplicateObject(
             status = SbieApi_DuplicateObject(
                 TargetHandle, OtherProcessHandle, SourceHandle,
                 DesiredAccess, Options);
+
+            //
+            // The driver's cross-boundary duplicate-object broker
+            // (GHSA-6569-rhc2-gf4v) is disabled by default and, when enabled,
+            // gates Section handles by the box IPC policy.  When it blocks a
+            // request the driver returns STATUS_NOT_SUPPORTED (the broker is
+            // disabled entirely) or STATUS_ACCESS_DENIED (a specific
+            // safeguard); surface either as SBIE2340 so the user sees which
+            // program was blocked and how to allow it.  Report each distinct
+            // source/target/reason once (see the de-dup cache above) to avoid
+            // flooding - a handle monitor (e.g. System Informer) can hit this
+            // hundreds of times a second.  The log backend formats via a
+            // narrow vsnprintf, so wide strings use %S.
+            //
+
+            if (status == STATUS_NOT_SUPPORTED ||
+                status == STATUS_ACCESS_DENIED) {
+
+                WCHAR srcBuf[MAX_PATH], tgtBuf[MAX_PATH], key[160];
+                const WCHAR *src =
+                    Secure_DupObjProcName(SourceProcessHandle, srcBuf, MAX_PATH);
+                const WCHAR *tgt =
+                    Secure_DupObjProcName(TargetProcessHandle, tgtBuf, MAX_PATH);
+                WCHAR reason =
+                    (status == STATUS_NOT_SUPPORTED) ? L'D' : L'P';
+                BOOLEAN seen = FALSE;
+                ULONG i;
+
+                Sbie_snwprintf(key, 160, L"%s|%s|%c", src, tgt, reason);
+                for (i = 0; i < SECURE_DUP_LOG_CACHE; ++i) {
+                    if (_wcsicmp(Secure_DupLogCache[i], key) == 0) {
+                        seen = TRUE;
+                        break;
+                    }
+                }
+
+                if (! seen) {
+                    Sbie_snwprintf(
+                        Secure_DupLogCache[Secure_DupLogNext++ % SECURE_DUP_LOG_CACHE],
+                        160, L"%s", key);
+                    SbieApi_Log(2340,
+                        (status == STATUS_NOT_SUPPORTED)
+                            ? L"source=%S target=%S [disabled]"
+                            : L"source=%S target=%S [policy]",
+                        src, tgt);
+                }
+            }
         }
     }
 

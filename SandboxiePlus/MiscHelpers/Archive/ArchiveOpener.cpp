@@ -15,7 +15,7 @@ CArchiveOpener::~CArchiveOpener()
 		delete pFile;
 }
 
-STDMETHODIMP CArchiveOpener::GetProperty(PROPID propID, PROPVARIANT *value)
+Z7_COM7F_IMF(CArchiveOpener::GetProperty(PROPID propID, PROPVARIANT *value))
 {
 	NWindows::NCOM::CPropVariant prop;
 	switch(propID)
@@ -35,7 +35,7 @@ STDMETHODIMP CArchiveOpener::GetProperty(PROPID propID, PROPVARIANT *value)
 	return S_OK;
 }
 
-STDMETHODIMP CArchiveOpener::GetStream(const wchar_t *name, IInStream **inStream)
+Z7_COM7F_IMF(CArchiveOpener::GetStream(const wchar_t *name, IInStream **inStream))
 {
 	m_pArchive->SetPartSize(0); // tell that this is multipart
 	QString Path = m_pArchive->GetNextPart(QString::fromStdWString(name));
@@ -50,7 +50,7 @@ STDMETHODIMP CArchiveOpener::GetStream(const wchar_t *name, IInStream **inStream
 	return S_FALSE;
 }
 
-STDMETHODIMP CArchiveOpener::CryptoGetTextPassword(BSTR *password)
+Z7_COM7F_IMF(CArchiveOpener::CryptoGetTextPassword(BSTR *password))
 {
 	QString Password = m_pArchive->GetPassword(true);
 	if(Password.isEmpty())
@@ -58,4 +58,4 @@ STDMETHODIMP CArchiveOpener::CryptoGetTextPassword(BSTR *password)
 	return StringToBstr(Password.toStdWString().c_str(), password);
 }
 
-#endif
+#endif

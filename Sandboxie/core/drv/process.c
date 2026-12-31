@@ -1466,6 +1466,13 @@ _FX BOOLEAN Process_NotifyProcess_Create(
 
     if (box) {
 
+        //
+        // query the token before Process_Create, which returns
+        // with Process_ListLock held at APC_LEVEL
+        //
+
+        BOOLEAN in_app_pkg = !bHostInject && Process_IsInAppPkg(ProcessId);
+
         PROCESS *new_proc = Process_Create(ProcessId, box, ImagePath, &irql);
         if (!new_proc) {
 		
@@ -1566,7 +1573,7 @@ _FX BOOLEAN Process_NotifyProcess_Create(
 				// check if process was started in an app container
                 //
 
-                if (Process_IsInAppPkg(pid)) {
+                if (in_app_pkg) {
 
                     new_proc->in_app_pkg = TRUE;
                 }
@@ -1703,6 +1710,7 @@ _FX void Process_NotifyImage(
     static const WCHAR *_Ntdll32 = L"\\syswow64\\ntdll.dll";    // 19 chars
     PROCESS *proc;
     ULONG fail = 0;
+    NTSTATUS fail_status = STATUS_UNSUCCESSFUL;
 
     //
     // the notify routine is invoked for any image mapped for any purpose.
@@ -1770,7 +1778,7 @@ _FX void Process_NotifyImage(
         if (!fail && !WFP_InitProcess(proc))
 			fail = 0x0B;
 
-        if (!fail && !File_InitProcess(proc))
+        if (!fail && !File_InitProcess(proc, &fail_status))
 			fail = 0x04;
 
         if (!fail && !Key_InitProcess(proc))
@@ -1803,7 +1811,7 @@ _FX void Process_NotifyImage(
     } else {
 
 		if (fail)
-			Log_Status_Ex_Process(MSG_1231, 0xA0 + fail, STATUS_UNSUCCESSFUL, NULL, proc->box->session_id, proc->pid);
+			Log_Status_Ex_Process(MSG_1231, 0xA0 + fail, fail_status, proc->image_name, proc->box->session_id, proc->pid);
 
         proc->terminated = TRUE;
 		proc->reason = (!fail) ? -1 : 0;

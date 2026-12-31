@@ -1,21 +1,21 @@
 #include "stdafx.h"
 #include "McpTools.h"
-#include "McpDocs.h"
+#include "../Helpers/Documentation.h"
 #include "McpKnowledge.h"
 #include "../SandMan.h"
 // for g_CertInfo - the certificate state lives there
 #include "../Windows/SettingsWindow.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../Helpers/IniHighlighter.h"
 #include "McpRedact.h"
-#include "../../QSbieAPI/SbieTrace.h"
+#include "../../QBoxBase/SbieTrace.h"
 #include <QJsonDocument>
 #include <QRegularExpression>
 
 namespace McpTools
 {
 
-static CMcpDocs* g_pDocs = NULL;
+static CDocumentation* g_pDocs = NULL;
 
 static CMcpKnowledge* g_pKnowledge = NULL;
 
@@ -24,7 +24,7 @@ void SetKnowledge(CMcpKnowledge* pKnowledge)
 	g_pKnowledge = pKnowledge;
 }
 
-void SetDocs(CMcpDocs* pDocs)
+void SetDocs(CDocumentation* pDocs)
 {
 	g_pDocs = pDocs;
 }
@@ -528,10 +528,15 @@ static QJsonObject CallVersion()
 	}
 	else {
 		QStringList On;
+#ifdef _WIN32
 		if (g_CertInfo.opt_desk) On.append(QObject::tr("isolated desktops"));
 		if (g_CertInfo.opt_net)  On.append(QObject::tr("advanced network features"));
 		if (g_CertInfo.opt_enc)  On.append(QObject::tr("box encryption and protection"));
 		if (g_CertInfo.opt_sec)  On.append(QObject::tr("enhanced security box types"));
+#else
+		// what needs the certificate here is what runs a box through bubblewrap
+		On << QObject::tr("isolated boxes") << QObject::tr("a network of a box's own (firewall, filter on names, proxy, forwarded ports)") << QObject::tr("snapshots");
+#endif
 
 		Text += QObject::tr("\n\nSupporter certificate: active");
 		if (g_CertInfo.expired)

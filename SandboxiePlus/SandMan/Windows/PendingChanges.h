@@ -222,6 +222,15 @@ public:
 		pSpinBox->setProperty(ValueBaselineProperty, SpinBoxValue(pSpinBox));
 	}
 
+	void CaptureValueBaseline(QComboBox* pCombo, int savedIndex)
+	{
+		if (!pCombo || pCombo->isEditable() || IsValueExcluded(pCombo)) return;
+		SetValueHighlight(pCombo, false);
+		pCombo->setProperty(ValueBaselineProperty, QString::number(savedIndex));
+		if (m_bEnabled)
+			UpdateValueHighlight(pCombo);
+	}
+
 	void CaptureValueBaselines()
 	{
 		foreach(QComboBox* pCombo, m_pRoot->findChildren<QComboBox*>()) {
@@ -539,7 +548,8 @@ private:
 	void UpdateItemHighlights(QTreeWidget* pExcludedTree)
 	{
 		foreach(QTreeWidget* pTree, m_pRoot->findChildren<QTreeWidget*>()) {
-			if (pTree == pExcludedTree)
+			// a list that is not compared here: one of a page that fills it itself (the Wine pages)
+			if (pTree == pExcludedTree || IsValueExcluded(pTree))
 				continue;
 			QSignalBlocker Blocker(pTree);
 			QTreeWidgetItemIterator It(pTree);

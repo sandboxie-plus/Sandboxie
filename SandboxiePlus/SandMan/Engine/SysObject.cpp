@@ -1,18 +1,23 @@
 #include "stdafx.h"
 #include "SysObject.h"
+#include <QDirIterator>
+#include <QElapsedTimer>
+#include <QProcess>
 #include "../SandMan.h"
 #include "../QSbieAPI/Sandboxie/SbieTemplates.h"
 
-#include "..\..\MiscHelpers\Common\Common.h"
-#include "..\..\MiscHelpers\Common\OtherFunctions.h"
+#include "../../MiscHelpers/Common/Common.h"
+#include "../../MiscHelpers/Common/OtherFunctions.h"
 
+#ifdef _WIN32
 #include <ntstatus.h>
 #define WIN32_NO_STATUS
 typedef long NTSTATUS;
 #include <Windows.h>
 //#include <Winternl.h>
 
-#include "..\..\Sandboxie\common\win32_ntddk.h"
+#include "../../Sandboxie/common/win32_ntddk.h"
+#endif
 
 #define MAX_KEY_NAME 255
 #define MAX_VALUE_NAME 16383
@@ -37,6 +42,7 @@ void JSysObject::sleep(qint64 ms)
 
 
 // FS
+#ifdef _WIN32 // Windows only: NT handles
 HANDLE openFile(const QString& Path, bool bDir, bool bWrite = false)
 {
     NTSTATUS status = STATUS_SUCCESS;
@@ -59,9 +65,11 @@ HANDLE openFile(const QString& Path, bool bDir, bool bWrite = false)
 	
     return handle;
 }
+#endif
 
 QJSValue JSysObject::listDir(const QString& Path, const QStringList& filter, bool bSubDirs)
 {
+#ifdef _WIN32
     QVariantList entries;
 
     HANDLE handle = openFile(Path, false);
@@ -104,20 +112,38 @@ QJSValue JSysObject::listDir(const QString& Path, const QStringList& filter, boo
     }
 
     return m_pEngine->m_pEngine->toScriptValue(entries);
+#else
+    QVariantList entries;
+    QDirIterator It(Path, filter, QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot, bSubDirs ? QDirIterator::Subdirectories : QDirIterator::NoIteratorFlags);
+    while (It.hasNext()) {
+        QFileInfo Info(It.next());
+        QVariantMap entry;
+        entry["isDir"] = Info.isDir() ? 1 : 0;
+        entry["name"] = Info.fileName();
+        entry["path"] = Info.filePath();
+        entries.append(entry);
+    }
+    return m_pEngine->m_pEngine->toScriptValue(entries);
+#endif
 }
 
 QJSValue JSysObject::mkDir(const QString& Path)
 {
+#ifdef _WIN32
     HANDLE handle = openFile(Path, true, true);
     if (handle && handle != INVALID_HANDLE_VALUE) {
         CloseHandle(handle);
         return true;
     }
     return false;
+#else
+    return QDir().mkpath(Path);
+#endif
 }
 
 QJSValue JSysObject::remove(const QString& Path)
 {
+#ifdef _WIN32
     std::wstring path = Path.toStdWString();
     if (path.substr(0, 1) != L"\\") // not nt path
         path = L"\\??\\" + path; // dos path
@@ -128,20 +154,32 @@ QJSValue JSysObject::remove(const QString& Path)
     InitializeObjectAttributes(&objattrs, &uni, OBJ_CASE_INSENSITIVE, NULL, NULL);
 
     return NT_SUCCESS(NtDeleteFile(&objattrs));
+#else
+    // a file, or a folder that is empty: nothing with content goes by one call
+    QFileInfo Info(Path);
+    if (Info.isDir() && !Info.isSymLink())
+        return QDir().rmdir(Path);
+    return QFile::remove(Path);
+#endif
 }
 
 QJSValue JSysObject::exists(const QString& Path)
 {
+#ifdef _WIN32
     HANDLE handle = openFile(Path, false);
     if (handle && handle != INVALID_HANDLE_VALUE) {
         CloseHandle(handle);
         return true;
     }
     return false;
+#else
+    return QFileInfo::exists(Path) || QFileInfo(Path).isSymLink();
+#endif
 }
 
 QJSValue JSysObject::readFile(const QString& Path, quint64 pos, quint64 length)
 {
+#ifdef _WIN32
     HANDLE handle = openFile(Path, false);
     if (handle && handle != INVALID_HANDLE_VALUE) {
         QByteArray Data;
@@ -164,10 +202,22 @@ QJSValue JSysObject::readFile(const QString& Path, quint64 pos, quint64 length)
 
     }
     return QJSValue::NullValue;
+#else
+    QFile File(Path);
+    if (!File.open(QFile::ReadOnly))
+        return QJSValue::NullValue;
+    // what a script reads is a log or a setting, not an image: 16 MB at most
+    const qint64 Most = 16 * 1024 * 1024;
+    if (pos > 0 && !File.seek((qint64)pos))
+        return QJSValue::NullValue;
+    QByteArray Data = File.read(length == (quint64)-1 || length > (quint64)Most ? Most : (qint64)length);
+    return m_pEngine->m_pEngine->toScriptValue(Data);
+#endif
 }
 
 QJSValue JSysObject::writeFile(const QString& Path, const QByteArray& Data, quint64 pos)
 {
+#ifdef _WIN32
     HANDLE handle = openFile(Path, false, true);
     if (handle && handle != INVALID_HANDLE_VALUE) {
 
@@ -187,10 +237,21 @@ QJSValue JSysObject::writeFile(const QString& Path, const QByteArray& Data, quin
         return true;
     }
     return false;
+#else
+    QFile File(Path);
+    if (pos == (quint64)-1) { // the whole file anew
+        if (!File.open(QFile::WriteOnly | QFile::Truncate))
+            return false;
+    }
+    else if (!File.open(QFile::ReadWrite) || !File.seek((qint64)pos))
+        return false;
+    return File.write(Data) == Data.size();
+#endif
 }
 
 QJSValue JSysObject::getFileInfo(const QString& Path)
 {
+#ifdef _WIN32
     QVariantMap data;
     HANDLE handle = openFile(Path, false);
     if (handle && handle != INVALID_HANDLE_VALUE) {
@@ -204,10 +265,22 @@ QJSValue JSysObject::getFileInfo(const QString& Path)
         CloseHandle(handle);
     }
     return m_pEngine->m_pEngine->toScriptValue(data);
+#else
+    QVariantMap data;
+    QFileInfo Info(Path);
+    if (Info.exists()) {
+        data["path"] = Path;
+        data["isDir"] = Info.isDir();
+        data["size"] = Info.size();
+        data["modified"] = Info.lastModified().toSecsSinceEpoch();
+    }
+    return m_pEngine->m_pEngine->toScriptValue(data);
+#endif
 }
 
 
 // REG
+#ifdef _WIN32 // Windows only: NT handles
 HANDLE openRegKey(const QString& Key, bool bWrite = false)
 {
     QString Path = Key;
@@ -248,9 +321,11 @@ HANDLE openRegKey(const QString& Key, bool bWrite = false)
     }
     return handle;
 }
+#endif
 
 QJSValue JSysObject::listRegKey(const QString& Key)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     QVariantList entries;
     HANDLE handle = openRegKey(Key);
     if (handle && handle != INVALID_HANDLE_VALUE) 
@@ -313,10 +388,14 @@ QJSValue JSysObject::listRegKey(const QString& Key)
         CloseHandle(handle);
     }
     return m_pEngine->m_pEngine->toScriptValue(entries);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::setRegValue(const QString& Key, const QString& Name, const QVariant& Value, const QString& Type)
 {
+#ifdef _WIN32
     bool bRet = false;
     HANDLE handle = openRegKey(Key, true);
     if (handle && handle != INVALID_HANDLE_VALUE)
@@ -381,10 +460,14 @@ QJSValue JSysObject::setRegValue(const QString& Key, const QString& Name, const 
         CloseHandle(handle);
     }
     return bRet;
+#else
+	return QJSValue(false);
+#endif
 }
 
 QJSValue JSysObject::getRegValue(const QString& Key, const QString& Name)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     QVariant value;
     HANDLE handle = openRegKey(Key, true);
     if (handle && handle != INVALID_HANDLE_VALUE)
@@ -417,10 +500,14 @@ QJSValue JSysObject::getRegValue(const QString& Key, const QString& Name)
         CloseHandle(handle);
     }
     return m_pEngine->m_pEngine->toScriptValue(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::removeRegKey(const QString& Key)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     HANDLE handle = openRegKey(Key, true);
     if (handle && handle != INVALID_HANDLE_VALUE)
     {
@@ -428,10 +515,14 @@ QJSValue JSysObject::removeRegKey(const QString& Key)
         CloseHandle(handle);
     }
     return QJSValue();
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::removeRegValue(const QString& Key, const QString& Name)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     HANDLE handle = openRegKey(Key, true);
     if (handle && handle != INVALID_HANDLE_VALUE)
     {
@@ -439,12 +530,16 @@ QJSValue JSysObject::removeRegValue(const QString& Key, const QString& Name)
         CloseHandle(handle);
     }
     return QJSValue();
+#else
+	return {};
+#endif
 }
 
 
 // SYS
 QJSValue JSysObject::execute(const QString& Path, const QVariant& Arguments, const QVariantMap& Options)
 {
+#ifdef _WIN32
     QVariantMap out;
 
     std::wstring dir = Options["workingDirectory"].toString().toStdWString();
@@ -545,6 +640,50 @@ QJSValue JSysObject::execute(const QString& Path, const QVariant& Arguments, con
 	if(stdoutWriteHandle) CloseHandle(stdoutWriteHandle);
 
     return m_pEngine->m_pEngine->toScriptValue(out);
+#else
+    // A program of this system, waited for; what it writes comes back. "elevate" has no
+    // meaning here: nothing is run as another user. Options: workingDirectory, timeout (ms,
+    // 60 s unless told), environment (a map of variables to add).
+    QVariantMap out;
+    QStringList Args = Arguments.toStringList();
+    if (Args.isEmpty() && !Arguments.toString().isEmpty())
+        Args = QProcess::splitCommand(Arguments.toString());
+    QProcess Process;
+    Process.setProcessChannelMode(QProcess::MergedChannels);
+    Process.setStandardInputFile(QProcess::nullDevice());
+    if (!Options["workingDirectory"].toString().isEmpty())
+        Process.setWorkingDirectory(Options["workingDirectory"].toString());
+    QVariantMap Add = Options["environment"].toMap();
+    if (!Add.isEmpty()) {
+        QProcessEnvironment Env = QProcessEnvironment::systemEnvironment();
+        for (auto I = Add.begin(); I != Add.end(); ++I)
+            Env.insert(I.key(), I.value().toString());
+        Process.setProcessEnvironment(Env);
+    }
+    Process.start(Path, Args);
+    if (!Process.waitForStarted(5000)) {
+        out["error"] = Process.errorString();
+        return m_pEngine->m_pEngine->toScriptValue(out);
+    }
+    int Timeout = Options.contains("timeout") ? Options["timeout"].toInt() : 60 * 1000;
+    QElapsedTimer Timer;
+    Timer.start();
+    QByteArray Output;
+    const int Most = 4 * 1024 * 1024;
+    while (!Process.waitForFinished(100)) {
+        if (Output.size() < Most) Output.append(Process.readAll()); else Process.readAll();
+        if (!m_pEngine->IsRunning() || (Timeout > 0 && Timer.elapsed() > Timeout)) {
+            Process.kill();
+            Process.waitForFinished(3000);
+            out["timedOut"] = true;
+            break;
+        }
+    }
+    if (Output.size() < Most) Output.append(Process.readAll());
+    out["exitCode"] = Process.exitStatus() == QProcess::NormalExit ? Process.exitCode() : -1;
+    if (!Output.isEmpty()) out["output"] = QString::fromLocal8Bit(Output);
+    return m_pEngine->m_pEngine->toScriptValue(out);
+#endif
 }
 
 QJSValue JSysObject::expand(const QString& name)
@@ -555,6 +694,7 @@ QJSValue JSysObject::expand(const QString& name)
 // OS
 QVariantMap JSysObject::GetOSVersion()
 {
+#ifdef _WIN32
     // todo improve this
 
     RTL_OSVERSIONINFOEXW versionInfo;
@@ -577,6 +717,17 @@ QVariantMap JSysObject::GetOSVersion()
     ver["build"] = (quint32)versionInfo.dwBuildNumber;
     ver["platform"] = (quint32)versionInfo.dwPlatformId;
     return ver;
+#else
+    // the kernel's version in the same fields, and what the system calls itself
+    QVariantMap ver;
+    QStringList Parts = QSysInfo::kernelVersion().split(QRegularExpression("[^0-9]+"), Qt::SkipEmptyParts);
+    ver["major"] = Parts.value(0).toUInt();
+    ver["minor"] = Parts.value(1).toUInt();
+    ver["build"] = Parts.value(2).toUInt();
+    ver["platform"] = QSysInfo::kernelType();
+    ver["system"] = QSysInfo::prettyProductName();
+    return ver;
+#endif
 }
 
 QJSValue JSysObject::version()
@@ -591,78 +742,132 @@ QJSValue JSysObject::language()
 
 QJSValue JSysObject::enumUpdates()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return m_pEngine->m_pEngine->toScriptValue(theGUI->GetCompat()->GetUpdates());
+#else
+	return {};
+#endif
 }
 
 
 // 
 void JSysObject::resetData()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     theGUI->GetCompat()->Reset();
+#endif
 }
 
 QJSValue JSysObject::enumClasses()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return m_pEngine->m_pEngine->toScriptValue(theGUI->GetCompat()->GetClasses());
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::enumServices()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return m_pEngine->m_pEngine->toScriptValue(theGUI->GetCompat()->GetServices());
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::enumProducts()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return m_pEngine->m_pEngine->toScriptValue(theGUI->GetCompat()->GetProducts());
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::enumObjects()
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return m_pEngine->m_pEngine->toScriptValue(theGUI->GetCompat()->GetObjects());
+#else
+	return {};
+#endif
 }
 
 
 QJSValue JSysObject::expandPath(const QString& path)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     QString Path = path;
 	Path.replace("%SbieHome%", theAPI->GetSbiePath(), Qt::CaseInsensitive);
 	Path.replace("%PlusData%", theConf->GetConfigDir(), Qt::CaseInsensitive);
 
     return theGUI->GetCompat()->ExpandPath(Path);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkFile(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckFile(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkRegKey(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckRegistryKey(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkClasses(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckClasses(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkServices(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckServices(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkProducts(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckProducts(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkObjects(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckObjects(value);
+#else
+	return {};
+#endif
 }
 
 QJSValue JSysObject::checkUpdates(const QString& value)
 {
+#ifdef _WIN32 // LINUX-TODO: not ported
     return theGUI->GetCompat()->CheckUpdates(value);
+#else
+	return {};
+#endif
 }
 

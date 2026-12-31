@@ -1,30 +1,26 @@
 #include "stdafx.h"
 #include "SbiePlusAPI.h"
 #include "SbieProcess.h"
-#include "SandMan.h"
-#include "..\MiscHelpers\Common\Common.h"
-
-#include <ntstatus.h>
-#define WIN32_NO_STATUS
-typedef long NTSTATUS;
-
-#include <windows.h>
-#include <Shlobj_core.h>
-
+#include "BoxPlusHost.h"
 #include "BoxMonitor.h"
-#include "..\MiscHelpers\Common\OtherFunctions.h"
-#include "../QSbieAPI/SbieUtils.h"
-#include "../MiscHelpers/Archive/Archive.h"
+#include "../MiscHelpers/Common/Common.h"
+#include "../MiscHelpers/Common/OtherFunctions.h"
+#include "../MiscHelpers/Common/Settings.h"
 #include <QtConcurrent>
 #include <QUuid>
 #include <QRegularExpression>
-#include "Helpers/WinHelper.h"
+#include <QCoreApplication>
 
-#include "..\..\Sandboxie\common\win32_ntddk.h"
+//
+// What the programs add to a box and to the API object: display names,
+// status text, the queue of jobs running on a box, its size, its start menu.
+// The same for every backend. What needs the system - finding the shortcuts
+// in a box, copying a folder - is asked of the API object; on Windows those
+// functions are in SbiePlusAPI_win.cpp.
+//
 
-#include "../QSbieAPI/Helpers/NtIO.h"
 
-CSbiePlusAPI::CSbiePlusAPI(QObject* parent) : CSbieAPI(parent)
+CSbiePlusAPI::CSbiePlusAPI(QObject* parent) : CBackendAPI(parent)
 {
 	m_BoxMonitor = new CBoxMonitor();
 
@@ -33,7 +29,41 @@ CSbiePlusAPI::CSbiePlusAPI(QObject* parent) : CSbieAPI(parent)
 
 CSbiePlusAPI::~CSbiePlusAPI()
 {
+	StopStartMenuScans();
 	delete m_BoxMonitor;
+}
+
+SB_STATUS CSbiePlusAPI::Connect(bool takeOver, bool withQueue)
+{
+	if (!m_StartMenuPool) {
+		m_StartMenuPool.reset(new QThreadPool());
+		m_StartMenuPool->setMaxThreadCount(2);
+	}
+	m_StartMenuStopping = false;
+	return CBackendAPI::Connect(takeOver, withQueue);
+}
+
+SB_STATUS CSbiePlusAPI::Disconnect()
+{
+	StopStartMenuScans();
+	return CBackendAPI::Disconnect();
+}
+
+void CSbiePlusAPI::StopStartMenuScans()
+{
+	m_StartMenuStopping = true;
+	// Cancel queued work too, before waiting for any individual scan.
+	foreach (const CSandBoxPtr& pBox, GetAllBoxes()) {
+		auto pBoxEx = pBox.objectCast<CSandBoxPlus>();
+		if (pBoxEx) pBoxEx->CancelStartMenuScan(false);
+	}
+	foreach (const CSandBoxPtr& pBox, GetAllBoxes()) {
+		auto pBoxEx = pBox.objectCast<CSandBoxPlus>();
+		if (pBoxEx) pBoxEx->CancelStartMenuScan(true);
+	}
+	if (m_StartMenuPool)
+		m_StartMenuPool->waitForDone();
+	m_StartMenuPool.reset();
 }
 
 bool CSbiePlusAPI::IsGuidBoxName(const QString& Name)
@@ -55,7 +85,7 @@ QString CSbiePlusAPI::MkNewGuidName()
 	return Name;
 }
 
-CSandBox* CSbiePlusAPI::NewSandBox(const QString& BoxName, class CSbieAPI* pAPI)
+CSandBox* CSbiePlusAPI::NewSandBox(const QString& BoxName, class CBoxAPI* pAPI)
 {
 	return new CSandBoxPlus(BoxName, pAPI);
 }
@@ -67,7 +97,7 @@ CBoxedProcess* CSbiePlusAPI::NewBoxedProcess(quint32 ProcessId, class CSandBox* 
 
 CBoxedProcessPtr CSbiePlusAPI::OnProcessBoxed(quint32 ProcessId, const QString& Path, const QString& Box, quint32 ParentId, const QString& CmdLine)
 {
-	CBoxedProcessPtr pProcess = CSbieAPI::OnProcessBoxed(ProcessId, Path, Box, ParentId, CmdLine);
+	CBoxedProcessPtr pProcess = CBackendAPI::OnProcessBoxed(ProcessId, Path, Box, ParentId, CmdLine);
 	if (!pProcess.isNull() && pProcess->GetFileName().indexOf(theAPI->GetSbiePath(), 0, Qt::CaseInsensitive) != 0) {
 		CSbieProcess* pSbieProcess = qobject_cast<CSbieProcess*>(pProcess.data());
 		CSandBoxPlus* pBox = pSbieProcess ? pSbieProcess->GetBox() : NULL;
@@ -95,7 +125,7 @@ SB_RESULT(quint32) CSbiePlusAPI::RunStart(const QString& BoxName, const QString&
 {
 	if (!pProcess)
 		pProcess = new QProcess(this);
-	SB_RESULT(quint32) Status = CSbieAPI::RunStart(BoxName, Command, Flags, WorkingDir, pProcess);
+	SB_RESULT(quint32) Status = CBackendAPI::RunStart(BoxName, Command, Flags, WorkingDir, pProcess);
 	if (pProcess->parent() == this) {
 		if (!Status.IsError()) {
 			connect(pProcess, SIGNAL(finished(int, QProcess::ExitStatus)), this, SLOT(OnStartFinished()));
@@ -118,7 +148,7 @@ void CSbiePlusAPI::OnStartFinished()
 // CSandBoxPlus
 //
 
-CSandBoxPlus::CSandBoxPlus(const QString& BoxName, class CSbieAPI* pAPI) : CSandBox(BoxName, pAPI)
+CSandBoxPlus::CSandBoxPlus(const QString& BoxName, class CBoxAPI* pAPI) : CSandBox(BoxName, pAPI)
 {
 	m_bINetBlocked = false;
 	m_bINetExceptions = false;
@@ -152,25 +182,13 @@ CSandBoxPlus::CSandBoxPlus(const QString& BoxName, class CSbieAPI* pAPI) : CSand
 
 CSandBoxPlus::~CSandBoxPlus()
 {
+	CancelStartMenuScan(true);
 }
 
-SB_STATUS CSandBoxPlus_CopyFolder(const CSbieProgressPtr& pProgress, const QString& SourcePath, const QString& DestinationPath)
-{
-	SNtObject src_dir(L"\\??\\" + SourcePath.toStdWString());
-	SNtObject dest_dir(L"\\??\\" + DestinationPath.toStdWString());
-	NTSTATUS status = NtIo_CopyFolder(&src_dir.attr, &dest_dir.attr, [](const WCHAR* info, void* param) {
-		CSbieProgress* pProgress = (CSbieProgress*)param;
-		pProgress->ShowMessage(CSandBox::tr("Copying folder: %1").arg(QString::fromWCharArray(info)));
-		return !pProgress->IsCanceled();
-	}, pProgress.data());
-	if (!NT_SUCCESS(status) && status != STATUS_OBJECT_NAME_NOT_FOUND && status != STATUS_OBJECT_PATH_NOT_FOUND)
-		return SB_ERR((ESbieMsgCodes)SBX_FailedCopyDir, QVariantList() << SourcePath << DestinationPath, status);
-	return SB_OK;
-}
 
 void CSandBoxPlus::CopyBoxAsync(const CSbieProgressPtr& pProgress, const QString& SrcDir, const QString& DestDir)
 {
-	SB_STATUS Status = CSandBoxPlus_CopyFolder(pProgress, SrcDir, DestDir);
+	SB_STATUS Status = theAPI->BoxCopyFolder(pProgress, SrcDir, DestDir);
 
 	pProgress->Finish(Status);
 }
@@ -197,7 +215,7 @@ void CSandBoxPlus::UpdateDetails()
 			break;
 		}
 	}
-	if (theGUI->IsWFPEnabled()) {
+	if (theHost->IsWFPEnabled()) {
 		foreach(const QString & Entry, GetTextList("AllowNetworkAccess", false)) {
 			if (Entry == "!<InternetAccess>,n") {
 				m_bINetBlocked = true;
@@ -290,199 +308,135 @@ QString CSandBoxPlus::GetBoxToolTip() const
 	QString ToolTip = GetName() + "\n";
 	if (!m_BoxAlias.isEmpty()
 	 && m_BoxAlias.compare(GetName(), Qt::CaseInsensitive) != 0)
-		ToolTip += CSandMan::tr("    Alias: %1\n").arg(m_BoxAlias);
-	ToolTip += CSandMan::tr("    File root: %1\n").arg(GetFileRoot());
-	ToolTip += CSandMan::tr("    Registry root: %1\n").arg(GetRegRoot());
-	ToolTip += CSandMan::tr("    IPC root: %1\n").arg(GetIpcRoot());
+		ToolTip += QCoreApplication::translate("CSandMan", "    Alias: %1\n").arg(m_BoxAlias);
+	ToolTip += QCoreApplication::translate("CSandMan", "    File root: %1\n").arg(GetFileRoot());
+	ToolTip += QCoreApplication::translate("CSandMan", "    Registry root: %1\n").arg(GetRegRoot());
+	ToolTip += QCoreApplication::translate("CSandMan", "    IPC root: %1\n").arg(GetIpcRoot());
 	if (!GetMountRoot().isEmpty())
-		ToolTip += CSandMan::tr("    Disk root: %1\n").arg(GetMountRoot());
-	ToolTip += CSandMan::tr("Options:\n    ");
+		ToolTip += QCoreApplication::translate("CSandMan", "    Disk root: %1\n").arg(GetMountRoot());
+	ToolTip += QCoreApplication::translate("CSandMan", "Options:\n    ");
 	ToolTip += GetStatusStr().replace(", ", "\n    ");
 	return ToolTip;
 }
 
-bool CSandBoxPlus::IsBoxexPath(const QString& Path)
+quint64 CSandBoxPlus::RequestStartMenuRefresh()
 {
-	return Path.left(m_FilePath.length()).compare(m_FilePath, Qt::CaseInsensitive) == 0;
-}
-
-bool CSandBoxPlus::IsFileDeleted(const QString& RealPath, const QString& Snapshot, const QStringList& SnapshotList, const QMap<QString, QList<QString>>& DeletedPaths)
-{
-	int NextIndex = SnapshotList.indexOf(Snapshot) - 1;
-	if (NextIndex < 0) return false; // no newer snapshot
-
-	QString NewerSnapshot = SnapshotList.at(NextIndex);
-
-	foreach(const QString &DeletedPath, DeletedPaths[NewerSnapshot]) {
-		int len = DeletedPath.length();
-		if (RealPath.length() >= len && RealPath.left(len).compare(DeletedPath, Qt::CaseInsensitive) == 0) {
-			if (RealPath.length() == len || RealPath[len] == '\\')
-				return true;
-		}
-	}
-
-	return IsFileDeleted(RealPath, NewerSnapshot, SnapshotList, DeletedPaths);
+	auto pAPI = static_cast<CSbiePlusAPI*>(m_pAPI);
+	if (!pAPI || pAPI->m_StartMenuStopping || !pAPI->IsConnected()
+		|| m_StartMenuModificationCount || m_FilePath.isEmpty() || !theConf->GetBool("Options/ScanStartMenu", true))
+		return 0;
+	// A running scan predates this request; only its coalesced successor can satisfy it.
+	const quint64 Request = ++m_StartMenuRefreshRequest;
+	ScanStartMenu();
+	return Request;
 }
 
 void CSandBoxPlus::ScanStartMenu()
 {
-	QStringList SnapshotList;
-	SnapshotList.append("");
-
-	QString CurSnapshot;
-	QMap<QString, SBoxSnapshot> Snapshots = GetSnapshots(&CurSnapshot);
-	while(!CurSnapshot.isEmpty()) {
-		SnapshotList.append(CurSnapshot);
-		CurSnapshot = Snapshots[CurSnapshot].Parent;
+	QPointer<CSbiePlusAPI> pAPI = static_cast<CSbiePlusAPI*>(m_pAPI);
+	if (!pAPI || pAPI->m_StartMenuStopping || !pAPI->IsConnected()
+		|| m_FilePath.isEmpty() || !theConf->GetBool("Options/ScanStartMenu", true)) {
+		emit StartMenuScanFinished(m_StartMenuRefreshRequest, false);
+		return;
 	}
-
-	QMap<QString, QList<QString>> DeletedPaths;
-	foreach (const QString& Snapshot, SnapshotList)
-	{
-		QString PathsFile = GetFileRoot();
-		if (!Snapshot.isEmpty())
-			PathsFile += "\\snapshot-" + Snapshot;
-		PathsFile += "\\FilePaths.dat";
-
-		QFile File(PathsFile);
-		if (File.open(QFile::ReadOnly)) {
-			QByteArray Data = File.readAll();
-			File.close();
-			QString Text = QString::fromWCharArray((const wchar_t*)Data.constData(), Data.size()/sizeof(wchar_t));
-
-			QList<QString> Deleted;
-
-			QTextStream in(&Text);
-			while (!in.atEnd()) {
-				QStringList Line = in.readLine().split("|");
-				if (Line.length() < 2 || Line[1] != "1")
-					continue; // not a delete entry
-				Deleted.append(theAPI->Nt2DosPath(Line[0]));
+	m_StartMenuScanPending = true;
+	if (m_StartMenuModificationCount || m_StartMenuScan || m_StartMenuScanScheduled)
+		return;
+	m_StartMenuScanScheduled = true;
+	// Let synchronous close handlers enter modification mode before opening files.
+	QTimer::singleShot(0, this, [this, pAPI]() {
+		m_StartMenuScanScheduled = false;
+		if (!pAPI || pAPI->m_StartMenuStopping || !pAPI->IsConnected()
+			|| !m_StartMenuScanPending || m_StartMenuModificationCount || m_StartMenuScan
+			|| m_FilePath.isEmpty() || !theConf->GetBool("Options/ScanStartMenu", true)) {
+			emit StartMenuScanFinished(m_StartMenuRefreshRequest, false);
+			return;
+		}
+		QPointer<QThreadPool> pool = pAPI->m_StartMenuPool.data();
+		if (!pool) {
+			emit StartMenuScanFinished(m_StartMenuRefreshRequest, false);
+			return;
+		}
+		m_StartMenuScanPending = false;
+		QSharedPointer<SStartMenuScan> Scan(new SStartMenuScan);
+		Scan->Generation = m_StartMenuGeneration;
+		Scan->Request = m_StartMenuRefreshRequest;
+#ifdef _WIN32
+		Scan->Paths = pAPI->GetBoxPathContext(this);
+#endif
+		Scan->Links = m_StartMenu;
+		m_StartMenuScan = Scan;
+		auto watcher = new QFutureWatcher<void>(this);
+		connect(watcher, &QFutureWatcher<void>::finished, watcher, &QObject::deleteLater);
+		connect(watcher, &QFutureWatcher<void>::finished, this, [this, Scan, pool, pAPI]() {
+			if (m_StartMenuScan != Scan) return;
+			m_StartMenuScan.clear();
+			m_StartMenuScanFuture = QFuture<void>();
+			QPointer<CSandBoxPlus> guard(this);
+			bool Success = false;
+			bool Retry = false;
+			if (pool && pAPI && pAPI->IsConnected() && !pAPI->m_StartMenuStopping
+				&& Scan->Complete && !Scan->Cancelled.load() && Scan->Generation == m_StartMenuGeneration
+				&& theConf->GetBool("Options/ScanStartMenu", true)) {
+#ifdef _WIN32
+				const bool SamePaths = Scan->Paths == pAPI->GetBoxPathContext(this);
+#else
+				const bool SamePaths = true; // a changed box root cancels the scan
+#endif
+				if (SamePaths) {
+					const bool Changed = !m_StartMenuReady || m_StartMenu != Scan->Links;
+					m_StartMenu = Scan->Links;
+					m_StartMenuReady = true;
+					Success = true;
+					if (Changed) emit StartMenuChanged();
+				} else {
+					// Settings or drive mappings may change without changing the box root.
+					m_StartMenuReady = false;
+					m_StartMenuScanPending = true;
+					Retry = true;
+				}
 			}
+			if (!guard) return;
+			// Unchanged results and terminal failures also release menu loading states.
+			if (!Retry) emit StartMenuScanFinished(Scan->Request, Success);
+			if (guard && m_StartMenuScanPending) ScanStartMenu();
+		});
+#ifdef _WIN32
+		m_StartMenuScanFuture = QtConcurrent::run(pool.data(), [Scan]() { ScanStartMenuWorker(Scan); });
+#else
+		// The other backends look through the box on this thread, from here on
+		// the result takes the same way as that of a worker.
+		Scan->Links.clear();
+		foreach (const SBoxLink& Link, pAPI->BoxScanStartMenu(this))
+			Scan->Links.insert(Link.SubPath.toLower(), Link);
+		Scan->Complete = true;
+		m_StartMenuScanFuture = QtConcurrent::run(pool.data(), []() {});
+#endif
+		watcher->setFuture(m_StartMenuScanFuture);
+	});
+}
 
-			DeletedPaths[Snapshot] = Deleted;
-		}
+void CSandBoxPlus::CancelStartMenuScan(bool Wait)
+{
+	++m_StartMenuGeneration;
+	m_StartMenuScanPending = false;
+	m_StartMenuReady = false;
+	if (m_StartMenuScan) m_StartMenuScan->Cancelled.store(true);
+	if (Wait && m_StartMenuScan) {
+		// Existing synchronous modification APIs require all scan handles closed first.
+		// The worker uses only owned values and never waits for GUI completion.
+		m_StartMenuScanFuture.waitForFinished();
+		m_StartMenuScan.clear();
+		m_StartMenuScanFuture = QFuture<void>();
 	}
-
-	QMap<QString, SFoundLink> FoundLinks;
-
-	int csidls[] = { CSIDL_DESKTOPDIRECTORY, CSIDL_COMMON_DESKTOPDIRECTORY, CSIDL_STARTMENU, CSIDL_COMMON_STARTMENU };
-	for (int i = 0; i < ARRAYSIZE(csidls); i++)
-	{
-		WCHAR path[2048];
-		if (SHGetFolderPathW(NULL, csidls[i], NULL, SHGFP_TYPE_CURRENT, path) != S_OK)
-			continue;
-
-		foreach (const QString& Snapshot, SnapshotList)
-		{
-			QString BoxPath = theAPI->GetBoxedPath(this, QString::fromWCharArray(path), Snapshot);
-			QStringList	Files = ListDir(BoxPath, QStringList() << "*.lnk" << "*.url", i >= 2); // no subdir scan for desktop as people like to put junk there
-			foreach(QString File, Files)
-			{
-				QString RealPath = theAPI->GetRealPath(this, BoxPath + "\\" + QString(File).replace("/", "\\"));
-
-				// we scan the snapshots newest to oldest
-				if (FoundLinks.contains(RealPath.toLower())) 
-					continue;
-				
-				// check if the shortcut file is marked deleted
-				if (IsFileDeleted(RealPath, Snapshot, SnapshotList, DeletedPaths))
-					continue;
-
-				SFoundLink FoundLink;
-				FoundLink.Snapshot = Snapshot;
-				FoundLink.LinkPath = BoxPath + "\\" + QString(File).replace("/", "\\");
-				FoundLink.RealPath = RealPath;
-				FoundLink.SubPath = (i >= 2 ? "" : "Desktop/") + File;
-				FoundLinks.insert(FoundLink.RealPath.toLower(), FoundLink);
-			}
-		}
-	}
-
-
-	bool bChanged = false;
-	auto OldStartMenu = ListToSet(m_StartMenu.keys());
-
-	foreach (const SFoundLink& FoundLink, FoundLinks) {
-
-		if (!OldStartMenu.remove(FoundLink.SubPath.toLower()))
-			bChanged = true;
-
-		SLink* pLink = NULL;
-
-		StrPair PathName = Split2(FoundLink.SubPath, "/", true);
-		StrPair NameExt = Split2(PathName.second, ".", true);
-		if (NameExt.second.toLower() == "lnk") 
-		{
-			QVariantMap Link = ResolveShortcut(FoundLink.LinkPath);
-			if (!Link.contains("Path"))
-				continue;
-
-			pLink = &m_StartMenu[FoundLink.SubPath.toLower()];
-			pLink->Folder = PathName.first;
-			pLink->Name = NameExt.first;
-			if (!pLink->Target.isEmpty() && pLink->Target != Link["Path"].toString())
-				bChanged = true;
-
-			pLink->Target = Link["Path"].toString();
-			if(pLink->Target.mid(1,2) != ":\\")
-				pLink->Url = true;
-			pLink->Arguments = Link["Arguments"].toString();
-			pLink->Icon = Link["IconPath"].toString();
-			pLink->IconIndex = Link["IconIndex"].toInt();
-			pLink->WorkDir = Link["WorkingDir"].toString();	
-		}
-		else if (NameExt.second.toLower() == "url") 
-		{
-			std::wstring urlFile = FoundLink.LinkPath.toStdWString();
-
-			auto ReadIni = [&urlFile](const wchar_t* Section, const wchar_t* Key) {
-				wchar_t strBuffer[0x1000];
-				DWORD Read = GetPrivateProfileStringW(Section, Key, L"", strBuffer, ARRSIZE(strBuffer), urlFile.c_str());
-				return QString::fromWCharArray(strBuffer, Read);
-			};
-
-			QString Url = ReadIni(L"InternetShortcut", L"URL");
-			if (Url.isEmpty())
-				continue;
-
-			pLink = &m_StartMenu[FoundLink.SubPath.toLower()];
-			pLink->Folder = PathName.first;
-			pLink->Name = NameExt.first;
-			if (!pLink->Target.isEmpty() && pLink->Target != Url)
-				bChanged = true;
-
-			pLink->Url = true;
-			pLink->Target = Url;
-			//pLink->Arguments = ;
-			pLink->Icon = ReadIni(L"InternetShortcut", L"IconFile");
-			pLink->IconIndex = ReadIni(L"InternetShortcut", L"IconIndex").toInt();
-			if (pLink->Icon.isEmpty())
-				pLink->IconIndex = -1;
-			//pLink->WorkDir = ;
-		}
-
-		if (pLink) {
-			if (!pLink->Url && !pLink->Target.isEmpty() && !QFile::exists(pLink->Target) && !IsBoxexPath(pLink->Target))
-				pLink->Target = theAPI->GetBoxedPath(this, pLink->Target, FoundLink.Snapshot);
-			if (!pLink->WorkDir.isEmpty() && !QFile::exists(pLink->WorkDir) && !IsBoxexPath(pLink->WorkDir))
-				pLink->WorkDir = theAPI->GetBoxedPath(this, pLink->WorkDir, FoundLink.Snapshot);
-			if (!pLink->Icon.isEmpty() && !QFile::exists(pLink->Icon) && !IsBoxexPath(pLink->Icon))
-				pLink->Icon = theAPI->GetBoxedPath(this, pLink->Icon, FoundLink.Snapshot);
-		}
-	}
-
-	foreach(const QString &Path, OldStartMenu)
-		m_StartMenu.remove(Path);
-	
-	if (bChanged || !OldStartMenu.isEmpty())
-		emit StartMenuChanged();
+	emit StartMenuScanFinished(m_StartMenuRefreshRequest, false);
 }
 
 void CSandBoxPlus::SetBoxPaths(const QString& FilePath, const QString& RegPath, const QString& IpcPath)
 {
 	//bool bPathChanged = (FilePath != m_FileNtPath);
 	bool bPathChanged = (FilePath != m_FilePath);
+	if (bPathChanged) CancelStartMenuScan(false);
 
 	if (bPathChanged && !m_FilePath.isEmpty())
 		((CSbiePlusAPI*)theAPI)->m_BoxMonitor->RemoveBox(this);
@@ -510,11 +464,8 @@ void CSandBoxPlus::UpdateSize(bool bReset)
 
 	m_IsEmpty = IsEmpty();
 
-	if (m_bImageFile) {
-		LARGE_INTEGER liSparseFileCompressedSize;
-		liSparseFileCompressedSize.LowPart = GetCompressedFileSizeW(GetBoxImagePath().toStdWString().c_str(), (LPDWORD)&liSparseFileCompressedSize.HighPart);
-		m_TotalSize = liSparseFileCompressedSize.QuadPart;
-	}
+	if (m_bImageFile)
+		m_TotalSize = theAPI->GetFileSizeOnDisk(GetBoxImagePath());
 
 	if (m_bImageFile && m_Mount.isEmpty())
 		return;
@@ -536,6 +487,7 @@ bool CSandBoxPlus::IsSizePending() const
 
 void CSandBoxPlus::OpenBox()
 {
+	CancelStartMenuScan(false);
 	CSandBox::OpenBox();
 
 	m_IsEmpty = false;
@@ -558,8 +510,10 @@ void CSandBoxPlus::CloseBox()
 
 SB_STATUS CSandBoxPlus::RenameBox(const QString& NewName)
 {
-	if (GetBool("IsShadow"))
+	if (GetBool("IsShadow")) {
+		CancelStartMenuScan(true);
 		return RenameSection(NewName);
+	}
 
 	BeginModifyingBox(); 
 
@@ -582,6 +536,7 @@ SB_STATUS CSandBoxPlus::RenameBox(const QString& NewName)
 
 SB_STATUS CSandBoxPlus::RemoveBox()
 {
+	CancelStartMenuScan(true);
 	if (GetBool("IsShadow"))
 		return RemoveSection();
 
@@ -599,6 +554,8 @@ void CSandBoxPlus::ConnectEndSlot(const SB_PROGRESS& Status)
 
 void CSandBoxPlus::BeginModifyingBox()
 {
+	++m_StartMenuModificationCount;
+	CancelStartMenuScan(true);
 	//
 	// before altering the box structure or deleting it
 	// we need to ensure that sandman will not hold any open handles on the files/folders inside
@@ -611,6 +568,7 @@ void CSandBoxPlus::BeginModifyingBox()
 
 void CSandBoxPlus::EndModifyingBox()
 {
+	if (m_StartMenuModificationCount) --m_StartMenuModificationCount;
 	UpdateSize();
 	if (theConf->GetBool("Options/ScanStartMenu", true))
 		ScanStartMenu();
@@ -641,7 +599,7 @@ bool CSandBoxPlus::CheckUnsecureConfig() const
 	if (GetBool("DisableFileFilter", false, true, true)) return true;
 	if (GetBool("DisableKeyFilter", false, true, true)) return true;
 	if (GetBool("DisableObjectFilter", false, true, true)) return true;
-	if (GetBool("StripSystemPrivileges", false, true, true)) return true;
+	if (!GetBool("StripSystemPrivileges", true, true, true)) return true;
 	return false;
 }
 
@@ -658,6 +616,14 @@ QString CSandBoxPlus::GetStatusStr() const
 
 		//if (m_IsEmpty)
 		//	Status.append(tr("Empty"));
+
+#ifdef PRODUCT_WINEBOXIE
+		// the setup steps of the box's templates
+		if (theAPI->IsSetupRunning(m_Name))
+			Status.append(tr("Setting up"));
+		else if (theAPI->IsSetupIncomplete(m_Name))
+			Status.append(tr("Setup incomplete"));
+#endif
 
 		if (m_bRootAccessOpen)
 			Status.append(tr("OPEN Root Access"));
@@ -704,6 +670,13 @@ QString CSandBoxPlus::GetStatusStr() const
 
 CSandBoxPlus::EBoxTypes CSandBoxPlus::GetTypeImpl() const
 {
+#ifdef PRODUCT_WINEBOXIE
+	// Wineboxie: a box is open - a Wine prefix and nothing more - unless it
+	// says Isolated=y. An isolated one is of one of Sandboxie's types, which
+	// here name the level of isolation bubblewrap gives it (see CWineAPI).
+	if (!GetBool("Isolated", false, true))
+		return eOpen;
+#endif
 	if (m_bRootAccessOpen)
 		return eOpen;
 
@@ -731,7 +704,7 @@ CSandBoxPlus::EBoxTypes CSandBoxPlus::GetTypeImpl() const
 void CSandBoxPlus::SetINetBlock(bool bEnable)
 {
 	if (bEnable) {
-		if(theGUI->IsWFPEnabled())
+		if(theHost->IsWFPEnabled())
 			AppendText("AllowNetworkAccess", "!<InternetAccess>,n");
 		else
 			AppendText("ClosedFilePath", "!<InternetAccess>,InternetAccessDevices");
@@ -963,7 +936,7 @@ next:
 		if (Status.IsError()) {
 			theAPI->m_JobCount -= m_JobQueue.count();
 			m_JobQueue.clear();
-			theGUI->CheckResults(QList<SB_STATUS>() << Status, theGUI);
+			theHost->CheckResults(QList<SB_STATUS>() << Status);
 			return;
 		}
 		if (!m_JobQueue.isEmpty())
@@ -991,7 +964,7 @@ void CSandBoxPlus::OnAsyncFinished()
 	if (Status.IsError()) {
 		theAPI->m_JobCount -= m_JobQueue.count();
 		m_JobQueue.clear();
-		theGUI->CheckResults(QList<SB_STATUS>() << Status, theGUI, true);
+		theHost->CheckResults(QList<SB_STATUS>() << Status, true);
 		return;
 	}
 	else
@@ -1062,161 +1035,4 @@ QString CSandBoxPlus::GetFullCommand(const QString& Command)
 	//else if(FullCmd.left(2) == "\"\\")
 	//	FullCmd.insert(1, m_FilePath);
 	return FullCmd.replace("%BoxRoot%", m_FilePath, Qt::CaseInsensitive);
-}
-
-///////////////////////////////////////////////////////////////////////////////
-// CSbieTemplatesEx
-//
-
-//#include <ntstatus.h>
-#define WIN32_NO_STATUS
-typedef long NTSTATUS;
-#include <Windows.h>
-//#include <Winternl.h>
-
-#include "..\..\Sandboxie\common\win32_ntddk.h"
-
-#define MAX_KEY_NAME 255
-#define MAX_VALUE_NAME 16383
-#define MAX_VALUE_DATA 1024000
-
-#include <comdef.h>
-#include <wuapi.h>
-
-void CSbieTemplatesEx::CollectUpdates()
-{
-	if (theConf->GetInt("Options/ScanWindowsUpdates", 1) == 0)
-		return;
-
-	theConf->SetValue("Options/ScanWindowsUpdates", 2);
-	theConf->Sync();
-
-	IUpdateSession* updateSession = NULL;
-	IUpdateSearcher* updateSearcher = NULL;
-	ISearchResult* searchResult = NULL;
-	IUpdateCollection* updates = NULL;
-	HRESULT res;
-
-	res = CoInitializeEx(NULL, 0);
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to initialize COM"));
-		goto cleanup;
-	}
-
-	res = CoCreateInstance(CLSID_UpdateSession, NULL, CLSCTX_INPROC_SERVER, IID_IUpdateSession, (LPVOID*)&updateSession);
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to create update session"));
-		goto cleanup;
-	}
-
-	res = updateSession->CreateUpdateSearcher(&updateSearcher);
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to create update searcher"));
-		goto cleanup;
-	}
-
-	res = updateSearcher->put_IncludePotentiallySupersededUpdates(VARIANT_TRUE);
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to set search options"));
-		goto cleanup;
-	}
-
-	{BSTR criteria = SysAllocString(L"IsInstalled=1"); // or IsHidden=1
-	res = updateSearcher->Search(criteria, &searchResult);
-	SysFreeString(criteria); }
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to enumerate installed Windows updates"));
-		goto cleanup;
-	}
-
-	res = searchResult->get_Updates(&updates);
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to retrieve update list from search result"));
-		goto cleanup;
-	}
-
-	LONG updateCount;
-	res = updates->get_Count(&updateCount);
-	if (FAILED(res)) {
-		theGUI->OnLogMessage(tr("Failed to get update count"));
-		goto cleanup;
-	}
-
-
-	for (LONG i = 0L; i < updateCount; ++i)
-	{
-		QVariantMap entry;
-
-		IUpdate* update = NULL;
-		res = updates->get_Item(i, &update);
-		if (!FAILED(res))
-		{
-			IStringCollection* updateKBIDs = NULL;
-			res = update->get_KBArticleIDs(&updateKBIDs);
-			if (SUCCEEDED(res)) {
-				LONG kbIDCount;
-				res = updateKBIDs->get_Count(&kbIDCount);
-				if (SUCCEEDED(res)) {
-					QVariantList kb;
-					for (LONG j = 0L; j < kbIDCount; ++j) {
-						BSTR kbID;
-						res = updateKBIDs->get_Item(j, &kbID);
-						if (FAILED(res))
-							continue;
-						kb.append("KB" + QString::fromWCharArray(kbID));
-						SysFreeString(kbID);
-					}
-					entry["kb"] = kb;
-				}
-				updateKBIDs->Release();
-			}
-
-			BSTR updateTitle;
-			res = update->get_Title(&updateTitle);
-			if (!FAILED(res)) {
-				entry["title"] = QString::fromWCharArray(updateTitle);
-				SysFreeString(updateTitle);
-			}
-
-			update->Release();
-		}
-		m_Updates.append(entry);
-	}
-
-cleanup:
-	if (updates != NULL) updates->Release();
-	if (searchResult != NULL) searchResult->Release();
-	if (updateSearcher != NULL) updateSearcher->Release();
-	if (updateSession != NULL) updateSession->Release();
-
-	CoUninitialize();
-
-	theConf->SetValue("Options/ScanWindowsUpdates", 1);
-	theConf->Sync();
-}
-
-void CSbieTemplatesEx::Reset()
-{
-	CSbieTemplates::Reset();
-	m_Updates.clear();
-}
-
-QList<QVariantMap> CSbieTemplatesEx::GetUpdates()
-{
-	if (m_Updates.isEmpty())
-		CollectUpdates();
-
-	return m_Updates;
-}
-
-bool CSbieTemplatesEx::CheckUpdates(const QString& value)
-{
-	if (m_Updates.isEmpty())
-		CollectUpdates();
-
-	auto I = std::find_if(m_Updates.begin(), m_Updates.end(), [value](const QVariantMap& cur)->bool {
-		return cur["kb"].toStringList().contains(value, Qt::CaseInsensitive);
-	});
-	bool bRet = (I != m_Updates.end());
-	return bRet;
 }

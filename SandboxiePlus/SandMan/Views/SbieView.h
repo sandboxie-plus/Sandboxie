@@ -1,9 +1,10 @@
 #pragma once
 
 #include "../../MiscHelpers/Common/PanelView.h"
-#include "../../MiscHelpers/Common/TreeviewEx.h"
+#include "../../MiscHelpers/Common/TreeViewEx.h"
 #include "../Models/SbieModel.h"
 #include <QFileIconProvider>
+#include <QElapsedTimer>
 
 class CMenuEx : public QMenu
 {
@@ -45,6 +46,8 @@ public:
 
 	virtual QTreeViewEx*		GetTree() { return m_pSbieTree; }
 	CSbieModel*					GetSbieModel() { return m_pSbieModel; }
+	bool						IsCurrentBoxOrGroup() const;
+	bool						IsRecentlyScrolled(quint64 now, int graceMs) const;
 	void						SetAutoExpand(bool bExpand, bool bLegacy);
 
 	virtual QList<CSandBoxPtr>	GetSelectedBoxes();
@@ -67,6 +70,7 @@ public:
 
 	virtual void				PopUpMenu(const QString& Name);
 	virtual QMenu*				GetMenu(const QString& Name);
+	bool						IsMenuForBox(const QString& Name) const;
 	virtual void				ShowOptions(const QString& Name);
 	virtual void				ShowOptions(const CSandBoxPtr& pBox);
 	virtual void				ShowBrowse(const CSandBoxPtr& pBox);
@@ -78,6 +82,7 @@ public:
 
 signals:
 	void						BoxSelected();
+	void						ProcessDblClicked(quint64 PID);
 
 public slots:
 	void						Clear();
@@ -117,16 +122,22 @@ private slots:
 	void						OnRemoveItem();
 
 protected:
+	bool						eventFilter(QObject* watched, QEvent* event) override;
 	virtual void				OnMenu(const QPoint& Point);
 	virtual QTreeView*			GetView() { return m_pSbieTree; }
 	virtual QAbstractItemModel* GetModel() { return m_pSortProxy; }
 
 	virtual void				UpdateStartMenu(CSandBoxPlus* pBoxEx);
 	virtual void				UpdateRunMenu(const CSandBoxPtr& pBox);
+	void						ResetStartMenuRefresh(const CSandBoxPtr& pBox);
+	void						InvalidateStartMenuRefresh();
+	void						RequestStartMenuRefresh();
+	void						FinishStartMenuRefresh(bool Success);
 
 	void						OnMoveTo(const QString& Group);
 
 	QMap<QString, QStringList>	m_Groups;
+	bool					m_ShadowsTidied = false;	// the saved order was looked through for shadows that are gone
 	QHash<QString, bool>		m_BoxExpandState;
 	QHash<QString, bool>		m_ProcessExpandState;
 	bool						m_HoldExpand;
@@ -191,6 +202,14 @@ private:
 	QAction*				m_pMenuRunAny;
 	QAction*				m_pMenuRunMenu;
 	QMenu*					m_pMenuRunStart;
+	QPointer<CSandBoxPlus>	m_StartMenuBox;
+	QPointer<QAction>		m_pStartMenuStatus;
+	QList<QMetaObject::Connection> m_StartMenuConnections;
+	quint64					m_StartMenuInvocation = 0;
+	quint64					m_StartMenuRefreshRequest = 0;
+	bool					m_StartMenuRefreshRequested = false;
+	QElapsedTimer				m_StartMenuRefreshTimer;
+	bool					m_StartMenuRunHovered = false;
 	QMap<QString, QMenu*>	m_MenuFolders;
 	QMap<QString, QMenu*>	m_RunFolders;
 	QAction*				m_pMenuRunBrowser;
@@ -199,6 +218,10 @@ private:
 	QAction*				m_pMenuRunExplorer;
 	QAction*				m_pMenuRunRegEdit;
 	QAction*				m_pMenuRunAppWiz;
+	QAction*				m_pMenuRunWineCfg = NULL;	// Wineboxie: Wine's own tools
+	QAction*				m_pMenuRunTaskMgr = NULL;
+	QAction*				m_pMenuRunControl = NULL;
+	QAction*				m_pMenuRunReboot = NULL;
 	QAction*				m_pMenuAutoRun;
 	QAction*				m_pMenuRunCmd;
 	QAction*				m_pMenuRunCmdAdmin;
@@ -216,8 +239,14 @@ private:
 	QAction*				m_pMenuOptions;
 	QAction*				m_pMenuSnapshots;
 	QAction*				m_pMenuEmptyBox;
+	QAction*				m_pMenuSwitchDesk;
+#ifdef SANDBOXIE_DESKTOP
+	QAction*				m_pMenuViewDesk;
+	QAction*				m_pMenuSeamlessDesk;
+#endif
 	QMenu*					m_pMenuContent;
 	QAction*				m_pMenuExplore;
+	QAction*				m_pMenuShowLog = NULL;	// Wineboxie: the box's log of starts, stops and Wine's messages
 	QAction*				m_pMenuBrowseNT;
 	QAction*				m_pMenuBrowse;
 	QAction*				m_pMenuRefresh;
@@ -258,6 +287,7 @@ private:
 	QMenu*					m_pCtxMenu;
 	QAction*				m_pCtxPinToRun;
 	QAction*				m_pCtxMkLink;
+	QAction*				m_pCtxDebug = NULL;	// Wineboxie: the program under Wine's debugger, for gdb
 
 	QMenu*					m_pCurMenu;
 
@@ -269,6 +299,7 @@ private:
 	bool					m_MoveBatchChanged;
 	QStringList				m_MoveBatchFocusBoxes;
 	QStringList				m_MoveBatchFocusNames;
+	quint64					m_LastScrollMs;
 
 	QList<CSandBoxPtr>		m_CurSandBoxes;
 	QList<CBoxedProcessPtr>	m_CurProcesses;

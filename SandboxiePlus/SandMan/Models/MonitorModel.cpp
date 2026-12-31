@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "MonitorModel.h"
 #include "../MiscHelpers/Common/Common.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 
 CMonitorModel::CMonitorModel(QObject* parent)
 	:CTreeItemModel(parent)

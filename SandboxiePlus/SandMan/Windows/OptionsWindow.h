@@ -115,8 +115,6 @@ private slots:
 	void OnShowStopTmpl()			{ LoadStopTmpl(true); }	
 	void OnStopChanged()			{ m_StopChanged = true;  OnOptChanged(); }
 	void OnAddLeader();
-	void OnDelLeader();
-	void OnShowLeaderTmpl()			{ LoadLeaderTmpl(true); }	
 
 	void OnRestrictStart();
 	void OnAddStartProg();
@@ -347,6 +345,7 @@ public:
 		eOpenCOM,
 		eClosedCOM,
 		eClosedCOM_RT,
+		eOpenCOM_RT,
 
 		eMaxAccessEntry
 	};
@@ -370,6 +369,7 @@ public:
 		eNoRename,
 		eClosed,
 		eClosedRT,
+		eOpenRT,
 		eReadOnly,
 		eBoxOnly,
 		eIgnoreUIPI,
@@ -406,6 +406,7 @@ protected:
 
 	QString GetActionFile();
 
+	static constexpr int CopyHelpActionRole = Qt::UserRole + 104;
 	QString GetCopyActionStr(ECopyAction Action);
 	void ParseAndAddCopyRule(const QString& Value, ECopyAction Action, bool disabled = false, const QString& Template = QString());
 	void CloseCopyEdit(bool bSave = true);
@@ -426,6 +427,34 @@ protected:
 
 	bool RunImBox(const QStringList& Arguments);
 
+	void ApplyPlatform(); // OptionsPlatform.cpp
+	// Wineboxie: what has no effect in an open box (it does not isolate) shown, but not to be changed;
+	// again whenever the box type changes. And a page or setting that cannot be had, with the reason.
+	void ApplyOpenBox();
+#ifdef PRODUCT_WINEBOXIE
+	void LoadWineMenus();
+	bool SaveWineMenus();
+#endif
+	void SaveProgramDefaults();	// the run menu's programs' "AppDefaults" as the box's per-program lines
+	void ApplyOpenBoxTemplates();
+	void SetPageUsable(QWidget* pPage, bool bUsable, const QString& Why);
+	void SetSettingUsable(QWidget* pWidget, bool bUsable, const QString& Why);
+	void ApplyPlatformColumns(); // again after the columns were put back as they were last time
+
+	// What a Wine box has and Sandboxie's window has no place for, each a tab made in
+	// OptionsPlatform.cpp: ports of this system passed on into the box (NetworkForwardPort=)
+	// and folders the box has as drives (BoxDrive=).
+	void CreateWineTabs();
+	void LoadWineLists();
+	void SaveWineLists();
+	void OnAddForward();
+	void OnAddDrive();
+	class QTreeWidget* m_pForwardTree = nullptr;
+	class QTreeWidget* m_pDriveTree = nullptr;
+	bool m_WineListsChanged = false;
+	// whether the box is one of Sandboxie's; other kinds have paths of this system and no rules by program
+	static bool IsSbieTarget();
+	class QCheckBox* m_pImageTrace = NULL;	// tracing of libraries loaded: only where the box's programs are Wine's
 	void LoadConfig();
 	void SaveConfig();
 	void UpdateCurrentTab();
@@ -455,12 +484,12 @@ protected:
 	bool CheckForcedItem(const QString& Value, int type);
 
 
+	void InitStop();
 	void LoadStop();
 	void LoadStopTmpl(bool bUpdate = false);
-	void LoadLeaderTmpl(bool bUpdate = false);
-	void AddStopEntry(const QString& Name, bool disabled = false, const QString& Template = QString());
-	void AddLeaderEntry(const QString& Name, bool disabled = false, const QString& Template = QString());
+	void AddStopEntry(const QString& Name, bool leader, bool disabled = false, const QString& Template = QString());
 	void SaveStop();
+	bool ConfirmStopConflicts(const QString& Section = QString(), bool FromIni = false);
 
 	void LoadStart();
 	//void LoadStartTmpl(bool bUpdate = false);
@@ -518,6 +547,9 @@ protected:
 	QString ExpandPath(EAccessType Type, const QString& Path);
 	void AddAccessEntry(EAccessType Type, EAccessMode Mode, QString Program, const QString& Path, bool disabled = false, const QString& Template = QString());
 	QString MakeAccessStr(EAccessType Type, EAccessMode Mode);
+	QString AccessHelpSetting(EAccessType type, int mode);
+	static QString CopyHelpSetting(int action);
+	QStringList InternetHelpTopics(int mode, bool exception) const;
 	void SaveAccessList();
 	QList<EAccessMode> GetAccessModes(EAccessType Type);
 	void DeleteAccessEntry(QTreeWidgetItem* pItem, int Column = 0);
@@ -591,6 +623,9 @@ protected:
 	bool m_SkipSaveOnToggle; // Skip saving to config when applying reset settings
 
 	bool m_ConfigDirty;
+	bool m_SettingsHelpPending = false;
+	bool m_IniHelpPending = false;
+	bool m_IniEditing = false;
 	bool m_StartRadioBaselineLoaded;
 	CPendingChanges m_PendingChanges{this, &m_HoldChange, PendingItemTemplateRole, false};
 	QColor m_BorderColor;
@@ -607,6 +642,9 @@ protected:
 	bool m_GroupsChanged;
 	bool m_ForcedChanged;
 	bool m_StopChanged;
+	int m_StopTypeWidth = 0;
+	bool m_StopColumnsPending = false;
+	bool m_StopColumnsSized = false;
 	bool m_StartChanged;
 	//bool m_RestrictionChanged;
 	bool m_INetBlockChanged;
@@ -656,6 +694,21 @@ protected:
 
 private:
 
+	QCheckBox* m_pPortableBox = NULL; // Wineboxie only
+	QCheckBox* m_pWineMenus = NULL; // Wineboxie only: Wine's own menu builder in this box (DllOverride=winemenubuilder.exe,builtin)
+	QCheckBox* m_pOpenLinks = NULL; // Wineboxie only: links of an isolated box go to this system's browser
+	QCheckBox* m_pAskMono = NULL; // Wineboxie only: Wine's questions about Mono and Gecko when the prefix is made
+	QComboBox* m_pWineWindows = NULL; // Wineboxie only: the box's Windows version (WindowsVersion= without a program)
+	class CWineDisplayPage* m_pWineDisplay = NULL; // Wineboxie only: the pages of the Wine page, written on Apply
+	class CWineGamingPage* m_pWineGaming = NULL;
+	class CWineEnvPage* m_pWineEnv = NULL;
+	class CWineDebugPage* m_pWineDebug = NULL;	// Advanced Options, Debug: the first page
+	class CWineDllPage* m_pWineDlls = NULL;
+	bool				AddWineProgram(const QString& Command, const QString& Name);
+	QComboBox* m_pWineRunner = NULL;
+	bool m_bWineIsolated = false; // Wineboxie: the box is of an isolated type, not an open box
+	QComboBox* m_pWineArch = NULL;
+
 	void ReadAdvancedCheck(const QString& Name, QCheckBox* pCheck, const QString& Value = "y");
 	void ReadGlobalCheck(QCheckBox* pCheck, const QString& Setting, bool bDefault);
 	void WriteGlobalCheck(QCheckBox* pCheck, const QString& Setting, bool bDefault);
@@ -666,6 +719,9 @@ private:
 	void WriteTextSafe(const QString& Name, const QString& Value);
 	QString ReadTextSafe(const QString& Name, const QString& Default);
 
+	void BindSettingHelp();
+	void BindRuleHelp();
+	class CControlHelp* m_pControlHelp = nullptr;
 	Ui::OptionsWindow ui;
 	QCheckBox* m_pUseIcon;
 	QToolButton* m_pPickIcon;

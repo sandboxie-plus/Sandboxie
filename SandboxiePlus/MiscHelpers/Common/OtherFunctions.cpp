@@ -111,14 +111,22 @@ bool CopyDir(const QString& srcDirPath, const QString& destDirPath, bool bMove)
 
 QStringList	ListDir(const QString& srcDirPath, const QStringList& NameFilter, bool bAndSubDirs)
 {
+	return ListDir(srcDirPath, NameFilter, bAndSubDirs, NULL);
+}
+
+QStringList	ListDir(const QString& srcDirPath, const QStringList& NameFilter, bool bAndSubDirs, const std::atomic_bool* pCancel)
+{
 	QStringList FileList;
+	if (pCancel && pCancel->load()) return FileList;
 	QDir srcDir(srcDirPath);
 	if (!srcDir.exists())
 		return FileList;
 
 	QStringList Files = !NameFilter.isEmpty() ? srcDir.entryList(NameFilter, QDir::Files | QDir::Hidden | QDir::System) : srcDir.entryList(QDir::Files | QDir::Hidden | QDir::System);
-	foreach (const QString& FileName, Files)
+	foreach (const QString& FileName, Files) {
+		if (pCancel && pCancel->load()) return FileList;
 		FileList.append(FileName);
+	}
 
 	if(!bAndSubDirs)
 		return FileList;
@@ -126,9 +134,10 @@ QStringList	ListDir(const QString& srcDirPath, const QStringList& NameFilter, bo
 	QStringList Dirs = srcDir.entryList(QDir::Dirs | QDir::Hidden | QDir::NoDotAndDotDot);
 	foreach (const QString& DirName, Dirs)
 	{
+		if (pCancel && pCancel->load()) return FileList;
 		//if (DirName.compare(".") == 0 || DirName.compare("..") == 0)
 		//	continue;
-		QStringList SubFiles = ListDir(srcDirPath + "/" + DirName, NameFilter);
+		QStringList SubFiles = ListDir(srcDirPath + "/" + DirName, NameFilter, true, pCancel);
 		foreach (const QString& FileName, SubFiles)
 			FileList.append(DirName + "/" + FileName);
 
@@ -196,17 +205,3 @@ QString NameOfFile(const QString& FileName)
 }
 
 
-
-QIcon IconAddOverlay(const QIcon& Icon, const QString& Name, int Size)
-{
-	QPixmap overlay = QPixmap(Name).scaled(Size, Size, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-
-	QPixmap base = Icon.pixmap(32, 32).scaled(32, 32, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-	QPixmap result(base.width(), base.height());
-	result.fill(Qt::transparent); // force alpha channel
-	QPainter painter(&result);
-	painter.drawPixmap(0, 0, base);
-
-	painter.drawPixmap(32 - Size, 32 - Size, overlay);
-	return QIcon(result);
-}

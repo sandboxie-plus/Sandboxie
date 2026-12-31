@@ -2584,7 +2584,7 @@ retry:
                 ULONG setLen = sizeof(TOKEN_SECURITY_ATTRIBUTES_AND_OPERATION_INFORMATION) + sizeof(TOKEN_SECURITY_ATTRIBUTE_OPERATION) * attrs->AttributeCount;
 
                 // Note: This may fail if attributes are already set or are read-only
-                ZwSetInformationToken(TokenHandle, TokenSecurityAttributes, opInfo, setLen);
+                ZwSetInformationToken(KernelTokenHandle, TokenSecurityAttributes, opInfo, setLen);
             }
         }
 

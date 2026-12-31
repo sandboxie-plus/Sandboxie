@@ -285,6 +285,7 @@ begin
     'english': Result := 'en';
     'chinesesimplified': Result := 'zh_CN';
     'chinesetraditional': Result := 'zh_TW';
+    'czech': Result := 'cs';
     'dutch': Result := 'nl';
     'french': Result := 'fr';
     'german': Result := 'de';

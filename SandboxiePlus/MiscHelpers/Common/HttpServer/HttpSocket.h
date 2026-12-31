@@ -1,12 +1,12 @@
 #pragma once
 class CHttpSocket;
-#include "../../mischelpers_global.h"
+#include "../../corehelpers_global.h"
 #include "../Common.h"      // GetTime
 #include "HttpHelper.h"
 #include "HttpTransport.h"
 #include "HttpServer.h"
 
-class MISCHELPERS_EXPORT CHttpSocket: public QIODevice
+class COREHELPERS_EXPORT CHttpSocket: public QIODevice
 {
 	 Q_OBJECT
 

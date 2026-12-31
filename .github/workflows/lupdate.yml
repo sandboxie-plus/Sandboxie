@@ -34,6 +34,7 @@ jobs:
           set -e
           /usr/lib/qt6/bin/lupdate SandMan.pri ../MiscHelpers/MiscHelpers.pri \
             -ts sandman_ar.ts \
+                sandman_cs.ts \
                 sandman_de.ts \
                 sandman_en.ts \
                 sandman_es.ts \

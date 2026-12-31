@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "collapsiblegroupbox.h"
+#include "CollapsibleGroupBox.h"
 #include <QApplication>
 #include <QGuiApplication>
 #include <QLayout>
@@ -173,4 +173,4 @@ void CCollapsibleGroupBox::resizeCollapseButton()
 void CCollapsibleGroupBox::resizeEvent(QResizeEvent *)
 {
   resizeCollapseButton();
-}
+}

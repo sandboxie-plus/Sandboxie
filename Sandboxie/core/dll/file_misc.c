@@ -449,6 +449,115 @@ _FX NTSTATUS File_CreateBoxedPath(const WCHAR *PathToCreate)
 
 
 //---------------------------------------------------------------------------
+// File_ResolveAfUnixPath
+//---------------------------------------------------------------------------
+
+
+_FX NTSTATUS File_ResolveAfUnixPath(const WCHAR *Path, BOOLEAN Bind, WCHAR **ResolvedPath)
+{
+    WCHAR full[MAX_PATH], *leaf;
+    DWORD len = GetFullPathNameW(Path, ARRAYSIZE(full), full, &leaf);
+    if (!len || len >= ARRAYSIZE(full))
+        return len ? STATUS_NAME_TOO_LONG : STATUS_OBJECT_NAME_INVALID;
+    if (!leaf || leaf == full || wcschr(leaf, L':'))
+        return STATUS_OBJECT_NAME_INVALID;
+
+    // Do not interpret Win32 device names as UNC shares.
+    if (_wcsnicmp(full, L"\\\\?\\", 4) == 0 || _wcsnicmp(full, L"\\\\.\\", 4) == 0)
+        return STATUS_OBJECT_NAME_INVALID;
+
+    THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+    if (!TlsData)
+        return STATUS_NO_MEMORY;
+
+    WCHAR *nt = File_TranslateDosToNtPath(full);
+    if (!nt)
+        return STATUS_OBJECT_PATH_INVALID;
+
+    NTSTATUS status;
+    WCHAR *path = NULL;
+    Dll_PushTlsNameBuffer(TlsData);
+
+    __try {
+        UNICODE_STRING name;
+        WCHAR *TruePath, *CopyPath;
+        ULONG flags;
+        RtlInitUnicodeString(&name, nt);
+        status = File_GetName(NULL, &name, &TruePath, &CopyPath, &flags);
+        if (!NT_SUCCESS(status))
+            __leave;
+
+        // Recheck the full rule: cached open flags also represent read-only paths.
+        ULONG match_flags = 0;
+        ULONG policy = File_MatchPath(TruePath, &match_flags);
+        if (PATH_IS_CLOSED(policy) || PATH_IS_READ(policy) ||
+                (Dll_HomeNtPathLen && wcslen(TruePath) >= Dll_HomeNtPathLen &&
+                 (TruePath[Dll_HomeNtPathLen] == L'\\' || !TruePath[Dll_HomeNtPathLen]) &&
+                 !Dll_NlsStrCmp(TruePath, Dll_HomeNtPath, Dll_HomeNtPathLen))) {
+            status = STATUS_ACCESS_DENIED;
+            __leave;
+        }
+
+        // A write-open can migrate the host socket as a regular file.
+        // Only materialize the parent directories. Winsock owns the leaf.
+        BOOLEAN boxed = !PATH_IS_OPEN(policy);
+        if (boxed && Bind) {
+            *leaf = L'\0';
+            DWORD attrs = GetFileAttributesW(full);
+            if (attrs == INVALID_FILE_ATTRIBUTES) {
+                status = GetLastError() == ERROR_ACCESS_DENIED ?
+                    STATUS_ACCESS_DENIED : STATUS_OBJECT_PATH_NOT_FOUND;
+                __leave;
+            }
+            if (!(attrs & FILE_ATTRIBUTE_DIRECTORY)) {
+                status = STATUS_NOT_A_DIRECTORY;
+                __leave;
+            }
+            // File_CreatePath requests DELETE, which an existing parent need not share.
+            OBJECT_ATTRIBUTES parent;
+            ULONG type;
+            WCHAR *sep = wcsrchr(CopyPath, L'\\');
+            if (!sep || sep == CopyPath) {
+                status = STATUS_OBJECT_PATH_INVALID;
+                __leave;
+            }
+            RtlInitUnicodeString(&name, CopyPath);
+            name.Length = (USHORT)((sep - CopyPath) * sizeof(WCHAR));
+            InitializeObjectAttributes(&parent, &name, OBJ_CASE_INSENSITIVE, NULL, NULL);
+            status = File_GetFileType(&parent, FALSE, &type, NULL);
+            if (status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND)
+                status = File_CreatePath(TruePath, CopyPath);
+            else if (NT_SUCCESS(status) && (!(type & TYPE_DIRECTORY) || (type & TYPE_DELETED)))
+                status = STATUS_OBJECT_PATH_NOT_FOUND;
+            if (!NT_SUCCESS(status))
+                __leave;
+        }
+
+        const WCHAR *selected = boxed ? CopyPath : TruePath;
+        SIZE_T count = wcslen(selected) + 1;
+        path = Dll_AllocTempEx((ULONG)((count + Dll_BoxFileDosPathLen) * sizeof(WCHAR)), TRUE);
+        if (!path) {
+            status = STATUS_NO_MEMORY;
+            __leave;
+        }
+        wmemcpy(path, selected, count);
+        if (!SbieDll_TranslateNtToDosPath(path))
+            status = STATUS_OBJECT_PATH_INVALID;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        status = GetExceptionCode();
+    }
+
+    Dll_PopTlsNameBuffer(TlsData);
+    Dll_Free(nt);
+    if (NT_SUCCESS(status))
+        *ResolvedPath = path;
+    else if (path)
+        Dll_Free(path);
+    return status;
+}
+
+
+//---------------------------------------------------------------------------
 // File_GetVolumeInformationW
 //---------------------------------------------------------------------------
 

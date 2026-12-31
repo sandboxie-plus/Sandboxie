@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../mischelpers_global.h"
+#include "../corehelpers_global.h"
 
 // *Note* no archiver specific includes here
 
@@ -23,7 +23,7 @@ struct SCompressParams
 	bool b7z = false;
 };
 
-class MISCHELPERS_EXPORT CArchive
+class COREHELPERS_EXPORT CArchive
 {
 public:
 	CArchive(const QString &ArchivePath, QIODevice* pDevice = NULL);
@@ -39,6 +39,8 @@ public:
 	int							Open();
 	bool						Extract(QString Path = "");
 	bool						Extract(QMap<int, QIODevice*> *FileList, bool bDelete = true);
+	// Extract one member from an open archive into a closed, caller-owned device.
+	bool						ExtractFile(int archiveIndex, QIODevice* output);
 	bool						Close();
 
 	bool						Update(QMap<int, QIODevice*> *FileList, bool bDelete = true, const SCompressParams* Params = NULL, QMap<int, quint32> *AttribList = NULL);
@@ -97,6 +99,13 @@ protected:
 	};
 	QVector<SFile>				m_Files;
 
+	// Path -> ArcIndex, so that adding many files does not take quadratic time;
+	// rebuilt on demand after a file was removed or renamed.
+	static QString				PathKey(QString Path);
+	void						IndexPaths();
+	QHash<QString, int>			m_PathIndex;
+	bool						m_PathIndexValid = true;
+
 	struct SProgress
 	{
 		SProgress(){
@@ -118,7 +127,7 @@ protected:
 
 #endif
 
-struct MISCHELPERS_EXPORT SArcInfo
+struct COREHELPERS_EXPORT SArcInfo
 {
 	SArcInfo() 
 	{
@@ -133,7 +142,7 @@ struct MISCHELPERS_EXPORT SArcInfo
 	bool		FixRar;
 };
 
-SArcInfo MISCHELPERS_EXPORT GetArcInfo(const QString &FileName);
+SArcInfo COREHELPERS_EXPORT GetArcInfo(const QString &FileName);
 
 class CArchiveInterface;
 extern CArchiveInterface theArc;

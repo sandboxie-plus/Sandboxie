@@ -39,7 +39,25 @@ inline UKeyData QtKeyToLinux(const UKeySequence &keySeq)
     } else if (data.key >= Qt::Key_Space && data.key <= Qt::Key_QuoteLeft) {
         // conversion is not necessary, if the value in the range Qt::Key_Space - Qt::Key_QuoteLeft
     } else {
-        throw UException("Invalid hotkey: key conversion is not defined");
+        // the keys that are no letters: Qt's names for them, and X11's
+        static const struct { int qt; int x11; } Special[] = {
+            { Qt::Key_Pause, XK_Pause }, { Qt::Key_ScrollLock, XK_Scroll_Lock }, { Qt::Key_Print, XK_Print }, { Qt::Key_SysReq, XK_Sys_Req },
+            { Qt::Key_Insert, XK_Insert }, { Qt::Key_Delete, XK_Delete }, { Qt::Key_Home, XK_Home }, { Qt::Key_End, XK_End },
+            { Qt::Key_PageUp, XK_Page_Up }, { Qt::Key_PageDown, XK_Page_Down },
+            { Qt::Key_Left, XK_Left }, { Qt::Key_Right, XK_Right }, { Qt::Key_Up, XK_Up }, { Qt::Key_Down, XK_Down },
+            { Qt::Key_Escape, XK_Escape }, { Qt::Key_Tab, XK_Tab }, { Qt::Key_Backspace, XK_BackSpace },
+            { Qt::Key_Return, XK_Return }, { Qt::Key_Enter, XK_KP_Enter }, { Qt::Key_Menu, XK_Menu },
+        };
+        bool known = false;
+        for (const auto& key : Special) {
+            if (data.key == key.qt) {
+                data.key = key.x11;
+                known = true;
+                break;
+            }
+        }
+        if (!known)
+            throw UException("Invalid hotkey: key conversion is not defined");
     }
 
     // Modifiers conversion

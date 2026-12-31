@@ -7,19 +7,23 @@
 #include "../MiscHelpers/Common/PanelView.h"
 #include "../MiscHelpers/Common/ProgressDialog.h"
 #include <QTranslator>
+#include <QUrl>
 
 #include "../version.h"
 
 
-//#include "../QSbieAPI/SbieAPI.h"
+//#include "BoxBackend.h"
 #include "SbiePlusAPI.h"
 
+class CStartupMessageBuffer;
 class CPopUpWindow;
 class CSbieView;
 class CFileView;
 class CBoxBorder;
 class CSbieTemplatesEx;
 class CMcpServer;
+class CDocumentation;
+class CDocumentationWindow;
 class CMcpSessionWindow;
 class CTraceView;
 class CLogAutoScroll;
@@ -43,8 +47,11 @@ class CSandMan : public QMainWindow
 	Q_OBJECT
 
 public:
-	CSandMan(QWidget *parent = Q_NULLPTR);
+	CSandMan(const QString& BoxDesktop, bool bAutoRun, CStartupMessageBuffer& StartupMessages, QWidget *parent = Q_NULLPTR);
 	virtual ~CSandMan();
+
+	static void			RequestQuit();
+	bool				IsQuitRequested() const;
 
 	CSbieTemplatesEx*	GetCompat() { return m_SbieTemplates; }
 
@@ -67,6 +74,11 @@ public:
 		QString ProcessName;
 		QString BoxName;
 		EKind Kind = eSbieMessage;
+
+		bool SameContext(const SSbieMsg& other) const {
+			return Kind == other.Kind && MsgCode == other.MsgCode && MsgData == other.MsgData
+				&& ProcessName == other.ProcessName && BoxName == other.BoxName;
+		}
 	};
 
 	// Bounded, because this takes diagnostic events and notices as well and a
@@ -77,6 +89,20 @@ public:
 	// Read-only, and deliberately not a copy: both the engine and the MCP
 	// server read this list in place.
 	const QVector<SSbieMsg>& GetMessageLog() const { return m_MessageLog; }
+
+	CDocumentation*		GetDocumentation(bool refresh = false);
+	static bool			DocumentationName(const QUrl& url, QString& name);
+	static QUrl			OnlineDocumentationUrl(const QString& path, const QString& fragment, const QString& setting = QString());
+	void				OpenOnlineDocumentation(const QString& path, const QString& fragment, const QString& setting = QString());
+	void				ShowDocumentationInfo(QWidget* pParent, bool bOfferOnline);
+	void				OpenSettingDocumentation(const QString& name, char context, bool activate = true);
+	enum DocumentationSource { CombinedSource, DocumentationOnly, MetadataOnly };
+	DocumentationSource GetDocumentationSource() const;
+	void				SetDocumentationSource(int source);
+	bool				LoadTranslation(QTranslator& translator, const QString& Lang, const QString& Module, QString* pLangDir = nullptr);
+	void				SetDocumentationLanguage(const QString& language, bool interfaceChanged = false);
+	void				ReloadDocumentation();
+	bool				IsFollowingDocumentation() const;
 
 	// NULL until armed. The endpoint is configured, the arming is deliberate.
 	CMcpServer*			GetMcpServer() { return m_pMcpServerImpl; }
@@ -107,6 +133,9 @@ public:
 
 	SB_PROGRESS			RecoverFiles(const QString& BoxName, const QList<QPair<QString, QString>>& FileList, QWidget* pParent, int Action = 0);
 	static QStringList	GetFileCheckers(const CSandBoxPtr& pBox);
+	// Boxes whose prefix Wine is still setting up (wineboot runs in them) are named and the
+	// user asked whether to end them all the same. True: go on. On Windows always true.
+	static bool			ConfirmEndDuringSetup(const QList<CSandBoxPtr>& Boxes, QWidget* pParent);
 	SB_PROGRESS			CheckFiles(const QString& BoxName, const QStringList& Files);
 
 	enum EDelMode {
@@ -133,6 +162,7 @@ public:
 	bool				KeepTerminated();
 	bool				IsAutoExpand() { return m_pAutoExpand && m_pAutoExpand->isChecked(); }
 	bool				ShowAllSessions() { return m_pShowAllSessions && m_pShowAllSessions->isChecked(); }
+	const QString&		GetBoxDesktop() const { return m_BoxDesktop; }
 	bool				IsSilentMode();
 	bool				IsDisableRecovery() {return IsSilentMode() || m_pDisableRecovery && m_pDisableRecovery->isChecked();}
 	bool				IsDisableMessages() {return IsSilentMode() || m_pDisableMessages && m_pDisableMessages->isChecked();}
@@ -141,12 +171,14 @@ public:
 
 	QString				FormatSbieMessage(quint32 MsgCode, const QStringList& MsgData, QString ProcessName, QString* pLink = NULL);
 	QString				MakeSbieMsgLink(quint32 MsgCode, const QStringList& MsgData, QString ProcessName);
+	void				OpenMessageDocumentation(const SSbieMsg& msg);
+	void				OpenWizardMessageDocumentation(quint32 code, QString link);
 
 	static void			SafeShow(QWidget* pWidget);
 	int					SafeExec(QDialog* pDialog);
 
 	bool				RunSandboxed(const QStringList& Commands, QString BoxName = QString(), const QString& WrkDir = QString(), bool bShowFCP = false);
-	SB_RESULT(quint32)	RunStart(const QString& BoxName, const QString& Command, CSbieAPI::EStartFlags Flags = CSbieAPI::eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL);
+	SB_RESULT(quint32)	RunStart(const QString& BoxName, const QString& Command, CBoxAPI::EStartFlags Flags = CBoxAPI::eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL);
 	SB_STATUS			ImBoxMount(const CSandBoxPtr& pBox, bool bAutoUnmount = false);
 
 	void				OpenSettings(const QString& Tab = QString());
@@ -155,6 +187,12 @@ public:
 
 	void				UpdateDrives();
 	void				UpdateForceUSB();
+	// The box the GUI takes when none is named (Global Settings > Default Box). In
+	// Wineboxie that box, if it is there, else "Default" (Wine's own ~/.wine).
+	static QString		GetDefaultBox();
+#ifdef PRODUCT_WINEBOXIE
+	void				EnsureDefaultPrefixBox();
+#endif
 
 	QIcon				GetBoxIcon(int boxType, bool inUse = false);
 	QRgb				GetBoxColor(int boxType) { return m_BoxColors[boxType]; }
@@ -163,19 +201,31 @@ public:
 	QIcon				IconAddOverlay(const QIcon& Icon, const QString& Name, int Size = 24);
 	QString				GetBoxDescription(int boxType);
 	
-	bool				SetCertificate(const QByteArray& Certificate);
-	bool				CheckCertificate(QWidget* pWidget, int iType = 0);
+	static QString		MkGoUrl(const QString& Target);
+
 
 	bool				IsAlwaysOnTop() const;
 
 	void				UpdateTheme();
+#ifdef _WIN32
 	void				UpdateTitleTheme(const HWND& hwnd);
+#endif
 
-	SB_STATUS			ReloadCert(QWidget* pWidget = NULL);
+	quint32				ReloadCert(QWidget* pWidget = NULL);	// 0 if valid (CSupportCert::ReloadCert)
 
 	void				SaveMessageLog(QIODevice* pFile);
 
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void				ShowDiagReport(const CSandBoxPtr& pBox);
+	void				SubmitDiagReport(const CSandBoxPtr& pBox);
+#endif
+
+	static void			Restart(bool AsAdmin = false);
+
 signals:
+	void				DocumentationSourceChanged(int source);
+	void				DocumentationChanged(bool reloaded);
+	void				DocumentationIndexChanged();
 	void				CompatCheckChanged();
 
 	void				DrivesChanged();
@@ -185,7 +235,7 @@ signals:
 	void				Closed();
 
 protected:
-	friend class COnlineUpdater;
+	friend class CSbieUpdater;
 	SB_RESULT(void*)	ConnectSbie();
 	SB_STATUS			ConnectSbieImpl();
 	SB_STATUS			DisconnectSbie();
@@ -194,9 +244,25 @@ protected:
 	static void			RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam, const QString& BoxName, const QList<QPair<QString, QString>>& FileList, const QStringList& Checkers, int Action = 0);
 	static void			CheckFilesAsync(const CSbieProgressPtr& pProgress, const QString& BoxName, const QStringList &Files, const QStringList& Checkers);
 
-	void				AddLogMessage(const QDateTime& TimeStamp, const QString& Message, const QString& Link = QString());
-	void				AddLogMessageNow(const QDateTime& TimeStamp, const QString& Message, const QString& Link, int Count);
+	void				QueueMessage(const SSbieMsg& msg);
+	void				AddLogMessageNow(const SSbieMsg& msg, const QString& Message, const QString& Link, int Count);
+	void				SetupMessageActions();
+	void				ShowMessageDetails(QTreeWidgetItem* item);
+	void				OpenMessageLink(QString link, SSbieMsg msg);
+	bool				HandleMessageDocumentation(quint32 code);
+	void				OpenBrowser(QUrl url, const SSbieMsg* msg);
+	bool				RouteDocumentation(const QUrl& url);
+	enum class DocumentationTarget { Online, Offline, Cancel };
+	DocumentationTarget ChooseDocumentationTarget();
+	CDocumentationWindow* GetDocumentationWindow();
+	void				TroubleshootMessage(const SSbieMsg& msg);
+	void				ShowMessageAssistant(quint32 code, const QStringList& data, const QString& process, const QString& box);
 	void				ScheduleMessageLogFlush();
+	
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void				EvalDiagEvents(const CSandBoxPtr& pBox);
+	void				NotifyDiagEvents(const CSandBoxPtr& pBox);
+#endif
 
 	QIcon				GetTrayIcon(bool isConnected = true, bool bSun = false);
 	QString				GetTrayText(bool isConnected = true);
@@ -214,8 +280,12 @@ protected:
 	bool				m_bConnectPending;
 	bool				m_bStopPending;
 	CBoxBorder*			m_pBoxBorder;
+	QString				m_BoxDesktop;
 	CSbieTemplatesEx*	m_SbieTemplates;
 	int					m_CompatChecks = 0;
+	QScopedPointer<CDocumentation> m_Documentation;
+	QPointer<CDocumentationWindow> m_pDocumentationWindow;
+	QUrl				m_OnlineDocumentationTarget;
 	CMcpServer*         m_pMcpServerImpl;
 	// Rate limiting for the doorbell: a client that retries in a loop must not
 	// be able to put a prompt on screen repeatedly, and a declined prompt is a
@@ -245,7 +315,7 @@ protected:
 	QVector<SSbieMsg>	m_MessageLog;
 
 	struct SPendingMessageLogEntry {
-		QDateTime TimeStamp;
+		SSbieMsg Context;
 		QString Message;
 		QString Link;
 		int Count;
@@ -327,6 +397,9 @@ public slots:
 	void				OnBoxDblClick(QTreeWidgetItem*);
 
 	void				SyncStartMenu();
+#ifdef PRODUCT_WINEBOXIE
+	void				SyncWineMenuBuilder();
+#endif
 	void				ClearStartMenu();
 
 	void				UpdateLabel();
@@ -342,11 +415,16 @@ private slots:
 	void				OnEmptyAll();
 	void				OnLockAll();
 	void				OnWndFinder();
+#ifdef PRODUCT_WINEBOXIE
+	void				OnImportPrefixes();
+	void				OnInstallProgram();
+#endif
 	void				OnBoxAssistant();
 	void				OnDisableForce();
 	void				OnDisableForce2();
 	void				OnDisablePopUp();
 	void				OnMaintenance();
+	void				OnDefaultDesktop();
 
 	void				OnViewMode(QAction* action);
 	void				OnAlwaysTop();
@@ -379,7 +457,9 @@ private slots:
 	void				OnSysTray(QSystemTrayIcon::ActivationReason Reason);
 
 	void				SetUITheme();
+#ifdef _WIN32
 	void				SetTitleTheme(const HWND& hwnd);
+#endif
 
     void				OnCertData(const QByteArray& Certificate, const QVariantMap& Params);
 
@@ -402,11 +482,11 @@ private:
 	void				CreateToolBar(bool bRebuild);
 	void				CreateLabel();
 	void				CreateView(int iViewMode);
-	void				CreateTrayIcon();
+	void				CreateTrayIcon(bool bAutoRun);
 	void				CreateTrayMenu();
 	void				CreateBoxMenu(QMenu* pMenu, int iOffset = 0, int iSysTrayFilter = 0);
 
-	void				HandleMaintenance(SB_RESULT(void*) Status);
+	void				HandleMaintenance(SB_RESULT(void*) Status, CStartupMessageBuffer* pStartup = NULL);
 
 	void				LoadState(bool bFull = true);
 	void				StoreState();
@@ -475,6 +555,10 @@ private:
 	QAction*			m_pNewBox;
 	QAction*			m_pNewGroup;
 	QAction*			m_pImportBoxes;
+#ifdef PRODUCT_WINEBOXIE
+	QAction*			m_pImportPrefixes;
+	QAction*			m_pInstallProgram = NULL;
+#endif
 	QAction*			m_pExportBoxes;
 	QAction*			m_pPauseAll;
 	QAction*			m_pEmptyAll;
@@ -501,6 +585,8 @@ private:
 	QAction*			m_pImDiskCpl;
 	QAction*			m_pUninstallAll;
 	QAction*			m_pSetupWizard;
+	QAction*			m_pDefaultDesktop;
+	//QAction*			m_pUpdateCore;
 	QAction*			m_pExit;
 
 	QMenu*				m_pMenuView;
@@ -581,6 +667,7 @@ private:
 	bool				m_bOnTop;
 
 	bool				m_bExit;
+	bool				m_bQuitRequested = false;
 
 	CProgressDialog*	m_pProgressDialog;
 	bool				m_pProgressModal;
@@ -589,6 +676,15 @@ private:
 	bool				m_StartMenuUpdatePending;
 	quint64				m_LastCheckInternetMs;
 	bool				m_bHasInternet;
+
+	quint64				m_LastReloadBoxesMs;
+	quint64				m_LastUpdateProcessesMs;
+	quint64				m_LastImBoxQueryMs;
+	quint64				m_LastForceProcessDisabledMs;
+	quint64				m_LastMonitoringStatusMs;
+	quint64				m_LastImageMountRefreshMs;
+	bool				m_bForceProcessDisabledCached;
+	bool				m_bMonitoringCached;
 public:
 	QMap<QString, QPair<QString, QIcon>> m_TrayIconCache; // boxName -> (configKey, icon)
 	bool				m_ThemeUpdatePending;
@@ -601,7 +697,7 @@ public:
 	void				LoadLanguage(const QString& Lang, const QString& Module, int Index);
 	QTranslator			m_Translator[2];
 
-	class COnlineUpdater*m_pUpdater;
+	class CSbieUpdater*	m_pUpdater;
 
 	QString				m_Language;
 	quint32				m_LanguageId;
@@ -629,6 +725,25 @@ protected:
 
 	CPanelWidgetEx* m_pRecoveryLog;
 	CLogAutoScroll* m_pAutoScroll;
+};
+
+class CStartupMessageBuffer : public QObject
+{
+	Q_OBJECT
+
+public:
+	explicit CStartupMessageBuffer(QObject* parent = Q_NULLPTR) : QObject(parent) {}
+	void Attach(CSandMan* pWnd);
+	void Finish(bool bConnected);
+
+public slots:
+	void OnMessage(const QString& Message);
+
+private:
+	void Replay();
+	CSandMan* m_pWnd = NULL;
+	QStringList m_Messages;
+	enum { ePending, eReady, eFailed } m_State = ePending;
 };
 
 #include <QStyledItemDelegate>

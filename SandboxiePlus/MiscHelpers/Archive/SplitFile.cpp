@@ -183,4 +183,4 @@ qint64 CSplitFile::writeData(const char *data, qint64 len)
 			m_Index++;
 	}
 	return written;
-}
+}

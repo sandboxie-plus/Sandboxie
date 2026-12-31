@@ -1,7 +1,6 @@
 #pragma once
 
-#include "../QSbieAPI/SbieStatus.h"
-#include "../QSbieAPI/SbieAPI.h"
+#include "BoxBackend.h"
 
 class CSandBoxPlus;
 

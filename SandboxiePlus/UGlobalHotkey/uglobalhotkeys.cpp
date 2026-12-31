@@ -14,12 +14,21 @@ UGlobalHotkeys::UGlobalHotkeys(QWidget *parent)
     : QWidget(parent)
 {
     #if defined(Q_OS_LINUX)
-    qApp->installNativeEventFilter(this);
-    QWindow wndw;
-    void* v = qApp->platformNativeInterface()->nativeResourceForWindow("connection", &wndw);
-    X11Connection = (xcb_connection_t*)v;
-    X11Wid = xcb_setup_roots_iterator(xcb_get_setup(X11Connection)).data->root;
-    X11KeySymbs = xcb_key_symbols_alloc(X11Connection);
+    // Only in an X11 session: under Wayland there is no X11 connection of ours and no way for
+    // a program to take a key - nothing is registered there, and nothing is looked at.
+    X11Connection = nullptr;
+    X11Wid = 0;
+    X11KeySymbs = nullptr;
+    if (QGuiApplication::platformName().compare("xcb", Qt::CaseInsensitive) == 0) {
+        QWindow wndw;
+        void* v = qApp->platformNativeInterface()->nativeResourceForWindow("connection", &wndw);
+        X11Connection = (xcb_connection_t*)v;
+    }
+    if (X11Connection) {
+        qApp->installNativeEventFilter(this);
+        X11Wid = xcb_setup_roots_iterator(xcb_get_setup(X11Connection)).data->root;
+        X11KeySymbs = xcb_key_symbols_alloc(X11Connection);
+    }
     #endif
     setVisible(false);
 }
@@ -143,7 +152,8 @@ UGlobalHotkeys::~UGlobalHotkeys() {
         UnregisterHotKey((HWND)winId(), *i);
     }
     #elif defined(Q_OS_LINUX)
-    xcb_key_symbols_free(X11KeySymbs);
+    if (X11KeySymbs)
+        xcb_key_symbols_free(X11KeySymbs);
     #endif
 }
 
@@ -178,9 +188,14 @@ bool UGlobalHotkeys::nativeEvent(const QByteArray &eventType,
 
 #elif defined(Q_OS_LINUX)
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+bool UGlobalHotkeys::nativeEventFilter(const QByteArray &eventType, void *message, qintptr *result) {
+#else
 bool UGlobalHotkeys::nativeEventFilter(const QByteArray &eventType, void *message, long *result) {
-    Q_UNUSED(eventType);
+#endif
     Q_UNUSED(result);
+    if (!X11Connection || eventType != "xcb_generic_event_t")
+        return false;
     return linuxEvent(static_cast<xcb_generic_event_t*>(message));
 }
 
@@ -188,7 +203,8 @@ bool UGlobalHotkeys::linuxEvent(xcb_generic_event_t *message)
 {
     if ( (message->response_type & ~0x80) == XCB_KEY_PRESS ) {
         xcb_key_press_event_t *ev = (xcb_key_press_event_t*)message;
-        auto ind = Registered.key( {ev->detail, (ev->state & ~XCB_MOD_MASK_2)} );
+        // (what Num Lock and Caps Lock add to the state is no part of a hotkey; the buttons of the pointer neither)
+        auto ind = Registered.key( {ev->detail, (ev->state & (XCB_MOD_MASK_SHIFT | XCB_MOD_MASK_CONTROL | XCB_MOD_MASK_1 | XCB_MOD_MASK_4))} );
 
         if (ind == 0) // this is not hotkeys
             return false;
@@ -201,25 +217,37 @@ bool UGlobalHotkeys::linuxEvent(xcb_generic_event_t *message)
 
 void UGlobalHotkeys::regLinuxHotkey(const UKeySequence &keySeq, size_t id)
 {
+    if (!X11Connection)
+        return; // no X11 session: see the constructor
     UHotkeyData data;
     UKeyData keyData = QtKeyToLinux(keySeq);
 
     xcb_keycode_t *keyC = xcb_key_symbols_get_keycode(X11KeySymbs, keyData.key);
+    // a key this keyboard does not have
+    if (!keyC || *keyC == XCB_NO_SYMBOL) {
+        free(keyC);
+        throw UException("Invalid hotkey: this keyboard has no such key");
+    }
 
     data.keyCode = *keyC;
     data.mods = keyData.mods;
+    free(keyC);
 
-    xcb_grab_key(X11Connection, 1, X11Wid, data.mods, data.keyCode, XCB_GRAB_MODE_ASYNC, XCB_GRAB_MODE_ASYNC);
-    // NumLk
-    xcb_grab_key(X11Connection, 1, X11Wid, data.mods | XCB_MOD_MASK_2, data.keyCode,XCB_GRAB_MODE_ASYNC, XCB_GRAB_MODE_ASYNC);
+    // with and without Num Lock and Caps Lock: to X11 each is a key of its own
+    for (uint16_t locks : { 0, (int)XCB_MOD_MASK_2, (int)XCB_MOD_MASK_LOCK, (int)(XCB_MOD_MASK_2 | XCB_MOD_MASK_LOCK) })
+        xcb_grab_key(X11Connection, 1, X11Wid, data.mods | locks, data.keyCode, XCB_GRAB_MODE_ASYNC, XCB_GRAB_MODE_ASYNC);
 
     Registered.insert(id, data);
 }
 
 void UGlobalHotkeys::unregLinuxHotkey(size_t id)
 {
+    if (!X11Connection) {
+        Registered.remove(id);
+        return;
+    }
     UHotkeyData data = Registered.take(id);
-    xcb_ungrab_key(X11Connection, data.keyCode, X11Wid, data.mods);
-    xcb_ungrab_key(X11Connection, data.keyCode, X11Wid, data.mods | XCB_MOD_MASK_2);
+    for (uint16_t locks : { 0, (int)XCB_MOD_MASK_2, (int)XCB_MOD_MASK_LOCK, (int)(XCB_MOD_MASK_2 | XCB_MOD_MASK_LOCK) })
+        xcb_ungrab_key(X11Connection, data.keyCode, X11Wid, data.mods | locks);
 }
 #endif

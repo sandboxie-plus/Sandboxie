@@ -5,7 +5,6 @@
 #include "../../MiscHelpers/Common/HttpServer/HttpServer.h"
 
 class CMcpHttpServer;
-class CMcpDocs;
 class CMcpSession;
 class CMcpSessionManager;
 class CMcpStream;
@@ -33,7 +32,7 @@ public:
 	CMcpServer(QObject* parent = NULL);
 	~CMcpServer();
 
-	// Endpoint is a pipe name ("SbieMcp") or an address:port. Returns false and
+	// Endpoint is a pipe name ("SbieMcp", on Linux the name of the bridge) or an address:port. Returns false and
 	// logs if it could not listen.
 	bool			Start(const QString& Endpoint);
 	void			Stop();
@@ -115,10 +114,6 @@ private:
 
 	CMcpHttpServer*	m_pHttp;
 
-	// Mounted once per armed session rather than per call: opening a 7z and
-	// parsing a 160 KB index on every lookup would be absurd, and the pack does
-	// not change underneath a running session.
-	CMcpDocs*		m_pDocs;
 	class CMcpKnowledge* m_pKnowledge;
 	CMcpSessionManager*	m_pSessions;
 	CMcpAudit*		m_pAudit;

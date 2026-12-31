@@ -319,20 +319,25 @@ _FX void Scm_SetupMsiWaiter()
     }
 
     //
-    // end the service as soon as the in-use flag is gone
+    // end the service as soon as the in-use flag is gone, once at least
+    // one MSI client has been observed
     //
 
-    while (1) {
+    BOOLEAN ever_in_use = FALSE;
+
+    while (! Scm_Stopped) {
 
         HANDLE hEvent = OpenEvent(
             EVENT_MODIFY_STATE, FALSE, _MsiServerInUseEventName);
 
-        if (!hEvent) {
+        if (hEvent) {
+            ever_in_use = TRUE;
+            CloseHandle(hEvent);
+        } else if (ever_in_use) {
             ExitProcess(0);
             break;
         }
 
-        CloseHandle(hEvent);
         Sleep(2000);
     }
 }

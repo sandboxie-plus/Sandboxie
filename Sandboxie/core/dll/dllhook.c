@@ -119,6 +119,22 @@ _FX void SbieDll_HookInit()
 
 
 //---------------------------------------------------------------------------
+// Dll_FreeUnusedHooks
+//---------------------------------------------------------------------------
+
+
+_FX BOOLEAN Dll_FreeUnusedHooks(void)
+{
+    // Exported hooks can own live trampolines even without ordinal initialization.
+    if (List_Head(&Dll_ModuleHooks))
+        return FALSE;
+
+    DeleteCriticalSection(&Dll_ModuleHooks_CritSec);
+    return TRUE;
+}
+
+
+//---------------------------------------------------------------------------
 // SbieDll_GetModuleHookAndLock
 //---------------------------------------------------------------------------
 

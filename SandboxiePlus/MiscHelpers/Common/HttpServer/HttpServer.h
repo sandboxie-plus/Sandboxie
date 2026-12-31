@@ -1,5 +1,5 @@
 #pragma once
-#include "../../mischelpers_global.h"
+#include "../../corehelpers_global.h"
 #include <QHostAddress>
 #include <QTcpServer>
 #include <QLocalServer>
@@ -9,7 +9,7 @@ class CHttpHandler;
 #include "HttpHelper.h"
 #include "HttpTransport.h"
 
-class MISCHELPERS_EXPORT CHttpHandler
+class COREHELPERS_EXPORT CHttpHandler
 {
 protected:
 	friend class CHttpServer;
@@ -20,7 +20,7 @@ protected:
 };
 
 
-class MISCHELPERS_EXPORT CHttpServer: public QObject
+class COREHELPERS_EXPORT CHttpServer: public QObject
 {
 	Q_OBJECT
 

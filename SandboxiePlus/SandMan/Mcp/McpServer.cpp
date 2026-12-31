@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "McpServer.h"
 #include "McpTools.h"
-#include "McpDocs.h"
+#include "../Helpers/Documentation.h"
 #include "McpKnowledge.h"
 #include "McpSession.h"
 #include "McpStream.h"
@@ -12,7 +12,7 @@
 #include "McpSessionWindow.h"
 #include <QTimer>
 #include "../SandMan.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../../MiscHelpers/Common/HttpServer/HttpSocket.h"
 #include <QJsonDocument>
 #include <QJsonArray>
@@ -68,7 +68,6 @@ CMcpServer::CMcpServer(QObject* parent)
  : QObject(parent)
 {
 	m_pHttp = NULL;
-	m_pDocs = NULL;
 	m_pKnowledge = NULL;
 	m_pSessions = new CMcpSessionManager(this);
 	m_pAudit = new CMcpAudit();
@@ -157,15 +156,13 @@ bool CMcpServer::Start(const QString& Endpoint)
 
 	// The documentation is the one capability that works with Sandboxie stopped,
 	// so it is mounted regardless of driver state.
-	if (!m_pDocs) {
-		m_pDocs = new CMcpDocs();
-		if (m_pDocs->Open())
-			Log(CHttpServer::eLogDebug, tr("documentation pack mounted: %1 pages from %2")
-				.arg(m_pDocs->GetPageCount()).arg(m_pDocs->GetPackPath()));
-		else
-			Log(CHttpServer::eLogWarning, tr("no documentation pack found - docs lookups will be unavailable"));
-	}
-	McpTools::SetDocs(m_pDocs);
+	CDocumentation* pDocs = theGUI->GetDocumentation(true);
+	if (pDocs->IsOpen())
+		Log(CHttpServer::eLogDebug, tr("documentation pack mounted: %1 pages from %2")
+			.arg(pDocs->GetPageCount()).arg(pDocs->GetPackPath()));
+	else
+		Log(CHttpServer::eLogWarning, tr("no documentation pack found - docs lookups will be unavailable"));
+	McpTools::SetDocs(pDocs);
 
 	// The knowledge base rides along with the pack, and like the pack it does
 	// not need the driver: knowing what a problem usually is does not require
@@ -174,7 +171,7 @@ bool CMcpServer::Start(const QString& Endpoint)
 	// of the loose directory.
 	if (!m_pKnowledge)
 		m_pKnowledge = new CMcpKnowledge();
-	m_pKnowledge->Load(m_pDocs);
+	m_pKnowledge->Load(pDocs);
 	McpTools::SetKnowledge(m_pKnowledge);
 	if (m_pKnowledge->GetCount())
 		Log(CHttpServer::eLogDebug, tr("knowledge base: %1 entries from %2")
@@ -226,10 +223,6 @@ void CMcpServer::Stop()
 	McpTools::SetDocs(NULL);
 	McpOperate::SetConsent(NULL);
 	McpReport::SetConsent(NULL);
-	if (m_pDocs) {
-		delete m_pDocs;
-		m_pDocs = NULL;
-	}
 	if (m_pHttp) {
 		m_pHttp->deleteLater();
 		m_pHttp = NULL;
@@ -273,13 +266,31 @@ bool CMcpServer::CheckPeer(CHttpSocket* pRequest, QString* pReason)
 		return false;
 	}
 
+#ifndef _WIN32
+	// Here a box is not something the kernel can be asked about. A program of
+	// Wine in a box is known by the list of the boxes' processes (below); any
+	// other program in an isolated box is told by where it lives: not in the
+	// file system this program is in. One whose place cannot be read - it
+	// ended, or it is not ours to look at - is refused as well.
+	const QString OurSpace = QFile::symLinkTarget("/proc/self/ns/mnt");
+	const QString PeerSpace = QFile::symLinkTarget(QString("/proc/%1/ns/mnt").arg(Pid));
+	if (OurSpace.isEmpty() || PeerSpace.isEmpty()) {
+		*pReason = tr("box membership of process %1 could not be established").arg(Pid);
+		return false;
+	}
+	if (QFileInfo(OurSpace).fileName() != QFileInfo(PeerSpace).fileName()) {
+		*pReason = tr("process %1 runs isolated from this system, as the programs of a box do").arg(Pid);
+		return false;
+	}
+#endif
+
 	QString BoxName;
 	switch (theAPI->QueryProcessBox(Pid, &BoxName))
 	{
-		case CSbieAPI::eNotBoxed:
+		case CBoxAPI::eNotBoxed:
 			return true;
 
-		case CSbieAPI::eBoxed:
+		case CBoxAPI::eBoxed:
 			*pReason = tr("process %1 is sandboxed, in box '%2'").arg(Pid).arg(BoxName);
 			return false;
 
@@ -526,6 +537,24 @@ QJsonObject CMcpServer::Capabilities() const
 
 QString CMcpServer::Instructions() const
 {
+#ifdef SBIE_HAS_DIAG_EVENTS
+	const QString DiagnosticOrder = tr(
+		"When something does not work in a sandbox, the order that pays off is: "
+		"box_processes to see whether it is even running, box_diagnostics for what "
+		"Sandboxie itself objected to, then trace_query filtered to that box for the "
+		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
+		"to enable it and reproduce the problem rather than reasoning from an empty "
+		"trace.");
+#else
+	const QString DiagnosticOrder = tr(
+		"When something does not work in a sandbox, the order that pays off is: "
+		"box_processes to see whether it is even running, then log_query for what "
+		"Sandboxie itself reported, then trace_query filtered to that box for the "
+		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
+		"to enable it and reproduce the problem rather than reasoning from an empty "
+		"trace.");
+#endif
+
 	return tr(
 		"This server exposes the local Sandboxie-Plus installation on this machine.\n"
 		"\n"
@@ -577,18 +606,7 @@ QString CMcpServer::Instructions() const
 		"name silently instead of reporting an error, so a typo looks exactly like a setting "
 		"that had no effect.\n"
 		"\n"
-		"When something does not work in a sandbox, the order that pays off is: "
-#ifdef SBIE_HAS_DIAG_EVENTS
-		"box_processes to see whether it is even running, box_diagnostics for what "
-		"Sandboxie itself objected to, then trace_query filtered to that box for the "
-		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
-#else
-		"box_processes to see whether it is even running, then log_query for what "
-		"Sandboxie itself reported, then trace_query filtered to that box for the "
-		"accesses that were denied. If tracing is off, trace_query says so - ask the user "
-#endif
-		"to enable it and reproduce the problem rather than reasoning from an empty "
-		"trace.\n"
+		"%1\n"
 		"\n"
 		"Boxes usually have an alias, and that is what the user calls them. Refer to a box "
 		"the way box_list shows in displayName; either the name or the alias is accepted "
@@ -653,7 +671,7 @@ QString CMcpServer::Instructions() const
 		"\n"
 		"Fill in what you ruled out, not only what you concluded. A cause is made "
 		"identifiable by what it is not, and that is the field that turns one report "
-		"into something that recognises the same fault on somebody else's machine.");
+		"into something that recognises the same fault on somebody else's machine.").arg(DiagnosticOrder);
 }
 
 QJsonObject CMcpServer::OnDiscover(const McpProtocol::SRequest& Request)

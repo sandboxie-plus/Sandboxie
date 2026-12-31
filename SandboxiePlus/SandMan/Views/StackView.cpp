@@ -1,7 +1,7 @@
 #include "stdafx.h"
-#include "..\SandMan.h"
+#include "../SandMan.h"
 #include "StackView.h"
-#include "..\..\MiscHelpers\Common\Common.h"
+#include "../../MiscHelpers/Common/Common.h"
 
 CStackView::CStackView(QWidget *parent)
 	: CPanelView(parent)

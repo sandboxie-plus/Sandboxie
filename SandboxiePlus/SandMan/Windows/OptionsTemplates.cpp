@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include <QFileDialog>
 #include "OptionsWindow.h"
 #include "SandMan.h"
 #include "SettingsWindow.h"
@@ -93,6 +94,10 @@ void COptionsWindow::OnScreenReaders()
 QString COptionsWindow::GetCategoryName(const QString& Category)
 {
 	if (Category.compare("Local", Qt::CaseInsensitive) == 0)			return tr("Custom Templates");
+	if (Category.compare("WinePreset", Qt::CaseInsensitive) == 0)		return tr("Wine Settings");
+	if (Category.compare("WineComponent", Qt::CaseInsensitive) == 0)	return tr("Runtime Components");
+	if (Category.compare("WineIsolation", Qt::CaseInsensitive) == 0)	return tr("Isolation");
+	if (Category.compare("WineApp", Qt::CaseInsensitive) == 0)			return tr("Applications");
 	if (Category.compare("EmailReader", Qt::CaseInsensitive) == 0)		return tr("Email Reader");
 	if (Category.compare("Print", Qt::CaseInsensitive) == 0)			return tr("PDF/Print");
 	if (Category.compare("Security", Qt::CaseInsensitive) == 0)			return tr("Security/Privacy");
@@ -108,6 +113,28 @@ QString COptionsWindow::GetCategoryName(const QString& Category)
 void COptionsWindow::ShowTemplates()
 {
 	ui.treeTemplates->clear();
+
+#ifdef PRODUCT_WINEBOXIE
+	// what the templates say they are for, found in this box's own prefix
+	QStringList Detected = m_Template ? QStringList() : theAPI->ScanBoxTemplates(m_pBox->GetName());
+	QStringList Stale = m_Template ? QStringList() : theAPI->GetStaleTemplates(m_pBox->GetName());
+
+	// a suggestion can be turned down, for this box
+	if (ui.treeTemplates->contextMenuPolicy() != Qt::CustomContextMenu) {
+		ui.treeTemplates->setContextMenuPolicy(Qt::CustomContextMenu);
+		connect(ui.treeTemplates, &QTreeWidget::customContextMenuRequested, this, [this](const QPoint& Pos) {
+			QTreeWidgetItem* pItem = ui.treeTemplates->itemAt(Pos);
+			if (!pItem || !pItem->data(1, Qt::UserRole + 1).toBool())
+				return;
+			QMenu Menu;
+			QAction* pDismiss = Menu.addAction(tr("Do not suggest this template for this box"));
+			if (Menu.exec(ui.treeTemplates->viewport()->mapToGlobal(Pos)) == pDismiss) {
+				m_pBox->AppendText("TemplateDismissed", pItem->data(1, Qt::UserRole).toString().mid(9));
+				ShowTemplates();
+			}
+		});
+	}
+#endif
 
 	for (QMultiMap<QString, QPair<QString, QString>>::iterator I = m_AllTemplates.begin(); I != m_AllTemplates.end(); ++I)
 	{
@@ -128,11 +155,30 @@ void COptionsWindow::ShowTemplates()
 			pItem->setCheckState(1, Qt::Checked);
 		else
 			pItem->setCheckState(1, Qt::Unchecked);
+#ifdef PRODUCT_WINEBOXIE
+		if (Detected.contains(Name, Qt::CaseInsensitive)) {
+			QFont Font = pItem->font(1);
+			Font.setBold(true);
+			pItem->setFont(1, Font);
+			if (pItem->checkState(1) == Qt::Unchecked) {
+				pItem->setText(1, I.value().second + tr(" - suggested: found in this box"));
+				pItem->setData(1, Qt::UserRole + 1, true);
+			}
+			pItem->setToolTip(1, tr("What this template is meant for was found in this box's prefix. Right-click to stop suggesting it."));
+		}
+		if (Stale.contains(Name, Qt::CaseInsensitive)) {
+			pItem->setText(1, I.value().second + tr(" - not meant for this box's version of Wine"));
+			pItem->setForeground(1, Qt::darkRed);
+		}
+#endif
 		ui.treeTemplates->addTopLevelItem(pItem);
 	}
 
 	FilterTemplates();
 	ShowFolders();
+#ifdef PRODUCT_WINEBOXIE
+	ApplyOpenBoxTemplates();
+#endif
 }
 
 void COptionsWindow::FilterTemplates()
@@ -157,6 +203,31 @@ void COptionsWindow::OnTemplateClicked(QTreeWidgetItem* pItem, int Column)
 		}
 		return;
 	}
+
+#ifndef _WIN32
+	// A template that needs a file only the user has: asked for now, and kept with the box at once
+	// (the file's place is no setting of the template's; it holds also where the change is not applied).
+	if (pItem->checkState(1) == Qt::Checked && !m_BoxTemplates.contains(Name)) {
+		for (int File = 0; ; File++) {
+			QString Value = theAPI->SbieIniGet2("Template_" + Name, "Tmpl.File", File, false, true, true);
+			if (Value.isEmpty())
+				break;
+			QString FileName = Value.section('|', 0, 0).trimmed(), About = Value.section('|', 1, 1).trimmed(), Filter = Value.section('|', 2).trimmed();
+			bool bHave = false;
+			foreach(const QString& Given, m_pBox->GetTextList("SetupFile", false))
+				bHave |= Given.section('|', 0, 0).compare(FileName, Qt::CaseInsensitive) == 0 && QFileInfo(Given.section('|', 1)).isFile();
+			if (FileName.isEmpty() || bHave)
+				continue;
+			QString Path = QFileDialog::getOpenFileName(this, About.isEmpty() ? tr("%1 needs the file %2").arg(pItem->text(1), FileName) : About, QDir::homePath(),
+				Filter.isEmpty() ? tr("All files (*)") : Filter + ";;" + tr("All files (*)"));
+			if (Path.isEmpty()) {
+				pItem->setCheckState(1, Qt::Unchecked);
+				return;
+			}
+			m_pBox->AppendText("SetupFile", FileName + "|" + Path);
+		}
+	}
+#endif
 
 	if (pItem->checkState(1) == Qt::Checked) {
 		if (!m_BoxTemplates.contains(Name)) {

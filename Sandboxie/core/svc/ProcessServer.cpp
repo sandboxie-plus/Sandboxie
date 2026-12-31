@@ -2070,9 +2070,12 @@ MSG_HEADER *ProcessServer::ProcInfoHandler(MSG_HEADER *msg)
         if (!(status != STATUS_BUFFER_OVERFLOW && status != STATUS_BUFFER_TOO_SMALL && status != STATUS_INFO_LENGTH_MISMATCH))
         {
             PUNICODE_STRING commandLine = (PUNICODE_STRING)malloc(returnLength);
-            status = NtQueryInformationProcess(ProcessHandle, ProcessCommandLineInformation, commandLine, returnLength, &returnLength);
-            if (NT_SUCCESS(status) && commandLine->Buffer != NULL)
-                CommandLine = commandLine->Buffer;
+            if (commandLine) {
+                status = NtQueryInformationProcess(ProcessHandle, ProcessCommandLineInformation, commandLine, returnLength, &returnLength);
+                if (NT_SUCCESS(status) && commandLine->Buffer != NULL &&
+                        (commandLine->Length % sizeof(WCHAR)) == 0)
+                    CommandLine.assign(commandLine->Buffer, commandLine->Length / sizeof(WCHAR));
+            }
             free(commandLine);
         }
 #undef ProcessCommandLineInformation

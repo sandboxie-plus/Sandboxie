@@ -1,8 +1,22 @@
 #pragma once
 
-#include "../QSbieAPI/SbieAPI.h"
-#include "../QSbieAPI/Sandboxie/SbieTemplates.h"
+#include "BoxBackend.h"
+#include <QColor>
+#include <atomic>
 #include "BoxJob.h"
+#include <QThreadPool>
+#include <QFuture>
+
+struct SStartMenuScan;
+
+// The per-box list of diagnostic events. The feature that acts on it -
+// the diagnostic monitor, the prompt it raises and the report it offers -
+// is not finished and is not in the public tree, so everything that reads
+// the list is compiled only where this is defined. Comment it out to build
+// SandMan the way the public/Next tree ships it.
+#define SBIE_HAS_DIAG_EVENTS 1
+
+class CSandBoxPlus;
 
 enum ESbieExMsgCodes
 {
@@ -15,12 +29,16 @@ enum ESbieExMsgCodes
 	SBX_NotBoxArchive
 };
 
-class CSbiePlusAPI : public CSbieAPI
+class CSbiePlusAPI : public CBackendAPI
 {
 	Q_OBJECT
 public:
 	CSbiePlusAPI(QObject* parent);
 	virtual ~CSbiePlusAPI();
+
+	SB_STATUS				Connect(bool takeOver, bool withQueue) override;
+	SB_STATUS				Disconnect() override;
+	void					StopStartMenuScans();
 
 	virtual bool			IsRunningAsAdmin();
 
@@ -33,6 +51,23 @@ public:
 	virtual SB_RESULT(quint32) RunStart(const QString& BoxName, const QString& Command, EStartFlags Flags = eStartDefault, const QString& WorkingDir = QString(), QProcess* pProcess = NULL);
 	virtual bool			IsStarting(qint64 pid) const { return m_PendingStarts.contains(pid); }
 
+	virtual void			FillTraceLog(int count = 1000000) {
+		QStringList LogData("Test this is a test");
+		int div1 = count / 10;
+		int div2 = count / 100;
+		for (int i = 0; i < count; i++) {
+			m_TraceList.append(CTraceEntryPtr(new CTraceEntry(0, 0x1234 | (i/div1), 0x5678 | (i/div2), 0x0000000C, LogData)));
+		}
+	}
+
+#ifdef _WIN32
+	// Sandboxie's answers to what the shared code asks of the API object,
+	// in SbiePlusAPI_win.cpp.
+	virtual SB_STATUS		BoxCopyFolder(const CSbieProgressPtr& pProgress, const QString& SourcePath, const QString& DestinationPath);
+	virtual quint64			GetFileSizeOnDisk(const QString& Path);
+	virtual CSbieProgressPtr RunCommand(const QString& Command, bool bHidden);
+#endif
+
 private slots:
 	virtual void			OnStartFinished();
 	virtual void			SbieIniSetSection(const QString& Section, const QString& Value) { SbieIniSet(Section, "", Value); }
@@ -44,10 +79,10 @@ protected:
 	friend class CSandBoxPlus;
 	friend class CNewBoxWizard;
 
-	virtual CSandBox*		NewSandBox(const QString& BoxName, class CSbieAPI* pAPI);
-	virtual CBoxedProcess*	NewBoxedProcess(quint32 ProcessId, class CSandBox* pBox);
+	virtual CSandBox*		NewSandBox(const QString& BoxName, class CBoxAPI* pAPI) override;
+	virtual CBoxedProcess*	NewBoxedProcess(quint32 ProcessId, class CSandBox* pBox) override;
 
-	virtual SB_STATUS		UpdateBoxPaths(CSandBox* pSandBox) { return CSbieAPI::UpdateBoxPaths(pSandBox); }
+	virtual SB_STATUS		UpdateBoxPaths(CSandBox* pSandBox) { return CBackendAPI::UpdateBoxPaths(pSandBox); }
 
 	virtual CBoxedProcessPtr OnProcessBoxed(quint32 ProcessId, const QString& Path, const QString& Box, quint32 ParentId, const QString& CmdLine);
 
@@ -56,6 +91,8 @@ protected:
 	friend class CSandBoxPlus;
 	class CBoxMonitor*		m_BoxMonitor;
 
+	QScopedPointer<QThreadPool> m_StartMenuPool;
+	bool						m_StartMenuStopping = true;
 	QSet<qint64>			m_PendingStarts;
 };
 
@@ -67,7 +104,7 @@ class CSandBoxPlus : public CSandBox
 {
 	Q_OBJECT
 public:
-	CSandBoxPlus(const QString& BoxName, class CSbieAPI* pAPI);
+	CSandBoxPlus(const QString& BoxName, class CBoxAPI* pAPI);
 	virtual ~CSandBoxPlus();
 
 	enum EDisplayNameContext
@@ -85,6 +122,7 @@ public:
 	virtual void			UpdateDetails();
 
 	virtual void			ScanStartMenu();
+	quint64					RequestStartMenuRefresh();
 
 	virtual void			SetBoxPaths(const QString& FilePath, const QString& RegPath, const QString& IpcPath);
 
@@ -98,8 +136,10 @@ public:
 	virtual SB_PROGRESS		RemoveSnapshot(const QString& ID)	{ BeginModifyingBox(); SB_PROGRESS Status = CSandBox::RemoveSnapshot(ID); ConnectEndSlot(Status); return Status; }
 	virtual SB_PROGRESS		SelectSnapshot(const QString& ID)	{ BeginModifyingBox(); SB_PROGRESS Status = CSandBox::SelectSnapshot(ID); ConnectEndSlot(Status); return Status; }
 
+#ifdef _WIN32
 	virtual SB_STATUS		ImBoxMount(const QString& Password = QString(), int iProtect = 0, bool bAutoUnmount = false) { BeginModifyingBox(); SB_STATUS Status = CSandBox::ImBoxMount(Password, iProtect, bAutoUnmount); ConnectEndSlot(Status); return Status; }
 	virtual SB_STATUS		ImBoxUnmount()						{ BeginModifyingBox(); SB_STATUS Status = CSandBox::ImBoxUnmount(); if(!Status.IsError()) m_Mount.clear(); ConnectEndSlot(Status); return Status; }
+#endif
 
 	virtual bool			IsEmpty() const;
 
@@ -137,8 +177,6 @@ public:
 	virtual quint64			GetSize() const						{ if(m_TotalSize == -1) return 0; return m_TotalSize; }
 	virtual void			SetSize(quint64 Size);				//{ m_TotalSize = Size; }
 	virtual bool			IsSizePending() const;
-
-	virtual bool			IsBoxexPath(const QString& Path);
 
 	virtual bool			IsRecoverySuspended() const			{ return m_SuspendRecovery; }
 	virtual void			SetSuspendRecovery(bool bSet = true) { m_SuspendRecovery = bSet; }
@@ -178,23 +216,30 @@ public:
 	bool					IsBoxBusy(bool IncludeSizeScan = true) const { return (IncludeSizeScan && IsSizePending()) || !m_JobQueue.isEmpty(); }
 	SB_STATUS				DeleteContentAsync(bool DeleteSnapshots = true, bool UseCurrentSnapshot = false);
 
-	struct SLink {
-		SLink() :Url(false), IconIndex(0) {}
-		QString Folder;
-		QString Name;
-		bool Url;
-		QString Target;
-		QString Arguments;
-		QString Icon;
-		int IconIndex;
-		QString WorkDir;
-	};
+	typedef SBoxLink SLink;
 
 	QList<SLink>			GetStartMenu() const { return m_StartMenu.values(); }
+	bool					IsStartMenuReady() const { return m_StartMenuReady; }
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	struct SDiagEvent
+	{
+		QString ProcessName;
+		quint32 EventId;
+		QStringList EventData;
+	};
+
+	void					AddDiagEvent(const CBoxedProcessPtr& pProcess, quint32 EventId, const QStringList& Data) {
+								m_DiagEvents.append(SDiagEvent{pProcess ? pProcess->GetProcessName() : QString(), EventId, Data}); }
+	bool					HasDiagEvents()		{ return !m_DiagEvents.isEmpty(); }
+	QList<SDiagEvent>		GetDiagEvents()		{ return m_DiagEvents; }
+	void					ClearDiagEvents()	{ m_DiagEvents.clear(); }
+#endif
 
 signals:
 	void					AboutToBeModified();
 	void					StartMenuChanged();
+	void					StartMenuScanFinished(quint64 Request, bool Success);
 
 public slots:
 	void					OnAsyncFinished();
@@ -209,12 +254,14 @@ protected slots:
 protected:
 	friend class CSbiePlusAPI;
 
+#ifdef _WIN32
 	struct SFoundLink {
 		QString Snapshot;
 		QString LinkPath;
 		QString RealPath;
 		QString SubPath;
 	};
+#endif
 
 	virtual void			ConnectEndSlot(const SB_PROGRESS& Status);
 
@@ -228,8 +275,6 @@ protected:
 	void					StartNextJob();
 
 	static void				CopyBoxAsync(const CSbieProgressPtr& pProgress, const QString& SrcDir, const QString& DestDir);
-
-	bool					IsFileDeleted(const QString& RealPath, const QString& Snapshot, const QStringList& SnapshotList, const QMap<QString, QList<QString>>& DeletedPaths);
 
 	QList<QSharedPointer<CBoxJob>> m_JobQueue;
 
@@ -257,6 +302,19 @@ protected:
 	QSet<QString>			m_RecentPrograms;
 
 	QMap<QString, SLink>	m_StartMenu;
+#ifdef _WIN32
+	static void				ScanStartMenuWorker(const QSharedPointer<SStartMenuScan>& Scan);
+	static bool				IsFileDeleted(const QString& RealPath, const QString& Snapshot, const QStringList& SnapshotList, const QMap<QString, QList<QString>>& DeletedPaths);
+#endif
+	void					CancelStartMenuScan(bool Wait);
+	QSharedPointer<SStartMenuScan> m_StartMenuScan;
+	QFuture<void>			m_StartMenuScanFuture;
+	quint64					m_StartMenuGeneration = 0;
+	quint64					m_StartMenuRefreshRequest = 0;
+	int						m_StartMenuModificationCount = 0;
+	bool						m_StartMenuScanPending = false;
+	bool						m_StartMenuScanScheduled = false;
+	bool						m_StartMenuReady = false;
 
 	EBoxTypes				m_BoxType;
 	bool					m_BoxDel;
@@ -264,8 +322,26 @@ protected:
 	QRgb					m_BoxColor;
 	QString					m_BoxAlias;
 	int						m_BoxAliasDisplayMode;
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	QList<SDiagEvent>		m_DiagEvents;
+#endif
 };
 
+// One scan of a box's start menu, shared by the box and the thread doing it.
+struct SStartMenuScan
+{
+	std::atomic_bool Cancelled{false};
+	quint64 Generation = 0;
+	quint64 Request = 0;
+#ifdef _WIN32
+	CSbieAPI::SBoxPathContext Paths;
+#endif
+	QMap<QString, CSandBoxPlus::SLink> Links;
+	bool Complete = false;
+};
+
+#ifdef _WIN32
 ///////////////////////////////////////////////////////////////////////////////
 // CSbieTemplatesEx
 //
@@ -288,3 +364,4 @@ protected:
 
 	QList<QVariantMap> m_Updates;
 };
+#endif

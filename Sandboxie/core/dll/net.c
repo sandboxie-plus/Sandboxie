@@ -39,6 +39,11 @@
 #define _WINSOCK2API_
 #include <IPTypes.h>
 
+// The project target hides this Vista-era flag, while AF_UNIX requires newer Windows.
+#ifndef WC_ERR_INVALID_CHARS
+#define WC_ERR_INVALID_CHARS 0x00000080
+#endif
+
 
 //---------------------------------------------------------------------------
 //
@@ -726,79 +731,130 @@ static SOCKET WSA_WSASocketW(
 // WSA_HandleAfUnix
 //---------------------------------------------------------------------------
 
+typedef enum _AF_UNIX_RESULT {
+    AF_UNIX_NOT_APPLICABLE,
+    AF_UNIX_TRANSLATED,
+    AF_UNIX_TRANSLATION_FAILED
+} AF_UNIX_RESULT;
 
-_FX BOOLEAN WSA_HandleAfUnix(const short** paddr, int* paddrlen)
+typedef enum _AF_UNIX_OPERATION {
+    AF_UNIX_BIND,
+    AF_UNIX_CONNECT
+} AF_UNIX_OPERATION;
+
+#define SBIE_AF_UNIX_PATH_MAX 108
+
+_FX AF_UNIX_RESULT WSA_HandleAfUnix(
+    const short** paddr, int* paddrlen, AF_UNIX_OPERATION operation)
 {
-    if (!(*paddrlen >= sizeof(SOCKADDR_UN) && *paddr && (*paddr)[0] == AF_UNIX))
-        return FALSE; // not AF_UNIX nothing to do
+    ADDRESS_FAMILY family;
+    if (!paddr || !paddrlen || !*paddr || *paddrlen < sizeof(family))
+        return AF_UNIX_NOT_APPLICABLE;
 
-    BOOLEAN ret = FALSE;
-    HANDLE handle = INVALID_HANDLE_VALUE;
-    WCHAR* path = NULL;
+    memcpy(&family, *paddr, sizeof(family));
+    if (family != AF_UNIX)
+        return AF_UNIX_NOT_APPLICABLE;
 
-    //
-    // use create file to get the proper sandboxed file path, take care of resource access settings 
-    // and encure a box path exists if needed
-    //
+    ULONG path_offset = FIELD_OFFSET(SOCKADDR_UN, path);
+    if (*paddrlen <= (int)path_offset)
+        return AF_UNIX_NOT_APPLICABLE;
 
-    handle = CreateFileA(((SOCKADDR_UN*)*paddr)->path, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    DWORD err = GetLastError();
-    if (handle == INVALID_HANDLE_VALUE)
-        goto finish;
-    
-    //
-    // if the file was created we need to delete it again
-    //
+    const char* addr_path = ((const SOCKADDR_UN*)*paddr)->path;
+    ULONG addr_path_len = *paddrlen - path_offset;
+    if (addr_path[0] == '\0')
+        return AF_UNIX_NOT_APPLICABLE;
 
-    if (err == 0) { // != ERROR_ALREADY_EXISTS
-        
-        NTSTATUS File_SetDisposition(
-            HANDLE FileHandle, IO_STATUS_BLOCK * IoStatusBlock,
-            void* FileInformation, ULONG Length, FILE_INFORMATION_CLASS FileInformationClass);
-
-        IO_STATUS_BLOCK Iosb;
-        FILE_DISPOSITION_INFORMATION fdi;
-        fdi.DeleteFileOnClose = TRUE;
-        File_SetDisposition(handle, &Iosb, &fdi, sizeof(FILE_DISPOSITION_INFORMATION), FileDispositionInformation);
+    // The supplied address may include padding after the pathname.
+    ULONG search_len = addr_path_len > SBIE_AF_UNIX_PATH_MAX ? SBIE_AF_UNIX_PATH_MAX : addr_path_len;
+    const char* terminator = memchr(addr_path, '\0', search_len);
+    if (!terminator) {
+        __sys_WSASetLastError(addr_path_len > SBIE_AF_UNIX_PATH_MAX ? WSAENAMETOOLONG : WSAEINVAL);
+        return AF_UNIX_TRANSLATION_FAILED;
     }
 
-    //
-    // get the path form the handle and translate it to Dos
-    //
+    int utf8_len = (int)(terminator - addr_path);
+    int wide_len = MultiByteToWideChar(
+        CP_UTF8, MB_ERR_INVALID_CHARS, addr_path, utf8_len, NULL, 0);
+    if (wide_len <= 0) {
+        __sys_WSASetLastError(WSAEINVAL);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
 
-    path = Dll_Alloc(sizeof(WCHAR) * 8192);
+    WCHAR* addr_wide = Dll_AllocTempEx((wide_len + 1) * sizeof(WCHAR), TRUE);
+    if (!addr_wide) {
+        __sys_WSASetLastError(WSAENOBUFS);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
 
-    BOOLEAN IsBoxedPath;
-    NTSTATUS status = SbieDll_GetHandlePath(handle, path, &IsBoxedPath);
-    if (!NT_SUCCESS(status))
-        goto finish;
+    if (MultiByteToWideChar(
+            CP_UTF8, MB_ERR_INVALID_CHARS, addr_path, utf8_len, addr_wide, wide_len) != wide_len) {
+        Dll_Free(addr_wide);
+        __sys_WSASetLastError(WSAEINVAL);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
+    addr_wide[wide_len] = L'\0';
 
-    if (!SbieDll_TranslateNtToDosPath(path))
-        goto finish;
-    
-    //
-    // create a new addr with the new path
-    //
+    WCHAR* path = NULL;
+    NTSTATUS status = File_ResolveAfUnixPath(addr_wide, operation == AF_UNIX_BIND, &path);
+    Dll_Free(addr_wide);
+    if (!NT_SUCCESS(status)) {
+        int error = WSAEADDRNOTAVAIL;
+        if (status == STATUS_ACCESS_DENIED || status == STATUS_SHARING_VIOLATION)
+            error = WSAEACCES;
+        else if (status == STATUS_NO_MEMORY || status == STATUS_INSUFFICIENT_RESOURCES)
+            error = WSAENOBUFS;
+        else if (status == STATUS_NAME_TOO_LONG)
+            error = WSAENAMETOOLONG;
+        else if (operation == AF_UNIX_CONNECT &&
+                (status == STATUS_OBJECT_NAME_NOT_FOUND || status == STATUS_OBJECT_PATH_NOT_FOUND ||
+                 status == STATUS_NOT_A_DIRECTORY))
+            error = WSAECONNREFUSED;
+        __sys_WSASetLastError(error);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
 
-    ULONG len = wcslen(path) * 2;
-    *paddr = Dll_Alloc(sizeof(SOCKADDR_UN) + len);
-
-    SOCKADDR_UN* un_addr = (SOCKADDR_UN*)*paddr;
-    un_addr->family = AF_UNIX;
-
-    len = WideCharToMultiByte(CP_ACP, 0, path, wcslen(path) + 1, un_addr->path, len, NULL, NULL);
-
-    *paddrlen = sizeof(SOCKADDR_UN) + len;
-
-    ret = TRUE;
-
-finish:
-    if (handle != INVALID_HANDLE_VALUE) 
-        NtClose(handle);
-    if (path)
+    int path_len = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+        path, -1, NULL, 0, NULL, NULL);
+    if (path_len <= 0 || path_len > SBIE_AF_UNIX_PATH_MAX) {
         Dll_Free(path);
+        __sys_WSASetLastError(path_len <= 0 ? WSAEINVAL : WSAENAMETOOLONG);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
 
-    return ret;
+    ULONG addr_len = path_offset + path_len;
+    SOCKADDR_UN* translated_addr = Dll_AllocTempEx(addr_len, TRUE);
+    if (!translated_addr) {
+        Dll_Free(path);
+        __sys_WSASetLastError(WSAENOBUFS);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
+
+    translated_addr->family = AF_UNIX;
+    int written = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, path, -1,
+        translated_addr->path, path_len, NULL, NULL);
+    Dll_Free(path);
+    if (written != path_len) {
+        Dll_Free(translated_addr);
+        __sys_WSASetLastError(WSAEINVAL);
+        return AF_UNIX_TRANSLATION_FAILED;
+    }
+
+    *paddr = (const short*)translated_addr;
+    *paddrlen = addr_len;
+    return AF_UNIX_TRANSLATED;
+}
+
+
+//---------------------------------------------------------------------------
+// WSA_FreeAfUnixAddress
+//---------------------------------------------------------------------------
+
+
+_FX void WSA_FreeAfUnixAddress(const void *name)
+{
+    int error = __sys_WSAGetLastError();
+    Dll_Free((void*)name);
+    __sys_WSASetLastError(error);
 }
 
 
@@ -811,7 +867,11 @@ _FX int WSA_bind(
     const void     *name,
     int            namelen)
 {
-    BOOLEAN new_name = WSA_HandleAfUnix(&name, &namelen);
+    AF_UNIX_RESULT af_unix_result = WSA_HandleAfUnix(
+        &name, &namelen, AF_UNIX_BIND);
+    if (af_unix_result == AF_UNIX_TRANSLATION_FAILED)
+        return SOCKET_ERROR;
+    BOOLEAN new_name = af_unix_result == AF_UNIX_TRANSLATED;
 
     if (WSA_BindIP) {
         const SOCKADDR* sa = (const SOCKADDR*)name;
@@ -951,7 +1011,10 @@ _FX int WSA_bind(
 
     int ret = __sys_bind(s, name, namelen);
 
-    if (new_name) Dll_Free((void*)name);
+    if (af_unix_result == AF_UNIX_TRANSLATED)
+        WSA_FreeAfUnixAddress(name);
+    else if (new_name)
+        Dll_Free((void*)name);
 
     return ret;
 }
@@ -1368,7 +1431,9 @@ _FX int WSA_connect(
     int proxylen;
     NETPROXY_RULE* WSA_Proxy;
 
-    if (WSA_ProxyEnabled && !is_localhost(name) && !WSA_BypassProxy(name, namelen)) {
+    if (WSA_ProxyEnabled && name && namelen >= sizeof(USHORT) &&
+        is_inet((const struct sockaddr*)name) &&
+        !is_localhost(name) && !WSA_BypassProxy(name, namelen)) {
 
         int ret = SOCKET_ERROR;
 
@@ -1395,11 +1460,15 @@ _FX int WSA_connect(
         return ret;
     }
 
-    BOOLEAN new_name = WSA_HandleAfUnix(&name, &namelen);
+    AF_UNIX_RESULT af_unix_result = WSA_HandleAfUnix(
+        &name, &namelen, AF_UNIX_CONNECT);
+    if (af_unix_result == AF_UNIX_TRANSLATION_FAILED)
+        return SOCKET_ERROR;
+    BOOLEAN new_name = af_unix_result == AF_UNIX_TRANSLATED;
 
     int ret = __sys_connect(s, name, namelen);
 
-    if (new_name) Dll_Free((void*)name);
+    if (new_name) WSA_FreeAfUnixAddress(name);
 
     return ret;
 }
@@ -1449,7 +1518,9 @@ _FX int WSA_WSAConnect(
     int proxylen;
     NETPROXY_RULE* WSA_Proxy;
 
-    if (WSA_ProxyEnabled && !is_localhost(name) && !WSA_BypassProxy(name, namelen)) {
+    if (WSA_ProxyEnabled && name && namelen >= sizeof(USHORT) &&
+        is_inet((const struct sockaddr*)name) &&
+        !is_localhost(name) && !WSA_BypassProxy(name, namelen)) {
 
         int ret = SOCKET_ERROR;
 
@@ -1476,11 +1547,15 @@ _FX int WSA_WSAConnect(
         return ret;
     }
 
-    BOOLEAN new_name = WSA_HandleAfUnix(&name, &namelen);
+    AF_UNIX_RESULT af_unix_result = WSA_HandleAfUnix(
+        &name, &namelen, AF_UNIX_CONNECT);
+    if (af_unix_result == AF_UNIX_TRANSLATION_FAILED)
+        return SOCKET_ERROR;
+    BOOLEAN new_name = af_unix_result == AF_UNIX_TRANSLATED;
 
     int ret = __sys_WSAConnect(s, name, namelen, lpCallerData, lpCalleeData, lpSQOS, lpGQOS);
 
-    if (new_name) Dll_Free((void*)name);
+    if (new_name) WSA_FreeAfUnixAddress(name);
 
     return ret;
 }
@@ -1530,7 +1605,9 @@ _FX int WSA_ConnectEx(
     int proxylen;
     NETPROXY_RULE* WSA_Proxy;
 
-    if (WSA_ProxyEnabled && !is_localhost(name) && !WSA_BypassProxy(name, namelen)) {
+    if (WSA_ProxyEnabled && name && namelen >= sizeof(USHORT) &&
+        is_inet((const struct sockaddr*)name) &&
+        !is_localhost(name) && !WSA_BypassProxy(name, namelen)) {
 
         int ret = SOCKET_ERROR;
 
@@ -1573,11 +1650,15 @@ _FX int WSA_ConnectEx(
         return ret == SOCKS_SUCCESS;
     }
 
-    BOOLEAN new_name = WSA_HandleAfUnix(&name, &namelen);
+    AF_UNIX_RESULT af_unix_result = WSA_HandleAfUnix(
+        &name, &namelen, AF_UNIX_CONNECT);
+    if (af_unix_result == AF_UNIX_TRANSLATION_FAILED)
+        return FALSE;
+    BOOLEAN new_name = af_unix_result == AF_UNIX_TRANSLATED;
 
     int ret = __sys_ConnectEx(s, name, namelen, lpSendBuffer, dwSendDataLength, lpdwBytesSent, lpOverlapped);
 
-    if (new_name) Dll_Free((void*)name);
+    if (new_name) WSA_FreeAfUnixAddress(name);
 
     return ret;
 }

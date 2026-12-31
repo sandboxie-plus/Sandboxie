@@ -5,6 +5,7 @@
 #include "ui_SettingsWindow.h"
 #include "PendingChanges.h"
 #include "../../MiscHelpers/Common/SettingsWidgets.h"
+#include "SbiePlusAPI.h" // SBIE_HAS_DIAG_EVENTS
 
 void FixTriStateBoxPallete(QWidget* pWidget);
 
@@ -53,16 +54,7 @@ public:
 	static void RemoveContextMenu();
 	static bool AddBrowserIcon();
 
-	static bool ApplyCertificate(const QByteArray &Certificate, QWidget* widget);
-	static void LoadCertificate(QString CertPath = QString());
-	static bool	TryRefreshCert(QWidget* parent, QObject* receiver, const char* member);
-	static bool	CertRefreshRequired();
-
-	static QString GetCertType();
-	static QColor GetCertColor();
-	static QString GetCertLevel();
-
-	static void StartEval(QWidget* parent, QObject* receiver, const char* member);
+	static bool ConfirmFileRootPathChange(QWidget* Parent, bool MultipleBoxes);
 
 	void LoadCompletionConsent();
 	void SaveCompletionConsent();
@@ -97,6 +89,8 @@ private slots:
 	void OnRunChanged() { m_RunChanged = true; OnOptChanged(); }
 
 	void OnOptChanged();
+	void RefreshDocumentationLanguages(bool preserveSelection = true);
+	void RefreshDocumentationPackages();
 
 	void OnSkipUAC() { m_SkipUACChanged = true; OnOptChanged(); }
 
@@ -156,18 +150,9 @@ private slots:
 	void OnCancelEdit();
 
 
-	void CertChanged();
-	void KeyChanged();
-	void UpdateCert();
-	void OnGetCert();
-	void OnCertData(const QByteArray& Certificate, const QVariantMap& Params);
-	void ApplyCert();
-	void UpdateUpdater();
-	void OnStartEval();
-
-	void GetUpdates();
-	void OnUpdateData(const QVariantMap& Data, const QVariantMap& Params);
-	void OnUpdate(const QString& Channel);
+#ifdef SBIE_HAS_DIAG_EVENTS
+	void OnDiagChanged();
+#endif
 
 	void OnSetTree();
 
@@ -188,6 +173,8 @@ protected:
 
 	void	AddWarnEntry(const QString& Name, int type);
 
+	void	ApplyPlatform(); // SettingsPlatform.cpp
+
 	void	LoadSettings();
 	void	SaveSettings();
 
@@ -202,8 +189,6 @@ protected:
 	// Autocompletion support
 	void UpdateAutoCompletion();
 	void ApplyAutoCompletionMode(int state);
-
-	void	InitSupport();
 
 	bool	m_bRebuildUI;
 	bool	m_HoldChange;
@@ -222,8 +207,7 @@ protected:
 	bool	m_ProtectionChanged;
 	bool	m_GeneralChanged;
 	bool	m_FeaturesChanged;
-	bool	m_CertChanged;
-	QVariantMap m_UpdateData;
+	QString m_OriginalFileRootPath;
 
 private:
 
@@ -231,15 +215,26 @@ private:
 	void WriteText(const QString& Name, const QString& Value);
 	void WriteTextList(const QString& Setting, const QStringList& List);
 
+	void BindSettingHelp();
+	class CControlHelp* m_pControlHelp = nullptr;
+	bool HasPendingSettings() const { return m_SettingsHelpPending || m_DocumentationLanguagePending || m_DocumentationSourcePending; }
+	bool m_SettingsHelpPending = false;
+	bool m_DocumentationSourcePending = false;
+	bool m_IniEditing = false;
+	bool m_DocumentationLanguagePending = false;
+	bool m_IniHelpPending = false;
+	int m_AutoPackageWidth = -1;
 	Ui::SettingsWindow ui;
+
+	class CSupportPage* m_pSupportPage = nullptr;	// "Support && Updates": the certificate
+	class CUpdaterPage* m_pUpdaterPage = nullptr;	// and the updater (SandboxiePlus\Support)
 
 	class CCodeEdit* m_pCodeEdit = nullptr;
 	class CIniHighlighter* m_pIniHighlighter = nullptr;
 
 	bool m_IniValidationEnabled = true;
 	bool m_AutoCompletionConsent;
-	QMap<QString, int> m_WindowMonitorRawSettings;
-	QMap<QString, int> m_WindowMonitorResolvedFallback;
+	QMap<QComboBox*, int> m_UnresolvedWindowMonitors;
 };
 
 QVariantMap GetRunEntry(const QString& sEntry);
@@ -251,11 +246,5 @@ void WindowsMoveFile(const QString& from, const QString& to);
 
 extern quint32 g_FeatureFlags;
 
-extern QByteArray g_Certificate;
-
-#include "..\..\Sandboxie\core\drv\verify.h"
-
-extern SCertInfo g_CertInfo;
-
-#define EVAL_MAX 3		// for UI only actual limits enforced on server
-#define EVAL_DAYS 10	
+// the certificate (g_Certificate, g_CertInfo, CSupportCert, CSbieCert), for the files that include this one
+#include "../SbieSupport.h"	

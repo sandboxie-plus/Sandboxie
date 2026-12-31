@@ -1,6 +1,6 @@
 #pragma once
 #include "BoxEngine.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../../MiscHelpers/Common/Settings.h"
 
 class CIniObject : public QObject

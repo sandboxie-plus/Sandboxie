@@ -40,7 +40,7 @@
 //---------------------------------------------------------------------------
 
 
-static void *Dll_AllocFromPool(POOL *pool, ULONG size);
+static void *Dll_AllocFromPool(POOL *pool, ULONG size, BOOLEAN can_fail);
 
 
 //---------------------------------------------------------------------------
@@ -53,6 +53,8 @@ POOL *Dll_PoolTemp = NULL;
 POOL *Dll_PoolCode = NULL;
 
 static ULONG Dll_TlsIndex = TLS_OUT_OF_INDEXES;
+static LIST Dll_TlsRecords;
+static CRITICAL_SECTION Dll_TlsRecordsLock;
 
 #ifdef DEBUG_MEMORY
 static volatile ULONG Dll_MemUsage = 0;
@@ -89,9 +91,48 @@ _FX BOOLEAN Dll_InitMem(void)
         Dll_TlsIndex = TlsAlloc();
         if (Dll_TlsIndex == TLS_OUT_OF_INDEXES)
             return FALSE;
+        InitializeCriticalSection(&Dll_TlsRecordsLock);
     }
 
     return TRUE;
+}
+
+
+//---------------------------------------------------------------------------
+// Dll_FreeMem
+//---------------------------------------------------------------------------
+
+
+_FX void Dll_FreeMem(void)
+{
+    // At final unload callers are quiescent. Windows does not send a thread
+    // detach for every live thread, and freeing a pool cannot close a handle.
+    LIST_ELEM *link;
+    while ((link = List_Head(&Dll_TlsRecords)) != NULL) {
+        THREAD_DATA *data = CONTAINING_RECORD(link, THREAD_DATA, tls_link);
+        List_Remove(&Dll_TlsRecords, link);
+        if (data->PortHandle)
+            NtClose(data->PortHandle);
+    }
+
+    if (Dll_TlsIndex != TLS_OUT_OF_INDEXES) {
+        DeleteCriticalSection(&Dll_TlsRecordsLock);
+        TlsFree(Dll_TlsIndex);
+        Dll_TlsIndex = TLS_OUT_OF_INDEXES;
+    }
+
+    if (Dll_PoolCode) {
+        Pool_Delete(Dll_PoolCode);
+        Dll_PoolCode = NULL;
+    }
+    if (Dll_PoolTemp) {
+        Pool_Delete(Dll_PoolTemp);
+        Dll_PoolTemp = NULL;
+    }
+    if (Dll_Pool) {
+        Pool_Delete(Dll_Pool);
+        Dll_Pool = NULL;
+    }
 }
 
 
@@ -100,7 +141,7 @@ _FX BOOLEAN Dll_InitMem(void)
 //---------------------------------------------------------------------------
 
 
-_FX void *Dll_AllocFromPool(POOL *pool, ULONG size)
+_FX void *Dll_AllocFromPool(POOL *pool, ULONG size, BOOLEAN can_fail)
 {
     UCHAR *ptr;
 
@@ -111,7 +152,7 @@ _FX void *Dll_AllocFromPool(POOL *pool, ULONG size)
     size += sizeof(ULONG_PTR);
     ptr = Pool_Alloc(pool, size);
     if (! ptr) {
-        if (! Dll_BoxName)
+        if (can_fail || ! Dll_BoxName)
             return NULL;
         SbieApi_Log(2305, NULL);
         ExitProcess(-1);
@@ -150,7 +191,7 @@ _FX void *Dll_AllocFromPool(POOL *pool, ULONG size)
 
 _FX void *Dll_Alloc(ULONG size)
 {
-    return Dll_AllocFromPool(Dll_Pool, size);
+    return Dll_AllocFromPool(Dll_Pool, size, FALSE);
 }
 
 
@@ -161,7 +202,13 @@ _FX void *Dll_Alloc(ULONG size)
 
 _FX void *Dll_AllocTemp(ULONG size)
 {
-    return Dll_AllocFromPool(Dll_PoolTemp, size);
+    return Dll_AllocTempEx(size, FALSE);
+}
+
+
+_FX void *Dll_AllocTempEx(ULONG size, BOOLEAN can_fail)
+{
+    return Dll_AllocFromPool(Dll_PoolTemp, size, can_fail);
 }
 
 
@@ -263,6 +310,9 @@ _FX THREAD_DATA *Dll_GetTlsData(ULONG *pLastError)
             data = Dll_Alloc(sizeof(THREAD_DATA));
             memzero(data, sizeof(THREAD_DATA));
 
+            EnterCriticalSection(&Dll_TlsRecordsLock);
+            List_Insert_After(&Dll_TlsRecords, NULL, &data->tls_link);
+            LeaveCriticalSection(&Dll_TlsRecordsLock);
             TlsSetValue(Dll_TlsIndex, data);
         }
 
@@ -291,6 +341,10 @@ _FX void Dll_FreeTlsData(void)
         data = TlsGetValue(Dll_TlsIndex);
     if (! data)
         return;
+
+    EnterCriticalSection(&Dll_TlsRecordsLock);
+    List_Remove(&Dll_TlsRecords, &data->tls_link);
+    LeaveCriticalSection(&Dll_TlsRecordsLock);
 
     if (data->PortHandle) {
         NtClose(data->PortHandle);

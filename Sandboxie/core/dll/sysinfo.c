@@ -391,6 +391,9 @@ _FX void SysInfo_DiscardProcesses(SYSTEM_PROCESS_INFORMATION *buf)
         next = (SYSTEM_PROCESS_INFORMATION *) (((UCHAR *)curr) + curr->NextEntryOffset);
         if (next == curr)
             break;
+
+        if (Dll_ServicesProcessId && (ULONG_PTR)next->UniqueProcessId == (ULONG_PTR)Dll_ProcessId)
+            next->InheritedFromProcessId = (HANDLE)Dll_ServicesProcessId;
 		
         WCHAR* imagename = NULL;
         if (next->ImageName.Buffer) {
@@ -425,6 +428,9 @@ _FX void SysInfo_DiscardProcesses(SYSTEM_PROCESS_INFORMATION *buf)
 				}
 			}
 		}
+
+        if (Dll_ServicesProcessId && (ULONG_PTR)next->UniqueProcessId == Dll_ServicesProcessId)
+            hideProcess = FALSE;
 
         if (!hideProcess)
             curr = next;
@@ -533,6 +539,70 @@ _FX void *SysInfo_QueryProcesses(ULONG *out_len)
     if (out_len)
         *out_len = len;
     return info;
+}
+
+
+//---------------------------------------------------------------------------
+// SysInfo_GetServicesProcessId
+//---------------------------------------------------------------------------
+
+
+_FX ULONG_PTR SysInfo_GetServicesProcessId(void)
+{
+    P_NtQuerySystemInformation pNtQuerySystemInformation =
+        __sys_NtQuerySystemInformation ? __sys_NtQuerySystemInformation : NtQuerySystemInformation;
+    SYSTEM_PROCESS_INFORMATION *info = NULL;
+    ULONG_PTR services_pid = 0;
+    ULONG len = 64 * 1024;
+    ULONG i;
+
+    for (i = 0; i < 5; ++i) {
+
+        ULONG ret_len = 0;
+        info = Dll_AllocTemp(len);
+
+        NTSTATUS status = pNtQuerySystemInformation(
+            SystemProcessInformation, info, len, &ret_len);
+        if (NT_SUCCESS(status))
+            break;
+
+        Dll_Free(info);
+        info = NULL;
+
+        if (status == STATUS_INFO_LENGTH_MISMATCH ||
+            status == STATUS_BUFFER_TOO_SMALL ||
+            status == STATUS_BUFFER_OVERFLOW) {
+
+            len = (ret_len > len) ? (ret_len + 16384) : (len * 2);
+            continue;
+        }
+
+        break;
+    }
+
+    if (! info)
+        return 0;
+
+    for (SYSTEM_PROCESS_INFORMATION *entry = info; ; ) {
+
+        if (entry->ImageName.Buffer &&
+            entry->ImageName.Length == 12 * sizeof(WCHAR) &&
+            _wcsnicmp(entry->ImageName.Buffer, L"services.exe", 12) == 0 &&
+            *(const ULONG *)entry->Reserved4 /* SessionId */ == 0 &&
+            SbieApi_QueryProcessInfo(entry->UniqueProcessId, 0) == 0) {
+
+            services_pid = (ULONG_PTR)entry->UniqueProcessId;
+            break;
+        }
+
+        if (! entry->NextEntryOffset)
+            break;
+        entry = (SYSTEM_PROCESS_INFORMATION *)
+            (((UCHAR *)entry) + entry->NextEntryOffset);
+    }
+
+    Dll_Free(info);
+    return services_pid;
 }
 
 

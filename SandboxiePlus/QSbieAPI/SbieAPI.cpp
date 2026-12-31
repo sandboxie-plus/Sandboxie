@@ -19,13 +19,17 @@
 #include <QDebug>
 #include <QStandardPaths>
 #include "SbieAPI.h"
+#include "Helpers/DbgHelper.h"
 
 #include <ntstatus.h>
 #define WIN32_NO_STATUS
 typedef long NTSTATUS;
 
 #include <windows.h>
-#include "SbieDefs.h"
+//#include <fltUser.h>
+//#pragma comment(lib, "FltLib.lib")
+//#define TRACE_PORTNAME L"\\SbieTraceMonitorPort"
+#include "../QBoxBase/SbieDefs.h"
 
 #include "..\..\Sandboxie\common\win32_ntddk.h"
 #include "..\..\Sandboxie\common\defines.h"
@@ -35,15 +39,15 @@ typedef long NTSTATUS;
 
 #include "..\..\Sandboxie\core\svc\msgids.h"
 #include "..\..\Sandboxie\core\svc\ProcessWire.h"
+#ifdef SANDBOXIE_DESKTOP
 #include "..\..\Sandboxie\core\svc\GuiWire.h"
+#endif
 #include "..\..\Sandboxie\core\svc\sbieiniwire.h"
 #include "..\..\Sandboxie\core\svc\QueueWire.h"
 #include "..\..\Sandboxie\core\svc\InteractiveWire.h"
 #include "..\..\Sandboxie\core\svc\MountManagerWire.h"
 
 #include "../../SandboxieTools/ImBox/ImBox.h"
-
-int _SB_STATUS_type = qRegisterMetaType<SB_STATUS>("SB_STATUS");
 
 struct SSbieAPI
 {
@@ -70,11 +74,22 @@ struct SSbieAPI
 		ProcessListInitialized = false;
 
 		SvcLock = 0;
+
+		FrameGen = 0;
+		FrameView = NULL;
+		FrameHandle = NULL;
 	}
 	~SSbieAPI() {
-		if (traceBuffer) 
+		if (traceBuffer)
 			free(traceBuffer);
+		if (FrameView) UnmapViewOfFile(FrameView);
+		if (FrameHandle) CloseHandle(FrameHandle);
 	}
+
+	// cached mapping of the PrintDesktop shared-memory frame section
+	quint64 FrameGen;
+	void*   FrameView;
+	HANDLE  FrameHandle;
 
 	NTSTATUS IoControl(ULONG64 *parms)
 	{
@@ -131,19 +146,42 @@ time_t FILETIME2time(quint64 fileTime)
 }
 
 
-CSbieAPI::CSbieAPI(QObject* parent) : QThread(parent)
+CSbieAPI::CSbieAPI(QObject* parent) : CBoxAPI(parent)
 {
 	m = new SSbieAPI();
 
-	m_pGlobalSection = QSharedPointer<CSbieIni>(new CSbieIni("GlobalSettings", this));
-	m_pUserSection = QSharedPointer<CSbieIni>(new CSbieIni("UserSettings", this)); // dummy
-
-	m_IniReLoad = false;
-	m_bReloadPending = false;
-	m_bBoxesDirty = false;
-
 	connect(&m_IniWatcher, SIGNAL(fileChanged(const QString&)), this, SLOT(OnIniChanged(const QString&)));
 	connect(this, SIGNAL(ProcessBoxed(quint32, const QString&, const QString&, quint32, const QString&)), this, SLOT(OnProcessBoxed(quint32, const QString&, const QString&, quint32, const QString&)));
+}
+
+class CSbieProcessHandle : public CBoxedProcessHandle
+{
+public:
+	CSbieProcessHandle(HANDLE Handle) : m_Handle(Handle) {}
+	~CSbieProcessHandle() { NtClose(m_Handle); }
+
+	quint32 GetExitCode() const override
+	{
+		DWORD ExitCode = 0;
+		GetExitCodeProcess(m_Handle, &ExitCode);
+		return ExitCode;
+	}
+
+private:
+	HANDLE m_Handle;
+};
+
+QSharedPointer<CBoxedProcessHandle> CSbieAPI::OpenProcessHandle(quint32 ProcessId)
+{
+	HANDLE Handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, (DWORD)ProcessId);
+	if (!Handle)
+		return QSharedPointer<CBoxedProcessHandle>();
+	return QSharedPointer<CBoxedProcessHandle>(new CSbieProcessHandle(Handle));
+}
+
+void CSbieAPI::ResolveSymbolAsync(quint32 ProcessId, quint64 Address, QObject* receiver, const char* member)
+{
+	CSymbolProvider::ResolveAsync(ProcessId, Address, receiver, member);
 }
 
 CSbieAPI::~CSbieAPI()
@@ -180,16 +218,6 @@ bool CSbieAPI::TerminateSbieCtrl()
 	}
 
 	return hwnd == NULL;
-}
-
-CSandBox* CSbieAPI::NewSandBox(const QString& BoxName, class CSbieAPI* pAPI)
-{
-	return new CSandBox(BoxName, pAPI);
-}
-
-CBoxedProcess* CSbieAPI::NewBoxedProcess(quint32 ProcessId, class CSandBox* pBox)
-{
-	return new CBoxedProcess(ProcessId, pBox);
 }
 
 QString CSbieAPI__GetRegValue(HANDLE hKey, const WCHAR* pName)
@@ -391,6 +419,23 @@ SB_STATUS CSbieAPI::Connect(bool takeOver, bool withQueue)
 	if (m_UserDir.isEmpty()) {
 		GetUserPaths();
 	}
+
+	/*
+	HANDLE m_hPort = NULL;
+
+	ULONG Flag = 0;
+
+	HRESULT hResult = FilterConnectCommunicationPort(TRACE_PORTNAME,
+		0,
+		&Flag,
+		sizeof(ULONG),
+		NULL,
+		&m_hPort);
+
+	Sleep(1000);
+
+	CloseHandle(m_hPort);
+	*/
 
 	emit StatusChanged();
 	return Status;
@@ -648,6 +693,10 @@ bool CSbieAPI::GetQueueReq()
 			{
 				case MAN_FILE_MIGRATION:
 				{
+					// the reply is attacker-sized: require the whole struct and
+					// bound the string, since file_path[256] need not be
+					// NUL-terminated and fromWCharArray() would otherwise wcslen
+					// off the end of the reply buffer
 					if (rpl->data_len < sizeof(MAN_FILE_MIGRATION_REQ))
 						break;
 					MAN_FILE_MIGRATION_REQ *req = (MAN_FILE_MIGRATION_REQ *)rpl->data;
@@ -851,26 +900,6 @@ SB_STATUS CSbieAPI::TakeOver()
 	return SB_OK;
 }
 
-SB_STATUS CSbieAPI::WatchIni(bool bEnable, bool bReLoad)
-{
-	if (bEnable) {
-		m_IniWatcher.addPath(m_IniPath);
-		m_IniReLoad = bReLoad;
-	}
-	else
-		m_IniWatcher.removePath(m_IniPath);
-	return SB_OK;
-}
-
-void CSbieAPI::OnIniChanged(const QString &path)
-{
-	if (!m_bReloadPending)
-	{
-		m_bReloadPending = true;
-		QTimer::singleShot(500, this, SLOT(OnReloadConfig()));
-	}
-}
-
 void CSbieAPI::OnReloadConfig()
 {
 	m_bReloadPending = false;
@@ -1013,6 +1042,16 @@ void CSbieAPI::UpdateDriveLetters()
 
 QString CSbieAPI::Nt2DosPath(QString NtPath, bool* pOk) const
 {
+	SBoxPathContext Context;
+	{
+		QReadLocker Lock(&m_DriveLettersMutex);
+		Context.Drives = m_DriveLetters;
+	}
+	return Nt2DosPath(Context, NtPath, pOk);
+}
+
+QString CSbieAPI::Nt2DosPath(const SBoxPathContext& Context, QString NtPath, bool* pOk)
+{
 	if (NtPath.left(11) == "\\??\\Volume{") {
 		wchar_t DeviceName [MAX_PATH];
 		std::wstring VolumeName = NtPath.mid(4, 44).toStdWString();
@@ -1023,9 +1062,7 @@ QString CSbieAPI::Nt2DosPath(QString NtPath, bool* pOk) const
 	if (NtPath.indexOf("\\device\\mup", 0, Qt::CaseInsensitive) == 0)
 		NtPath = "\\Device\\LanmanRedirector" + NtPath.mid(11);
 
-	QReadLocker Lock(&m_DriveLettersMutex);
-
-	for (QMap<QString, SDrive>::const_iterator I = m_DriveLetters.begin(); I != m_DriveLetters.end(); ++I)
+	for (QMap<QString, SDrive>::const_iterator I = Context.Drives.begin(); I != Context.Drives.end(); ++I)
 	{
 		const SDrive& Drive = I.value();
 		if (Drive.NtPath.compare(NtPath.left(Drive.NtPath.length()), Qt::CaseInsensitive) == 0) {
@@ -1190,80 +1227,6 @@ quint32 CSbieAPI::GetSessionID() const
 	return m->sessionId;
 }
 
-SB_STATUS CSbieAPI::ReloadBoxes(bool bForceUpdate)
-{
-	if (!bForceUpdate && !m_bBoxesDirty && !m_IniWatcher.files().isEmpty())
-		return SB_OK;
-	m_bBoxesDirty = false;
-
-	QMap<QString, CSandBoxPtr> OldSandBoxes = m_SandBoxes;
-
-	for (int i = 0;;i++)
-	{
-		QString BoxName = SbieIniGet(QString(), QString(), (i | CONF_GET_NO_EXPAND | CONF_GET_NO_TEMPLS));
-		if (BoxName.isNull())
-			break;
-
-		bool bIsEnabled;
-		if (!IsBox(BoxName, bIsEnabled))
-			continue;
-
-		CSandBoxPtr pBox = OldSandBoxes.take(BoxName.toLower());
-		if (!pBox)
-		{
-			pBox = CSandBoxPtr(NewSandBox(BoxName, this));
-			{
-				QWriteLocker Lock(&m_BoxesLock);
-				m_SandBoxes.insert(BoxName.toLower(), pBox);
-			}
-			emit BoxAdded(pBox);
-		}
-		UpdateBoxPaths(pBox.data());
-
-		pBox->m_IsEnabled = bIsEnabled;
-
-		pBox->UpdateDetails();
-	}
-
-	foreach(const QString & BoxName, OldSandBoxes.keys()) {
-		CSandBoxPtr pBox;
-		{
-			QWriteLocker Lock(&m_BoxesLock);
-			pBox = m_SandBoxes.take(BoxName);
-			// the processes of a removed box hold a raw pointer to it (CBoxedProcess::m_pBox),
-			// they must not outlive it in the global process map, else a later lookup by PID
-			// (e.g. OnProcessBoxed, GetProcessById) would hand out a process with a dangling box
-			for (auto I = pBox->m_ProcessList.begin(); I != pBox->m_ProcessList.end(); ++I) {
-				auto J = m_BoxedProxesses.find(I.key());
-				if (J != m_BoxedProxesses.end() && J.value() == I.value())
-					m_BoxedProxesses.erase(J);
-			}
-		}
-		pBox->SetBoxPaths(QString(), QString(), QString());
-		emit BoxRemoved(pBox);
-	}
-
-	return SB_OK;
-}
-
-QString CSbieAPI__FormatNtStatus(long nsCode) 
-{
-	static HMODULE hNtDll = NULL;
-	if(!hNtDll)
-		hNtDll = GetModuleHandleW(L"ntdll.dll");
-	if (hNtDll == NULL)
-		return QString();
-
-	WCHAR* ret_str = NULL;
-    DWORD dwRes = FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_FROM_HMODULE,
-        hNtDll, nsCode >= 0 ? nsCode : RtlNtStatusToDosError(nsCode), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
-        (LPTSTR)&ret_str, 0, NULL);
-
-	QString qStr = dwRes > 0 ? QString::fromWCharArray(ret_str) : QString();
-    LocalFree(ret_str);
-	return qStr;
-}
-
 SB_STATUS CSbieAPI::SbieIniSet(void *RequestBuf, void *pPasswordWithinRequestBuf, const QString& SectionName, const QString& SettingName)
 {
 retry:
@@ -1371,17 +1334,6 @@ SB_STATUS CSbieAPI::SbieIniSetDrv(const QString& Section, const QString& Setting
 	return SB_OK;
 }
 
-void CSbieAPI::CommitIniChanges()
-{
-	bool bRemoved = m_IniWatcher.removePath(m_IniPath);
-			
-	SbieIniSet("", "", ""); // commit and refresh
-
-	if (bRemoved) m_IniWatcher.addPath(m_IniPath);
-
-	m_bBoxesDirty = true;
-}
-
 QString CSbieAPI::SbieIniGetEx(const QString& Section, const QString& Setting)
 {
 	QString Value;
@@ -1432,86 +1384,6 @@ QString CSbieAPI::SbieIniGet(const QString& Section, const QString& Setting, qui
 	if (!NT_SUCCESS(status))
 		return QString();
 	return QString::fromWCharArray(out_buffer);
-}
-
-QString CSbieAPI::SbieIniGet2(const QString& Section, const QString& Setting, quint32 Index, bool bWithGlobal, bool bNoExpand, bool withTemplates)
-{
-	int flags = (bWithGlobal ? 0 : CONF_GET_NO_GLOBAL);
-	if (!withTemplates)
-		flags |= CONF_GET_NO_TEMPLS;
-	if (bNoExpand)
-		flags |= CONF_GET_NO_EXPAND;
-
-	return SbieIniGet(Section, Setting, Index | flags);
-}
-
-SB_STATUS CSbieAPI::ValidateName(const QString& BoxName)
-{
-	if (BoxName.length() > (BOXNAME_COUNT - 2) || BoxName.isEmpty())
-		return SB_ERR(SB_NameLenLimit);
-
-	/* invalid file name characters on windows
-	  < (less than)
-	  > (greater than)
-	  : (colon - sometimes works, but is actually NTFS Alternate Data Streams)
-	  " (double quote)
-	  / (forward slash)
-	  \ (backslash)
-	  | (vertical bar or pipe)
-	  ? (question mark)
-	  * (asterisk)
-	*/
-
-	QStringList DeviceNames = QStringList() <<
-		"aux" << "clock$" << "con" << "nul" << "prn" <<
-		"com1" << "com2" << "com3" << "com4" << "com5" << "com6" << "com7" << "com8" << "com9" << "com0" <<
-		"lpt1" << "lpt2" << "lpt3" << "lpt4" << "lpt5" << "lpt6" << "lpt7" << "lpt8" << "lpt9" << "lpt0";
-	if (DeviceNames.contains(BoxName, Qt::CaseInsensitive))
-		return SB_ERR(SB_BadNameDev);
-
-	if(BoxName.compare("GlobalSettings", Qt::CaseInsensitive) == 0)
-		return SB_ERR(SB_BadNameDev);
-	if(BoxName.left(13).compare("UserSettings_", Qt::CaseInsensitive) == 0)
-		return SB_ERR(SB_BadNameDev);
-
-	if (BoxName.contains(QRegularExpression("[^A-Za-z0-9_]")))
-		return SB_ERR(SB_BadNameChar);
-
-	return SB_OK;
-}
-
-QString CSbieAPI::MkNewName(QString Name)
-{
-	Name.replace(QRegularExpression("[<>:\"/\\\\|?*\\[\\]]"), "-").replace(" ", "_");
-	for (int i=0;; i++) {
-		QString NewName = Name;
-		if (i > 0) NewName.append("_" + QString::number(i));
-		if (m_SandBoxes.contains(NewName.toLower()))
-			continue;
-		return NewName;
-	}
-}
-
-SB_STATUS CSbieAPI::CreateBox(const QString& BoxName, bool bReLoad)
-{
-	SB_STATUS Status = ValidateName(BoxName);
-	if(Status.IsError())
-		return Status;
-
-	if(m_SandBoxes.contains(BoxName.toLower()))
-		return SB_ERR(SB_NameExists);
-
-	Status = SbieIniSet(BoxName, "Enabled", "y");
-	if (Status.IsError()) 
-		return Status;
-
-	if (bReLoad) {
-		ReloadConfig();
-		// force: if the driver reload failed m_bBoxesDirty stays false and a plain ReloadBoxes()
-		// would skip the update, leaving the just created box missing from m_SandBoxes
-		ReloadBoxes(true);
-	}
-	return Status;
 }
 
 SB_STATUS CSbieAPI__GetProcessPIDs(SSbieAPI* m, const QString& BoxName, bool bAllSessions, ULONG* pids, ULONG* count)
@@ -1771,20 +1643,6 @@ SB_STATUS CSbieAPI::GetProcessInfo(quint32 ProcessId, quint32* pParentId, quint3
 	return SB_OK;
 }
 
-CSandBoxPtr CSbieAPI::GetBoxByProcessId(quint32 ProcessId) const
-{
-	CBoxedProcessPtr pProcess = GetProcessById(ProcessId);
-	if (!pProcess || pProcess->IsTerminated())
-		return CSandBoxPtr();
-	return GetBoxByName(pProcess->GetBoxName());
-}
-
-CBoxedProcessPtr CSbieAPI::GetProcessById(quint32 ProcessId) const
-{
-	QReadLocker Lock(&m_BoxesLock);
-	return m_BoxedProxesses.value(ProcessId);
-}
-
 CSbieAPI::EBoxedState CSbieAPI::QueryProcessBox(quint32 ProcessId, QString* pBoxName, quint32* pSessionId) const
 {
 	if (pBoxName) pBoxName->clear();
@@ -1864,21 +1722,6 @@ SB_STATUS CSbieAPI::TerminateAll(const QString& BoxName)
 	if(rpl->status != 0) 
 		Status = SB_ERR(rpl->status);
 	return Status;
-}
-
-SB_STATUS CSbieAPI::TerminateAll(bool bNoExceptions)
-{
-#ifdef _DEBUG
-	qDebug() << "TerminateAll" << bNoExceptions;
-#endif
-	bool bFailed = false;
-	foreach(const CSandBoxPtr& pBox, m_SandBoxes) {
-		if (!bNoExceptions && pBox->GetBool("ExcludeFromTerminateAll", false))
-			continue;
-		if (!pBox->TerminateAll())
-			bFailed = true;
-	}
-	return bFailed ? SB_ERR(SB_FailedKillAll) : SB_OK;
 }
 
 SB_STATUS CSbieAPI::Terminate(quint32 ProcessId)
@@ -2139,19 +1982,34 @@ bool CSbieAPI::GetProcessExemption(quint32 process_id, quint32 action_id)
 	return uOldState != FALSE;
 }
 
-QString CSbieAPI::GetBoxedPath(const QString& BoxName, const QString& Path)
-{
-	CSandBoxPtr pBox = GetBoxByName(BoxName);
-	if (!pBox)
-		return QString();
-	return GetBoxedPath(pBox.data(), Path);
-}
-
 //#pragma comment(lib, "mpr.lib")
+
+CSbieAPI::SBoxPathContext CSbieAPI::GetBoxPathContext(CSandBox* pBox) const
+{
+	SBoxPathContext Context;
+	if (pBox) {
+		Context.FileRoot = pBox->m_FilePath;
+		Context.SeparateUserFolders = pBox->GetBool("SeparateUserFolders", true, true);
+		Context.UseVolumeSerialNumbers = pBox->GetBool("UseVolumeSerialNumbers", false);
+	}
+	Context.UserDir = m_UserDir;
+	Context.ProgramDataDir = m_ProgramDataDir;
+	Context.PublicDir = m_PublicDir;
+	{
+		QReadLocker Lock(&m_DriveLettersMutex);
+		Context.Drives = m_DriveLetters;
+	}
+	return Context;
+}
 
 QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QString& Snapshot)
 {
-	QString BoxRoot = pBox->m_FilePath;
+	return GetBoxedPath(GetBoxPathContext(pBox), Path, Snapshot);
+}
+
+QString CSbieAPI::GetBoxedPath(const SBoxPathContext& Context, const QString& Path, const QString& Snapshot)
+{
+	QString BoxRoot = Context.FileRoot;
 
 	if (!Snapshot.isEmpty())
 		BoxRoot += QString("\\snapshot-%1").arg(Snapshot);
@@ -2165,14 +2023,14 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 	//if (Path.indexOf("\\device\\mup", 0, Qt::CaseInsensitive) == 0)
 	//	return QStringList(BoxRoot + "\\share" + Path.mid(11));
 
-	if (pBox->GetBool("SeparateUserFolders", true, true))
+	if (Context.SeparateUserFolders)
 	{
-		if (Path.indexOf(m_UserDir, 0, Qt::CaseInsensitive) == 0)
-			return BoxRoot + "\\user\\current" + Path.mid(m_UserDir.length());
-		else if (Path.indexOf(m_ProgramDataDir, 0, Qt::CaseInsensitive) == 0)
-			return BoxRoot + "\\user\\all" + Path.mid(m_ProgramDataDir.length());
-		else if (Path.indexOf(m_PublicDir, 0, Qt::CaseInsensitive) == 0)
-			return BoxRoot + "\\user\\public" + Path.mid(m_PublicDir.length());
+		if (Path.indexOf(Context.UserDir, 0, Qt::CaseInsensitive) == 0)
+			return BoxRoot + "\\user\\current" + Path.mid(Context.UserDir.length());
+		else if (Path.indexOf(Context.ProgramDataDir, 0, Qt::CaseInsensitive) == 0)
+			return BoxRoot + "\\user\\all" + Path.mid(Context.ProgramDataDir.length());
+		else if (Path.indexOf(Context.PublicDir, 0, Qt::CaseInsensitive) == 0)
+			return BoxRoot + "\\user\\public" + Path.mid(Context.PublicDir.length());
 	}
 
 	if (Path.length() >= 3 && Path.left(2) == "\\\\")
@@ -2181,13 +2039,12 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 	if (Path.length() < 3 || Path.at(1) != ':')
 		return QString();
 	
-	QReadLocker Lock(&m_DriveLettersMutex);
-	QMap<QString, SDrive>::const_iterator I = m_DriveLetters.find(Path.left(3).toUpper());
-	if (I != m_DriveLetters.end())
+	QMap<QString, SDrive>::const_iterator I = Context.Drives.find(Path.left(3).toUpper());
+	if (I != Context.Drives.end())
 	{
 		if (I->Type == SDrive::EShare)
 			return BoxRoot + "\\share\\" + I->Aux + Path.mid(2);
-		else if (pBox->GetBool("UseVolumeSerialNumbers", false) && !I->Aux.isEmpty())
+		else if (Context.UseVolumeSerialNumbers && !I->Aux.isEmpty())
 			return BoxRoot + "\\drive\\" + Path.at(0) + "~" + I->Aux + Path.mid(2);
 	}
 
@@ -2197,7 +2054,7 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 
 	// todo: include snapshot locations
 
-	if (pBox->GetBool("UseVolumeSerialNumbers", false))
+	if (Context.UseVolumeSerialNumbers)
 	{
 		QDir Dir(BoxRoot + "\\drive\\");
 		foreach(const QFileInfo & Info, Dir.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot))
@@ -2212,10 +2069,11 @@ QString CSbieAPI::GetBoxedPath(CSandBox* pBox, const QString& Path, const QStrin
 	return Paths;*/
 }
 
-QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
+template <typename F>
+static QString CSbieAPI__GetRealPath(const CSbieAPI::SBoxPathContext& Context, const QString& Path, F TranslateNtPath)
 {
 	QString RealPath;
-	QString BoxRoot = pBox->m_FilePath;
+	QString BoxRoot = Context.FileRoot;
 	if (BoxRoot.right(1) == "\\") BoxRoot.truncate(BoxRoot.length() - 1);
 
 	if (Path.length() < BoxRoot.length())
@@ -2234,7 +2092,7 @@ QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
 		bool bBs = false;
 		if ((bBs = (NtFolder.count("\\") < 3))) NtFolder += "\\";
 		bool bOk;
-		QString Folder = Nt2DosPath("\\Device\\LanmanRedirector" + NtFolder, &bOk);
+		QString Folder = TranslateNtPath("\\Device\\LanmanRedirector" + NtFolder, &bOk);
 		if (!bOk) return "\\" + NtFolder;
 		if (bBs) Folder.truncate(Folder.length() - 1);
 		return Folder;
@@ -2243,11 +2101,11 @@ QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
 	if (RealPath.left(5) == "\\user")
 	{
 		if (RealPath.mid(5, 8) == "\\current")
-			return m_UserDir + RealPath.mid(5 + 8);
+			return Context.UserDir + RealPath.mid(5 + 8);
 		else if (RealPath.mid(5, 4) == "\\all")
-			return m_ProgramDataDir + RealPath.mid(5 + 4);
+			return Context.ProgramDataDir + RealPath.mid(5 + 4);
 		else if (RealPath.mid(5, 7) == "\\public")
-			return m_PublicDir + RealPath.mid(5 + 7);
+			return Context.PublicDir + RealPath.mid(5 + 7);
 	}
 
 	if (RealPath.left(6) == "\\drive") 
@@ -2257,6 +2115,18 @@ QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
 	}
 
 	return QString();
+}
+
+QString CSbieAPI::GetRealPath(CSandBox* pBox, const QString& Path)
+{
+	SBoxPathContext Context = GetBoxPathContext(NULL);
+	Context.FileRoot = pBox->m_FilePath;
+	return CSbieAPI__GetRealPath(Context, Path, [this](const QString& NtPath, bool* pOk) { return Nt2DosPath(NtPath, pOk); });
+}
+
+QString CSbieAPI::GetRealPath(const SBoxPathContext& Context, const QString& Path)
+{
+	return CSbieAPI__GetRealPath(Context, Path, [&Context](const QString& NtPath, bool* pOk) { return Nt2DosPath(Context, NtPath, pOk); });
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2396,6 +2266,25 @@ SB_RESULT(QByteArray) CSbieAPI::RC4Crypt(const QByteArray& Data)
 		return SB_ERR(rpl->h.status);
 	return CSbieResult<QByteArray>(QByteArray((char*)rpl->value, rpl->value_len));
 }
+
+//bool CSbieAPI::SvcTest()
+//{
+//	ULONG req_len = sizeof(MSG_HEADER);
+//	SScoped<MSG_HEADER> req(malloc(req_len));
+//	memset(req, 0, req_len);
+//
+//	req->length = req_len;
+//	req->msgid = MSGID_SBIE_INI_TEST;
+//	
+//	SScoped<MSG_HEADER> rpl;
+//	SB_STATUS Status = CallServer(req, &rpl);
+//	if (!Status || !rpl || rpl->status != 0)
+//		return false;
+//	
+//	UINT_PTR* Params = (UINT_PTR*)(rpl.Value() + 1);
+//
+//	return Params[0] != 0;
+//}
 
 bool CSbieAPI::GetDriverInfo(quint32 InfoClass, void* pBuffer, size_t Size)
 {
@@ -2660,63 +2549,31 @@ bool CSbieAPI::GetLog()
 
 CBoxedProcessPtr CSbieAPI::OnProcessBoxed(quint32 ProcessId, const QString& Path, const QString& Box, quint32 ParentId, const QString& CmdLine)
 {
-	CBoxedProcessPtr pProcess = m_BoxedProxesses.value(ProcessId);
-	if (pProcess)
-	{
-		// the cached entry may be stale: a terminated process whose PID got reused,
-		// or a process whose box is no longer listed (its m_pBox would be dangling)
-		CSandBoxPtr pOldBox;
-		foreach(const CSandBoxPtr& pCurBox, m_SandBoxes) {
-			if (pCurBox.data() == pProcess->m_pBox) {
-				pOldBox = pCurBox;
-				break;
-			}
-		}
-		if (!pOldBox || pProcess->IsTerminated()) {
-			if (pOldBox && pOldBox->m_ProcessList.value(ProcessId) == pProcess) {
-				pOldBox->m_ProcessList.remove(ProcessId);
-				pOldBox->m_ActiveProcessDirty = true;
-			}
-			{
-				QWriteLocker Lock(&m_BoxesLock);
-				m_BoxedProxesses.remove(ProcessId);
-			}
-			pProcess.clear();
-		}
-	}
+	CBoxedProcessPtr pProcess = CBoxAPI::OnProcessBoxed(ProcessId, Path, Box, ParentId, CmdLine);
 	if (!pProcess)
-	{
-		CSandBoxPtr pBox = GetBoxByName(Box);
-		if (!pBox)
-			return CBoxedProcessPtr();
-		
-		if (pBox->m_ActiveProcessCount == 0) {
-			pBox->m_ActiveProcessCount = 1;
-			pBox->OpenBox();
-			m_bBoxesDirty = true;
-			emit BoxOpened(pBox);
-		}
+		return pProcess;
 
-		pProcess = CBoxedProcessPtr(NewBoxedProcess(ProcessId, pBox.data()));
-		pBox->m_ProcessList.insert(ProcessId, pProcess);
-		{
-			QWriteLocker Lock(&m_BoxesLock);
-			m_BoxedProxesses.insert(ProcessId, pProcess);
-		}
-		pBox->m_ActiveProcessDirty = true;
+	// An empty configured value still counts as present; query only the first entry.
+	bool HasCommandLineRules =
+		!pProcess->m_pBox->GetText("CustomProcessCommandLine", QString(), true, true, true).isNull() ||
+		!pProcess->m_pBox->GetText("CustomChromiumFlags", QString(), true, true, true).isNull();
+	if (!HasCommandLineRules)
+		return pProcess;
 
-		UpdateProcessInfo(pProcess);
-		pProcess->InitProcessInfo();
-	}
+	// The driver notification arrives before SbieDll can rewrite the PEB command line.
+	// Refresh it after initialization instead of keeping the creation-time value.
+	auto RefreshCommandLine = [this, ProcessId]() {
+		CBoxedProcessPtr pCurrent = m_BoxedProxesses.value(ProcessId);
+		if (!pCurrent || pCurrent->IsTerminated())
+			return;
 
-	if(pProcess->m_ImageName.isEmpty())
-		pProcess->m_ImageName = Path.mid(Path.lastIndexOf("\\") + 1);
-	if (pProcess->m_ParendPID == 0)
-		pProcess->m_ParendPID = ParentId;
-	if (pProcess->m_ImagePath.isEmpty())
-		pProcess->m_ImagePath = Path;
-	if (pProcess->m_CommandLine.isEmpty() && !CmdLine.isEmpty())
-		pProcess->m_CommandLine = CmdLine;
+		QString CommandLine;
+		if (!GetProcessInfo(ProcessId, NULL, NULL, NULL, NULL, &CommandLine).IsError() && !CommandLine.isEmpty())
+			pCurrent->m_CommandLine = CommandLine;
+	};
+	QTimer::singleShot(250, this, RefreshCommandLine);
+	QTimer::singleShot(500, this, RefreshCommandLine);
+	QTimer::singleShot(1000, this, RefreshCommandLine);
 
 	return pProcess;
 }
@@ -3076,7 +2933,7 @@ SB_STATUS CSbieAPI::ExecImDisk(const QString& ImageFile, const QString& Password
 				};
 				if (NT_SUCCESS(NtReadVirtualMemory(pi.hProcess, (PVOID)pMem, pSpace, sizeof(pSpace), NULL)))
 				{
-					// to do, don't care
+					// todo, dont care
 				}
 			}
 			Status = SB_OK;
@@ -3088,6 +2945,333 @@ SB_STATUS CSbieAPI::ExecImDisk(const QString& ImageFile, const QString& Password
 
 	return Status;
 }
+
+///////////////////////////////////////////////////////////////////////////////
+// Desktop Manager
+//
+
+BOOL CALLBACK CSbieAPI__EnumDesktopsProc(LPWSTR lpszDesktop, LPARAM lParam) 
+{
+	CSbieAPI::TDesktopMap* pDesktops = (CSbieAPI::TDesktopMap*)lParam;
+	QString CurDesk = QString::fromWCharArray(lpszDesktop);
+	QString BoxDesktop = CSbieAPI::GetNameFromDesktopName(CurDesk);
+	if(!BoxDesktop.isEmpty())
+		pDesktops->insert(BoxDesktop.toLower(), CurDesk);
+    return TRUE;
+}
+
+SB_RESULT(CSbieAPI::TDesktopMap) CSbieAPI::EnumBoxDesktops()
+{
+	TDesktopMap Desktops;
+
+	HWINSTA hWinSta = GetProcessWindowStation();
+    if (hWinSta == NULL)
+        return SB_ERR(STATUS_UNSUCCESSFUL);
+
+    // Enumerate all desktops associated with the current window station
+    if (!EnumDesktopsW(hWinSta, CSbieAPI__EnumDesktopsProc, (LPARAM)&Desktops))
+        return SB_ERR(STATUS_UNSUCCESSFUL);
+
+	foreach(const CSandBoxPtr & pBox, m_SandBoxes)
+		pBox->m_Desktop = Desktops.value(pBox->m_Name.toLower());
+
+	return CSbieResult<TDesktopMap>(Desktops);
+}
+
+SB_STATUS CSbieAPI::SwitchToDesktop(const QString& Desktop)
+{
+	BOOL ok = FALSE;
+
+	HDESK hDesktop = OpenDesktopW(Desktop.toStdWString().c_str(), 0, FALSE, DESKTOP_SWITCHDESKTOP);
+	if (hDesktop != NULL) 
+	{
+		ok = SwitchDesktop(hDesktop);
+
+		CloseDesktop(hDesktop);
+	}
+
+	if(!ok)
+		return SB_ERR(STATUS_UNSUCCESSFUL);
+	return SB_OK;
+}
+
+QString CSbieAPI__GetDesktopName(HDESK hDesktop)
+{
+    wchar_t desktopName[MAX_PATH];
+	DWORD neededLength = sizeof(desktopName);
+    if (!GetUserObjectInformationW(hDesktop, UOI_NAME, desktopName, neededLength, &neededLength))
+        return QString();
+
+	return QString::fromWCharArray(desktopName);
+}
+
+QString CSbieAPI::GetCurrentDesktopName()
+{
+    HDESK hDesktop = GetThreadDesktop(GetCurrentThreadId());
+    if (hDesktop == NULL)
+		return QString();
+	return CSbieAPI__GetDesktopName(hDesktop);
+}
+
+bool CSbieAPI::IsCurrentDesktopActive()
+{
+	QString CurrentDesktop = CSbieAPI::GetCurrentDesktopName();
+	QString ActiveDesktop;
+	HDESK hInputDesktop = OpenInputDesktop(0, FALSE, DESKTOP_READOBJECTS | DESKTOP_SWITCHDESKTOP);
+	if (hInputDesktop) {
+		ActiveDesktop = CSbieAPI__GetDesktopName(hInputDesktop);
+		CloseDesktop(hInputDesktop);
+	}
+	return CurrentDesktop.compare(ActiveDesktop, Qt::CaseInsensitive) == 0;
+}
+
+QString CSbieAPI::GetNameFromDesktopName(const QString& Desktop)
+{
+	// Sandboxie_[BoxName]_Session_[Num]_Desktop
+	if (Desktop.startsWith("Sandboxie_", Qt::CaseInsensitive)) {
+		int pos = Desktop.lastIndexOf("_Session_", -1, Qt::CaseInsensitive);
+		if (pos != -1)
+			return Desktop.mid(10, pos - 10);
+	}
+	return QString();
+}
+
+SB_STATUS CSbieAPI::StartQueue(const wchar_t* QueueName) const
+{
+	SB_STATUS Status = SB_OK;
+
+    ULONG req_len;
+    CSbieAPI::SScoped<QUEUE_CREATE_RPL> rpl;
+
+    req_len = sizeof(QUEUE_CREATE_REQ);
+    CSbieAPI::SScoped<QUEUE_CREATE_REQ> req(malloc(req_len));
+	memset(req, 0, req_len);
+
+    req->h.length = req_len;
+    req->h.msgid  = MSGID_QUEUE_STARTUP;
+    wcscpy(req->queue_name, QueueName);
+
+    req->event_handle = (ULONG64)(ULONG_PTR)CreateEvent(NULL, FALSE, FALSE, NULL);
+	if (!req->event_handle)
+		return SB_ERR(STATUS_UNSUCCESSFUL);
+
+    CallServer(&req->h, &rpl);
+	if (!rpl)
+		Status = SB_ERR(STATUS_SERVER_DISABLED);
+	else if (!NT_SUCCESS(rpl->h.status))
+		Status = SB_ERR(rpl->h.status);
+	else if (WaitForSingleObject((HANDLE)(ULONG_PTR)req->event_handle, 10 * 1000) != 0)
+		Status = SB_ERR(STATUS_TIMEOUT);
+
+	CloseHandle((HANDLE)req->event_handle);
+
+    return Status;
+}
+
+SB_STATUS CSbieAPI::SendQueueReq(const wchar_t *QueueName, void *DataPtr, quint32 DataLen, quint32 *pRequestId, void **pEventHandle) const
+{
+    ULONG req_len;
+    CSbieAPI::SScoped<QUEUE_PUTREQ_RPL> rpl;
+
+    req_len = sizeof(QUEUE_PUTREQ_REQ) + DataLen;
+    CSbieAPI::SScoped<QUEUE_PUTREQ_REQ> req(malloc(req_len));
+	memset(req, 0, req_len);
+
+    req->h.length = req_len;
+    req->h.msgid  = MSGID_QUEUE_PUTREQ;
+    wcscpy(req->queue_name, QueueName);
+    req->data_len = DataLen;
+    memcpy(req->data, DataPtr, DataLen);
+
+    req->event_handle = (ULONG64)(ULONG_PTR)CreateEvent(NULL, FALSE, FALSE, NULL);
+	if (!req->event_handle)
+		return SB_ERR(STATUS_UNSUCCESSFUL);
+
+    CallServer(&req->h, &rpl);
+	if (!rpl) {
+		CloseHandle((HANDLE)req->event_handle);
+		return SB_ERR(STATUS_SERVER_DISABLED);
+	}
+	if (!NT_SUCCESS(rpl->h.status)) {
+		CloseHandle((HANDLE)req->event_handle);
+		return SB_ERR(rpl->h.status);
+	}
+
+    *pRequestId = rpl->req_id;
+    *pEventHandle = (void*)(ULONG_PTR)req->event_handle;
+    return SB_OK;
+}
+
+SB_STATUS CSbieAPI::GetQueueRpl(const wchar_t *QueueName, quint32 RequestId, void **pDataPtr, quint32 *pDataLen) const
+{
+    NTSTATUS status;
+    QUEUE_GETRPL_REQ req;
+	CSbieAPI::SScoped<QUEUE_GETRPL_RPL> rpl;
+
+    req.h.length = sizeof(QUEUE_GETRPL_REQ);
+    req.h.msgid  = MSGID_QUEUE_GETRPL;
+    wcscpy(req.queue_name, QueueName);
+    req.req_id = RequestId;
+
+    CallServer(&req.h, &rpl);
+    if (! rpl)
+        return SB_ERR(STATUS_SERVER_DISABLED);
+	if (!NT_SUCCESS(rpl->h.status))
+		return SB_ERR(rpl->h.status);
+
+    *pDataLen = rpl->data_len;
+    *pDataPtr = malloc(rpl->data_len);
+    memcpy(*pDataPtr, rpl->data, rpl->data_len);
+    return SB_OK;
+}
+
+#ifdef SANDBOXIE_DESKTOP
+SB_STATUS CSbieAPI::CallGuiProxy(void* req, size_t req_len, SScopedVoid* prpl) const
+{
+	WCHAR QueueName[32];
+	_snwprintf(QueueName, ARRAYSIZE(QueueName), L"*GUIPROXY_%08X", m->sessionId);
+
+	quint32 req_id = 0;
+	HANDLE event = NULL;
+	SB_STATUS Status = SendQueueReq(QueueName, req, req_len, &req_id, &event);
+
+	if (Status.IsError() && Status.GetStatus() == STATUS_OBJECT_NAME_NOT_FOUND) 
+	{
+		Status = StartQueue(QueueName);
+		if (!Status.IsError())
+			Status = SendQueueReq(QueueName, req, req_len, &req_id, &event);
+	}
+
+	if(!Status.IsError()) {
+        if (WaitForSingleObject(event, 10 * 1000) != 0)
+            Status = SB_ERR(STATUS_TIMEOUT);
+    }
+
+	if(event)
+		CloseHandle(event);
+
+    if(!Status.IsError()) 
+	{
+		quint32 data_len = 0;
+		void *data = NULL;
+        Status = GetQueueRpl(QueueName, req_id, &data, &data_len);
+
+        if(!Status.IsError()) 
+		{
+            if (data_len >= sizeof(ULONG) && *(ULONG *)data) {
+                Status = SB_ERR(*(ULONG *)data);
+				free(data);
+            } else
+				prpl->Assign(data, data_len);
+        }
+    }
+
+	return Status;
+}
+
+QByteArray CSbieAPI::PrintDesktop(const QString& BoxName, quint32 width, quint32 height, quint32 flags)
+{
+    GUI_PRINT_DESKTOP_REQ req;
+    req.msgid = GUI_PRINT_DESKTOP;
+	BoxName.toWCharArray(req.boxname); // fix-me: potential overflow
+	req.boxname[BoxName.size()] = L'\0';
+	req.width = width;
+	req.height = height;
+	req.flags = flags;
+
+	SScoped<GUI_PRINT_DESKTOP_RPL> rpl;
+	SB_STATUS Status = CallGuiProxy(&req, sizeof(req), &rpl);
+	if (Status.IsError()) {
+		qWarning() << "PrintDesktop failed, status=" << Qt::hex << (quint32)Status.GetStatus();
+		return QByteArray();
+	}
+
+	return DecodeFrameReply(rpl.Value(), (int)rpl.Size());
+}
+
+// Normalize a PrintDesktop/PrintWindow reply into a self-contained buffer
+// (header + pixels). If the reply used the shared-memory transport, map the
+// section (cached per generation) and copy the pixels out.
+QByteArray CSbieAPI::DecodeFrameReply(void* rplData, int rplSize)
+{
+	GUI_PRINT_DESKTOP_RPL* prpl = (GUI_PRINT_DESKTOP_RPL*)rplData;
+	const int hdrLen = FIELD_OFFSET(GUI_PRINT_DESKTOP_RPL, Data);
+
+	if (prpl->Transport == 1) {
+		// pixels are in a shared section; the handle is already duplicated into
+		// this process. Map it once per generation and reuse across frames.
+		if (prpl->Generation != m->FrameGen || m->FrameView == NULL) {
+			if (m->FrameView) { UnmapViewOfFile(m->FrameView); m->FrameView = NULL; }
+			if (m->FrameHandle) { CloseHandle(m->FrameHandle); m->FrameHandle = NULL; }
+			m->FrameHandle = (HANDLE)(ULONG_PTR)prpl->SharedHandle;
+			m->FrameView = MapViewOfFile(m->FrameHandle, FILE_MAP_READ, 0, 0, 0);
+			m->FrameGen = prpl->Generation;
+		}
+		else if ((HANDLE)(ULONG_PTR)prpl->SharedHandle != m->FrameHandle) {
+			CloseHandle((HANDLE)(ULONG_PTR)prpl->SharedHandle); // stray dup
+		}
+		if (!m->FrameView)
+			return QByteArray();
+
+		QByteArray out;
+		out.resize(hdrLen + (int)prpl->Size);
+		memcpy(out.data(), prpl, hdrLen);
+		memcpy(out.data() + hdrLen, m->FrameView, prpl->Size);
+		return out;
+	}
+
+	return QByteArray((char*)rplData, rplSize);
+}
+
+QByteArray CSbieAPI::PrintWindowById(const QString& BoxName, quint64 hwnd, quint32 flags, quint32 bgColor)
+{
+	GUI_PRINT_WINDOW_REQ req;
+	req.msgid = GUI_PRINT_WINDOW;
+	BoxName.toWCharArray(req.boxname); // fix-me: potential overflow
+	req.boxname[BoxName.size()] = L'\0';
+	req.hwnd = hwnd;
+	req.flags = flags;
+	req.bgColor = bgColor;
+
+	SScoped<GUI_PRINT_WINDOW_RPL> rpl;
+	SB_STATUS Status = CallGuiProxy(&req, sizeof(req), &rpl);
+	if (Status.IsError())
+		return QByteArray();
+
+	return DecodeFrameReply(rpl.Value(), (int)rpl.Size());
+}
+
+bool CSbieAPI::WindowCommand(const QString& BoxName, quint64 hwnd, quint32 flags, qint32 x, qint32 y, qint32 w, qint32 h)
+{
+	GUI_MOVE_WINDOW_REQ req;
+	req.msgid = GUI_MOVE_WINDOW;
+	BoxName.toWCharArray(req.boxname); // fix-me: potential overflow
+	req.boxname[BoxName.size()] = L'\0';
+	req.hwnd = hwnd;
+	req.x = x; req.y = y; req.w = w; req.h = h;
+	req.flags = flags;
+
+	SScoped<GUI_MOVE_WINDOW_RPL> rpl;
+	SB_STATUS Status = CallGuiProxy(&req, sizeof(req), &rpl);
+	return !Status.IsError();
+}
+
+bool CSbieAPI::DesktopAction(const QString& BoxName, quint32 msg, quint64 wParam, quint64 lParam)
+{
+    GUI_DESKTOP_ACTION_REQ req;
+    req.msgid = GUI_DESKTOP_ACTION;
+	BoxName.toWCharArray(req.boxname); // fix-me: potential overflow
+	req.boxname[BoxName.size()] = L'\0';
+	req.msg = msg;
+	req.wParam = wParam;
+	req.lParam = lParam;
+
+	SScoped<GUI_DESKTOP_ACTION_RPL> rpl;
+	SB_STATUS Status = CallGuiProxy(&req, sizeof(req), &rpl);
+
+	return !Status.IsError();
+}
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 // Monitor

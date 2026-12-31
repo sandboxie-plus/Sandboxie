@@ -2,7 +2,7 @@
 #include <QNetworkReply>
 #include <functional>
 #include <QFileInfo>
-#include "../../QSbieAPI/SbieAPI.h"
+#include "BoxBackend.h"
 
 //
 // CBoxReport - diagnostic capture and issue submission.

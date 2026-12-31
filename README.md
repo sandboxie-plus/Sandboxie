@@ -172,6 +172,7 @@ If you find Sandboxie useful, then feel free to contribute through our [Contribu
 - czoins - Arabic
 - yuhao2348732, 0x391F, nkh0472, yfdyh000, gexgd0419, Zerorigin, UnnamedOrange, DevSplash, Becods, okrc, 4rt3mi5, sepcnt, fzxx, Vstory, GT-Stardust, habatake, mihomoQ - Simplified Chinese
 - TragicLifeHu, Hulen, xiongsp, habatake, mihomoQ - Traditional Chinese
+- vrablikr-max - Czech
 - RockyTDR - Dutch
 - imalyzer - Farsi
 - clexanis, Mmoi-Fr, hippalectryon-0, Monsieur Pissou - French (provided by email)
@@ -194,7 +195,7 @@ Before submitting a translation, read the [translation collaboration and attribu
 
 ## 📚 Documentation Translators
 
-- Vstory, GT-Stardust, wzxjohn, SOLEADO20, habatake, YuHuanTin, darkskygit, oddwatcher - Simplified Chinese
+- Vstory, GT-Stardust, wzxjohn, SOLEADO20, habatake, YuHuanTin, darkskygit, oddwatcher, mihomoQ, liyiming986 - Simplified Chinese
 - hisamotodev - Japanese
 
 All documentation translators are encouraged to look at the [Multilingual Translation Contribution Guide](https://github.com/sandboxie-plus/sandboxie-docs/issues/175#issuecomment-2840258519) before sending a translation.

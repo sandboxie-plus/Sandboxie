@@ -10,7 +10,9 @@
 #include "../QSbieAPI/Sandboxie/SbieTemplates.h"
 #include "../QSbieAPI/SbieUtils.h"
 #include "OptionsWindow.h"
-#include "../OnlineUpdater.h"
+#include "../SbieSupport.h"
+#include "../../Support/SupportPage.h"
+#include "../../Support/UpdaterPage.h"
 #include "../MiscHelpers/Archive/ArchiveFS.h"
 #include <QJsonDocument>
 #include "../Helpers/StorageInfo.h"
@@ -22,15 +24,21 @@
 #include "Helpers/TabOrder.h"
 #include "../MiscHelpers/Common/CodeEdit.h"
 #include "Helpers/IniHighlighter.h"
+#include "DocumentationWindow.h"
+#include <QTabBar>
+#include "../Helpers/Documentation.h"
+#include <QHeaderView>
+#include <QDateTime>
 #include "../MiscHelpers/Common/CheckableMessageBox.h"
 #include <QFileIconProvider>
-#include <QRegularExpression>
 #include <QScreen>
 #include <QSet>
 
 
+#ifdef _WIN32
 #include <windows.h>
 #include <shellapi.h>
+#endif
 
 static int CGetWindowsMonitorNumber(const QString& screenName)
 {
@@ -55,6 +63,7 @@ static int CGetWindowsMonitorNumber(const QString& screenName)
 
 static int CGetDisplayNumberForScreen(QScreen* screen)
 {
+#ifdef _WIN32
 	if (!screen)
 		return -1;
 
@@ -77,6 +86,11 @@ static int CGetDisplayNumberForScreen(QScreen* screen)
 		return displayNumber;
 
 	return -1;
+#else
+	// screens have no numbers of their own here: the place in Qt's list, from 1
+	int Index = QGuiApplication::screens().indexOf(screen);
+	return Index == -1 ? -1 : Index + 1;
+#endif
 }
 
 static constexpr int c_MonitorLabelBaseRole = Qt::UserRole + 100;
@@ -184,9 +198,6 @@ static bool CSettingsWindow__IsPendingHighlightEnabled(Qt::CheckState state)
 
 quint32 g_FeatureFlags = 0;
 
-QByteArray g_Certificate;
-SCertInfo g_CertInfo = { 0 };
-
 void COptionsWindow__AddCertIcon(QWidget* pOriginalWidget, bool bAdvanced = false);
 
 CSettingsWindow::CSettingsWindow(QWidget* parent)
@@ -204,6 +215,17 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, theGUI->IsAlwaysOnTop());
 
 	ui.setupUi(this);
+
+	// "Support && Updates": the certificate and the updater (Support\SupportPage, Support\UpdaterPage)
+	m_pSupportPage = new CSupportPage(this);
+	ui.tabsSupport->insertTab(0, m_pSupportPage, m_pSupportPage->windowTitle());
+	m_pUpdaterPage = new CUpdaterPage(this);
+	AddIconToLabel(m_pUpdaterPage->ui.lblUpdates, CSandMan::GetIcon("Update").pixmap(16, 16));
+	ui.tabsSupport->insertTab(1, m_pUpdaterPage, m_pUpdaterPage->windowTitle());
+	// Let the tab background show through the frameless documentation scroll area.
+	ui.scrollDocumentation->viewport()->setAutoFillBackground(false);
+	ui.documentationContents->setAutoFillBackground(false);
+	BindSettingHelp();
 	this->setWindowTitle(tr("Sandboxie Plus - Global Settings"));
 
 	if (theConf->GetBool("Options/AltRowColors", false)) {
@@ -230,6 +252,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsGeneral->setTabIcon(0, CSandMan::GetIcon("Presets"));
 	ui.tabsGeneral->setTabIcon(1, CSandMan::GetIcon("Notification"));
 	ui.tabsGeneral->setTabIcon(2, CSandMan::GetIcon("ChatBot"));
+	ui.tabsGeneral->setTabIcon(ui.tabsGeneral->indexOf(ui.tabDocumentation), CSandMan::GetIcon("Help"));
 
 	ui.tabsShell->setCurrentIndex(0);
 	ui.tabsShell->setTabIcon(0, CSandMan::GetIcon("Windows"));
@@ -239,6 +262,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsGUI->setCurrentIndex(0);
 	ui.tabsGUI->setTabIcon(0, CSandMan::GetIcon("Interface"));
 	ui.tabsGUI->setTabIcon(1, CSandMan::GetIcon("Monitor"));
+	ui.tabsGUI->setTabIcon(2, CSandMan::GetIcon("Window"));
 
 	ui.tabsAddons->setCurrentIndex(0);
 	ui.tabsAddons->setTabIcon(0, CSandMan::GetIcon("Plugin"));
@@ -247,6 +271,13 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsSupport->setCurrentIndex(0);
 	ui.tabsSupport->setTabIcon(0, CSandMan::GetIcon("Cert"));
 	ui.tabsSupport->setTabIcon(1, CSandMan::GetIcon("ReloadIni"));
+#ifdef SBIE_HAS_DIAG_EVENTS
+	ui.tabsSupport->setTabIcon(2, CSandMan::GetIcon("FirstAid"));
+#else
+	// no diagnostic event collection in this build, so no page to configure it
+	delete ui.tabDiagnostics;
+	ui.tabDiagnostics = NULL;
+#endif
 
 	ui.tabsAdvanced->setCurrentIndex(0);
 	ui.tabsAdvanced->setTabIcon(0, CSandMan::GetIcon("Options"));
@@ -262,15 +293,13 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.tabsTemplates->setTabIcon(1, CSandMan::GetIcon("Template"));
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
 	AddIconToLabel(ui.lblGeneral, CSandMan::GetIcon("Options").pixmap(size,size));
 	AddIconToLabel(ui.lblRecovery, CSandMan::GetIcon("Recover").pixmap(size,size));
 	AddIconToLabel(ui.lblNotify, CSandMan::GetIcon("Notification").pixmap(size,size));
 	AddIconToLabel(ui.lblMessages, CSandMan::GetIcon("Email").pixmap(size,size));
 	//AddIconToLabel(ui.lblMessages, CSandMan::GetIcon("Filter").pixmap(size,size));
 	AddIconToLabel(ui.lblAI, CSandMan::GetIcon("ChatBot").pixmap(size,size));
+	AddIconToLabel(ui.lblDocumentationHeader, CSandMan::GetIcon("Help").pixmap(size,size));
 
 	AddIconToLabel(ui.lblStartUp, CSandMan::GetIcon("Start").pixmap(size,size));
 	AddIconToLabel(ui.lblRunBoxed, CSandMan::GetIcon("Run").pixmap(size,size));
@@ -293,7 +322,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	AddIconToLabel(ui.lblIni, CSandMan::GetIcon("Editor").pixmap(size,size));
 	AddIconToLabel(ui.lblProtection, CSandMan::GetIcon("Lock").pixmap(size,size));
 
-	AddIconToLabel(ui.lblUpdates, CSandMan::GetIcon("Update").pixmap(size,size));
+	AddIconToLabel(ui.lblHelp, CSandMan::GetIcon("FirstAid").pixmap(size,size));
 
 	int iViewMode = theConf->GetInt("Options/ViewMode", 1);
 
@@ -304,6 +333,9 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 		else 
 			ui.tabs->removeTab(7); // ini edit
 	}*/
+
+	// what this kind of box does not have goes out of sight
+	ApplyPlatform();
 
 	ui.tabs->setCurrentIndex(0);
 
@@ -368,6 +400,14 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 		CAddMonitorComboItem(pCombo, keepCurrentLabel, -1, true);
 		CAddMonitorComboItem(pCombo, activeMonitorLabel, -3);
 		CAddMonitorComboItem(pCombo, primaryMonitorLabel, 0);
+
+		// Activating the displayed fallback is also an explicit choice.
+		connect(pCombo, QOverload<int>::of(&QComboBox::activated), this, [this, pCombo](int) {
+			if (m_UnresolvedWindowMonitors.remove(pCombo)) {
+				CUpdateMonitorComboFallbackLabel(pCombo, -1, false);
+				OnOptChanged();
+			}
+		});
 	};
 
 	addWindowMonitorOptions(ui.cmbLaunchMonitor, false);
@@ -375,6 +415,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	addWindowMonitorOptions(ui.cmbRecoveryLaunchMonitor, true);
 	addWindowMonitorOptions(ui.cmbNotificationLaunchMonitor, true);
 	addWindowMonitorOptions(ui.cmbSupportDialogLaunchMonitor, true);
+	addWindowMonitorOptions(ui.cmbDocumentationLaunchMonitor, true);
 
 	CAddMonitorComboItem(ui.cmbFallbackActiveMonitor, tr("Disabled"), -4);
 	CAddMonitorComboItem(ui.cmbFallbackActiveMonitor, sameAsMainLabel, -2);
@@ -401,6 +442,9 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	for (int i = 0; i < screens.count(); i++) {
 		QScreen* screen = screens[i];
 		int displayId = CGetDisplayNumberForScreen(screen);
+		// Only use list indices when the entire desktop lacks display numbers.
+		if (displayId <= 0 && !windowsDisplayIds.isEmpty())
+			continue;
 
 		int displayLabelNumber = -1;
 		if (displayId > 0) {
@@ -437,6 +481,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 		CAddMonitorComboItem(ui.cmbRecoveryLaunchMonitor, entry.label, entry.monitorSettingData);
 		CAddMonitorComboItem(ui.cmbNotificationLaunchMonitor, entry.label, entry.monitorSettingData);
 		CAddMonitorComboItem(ui.cmbSupportDialogLaunchMonitor, entry.label, entry.monitorSettingData);
+		CAddMonitorComboItem(ui.cmbDocumentationLaunchMonitor, entry.label, entry.monitorSettingData);
 	}
 
 	ui.cmbGrouping->addItem(tr("Remember previous state"), 0);
@@ -446,21 +491,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.cmbDPI->addItem(tr("None"), 0);
 	ui.cmbDPI->addItem(tr("Native"), 1);
 	ui.cmbDPI->addItem(tr("Qt"), 2);
-
-	ui.cmbInterval->addItem(tr("Every Day"), 1 * 24 * 60 * 60);
-	ui.cmbInterval->addItem(tr("Every Week"), 7 * 24 * 60 * 60);
-	ui.cmbInterval->addItem(tr("Every 2 Weeks"), 14 * 24 * 60 * 60);
-	ui.cmbInterval->addItem(tr("Every 30 days"), 30 * 24 * 60 * 60);
-
-	ui.cmbUpdate->addItem(tr("Ignore"), "ignore");
-	ui.cmbUpdate->addItem(tr("Notify"), "notify");
-	ui.cmbUpdate->addItem(tr("Download & Notify"), "download");
-	ui.cmbUpdate->addItem(tr("Download & Install"), "install");
-	
-	//ui.cmbRelease->addItem(tr("Ignore"), "ignore");
-	ui.cmbRelease->addItem(tr("Notify"), "notify");
-	ui.cmbRelease->addItem(tr("Download & Notify"), "download");
-	ui.cmbRelease->addItem(tr("Download & Install"), "install");
 
 	int FontScales[] = { 75,100,125,150,175,200,225,250,275,300,350,400, 0 };
 	for (int* pFontScales = FontScales; *pFontScales != 0; pFontScales++)
@@ -477,15 +507,15 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	m_HoldChange = false;
 	m_SkipSaveOnToggle = false;
 
+#ifdef _WIN32
 	DWORD logical_drives = GetLogicalDrives();
 	for (CHAR search = 'D'; search <= 'Z'; search++) {
 		if ((logical_drives & (1 << (search - 'A'))) == 0)
 			ui.cmbRamLetter->addItem(QString("%1:\\").arg(QChar(search)));
 	}
+#endif
 
-	ui.fileRoot->addItem("\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%");
-	ui.fileRoot->addItem("\\??\\%SystemDrive%\\Sandbox\\%SANDBOX%");
-    ui.fileRoot->addItem("\\??\\%SystemDrive%\\Users\\%USER%\\Sandbox\\%SANDBOX%");
+	ui.fileRoot->addItems(theAPI->GetStdBoxLocations());
 
 	ui.regRoot->addItem("\\REGISTRY\\USER\\Sandbox_%USER%_%SANDBOX%");
 
@@ -506,6 +536,46 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.uiLang, SIGNAL(currentIndexChanged(int)), this, SLOT(OnChangeGUI()));
 
 	connect(ui.chkSandboxUrls, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationOnlineSource, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationMode, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationMode, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int mode) {
+		ui.chkDocumentationFallback->setEnabled(mode > 0);
+	});
+	connect(ui.chkDocumentationFallback, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationSource, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	ui.tabDocumentation->installEventFilter(this);
+	// The built-in viewer and GitHub documentation are premium features: without an
+	// active supporter certificate this page is disabled and the sandboxie-plus.com
+	// website is used (enforced in CSandMan::ChooseDocumentationTarget / UseDocumentationWebsite).
+	if (!g_CertInfo.active)
+		ui.tabDocumentation->setEnabled(false);
+	// Selecting the disabled page explains why, like the DNS/proxy pages in box options.
+	connect(ui.tabsGeneral, &QTabWidget::currentChanged, this, [this](int) {
+		if (ui.tabsGeneral->currentWidget() == ui.tabDocumentation && !ui.tabDocumentation->isEnabled())
+			theGUI->ShowDocumentationInfo(this, false);
+	});
+	connect(ui.chkDocumentationIndex, &QCheckBox::toggled, ui.chkDocumentationCache, &QWidget::setEnabled);
+	connect(ui.chkDocumentationIndex, &QCheckBox::toggled, this, &CSettingsWindow::OnOptChanged);
+	connect(ui.chkDocumentationCache, &QCheckBox::toggled, this, &CSettingsWindow::OnOptChanged);
+	auto* packageHeader = ui.treeDocumentationPackages->header();
+	packageHeader->setStretchLastSection(true);
+	packageHeader->setMinimumSectionSize(48);
+	packageHeader->setSectionResizeMode(QHeaderView::Interactive);
+	ui.treeDocumentationPackages->setTextElideMode(Qt::ElideMiddle);
+	connect(ui.cmbDocumentationLanguage, &QComboBox::currentIndexChanged, this, &CSettingsWindow::RefreshDocumentationPackages);
+	connect(ui.cmbDocumentationLanguage, &QComboBox::currentIndexChanged, this, &CSettingsWindow::OnOptChanged);
+	connect(ui.btnReloadDocumentation, &QPushButton::clicked, theGUI, &CSandMan::ReloadDocumentation);
+	connect(theGUI, &CSandMan::DocumentationChanged, this, [this](bool reloaded) {
+		if (reloaded || ui.tabDocumentation->isVisible() || ui.cmbDocumentationLanguage->count())
+			RefreshDocumentationLanguages(reloaded);
+	});
+	connect(theGUI, &CSandMan::DocumentationSourceChanged, this, [this](int source) {
+		QSignalBlocker blocker(ui.cmbDocumentationSource);
+		ui.cmbDocumentationSource->setCurrentIndex(source);
+		m_PendingChanges.CaptureValueBaseline(ui.cmbDocumentationSource, source);
+		m_DocumentationSourcePending = false;
+		ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings() || m_IniHelpPending);
+	});
 	connect(ui.chkAutoTerminate, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkMonitorSize, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkPanic, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
@@ -534,9 +604,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	connect(ui.chkUseW11Style, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkRandomGuidName, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.chkMcpEnabled, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.chkMcpPairing, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.cmbMcpConsent, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	QOperatingSystemVersion current = QOperatingSystemVersion::current();
 	ui.chkUseW11Style->setEnabled(current.majorVersion() == 10 && current.microVersion() >= 22000); // Windows 10 22000+ (Windows 11)
 	//
@@ -617,6 +684,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.chkColorIcons, SIGNAL(stateChanged(int)), this, SLOT(OnChangeGUI()));
 	connect(ui.chkOverlayIcons, SIGNAL(stateChanged(int)), this, SLOT(OnChangeGUI()));
 	connect(ui.chkHideCore, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.chkPauseRefreshOnInteraction, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkHighlightPendingChanges, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbGrouping, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
@@ -624,6 +692,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.cmbRecoveryLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbNotificationLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbSupportDialogLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
+	connect(ui.cmbDocumentationLaunchMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.cmbFallbackActiveMonitor, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
 
 
@@ -687,7 +756,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	// Advanced Config
 	connect(ui.cmbDefault, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
-	connect(ui.chkAutoRoot, SIGNAL(stateChanged(int)), this, SLOT(OnRootChanged())); // not sbie ini
+	connect(ui.chkAutoRoot, SIGNAL(stateChanged(int)), this, SLOT(OnRootChanged()));
 	connect(ui.fileRoot, SIGNAL(currentTextChanged(const QString&)), this, SLOT(OnGeneralChanged()));
 	connect(ui.chkLockBox, SIGNAL(stateChanged(int)), this, SLOT(OnGeneralChanged()));
 	connect(ui.regRoot, SIGNAL(currentTextChanged(const QString&)), this, SLOT(OnGeneralChanged()));
@@ -706,7 +775,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.cmbBoxAliasDisplayMode, SIGNAL(currentIndexChanged(int)), this, SLOT(OnGeneralChanged()));
 	m_GeneralChanged = false;
 
-	connect(ui.chkWatchConfig, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged())); // not sbie ini
+	connect(ui.chkWatchConfig, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 
 	connect(ui.btnAddBox, SIGNAL(clicked(bool)), this, SLOT(OnImportBox()));
 	connect(ui.btnMkBox, SIGNAL(clicked(bool)), this, SLOT(OnMakeBox()));
@@ -761,10 +830,10 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	ui.chkNoCompat->setChecked(!theConf->GetBool("Options/AutoRunSoftCompat", true));
 	m_UpdateTemplatesText = ui.lblUpdateTemplates->text();
 	UpdateCompatStatus();
-	connect(theAPI, &CSbieAPI::StatusChanged, this, &CSettingsWindow::UpdateCompatStatus);
+	connect(theAPI, &CBoxAPI::StatusChanged, this, &CSettingsWindow::UpdateCompatStatus);
 	connect(theGUI, &CSandMan::CompatCheckChanged, this, [this]() {
 		UpdateCompatStatus();
-		if (!theGUI->IsCompatCheckRunning())
+		if (theGUI && theAPI && !theGUI->IsCompatCheckRunning())
 			OnCompat();
 	});
 
@@ -794,30 +863,21 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	});
 	//
 
-	// Support
-	InitSupport();
+	// Support and updates: the pages' own signals; their options report to OnOptChanged
+	m_pSupportPage->ConnectSignals(this, SLOT(OnOptChanged()));
+	m_PendingChanges.ExcludeValue(m_pSupportPage->ui.txtCertificate);
+	m_PendingChanges.ExcludeValue(m_pSupportPage->ui.txtSerial);
+	m_pUpdaterPage->ConnectSignals(this, SLOT(OnOptChanged()));
 
 	//
 
-	connect(ui.lblCurrent, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	connect(ui.lblStable, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	connect(ui.lblPreview, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	connect(ui.lblInsider, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-	//connect(ui.lblInsiderInfo, SIGNAL(linkActivated(const QString&)), this, SLOT(OnUpdate(const QString&)));
-
-	connect(ui.chkAutoUpdate, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-
-	connect(ui.cmbInterval, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
-
-	connect(ui.radStable, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-	connect(ui.radPreview, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-	connect(ui.radInsider, SIGNAL(toggled(bool)), this, SLOT(UpdateUpdater()));
-
-	connect(ui.cmbUpdate, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
-	connect(ui.cmbRelease, SIGNAL(currentIndexChanged(int)), this, SLOT(OnOptChanged()));
-
-	connect(ui.chkUpdateIssues, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
-	connect(ui.chkUpdateAddons, SIGNAL(toggled(bool)), this, SLOT(OnOptChanged()));
+#ifdef SBIE_HAS_DIAG_EVENTS
+	connect(ui.chkNoDiagData, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.chkDiagMonitor, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.radDiagNotify, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.chkQuickDiag, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+	connect(ui.radAutoReport, SIGNAL(toggled(bool)), this, SLOT(OnDiagChanged()));
+#endif
 
 	//
 
@@ -855,6 +915,8 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	// Create initial highlighter and editor
 	m_pIniHighlighter = new CIniHighlighter(theGUI->m_DarkTheme, nullptr, m_IniValidationEnabled);
 	m_pCodeEdit = new CCodeEdit(m_pIniHighlighter);
+	m_pCodeEdit->GetTextEdit()->setReadOnly(!ui.btnEditIni->isEnabled());
+	m_pControlHelp->AttachEditor(m_pCodeEdit->GetTextEdit());
 	m_pCodeEdit->SetLineNumbersVisible(theConf->GetBool("Options/ShowIniLineNumbers", true));
 	m_pCodeEdit->installEventFilter(this);
 	ui.txtIniSection->parentWidget()->layout()->replaceWidget(ui.txtIniSection, m_pCodeEdit);
@@ -921,7 +983,6 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	if (!g_CertInfo.active) {
 		//COptionsWindow__AddCertIcon(ui.chkUpdateTemplates);
-		COptionsWindow__AddCertIcon(ui.chkUpdateIssues);
 		COptionsWindow__AddCertIcon(ui.chkRamDisk);
 		COptionsWindow__AddCertIcon(ui.chkSandboxUsb);
 	}
@@ -931,10 +992,16 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	restoreGeometry(theConf->GetBlob("SettingsWindow/Window_Geometry"));
 
 	foreach(QTreeWidget * pTree, this->findChildren<QTreeWidget*>()) {
+		// Package columns always follow the viewport, not previously saved path widths.
+		if (pTree == ui.treeDocumentationPackages)
+			continue;
 		QByteArray Columns = theConf->GetBlob("SettingsWindow/" + pTree->objectName() + "_Columns");
 		if (!Columns.isEmpty()) 
 			pTree->header()->restoreState(Columns);
 		}
+
+	for (auto* bar : ui.tabs->findChildren<QTabBar*>())
+		bar->installEventFilter(m_pControlHelp);
 
 	int iOptionTree = theConf->GetInt("Options/OptionTree", 2);
 	if (iOptionTree == 2)
@@ -1052,6 +1119,7 @@ void CSettingsWindow::OnSetTree()
 {
 	if (!ui.tabs) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
+	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
 	ui.tabs->deleteLater();
 	ui.tabs = NULL;
@@ -1061,15 +1129,19 @@ CSettingsWindow::~CSettingsWindow()
 {
 	theConf->SetBlob("SettingsWindow/Window_Geometry",saveGeometry());
 
-	foreach(QTreeWidget * pTree, this->findChildren<QTreeWidget*>()) 
-		theConf->SetBlob("SettingsWindow/" + pTree->objectName() + "_Columns", pTree->header()->saveState());
+	foreach(QTreeWidget * pTree, this->findChildren<QTreeWidget*>()) {
+		if (pTree != ui.treeDocumentationPackages)
+			theConf->SetBlob("SettingsWindow/" + pTree->objectName() + "_Columns", pTree->header()->saveState());
+	}
 }
 
 void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
 {
 	QWidget* pWidget = this->findChild<QWidget*>("tab" + Name);
 	if ((pWidget == ui.tabCompat || pWidget == ui.tabAppCompat) && !m_CompatLoaded && theAPI->IsConnected())
+#ifdef _WIN32
 		LoadCompat(theGUI->GetCompat()->GetTemplates().isEmpty());
+#endif
 
 	if (ui.tabs) {
 		
@@ -1095,7 +1167,7 @@ void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
 	if (pWidget == ui.tabLocalTemplates && theAPI->IsConnected())
 		LoadTemplates();
 	if(pWidget == ui.tabSupport)
-		ui.chkNoCheck->setVisible(true);
+		m_pSupportPage->ui.chkNoCheck->setVisible(true);
 
 	if (bExclusive) {
 		if (ui.tabs)
@@ -1118,8 +1190,186 @@ void CSettingsWindow::closeEvent(QCloseEvent *e)
 	this->deleteLater();
 }
 
+void CSettingsWindow::BindSettingHelp()
+{
+	auto* help = new CControlHelp(this, 'g');
+	m_pControlHelp = help;
+	help->EnableFollowing();
+	// Apply stays enabled after saving. Track the two edit sources independently.
+	help->SetPendingCheck([this]() { return HasPendingSettings() || m_IniHelpPending; });
+
+	auto setGuide = [](const QString& path, std::initializer_list<QWidget*> widgets) {
+		const QString url = QStringLiteral("sbie://docs/") + path;
+		for (QWidget* widget : widgets)
+			widget->setProperty("documentationGuide", url);
+	};
+	setGuide("PlusContent/GlobalSettings/", { ui.tabGeneral, ui.tab_3 });
+	setGuide("PlusContent/OfflineDocumentation/", { ui.tabDocumentation });
+	setGuide("PlusContent/ShellIntegration/", { ui.tabShell, ui.tabWindows });
+	setGuide("PlusContent/SystemTray/", { ui.tabTray });
+	setGuide("PlusContent/UserInterface/", { ui.tabGUI, ui.tabUI });
+	setGuide("PlusContent/UserInterface/#interface-options", { ui.tab });
+	setGuide("PlusContent/UserInterface/#window-options", { ui.tabWindowLocation });
+	setGuide("PlusContent/GlobalSettings/#sandboxie-config", { ui.tabSandbox });
+	setGuide("Content/ConfigurationProtection/", { ui.tabLock });
+	setGuide("PlusContent/SoftwareCompatibility/", { ui.tabCompat, ui.tabAppCompat, ui.tabLocalTemplates });
+	setGuide("PlusContent/AddOnsManager/", { ui.tabAddons, ui.tabAddonList });
+	setGuide("PlusContent/GlobalSettings/#notifications", { ui.tab_4 });
+	setGuide("PlusContent/ai-agent-administration/", { ui.tab_2 });
+	setGuide("Content/RunCommand/", { ui.tabRun });
+	setGuide("PlusContent/RamDiskSupport/", { ui.tabAddonConfig });
+	setGuide("Content/ProgramForcingControls/", { ui.tabAlert, ui.tabForce });
+	setGuide("PlusContent/USBSandboxing/", { ui.tabUSB });
+	setGuide("Content/SandboxieIni/", { ui.tabEdit });
+
+	// Manager preferences have a page guide rather than an INI setting name.
+	auto bindGuide = [help](const QString& title, const QString& path, std::initializer_list<QWidget*> controls) {
+		auto* guide = help->CreateGuide(title, path);
+		for (auto* control : controls) {
+			help->BindTopics(control, {}, 0, guide);
+			if (auto* combo = qobject_cast<QComboBox*>(control))
+				help->BindCombo(combo, [](int) { return QStringList(); });
+		}
+		return guide;
+	};
+	bindGuide(tr("Global Settings"), "PlusContent/GlobalSettings", { ui.uiLang });
+	auto* monitorGuide = bindGuide(ui.lblWindowLocation->text(), "PlusContent/UserInterface",
+		{ ui.lblDocumentationLaunchMonitor, ui.cmbDocumentationLaunchMonitor });
+	monitorGuide->setData(ui.tabWindowLocation->property("documentationGuide"));
+	bindGuide(tr("Documentation"), "PlusContent/OfflineDocumentation", { ui.lblDocumentationHeader,
+		ui.cmbDocumentationMode, ui.lblDocumentationOnlineSource, ui.cmbDocumentationOnlineSource,
+		ui.chkDocumentationFallback, ui.cmbDocumentationSource,
+		ui.cmbDocumentationLanguage, ui.treeDocumentationPackages, ui.btnReloadDocumentation,
+		ui.chkDocumentationIndex, ui.chkDocumentationCache });
+	auto* shellGuide = bindGuide(tr("Shell Integration"), "PlusContent/ShellIntegration",
+		{ ui.chkAutoStart, ui.cmbSysTray, ui.cmbOnClose });
+	bindGuide(tr("User Interface"), "PlusContent/UserInterface",
+		{ ui.chkOptTree, ui.chkDarkTheme, ui.chkLargeIcons, ui.chkColorIcons });
+	bindGuide(tr("Sandbox Storage Locations"), "PlusContent/SandboxStorageLocations", { ui.lblIni });
+	bindGuide(tr("Software Compatibility"), "PlusContent/SoftwareCompatibility",
+		{ ui.btnCheckCompat, ui.chkNoCompat, ui.btnAddTemplate });
+	bindGuide(tr("Add-Ons Manager"), "PlusContent/AddOnsManager", { ui.btnInstallAddon, ui.treeAddons });
+
+	// Portable imports and configuration protection share the same page.
+	help->Bind(ui.treeImport, "ImportBox");
+	help->Bind(ui.btnAddBox, "ImportBox");
+	help->Bind(ui.btnMkBox, "ImportBox");
+	help->Bind(ui.btnAddRoot, "ImportBox");
+	help->BindTopics(ui.btnAddMessage, { "SbieCtrl_HideMessage" }, 'u');
+	help->Bind(ui.btnAddCmd, "RunCommand");
+	help->Bind(ui.btnAddWarnProg, "AlertProcess");
+	help->Bind(ui.btnAddWarnFolder, "AlertFolder");
+	help->Bind(ui.btnAddCompat, "Template");
+	help->BindTopics(ui.lblProtection, {}, 0, help->CreateGuide(tr("Configuration Protection"), "Content/ConfigurationProtection"));
+
+	help->BindTree(ui.treeMessages, [](QTreeWidgetItem*) { return "SbieCtrl_HideMessage"; }, 'u');
+	help->BindTree(ui.treeRun, [](QTreeWidgetItem*) { return "RunCommand"; });
+	help->BindTree(ui.treeImport, [](QTreeWidgetItem*) { return "ImportBox"; });
+	help->BindTree(ui.treeVolumes, [](QTreeWidgetItem*) { return "DisabledForceVolume"; });
+	help->BindTree(ui.treeTemplates, [](QTreeWidgetItem*) { return "Template"; });
+	help->BindTree(ui.treeCompat, [](QTreeWidgetItem* item) {
+		return item->checkState(0) == Qt::Unchecked ? "TemplateReject" : "Template";
+	});
+	help->BindTree(ui.treeWarnProgs, [](QTreeWidgetItem* item) -> QString {
+		switch (item->data(0, Qt::UserRole).toInt()) {
+		case 1: return "AlertProcess";
+		case 2: return "AlertFolder";
+		default: return QString();
+		}
+	});
+	help->BindTopics(ui.chkSvcStart, { "SbieCtrl_EnableAutoStart", "SbieCtrl_AutoStartAgent" }, 'u', shellGuide);
+	// These lists select values of one setting, not different settings per row.
+	auto bindValues = [help](QComboBox* combo, const QString& setting) {
+		help->Bind(combo, setting);
+		help->BindCombo(combo, [setting](int) { return QStringList{ setting }; });
+	};
+	bindValues(ui.cmbBoxAliasDisplayMode, "BoxAliasDisplayMode");
+	help->Bind(ui.chkSbieAll, "SandboxieAllGroup");
+	bindValues(ui.ipcRoot, "IpcRootPath");
+	bindValues(ui.fileRoot, "FileRootPath");
+	help->Bind(ui.chkObjCb, "EnableObjectFiltering");
+	help->Bind(ui.chkLockBox, "LockBoxToUser");
+	help->Bind(ui.chkWin32k, "EnableWin32kHooks");
+	bindValues(ui.cmbDefault, "DefaultBox");
+	help->Bind(ui.chkWFP, "NetworkEnableWFP");
+	bindValues(ui.regRoot, "KeyRootPath");
+	help->Bind(ui.chkSbieLogon, "SandboxieLogon");
+
+	help->Bind(ui.chkSbieUAC, "UseSandboxieUAC");
+	help->Bind(ui.chkAdminOnly, "EditAdminOnly");
+	help->Bind(ui.chkPassRequired, "EditPassword");
+	help->Bind(ui.chkAdminOnlyFP, "ForceDisableAdminOnly");
+	help->Bind(ui.chkClearPass, "ForgetPassword");
+
+	help->Bind(ui.chkStartBlock, "StartRunAlertDenied");
+	help->Bind(ui.chkNotForcedMsg, "NotifyForceProcessDisabled");
+	help->Bind(ui.chkStartBlockMsg, "AlertStartRunAccessDenied");
+	help->Bind(ui.chkForcedMsg, "NotifyForceProcessEnabled");
+	bindValues(ui.cmbMoTWSandbox, "MarkOfTheWebBox");
+	help->Bind(ui.chkForceBoxDocs, "ForceBoxDocs");
+	help->Bind(ui.chkSandboxMoTW, "ForceMarkOfTheWeb");
+	bindValues(ui.cmbUsbSandbox, "UsbSandbox");
+	help->Bind(ui.chkSandboxUsb, "ForceUsbDrives");
+
+	help->Bind(ui.chkRamDisk, "RamDiskSizeKb");
+	help->Bind(ui.txtRamLimit, "RamDiskSizeKb");
+	bindValues(ui.cmbRamLetter, "RamDiskLetter");
+	help->Bind(ui.chkRamLetter, "RamDiskLetter");
+}
+
+void CSettingsWindow::RefreshDocumentationLanguages(bool preserveSelection)
+{
+	auto* combo = ui.cmbDocumentationLanguage;
+	const QString saved = theConf->GetString("Options/DocumentationLanguage");
+	const QString selected = preserveSelection && combo->count() ? combo->currentData().toString() : saved;
+	CDocumentationWindow::FillLanguages(combo, selected);
+	// Reload can remove the saved language while another selection is pending.
+	if (combo->findData(saved) < 0)
+		combo->addItem(CDocumentationWindow::tr("%1 (unavailable)").arg(saved), saved);
+	m_PendingChanges.CaptureValueBaseline(combo, combo->findData(saved));
+	RefreshDocumentationPackages();
+}
+
+void CSettingsWindow::RefreshDocumentationPackages()
+{
+	const QString selected = ui.cmbDocumentationLanguage->currentData().toString();
+	m_DocumentationLanguagePending = selected != theConf->GetString("Options/DocumentationLanguage");
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings() || m_IniHelpPending);
+	auto* tree = ui.treeDocumentationPackages;
+	tree->clear();
+	const QLocale locale;
+	for (const auto& pack : theGUI->GetDocumentation()->BrowserPackages(selected)) {
+		const QFileInfo file(pack.path);
+		const QString status = pack.available ? tr("Available") : (pack.path.isEmpty() ? tr("Not installed") : tr("Unreadable"));
+		const QString path = QDir::toNativeSeparators(pack.path);
+		auto* row = new QTreeWidgetItem(tree, QStringList{ pack.name, path.isEmpty() ? status : path });
+		const auto icon = pack.available ? QStyle::SP_DialogApplyButton
+			: (path.isEmpty() ? QStyle::SP_DialogCancelButton : QStyle::SP_MessageBoxWarning);
+		row->setIcon(0, style()->standardIcon(icon));
+		row->setData(0, Qt::AccessibleDescriptionRole, status);
+		QString details = pack.name + "\n" + tr("Status: %1").arg(status);
+		if (!path.isEmpty()) {
+			details += "\n" + tr("Location: %1").arg(path);
+			details += "\n" + tr("Size: %1").arg(locale.formattedDataSize(file.size()));
+			details += "\n" + tr("Modified: %1").arg(locale.toString(file.lastModified(), QLocale::ShortFormat));
+			details += "\n" + tr("Version: %1").arg(pack.version.isEmpty() ? tr("Not specified") : pack.version);
+		}
+		row->setToolTip(0, details);
+		row->setToolTip(1, details);
+	}
+	// Package status is read-only, even when previewing an unsaved language.
+	m_PendingChanges.CaptureItemBaselines(m_pTree, tree);
+	// Follow package name changes until the user resizes the column.
+	if (m_AutoPackageWidth < 0 || tree->columnWidth(0) == m_AutoPackageWidth) {
+		tree->resizeColumnToContents(0);
+		m_AutoPackageWidth = tree->columnWidth(0);
+	}
+}
+
 bool CSettingsWindow::eventFilter(QObject *source, QEvent *event)
 {
+	if (source == ui.tabDocumentation && event->type() == QEvent::Show)
+		RefreshDocumentationLanguages();
 	if (event->type() == QEvent::KeyPress && ((QKeyEvent*)event)->key() == Qt::Key_Escape 
 		&& ((QKeyEvent*)event)->modifiers() == Qt::NoModifier
 		&& source == m_pCodeEdit)
@@ -1131,41 +1381,6 @@ bool CSettingsWindow::eventFilter(QObject *source, QEvent *event)
 		&& (((QKeyEvent*)event)->modifiers() == Qt::NoModifier || ((QKeyEvent*)event)->modifiers() == Qt::KeypadModifier))
 	{
 		return true; // cancel event
-	}
-
-	if (source == ui.txtCertificate)
-	{
-		static bool m_bRightButtonPressed = false;
-
-		if (event->type() == QEvent::FocusIn && ui.txtCertificate->property("hidden").toBool())	{
-			QSignalBlocker Blocker(ui.txtCertificate);
-			ui.txtCertificate->setProperty("hidden", false);
-			ui.txtCertificate->setPlainText(g_Certificate);
-			ui.txtCertificate->setProperty("modified", false);
-		}
-		else if (event->type() == QEvent::MouseButtonPress && ((QMouseEvent*)event)->button() == Qt::RightButton) {
-			m_bRightButtonPressed = true;
-		}
-		else if (event->type() == QEvent::FocusOut && !ui.txtCertificate->property("hidden").toBool()) {
-			if (!ui.txtCertificate->property("modified").toBool() && !m_bRightButtonPressed) {
-				QSignalBlocker Blocker(ui.txtCertificate);
-				ui.txtCertificate->setProperty("hidden", true);
-				int Pos = g_Certificate.indexOf("HWID:");
-				if (Pos == -1)
-					Pos = g_Certificate.indexOf("UPDATEKEY:");
-
-				QByteArray truncatedCert = (g_Certificate.left(Pos) + "...");
-				int namePos = truncatedCert.indexOf("NAME:");
-				int datePos = truncatedCert.indexOf("DATE:");
-				if (namePos != -1 && datePos != -1 && datePos > namePos)
-					truncatedCert = truncatedCert.mid(0, namePos + 5) + " ...\n" + truncatedCert.mid(datePos);
-				ui.txtCertificate->setPlainText(truncatedCert);
-			}
-		}
-
-		if (event->type() == QEvent::FocusOut) {
-			m_bRightButtonPressed = false;
-		}
 	}
 
 	// Tooltip handling
@@ -1338,6 +1553,9 @@ void CSettingsWindow::OnDelCommand()
 
 Qt::CheckState CSettingsWindow::IsContextMenu()
 {
+#ifndef _WIN32
+	return CSbieUtils::GetContextMenuStartCmd().isEmpty() ? Qt::Unchecked : Qt::Checked;
+#endif
 	//QSettings Package("HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\PackagedCom\\Package", QSettings::NativeFormat);
 	QSettings Package("HKEY_CURRENT_USER\\Software\\Classes\\PackagedCom\\Package", QSettings::NativeFormat);
 	foreach(const QString & Key, Package.childGroups()) {
@@ -1355,6 +1573,10 @@ Qt::CheckState CSettingsWindow::IsContextMenu()
 
 void CSettingsWindow::AddContextMenu(bool bAlwaysClassic)
 {
+#ifndef _WIN32
+	CSbieUtils::AddContextMenu(QApplication::applicationFilePath(), CSettingsWindow::tr("Run &Sandboxed"));
+	return;
+#endif
 	QSettings CurrentVersion("HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", QSettings::NativeFormat);
 	if (CurrentVersion.value("CurrentBuild").toInt() >= 22000 && !bAlwaysClassic) // Windows 11
 	{
@@ -1376,6 +1598,10 @@ void CSettingsWindow::AddContextMenu(bool bAlwaysClassic)
 
 void CSettingsWindow::RemoveContextMenu()
 {
+#ifndef _WIN32
+	CSbieUtils::RemoveContextMenu();
+	return;
+#endif
 	QSettings CurrentVersion("HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", QSettings::NativeFormat);
 	if (CurrentVersion.value("CurrentBuild").toInt() >= 22000) // Windows 11
 	{
@@ -1393,7 +1619,7 @@ bool CSettingsWindow::AddBrowserIcon()
 	QString Path = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation).replace("/", "\\");
 	Path += "\\" + CSettingsWindow::tr("Sandboxed Web Browser") + ".lnk";
 	QString StartExe = theAPI->GetSbiePath() + "\\SandMan.exe";
-	QString BoxName = theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox");
+	QString BoxName = CSandMan::GetDefaultBox();
 	return CSbieUtils::CreateShortcut(StartExe, Path, "", BoxName, "default_browser");
 }
 
@@ -1436,6 +1662,7 @@ void CSettingsWindow::LoadSettings()
 	ui.chkColorIcons->setChecked(theConf->GetBool("Options/ColorBoxIcons", false));
 	ui.chkOverlayIcons->setChecked(theConf->GetBool("Options/UseOverlayIcons", true));
 	ui.chkHideCore->setChecked(theConf->GetBool("Options/HideSbieProcesses", false));
+	ui.chkPauseRefreshOnInteraction->setChecked(theConf->GetBool("Options/PauseRefreshOnInteraction", true));
 	ui.chkHighlightPendingChanges->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/HighlightPendingChanges", 2)));
 	m_PendingChanges.SetEnabled(CSettingsWindow__IsPendingHighlightEnabled(ui.chkHighlightPendingChanges->checkState()), m_pTree);
 	ui.cmbGrouping->setCurrentIndex(theConf->GetInt("Options/BoxGroupHandling", 0));
@@ -1447,13 +1674,35 @@ void CSettingsWindow::LoadSettings()
 	ui.chkHide->setChecked(theConf->GetBool("Options/CoverWindows", false));
 
 
+#ifdef _WIN32
 	ui.txtEditor->setText(theConf->GetString("Options/Editor", "notepad.exe"));
+#else
+	{
+		// empty: what the desktop opens a text file with. Windows' own editor, written here
+		// as the default by earlier versions, is none on this system.
+		QString Editor = theConf->GetString("Options/Editor", "");
+		ui.txtEditor->setText(Editor.compare("notepad.exe", Qt::CaseInsensitive) == 0 ? QString() : Editor);
+		ui.txtEditor->setPlaceholderText(tr("The desktop's text editor"));
+	}
+#endif
 
 	ui.chkSilentMode->setChecked(theConf->GetBool("Options/CheckSilentMode", true));
 	ui.chkCopyProgress->setChecked(theConf->GetBool("Options/ShowMigrationProgress", true));
 	ui.chkNoMessages->setChecked(!theConf->GetBool("Options/ShowNotifications", true));
 
 	ui.chkSandboxUrls->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/OpenUrlsSandboxed", 2)));
+	const int onlineSource = theConf->GetInt("Options/DocumentationOnlineSource", 0);
+	ui.cmbDocumentationOnlineSource->setCurrentIndex(onlineSource == 1 || onlineSource == 2 ? onlineSource : 0);
+	const int documentationMode = theConf->GetInt("Options/DocumentationMode", 0);
+	ui.cmbDocumentationMode->setCurrentIndex(documentationMode == 1 || documentationMode == 2 ? documentationMode : 0);
+	ui.chkDocumentationFallback->setEnabled(ui.cmbDocumentationMode->currentIndex() > 0);
+	ui.chkDocumentationFallback->setChecked(theConf->GetBool("Options/DocumentationOnlineFallback", true));
+	ui.cmbDocumentationSource->setCurrentIndex(theGUI->GetDocumentationSource());
+	ui.chkDocumentationIndex->setChecked(theConf->GetBool("Options/DocumentationIndex", false));
+	ui.chkDocumentationCache->setChecked(theConf->GetBool("Options/DocumentationCache", false));
+	ui.chkDocumentationCache->setEnabled(ui.chkDocumentationIndex->isChecked());
+	if (ui.cmbDocumentationLanguage->count())
+		RefreshDocumentationLanguages(false);
 	ui.chkAutoTerminate->setChecked(theConf->GetBool("Options/TerminateWhenExit"));
 
 	ui.chkShowRecovery->setChecked(theConf->GetBool("Options/ShowRecovery", false));
@@ -1514,29 +1763,23 @@ void CSettingsWindow::LoadSettings()
 	ui.chkBoxOpsNotify->setChecked(theConf->GetBool("Options/AutoBoxOpsNotify", false));
 	ui.cmbOnClose->setCurrentIndex(ui.cmbOnClose->findData(theConf->GetString("Options/OnClose", "ToTray")));
 	ui.chkMinimize->setChecked(theConf->GetBool("Options/MinimizeToTray", false));
-	m_WindowMonitorRawSettings.clear();
-	m_WindowMonitorResolvedFallback.clear();
+	m_UnresolvedWindowMonitors.clear();
 
 	int mainMonitorSetting = theConf->GetInt("Options/WindowTargetMonitor", -1);
 	int nonMainMonitorSetting = theConf->GetInt("Options/NonMainWindowTargetMonitor", -1);
 	int recoveryMonitorSetting = theConf->GetInt("Options/RecoveryWindowTargetMonitor", nonMainMonitorSetting);
 	int notificationMonitorSetting = theConf->GetInt("Options/NotificationWindowTargetMonitor", nonMainMonitorSetting);
 	int supportDialogMonitorSetting = theConf->GetInt("Options/SupportDialogWindowTargetMonitor", nonMainMonitorSetting);
+	int documentationMonitorSetting = theConf->GetInt("Options/DocumentationWindowTargetMonitor", nonMainMonitorSetting);
 	int fallbackSetting = theConf->GetInt("Options/WindowMonitorFallback", -3);
 	if (fallbackSetting != -4 && fallbackSetting != -2 && fallbackSetting != -3 && fallbackSetting != 0)
 		fallbackSetting = -3;
 	int mainFallbackSetting = (fallbackSetting == 0 || fallbackSetting == -3) ? fallbackSetting : -1;
 	int nonMainFallbackSetting = fallbackSetting == -4 ? -1 : fallbackSetting;
 
-	QList<QScreen*> screens = QGuiApplication::screens();
-	auto loadMonitorSetting = [&](QComboBox* pCombo, int rawSetting, int fallbackValue, const QString& settingName)
+	auto loadMonitorSetting = [&](QComboBox* pCombo, int rawSetting, int fallbackValue)
 	{
 		int monitorIndex = pCombo->findData(rawSetting);
-		if (monitorIndex < 0 && rawSetting > 0 && rawSetting <= screens.count()) {
-			int migratedDisplayNumber = CGetDisplayNumberForScreen(screens[rawSetting - 1]);
-			if (migratedDisplayNumber > 0)
-				monitorIndex = pCombo->findData(migratedDisplayNumber);
-		}
 
 		bool unresolvedSetting = monitorIndex < 0;
 		if (unresolvedSetting)
@@ -1547,18 +1790,16 @@ void CSettingsWindow::LoadSettings()
 		CUpdateMonitorComboFallbackLabel(pCombo, monitorIndex, unresolvedSetting);
 		pCombo->setCurrentIndex(monitorIndex);
 
-		m_WindowMonitorRawSettings.insert(settingName, rawSetting);
 		if (unresolvedSetting)
-			m_WindowMonitorResolvedFallback.insert(settingName, pCombo->itemData(monitorIndex).toInt());
-		else
-			m_WindowMonitorResolvedFallback.remove(settingName);
+			m_UnresolvedWindowMonitors.insert(pCombo, rawSetting);
 	};
 
-	loadMonitorSetting(ui.cmbLaunchMonitor, mainMonitorSetting, mainFallbackSetting, "Options/WindowTargetMonitor");
-	loadMonitorSetting(ui.cmbNonMainLaunchMonitor, nonMainMonitorSetting, nonMainFallbackSetting, "Options/NonMainWindowTargetMonitor");
-	loadMonitorSetting(ui.cmbRecoveryLaunchMonitor, recoveryMonitorSetting, nonMainFallbackSetting, "Options/RecoveryWindowTargetMonitor");
-	loadMonitorSetting(ui.cmbNotificationLaunchMonitor, notificationMonitorSetting, nonMainFallbackSetting, "Options/NotificationWindowTargetMonitor");
-	loadMonitorSetting(ui.cmbSupportDialogLaunchMonitor, supportDialogMonitorSetting, nonMainFallbackSetting, "Options/SupportDialogWindowTargetMonitor");
+	loadMonitorSetting(ui.cmbLaunchMonitor, mainMonitorSetting, mainFallbackSetting);
+	loadMonitorSetting(ui.cmbNonMainLaunchMonitor, nonMainMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbRecoveryLaunchMonitor, recoveryMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbNotificationLaunchMonitor, notificationMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbSupportDialogLaunchMonitor, supportDialogMonitorSetting, nonMainFallbackSetting);
+	loadMonitorSetting(ui.cmbDocumentationLaunchMonitor, documentationMonitorSetting, nonMainFallbackSetting);
 
 	int fallbackIndex = ui.cmbFallbackActiveMonitor->findData(fallbackSetting);
 	if (fallbackIndex < 0)
@@ -1594,16 +1835,17 @@ void CSettingsWindow::LoadSettings()
 		ui.cmbDefault->clear();
 		foreach(const CSandBoxPtr & pBox, theAPI->GetAllBoxes())
 			ui.cmbDefault->addItem(pBox.objectCast<CSandBoxPlus>()->GetDisplayName(CSandBoxPlus::eDisplayCompact), pBox->GetName());
-		int pos = ui.cmbDefault->findData(theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox"));
+		int pos = ui.cmbDefault->findData(CSandMan::GetDefaultBox());
 		if(pos == -1)
 			pos = ui.cmbDefault->findData("DefaultBox");
 		ui.cmbDefault->setCurrentIndex(pos);
 
-		QString FileRootPath_Default = "\\??\\%SystemDrive%\\Sandbox\\%USER%\\%SANDBOX%";
+		QString FileRootPath_Default = theAPI->GetStdBoxLocations().first();
 		QString KeyRootPath_Default  = "\\REGISTRY\\USER\\Sandbox_%USER%_%SANDBOX%";
 		QString IpcRootPath_Default  = "\\Sandbox\\%USER%\\%SANDBOX%\\Session_%SESSION%";
 
-		ui.fileRoot->setCurrentText(theAPI->GetGlobalSettings()->GetText("FileRootPath", FileRootPath_Default));
+		m_OriginalFileRootPath = theAPI->GetGlobalSettings()->GetText("FileRootPath", FileRootPath_Default);
+		ui.fileRoot->setCurrentText(m_OriginalFileRootPath);
 		ui.chkLockBox->setChecked(theAPI->GetGlobalSettings()->GetBool("LockBoxToUser", false)); 
 		//ui.chkSeparateUserFolders->setChecked(theAPI->GetGlobalSettings()->GetBool("SeparateUserFolders", true));
 		ui.regRoot->setCurrentText(theAPI->GetGlobalSettings()->GetText("KeyRootPath", KeyRootPath_Default));
@@ -1755,6 +1997,8 @@ void CSettingsWindow::LoadSettings()
 		ui.btnAddTemplate->setEnabled(false);
 		ui.btnDelTemplate->setEnabled(false);
 		ui.btnEditIni->setEnabled(false);
+		if (m_pCodeEdit)
+			m_pCodeEdit->GetTextEdit()->setReadOnly(true);
 	}
 
 
@@ -1767,52 +2011,23 @@ void CSettingsWindow::LoadSettings()
 	else
 		ui.chkAutoRoot->setVisible(false);
 
-	UpdateCert();
+	m_pSupportPage->LoadSettings();
+	m_pUpdaterPage->LoadSettings();
+	m_PendingChanges.CaptureItemBaselines(m_pTree);
+	m_PendingChanges.CaptureCheckboxBaselines();
+	m_PendingChanges.CaptureRadioButtonBaselines();
+	m_PendingChanges.CaptureValueBaselines();
 
 
-	ui.chkNoCheck->setChecked(theConf->GetBool("Options/NoSupportCheck", false));
-	if(ui.chkNoCheck->isCheckable() && !g_CertInfo.expired)
-		ui.chkNoCheck->setVisible(false); // hide if not relevant
-
-	ui.chkAutoUpdate->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForUpdates", 2)));
-
-	int UpdateInterval = theConf->GetInt("Options/UpdateInterval", UPDATE_INTERVAL);
-	int pos = ui.cmbInterval->findData(UpdateInterval);
-	if (pos == -1)
-		ui.cmbInterval->setCurrentText(QString::number(UpdateInterval));
-	else
-		ui.cmbInterval->setCurrentIndex(pos);
-
-	QString ReleaseChannel = theConf->GetString("Options/ReleaseChannel", "stable");
-	ui.radStable->setChecked(ReleaseChannel == "stable");
-	ui.radPreview->setChecked(ReleaseChannel == "preview");
-	ui.radInsider->setChecked(ReleaseChannel == "insider");
-
-	m_HoldChange = true;
-	UpdateUpdater();
-	m_HoldChange = false;
-
-	ui.cmbUpdate->setCurrentIndex(ui.cmbUpdate->findData(theConf->GetString("Options/OnNewUpdate", "ignore")));
-	ui.cmbRelease->setCurrentIndex(ui.cmbRelease->findData(theConf->GetString("Options/OnNewRelease", "download")));
-
-	//ui.chkUpdateTemplates->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForTemplates", 2)));
-	ui.chkUpdateAddons->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForAddons", 2)));
-	ui.chkUpdateIssues->setCheckState(CSettingsWindow__Int2Chk(theConf->GetInt("Options/CheckForIssues", 2)));
-
-	//ui.chkUpdateTemplates->setEnabled(g_CertInfo.active && !g_CertInfo.expired);
-	ui.chkUpdateIssues->setEnabled(g_CertInfo.active && !g_CertInfo.expired);
 
 	// The AI agent tab. Three settings, and each one removes a different
 	// thing: the feature, the authentication, or the questions.
-	m_HoldChange = true;
 	ui.chkMcpEnabled->setChecked(theConf->GetBool("Options/McpEnabled", true));
 	ui.chkMcpPairing->setChecked(theConf->GetBool("Options/McpRequirePairing", true));
-	if (ui.cmbMcpConsent->count() == 0) {
-		for (int i = CMcpConsent::eReadOnly; i <= CMcpConsent::eAskNever; i++) {
-			ui.cmbMcpConsent->addItem(CMcpConsent::ModeName((CMcpConsent::EMode)i), i);
-			ui.cmbMcpConsent->setItemData(ui.cmbMcpConsent->count() - 1,
-				CMcpConsent::ModeDescription((CMcpConsent::EMode)i), Qt::ToolTipRole);
-		}
+	for (int i = CMcpConsent::eReadOnly; i <= CMcpConsent::eAskNever; i++) {
+		ui.cmbMcpConsent->addItem(CMcpConsent::ModeName((CMcpConsent::EMode)i), i);
+		ui.cmbMcpConsent->setItemData(ui.cmbMcpConsent->count() - 1,
+			CMcpConsent::ModeDescription((CMcpConsent::EMode)i), Qt::ToolTipRole);
 	}
 	ui.cmbMcpConsent->setCurrentIndex(ui.cmbMcpConsent->findData(
 		theConf->GetInt("Options/McpConsentMode", CMcpConsent::eAskAlways)));
@@ -1836,12 +2051,26 @@ void CSettingsWindow::LoadSettings()
 			Notes.append(tr("AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on."));
 		ui.lblMcpNote->setText(Notes.join(" "));
 	}
+
+#ifdef SBIE_HAS_DIAG_EVENTS
+	ui.chkNoDiagData->setChecked(!theConf->GetBool("Options/IgnoreDiagnosticEvents", false));
+	ui.chkDiagMonitor->setChecked(theConf->GetBool("Options/UseDiagnosticMonitor", true));
+	ui.radDiagNotify->setChecked(!theConf->GetBool("Options/AutoSubmitIssueReports", false));
+	ui.chkQuickDiag->setChecked(theConf->GetBool("Options/QuickSendIssueReports", false));
+	ui.radAutoReport->setChecked(theConf->GetBool("Options/AutoSubmitIssueReports", false));
+	
+	m_HoldChange = true;
+	OnDiagChanged();
 	m_HoldChange = false;
+#endif
 
 	m_PendingChanges.CaptureItemBaselines(m_pTree);
 	m_PendingChanges.CaptureCheckboxBaselines();
 	m_PendingChanges.CaptureRadioButtonBaselines();
 	m_PendingChanges.CaptureValueBaselines();
+	m_SettingsHelpPending = false;
+	m_DocumentationSourcePending = false;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(m_IniHelpPending);
 
 }
 
@@ -1849,7 +2078,7 @@ void CSettingsWindow::OnRamDiskChange()
 {
 	if (sender() == ui.chkRamDisk) {
 		if (ui.chkRamDisk->isChecked())
-			theGUI->CheckCertificate(this, -1);
+			CSbieCert::CheckCertificate(this, -1);
 	}
 
 	if (ui.chkRamDisk->isChecked() && ui.txtRamLimit->text().isEmpty())
@@ -1878,7 +2107,7 @@ void CSettingsWindow::OnVolumeChanged()
 { 
 	if (sender() == ui.chkSandboxUsb) {
 		if (ui.chkSandboxUsb->isChecked())
-			theGUI->CheckCertificate(this, -1);
+			CSbieCert::CheckCertificate(this, -1);
 	}
 
 	ui.cmbUsbSandbox->setEnabled(ui.chkSandboxUsb->isChecked() && g_CertInfo.active);
@@ -1893,6 +2122,7 @@ void CSettingsWindow::OnVolumeChanged()
 
 void CSettingsWindow::UpdateDrives()
 {
+#ifdef _WIN32 // Windows only: USB and volume forcing (the tab is hidden here)
 	if (!theAPI->IsConnected())
 		return;
 
@@ -1949,55 +2179,7 @@ void CSettingsWindow::UpdateDrives()
 		pItem->setCheckState(0, Qt::Unchecked);
 		pItem->setText(1, tr("Volume not attached"));
 	}
-}
-
-//void ScanForSeats();
-//int CountSeats();
-
-void CSettingsWindow::UpdateUpdater()
-{
-	bool bOk = (g_CertInfo.active && !g_CertInfo.expired);
-	//ui.radLive->setEnabled(false);
-	if (!ui.chkAutoUpdate->isChecked()) 
-	{
-		ui.cmbInterval->setEnabled(false);
-		ui.cmbUpdate->setEnabled(false);
-		ui.cmbRelease->setEnabled(false);
-		ui.lblRevision->setText(QString());
-		ui.lblRelease->setText(QString());
-	}
-	else 
-	{
-		ui.cmbInterval->setEnabled(true);
-
-		bool bAllowAuto;
-		if (ui.radStable->isChecked() && !bOk) {
-			ui.cmbUpdate->setEnabled(false);
-			ui.cmbUpdate->setCurrentIndex(ui.cmbUpdate->findData("ignore"));
-
-			ui.lblRevision->setText(tr("Supporter certificate required for access"));
-			bAllowAuto = false;
-		} else {
-			ui.cmbUpdate->setEnabled(true);
-
-			ui.lblRevision->setText(QString());
-			bAllowAuto = true;
-		}
-
-		ui.cmbRelease->setEnabled(true);
-		QStandardItemModel* model = qobject_cast<QStandardItemModel*>(ui.cmbRelease->model());
-		for (int i = 1; i < ui.cmbRelease->count(); i++) {
-			QStandardItem* item = model->item(i);
-			item->setFlags(bAllowAuto ? (item->flags() | Qt::ItemIsEnabled) : (item->flags() & ~Qt::ItemIsEnabled));
-		}
-
-		if(!bAllowAuto)
-			ui.lblRelease->setText(tr("Supporter certificate required for automation"));
-		else
-			ui.lblRelease->setText(QString());
-	}
-
-	OnOptChanged();
+#endif
 }
 
 void CSettingsWindow::WriteAdvancedCheck(QCheckBox* pCheck, const QString& Name, const QString& OnValue, const QString& OffValue)
@@ -2049,8 +2231,13 @@ void CSettingsWindow::WriteTextList(const QString& Setting, const QStringList& L
 void CSettingsWindow::SaveSettings()
 {
 	QString Lang = ui.uiLang->currentData().toString();
+	const bool interfaceChanged = Lang != theConf->GetString("Options/UiLanguage");
 	theConf->SetValue("Options/UiLanguage", Lang);
+#ifdef _WIN32
 	quint32 LangId = LocaleNameToLCID(Lang.toStdWString().c_str(), 0);
+#else
+	quint32 LangId = 0;	// a Windows language number, which nothing here has
+#endif
 
 	theConf->SetValue("UIConfig/UIFont", ui.lblUiFont->text());
 	theConf->SetValue("Options/DPIScaling", ui.cmbDPI->currentData());
@@ -2066,6 +2253,7 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/ColorBoxIcons", ui.chkColorIcons->isChecked());
 	theConf->SetValue("Options/UseOverlayIcons", ui.chkOverlayIcons->isChecked());
 	theConf->SetValue("Options/HideSbieProcesses", ui.chkHideCore->isChecked());
+	theConf->SetValue("Options/PauseRefreshOnInteraction", ui.chkPauseRefreshOnInteraction->isChecked());
 	theConf->SetValue("Options/HighlightPendingChanges", CSettingsWindow__Chk2Int(ui.chkHighlightPendingChanges->checkState()));
 	theConf->SetValue("Options/BoxGroupHandling", ui.cmbGrouping->currentIndex());
 
@@ -2093,7 +2281,8 @@ void CSettingsWindow::SaveSettings()
 		else if (ui.chkSvcStart->checkState() == Qt::Unchecked)
 			theAPI->GetUserSettings()->SetBool("SbieCtrl_EnableAutoStart", false);
 
-		theAPI->SbieIniSet("$", "Language", QString::number(LangId), CSbieIni::eIniUpdate, false);
+		if (theAPI->GetTarget() == CBoxAPI::eTargetWindows) // the language of the driver's and the service's messages
+			theAPI->SbieIniSet("$", "Language", QString::number(LangId), CSbieIni::eIniUpdate, false);
 		//theAPI->GetGlobalSettings()->SetNum("SbieSvc_Language", LangId);
 	}
 
@@ -2141,6 +2330,21 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/ShowNotifications", !ui.chkNoMessages->isChecked());
 
 	theConf->SetValue("Options/OpenUrlsSandboxed", CSettingsWindow__Chk2Int(ui.chkSandboxUrls->checkState()));
+	theConf->SetValue("Options/DocumentationOnlineSource", ui.cmbDocumentationOnlineSource->currentIndex());
+	theConf->SetValue("Options/DocumentationMode", ui.cmbDocumentationMode->currentIndex());
+	theConf->SetValue("Options/DocumentationOnlineFallback", ui.chkDocumentationFallback->isChecked());
+	theGUI->SetDocumentationSource(ui.cmbDocumentationSource->currentIndex());
+	const QString documentationLanguage = ui.cmbDocumentationLanguage->count()
+		? ui.cmbDocumentationLanguage->currentData().toString() : theConf->GetString("Options/DocumentationLanguage");
+	theGUI->SetDocumentationLanguage(documentationLanguage, interfaceChanged);
+	const bool indexDocs = ui.chkDocumentationIndex->isChecked();
+	const bool cacheDocs = ui.chkDocumentationCache->isChecked();
+	if (indexDocs != theConf->GetBool("Options/DocumentationIndex", false)
+		|| cacheDocs != theConf->GetBool("Options/DocumentationCache", false)) {
+		theConf->SetValue("Options/DocumentationIndex", indexDocs);
+		theConf->SetValue("Options/DocumentationCache", cacheDocs);
+		emit theGUI->DocumentationIndexChanged();
+	}
 	theConf->SetValue("Options/TerminateWhenExit", ui.chkAutoTerminate->isChecked());
 
 	theConf->SetValue("Options/ShowRecovery", ui.chkShowRecovery->isChecked());
@@ -2196,27 +2400,23 @@ void CSettingsWindow::SaveSettings()
 	theConf->SetValue("Options/AutoBoxOpsNotify", ui.chkBoxOpsNotify->isChecked());
 	theConf->SetValue("Options/OnClose", ui.cmbOnClose->currentData());
 	theConf->SetValue("Options/MinimizeToTray", ui.chkMinimize->isChecked());
-	auto getPersistedMonitorSetting = [&](QComboBox* pCombo, const QString& settingName)
+	auto getPersistedMonitorSetting = [&](QComboBox* pCombo)
 	{
-		int selectedValue = pCombo->currentData().toInt();
-		if (m_WindowMonitorResolvedFallback.contains(settingName) && m_WindowMonitorRawSettings.contains(settingName)) {
-			int autoResolvedFallbackValue = m_WindowMonitorResolvedFallback.value(settingName);
-			if (selectedValue == autoResolvedFallbackValue)
-				return m_WindowMonitorRawSettings.value(settingName);
-		}
-		return selectedValue;
+		return m_UnresolvedWindowMonitors.value(pCombo, pCombo->currentData().toInt());
 	};
 
-	int mainMonitorSetting = getPersistedMonitorSetting(ui.cmbLaunchMonitor, "Options/WindowTargetMonitor");
-	int nonMainMonitorSetting = getPersistedMonitorSetting(ui.cmbNonMainLaunchMonitor, "Options/NonMainWindowTargetMonitor");
-	int recoveryMonitorSetting = getPersistedMonitorSetting(ui.cmbRecoveryLaunchMonitor, "Options/RecoveryWindowTargetMonitor");
-	int notificationMonitorSetting = getPersistedMonitorSetting(ui.cmbNotificationLaunchMonitor, "Options/NotificationWindowTargetMonitor");
-	int supportDialogMonitorSetting = getPersistedMonitorSetting(ui.cmbSupportDialogLaunchMonitor, "Options/SupportDialogWindowTargetMonitor");
+	int mainMonitorSetting = getPersistedMonitorSetting(ui.cmbLaunchMonitor);
+	int nonMainMonitorSetting = getPersistedMonitorSetting(ui.cmbNonMainLaunchMonitor);
+	int recoveryMonitorSetting = getPersistedMonitorSetting(ui.cmbRecoveryLaunchMonitor);
+	int notificationMonitorSetting = getPersistedMonitorSetting(ui.cmbNotificationLaunchMonitor);
+	int supportDialogMonitorSetting = getPersistedMonitorSetting(ui.cmbSupportDialogLaunchMonitor);
+	int documentationMonitorSetting = getPersistedMonitorSetting(ui.cmbDocumentationLaunchMonitor);
 	theConf->SetValue("Options/WindowTargetMonitor", mainMonitorSetting);
 	theConf->SetValue("Options/NonMainWindowTargetMonitor", nonMainMonitorSetting);
 	theConf->SetValue("Options/RecoveryWindowTargetMonitor", recoveryMonitorSetting);
 	theConf->SetValue("Options/NotificationWindowTargetMonitor", notificationMonitorSetting);
 	theConf->SetValue("Options/SupportDialogWindowTargetMonitor", supportDialogMonitorSetting);
+	theConf->SetValue("Options/DocumentationWindowTargetMonitor", documentationMonitorSetting);
 	theConf->SetValue("Options/WindowMonitorFallback", ui.cmbFallbackActiveMonitor->currentData().toInt());
 	theConf->SetValue("Options/TraySingleClick", ui.chkSingleShow->isChecked());
 
@@ -2349,12 +2549,14 @@ void CSettingsWindow::SaveSettings()
 			WriteAdvancedCheck(ui.chkSandboxMoTW, "ForceMarkOfTheWeb", "y", "");
 			WriteAdvancedCheck(ui.chkForceBoxDocs, "ForceBoxDocs", "y", "");
 
-			QString MoTWSandbox = ui.cmbMoTWSandbox->currentData().toString();
-			SB_STATUS Status = theAPI->ValidateName(MoTWSandbox);
-			if (Status.IsError())
-				QMessageBox::warning(this, "Sandboxie-Plus", theGUI->FormatError(Status));
-			else
-				WriteText("MarkOfTheWebBox", MoTWSandbox);
+			if (theAPI->GetTarget() == CBoxAPI::eTargetWindows) { // forcing downloaded files into a box is Sandboxie's
+				QString MoTWSandbox = ui.cmbMoTWSandbox->currentData().toString();
+				SB_STATUS Status = theAPI->ValidateName(MoTWSandbox);
+				if (Status.IsError())
+					QMessageBox::warning(this, "Sandboxie-Plus", theGUI->FormatError(Status));
+				else
+					WriteText("MarkOfTheWebBox", MoTWSandbox);
+			}
 
 			if (m_VolumeChanged)
 			{
@@ -2422,53 +2624,67 @@ void CSettingsWindow::SaveSettings()
 
 	theConf->SetValue("Options/AutoRunSoftCompat", !ui.chkNoCompat->isChecked());
 
-	if(m_CertChanged)
-		ApplyCert();
-
-	theConf->SetValue("Options/NoSupportCheck", ui.chkNoCheck->isChecked());
-
-	theConf->SetValue("Options/CheckForUpdates", CSettingsWindow__Chk2Int(ui.chkAutoUpdate->checkState()));
-
-	int UpdateInterval = ui.cmbInterval->currentData().toInt();
-	if (!UpdateInterval)
-		UpdateInterval = ui.cmbInterval->currentText().toInt();
-	if (!UpdateInterval)
-		UpdateInterval = UPDATE_INTERVAL;
-	theConf->SetValue("Options/UpdateInterval", UpdateInterval);
-
-	QString ReleaseChannel;
-	if (ui.radStable->isChecked())
-		ReleaseChannel = "stable";
-	else if (ui.radPreview->isChecked())
-		ReleaseChannel = "preview";
-	else if (ui.radInsider->isChecked())
-		ReleaseChannel = "insider";
-	if(!ReleaseChannel.isEmpty()) theConf->SetValue("Options/ReleaseChannel", ReleaseChannel);
-
-	theConf->SetValue("Options/OnNewUpdate", ui.cmbUpdate->currentData());
-	theConf->SetValue("Options/OnNewRelease", ui.cmbRelease->currentData());
-
-	//theConf->SetValue("Options/CheckForTemplates", CSettingsWindow__Chk2Int(ui.chkUpdateTemplates->checkState()));
-	theConf->SetValue("Options/CheckForAddons", CSettingsWindow__Chk2Int(ui.chkUpdateAddons->checkState()));
-	theConf->SetValue("Options/CheckForIssues", CSettingsWindow__Chk2Int(ui.chkUpdateIssues->checkState()));
+	m_pSupportPage->SaveSettings();
+	m_pUpdaterPage->SaveSettings();
 
 	theConf->SetValue("Options/McpEnabled", ui.chkMcpEnabled->isChecked());
 	theConf->SetValue("Options/McpRequirePairing", ui.chkMcpPairing->isChecked());
 	theConf->SetValue("Options/McpConsentMode", ui.cmbMcpConsent->currentData().toInt());
 
+#ifdef SBIE_HAS_DIAG_EVENTS
+	theConf->SetValue("Options/IgnoreDiagnosticEvents", !ui.chkNoDiagData->isChecked());
+	theConf->SetValue("Options/UseDiagnosticMonitor", ui.chkDiagMonitor->isChecked());
+	theConf->SetValue("Options/QuickSendIssueReports", ui.chkQuickDiag->isChecked());
+	theConf->SetValue("Options/AutoSubmitIssueReports", ui.radAutoReport->isChecked());
+#endif
+
 	emit OptionsChanged(m_bRebuildUI);
 }
 
 
+bool CSettingsWindow::ConfirmFileRootPathChange(QWidget* Parent, bool MultipleBoxes)
+{
+	QString Scope = MultipleBoxes
+		? tr("This change may affect multiple existing sandboxes.")
+		: tr("This change affects an existing sandbox.");
+	QString Message = Scope + "\n\n" + tr(
+		"Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.\n\n"
+		"To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.\n\n"
+		"Continue changing FileRootPath?");
+	return QMessageBox::warning(Parent, "Sandboxie-Plus", Message,
+		QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) == QMessageBox::Yes;
+}
+
+static QString NormalizeFileRootSetting(QString Value)
+{
+	Value = Value.trimmed();
+	Value.replace('/', '\\');
+	return Value.toCaseFolded();
+}
+
 bool CSettingsWindow::apply()
 {
-	if (!ui.btnEditIni->isEnabled()) {
+	if (m_IniEditing && !m_IniHelpPending && !HasPendingSettings()) {
+		SetIniEdit(false);
+		return true;
+	}
+
+	if (!m_IniHelpPending && m_GeneralChanged &&
+		NormalizeFileRootSetting(ui.fileRoot->currentText()) != NormalizeFileRootSetting(m_OriginalFileRootPath) &&
+		!ConfirmFileRootPathChange(this, true))
+		return false;
+
+	if (m_IniHelpPending) {
 		if (!SaveIniSection())
 			return false;
 	}
 	else
 		SaveSettings();
+	if (m_IniEditing)
+		SetIniEdit(false);
 	LoadSettings();
+	if (ui.tabEdit->isVisible())
+		LoadIniSection();
 	return true;
 }
 
@@ -2503,7 +2719,12 @@ void CSettingsWindow::OnOptChanged()
 
 	if (m_HoldChange)
 		return;
-	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
+	// Browser changes can replace either choice independently of other edits.
+	if (sender() == ui.cmbDocumentationSource)
+		m_DocumentationSourcePending = ui.cmbDocumentationSource->currentIndex() != theGUI->GetDocumentationSource();
+	else if (sender() != ui.cmbDocumentationLanguage)
+		m_SettingsHelpPending = true;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings() || m_IniHelpPending);
 }
 
 void CSettingsWindow::OnLoadAddon()
@@ -2549,8 +2770,7 @@ void CSettingsWindow::OnInstallAddon()
 		return;
 
 	QString Id = pItem->data(0, Qt::UserRole).toString();
-	SB_PROGRESS Status = theGUI->GetAddonManager()->TryInstallAddon(Id, this);
-	if (Status.GetStatus() == OP_ASYNC) connect(Status.GetValue().data(), SIGNAL(Finished()), this, SLOT(OnLoadAddon()));
+	theGUI->GetAddonManager()->TryInstallAddon(Id, this);
 }
 
 void CSettingsWindow::OnRemoveAddon()
@@ -2564,17 +2784,24 @@ void CSettingsWindow::OnRemoveAddon()
 		QMessageBox::warning(this, "Sandboxie-Plus", tr("This Add-on is mandatory and can not be removed."));
 		return;
 	}
-	SB_PROGRESS Status = theGUI->GetAddonManager()->TryRemoveAddon(Id, this);
-	if (Status.GetStatus() == OP_ASYNC) connect(Status.GetValue().data(), SIGNAL(Finished()), this, SLOT(OnLoadAddon()));
+	theGUI->GetAddonManager()->TryRemoveAddon(Id, this);
 }
 
 void CSettingsWindow::OnBrowse()
 {
+#ifdef _WIN32
 	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory")).replace("/", "\\");
 	if (Value.isEmpty())
 		return;
 
 	ui.fileRoot->setCurrentText(Value + "\\%SANDBOX%");
+#else
+	QString Value = QFileDialog::getExistingDirectory(this, tr("Select Directory"));
+	if (Value.isEmpty())
+		return;
+
+	ui.fileRoot->setCurrentText(Value + "/" BOX_NAME_VAR);
+#endif
 }
 
 void CSettingsWindow::OnRootChanged()
@@ -2595,15 +2822,8 @@ void CSettingsWindow::OnTab(QWidget* pTab)
 
 	if (pTab == ui.tabSupport)
 	{
-		if (CSettingsWindow::CertRefreshRequired())
-			TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
-
-		if (ui.lblCurrent->text().isEmpty()) {
-			if (ui.chkAutoUpdate->checkState())
-				GetUpdates();
-			else
-				ui.lblCurrent->setText(tr("<a href=\"check\">Check Now</a>"));
-		}
+		m_pSupportPage->OnShown();
+		m_pUpdaterPage->OnShown();
 	}
 	else if (pTab == ui.tabAddons)
 	{
@@ -2612,7 +2832,7 @@ void CSettingsWindow::OnTab(QWidget* pTab)
 			theGUI->GetAddonManager()->UpdateAddonsWhenNotCached();
 		}
 	}
-	else if (pTab == ui.tabEdit)
+	else if (pTab == ui.tabEdit && !m_IniHelpPending)
 	{
 		LoadIniSection();
 		//ui.txtIniSection->setReadOnly(true);
@@ -2646,6 +2866,10 @@ void CSettingsWindow::OnCheckCompat()
 
 void CSettingsWindow::UpdateCompatStatus()
 {
+	// The API can emit StatusChanged after SandMan clears both globals during shutdown.
+	if (!theGUI || !theAPI)
+		return;
+
 	bool bChecking = theGUI->IsCompatCheckRunning();
 	ui.lblUpdateTemplates->setText(bChecking ? tr("Checking software compatibility...") : m_UpdateTemplatesText);
 	ui.lblUpdateTemplates->setVisible(true);
@@ -2654,6 +2878,7 @@ void CSettingsWindow::UpdateCompatStatus()
 
 void CSettingsWindow::LoadCompat(bool bCheck, bool bResetChanges)
 {
+#ifdef _WIN32 // Windows only: the scan of this system's software (the tab is hidden here)
 	m_CompatLoaded = true;
 
 	QSignalBlocker Blocker(ui.treeCompat);
@@ -2738,6 +2963,7 @@ void CSettingsWindow::LoadCompat(bool bCheck, bool bResetChanges)
 	if (bCheck && !theGUI->IsCompatCheckRunning())
 		theGUI->CheckCompat(nullptr, nullptr);
 	UpdateCompatStatus();
+#endif
 }
 
 void CSettingsWindow::OnImportBox()
@@ -3013,6 +3239,7 @@ void CSettingsWindow::LoadTemplates()
 
 void CSettingsWindow::SetIniEdit(bool bEnable)
 {
+	m_IniEditing = bEnable;
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}
@@ -3126,6 +3353,10 @@ void CSettingsWindow::OnAutoCompletionToggled(int state)
 
 void CSettingsWindow::OnSaveIni()
 {
+	if (!m_IniHelpPending) {
+		SetIniEdit(false);
+		return;
+	}
 	if (!SaveIniSection())
 		return;
 	SetIniEdit(false);
@@ -3136,8 +3367,12 @@ void CSettingsWindow::OnIniChanged()
 {
 	if (m_HoldChange)
 		return;
-	if(ui.btnEditIni->isEnabled())
+	if (!m_IniEditing) {
+		if (!ui.btnEditIni->isEnabled())
+			return;
 		SetIniEdit(true);
+	}
+	m_IniHelpPending = true;
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
 }
 
@@ -3145,6 +3380,8 @@ void CSettingsWindow::OnCancelEdit()
 {
 	SetIniEdit(false);
 	LoadIniSection();
+	m_IniHelpPending = false;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(HasPendingSettings());
 }
 
 void CSettingsWindow::LoadIniSection()
@@ -3171,15 +3408,24 @@ bool CSettingsWindow::SaveIniSection()
 	if (!theAPI->IsConnected())
 		return false;
 
-	//theAPI->SbieIniSet("GlobalSettings", "", ui.txtIniSection->toPlainText());
+	const bool discardForm = HasPendingSettings();
+	if (discardForm
+		&& QMessageBox::warning(this, "Sandboxie-Plus",
+			tr("Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?"),
+			QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes)
+		return false;
 	SB_STATUS Status = theAPI->SbieIniSet("GlobalSettings", "", Section);
 	if (Status.IsError()) {
 		theGUI->CheckResults(QList<SB_STATUS>() << Status, this);
 		return false;
 	}
+	if (discardForm) {
+		// Reloading controls alone does not discard drafts kept outside the form.
+		m_NewPassword.clear();
+	}
+	m_IniHelpPending = false;
 	LoadCompat(false, true);
 
-	//LoadIniSection();
 	return true;
 }
 
@@ -3224,7 +3470,8 @@ QString MakeRunEntry(QTreeWidgetItem* pItem)
 
 QString MakeRunEntry(const QVariantMap& Entry)
 {
-	if (!Entry["WorkingDir"].toString().isEmpty() || !Entry["Icon"].toString().isEmpty()) {
+	if (!Entry["WorkingDir"].toString().isEmpty() || !Entry["Icon"].toString().isEmpty()
+	 || !Entry["Program"].toMap().isEmpty() || !Entry["AppDefaults"].toMap().isEmpty()) {	// Wineboxie: a program's own settings
 		QString workingDir = Entry["WorkingDir"].toString().replace("\"", ""); // Remove double quotes from WorkingDir
 		QVariantMap cleanedEntry = Entry; // Make a copy of Entry
 		cleanedEntry["WorkingDir"] = workingDir; // Update WorkingDir
@@ -3238,596 +3485,22 @@ QString MakeRunEntry(const QVariantMap& Entry)
 	return Entry["Name"].toString() + "|" + Entry["Command"].toString();
 }
 
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Update
-//
-
-void CSettingsWindow::GetUpdates()
-{
-	QVariantMap Params;
-	Params["channel"] = "all";
-	theGUI->m_pUpdater->GetUpdates(this, SLOT(OnUpdateData(const QVariantMap&, const QVariantMap&)), Params);
-}
-
-QString CSettingsWindow__MkVersion(const QString& Name, const QVariantMap& Releases)
-{
-	QVariantMap Release = Releases[Name].toMap();
-	QString Version = Release.value("version").toString();
-	//if (Release["build"].type() != QVariant::Invalid) 
-	int iUpdate = Release["update"].toInt();
-	if(iUpdate) Version += QChar('a' + (iUpdate - 1));
-	return QString("<a href=\"%1\">%2</a>").arg(Name, Version);
-}
-
-void CSettingsWindow::OnUpdateData(const QVariantMap& Data, const QVariantMap& Params)
-{
-	if (Data.isEmpty() || Data["error"].toBool())
-		return;
-
-	m_UpdateData = Data;
-	QVariantMap Releases = m_UpdateData["releases"].toMap();
-	ui.lblCurrent->setText(tr("%1 (Current)").arg(theGUI->GetVersion(true)));
-	ui.lblStable->setText(CSettingsWindow__MkVersion("stable", Releases));
-	ui.lblPreview->setText(CSettingsWindow__MkVersion("preview", Releases));
-	if(ui.radInsider->isEnabled())
-		ui.lblInsider->setText(CSettingsWindow__MkVersion("insider", Releases));
-}
-
-void CSettingsWindow::OnUpdate(const QString& Channel)
-{
-	if (Channel == "check") {
-		GetUpdates();
-		return;
-	}
-	
-	QVariantMap Releases = m_UpdateData["releases"].toMap();
-	QVariantMap Release = Releases[Channel].toMap();
-
-	QString VersionStr = Release["version"].toString();
-	if (VersionStr.isEmpty())
-		return;
-
-	QVariantMap Installer = Releases["installer"].toMap();
-	QString DownloadUrl = Installer["downloadUrl"].toString();
-	//QString DownloadSig = Installer["signature"].toString();
-	// todo xxx
-	//if (!DownloadUrl.isEmpty() /*&& !DownloadSig.isEmpty()*/)
-	//{
-	//	// todo: signature
-	//	if (QMessageBox("Sandboxie-Plus", tr("Do you want to download the installer for v%1?").arg(VersionStr), QMessageBox::Question, QMessageBox::Yes | QMessageBox::Default, QMessageBox::No | QMessageBox::Escape, QMessageBox::NoButton, this).exec() == QMessageBox::Yes)
-	//		COnlineUpdater::Instance()->DownloadInstaller(DownloadUrl, true);
-	//}
-	//else
-	{
-		QString InfoUrl = Release["infoUrl"].toString();
-		if (InfoUrl.isEmpty())
-			InfoUrl = "https://sandboxie-plus.com/go.php?to=sbie-get";
-		QDesktopServices::openUrl(InfoUrl);
-	}
-}
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Support
-//
-
-void CSettingsWindow::InitSupport()
-{
-	connect(ui.lblSupport, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblSupportCert, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblCert, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblCertExp, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblCertGuide, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-	connect(ui.lblInsiderInfo, SIGNAL(linkActivated(const QString&)), theGUI, SLOT(OpenUrl(const QString&)));
-
-	m_CertChanged = false;
-	m_PendingChanges.ExcludeValue(ui.txtCertificate);
-	m_PendingChanges.ExcludeValue(ui.txtSerial);
-	connect(ui.txtCertificate, SIGNAL(textChanged()), this, SLOT(CertChanged()));
-	ui.txtCertificate->installEventFilter(this);
-	connect(ui.txtSerial, SIGNAL(textChanged(const QString&)), this, SLOT(KeyChanged()));
-	ui.btnGetCert->setEnabled(false);
-	connect(theGUI, SIGNAL(CertUpdated()), this, SLOT(UpdateCert()));
-
-	ui.txtCertificate->setPlaceholderText(
-		"NAME: User Name\n"
-		"DATE: dd.mm.yyyy\n"
-		"TYPE: ULTIMATE\n"
-		"UPDATEKEY: 00000000000000000000000000000000\n"
-		"SIGNATURE: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
-	);
-
-	wchar_t uuid_str[40];
-	if (theAPI->GetDriverInfo(-2, uuid_str, sizeof(uuid_str))) {
-		QString fullHwId = QString::fromWCharArray(uuid_str);
-		QString clickToR = tr("Click to reveal");
-		QString clickToH = tr("Click to hide");
-
-		ui.lblHwId->setText(tr("HwId: <a href=\"show\">[%1]</a>").arg(clickToR));
-		ui.lblHwId->setToolTip(clickToR);
-
-		connect(ui.lblHwId, &QLabel::linkActivated, this, [=](const QString& Link) {
-			if (Link == "show") {
-				ui.lblHwId->setText(tr("HwId: <a href=\"hide\" style=\"text-decoration:none; color:inherit;\">%1</a> <a href=\"copy\">(copy)</a>").arg(fullHwId));
-				ui.lblHwId->setToolTip(clickToH);
-			}
-			else if (Link == "hide") {
-				ui.lblHwId->setText(tr("HwId: <a href=\"show\">[%1]</a>").arg(clickToR));
-				ui.lblHwId->setToolTip(clickToR);
-			}
-			else if (Link == "copy") {
-				QApplication::clipboard()->setText(fullHwId);
-			}
-			});
-	}
-
-	ui.lblVersion->setText(tr("Sandboxie-Plus Version: %1").arg(theGUI->GetVersion()));
-
-	connect(ui.lblEvalCert, SIGNAL(linkActivated(const QString&)), this, SLOT(OnStartEval()));
-
-	connect(ui.btnGetCert, SIGNAL(clicked(bool)), this, SLOT(OnGetCert()));
-
-	connect(ui.chkNoCheck, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
-}
-
-void CSettingsWindow::CertChanged()
+#ifdef SBIE_HAS_DIAG_EVENTS
+void CSettingsWindow::OnDiagChanged() 
 { 
-	m_CertChanged = true; 
-	QPalette palette = QApplication::palette();
-	ui.txtCertificate->setPalette(palette);
-	ui.txtCertificate->setProperty("modified", true);
-	OnOptChanged();
+	ui.chkDiagMonitor->setEnabled(ui.chkNoDiagData->isChecked());
+	ui.radDiagNotify->setEnabled(ui.chkNoDiagData->isChecked());
+	ui.lblDiagReport->setEnabled(ui.chkNoDiagData->isChecked());
+	ui.chkQuickDiag->setEnabled(ui.chkNoDiagData->isChecked() && ui.radDiagNotify->isChecked());
+	ui.radAutoReport->setEnabled(ui.chkNoDiagData->isChecked());
+
+	OnOptChanged(); 
 }
-
-void CSettingsWindow::KeyChanged()
-{
-	ui.btnGetCert->setEnabled(ui.txtSerial->text().length() > 5);
-}
-
-void CSettingsWindow::LoadCertificate(QString CertPath)
-{
-	if (theAPI && theAPI->IsConnected())
-		CertPath = theAPI->GetSbiePath() + "\\Certificate.dat";
-		
-	QFile CertFile(CertPath);
-	if (CertFile.open(QFile::ReadOnly)) {
-		g_Certificate = CertFile.readAll();
-		CertFile.close();
-	}
-}
-
-#define GET_DAYS_FROM_SEC(sec) (((sec) + (60*60*24 - 1)) / (60*60*24))
-
-void CSettingsWindow::UpdateCert()
-{
-	ui.lblCertExp->setVisible(false);
-	ui.lblEvalCert->setVisible(g_Certificate.isEmpty());
-
-	//ui.lblCertLevel->setVisible(!g_Certificate.isEmpty());
-	if (!g_Certificate.isEmpty())
-	{
-		ui.txtCertificate->setProperty("hidden", true);
-		int Pos = g_Certificate.indexOf("HWID:");
-		if (Pos == -1)
-			Pos = g_Certificate.indexOf("UPDATEKEY:");
-
-		QByteArray truncatedCert = (g_Certificate.left(Pos) + "...");
-		int namePos = truncatedCert.indexOf("NAME:");
-		int datePos = truncatedCert.indexOf("DATE:");
-		if (namePos != -1 && datePos != -1 && datePos > namePos)
-			truncatedCert = truncatedCert.mid(0, namePos + 5) + " ...\n" + truncatedCert.mid(datePos);
-		QSignalBlocker Blocker(ui.txtCertificate);
-		ui.txtCertificate->setPlainText(truncatedCert);
-		ui.txtCertificate->setProperty("modified", false);
-		//ui.lblSupport->setVisible(false);
-
-		QString ReNewUrl = "https://sandboxie-plus.com/go.php?to=sbie-renew-cert";
-		if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-			ReNewUrl = "https://xanasoft.com/get-supporter-certificate/";
-
-		QPalette palette = QApplication::palette();
-		if (theGUI->m_DarkTheme)
-			palette.setColor(QPalette::Text, Qt::black);
-		if (g_CertInfo.expired) {
-			palette.setColor(QPalette::Base, QColor(255, 255, 192));
-			QString infoMsg = tr("This supporter certificate has expired, please <a href=\"%1\">get an updated certificate</a>.").arg(ReNewUrl);
-			if (g_CertInfo.active) {
-				if (g_CertInfo.grace_period)
-					infoMsg.append(tr("<br /><font color='red'>Plus features will be disabled in %1 days.</font>").arg(GET_DAYS_FROM_SEC(g_CertInfo.expirers_in_sec + 30*60*60*24)));
-				else if (!g_CertInfo.outdated) // must be an expiren medium or large cert on an old build
-					infoMsg.append(tr("<br /><font color='red'>For the current build Plus features remain enabled</font>, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database."));
-			} else
-				infoMsg.append(tr("<br />Plus features are no longer enabled."));
-			ui.lblCertExp->setText(infoMsg);
-			ui.lblCertExp->setVisible(true);
-		}
-		else {
-			if (g_CertInfo.expirers_in_sec > 0 && g_CertInfo.expirers_in_sec < (60 * 60 * 24 * 30)) {
-				ui.lblCertExp->setText(tr("This supporter certificate will <font color='red'>expire in %1 days</font>, please <a href=\"%2\">get an updated certificate</a>.").arg(GET_DAYS_FROM_SEC(g_CertInfo.expirers_in_sec)).arg(ReNewUrl));
-				ui.lblCertExp->setVisible(true);
-			}
-			/*#ifdef _DEBUG
-			else {
-			ui.lblCertExp->setText(tr("This supporter certificate is valid, <a href=\"%1\">check for an updated certificate</a>.").arg(ReNewUrl));
-			ui.lblCertExp->setVisible(true);
-			}
-			#endif*/
-			palette.setColor(QPalette::Base, QColor(192, 255, 192));
-		}
-		ui.txtCertificate->setPalette(palette);
-
-		//ui.lblCertLevel->setText(tr("Feature Level: %1").arg(GetCertLevel()));
-		//
-		//QStringList Infos;
-		//Infos += tr("Type: %1").arg(GetCertType());
-		//if (CERT_IS_INSIDER(g_CertInfo))
-		//	Infos += tr("Insider release capable");
-		//ui.lblCertLevel->setToolTip(Infos.join("\n"));
-
-		//if (CERT_IS_TYPE(g_CertInfo, eCertBusiness)) {
-		//	ScanForSeats();
-		//	QTimer::singleShot(1000, this, [=]() {
-		//		QString CntInfo = QString::number(CountSeats());
-		//		QString Amount = GetArguments(g_Certificate, L'\n', L':').value("AMOUNT");
-		//		if (!Amount.isEmpty())
-		//			CntInfo += "/" + Amount;
-		//		ui.lblCertCount->setText(CntInfo);
-		//		ui.lblCertCount->setToolTip(tr("Count of certificates in use"));
-		//	});
-		//}
-
-		QString ExpInfo;
-		if(g_CertInfo.expirers_in_sec > 0)
-			ExpInfo = tr("Expires in: %1 days").arg(GET_DAYS_FROM_SEC(g_CertInfo.expirers_in_sec));
-		else if(g_CertInfo.expirers_in_sec < 0)
-			ExpInfo = tr("Expired: %1 days ago").arg(GET_DAYS_FROM_SEC(-g_CertInfo.expirers_in_sec));
-		if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-			ExpInfo += tr("; eligible Patreons can always <a href=\"https://xanasoft.com/get-supporter-certificate/\">obtain an updated certificate</a> from xanasoft.com");
-		ui.lblCert->setText(ExpInfo);
-
-		QStringList Options;
-		if (g_CertInfo.opt_sec) Options.append("SBox");
-		else Options.append(QString("<font color='gray'>SBox</font>"));
-		if (g_CertInfo.opt_enc) Options.append("EBox");
-		else Options.append(QString("<font color='gray'>EBox</font>"));
-		if (g_CertInfo.opt_net) Options.append("NetI");
-		else Options.append(QString("<font color='gray'>NetI</font>"));
-		if (g_CertInfo.opt_desk) Options.append("Desk");
-		else Options.append(QString("<font color='gray'>Desk</font>"));
-		ui.lblCertOpt->setText(tr("Options: %1").arg(Options.join(", ")));
-
-		QStringList OptionsEx;
-		OptionsEx.append(tr("Security/Privacy Enhanced & App Boxes (SBox): %1").arg(g_CertInfo.opt_sec ? tr("Enabled") : tr("Disabled")));
-		OptionsEx.append(tr("Encrypted Sandboxes (EBox): %1").arg(g_CertInfo.opt_enc ? tr("Enabled") : tr("Disabled")));
-		OptionsEx.append(tr("Network Interception (NetI): %1").arg(g_CertInfo.opt_net ? tr("Enabled") : tr("Disabled")));
-		OptionsEx.append(tr("Sandboxie Desktop (Desk): %1").arg(g_CertInfo.opt_desk ? tr("Enabled") : tr("Disabled")));
-		ui.lblCertOpt->setToolTip(OptionsEx.join("\n"));
-	}
-	else
-	{
-		ui.lblCert->clear();
-		ui.lblCertOpt->clear();
-
-		int EvalCount = theConf->GetInt("User/EvalCount", 0);
-		if(EvalCount >= EVAL_MAX)
-			ui.lblEvalCert->setText(tr("<b>You have used %1/%2 evaluation certificates. No more free certificates can be generated.</b>").arg(EvalCount).arg(EVAL_MAX));
-		else
-			ui.lblEvalCert->setText(tr("<b><a href=\"_\">Get a free evaluation certificate</a> and enjoy all premium features for %1 days.</b>").arg(EVAL_DAYS));
-		ui.lblEvalCert->setToolTip(tr("You can request a free %1-day evaluation certificate up to %2 times per hardware ID.").arg(EVAL_DAYS).arg(EVAL_MAX));
-	}
-
-	ui.radInsider->setEnabled(CERT_IS_INSIDER(g_CertInfo));
-}
-
-void CSettingsWindow::OnGetCert()
-{
-	QByteArray Certificate;
-	if (!ui.txtCertificate->property("hidden").toBool())
-		Certificate = ui.txtCertificate->toPlainText().toUtf8();
-	else
-		Certificate = g_Certificate;
-	QString Serial = ui.txtSerial->text();
-
-	QString Message;
-
-	if (Serial.length() < 4 || Serial.left(4).compare("SBIE", Qt::CaseInsensitive) != 0) {
-		Message = tr("This does not look like a Sandboxie-Plus Serial Number.<br />"
-			"If you have attempted to enter the UpdateKey or the Signature from a certificate, "
-			"that is not correct, please enter the entire certificate into the text area above instead.");
-	}
-	else if(Certificate.isEmpty())
-	{
-		if (Serial.length() > 5 && Serial.at(4).toUpper() == 'U') {
-			Message = tr("You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. "
-				"Please note that this type of key (<b>as it is clearly stated in bold on the website</b) requires you to have a pre-existing valid supporter certificate; it is useless without one."
-				"<br />If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.");
-		}
-
-		else if (Serial.length() > 5 && Serial.at(4).toUpper() == 'R') {
-			Message = tr("You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. "
-				"Please note that this type of key (<b>as it is clearly stated in bold on the website</b) requires you to have a pre-existing valid supporter certificate; it is useless without one.");
-		}
-
-		if (!Message.isEmpty()) 
-			Message += tr("<br /><br /><u>If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.</u>");
-	}
-
-	if (!Message.isEmpty()) {
-		CSandMan::ShowMessageBox(this, QMessageBox::Critical, Message);
-		return;
-	}
-
-	QVariantMap Params;
-	if(!Certificate.isEmpty())
-		Params["key"] = GetArguments(Certificate, L'\n', L':').value("UPDATEKEY");
-
-	SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert(Serial, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)), Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	}
-}
-
-void CSettingsWindow::OnStartEval()
-{
-	StartEval(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
-}
-
-void CSettingsWindow::StartEval(QWidget* parent, QObject* receiver, const char* member)
-{
-	QString Name = theConf->GetString("User/Name", QString::fromLocal8Bit(qgetenv("USERNAME")));
-	//#ifdef _DEBUG
-	//	Name = QInputDialog::getText(parent, tr("Sandboxie-Plus - Get EVALUATION Certificate"), tr("Please enter your Name"), QLineEdit::Normal, Name);
-	//#endif
-
-	QString eMail = QInputDialog::getText(parent, tr("Sandboxie-Plus - Get EVALUATION Certificate"), tr("Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.\n"
-		"You can request up to %3 evaluation certificates for each unique hardware ID.").arg(EVAL_DAYS).arg(Name).arg(EVAL_MAX), QLineEdit::Normal, theConf->GetString("User/eMail"));
-	if (eMail.isEmpty()) return;
-	theConf->SetValue("User/eMail", eMail);
-
-	QVariantMap Params;
-	Params["eMail"] = eMail;
-	Params["Name"] = Name;
-
-	SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert("", receiver, member, Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	}
-}
-
-void CSettingsWindow::OnCertData(const QByteArray& Certificate, const QVariantMap& Params)
-{
-	if (Certificate.isEmpty())
-	{
-		QString Error = Params["error"].toString();
-		qDebug() << Error;
-		if (Error == "max eval reached") {
-			if (theConf->GetInt("User/EvalCount", 0) < EVAL_MAX) 
-				theConf->SetValue("User/EvalCount", EVAL_MAX);
-		}
-		QString Message = tr("Error retrieving certificate: %1").arg(Error.isEmpty() ? tr("Unknown Error (probably a network issue)") : Error);
-		CSandMan::ShowMessageBox(this, QMessageBox::Critical, Message);
-		return;
-	}
-	ui.txtCertificate->setProperty("hidden", false);
-	ui.txtCertificate->setPlainText(Certificate);
-	ApplyCert();
-}
-
-void CSettingsWindow::ApplyCert()
-{
-	if (!theAPI->IsConnected())
-		return;
-
-	if (ui.txtCertificate->property("hidden").toBool())
-		return;
-
-	QByteArray Certificate = ui.txtCertificate->toPlainText().toUtf8();	
-	if (g_Certificate != Certificate) {
-
-		QPalette palette = QApplication::palette();
-
-		if (theGUI->m_DarkTheme)
-			palette.setColor(QPalette::Text, Qt::black);
-
-		ui.lblCertExp->setVisible(false);
-
-		bool bRet = ApplyCertificate(Certificate, this);
-
-		if (bRet && CERT_IS_TYPE(g_CertInfo, eCertEvaluation)) {
-			int EvalCount = theConf->GetInt("User/EvalCount", 0);
-			EvalCount++;
-			theConf->SetValue("User/EvalCount", EvalCount);
-		}
-
-		if (CertRefreshRequired())
-			TryRefreshCert(this, this, SLOT(OnCertData(const QByteArray&, const QVariantMap&)));
-
-		if (Certificate.isEmpty())
-			palette.setColor(QPalette::Base, Qt::white);
-		else if (!bRet) 
-			palette.setColor(QPalette::Base, QColor(255, 192, 192));
-		else 
-			palette.setColor(QPalette::Base, QColor(192, 255, 192));
-
-		ui.txtCertificate->setPalette(palette);
-	}
-
-	m_CertChanged = false;
-}
-
-QString CSettingsWindow::GetCertType()
-{
-	QString CertType;
-	if (g_CertInfo.type == eCertContributor)
-		CertType = tr("Contributor");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertEternal))
-		CertType = tr("Eternal");
-	else if (g_CertInfo.type == eCertDeveloper)
-		CertType = tr("Developer");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertBusiness))
-		CertType = tr("Business");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPersonal))
-		CertType = tr("Personal");
-	else if (g_CertInfo.type == eCertGreatPatreon)
-		CertType = tr("Great Patreon");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-		CertType = tr("Patreon");
-	else if (g_CertInfo.type == eCertFamily)
-		CertType = tr("Family");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertHome))
-		CertType = tr("Home");
-	else if (CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-		CertType = tr("Evaluation");
-	else
-		CertType = tr("Type %1").arg(g_CertInfo.type);
-	return CertType;
-}
-
-QColor CSettingsWindow::GetCertColor()
-{
-	if (CERT_IS_TYPE(g_CertInfo, eCertEternal))
-		return QColor(135, 0, 255, 255);
-	else if (g_CertInfo.type == eCertDeveloper)
-		return QColor(255, 215, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertBusiness))
-		return QColor(211, 0, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPersonal))
-		return QColor(38, 127, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertPatreon))
-		return QColor(38, 127, 0, 255);
-	else if (g_CertInfo.type == eCertFamily)
-		return QColor(0, 38, 255, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertHome))
-		return QColor(255, 106, 0, 255);
-	else if (CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-		return Qt::gray;
-	else
-		return Qt::black;
-}
-
-QString CSettingsWindow::GetCertLevel()
-{
-	QString CertLevel;
-	if (g_CertInfo.level == eCertAdvanced)
-		CertLevel = tr("Advanced");
-	else if (g_CertInfo.level == eCertAdvanced1)
-		CertLevel = tr("Advanced (L)");
-	else if (g_CertInfo.level == eCertMaxLevel)
-		CertLevel = tr("Max Level");
-	else if (g_CertInfo.level != eCertStandard && g_CertInfo.level != eCertStandard2)
-		CertLevel = tr("Level %1").arg(g_CertInfo.level);
-	return CertLevel;
-}
-
-
-bool CSettingsWindow::ApplyCertificate(const QByteArray &Certificate, QWidget* widget)
-{
-	if (!Certificate.isEmpty()) 
-	{
-		auto Args = GetArguments(Certificate, L'\n', L':');
-
-		bool bLooksOk = true;
-		if (Args.value("NAME").isEmpty()) // mandatory
-			bLooksOk = false;
-		//if (Args.value("UPDATEKEY").isEmpty())
-		//	bLooksOk = false;
-		if (Args.value("SIGNATURE").isEmpty()) // absolutely mandatory
-			bLooksOk = false;
-
-		if (bLooksOk)
-			theGUI->SetCertificate(Certificate);
-		else {
-			QMessageBox::critical(widget, "Sandboxie-Plus", tr("This does not look like a certificate. Please enter the entire certificate, not just a portion of it."));
-			return false;
-		}
-		g_Certificate = Certificate;
-	}
-	else
-		theGUI->SetCertificate("");
-
-	if (Certificate.isEmpty())
-		return false;
-
-	SB_STATUS Status = theGUI->ReloadCert(widget);
-
-	if (!Status.IsError())
-	{
-		if (g_CertInfo.expired || g_CertInfo.outdated) {
-			if(g_CertInfo.outdated)
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build."));
-			else if(g_CertInfo.active && !g_CertInfo.grace_period)
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database."));
-			else
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("This certificate has unfortunately expired, you need to get a new certificate."));
-		}
-		else {
-			if(CERT_IS_TYPE(g_CertInfo, eCertEvaluation))
-				QMessageBox::information(widget, "Sandboxie-Plus", tr("The evaluation certificate has been successfully applied. Enjoy your free trial!"));
-			else
-			{
-				QString Message = tr("Thank you for supporting the development of Sandboxie-Plus.");
-				if (g_CertInfo.type == eCertEntryPatreon)
-					Message += tr("\nThis is a temporary Patreon certificate, valid for 3 months. "
-						"Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.");
-				QMessageBox::information(widget, "Sandboxie-Plus", Message);
-			}
-		}
-
-		return true;
-	}
-	else
-	{
-		g_CertInfo.State = 0;
-		if (Status.GetStatus() != 0xC000006EL /*STATUS_ACCOUNT_RESTRICTION*/)
-			g_Certificate.clear();
-		return false;
-	}
-}
-
-bool CSettingsWindow::CertRefreshRequired()
-{
-	if (g_CertInfo.active) {
-		if (COnlineUpdater::IsLockRequired() && g_CertInfo.type != eCertEternal && g_CertInfo.type != eCertContributor)
-		{
-			if(!g_CertInfo.locked || g_CertInfo.grace_period)
-				return true;
-		}
-	} else {
-		if (g_CertInfo.lock_req && !(g_CertInfo.expired || g_CertInfo.outdated))
-			return true;
-	}
-
-	return false;
-}
-
-bool CSettingsWindow::TryRefreshCert(QWidget* parent, QObject* receiver, const char* member)
-{
-	if (theConf->GetInt("Options/AskCertRefresh", -1) != 1)
-	{
-		bool State = false;
-		if(CCheckableMessageBox::question(parent, "Sandboxie-Plus", tr("A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?")
-			, tr("Auto update in future"), &State, QDialogButtonBox::Yes | QDialogButtonBox::No, QDialogButtonBox::Yes, QMessageBox::Information) != QDialogButtonBox::Yes)
-			return false;
-
-		if (State)
-			theConf->SetValue("Options/AskCertRefresh", 1);
-	}
-
-	QVariantMap Params;
-	Params["key"] = GetArguments(g_Certificate, L'\n', L':').value("UPDATEKEY");
-
-	SB_PROGRESS Status = theGUI->m_pUpdater->GetSupportCert("", receiver, member, Params);
-	if (Status.GetStatus() == OP_ASYNC) {
-		theGUI->AddAsyncOp(Status.GetValue());
-		Status.GetValue()->ShowMessage(tr("Retrieving certificate..."));
-	}
-
-	return true;
-}
+#endif
 
 void WindowsMoveFile(const QString& From, const QString& To)
 {
+#ifdef _WIN32 // Windows only; nothing calls it elsewhere
 	std::wstring from = From.toStdWString();
 	from.append(L"\0", 1);
 	std::wstring to = To.toStdWString();
@@ -3843,6 +3516,7 @@ void WindowsMoveFile(const QString& From, const QString& To)
 
     //The Copying Function
     SHFileOperationW(&SHFileOp);
+#endif
 }
 
 // Helper to load/save consent from config
@@ -3932,9 +3606,7 @@ void CSettingsWindow::OnEditorSettings()
 		// - ValidateIniKeys (ui.chkValidateIniKeys)
 		// - EnableIniTooltips (ui.chkEnableTooltips)
 		// - EnableAutoCompletion (ui.chkEnableAutoCompletion)
-		// The other 5 settings (EnablePopupTooltips, EnableFuzzyMatching, AutoCompletionConsent,
-		// ShowFutureSettings, ShowIniLineNumbers)
-		// are managed by EditorSettings but don't have corresponding UI in SettingsWindow
+		// The remaining preferences are managed only in Editor Settings.
 		
 		// Block signals while updating checkboxes to prevent toggle handlers from being called prematurely
 		ui.chkValidateIniKeys->blockSignals(true);

@@ -25,6 +25,7 @@
 typedef long NTSTATUS;
 
 #include <windows.h>
+#include <intrin.h>
 #include "common/win32_ntddk.h"
 #include "common/defines.h"
 #include "lowdata.h"
@@ -86,6 +87,7 @@ ULONG_PTR DetourFunc(INJECT_DATA *inject)
     //
 
     NTSTATUS status;
+    BOOLEAN sbiedll_init_failed = FALSE;
     UNICODE_STRING* pDllPath;
     HANDLE ModuleHandle;
     typedef VOID(*P_Dll_Ordinal1)(INJECT_DATA* inject);
@@ -144,6 +146,7 @@ ULONG_PTR DetourFunc(INJECT_DATA *inject)
         pDllPath = (UNICODE_STRING*)&inject->SbieDll;
 
         status = ((P_LdrLoadDll)inject->LdrLoadDll)(NULL, 0, pDllPath, &ModuleHandle);
+        sbiedll_init_failed = (status == STATUS_DLL_INIT_FAILED);
     }
 
     //
@@ -191,6 +194,10 @@ ULONG_PTR DetourFunc(INJECT_DATA *inject)
         ((P_NtRaiseHardError)inject->NtRaiseHardError)(
             status | 0x10000000, // | FORCE_ERROR_MESSAGE_BOX
             1, 1, Parameters, 1, &ErrorReturn);
+
+        // The assembly detour resumes startup if we return after a hard error.
+        if (sbiedll_init_failed)
+            __fastfail(FAST_FAIL_FATAL_APP_EXIT);
     }
 
     return status;

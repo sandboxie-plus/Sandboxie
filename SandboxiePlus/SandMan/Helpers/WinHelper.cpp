@@ -5,11 +5,7 @@
 #include <iphlpapi.h>
 #include <ws2tcpip.h>
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-#include <QtWin>
-#else
 #include <windows.h>
-#endif
 
 #include <Shlwapi.h>
 #include <Shlobj.h>
@@ -19,8 +15,7 @@
 QVariantMap ResolveShortcut(const QString& LinkPath)
 {
     // Caller must have COM initialized on this thread (e.g. via CoInitialize /
-    // CoInitializeEx).  ScanStartMenu() runs on the GUI thread which satisfies
-    // this requirement through Qt's implicit CoInitializeEx call.
+    // CoInitializeEx). Background Start Menu scans initialize COM in the worker.
     QVariantMap Link;
 
     WCHAR szPath[0x1000];
@@ -98,7 +93,7 @@ QVariantMap ResolveShortcut(const QString& LinkPath)
     if (!FAILED(hRes))
         Link["Info"] = QString::fromWCharArray(szPath);
 
-    // psl and ppf go out of scope here â€” CComPtr calls Release() automatically
+    // psl and ppf go out of scope here — CComPtr calls Release() automatically
     return Link;
 }
 
@@ -106,11 +101,7 @@ QPixmap LoadWindowsIcon(const QString& Path, quint32 Index)
 {
 	std::wstring path = QString(Path).replace("/", "\\").toStdWString();
 	HICON icon = ExtractIconW(NULL, path.c_str(), Index);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	QPixmap Icon = QtWin::fromHICON(icon);
-#else
 	QPixmap Icon = QPixmap::fromImage(QImage::fromHICON(icon));
-#endif
 	DestroyIcon(icon);
 	return Icon;
 }

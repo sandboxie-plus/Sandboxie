@@ -2,7 +2,7 @@
 #include "SelectBoxWindow.h"
 #include "SandMan.h"
 #include "../MiscHelpers/Common/Settings.h"
-#include "../SbiePlusAPI.h"
+#include "SbiePlusAPI.h"
 #include "../Views/SbieView.h"
 #include "../MiscHelpers/Common/Finder.h"
 #include "../Helpers/WinHelper.h"
@@ -30,7 +30,7 @@ CBoxPicker::CBoxPicker(QString DefaultBox, QWidget* parent)
 	pLayout->insertWidget(0, m_pTreeBoxes);
 
 	if(DefaultBox.isEmpty() && theAPI->IsConnected())
-		DefaultBox = theAPI->GetGlobalSettings()->GetText("DefaultBox", "DefaultBox");
+		DefaultBox = CSandMan::GetDefaultBox();
 
 	LoadBoxed(QRegularExpression(), DefaultBox);
 }
@@ -183,11 +183,17 @@ CSelectBoxWindow::CSelectBoxWindow(const QStringList& Commands, const QString& B
 	setWindowFlags(flags);
 
 	//setWindowState(Qt::WindowActive);
+#ifdef _WIN32
 	SetForegroundWindow((HWND)QWidget::winId());
+#else
+	activateWindow();
+	raise();
+#endif
 
 	bool bAlwaysOnTop = theGUI->IsAlwaysOnTop();
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, bAlwaysOnTop);
 
+#ifdef _WIN32
 	if (!bAlwaysOnTop) {
 		HWND hWnd = (HWND)this->winId();
 		SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
@@ -195,6 +201,7 @@ CSelectBoxWindow::CSelectBoxWindow(const QStringList& Commands, const QString& B
 			SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 		});
 	}
+#endif
 
 	ui.setupUi(this);
 	this->setWindowTitle(tr("Sandboxie-Plus - Run Sandboxed"));
@@ -205,6 +212,11 @@ CSelectBoxWindow::CSelectBoxWindow(const QStringList& Commands, const QString& B
 	connect(ui.chkFCP, SIGNAL(clicked(bool)), this, SLOT(OnBoxType()));
 	ui.chkFCP->setEnabled(false);
 	ui.chkFCP->setVisible(false);
+#ifndef _WIN32
+	// A program of Windows runs in a box or not at all, and has no administrator to ask for.
+	ui.radUnBoxed->setVisible(false);
+	ui.chkAdmin->setVisible(false);
+#endif
 
 	connect(ui.buttonBox, SIGNAL(accepted()), SLOT(OnRun()));
 	connect(ui.buttonBox, SIGNAL(rejected()), SLOT(reject()));
@@ -227,7 +239,9 @@ CSelectBoxWindow::~CSelectBoxWindow()
 
 void CSelectBoxWindow::ShowFCP()
 {
+#ifdef _WIN32
 	ui.chkFCP->setVisible(true);
+#endif
 }
 
 void CSelectBoxWindow::closeEvent(QCloseEvent *e)
@@ -250,9 +264,9 @@ void CSelectBoxWindow::OnRun()
 	QPointer<CSelectBoxWindow> pThis = this;
 
 	QStringList BoxNames;
-	int Flags = CSbieAPI::eStartDefault;
+	int Flags = CBoxAPI::eStartDefault;
 	if (ui.chkAdmin->isChecked())
-		Flags |= CSbieAPI::eStartElevated;
+		Flags |= CBoxAPI::eStartElevated;
 	if (ui.radUnBoxed->isChecked())
 	{
 		int Ret = QMessageBox("Sandboxie-Plus", tr("Are you sure you want to run the program outside the sandbox?"), QMessageBox::Question, QMessageBox::Yes, QMessageBox::No | QMessageBox::Default | QMessageBox::Escape, QMessageBox::NoButton, this).exec();
@@ -275,7 +289,7 @@ void CSelectBoxWindow::OnRun()
 	else if (!ui.radUnBoxed->isChecked() || ui.chkFCP->isChecked())
 	{
 		if (ui.chkFCP->isChecked())
-			Flags |= CSbieAPI::eStartFCP;
+			Flags |= CBoxAPI::eStartFCP;
 		BoxNames = m_pBoxPicker->GetBoxNames();
 		if (BoxNames.isEmpty()) {
 			QMessageBox("Sandboxie-Plus", tr("Please select a sandbox."), QMessageBox::Information, QMessageBox::Ok, QMessageBox::NoButton, QMessageBox::NoButton, this).exec();
@@ -287,7 +301,7 @@ void CSelectBoxWindow::OnRun()
 	QString WrkDir = m_WrkDir;
 	foreach(const QString & BoxName, BoxNames) {
 		foreach(const QString & Command, Commands)
-			theGUI->RunStart(BoxName, Command, (CSbieAPI::EStartFlags)Flags, WrkDir);
+			theGUI->RunStart(BoxName, Command, (CBoxAPI::EStartFlags)Flags, WrkDir);
 	}
 
 	if (!pThis)

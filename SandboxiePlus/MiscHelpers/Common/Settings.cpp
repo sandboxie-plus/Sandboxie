@@ -4,6 +4,7 @@
 #include "Common.h"
 #include <QStandardPaths>
 
+
 bool TestWriteRight(const QString& Path)
 {
 	QFile TestFile(Path + "/~test-" + GetRand64Str() + ".tmp");
@@ -18,6 +19,13 @@ CSettings::CSettings(const QString& AppDir, const QString& AppName, const QStrin
 	m_ConfigDir = AppDir;
 	if (!(m_bPortable = QFile::exists(m_ConfigDir + "/" + AppName + ".ini")))
 	{
+#ifndef _WIN32
+		// Settings live in ~/.config/<group>/<program>, folder names in lower
+		// case as is customary; the file keeps its name.
+		QString SubDir = (GroupName.isEmpty() ? QString() : GroupName.toLower() + "/") + AppName.toLower();
+		m_ConfigDir = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/" + SubDir;
+		QDir().mkpath(m_ConfigDir);
+#else
 		QStringList dirs = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
 		if (dirs.isEmpty())
 			m_ConfigDir = QDir::homePath() + "/." + GroupName + "/" + AppName;
@@ -29,6 +37,7 @@ CSettings::CSettings(const QString& AppDir, const QString& AppName, const QStrin
 		else
 			m_ConfigDir = dirs[0] + "/" + GroupName + "/" + AppName;
 		QDir().mkpath(m_ConfigDir);
+#endif
 	}
 
 	m_pConf = new QSettings(m_ConfigDir + "/" + AppName + ".ini", QSettings::IniFormat, this);
@@ -47,6 +56,18 @@ CSettings::CSettings(const QString& AppDir, const QString& AppName, const QStrin
 	//			m_pConf->setValue(Key, Setting.Value);
 	//	}
 	//}
+}
+
+CSettings::CSettings(const QString& ConfigDir, const QString& AppName, EExplicitDir, QObject* qObject) : QObject(qObject)
+{
+
+	m_ConfigDir = ConfigDir;
+	m_bPortable = false;
+	m_bExplicitDir = true;
+	QDir().mkpath(m_ConfigDir);
+
+	m_pConf = new QSettings(m_ConfigDir + "/" + AppName + ".ini", QSettings::IniFormat, this);
+	m_pConf->sync();
 }
 
 CSettings::~CSettings()

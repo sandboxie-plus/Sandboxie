@@ -9,7 +9,7 @@
 
 bool IsDebuggerAttached()
 {
-	bool isDebuggerPresent = false; // Note: on linux change edit the value in debgger to indicate presence
+	bool isDebuggerPresent = false; // Note: on linux change edit the value in debgger to indicate precense
 #ifdef WIN32
 	if (IsDebuggerPresent())
 		return true;
@@ -23,6 +23,30 @@ void WaitForDebugger()
 		QThread::msleep(500);
 }
 
+void DbgPrint(const wchar_t* format, ...)
+{
+	va_list argptr; 
+	va_start(argptr, format);
+
+	const size_t bufferSize = 10241;
+	wchar_t bufferline[bufferSize];
+#ifndef WIN32
+	if (vswprintf_l(bufferline, bufferSize, format, argptr) == -1)
+#else
+	if (vswprintf(bufferline, bufferSize, format, argptr) == -1)
+#endif
+		bufferline[bufferSize - 1] = L'\0';
+
+	va_end(argptr);
+
+#ifdef WIN32
+	OutputDebugStringW(bufferline);
+#else
+	// There is no system-wide debug output channel on Linux; stderr is where a
+	// developer running the binary from a terminal will look for this.
+	fputws(bufferline, stderr);
+#endif
+}
 
 #if defined(_DEBUG) || defined(_TRACE)
 
@@ -195,12 +219,14 @@ static MINIDUMP_TYPE s_dumpTyp = MiniDumpNormal; // MiniDumpWithDataSegs or Mini
 static wchar_t s_szMiniDumpName[64];
 static wchar_t s_szMiniDumpPath[MAX_PATH];
 
+bool g_MyCrashHandlerExceptionFilter_Engaged = false;
+
 static LONG __stdcall MyCrashHandlerExceptionFilter(EXCEPTION_POINTERS* pEx)
 {  
 #ifdef _M_IX86
   if (pEx->ExceptionRecord->ExceptionCode == EXCEPTION_STACK_OVERFLOW)  
   {
-    // be sure that we have enough space...
+    // be sure that we have enought space...
     static char MyStack[1024*128];  
     // it assumes that DS and SS are the same!!! (this is the case for Win32)
     // change the stack only if the selectors are the same (this is the case for Win32)
@@ -210,10 +236,13 @@ static LONG __stdcall MyCrashHandlerExceptionFilter(EXCEPTION_POINTERS* pEx)
     __asm mov esp,eax;
   }
 #endif
-  bool bSuccess = false;
 
   if (pEx->ExceptionRecord->ExceptionCode == DBG_PRINTEXCEPTION_C || pEx->ExceptionRecord->ExceptionCode == DBG_PRINTEXCEPTION_WIDE_C)
 	  return EXCEPTION_CONTINUE_SEARCH;
+
+  g_MyCrashHandlerExceptionFilter_Engaged = true;
+
+  bool bSuccess = false;
 
   wchar_t szMiniDumpFileName[128];
   wsprintfW(szMiniDumpFileName, L"%s %s.dmp", s_szMiniDumpName, QDateTime::currentDateTime().toString("dd.MM.yyyy hh-mm-ss,zzz").replace(QRegularExpression("[:*?<>|\"\\/]"), "_").toStdWString().c_str());
@@ -253,6 +282,8 @@ static LONG __stdcall MyCrashHandlerExceptionFilter(EXCEPTION_POINTERS* pEx)
     CloseHandle(hFile);
   }
 
+  g_MyCrashHandlerExceptionFilter_Engaged = false;
+
   wchar_t szMiniDumpMessage[256];
   if (!bSuccess)
 	wsprintfW(szMiniDumpMessage, L"%s crashed!\r\nCrashdump creation failed.", s_szMiniDumpName);
@@ -277,7 +308,7 @@ void InitMiniDumpWriter(const wchar_t* Name, const wchar_t* Path)
   ASSERT(wcslen(Path) < ARRSIZE(s_szMiniDumpPath));
   wcscpy(s_szMiniDumpPath, Path);
 
-  // Initialize the member, so we do not load the dll after the exception has occurred
+  // Initialize the member, so we do not load the dll after the exception has occured
   // which might be not possible anymore...
   s_hDbgHelpMod = LoadLibraryW(L"dbghelp.dll");
   if (s_hDbgHelpMod != NULL)
@@ -289,9 +320,6 @@ void InitMiniDumpWriter(const wchar_t* Name, const wchar_t* Path)
   // Additional call "PreventSetUnhandledExceptionFilter"...
   // See also: "SetUnhandledExceptionFilter" and VC8 (and later)
   // http://blog.kalmbachnet.de/?postid=75
-
-  // Register Vectored Exception Handler
-  //AddVectoredExceptionHandler(0, MyCrashHandlerExceptionFilter);
 }
 
 
@@ -311,17 +339,20 @@ quint64 GetCurCycle()
 #include <signal.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <ucontext.h>
 
 static wchar_t s_szMiniDumpName[64];
 
-/* This structure mirrors the one found in /usr/include/asm/ucontext.h */
-typedef struct _sig_ucontext {
-    unsigned long     uc_flags;
-    struct ucontext   *uc_link;
-    stack_t           uc_stack;
-    struct sigcontext uc_mcontext;
-    sigset_t          uc_sigmask;
-} sig_ucontext_t;
+/*
+ * The hand-written copy of ucontext that used to live here has been removed in
+ * favour of the real ucontext_t from <ucontext.h>.
+ *
+ * It described the x86 layout - uc_flags, uc_link, uc_stack, uc_mcontext,
+ * uc_sigmask - and that is not the layout everywhere: on aarch64 glibc puts
+ * uc_sigmask *before* uc_mcontext. Reading the program counter through the copy
+ * would therefore have found it at the wrong offset and written a meaningless
+ * address into the crash log, without any warning at compile time.
+ */
 
 void crit_err_hdlr(int sig_num, siginfo_t * info, void * ucontext)
 {
@@ -329,17 +360,32 @@ void crit_err_hdlr(int sig_num, siginfo_t * info, void * ucontext)
     void *             caller_address;
     char **            messages;
     int                size, i;
-    sig_ucontext_t *   uc;
+    ucontext_t *       uc;
 
-    uc = (sig_ucontext_t *)ucontext;
+    uc = (ucontext_t *)ucontext;
 
-    /* Get the address at the time the signal was raised */
-#if defined(__i386__) // gcc specific
-    caller_address = (void *) uc->uc_mcontext.eip; // EIP: x86 specific
-#elif defined(__x86_64__) // gcc specific
-    caller_address = (void *) uc->uc_mcontext.rip; // RIP: x86_64 specific
+    /*
+     * The program counter at the moment the signal was raised. Which field
+     * holds it is architecture specific.
+     *
+     * An unknown architecture falls back to the faulting address rather than
+     * failing the build, which is what the #error here used to do - it meant a
+     * crash-reporting nicety stopped the whole application from compiling on
+     * aarch64. si_addr is the same thing for most SIGSEGVs and a reasonable
+     * approximation otherwise; either way the backtrace below is unaffected.
+     */
+#if defined(__x86_64__)
+    caller_address = (void *) uc->uc_mcontext.gregs[REG_RIP];
+#elif defined(__i386__)
+    caller_address = (void *) uc->uc_mcontext.gregs[REG_EIP];
+#elif defined(__aarch64__)
+    caller_address = (void *) uc->uc_mcontext.pc;
+#elif defined(__arm__)
+    caller_address = (void *) uc->uc_mcontext.arm_pc;
+#elif defined(__riscv)
+    caller_address = (void *) uc->uc_mcontext.__gregs[REG_PC];
 #else
-#error Unsupported architecture. // TO-DO: Add support for other arch.
+    caller_address = info->si_addr;
 #endif
 
     fprintf(stderr, "signal %d (%s), address is %p from %p\n",

@@ -157,7 +157,6 @@ static void *Scm_HandlerContext = NULL;
 
 //static volatile WCHAR*  Scm_ServiceName = NULL;
 static volatile BOOLEAN Scm_Started = FALSE;
-static volatile BOOLEAN Scm_Stopped = FALSE;
 
 
 //---------------------------------------------------------------------------
@@ -1234,12 +1233,16 @@ _FX BOOL Scm_StartServiceCtrlDispatcherX(
     // through an environment variable
     //
 
-    if (GetEnvironmentVariable(ServiceName_EnvVar, NULL, 0) != 0) {
+    ServiceName = (WCHAR *)InterlockedExchangePointer((PVOID volatile *)&Dll_BoxedServiceName, NULL);
+    if (! ServiceName && GetEnvironmentVariable(ServiceName_EnvVar, NULL, 0) != 0) {
 
         ServiceName = Dll_Alloc(1024 * sizeof(WCHAR));
         GetEnvironmentVariable(ServiceName_EnvVar, ServiceName, 1020);
 
         SetEnvironmentVariable(ServiceName_EnvVar, NULL);
+    }
+
+    if (ServiceName) {
 
         //
         // potential problem:

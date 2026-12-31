@@ -5,27 +5,80 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 
 
-## [1.19.2 / 5.74.2] - 2026-12-??
+## [1.20.0 / 5.75.0] - 2027-??-??
 
 ### Added
-- added a `DisableMitigationClearing=y` global setting as a fallback to stop the driver from relaxing a boxed process' mitigations (dynamic-code / CFG / signature level); off by default, so normal sandboxing (primary-token replacement) is unaffected
+- added per-process `DropAdminRights` overrides in Sandbox Options > Advanced Options > Miscellaneous. The first exemption also exempts `start.exe` unless it already has a rule [#5637](https://github.com/sandboxie-plus/Sandboxie/pull/5637)
+- added Czech translations for SandMan and the Sandboxie-Plus installer [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800) (thanks vrablikr-max)
+- added a compatibility rule to prevent migration of VMware virtual disk files when creating linked clones [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804) (thanks 0x391F)
+
+- added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
+  - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
+- added an offline documentation browser with search, bookmarks, localized help and contextual F1 and hover previews
 - added the per-box advanced option `PreserveMappedImagePath` to preserve the drive letter used to launch the executable on a network share. Default: off.
-- added shared log auto-scroll controls with pause/resume, including Notifications, and independent preferences for Sbie Messages and Recovery Log
-- added optional auto-scroll and Resume controls to the File Recovery window
+
+### Changed
+- reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll
+- Sandboxie-Plus can now also be built with CMake
+- MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll, and the code shared by both products was moved out of QSbieAPI.dll into QBoxAPI.dll
+- cross-boundary handle-duplication broker (API_DUPLICATE_OBJECT) is now disabled by default 
+  - it has no known use in normal operation and widens the sandbox boundary; a box that needs it must set 'AllowCrossBoundaryHandleDuplication=y', and blocked attempts are logged as SBIE2340 (naming the program) so it can be allowed for a specific peer via OpenIpcPath=$:ProcessName.exe or AllowUnnamedSectionDuplication=y
+- improved INI syntax highlighting and added an option to hide INI tooltips while following documentation
+
+### Fixed
+- fixed commands sent to SandMan during startup being lost before connection [#5808](https://github.com/sandboxie-plus/Sandboxie/pull/5808)
+- fixed add-on installation status, refresh and download error handling [#5596](https://github.com/sandboxie-plus/Sandboxie/pull/5596)
+- fixed incorrect SandMan security warnings for `StripSystemPrivileges` [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805) (thanks ilesssh)
+- fixed line numbers disappearing when returning to the global INI section editor
+- fixed SandMan opening windows on the wrong monitor after a display was disconnected, overwriting saved monitor preferences, and repositioning already visible windows
+- fixed SBIE log messages being randomly truncated when a log entry wrapped around the end of the driver's message ring buffer (API_GET_MESSAGE copied the payload with a non-wrap-aware memcpy)
+- fixed a possible out-of-bounds write and empty/garbage short-name copies when creating files in a sandbox whose root is on an SMB/network share: the short-name directory query result was used without verifying a record was actually returned (an SMB share can report success with no data) and without bounding the short-name length (thanks AcidGreg)
+- fixed a sandbox file copy being left locked (sharing violation for other processes until the owner exits) when file creation failed during post-processing: the copy handle is now released on every failure/exception path (thanks AcidGreg)
+- fixed INI saves silently discarding pending form edits and Sandbox Options accepting failed INI writes
+- fixed separated user folders missing from directory listings in privacy mode or with write-only access rules
+- fixed a SandMan crash when choosing Quit in the certificate reminder while Global Settings was open
+
+### Removed
+- removed support for building Sandboxie-Plus with Qt 5
+
+
+
+## [1.19.2 / 5.74.2] - 2026-12-14
+
+### Added
+- added `IfParent`/`SkipParent` and `ParentSameName=y|n` executable-name conditions for `CustomProcessCommandLine` [#5766](https://github.com/sandboxie-plus/Sandboxie/pull/5766)
+- added a `DisableMitigationClearing=y` global setting as a fallback to stop the driver from relaxing a boxed process' mitigations (dynamic-code / CFG / signature level); off by default, so normal sandboxing (primary-token replacement) is unaffected
+- added auto-scroll controls with pause/resume for Sbie Messages, Recovery Log, Notifications, and File Recovery
+- added the "Pause task list refresh during interaction" option to pause refreshes while menus are open or the list is being scrolled [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- added warnings for programs enabled as both Leader and Lingering, with contextual Stop Behaviour help [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- added confirmation before changing sandbox data locations, warning that existing content is not moved automatically [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- added a compatibility template for MacType [#5755](https://github.com/sandboxie-plus/Sandboxie/pull/5755)
 
 ### Changed
 - made log auto-scroll resume indicators compact, with labels shown on hover or keyboard focus; set `Options/CompactAutoScrollButton=false` to keep labels visible
 - improved imbox handling with new hardened code from Major Privacy
+- refreshed sandbox Start Menu entries asynchronously when hovering over Run to prevent stale entries [#3277](https://github.com/sandboxie-plus/Sandboxie/issues/3277) [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- merged Leader and Lingering program lists in Stop Behaviour, with inline type editing and shared template visibility [#5773](https://github.com/sandboxie-plus/Sandboxie/issues/5773) [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
 
 ### Fixed
 - fixed incorrect pending-change highlighting and Apply behavior for AI Integration settings
 - fixed INI editor correction suggestions for case-insensitive subsequence matches
-- improved Chromium-based application detection for renamed ELF DLLs and avoided unrelated DLL matches [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749)
-- fixed SBIE1242 monitor overflow when trace messages for very long paths were truncated
-- fixed DLL loading failures after accessing very long file names [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754)
+- fixed translation extraction for conditional MCP messages across build configurations [#5762](https://github.com/sandboxie-plus/Sandboxie/pull/5762)
+- fixed `CustomProcessCommandLine` argument edge cases and improved failure handling and SandMan command-line refresh [#5766](https://github.com/sandboxie-plus/Sandboxie/pull/5766)
+- fixed repeated loading and unloading of SbieDll leaking resources and eventually closing the calling application [#5770](https://github.com/sandboxie-plus/Sandboxie/issues/5770) [#5771](https://github.com/sandboxie-plus/Sandboxie/pull/5771)
+- improved Chromium-based application detection for renamed ELF DLLs and avoided unrelated DLL matches [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749) [#5756](https://github.com/sandboxie-plus/Sandboxie/pull/5756)
+- fixed SBIE1242 monitor overflow when trace messages for very long paths were truncated [#5761](https://github.com/sandboxie-plus/Sandboxie/pull/5761)
+- fixed DLL loading failures after accessing very long file names [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754) [#5760](https://github.com/sandboxie-plus/Sandboxie/pull/5760)
 - fixed process-list filter expansion to reveal matches temporarily and restore the previous tree state
+- fixed boxed `msiserver` terminating prematurely with Error 1069 when started explicitly before any client loads `msi.dll` [#5780](https://github.com/sandboxie-plus/Sandboxie/pull/5780)
+- fixed sandboxed Windows services whose runtime checks for `services.exe` as parent process (such as Go, .NET, and Topshelf services) failing to start with Error 1069; configurable via `FakeServiceParent` [#3795](https://github.com/sandboxie-plus/Sandboxie/issues/3795) [#4095](https://github.com/sandboxie-plus/Sandboxie/issues/4095) [#4164](https://github.com/sandboxie-plus/Sandboxie/issues/4164) [#5779](https://github.com/sandboxie-plus/Sandboxie/pull/5779)
 - fixed outdated dynamic driver offsets for Windows 11 24H2 / Server 2025 (build 26040+) on x64 and ARM64, so the best-effort process-mitigation relaxation targets the correct `EPROCESS` SignatureLevel/MitigationFlags fields instead of stale ones; also raised the latest-known Windows 11 build to 29704 [#5781](https://github.com/sandboxie-plus/Sandboxie/issues/5781)
-- fixed CNG Key Isolation and other non-SAMR interfaces failing inside a box (e.g. `NCryptOpenStorageProvider` returning `RPC_X_BAD_STUB_DATA` unless `OpenSamEndpoint=y`): the SAM procedure-number filter on lsass' `\RPC Control\samss lpc` endpoint no longer misfires on those interfaces, whose procedure numbers (such as Key Isolation's 2 and 10) collided with blocked SAMR operations; SAMR itself stays filtered [#5727](https://github.com/sandboxie-plus/Sandboxie/issues/5727)
+- improved SandMan responsiveness by scanning sandbox Start Menu shortcuts asynchronously after the last process exits [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- fixed CNG Key Isolation and other non-SAMR interfaces failing inside a box (e.g. `NCryptOpenStorageProvider` returning `RPC_X_BAD_STUB_DATA` unless `OpenSamEndpoint=y`): the SAM procedure-number filter on lsass' `\RPC Control\samss lpc` endpoint no longer misfires on those interfaces, whose procedure numbers (such as Key Isolation's 2 and 10) collided with blocked SAMR operations; SAMR itself stays filtered [#5727](https://github.com/sandboxie-plus/Sandboxie/issues/5727) [#5744](https://github.com/sandboxie-plus/Sandboxie/pull/5744)
+- fixed a Driver Verifier stop (DDI compliance, `0xC4`/`IrqlZwPassive`) at every sandboxed process start: `Process_IsInAppPkg` now queries the app package before `Process_Create` acquires `Process_ListLock` at `APC_LEVEL`, instead of making `Zw*` calls while the lock is held [#5741](https://github.com/sandboxie-plus/Sandboxie/pull/5741)
+- fixed SandboxieRpcSs killing a program started in the box after its linger check: when only lingering processes remained it called `SbieDll_KillAll`, which also terminated a program started in the box after the check (e.g. every second back-to-back `Start.exe /wait` run, killed with `DBG_TERMINATE_PROCESS` `0x40010004`); it now kills only the processes the check found with `SbieDll_KillOne` [#5742](https://github.com/sandboxie-plus/Sandboxie/pull/5742)
+- fixed a binding-handle memory leak in the EpMapper service: each binding returned by `RpcMgmtEpEltInqNextW` is now freed with `RpcBindingFree`, so SbieSvc no longer leaks memory on every endpoint lookup from a sandboxed process [#5706](https://github.com/sandboxie-plus/Sandboxie/issues/5706) [#5743](https://github.com/sandboxie-plus/Sandboxie/pull/5743)
+- fixed AF_UNIX connections to sockets created inside the same sandbox [#5789](https://github.com/sandboxie-plus/Sandboxie/issues/5789) [#5790](https://github.com/sandboxie-plus/Sandboxie/pull/5790) [#5791](https://github.com/sandboxie-plus/Sandboxie/pull/5791)
 
 
 

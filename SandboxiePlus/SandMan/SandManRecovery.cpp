@@ -100,7 +100,12 @@ CRecoveryWindow* CSandMan::ShowRecovery(const CSandBoxPtr& pBox)
 	}
 	else { // We don't want to force window in front on instant recovery 
 		pBoxEx->m_pRecoveryWnd->setWindowState((pBoxEx->m_pRecoveryWnd->windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+#ifdef _WIN32
 		SetForegroundWindow((HWND)pBoxEx->m_pRecoveryWnd->winId());
+#else
+		pBoxEx->m_pRecoveryWnd->activateWindow();
+		pBoxEx->m_pRecoveryWnd->raise();
+#endif
 	}
 	pBoxEx->m_pRecoveryWnd->FindFiles();
 	return pBoxEx->m_pRecoveryWnd;
@@ -174,6 +179,11 @@ SB_PROGRESS CSandMan::RecoverFiles(const QString& BoxName, const QList<QPair<QSt
 
 void CSandMan::RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam, const QString& BoxName, const QList<QPair<QString, QString>>& FileList, const QStringList& Checkers, int Action)
 {
+#ifdef _WIN32
+	const QString Sep = "\\";
+#else
+	const QString Sep = "/";
+#endif
 	const CSbieProgressPtr& pProgress = pParam.first;
 	QWidget* pParent = pParam.second;
 
@@ -189,8 +199,8 @@ void CSandMan::RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam,
 
 		QString BoxPath = I->first;
 		QString RecoveryPath = I->second;
-		QString FileName = BoxPath.mid(BoxPath.lastIndexOf("\\") + 1);
-		QString RecoveryFolder = RecoveryPath.left(RecoveryPath.lastIndexOf("\\") + 1);
+		QString FileName = BoxPath.mid(BoxPath.lastIndexOf(Sep) + 1);
+		QString RecoveryFolder = RecoveryPath.left(RecoveryPath.lastIndexOf(Sep) + 1);
 
 		if (!Checkers.isEmpty()) {
 
@@ -266,7 +276,17 @@ void CSandMan::RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam,
 				QFile::remove(RecoveryPath);
 		}
 
-		if (!QFile::rename(BoxPath, RecoveryPath))
+		bool bMoved = QFile::rename(BoxPath, RecoveryPath);
+#ifndef _WIN32
+		// to another disk a file is not renamed but copied, and removed once it has arrived whole
+		if (!bMoved && !QFile::exists(RecoveryPath)) {
+			if (QFile::copy(BoxPath, RecoveryPath) && QFileInfo(RecoveryPath).size() == QFileInfo(BoxPath).size())
+				bMoved = QFile::remove(BoxPath);
+			else
+				QFile::remove(RecoveryPath);
+		}
+#endif
+		if (!bMoved)
 			Unrecovered.append(BoxPath);
 		else {
 			QMetaObject::invokeMethod(theGUI, "OnFileRecovered", Qt::BlockingQueuedConnection, // show this question using the GUI thread
@@ -281,6 +301,7 @@ void CSandMan::RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam,
 		Status = SB_ERR(SB_Message, QVariantList () << (tr("Failed to recover some files: \n") + Unrecovered.join("\n")));
 	else if(FileList.count() == 1 && Action != 0)
 	{
+#ifdef _WIN32
 		std::wstring path = FileList.first().second.toStdWString();
 		switch (Action)
 		{
@@ -291,6 +312,10 @@ void CSandMan::RecoverFilesAsync(QPair<const CSbieProgressPtr&,QWidget*> pParam,
 			ShellExecuteW(NULL, NULL, L"explorer.exe", (L"/select,\"" + path + L"\"").c_str(), NULL, SW_SHOWNORMAL);
 			break;
 		}
+#else
+		QString Path = FileList.first().second;
+		QDesktopServices::openUrl(QUrl::fromLocalFile(Action == 1 ? Path : QFileInfo(Path).absolutePath()));
+#endif
 	}
 
 
@@ -397,7 +422,11 @@ void CRecoveryLogWnd::closeEvent(QCloseEvent *e)
 
 void CRecoveryLogWnd::OnDblClick(QTreeWidgetItem* pItem)
 {
+#ifdef _WIN32
 	ShellExecuteW(NULL, NULL, L"explorer.exe", (L"/select,\"" + pItem->text(2).toStdWString() + L"\"").c_str(), NULL, SW_SHOWNORMAL);
+#else
+	QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(pItem->text(2)).absolutePath()));
+#endif
 }
 
 void CSandMan::OnRecoveryLog()

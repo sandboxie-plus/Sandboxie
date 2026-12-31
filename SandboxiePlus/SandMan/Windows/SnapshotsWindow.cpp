@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "SnapshotsWindow.h"
+#include "DocumentationWindow.h"
 #include "SandMan.h"
 #include "../MiscHelpers/Common/Settings.h"
 #include "../MiscHelpers/Common/TreeItemModel.h"
@@ -27,6 +28,14 @@ CSnapshotsWindow::CSnapshotsWindow(const CSandBoxPtr& pBox, QWidget *parent)
 
 	m_pBox = pBox;
 	m_SaveInfoPending = 0;
+
+	auto* help = new CControlHelp(this, 's');
+	help->EnableFollowing();
+	help->SetPendingCheck([this]() { return m_SaveInfoPending != 0; });
+	const QString guide = QStringLiteral("sbie://docs/PlusContent/BoxSnapshots/");
+	setProperty("documentationWindowGuide", guide);
+	ui.groupBox->setProperty("documentationGuide", guide);
+	ui.groupBox_2->setProperty("documentationGuide", guide);
 
 	QStyle* pStyle = QStyleFactory::create("windows");
 	ui.treeSnapshots->setStyle(pStyle);

@@ -61,6 +61,7 @@ jobs:
           token: ${{ secrets.WINGET_TOKEN }}
 
       - name: Normalize Sandboxie-Plus manifest
+        # Safeguard measure added in response to https://github.com/russellbanks/Komac/issues/1841#issuecomment-7068930733
         if: steps.check_plus.outputs.ready == 'true'
         shell: bash
         env:
@@ -117,7 +118,7 @@ jobs:
           original = base64.b64decode(file["content"]).decode("utf-8")
 
           yaml = YAML()
-          yaml.preserve_quotes = True
+          yaml.preserve_quotes = True; yaml.width = 2**31 - 1
           yaml.indent(mapping=2, sequence=2, offset=0)
           manifest = yaml.load(original)
 
@@ -180,7 +181,7 @@ jobs:
                   root_switches,
               )
 
-          if normalized and not any(
+          if normalized and not re.search(r"(?m)^[ \t]*InstallerUrl:[ \t]*\r?$", original) and not any(
               str(entry.get("DisplayVersion", "")) == version
               for entry in manifest.get("AppsAndFeaturesEntries", [])
           ):

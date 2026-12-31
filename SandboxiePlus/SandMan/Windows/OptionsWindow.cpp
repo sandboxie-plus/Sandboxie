@@ -12,6 +12,8 @@
 #include "Helpers/TabOrder.h"
 #include "../MiscHelpers/Common/CodeEdit.h"
 #include "Helpers/IniHighlighter.h"
+#include "DocumentationWindow.h"
+#include <QTabBar>
 
 
 class NoEditDelegate : public QStyledItemDelegate {
@@ -188,6 +190,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	this->setWindowFlag(Qt::WindowStaysOnTopHint, theGUI->IsAlwaysOnTop());
 
 	ui.setupUi(this);
+	BindSettingHelp();
 	this->setWindowTitle(tr("Sandboxie Plus - '%1' Options").arg(QString(Name).replace("_", " ")));
 
 	ui.tabs->setTabPosition(QTabWidget::West);
@@ -227,10 +230,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	ui.tabsForce->setTabIcon(0, CSandMan::GetIcon("Force"));
 	ui.tabsForce->setTabIcon(1, CSandMan::GetIcon("Breakout"));
 
-	ui.tabsStop->setCurrentIndex(0);
-	ui.tabsStop->setTabIcon(0, CSandMan::GetIcon("Fail"));
-	ui.tabsStop->setTabIcon(1, CSandMan::GetIcon("Pass"));
-	ui.tabsStop->setTabIcon(2, CSandMan::GetIcon("Policy"));
 		
 	ui.tabsInternet->setCurrentIndex(0);
 	ui.tabsInternet->setTabIcon(0, CSandMan::GetIcon("EthSocket2"));
@@ -295,6 +294,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	// collect file options on a new files tab
 
 	QWidget* pWidget = new QWidget();
+	pWidget->setProperty("documentationGuide", ui.tabFile->property("documentationGuide"));
 	QGridLayout* pLayout = new QGridLayout(pWidget);
 
 	QTabWidget* pTabWidget = new QTabWidget();
@@ -313,23 +313,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	// re structure the UI a bit
 	if (iOptionLayout == 1)
 	{
-		// merge stop tabs
-		QWidget* pWidget1 = new QWidget();
-		pWidget1->setLayout(ui.gridLayout_57);
-		ui.gridLayout_17->addWidget(pWidget1, 1, 0);
-		QWidget* pWidget2 = new QWidget();
-		pWidget2->setLayout(ui.gridLayout_61);
-		ui.gridLayout_17->addWidget(pWidget2, 2, 0);
-		QWidget* pWidget3 = new QWidget();
-		pWidget3->setLayout(ui.gridLayout_82);
-		ui.gridLayout_82->setContentsMargins(3, 3, 3, 3);
-		ui.verticalSpacer_40->changeSize(0, 0);
-		ui.lblStopOpt->setVisible(false);
-		ui.lblStopOpt->setProperty("hidden", true);
-		ui.gridLayout_17->addWidget(pWidget3, 3, 0);
-		delete ui.tabsStop;
-		ui.gridLayout_17->setContentsMargins(0, 0, 0, 0);
-
 		// move stop and restrictions to program tab
 		ui.tabsForce->addTab(ui.tabs->widget(5), ui.tabs->tabText(5));
 		ui.tabsForce->setTabIcon(2, CSandMan::GetIcon("Stop"));
@@ -362,6 +345,9 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 		ui.treeOptions = NULL;
 	}
 
+	// what this kind of box does not have goes out of sight
+	ApplyPlatform();
+
 	foreach(QTreeWidget* pTree, this->findChildren<QTreeWidget*>()) {
 		if (pTree == ui.treeFolders) continue;
 		pTree->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);
@@ -369,9 +355,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	}
 
 	int size = 16.0;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	size *= (QApplication::desktop()->logicalDpiX() / 96.0); // todo Qt6
-#endif
 	AddIconToLabel(ui.lblAppearance, CSandMan::GetIcon("Design").pixmap(size,size));
 	AddIconToLabel(ui.lblBorderFrameTitle, CSandMan::GetIcon("Window").pixmap(size,size));
 	AddIconToLabel(ui.lblBorderLabelTitle, CSandMan::GetIcon("Font").pixmap(size,size));
@@ -391,9 +374,10 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	AddIconToLabel(ui.lblNetwork, CSandMan::GetIcon("Network").pixmap(size,size));
 	AddIconToLabel(ui.lblBind, CSandMan::GetIcon("EthSocket2").pixmap(size,size));
 	AddIconToLabel(ui.lblPrinting, CSandMan::GetIcon("Printer").pixmap(size,size));
+#ifdef INSIDER_BUILD
+	AddIconToLabel(ui.lblClipboard, CSandMan::GetIcon("Clipboard").pixmap(size,size));
+#endif
 	AddIconToLabel(ui.lblOther, CSandMan::GetIcon("NoAccess").pixmap(size,size));
-
-	AddIconToLabel(ui.lblStopOpt, CSandMan::GetIcon("Stop").pixmap(size,size));
 
 	AddIconToLabel(ui.lblPorts, CSandMan::GetIcon("Port").pixmap(size,size));
 
@@ -488,6 +472,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 			|| CIniHighlighter::ShouldHideCompletionCandidate(inputKey, keyName, 'c');
 		});
 	const char currentContext = m_Template ? 't' : 's';
+	m_pControlHelp->AttachEditor(m_pCodeEdit->GetTextEdit());
 	m_pCodeEdit->SetPopupTooltipCallback([currentContext](const QString& keyName) -> QString {
 		return CIniHighlighter::GetSettingTooltipForPopup(keyName, QString(), currentContext);
 		});
@@ -514,7 +499,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 		ui.chkShowForceTmpl->setEnabled(false);
 		ui.chkShowBreakoutTmpl->setEnabled(false);
 		ui.chkShowStopTmpl->setEnabled(false);
-		ui.chkShowLeaderTmpl->setEnabled(false);
 		ui.chkShowStartTmpl->setEnabled(false);
 		ui.chkShowFilesTmpl->setEnabled(false);
 		ui.chkShowKeysTmpl->setEnabled(false);
@@ -589,20 +573,8 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	//
 
 	// Stop
-	connect(ui.btnAddLingering, SIGNAL(clicked(bool)), this, SLOT(OnAddLingering()));
-	connect(ui.btnDelStopProg, SIGNAL(clicked(bool)), this, SLOT(OnDelStopProg()));
-	connect(ui.chkShowStopTmpl, SIGNAL(clicked(bool)), this, SLOT(OnShowStopTmpl()));
-	ui.treeStop->setItemDelegateForColumn(0, new ProgramsDelegate(this, ui.treeStop, -1, this));
-	connect(ui.treeStop, SIGNAL(itemChanged(QTreeWidgetItem *, int)), this, SLOT(OnStopChanged()));
-
-	connect(ui.btnAddLeader, SIGNAL(clicked(bool)), this, SLOT(OnAddLeader()));
-	connect(ui.btnDelLeader, SIGNAL(clicked(bool)), this, SLOT(OnDelLeader()));
-	connect(ui.chkShowLeaderTmpl, SIGNAL(clicked(bool)), this, SLOT(OnShowLeaderTmpl()));
-	ui.treeLeader->setItemDelegateForColumn(0, new ProgramsDelegate(this, ui.treeLeader, -1, this));
-	connect(ui.treeLeader, SIGNAL(itemChanged(QTreeWidgetItem *, int)), this, SLOT(OnStopChanged()));
-
-	connect(ui.chkNoStopWnd, SIGNAL(clicked(bool)), this, SLOT(OnStopChanged()));
-	connect(ui.chkLingerLeniency, SIGNAL(clicked(bool)), this, SLOT(OnStopChanged()));
+	ui.treeStop->setItemDelegateForColumn(1, new ProgramsDelegate(this, ui.treeStop, -1, this));
+	InitStop();
 	//
 
 	// Start
@@ -675,6 +647,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	if (ReadOnly)
 	{
 		ui.btnEditIni->setEnabled(false);
+		m_pCodeEdit->GetTextEdit()->setReadOnly(true);
 		ui.buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 	}
 
@@ -691,6 +664,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	m_pCurrentTab = ui.tabGeneral;
 	UpdateCurrentTab();
 
+	m_SettingsHelpPending = false;
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
 	
 	ui.treeCopy->viewport()->installEventFilter(this);
@@ -699,7 +673,6 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	ui.treeForced->viewport()->installEventFilter(this);
 	ui.treeBreakout->viewport()->installEventFilter(this);
 	ui.treeStop->viewport()->installEventFilter(this);
-	ui.treeLeader->viewport()->installEventFilter(this);
 	ui.treeStart->viewport()->installEventFilter(this);
 	ui.treeINet->viewport()->installEventFilter(this);
 	ui.treeNetFw->viewport()->installEventFilter(this);
@@ -728,6 +701,13 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 		if (!Columns.isEmpty()) 
 			pTree->header()->restoreState(Columns);
 	}
+	// Keep Type interactive; compare widths only after the Stop page is laid out.
+	ui.treeStop->header()->setStretchLastSection(false);
+	ui.treeStop->header()->setSectionResizeMode(0, QHeaderView::Interactive);
+	ui.treeStop->header()->setSectionResizeMode(1, QHeaderView::Stretch);
+	m_StopTypeWidth = ui.treeStop->columnWidth(0);
+	// a layout remembered from before must not bring back what this kind of box does not have
+	ApplyPlatformColumns();
 
 	if (theAPI->GetGlobalSettings()->GetBool("EditAdminOnly", false) && !IsAdminUser())
 	{
@@ -744,6 +724,10 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 			}
 		}
 	}
+
+	// Observe navigation keys before the tab bars consume them, including the new File Options tabs.
+	for (auto* bar : ui.tabs->findChildren<QTabBar*>())
+		bar->installEventFilter(m_pControlHelp);
 
 	int iOptionTree = theConf->GetInt("Options/OptionTree", 2);
 	if (iOptionTree == 2)
@@ -828,6 +812,7 @@ void COptionsWindow::OnSetTree()
 {
 	if (!ui.tabs) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
+	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
 	ui.tabs->deleteLater();
 	ui.tabs = NULL;
@@ -837,6 +822,7 @@ void COptionsWindow::OnOptChanged()
 {
 	if (m_HoldChange)
 		return;
+	m_SettingsHelpPending = true;
 	m_PendingChanges.Update(sender(), m_pTree);
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
 }
@@ -855,6 +841,366 @@ void COptionsWindow::closeEvent(QCloseEvent *e)
 	this->deleteLater();
 }
 
+QString COptionsWindow::AccessHelpSetting(EAccessType type, int mode)
+{
+	if (mode < 0 || mode >= eMaxAccessMode)
+		return QString();
+	if (type == eWnd && mode == eIgnoreUIPI)
+		mode = eOpen;
+	const QString setting = MakeAccessStr(type, (EAccessMode)mode);
+	return setting == "Unknown" ? QString() : setting;
+}
+
+QString COptionsWindow::CopyHelpSetting(int action)
+{
+	switch (action) {
+	case eCopyAlways: return "CopyAlways";
+	case eDontCopy: return "DontCopy";
+	case eCopyEmpty: return "CopyEmpty";
+	case eCopyNewer: return "CopyNewer";
+	default: return QString();
+	}
+}
+
+QStringList COptionsWindow::InternetHelpTopics(int mode, bool exception) const
+{
+	if (mode < 0 || mode > 2)
+		return QStringList();
+	QStringList names;
+	if (exception) {
+		names.append("ProcessGroup");
+		if (mode == 0)
+			mode = ui.cmbBlockINet->currentData().toInt();
+	}
+	if (mode == 1)
+		names.append("AllowNetworkAccess");
+	else if (mode == 2)
+		names.append("ClosedFilePath");
+	return names;
+}
+
+void COptionsWindow::BindSettingHelp()
+{
+	const char context = m_Template ? 't' : 's';
+	auto* help = new CControlHelp(this, context);
+	help->EnableFollowing();
+	help->SetPendingCheck([this]() { return m_SettingsHelpPending || m_IniHelpPending; });
+	m_pControlHelp = help;
+	BindRuleHelp();
+
+	// Keep the existing left-click explanations available alongside full documentation.
+	auto bindHelpButton = [this, help, context](QToolButton* button, const QStringList& topics) {
+		help->BindTopics(button, topics);
+		button->setContextMenuPolicy(Qt::ActionsContextMenu);
+		for (const QString& topic : topics) {
+			auto* action = new QAction(tr("Open Documentation: %1").arg(topic), button);
+			connect(action, &QAction::triggered, this, [topic, context]() {
+				theGUI->OpenSettingDocumentation(topic, context);
+			});
+			button->addAction(action);
+		}
+	};
+	bindHelpButton(ui.btnBorderLabelHelp, { "BorderLabelPosition", "BorderLabelFont" });
+	bindHelpButton(ui.btnStopHelp, { "LeaderProcess", "LingerProcess" });
+	bindHelpButton(ui.btnLingerHelp, { "LingerLeniency", "LingerExemptWnds" });
+
+	help->Bind(ui.btnBoxIcon, "BoxIcon");
+	help->Bind(ui.btnAddCmd, "RunCommand");
+	help->Bind(ui.btnAddGroup, "ProcessGroup");
+	help->Bind(ui.btnAddProg, "ProcessGroup");
+	help->Bind(ui.btnAddTemplate, "Template");
+	help->Bind(ui.btnAddUser, "Enabled");
+	help->Bind(ui.btnAddProcess, "HideHostProcess");
+	help->Bind(ui.btnHostProcessAllow, "DenyHostAccess");
+	help->Bind(ui.btnHostProcessDeny, "DenyHostAccess");
+
+	help->Bind(ui.btnForceProg, "ForceProcess");
+	help->Bind(ui.btnForceDir, "ForceFolder");
+	help->Bind(ui.btnForceChild, "ForceChildren");
+	help->Bind(ui.btnBreakoutProg, "BreakoutProcess");
+	help->Bind(ui.btnBreakoutDir, "BreakoutFolder");
+	help->Bind(ui.btnBreakoutDoc, "BreakoutDocument");
+	help->BindTopics(ui.btnAddStartProg, { "ClosedIpcPath", "ProcessGroup" });
+	help->BindTopics(ui.btnAddStopProg, { "LeaderProcess", "LingerProcess" });
+
+	help->BindTopics(ui.btnAddCopy, { "CopyAlways", "DontCopy", "CopyEmpty", "CopyNewer" });
+	auto bindAccess = [this, help](QToolButton* button, EAccessType type) {
+		QStringList topics;
+		for (EAccessMode mode : GetAccessModes(type)) {
+			const QString setting = AccessHelpSetting(type, mode);
+			if (!setting.isEmpty() && !topics.contains(setting))
+				topics.append(setting);
+		}
+		help->BindTopics(button, topics);
+	};
+	bindAccess(ui.btnAddFile, eFile);
+	bindAccess(ui.btnAddKey, eKey);
+	bindAccess(ui.btnAddIPC, eIPC);
+	bindAccess(ui.btnAddWnd, eWnd);
+	bindAccess(ui.btnAddCOM, eCOM);
+
+	help->BindTopics(ui.btnAddINetProg, { "AllowNetworkAccess", "ClosedFilePath", "ProcessGroup" });
+	help->Bind(ui.btnAddFwRule, "NetworkAccess");
+	help->Bind(ui.btnAddDns, "NetworkDnsFilter");
+	help->Bind(ui.btnAddProxy, "NetworkUseProxy");
+	help->Bind(ui.btnAddRecovery, "RecoverFolder");
+	help->Bind(ui.btnAddRecIgnore, "AutoRecoverIgnore");
+	help->Bind(ui.btnAddRecIgnoreExt, "AutoRecoverIgnore");
+	help->Bind(ui.btnAddAutoRun, "StartProgram");
+	help->Bind(ui.btnAddAutoSvc, "StartService");
+	help->Bind(ui.btnAddAutoExec, "AutoExec");
+	help->Bind(ui.btnAddRecoveryCmd, "OnFileRecovery");
+	help->Bind(ui.btnAddDeleteCmd, "OnBoxDelete");
+	help->Bind(ui.btnAddTerminateCmd, "OnBoxTerminate");
+
+	// Lists without a guide offer the relevant settings when no row is targeted.
+	help->Bind(ui.treeRun, "RunCommand");
+	help->Bind(ui.treeGroups, "ProcessGroup");
+	help->Bind(ui.treeTemplates, "Template");
+	help->Bind(ui.treeHideProc, "HideHostProcess");
+	help->Bind(ui.treeHostProc, "DenyHostAccess");
+	help->BindTopics(ui.treeForced, { "ForceProcess", "ForceFolder", "ForceChildren" });
+	help->BindTopics(ui.treeBreakout, { "BreakoutProcess", "BreakoutFolder", "BreakoutDocument" });
+	help->BindTopics(ui.treeStart, { "ClosedIpcPath", "ProcessGroup" });
+	help->BindTopics(ui.treeStop, { "LeaderProcess", "LingerProcess" });
+	help->BindTopics(ui.treeInjectDll, { "InjectDll", "InjectDll64", "InjectDllARM64" });
+
+	help->BindTree(ui.treeRun, [](QTreeWidgetItem*) { return "RunCommand"; });
+	help->BindTree(ui.treeGroups, [](QTreeWidgetItem*) { return "ProcessGroup"; });
+	help->BindTree(ui.treeTemplates, [](QTreeWidgetItem*) { return "Template"; });
+	help->BindTreeTopics(ui.treeStart, [](QTreeWidgetItem*) {
+		return QStringList{ "ClosedIpcPath", "ProcessGroup" };
+	});
+	help->BindTree(ui.treeStop, [this](QTreeWidgetItem* item) {
+		auto* combo = qobject_cast<QComboBox*>(ui.treeStop->itemWidget(item, 0));
+		const QVariant leader = combo && combo->currentIndex() >= 0 ? combo->currentData() : item->data(0, Qt::UserRole + 1);
+		return leader.toBool() ? "LeaderProcess" : "LingerProcess";
+	});
+	help->BindTree(ui.treeCopy, [this](QTreeWidgetItem* item) -> QString {
+		auto* combo = qobject_cast<QComboBox*>(ui.treeCopy->itemWidget(item, 0));
+		bool ok;
+		int action = (combo ? combo->currentData() : item->data(0, Qt::UserRole)).toInt(&ok);
+		if (ok && action == -1)
+			action = item->data(0, CopyHelpActionRole).toInt(&ok);
+		return ok ? CopyHelpSetting(action) : QString();
+	});
+
+	help->BindTree(ui.treeNetFw, [](QTreeWidgetItem*) { return "NetworkAccess"; });
+	help->BindTree(ui.treeDns, [](QTreeWidgetItem*) { return "NetworkDnsFilter"; });
+	help->BindTree(ui.treeProxy, [](QTreeWidgetItem*) { return "NetworkUseProxy"; });
+	help->BindTree(ui.treeRecovery, [](QTreeWidgetItem*) { return "RecoverFolder"; });
+	help->BindTree(ui.treeRecIgnore, [](QTreeWidgetItem*) { return "AutoRecoverIgnore"; });
+	help->BindTree(ui.treeHideProc, [](QTreeWidgetItem*) { return "HideHostProcess"; });
+	help->BindTree(ui.treeHostProc, [](QTreeWidgetItem*) { return "DenyHostAccess"; });
+	help->Bind(ui.lstUsers, "Enabled");
+	help->BindTreeTopics(ui.treeINet, [this](QTreeWidgetItem* item) {
+		auto* combo = qobject_cast<QComboBox*>(ui.treeINet->itemWidget(item, 1));
+		// An unavailable WFP mode has no corresponding combo selection.
+		const QVariant value = combo && combo->currentIndex() >= 0 ? combo->currentData() : item->data(1, Qt::UserRole);
+		bool ok;
+		const int mode = value.toInt(&ok);
+		return ok ? InternetHelpTopics(mode, true) : QStringList();
+	});
+
+	help->BindTopics(ui.cmbBoxType, { "UseSecurityMode", "UsePrivacyMode", "NoSecurityIsolation",
+		"NoSecurityFiltering", "Template_RpcPortBindingsExt" }, 0, help->BoxPresetGuide());
+	help->BindTopics(ui.chkProtectBox, { "NeverDelete", "NeverRemove" });
+	help->BindVirtualizationScheme(ui.cmbVersion, ui.lblScheme);
+	help->BindTopics(ui.chkCreateToken, { "SandboxieAllGroup", "UseCreateToken" });
+	for (auto* button : { ui.radStartAll, ui.radStartSelected, ui.radStartExcept })
+		help->BindTopics(button, { "ClosedIpcPath", "ProcessGroup" });
+	auto setGuide = [](const QString& path, std::initializer_list<QWidget*> widgets) {
+		const QString url = QStringLiteral("sbie://docs/") + path;
+		for (QWidget* widget : widgets)
+			widget->setProperty("documentationGuide", url);
+	};
+	if (!m_Template)
+		setGuide("PlusContent/SandboxOptions/", { ui.tabGeneral, ui.tabOptions });
+	setGuide("Content/BorderColor/", { ui.tabBoxBorder });
+	setGuide("PlusContent/SandboxOptions/#file-options", { ui.tabFile });
+	setGuide("Content/FileMigrationSettings/", { ui.tabMigration, ui.btnAddCopy });
+	setGuide("PlusContent/SandboxOptions/#restrictions", { ui.tabRestrictions });
+	setGuide("PlusContent/SandboxOptions/#isolation", { ui.tabOtherRestrictions });
+	setGuide("Content/RunCommand/", { ui.tabRun });
+	setGuide("PlusContent/SandboxOptions/#security-hardening", { ui.tabHarden });
+	setGuide("PlusContent/SandboxOptions/#security-isolation", { ui.tabIsolation });
+	setGuide("Content/ConfidentialBox/", { ui.tabPrivate });
+	setGuide("Content/JobObjects/", { ui.tabJob });
+	setGuide("PlusContent/SandboxOptions/#advanced-security", { ui.tabPrivileges });
+	setGuide("Content/ProcessGroup/", { ui.tabGroups });
+	setGuide("Content/ProgramForcingControls/", { ui.tabForceProgs });
+	setGuide("Content/BreakoutExecution/", { ui.tabBreakout });
+	setGuide("Content/ProgramStopSettings/", { ui.tabStop });
+	setGuide("PlusContent/SandboxOptions/#start-restrictions", { ui.tabStart });
+	setGuide("Content/ResourceAccess/", { ui.tabAccess, ui.tabFiles, ui.tabKeys, ui.tabIPC, ui.tabWnd, ui.tabCOM,
+		ui.btnAddFile, ui.btnAddKey, ui.btnAddIPC, ui.btnAddWnd, ui.btnAddCOM });
+	setGuide("PlusContent/SandboxOptions/#access-policies", { ui.tabPolicy });
+	setGuide("PlusContent/FileRecovery/", { ui.tabRecovery, ui.tabQuickRecovery, ui.tabImmediateRecovery });
+	setGuide("PlusContent/Triggers/", { ui.tabTriggers });
+	setGuide("PlusContent/ProcessRestrictions/", { ui.tabINet, ui.cmbBlockINet, ui.btnAddINetProg });
+	setGuide("PlusContent/WFPSupport/", { ui.tabNetFw });
+	setGuide("PlusContent/DNSFilter/", { ui.tabDNS });
+	setGuide("PlusContent/ProxySupport/", { ui.tabNetProxy });
+	setGuide("PlusContent/SandboxOptions/#network-other", { ui.tabNetConfig });
+	setGuide("PlusContent/SandboxOptions/#compatibility", { ui.tabCompat });
+	setGuide("PlusContent/SandboxOptions/#dlls-extensions", { ui.tabDlls });
+	setGuide("PlusContent/SandboxOptions/#processes", { ui.tabProcesses });
+	setGuide("PlusContent/SandboxOptions/#privacy", { ui.tabPrivacy });
+	setGuide("Content/UserAccountsSettings/", { ui.tabUsers });
+	setGuide("Content/SandboxieTrace/", { ui.tabTracing });
+	setGuide("Content/Template/", { ui.tab_11 });
+	setGuide("PlusContent/SandboxOptions/#template-folders", { ui.tab_12 });
+	setGuide("PlusContent/SandboxOptions/#accessibility", { ui.tab_13 });
+	setGuide("Content/SandboxieIni/", { ui.tabEdit });
+	help->BindTopics(ui.cmbBlockINet, { "AllowNetworkAccess", "ClosedFilePath", "ProcessGroup" });
+	help->BindCombo(ui.cmbBlockINet, [this](int row) {
+		return InternetHelpTopics(ui.cmbBlockINet->itemData(row).toInt(), false);
+	});
+
+	help->Bind(ui.chkBlockWMI, "Template_BlockAccessWMI");
+	help->Bind(ui.chkHideHostApps, "Template_HideInstalledPrograms");
+	help->Bind(ui.chkOpenProtectedStorage, "Template_OpenProtectedStorage");
+	help->Bind(ui.chkLessConfidential, "Template_LessConfidentialBox");
+	help->BindTopics(ui.chkOpenCOM, { "Template_OpenCOM", "Template_BoxedCOM" });
+	help->Bind(ui.chkBlockDns, "Template_BlockDNS");
+	help->Bind(ui.chkBlockSamba, "Template_BlockPorts");
+	help->Bind(ui.chkScreenReaders, "Template_ScreenReader");
+
+	help->Bind(ui.txtNotes, "Note");
+	help->Bind(ui.chkShowForRun, "ShowForRunIn");
+	help->Bind(ui.cmbDblClick, "DblClickAction");
+	help->Bind(ui.chkPinToTray, "PinToTray");
+	help->Bind(ui.cmbBoxIndicator, "BoxNameTitle");
+	help->Bind(ui.chkBorderInsideMaximized, "BorderInsideMaximized");
+	help->Bind(ui.cmbBorderTaskbar, "BorderExcludeTaskbar");
+	help->Bind(ui.cmbBorderCapture, "HideBordersFromCapture");
+	help->Bind(ui.chkAutoEmpty, "AutoDelete");
+	help->Bind(ui.cmbAutoDeleteSnapshot, "AutoDeleteSnapshotTarget");
+
+	help->Bind(ui.chkForceProtection, "ForceProtectionOnMount");
+	help->Bind(ui.chkEncrypt, "UseFileImage");
+	help->Bind(ui.chkRawDiskNotify, "NotifyDirectDiskAccess");
+	help->Bind(ui.chkRawDiskRead, "AllowRawDiskRead");
+	help->Bind(ui.chkRamBox, "UseRamDisk");
+	help->Bind(ui.chkAllowEfs, "EnableEFS");
+	help->Bind(ui.chkCopyPrompt, "PromptForFileMigration");
+	help->Bind(ui.chkNoCopyMsg, "NotifyNoCopy");
+	help->Bind(ui.chkNoCopyWarn, "CopyLimitSilent");
+	help->Bind(ui.chkDenyWrite, "CopyBlockDenyWrite");
+
+	help->Bind(ui.chkBlockSpooler, "ClosePrintSpooler");
+	help->Bind(ui.chkOpenSpooler, "OpenPrintSpooler");
+	help->Bind(ui.chkPrintToFile, "AllowSpoolerPrintToFile");
+	help->Bind(ui.chkOpenCredentials, "OpenCredentials");
+	help->Bind(ui.chkCloseClipBoard, "OpenClipboard");
+	help->Bind(ui.chkVmReadNotify, "NotifyProcessAccessDenied");
+	help->Bind(ui.chkProtectPower, "BlockInterferePower");
+	help->Bind(ui.chkUserOperation, "BlockInterferenceControl");
+	help->Bind(ui.chkCoverBar, "AllowCoverTaskbar");
+	help->Bind(ui.chkBlockCapture, "BlockScreenCapture");
+	help->Bind(ui.chkOpenLsaEndpoint, "OpenLsaEndpoint");
+	help->Bind(ui.chkOpenSamEndpoint, "OpenSamEndpoint");
+	help->Bind(ui.chkOpenDevCMApi, "OpenDevCMApi");
+	help->Bind(ui.chkOpenWpadEndpoint, "OpenWPADEndpoint");
+	help->Bind(ui.chkRestrictDevices, "RestrictDevices");
+	help->Bind(ui.chkMsiExemptions, "MsiInstallerExemptions");
+
+	help->Bind(ui.chkSecurityMode, "UseSecurityMode");
+	help->Bind(ui.chkDropRights, "DropAdminRights");
+	help->Bind(ui.chkFakeElevation, "FakeAdminRights");
+	help->Bind(ui.chkLockDown, "SysCallLockDown");
+	help->Bind(ui.chkACLs, "UseOriginalACLs");
+#ifdef INSIDER_BUILD
+	help->Bind(ui.chkSbieDesktop, "UseSandboxDesktop");
+#endif
+	help->Bind(ui.chkNoSecurityFiltering, "NoSecurityFiltering");
+	help->Bind(ui.chkNoSecurityIsolation, "NoSecurityIsolation");
+	help->Bind(ui.chkOpenWndStation, "OpenWndStation");
+	help->Bind(ui.chkNotifyProtect, "NotifyBoxProtected");
+	help->Bind(ui.chkProtectWindow, "CoverBoxedWindows");
+	help->Bind(ui.chkConfidential, "ConfidentialBox");
+	help->Bind(ui.chkAdminOnly, "EditAdminOnly");
+	help->Bind(ui.chkProtectAdminOnly, "ProtectAdminOnly");
+
+	help->Bind(ui.txtTotalMemory, "TotalMemoryLimit");
+	help->Bind(ui.txtTotalNumber, "ProcessNumberLimit");
+	help->Bind(ui.txtCpuRateLimit, "CpuRateLimit");
+	help->Bind(ui.chkNestedJobs, "AllowBoxedJobs");
+	help->Bind(ui.chkAddToJob, "NoAddProcessToJob");
+	help->Bind(ui.txtSingleMemory, "ProcessMemoryLimit");
+	help->Bind(ui.chkDropConHostIntegrity, "DropConHostIntegrity");
+	help->Bind(ui.chkDropPrivileges, "StripSystemPrivileges");
+	help->Bind(ui.chkRestrictServices, "RunServicesAsSystem");
+	help->Bind(ui.chkNotUntrusted, "NoUntrustedToken");
+	help->Bind(ui.chkElevateRpcss, "RunRpcssAsSystem");
+	help->Bind(ui.chkProtectSCM, "UnrestrictedSCM");
+	help->Bind(ui.chkSbieLogon, "SandboxieLogon");
+
+	help->Bind(ui.chkDisableForced, "DisableForceRules");
+	help->Bind(ui.chkLingerLeniency, "LingerLeniency");
+	help->Bind(ui.chkNoStopWnd, "LingerExemptWnds");
+	help->Bind(ui.chkStartBlockMsg, "NotifyStartRunAccessDenied");
+	help->Bind(ui.chkAlertBeforeStart, "AlertBeforeStart");
+	help->Bind(ui.chkNoOpenForBox, "DontOpenForBoxed");
+	help->Bind(ui.chkCloseForBox, "AlwaysCloseForBoxed");
+	help->Bind(ui.chkUseSpecificity, "UseRuleSpecificity");
+	help->Bind(ui.chkPrivacy, "UsePrivacyMode");
+
+	help->Bind(ui.chkINetBlockMsg, "NotifyInternetAccessDenied");
+	help->Bind(ui.chkINetBlockPrompt, "PromptForInternetAccess");
+	help->Bind(ui.chkUseProxyThreads, "UseProxyThreads");
+	help->Bind(ui.chkBlockNetParam, "BlockNetParam");
+	help->Bind(ui.chkBlockNetShare, "BlockNetworkFiles");
+	help->Bind(ui.cmbNIC, "BindAdapter");
+	help->Bind(ui.chkAutoRecovery, "AutoRecover");
+	help->Bind(ui.chkUseIgnoreForQuick, "UseAutoRecoverIgnoreForQuick");
+
+	help->Bind(ui.chkPreferExternalManifest, "PreferExternalManifest");
+	help->Bind(ui.chkRestartOnPCA, "NoRestartOnPCA");
+	help->Bind(ui.chkUseSbieWndStation, "UseSbieWndStation");
+	help->Bind(ui.chkNoPanic, "ExcludeFromTerminateAll");
+	help->Bind(ui.chkForceRestart, "ForceRestartAll");
+	help->Bind(ui.chkUseSbieDeskHack, "UseSbieDeskHack");
+	help->Bind(ui.chkElevateCreateProcessFix, "ApplyElevateCreateProcessFix");
+	help->Bind(ui.chkComTimeout, "RpcMgmtSetComTimeout");
+	help->Bind(ui.chkUseElectronDetection, "UseElectronDetection");
+	help->Bind(ui.chkHostProtect, "ProtectHostImages");
+	help->Bind(ui.chkHostProtectMsg, "NotifyImageLoadDenied");
+	help->Bind(ui.chkHideNonSystemProcesses, "HideNonSystemProcesses");
+	help->Bind(ui.chkHideOtherBoxes, "HideOtherBoxes");
+	help->Bind(ui.chkHideFirmware, "HideFirmwareInfo");
+	help->Bind(ui.chkHideSerial, "HideDiskSerialNumber");
+	help->Bind(ui.chkHideUID, "RandomRegUID");
+	help->Bind(ui.cmbLangID, "CustomLCID");
+	help->Bind(ui.chkHideMac, "HideNetworkAdapterMAC");
+
+	help->Bind(ui.chkMonitorAdminOnly, "MonitorAdminOnly");
+	help->Bind(ui.chkDisableMonitor, "DisableResourceMonitor");
+	help->Bind(ui.chkDnsTrace, "DnsTrace");
+	help->Bind(ui.chkHookTrace, "HookTrace");
+	help->Bind(ui.chkDbgTrace, "DebugTrace");
+	help->Bind(ui.chkErrTrace, "ErrorTrace");
+	help->Bind(ui.chkApiTrace, "ApiTrace");
+
+	help->Bind(ui.cmbBoxBorder, "BorderColor");
+	help->Bind(ui.spinBorderWidth, "BorderColor");
+	help->Bind(ui.spinBorderAlpha, "BorderColor");
+	help->Bind(ui.cmbBoxBorderText, "BorderColor");
+	help->Bind(ui.chkBorderLabelOnly, "BorderColor");
+	help->Bind(ui.spinLabelWidth, "BorderLabelFont");
+	help->Bind(ui.cmbBorderLabelPlacement, "BorderLabelPosition");
+	help->Bind(ui.spinBorderLabelPercent, "BorderLabelPosition");
+	help->Bind(ui.cmbBorderLabelText, "BorderLabelPosition");
+	help->Bind(ui.cmbBorderMovement, "BorderLabelPosition");
+
+	help->Bind(ui.chkCopyLimit, "CopyLimitKb");
+	help->Bind(ui.txtCopyLimit, "CopyLimitKb");
+	help->Bind(ui.chkVmRead, "ReadIpcPath");
+	help->Bind(ui.chkNoWindowRename, "NoRenameWinClass");
+	help->Bind(ui.txtIPv6, "BindAdapterIP");
+	help->Bind(ui.txtIPv4, "BindAdapterIP");
+}
+
 bool COptionsWindow::eventFilter(QObject *source, QEvent *event)
 {
 	if (source == ui.lblBorderLabelFont && (event->type() == QEvent::Resize || event->type() == QEvent::FontChange))
@@ -863,6 +1209,22 @@ bool COptionsWindow::eventFilter(QObject *source, QEvent *event)
 	auto isTreeViewport = [source](QAbstractItemView* view) {
 		return view && source == view->viewport();
 	};
+	if (isTreeViewport(ui.treeStop) && !m_StopColumnsSized && !m_StopColumnsPending
+		&& (event->type() == QEvent::Show || (event->type() == QEvent::Resize && ui.treeStop->isVisible()))) {
+		m_StopColumnsPending = true;
+		QTimer::singleShot(0, this, [this]() {
+			m_StopColumnsPending = false;
+			if (!ui.treeStop->viewport()->isVisible() || ui.treeStop->viewport()->size().isEmpty())
+				return;
+			// Fit narrow or oversized legacy Type columns once; keep later manual resizing.
+			m_StopColumnsSized = true;
+			const int ProgramWidth = ui.treeStop->columnWidth(1);
+			ui.treeStop->resizeColumnToContents(0);
+			const int FittedTypeWidth = ui.treeStop->columnWidth(0);
+			if (m_StopTypeWidth >= FittedTypeWidth && m_StopTypeWidth <= ProgramWidth)
+				ui.treeStop->setColumnWidth(0, m_StopTypeWidth);
+		});
+	}
 
 	if (event->type() == QEvent::KeyPress && ((QKeyEvent*)event)->key() == Qt::Key_Escape 
 		&& ((QKeyEvent*)event)->modifiers() == Qt::NoModifier
@@ -916,7 +1278,6 @@ bool COptionsWindow::eventFilter(QObject *source, QEvent *event)
 		else if (isTreeViewport(ui.treeForced))		OnDelForce();
 		else if (isTreeViewport(ui.treeBreakout))		OnDelBreakout();
 		else if (isTreeViewport(ui.treeStop))			OnDelStopProg();
-		else if (isTreeViewport(ui.treeLeader))		OnDelLeader();
 		else if (isTreeViewport(ui.treeStart))		OnDelStartProg();
 		else if (isTreeViewport(ui.treeINet))			OnDelINetProg();
 		else if (isTreeViewport(ui.treeNetFw))		OnDelNetFwRule();
@@ -1053,6 +1414,8 @@ bool COptionsWindow::eventFilter(QObject *source, QEvent *event)
 
 void COptionsWindow::ReadAdvancedCheck(const QString& Name, QCheckBox* pCheck, const QString& Value)
 {
+	if (!m_DebugOptions.contains(pCheck))
+		m_pControlHelp->Bind(pCheck, Name);
 	QString Data = m_pBox->GetText(Name);
 	if (Data == Value)			pCheck->setCheckState(Qt::Checked);
 	else if (Data.isEmpty())	pCheck->setCheckState(Qt::Unchecked);
@@ -1071,6 +1434,7 @@ int COptionsWindow__GetBoolConfig(const QString& Value)
 
 void COptionsWindow::ReadGlobalCheck(QCheckBox* pCheck, const QString& Setting, bool bDefault)
 {
+	m_pControlHelp->Bind(pCheck, Setting);
 	int iLocal = COptionsWindow__GetBoolConfig(m_pBox->GetText(Setting));
 	int iTemplate = COptionsWindow__GetBoolConfig(m_pBox->GetText(Setting, QString(), false, true, true));
 	int iGlobal = COptionsWindow__GetBoolConfig(m_pBox->GetText(Setting, QString(), true));
@@ -1127,6 +1491,7 @@ void COptionsWindow::LoadConfig()
 
 	LoadINetAccess();
 	LoadNetFwRules();
+	LoadWineLists();
 	LoadDnsFilter();
 	LoadNetProxy();
 	LoadNetwork();
@@ -1274,6 +1639,8 @@ void COptionsWindow::SaveConfig()
 			SaveDnsFilter();
 		if (m_NetProxyChanged)
 			SaveNetProxy();
+		if (m_WineListsChanged)
+			SaveWineLists();
 		if (m_NetworkChanged)
 			SaveNetwork();
 
@@ -1307,6 +1674,35 @@ void COptionsWindow::SaveConfig()
 		TriggerPathReload();
 }
 
+static QString NormalizeFileRootPath(QString Value)
+{
+	Value = Value.trimmed();
+	Value.replace('/', '\\');
+	return Value.toCaseFolded();
+}
+
+static bool ConfirmFileRootPathChanges(QWidget* Parent, bool Template,
+	QStringList NewFileRootPaths, QStringList OldFileRootPaths)
+{
+	for (QString& Value : NewFileRootPaths)
+		Value = NormalizeFileRootPath(Value);
+	for (QString& Value : OldFileRootPaths)
+		Value = NormalizeFileRootPath(Value);
+	return NewFileRootPaths == OldFileRootPaths ||
+		CSettingsWindow::ConfirmFileRootPathChange(Parent, Template);
+}
+
+static QStringList GetFileRootPathsFromIniSection(const QString& Section)
+{
+	QStringList FileRootPaths;
+	foreach(const QString& Line, SplitStr(Section, "\n")) {
+		const int Separator = Line.indexOf('=');
+		if (Separator > 0 && Line.left(Separator).trimmed().compare("FileRootPath", Qt::CaseInsensitive) == 0)
+			FileRootPaths.append(Line.mid(Separator + 1));
+	}
+	return FileRootPaths;
+}
+
 bool COptionsWindow::apply()
 {
 	if (m_pBox->GetText("Enabled").isEmpty() && !(m_Template && m_pBox->GetName().mid(9, 6).compare("Local_", Qt::CaseInsensitive) == 0)) {
@@ -1314,7 +1710,15 @@ bool COptionsWindow::apply()
 		return false;
 	}
 
-	if (!ui.btnEditIni->isEnabled() && !CIniHighlighter::ValidateIniComments(m_pCodeEdit->GetCode(), this))
+	if (m_pCodeEdit->GetTextEdit()->isReadOnly())
+		return false;
+
+	if (m_IniEditing && !m_IniHelpPending && !m_SettingsHelpPending) {
+		SetIniEdit(false);
+		return true;
+	}
+
+	if (m_IniHelpPending && !CIniHighlighter::ValidateIniComments(m_pCodeEdit->GetCode(), this))
 		return false;
 
 	CloseINetEdit();
@@ -1323,8 +1727,24 @@ bool COptionsWindow::apply()
 	CloseOptionEdit();
 	CloseCopyEdit();
     CloseNetProxyEdit();
+	// Commit an active Stop cell editor before checking or saving its value.
+	if (ui.treeStop->isAncestorOf(QApplication::focusWidget()))
+		ui.buttonBox->setFocus();
+	if (!m_IniHelpPending && !ConfirmStopConflicts())
+		return false;
+	if (!m_IniHelpPending && m_AdvancedChanged) {
+		QStringList NewFileRootPaths;
+		for (int i = 0; i < ui.treeOptions->topLevelItemCount(); ++i) {
+			QTreeWidgetItem* Item = ui.treeOptions->topLevelItem(i);
+			if (Item->data(0, Qt::UserRole).toString() == "FileRootPath")
+				NewFileRootPaths.append(Item->data(2, Qt::UserRole).toString());
+		}
+		if (!ConfirmFileRootPathChanges(this, m_Template, NewFileRootPaths,
+			m_pBox->GetTextList("FileRootPath", m_Template)))
+			return false;
+	}
 
-	if (!ui.btnEditIni->isEnabled()) {
+	if (m_IniHelpPending) {
 		if (!SaveIniSection())
 			return false;
 	}
@@ -1337,20 +1757,45 @@ bool COptionsWindow::apply()
 					OnSetPassword();
 				if (m_Password.isEmpty())
 					return false;
+#ifdef _WIN32
 				pBoxEx->ImBoxCreate(m_ImageSize / 1024, m_Password);
+#endif
 			}
 		}
 
 		SaveConfig();
 	}
 
+	if (m_IniEditing)
+		SetIniEdit(false);
 	LoadConfig();
+	if (m_pCurrentTab == ui.tabEdit)
+		LoadIniSection();
 
 	UpdateCurrentTab();
+	m_SettingsHelpPending = false;
 
 	//emit OptionsChanged();
 
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
+
+#ifdef PRODUCT_WINEBOXIE
+	// An isolated box is set up when its first program starts; what is running
+	// in it keeps what it was started with. Said here, where the change was
+	// made, with the way to put it in force.
+	if (!m_Template && theAPI->IsBoxStale(m_pBox->GetName())) {
+		QMessageBox Ask(QMessageBox::Question, "Sandboxie-Plus", tr("Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.\n\nEnd the programs of the box now?").arg(m_pBox->GetName()), QMessageBox::NoButton, this);
+		QPushButton* pEnd = Ask.addButton(tr("End Them Now"), QMessageBox::AcceptRole);
+		Ask.addButton(tr("Later"), QMessageBox::RejectRole);
+		Ask.exec();
+		if (Ask.clickedButton() == pEnd) {
+			CSandBoxPtr pRunning = theAPI->GetBoxByName(m_pBox->GetName());
+			SB_STATUS Status = pRunning ? pRunning->TerminateAll() : SB_OK;
+			if (Status.IsError())
+				theGUI->CheckResults(QList<SB_STATUS>() << Status, this);
+		}
+	}
+#endif
 
 	return true;
 }
@@ -1363,7 +1808,8 @@ void COptionsWindow::ok()
 
 void COptionsWindow::reject()
 {
-	if (m_GeneralChanged
+	if (m_IniHelpPending
+	 || m_GeneralChanged
 	 || m_CopyRulesChanged
 	 || m_GroupsChanged
 	 || m_ForcedChanged
@@ -1463,7 +1909,8 @@ void COptionsWindow::OnTab(QWidget* pTab)
 
 	if (pTab == ui.tabEdit)
 	{
-		LoadIniSection();
+		if (!m_IniHelpPending)
+			LoadIniSection();
 		//ui.txtIniSection->setReadOnly(true);
 	}
 	else 
@@ -1510,7 +1957,7 @@ void COptionsWindow::UpdateCurrentTab()
 	else if (m_pCurrentTab == ui.tabDNS || m_pCurrentTab == ui.tabNetProxy)
 	{
 		if (!m_HoldChange && !m_pCurrentTab->isEnabled())
-			theGUI->CheckCertificate(this, 2);
+			CSbieCert::CheckCertificate(this, 2);
 	}
 	else if (m_pCurrentTab == ui.tabCOM) {
 		CheckOpenCOM();
@@ -1536,6 +1983,7 @@ void COptionsWindow::UpdateCurrentTab()
 
 void COptionsWindow::SetIniEdit(bool bEnable)
 {
+	m_IniEditing = bEnable;
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}
@@ -1667,9 +2115,7 @@ void COptionsWindow::OnEditorSettings()
 		// - ValidateIniKeys (ui.chkValidateIniKeys)
 		// - EnableIniTooltips (ui.chkEnableTooltips)
 		// - EnableAutoCompletion (ui.chkEnableAutoCompletion)
-		// The other 5 settings (EnablePopupTooltips, EnableFuzzyMatching, AutoCompletionConsent,
-		// ShowFutureSettings, ShowIniLineNumbers)
-		// are managed by EditorSettings but don't have corresponding UI in OptionsWindow
+		// The remaining preferences are managed only in Editor Settings.
 		
 		// Block signals while updating checkboxes to prevent toggle handlers from being called prematurely
 		ui.chkValidateIniKeys->blockSignals(true);
@@ -1730,17 +2176,28 @@ void COptionsWindow::OnEditorSettings()
 
 void COptionsWindow::OnSaveIni()
 {
-	if (!SaveIniSection())
+	if (m_IniHelpPending && !SaveIniSection())
 		return;
 	SetIniEdit(false);
+	if (m_ConfigDirty) {
+		// OK can follow Save without a tab change. Discard confirmed form edits now.
+		if (m_SettingsHelpPending)
+			LoadConfig();
+		m_SettingsHelpPending = false;
+		ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
+	}
 }
 
 void COptionsWindow::OnIniChanged()
 {
 	if (m_HoldChange)
 		return;
-	if(ui.btnEditIni->isEnabled())
+	if (!m_IniEditing) {
+		if (!ui.btnEditIni->isEnabled())
+			return;
 		SetIniEdit(true);
+	}
+	m_IniHelpPending = true;
 	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(true);
 }
 
@@ -1748,6 +2205,8 @@ void COptionsWindow::OnCancelEdit()
 {
 	SetIniEdit(false);
 	LoadIniSection();
+	m_IniHelpPending = false;
+	ui.buttonBox->button(QDialogButtonBox::Apply)->setEnabled(m_SettingsHelpPending);
 }
 
 void COptionsWindow::LoadIniSection()
@@ -1777,7 +2236,27 @@ bool COptionsWindow::SaveIniSection()
 	if (!CIniHighlighter::ValidateIniComments(Section, this))
 		return false;
 
-	m_ConfigDirty = true;
+	QStringList OldFileRootPaths;
+	auto pBox = m_pBox.objectCast<CSandBox>();
+	if (pBox && pBox->IsPortable()) {
+		// The driver injects a portable root that is absent from the raw INI section.
+		OldFileRootPaths = GetFileRootPathsFromIniSection(pBox->SbieIniGetEx(pBox->GetName(), ""));
+	}
+	else
+		OldFileRootPaths = m_pBox->GetTextList("FileRootPath", m_Template);
+
+	if (!ConfirmFileRootPathChanges(this, m_Template,
+		GetFileRootPathsFromIniSection(Section), OldFileRootPaths))
+		return false;
+	if (!ConfirmStopConflicts(Section, true))
+		return false;
+
+	const bool discardForm = m_SettingsHelpPending;
+	if (discardForm
+		&& QMessageBox::warning(this, "Sandboxie-Plus",
+			tr("Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?"),
+			QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes)
+		return false;
 
 	/*m_pBox->SetRefreshOnChange(false);
 
@@ -1813,9 +2292,17 @@ bool COptionsWindow::SaveIniSection()
 	m_pBox->CommitIniChanges();*/
 
 	//m_pBox->GetAPI()->SbieIniSet(m_pBox->GetName(), "", ui.txtIniSection->toPlainText());
-	m_pBox->SbieIniSet(m_pBox->GetName(), "", Section);
-
-	//LoadIniSection();
+	SB_STATUS Status = m_pBox->SbieIniSet(m_pBox->GetName(), "", Section);
+	if (Status.IsError()) {
+		theGUI->CheckResults(QList<SB_STATUS>() << Status, this);
+		return false;
+	}
+	if (discardForm) {
+		m_Password.clear();
+		m_ImageSize = 2ull*1024*1024*1024;
+	}
+	m_ConfigDirty = true;
+	m_IniHelpPending = false;
 	return true;
 }
 
@@ -1830,7 +2317,9 @@ bool COptionsWindow::SaveIniSection()
 #include "OptionsStop.cpp"
 #include "OptionsTemplates.cpp"
 
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 void COptionsWindow::TriggerPathReload()
 {
@@ -1838,8 +2327,10 @@ void COptionsWindow::TriggerPathReload()
 	// this message makes all boxes reload their path presets
 	//
 
+#ifdef _WIN32
 	DWORD bsm_app = BSM_APPLICATIONS;
 	BroadcastSystemMessage(BSF_POSTMESSAGE, &bsm_app, WM_DEVICECHANGE, 'sb', 0);
+#endif
 }
 
 // Helper to load/save consent from config

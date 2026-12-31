@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -61,6 +61,9 @@
     <Filter Include="Issues">
       <UniqueIdentifier>{db551bfd-c355-40b8-a6db-516e75998d94}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Support">
+      <UniqueIdentifier>{5c2f8e14-7a3b-4d96-b1e0-2f6d9a4c8e73}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -77,6 +80,18 @@
     </ClCompile>
     <ClCompile Include="SbiePlusAPI.cpp">
       <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="SbiePlusAPI_win.cpp">
+      <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="Brand.cpp">
+      <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="Windows\OptionsPlatform.cpp">
+      <Filter>Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="Windows\SettingsPlatform.cpp">
+      <Filter>Windows</Filter>
     </ClCompile>
     <ClCompile Include="Helpers\WinAdmin.cpp">
       <Filter>Helpers</Filter>
@@ -165,8 +180,20 @@
     <ClCompile Include="SbieFindWnd.cpp">
       <Filter>SandMan</Filter>
     </ClCompile>
-    <ClCompile Include="Windows\SupportDialog.cpp">
-      <Filter>Windows</Filter>
+    <ClCompile Include="SbieSupport.cpp">
+      <Filter>SandMan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Support\SupportCert.cpp">
+      <Filter>Support</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Support\SupportDialog.cpp">
+      <Filter>Support</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Support\SupportPage.cpp">
+      <Filter>Support</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Support\UpdaterPage.cpp">
+      <Filter>Support</Filter>
     </ClCompile>
     <ClCompile Include="SandManRecovery.cpp">
       <Filter>SandMan</Filter>
@@ -177,8 +204,8 @@
     <ClCompile Include="Views\FileView.cpp">
       <Filter>Views</Filter>
     </ClCompile>
-    <ClCompile Include="OnlineUpdater.cpp">
-      <Filter>SandMan</Filter>
+    <ClCompile Include="..\Support\OnlineUpdater.cpp">
+      <Filter>Support</Filter>
     </ClCompile>
     <ClCompile Include="Helpers\FullScreen.cpp">
       <Filter>Helpers</Filter>
@@ -237,8 +264,14 @@
     <ClCompile Include="Mcp\McpOperate.cpp">
       <Filter>Mcp</Filter>
     </ClCompile>
-    <ClCompile Include="Mcp\McpDocs.cpp">
-      <Filter>Mcp</Filter>
+    <ClCompile Include="Helpers\Documentation.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="Helpers\DocumentationSearch.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="Windows\DocumentationWindow.cpp">
+      <Filter>Windows</Filter>
     </ClCompile>
     <ClCompile Include="Mcp\McpSession.cpp">
       <Filter>Mcp</Filter>
@@ -297,6 +330,9 @@
     <ClCompile Include="Windows\TestProxyDialog.cpp">
       <Filter>Windows</Filter>
     </ClCompile>
+    <ClCompile Include="Helpers\DesktopViewer.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
     <ClCompile Include="Windows\ExtractDialog.cpp">
       <Filter>Windows</Filter>
     </ClCompile>
@@ -330,6 +366,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BoxBackend.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BoxPlusHost.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Brand.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Views\LogAutoScroll.h">
@@ -398,8 +443,17 @@
     <QtMoc Include="Mcp\McpConsent.h">
       <Filter>Mcp</Filter>
     </QtMoc>
-    <ClInclude Include="Mcp\McpDocs.h">
-      <Filter>Mcp</Filter>
+    <ClInclude Include="Helpers\Documentation.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="Helpers\DocumentationSearch.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
+    <QtMoc Include="Windows\DocumentationWindow.h">
+      <Filter>Windows</Filter>
+    </QtMoc>
+    <ClInclude Include="Helpers\IniValueTokenizer.h">
+      <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="Mcp\McpRedact.h">
       <Filter>Mcp</Filter>
@@ -436,6 +490,9 @@
     </ClInclude>
     <ClInclude Include="Windows\ShellBoxSelector.h">
       <Filter>Windows</Filter>
+    </ClInclude>
+    <ClInclude Include="Helpers\DesktopViewer.h">
+      <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="Helpers\TabOrder.h">
       <Filter>Helpers</Filter>
@@ -493,15 +550,30 @@
     <QtMoc Include="BoxMonitor.h">
       <Filter>SandMan</Filter>
     </QtMoc>
-    <QtMoc Include="Windows\SupportDialog.h">
-      <Filter>Windows</Filter>
+    <QtMoc Include="SbieSupport.h">
+      <Filter>SandMan</Filter>
+    </QtMoc>
+    <QtMoc Include="..\Support\SupportPage.h">
+      <Filter>Support</Filter>
+    </QtMoc>
+    <QtMoc Include="..\Support\UpdaterPage.h">
+      <Filter>Support</Filter>
     </QtMoc>
     <QtMoc Include="Views\FileView.h">
       <Filter>Views</Filter>
     </QtMoc>
-    <QtMoc Include="OnlineUpdater.h">
-      <Filter>SandMan</Filter>
+    <QtMoc Include="..\Support\OnlineUpdater.h">
+      <Filter>Support</Filter>
     </QtMoc>
+    <QtMoc Include="..\Support\SupportCert.h">
+      <Filter>Support</Filter>
+    </QtMoc>
+    <QtMoc Include="..\Support\SupportDialog.h">
+      <Filter>Support</Filter>
+    </QtMoc>
+    <ClInclude Include="SupportConfig.h">
+      <Filter>SandMan</Filter>
+    </ClInclude>
     <QtMoc Include="Wizards\NewBoxWizard.h">
       <Filter>Wizards</Filter>
     </QtMoc>
@@ -592,6 +664,12 @@
     <QtUic Include="Forms\SettingsWindow.ui">
       <Filter>Form Files</Filter>
     </QtUic>
+    <QtUic Include="..\Support\SupportPage.ui">
+      <Filter>Support</Filter>
+    </QtUic>
+    <QtUic Include="..\Support\UpdaterPage.ui">
+      <Filter>Support</Filter>
+    </QtUic>
     <QtUic Include="Forms\OptionsWindow.ui">
       <Filter>Form Files</Filter>
     </QtUic>
@@ -633,25 +711,40 @@
     <None Include="Resources\finder.cur">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="sandman_cs.ts">
-      <Filter>Translation Files</Filter>
-    </None>
     <None Include="sandman_de.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_en.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_es.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_fa.ts">
       <Filter>Translation Files</Filter>
     </None>
     <None Include="sandman_fr.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_hi.ts">
+    <None Include="sandman_pt_BR.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_pt_PT.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_ru.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="Resources\finder.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="sandman_tr.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_zh_TW.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_pl.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_uk.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_zh_CN.ts">
+      <Filter>Translation Files</Filter>
+    </None>
+    <None Include="sandman_es.ts">
       <Filter>Translation Files</Filter>
     </None>
     <None Include="sandman_it.ts">
@@ -666,34 +759,16 @@
     <None Include="sandman_nl.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_pl.ts">
+    <None Include="sandman_en.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_pt_BR.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_pt_PT.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_ru.ts">
+    <None Include="sandman_cs.ts">
       <Filter>Translation Files</Filter>
     </None>
     <None Include="sandman_sv_SE.ts">
       <Filter>Translation Files</Filter>
     </None>
-    <None Include="sandman_tr.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_uk.ts">
-      <Filter>Translation Files</Filter>
-    </None>
     <None Include="sandman_vi.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_zh_CN.ts">
-      <Filter>Translation Files</Filter>
-    </None>
-    <None Include="sandman_zh_TW.ts">
       <Filter>Translation Files</Filter>
     </None>
   </ItemGroup>

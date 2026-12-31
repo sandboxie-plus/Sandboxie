@@ -81,4 +81,4 @@ protected:
 	bool			m_bDelete;
 };
 
-#endif
+#endif

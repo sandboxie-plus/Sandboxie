@@ -2,18 +2,70 @@
 本项目的所有重要更改均将记录在此文件中。
 本项目遵循 [语义化版本控制](http://semver.org/)。
 
-## [1.19.2 / 5.74.2] - 2026-12-??
+## [1.20.0 / 5.75.0] - 2027-??-??
 
 ### 新增
-- 新增支持暂停与继续的共享日志自动滚动控件（含通知列表），并为 SBIE 消息与恢复日志提供独立的偏好设置
-- 为文件恢复窗口新增可选的自动滚动与继续控件
+- 在 沙盒选项 > 高级选项 > 杂项 中新增按进程覆盖的 `DropAdminRights` 设置；添加第一条豁免时会自动豁免 `start.exe`（若其尚未配置规则）[#5637](https://github.com/sandboxie-plus/Sandboxie/pull/5637)
+- 为 SandMan 和 Sandboxie-Plus 安装程序新增捷克语翻译 [#5800](https://github.com/sandboxie-plus/Sandboxie/pull/5800)（感谢 vrablikr-max）
+- 新增兼容性规则，防止 VMware 创建链接克隆时迁移虚拟磁盘文件 [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804)（感谢 0x391F）
+- 将 Linux 平台 Wine 前缀管理工具 Wineboxie 的源码纳入代码库
+  - 注意：Linux 产品拥有独立的版本号和更新日志，请参阅 `SandboxieLinux/CHANGELOG.md`
+
+### 变更
+- 将 SandMan 重构为后端无关架构，以便未来 Linux 版本复用逻辑：共享代码从 `QSbieAPI.dll` 移至新的 `QBoxAPI.dll`，并将 `MiscHelpers.dll` 拆分为 `CoreHelpers.dll` 和 `GuiHelpers.dll`
+- Sandboxie-Plus 现已支持使用 CMake 构建
+- 跨边界句柄复制代理（`API_DUPLICATE_OBJECT`）现默认禁用
+  - 该机制在常规运行中无已知用途且会放宽沙盒边界；确有需要的沙盒必须显式设置 `AllowCrossBoundaryHandleDuplication=y`，被阻止的尝试会记为 `SBIE2340`（附带程序名），随后可通过 `OpenIpcPath=$:ProcessName.exe` 放行特定对端进程，或对整个沙盒设置 `AllowUnnamedSectionDuplication=y`
+
+### 修复
+- 修复了 SandMan 启动期间收到的单实例命令在连接就绪前丢失的问题 [#5808](https://github.com/sandboxie-plus/Sandboxie/pull/5808)
+- 修复了加载项安装状态、刷新及下载错误处理问题 [#5596](https://github.com/sandboxie-plus/Sandboxie/pull/5596)
+- 修复了 SandMan 中针对 `StripSystemPrivileges` 的错误安全警告 [#5805](https://github.com/sandboxie-plus/Sandboxie/pull/5805)（感谢 ilesssh）
+- 修复了切回全局 INI 节编辑器时行号消失的问题
+- 修复了断开显示器后 SandMan 在错误显示器上打开窗口、覆盖已保存的显示器偏好设置以及错误重定位已显示窗口的问题
+- 修复了日志条目跨越驱动消息环形缓冲区末尾时 SBIE 日志消息随机截断的问题（`API_GET_MESSAGE` 先前使用未处理回绕的 `memcpy` 复制数据）
+- 修复了在根目录位于 SMB/网络共享的沙盒中创建文件时可能发生越界写入以及复制出空/乱码短文件名的问题：先前未检查短文件名目录查询是否实际返回了记录（SMB 共享可能返回成功但不带数据）且未限制短文件名长度（感谢 AcidGreg）
+- 修复了文件创建在后处理阶段失败时导致沙盒文件副本持续被锁定的问题（其他进程在持有者退出前会遭遇共享冲突）：现已在所有失败与异常路径上释放副本句柄（感谢 AcidGreg）
+
+### 移除
+- 移除对使用 Qt 5 构建 Sandboxie-Plus 的支持
+
+## [1.19.2 / 5.74.2] - 2026-12-14
+
+### 新增
+- 为 `CustomProcessCommandLine` 新增 `IfParent`/`SkipParent` 和 `ParentSameName=y|n` 可执行文件名条件 [#5766](https://github.com/sandboxie-plus/Sandboxie/pull/5766)
+- 新增全局设置 `DisableMitigationClearing=y` 作为回退选项，用于阻止驱动放宽沙盒内进程的缓解措施（动态代码 / CFG / 签名级别）；默认关闭，不影响正常沙盒运行（主令牌替换）
+- 为 SBIE 消息、恢复日志、通知列表和文件恢复窗口新增支持暂停与继续的自动滚动控件
+- 新增“交互期间暂停刷新任务列表”选项，可在菜单打开或滚动列表期间暂停刷新 [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- 新增对同时启用为引导程序与驻留程序的警告提示，并提供上下文相关的停止行为帮助说明 [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- 新增更改沙盒数据位置前的确认提示，提醒用户现有内容不会自动移动 [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- 为 MacType 新增兼容性模板 [#5755](https://github.com/sandboxie-plus/Sandboxie/pull/5755)
 
 ### 变更
 - 日志自动滚动的继续指示按钮改为紧凑样式，悬停或获得键盘焦点时才显示文字标签；设为 `Options/CompactAutoScrollButton=false` 可保持始终显示文字
+- 引入来自 Major Privacy 的加固代码以改进 imbox 处理
+- 鼠标悬停于“运行”菜单时异步刷新沙盒开始菜单条目，避免条目过时 [#3277](https://github.com/sandboxie-plus/Sandboxie/issues/3277) [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- 在停止行为页合并引导程序与驻留程序列表，支持行内类型编辑与共享模板条目显示 [#5773](https://github.com/sandboxie-plus/Sandboxie/issues/5773) [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
 
 ### 修复
 - 修复了 AI 集成设置中待应用更改的高亮显示及应用行为不正确的问题
 - 修复了 INI 编辑器在不区分大小写子序列匹配时的修正建议问题
+- 修复了不同构建配置下条件 MCP 消息的翻译字符串提取问题 [#5762](https://github.com/sandboxie-plus/Sandboxie/pull/5762)
+- 修复了 `CustomProcessCommandLine` 参数的边界情况，并改进了失败处理与 SandMan 命令行刷新逻辑 [#5766](https://github.com/sandboxie-plus/Sandboxie/pull/5766)
+- 修复了反复加载和卸载 SbieDll 导致资源泄漏并最终关闭调用应用程序的问题 [#5770](https://github.com/sandboxie-plus/Sandboxie/issues/5770) [#5771](https://github.com/sandboxie-plus/Sandboxie/pull/5771)
+- 改进了对重命名 ELF DLL 的基于 Chromium 应用程序检测，并避免匹配无关 DLL [#5749](https://github.com/sandboxie-plus/Sandboxie/issues/5749) [#5756](https://github.com/sandboxie-plus/Sandboxie/pull/5756)
+- 修复了超长路径的跟踪消息被截断时触发 SBIE1242 监视器溢出的问题 [#5761](https://github.com/sandboxie-plus/Sandboxie/pull/5761)
+- 修复了访问超长文件名后导致 DLL 加载失败的问题 [#5754](https://github.com/sandboxie-plus/Sandboxie/issues/5754) [#5760](https://github.com/sandboxie-plus/Sandboxie/pull/5760)
+- 修复了进程列表筛选展开逻辑，使其在筛选时临时展开匹配项并在清除后恢复原有树状状态
+- 修复了沙盒内 `msiserver` 在客户端加载 `msi.dll` 前被显式启动时过早以错误 1069 终止的问题 [#5780](https://github.com/sandboxie-plus/Sandboxie/pull/5780)
+- 修复了运行时检查父进程是否为 `services.exe` 的沙盒内 Windows 服务（如 Go、.NET 与 Topshelf 服务）以错误 1069 启动失败的问题，可通过 `FakeServiceParent` 配置 [#3795](https://github.com/sandboxie-plus/Sandboxie/issues/3795) [#4095](https://github.com/sandboxie-plus/Sandboxie/issues/4095) [#4164](https://github.com/sandboxie-plus/Sandboxie/issues/4164) [#5779](https://github.com/sandboxie-plus/Sandboxie/pull/5779)
+- 修复了 Windows 11 24H2 / Server 2025（内部版本 26040+）x64 与 ARM64 平台下动态驱动偏移量过时的问题，使尽力而为的进程缓解放宽逻辑准确作用于 `EPROCESS` 的 SignatureLevel/MitigationFlags 字段而非旧偏移；同时将最新已知 Windows 11 内部版本提升至 29704 [#5781](https://github.com/sandboxie-plus/Sandboxie/issues/5781)
+- 通过在最后一个进程退出后异步扫描沙盒开始菜单快捷方式，提升了 SandMan 的响应速度 [#5788](https://github.com/sandboxie-plus/Sandboxie/pull/5788)
+- 修复了 CNG 密钥隔离及其他非 SAMR 接口在沙盒内失败（例如未启用 `OpenSamEndpoint=y` 时 `NCryptOpenStorageProvider` 返回 `RPC_X_BAD_STUB_DATA`）的问题：lsass 的 `\RPC Control\samss lpc` 端点上的 SAM 过程编号过滤器不再误拦这些接口（其过程编号如密钥隔离的 2 和 10 与被拦截的 SAMR 操作冲突），同时保持对 SAMR 本身的过滤 [#5727](https://github.com/sandboxie-plus/Sandboxie/issues/5727) [#5744](https://github.com/sandboxie-plus/Sandboxie/pull/5744)
+- 修复了每次启动沙盒内进程时触发 Driver Verifier 停止错误（DDI 合规性，`0xC4`/`IrqlZwPassive`）的问题：`Process_IsInAppPkg` 现在会在 `Process_Create` 于 `APC_LEVEL` 获取 `Process_ListLock` 之前查询应用包信息，避免在持锁期间调用 `Zw*` [#5741](https://github.com/sandboxie-plus/Sandboxie/pull/5741)
+- 修复了 SandboxieRpcSs 在驻留检查后误杀沙盒内新启动程序的问题：此前仅剩驻留进程时会调用 `SbieDll_KillAll`，连带终止检查后新启动的程序（例如连续执行 `Start.exe /wait` 时每隔一次会被以 `DBG_TERMINATE_PROCESS` `0x40010004` 终止）；现在改为使用 `SbieDll_KillOne` 仅终止检查到的驻留进程 [#5742](https://github.com/sandboxie-plus/Sandboxie/pull/5742)
+- 修复了 EpMapper 服务中的绑定句柄内存泄漏：`RpcMgmtEpEltInqNextW` 返回的每个绑定现均通过 `RpcBindingFree` 释放，SbieSvc 不再在每次沙盒内进程查询端点时泄漏内存 [#5706](https://github.com/sandboxie-plus/Sandboxie/issues/5706) [#5743](https://github.com/sandboxie-plus/Sandboxie/pull/5743)
+- 修复了同一沙盒内创建的 AF_UNIX 套接字连接问题 [#5789](https://github.com/sandboxie-plus/Sandboxie/issues/5789) [#5790](https://github.com/sandboxie-plus/Sandboxie/pull/5790) [#5791](https://github.com/sandboxie-plus/Sandboxie/pull/5791)
 
 ## [1.19.1 / 5.74.1] - 2026-11-21
 

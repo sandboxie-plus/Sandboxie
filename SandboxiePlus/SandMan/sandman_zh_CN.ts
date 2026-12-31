@@ -1159,7 +1159,7 @@ Please browse to the correct user profile directory.</oldsource>
         <location filename="Wizards/SetupWizard.cpp" line="447"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
         <oldsource>You can request a free %1-day evaluation certificate up to %2 times for any one Hardware ID</oldsource>
-        <translation>对于每一个硬件ID，您最多可以请求%2次免费的%1天评估许可证。</translation>
+        <translation>对于每一个硬件ID，您最多可以请求%2次免费的%1天试用证书。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="472"/>
@@ -1188,7 +1188,7 @@ Error: %1</source>
         <location filename="Wizards/SetupWizard.cpp" line="542"/>
         <source>Retrieving certificate...</source>
         <oldsource>Retreiving certificate...</oldsource>
-        <translation>正在检索许可证……</translation>
+        <translation>正在获取证书……</translation>
     </message>
 </context>
 <context>
@@ -1383,7 +1383,7 @@ You can click Finish to close this wizard.</oldsource>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="429"/>
         <source>Index size limit reached at: %1</source>
-        <translation>索引大小已达到上限：%1</translation>
+        <translation>处理页面 %1 时，索引大小达到上限</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="455"/>
@@ -1596,7 +1596,14 @@ Exclude a word or phrase: Internet -Firewall or Internet -&quot;Block Port&quot;
 Literal command-line switch: &quot;-autorun&quot;
 
 Enter a message code such as SBIE1321 to open its offline page.</source>
-        <translation>按页面标题、路径、标题层级、设置项、描述或语法进行搜索。建立索引后，也会搜索页面正文，且所有词语都必须匹配。\n\n整词或短语：&quot;Port&quot; 或 &quot;Block Port&quot;\n包含引号：&quot;&quot;Program Files&quot;&quot;\n排除某个词或短语：Internet -Firewall 或 Internet -&quot;Block Port&quot;\n按字面搜索命令行开关：&quot;-autorun&quot;\n\n输入消息代码（如 SBIE1321）可直接打开其离线页面。</translation>
+        <translation>按页面标题、路径、标题层级、设置项、描述或语法进行搜索。建立索引后，也会搜索页面正文，且所有词语都必须匹配。
+
+整词或短语：&quot;Port&quot; 或 &quot;Block Port&quot;
+包含引号：&quot;&quot;Program Files&quot;&quot;
+排除某个词或短语：Internet -Firewall 或 Internet -&quot;Block Port&quot;
+按字面搜索命令行开关：&quot;-autorun&quot;
+
+输入消息代码（如 SBIE1321）可直接打开其离线页面。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1774"/>
@@ -1840,7 +1847,7 @@ Enter a message code such as SBIE1321 to open its offline page.</source>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2061"/>
         <source>Some images are unavailable offline. Click to open this article online.</source>
-        <translation>部分图片在离线状态下不可用。点击可在在线状态打开本文。</translation>
+        <translation>部分图片在离线状态下不可用。点击可在线打开本文。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2079"/>
@@ -4691,7 +4698,13 @@ The new installer is here:
 
 Run it as root, for example:
 sudo sh &quot;%2&quot; -- --silent</source>
-        <translation>此 %1 副本不是通过其安装程序安装的，因此无法自行安装更新。\n\n新的安装程序位于：\n%2\n\n请以 root 身份运行它，例如：\nsudo sh &quot;%2&quot; -- --silent</translation>
+        <translation>此 %1 副本不是通过其安装程序安装的，因此无法自行安装更新。
+
+新的安装程序位于：
+%2
+
+请以 root 身份运行它，例如：
+sudo sh &quot;%2&quot; -- --silent</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
@@ -7589,13 +7602,13 @@ Error: </source>
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
         <oldsource>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel.
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</oldsource>
-        <translation>内测版可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
+        <translation>内部版通道可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
 与预览版不同，它不包括未经测试的、潜在的破坏性的或可能无法广泛使用的实验性更改。</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="853"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation>查看更多关于 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部通道&lt;/a&gt; 的信息</translation>
+        <translation>查看更多关于 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部版通道&lt;/a&gt; 的信息</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="862"/>
@@ -9645,7 +9658,7 @@ If you did not just ask an AI assistant to look at Sandboxie, refuse this.</sour
     <message>
         <location filename="SandMan.cpp" line="5040"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
-        <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升级您的许可证&lt;/a&gt; 以解锁高级功能。</translation>
+        <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升级您的证书&lt;/a&gt; 以解锁高级功能。</translation>
     </message>
     <message>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
@@ -9910,13 +9923,15 @@ Error: %1</source>
         <location filename="SbieSupport.cpp" line="323"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
-        <translation>请输入您的电子邮件地址以获取免费的 %1 天试用证书，该证书将签发给 %2 并绑定当前硬件。\n每个唯一硬件ID 最多可申请 %3 个试用证书。</translation>
+        <translation>请输入您的电子邮件地址以获取免费的 %1 天试用证书，该证书将签发给 %2 并绑定当前硬件。
+每个唯一硬件ID 最多可申请 %3 个试用证书。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="325"/>
         <source>The support certificate is not valid.
 Error: %1</source>
-        <translation>赞助者证书无效。\n错误：%1</translation>
+        <translation>赞助者证书无效。
+错误：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="326"/>
@@ -10001,7 +10016,7 @@ Error: %1</source>
     <message>
         <location filename="SbieSupport.cpp" line="349"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
-        <translation>对于每一个硬件ID，您最多可以请求%2次免费的%1天评估许可证。</translation>
+        <translation>对于每一个硬件ID，您最多可以请求%2次免费的%1天试用证书。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="350"/>
@@ -10031,12 +10046,12 @@ Error: %1</source>
     <message>
         <location filename="SbieSupport.cpp" line="356"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation>查看更多关于 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部通道&lt;/a&gt; 的信息</translation>
+        <translation>查看更多关于 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;内部版通道&lt;/a&gt; 的信息</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="358"/>
         <source>Sandboxie Updater</source>
-        <translation>沙盒更新器</translation>
+        <translation>Sandboxie 更新器</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="359"/>
@@ -10112,7 +10127,7 @@ Error: %1</source>
     <message>
         <location filename="SbieSupport.cpp" line="494"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
-        <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升级您的许可证&lt;/a&gt; 以解锁高级功能。</translation>
+        <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升级您的证书&lt;/a&gt; 以解锁高级功能。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="496"/>
@@ -10133,7 +10148,8 @@ Error: %1</source>
         <location filename="SbieSupport.cpp" line="744"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
-        <translation>此 Insider 版本需要 GREAT_PATREON、PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊证书。\n如果您已经是 Patreon 上的 Great Supporter，Sandboxie 可以在线检查您的证书更新。</translation>
+        <translation>此 Insider 版本需要 GREAT_PATREON、PERSONAL-HUGE 或 CONTRIBUTOR 类型的特殊证书。
+如果您已经是 Patreon 上的 Great Supporter，Sandboxie 可以在线检查您的证书更新。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="752"/>
@@ -10204,12 +10220,12 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
     <message>
         <location filename="SbieSupport.cpp" line="899"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
-        <translation>请通过续订&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;赞助者证书&lt;/a&gt;来继续&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;支持本项目&lt;/a&gt;，并在新版本中继续使用&lt;b&gt;增强功能&lt;/b&gt;。</translation>
+        <translation>请通过续订您的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;来&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;继续支持本项目&lt;/a&gt;，并在新版本中继续使用&lt;b&gt;增强功能&lt;/b&gt;。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="902"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
-        <translation>没有有效赞助者证书的 Sandboxie 有时会&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暂停数秒&lt;/font&gt;&lt;/b&gt;。这段暂停是为了让您考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;为项目做贡献&lt;/a&gt;来获得一份。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;不仅能取消此提醒，还能启用&lt;b&gt;专属增强功能&lt;/b&gt;，提供更好的安全性与兼容性。</translation>
+        <translation>&lt;u&gt;没有&lt;/u&gt;有效赞助者证书的 Sandboxie 有时会&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暂停数秒&lt;/font&gt;&lt;/b&gt;。这段暂停是为了让您考虑&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;购买赞助者证书&lt;/a&gt;，或通过&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;为项目做贡献&lt;/a&gt;来获得一份。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;赞助者证书&lt;/a&gt;不仅能取消此提醒，还能启用&lt;b&gt;专属增强功能&lt;/b&gt;，提供更好的安全性与兼容性。</translation>
     </message>
 </context>
 <context>
@@ -10539,7 +10555,9 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
-        <translation>未发现新更新，您的 Sandboxie-Plus 已是最新版本。\n\n注意：更新检查通常会滞后于最新的 GitHub 发布，以确保只提供经过测试的更新。</translation>
+        <translation>未发现新更新，您的 Sandboxie-Plus 已是最新版本。
+
+注意：更新检查通常会滞后于最新的 GitHub 发布，以确保只提供经过测试的更新。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="41"/>
@@ -10561,7 +10579,9 @@ Note: The update check is often behind the latest GitHub release to ensure that 
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
-        <translation>您的 Sandboxie-Plus 赞助者证书已过期，但对当前使用的版本仍然有效；当您更新到较新的版本后，专属赞助者功能将被禁用。\n\n是否仍要更新？</translation>
+        <translation>您的 Sandboxie-Plus 赞助者证书已过期，但对当前使用的版本仍然有效；当您更新到较新的版本后，专属赞助者功能将被禁用。
+
+是否仍要更新？</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="211"/>
@@ -10571,7 +10591,7 @@ Do you still want to update?</source>
     <message>
         <location filename="SbieSupport.cpp" line="212"/>
         <source>Keep add-on list up to date</source>
-        <translation>保持附加组件列表为最新</translation>
+        <translation>保持加载项列表为最新</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="257"/>
@@ -12380,7 +12400,7 @@ Right-click to copy</oldsource>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="107"/>
         <source>Applying a Supporter Certificate</source>
-        <translation>正在应用赞助者证书</translation>
+        <translation>如何应用赞助者证书</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="111"/>
@@ -12789,7 +12809,7 @@ Processes in this box will be running with a custom process token indicating the
         <location filename="../Support/SupportCert.cpp" line="205"/>
         <location filename="../Support/SupportCert.cpp" line="374"/>
         <source>Retrieving certificate...</source>
-        <translation>正在检索许可证……</translation>
+        <translation>正在获取证书……</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="212"/>
@@ -12870,7 +12890,8 @@ Processes in this box will be running with a custom process token indicating the
         <location filename="../Support/SupportCert.cpp" line="323"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
-        <translation>\n这是一份临时 Patreon 证书，有效期为 3 个月。临近到期时，您可以在线获取一份在完整有效期内有效的新证书。</translation>
+        <translation>
+这是一份临时 Patreon 证书，有效期为 3 个月。临近到期时，您可以在线获取一份在完整有效期内有效的新证书。</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="362"/>
@@ -13040,7 +13061,7 @@ If you are a great patreaon supporter already, sandboxie can check online for an
     <message>
         <location filename="../Support/SupportPage.cpp" line="322"/>
         <source>Retrieving certificate...</source>
-        <translation>正在检索许可证……</translation>
+        <translation>正在获取证书……</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="340"/>
@@ -20489,7 +20510,7 @@ Unlike the preview channel, it does not include untested, potentially breaking, 
         <location filename="../Support/UpdaterPage.ui" line="87"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
-        <translation>内测版可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
+        <translation>内部版通道可让用户提前体验新功能和错误修复，以及稳定版的所有相关改进。
 与预览版不同，它不包括未经测试的、潜在的破坏性的或可能无法广泛使用的实验性更改。</translation>
     </message>
     <message>

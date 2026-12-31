@@ -93,7 +93,18 @@ void CFileSearchThread::searchDirectory(const QString& dirPath, double baseProgr
 #include <QtConcurrent/QtConcurrentRun>
 #include <QWinEventNotifier>
 
-using TFolderSizes = QHash<QString, qint64>;
+using TFolderSizes = QMap<QString, qint64>;
+
+// A rename or a failed open invalidates the whole subtree, even if the
+// directory itself was already missing from the cache.
+static void DropFolder(TFolderSizes& Sizes, const QString& Path)
+{
+	Sizes.remove(Path);
+	const QString Prefix = Path + "/";
+	auto it = Sizes.lowerBound(Prefix);
+	while (it != Sizes.end() && it.key().startsWith(Prefix))
+		it = Sizes.erase(it);
+}
 
 struct SFolderScan
 {
@@ -117,14 +128,20 @@ static NTSTATUS OpenSubFolder(HANDLE Parent, const QString& Name, HANDLE& Handle
 
 static qint64 ScanFolder(HANDLE Directory, const QString& Path, SFolderScan& Result, QPromise<SFolderScan>& Scan, const TFolderSizes& Previous, int Depth = 0, bool Retry = false)
 {
+	constexpr qint64 TooDeep = -2;
+	if (Depth > 256)
+		return TooDeep;
+
 	FILE_ATTRIBUTE_TAG_INFO Attributes;
-	if (Depth > 256 || !GetFileInformationByHandleEx(Directory, FileAttributeTagInfo, &Attributes, sizeof(Attributes))
+	if (!GetFileInformationByHandleEx(Directory, FileAttributeTagInfo, &Attributes, sizeof(Attributes))
 		|| (Attributes.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT))
 		return -1;
 
 	qint64 Total = 0;
 	auto AddSize = [&Total](qint64 Size) {
-		if (Size < 0 || Total < 0 || Size > LLONG_MAX - Total)
+		if (Total < 0)
+			return;
+		if (Size < 0 || Size > LLONG_MAX - Total)
 			Total = -1;
 		else
 			Total += Size;
@@ -160,17 +177,11 @@ static qint64 ScanFolder(HANDLE Directory, const QString& Path, SFolderScan& Res
 		if (Scan.isCanceled())
 			return -1;
 		QString Child = Path + "/" + Name;
-		qint64 Size = Result.Sizes.value(Child, -1);
-		if (Size >= 0) {
-			AddSize(Size);
-			continue;
-		}
+		// Sharing locks can change without a directory notification.
 		HANDLE Handle;
 		NTSTATUS Status = OpenSubFolder(Directory, Name, Handle);
-		if (NT_SUCCESS(Status)) {
-			Size = ScanFolder(Handle, Child, Result, Scan, Previous, Depth + 1);
-			CloseHandle(Handle);
-		} else {
+		if (!NT_SUCCESS(Status)) {
+			DropFolder(Result.Sizes, Child);
 			ULONG Error = RtlNtStatusToDosError(Status);
 			if (Error == ERROR_FILE_NOT_FOUND || Error == ERROR_PATH_NOT_FOUND || Error == ERROR_DELETE_PENDING) {
 				// A child moved while we were opening the folders. Retry this level once.
@@ -180,60 +191,81 @@ static qint64 ScanFolder(HANDLE Directory, const QString& Path, SFolderScan& Res
 			}
 			if (Error == ERROR_SHARING_VIOLATION)
 				Result.Locked.insert(Child);
+			continue;
 		}
+
+		qint64 Size = Result.Sizes.value(Child, -1);
+		if (Size < 0) {
+			Size = ScanFolder(Handle, Child, Result, Scan, Previous, Depth + 1);
+			if (Size >= 0)
+				Result.Sizes.insert(Child, Size);
+		}
+		CloseHandle(Handle);
+		if (Size == TooDeep)
+			Total = TooDeep; // Don't display a partial total for its ancestors.
 		if (Size < 0)
 			continue;
-		Result.Sizes.insert(Child, Size);
 		AddSize(Size);
 	}
 	return Scan.isCanceled() ? -1 : Total;
 }
 
-// Drop the changed paths and their parents. A moved directory also takes
-// its cached children with it.
 static TFolderSizes ReuseFolderSizes(const QString& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
 {
 	if (Changes.isEmpty())
 		return {};
 
 	TFolderSizes Sizes = Previous;
-	bool CheckChildren = false;
 	for (QString Path : Changes) {
-		CheckChildren |= Previous.contains(Path);
-		while (Path.size() > Root.size()) {
-			Sizes.remove(Path);
+		DropFolder(Sizes, Path);
+		while (Path.lastIndexOf('/') > Root.size()) {
 			Path.truncate(Path.lastIndexOf('/'));
+			Sizes.remove(Path);
 		}
-	}
-	if (CheckChildren) {
-		Sizes.removeIf([&](TFolderSizes::iterator it) {
-			QString Path = it.key();
-			while (Path.size() > Root.size()) {
-				Path.truncate(Path.lastIndexOf('/'));
-				if (Changes.contains(Path))
-					return true;
-			}
-			return false;
-		});
 	}
 	return Sizes;
 }
 
-static HANDLE OpenRootFolder(const QString& Root, DWORD Flags = 0)
+struct SFolderRoot
 {
-	HANDLE Directory = CreateFileW((LPCWSTR)QDir::toNativeSeparators(Root).utf16(), FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES,
+	QString Path;
+	QString Mount;
+};
+
+static HANDLE OpenRootFolder(const SFolderRoot& Root, DWORD Flags = 0)
+{
+	QString Path = QDir::toNativeSeparators(Root.Path);
+	if (Path.size() >= MAX_PATH && !Path.startsWith("\\\\?\\"))
+		Path = Path.startsWith("\\\\") ? "\\\\?\\UNC\\" + Path.mid(2) : "\\\\?\\" + Path;
+
+	// Only follow a box mount registered by the service. Check the handle
+	// we actually use for enumeration or notifications.
+	if (Root.Mount.isEmpty())
+		Flags |= FILE_FLAG_OPEN_REPARSE_POINT;
+	HANDLE Directory = CreateFileW((LPCWSTR)Path.utf16(), FILE_LIST_DIRECTORY | FILE_READ_ATTRIBUTES,
 		FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING,
-		FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT | Flags, NULL);
-	return Directory == INVALID_HANDLE_VALUE ? NULL : Directory;
+		FILE_FLAG_BACKUP_SEMANTICS | Flags, NULL);
+	if (Directory == INVALID_HANDLE_VALUE)
+		return NULL;
+
+	if (!Root.Mount.isEmpty()) {
+		WCHAR Target[MAX_PATH];
+		DWORD Len = GetFinalPathNameByHandleW(Directory, Target, MAX_PATH, VOLUME_NAME_NT);
+		if (!Len || Len >= MAX_PATH || Root.Mount.compare(QString::fromWCharArray(Target, Len), Qt::CaseInsensitive) != 0) {
+			CloseHandle(Directory);
+			return NULL;
+		}
+	}
+	return Directory;
 }
 
-static void ScanFolderSizes(QPromise<SFolderScan>& Scan, const QString& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
+static void ScanFolderSizes(QPromise<SFolderScan>& Scan, const SFolderRoot& Root, const TFolderSizes& Previous, const QSet<QString>& Changes)
 {
 	SFolderScan Result;
 	HANDLE Directory = OpenRootFolder(Root);
 	if (Directory) {
-		Result.Sizes = ReuseFolderSizes(Root, Previous, Changes);
-		ScanFolder(Directory, Root, Result, Scan, Previous);
+		Result.Sizes = ReuseFolderSizes(Root.Path, Previous, Changes);
+		ScanFolder(Directory, Root.Path, Result, Scan, Previous);
 		CloseHandle(Directory);
 	}
 	Result.Changed = Result.Sizes != Previous;
@@ -243,121 +275,142 @@ static void ScanFolderSizes(QPromise<SFolderScan>& Scan, const QString& Root, co
 class CFolderChanges : public QWinEventNotifier
 {
 public:
-	CFolderChanges(const QString& Root, QObject* parent) : QWinEventNotifier(parent)
+	CFolderChanges(QTreeView* pView, CFileFilterProxyModel* pModel, const SFolderRoot& Root)
+		: QWinEventNotifier(pModel), m_Root(Root), m_Timer(this)
 	{
-		m_Directory = OpenRootFolder(Root, FILE_FLAG_OVERLAPPED);
 		m_IO.hEvent = CreateEventW(NULL, TRUE, FALSE, NULL);
-		if (m_Directory && m_IO.hEvent) {
+		if (m_IO.hEvent) {
 			setHandle(m_IO.hEvent);
-			Read();
+			m_Batch.setSingleShot(true);
+			connect(&m_Batch, &QTimer::timeout, this, &CFolderChanges::Collect);
+			connect(this, &QWinEventNotifier::activated, this, [this]() {
+				// Let Windows batch the next changes instead of waking the view for each file.
+				setEnabled(false);
+				m_Batch.start(100);
+			});
+			setEnabled(false);
 		}
+
+		// Sharing locks and replacement of the watched root can go unreported.
+		// Reopen the directory before the next full scan to follow the current path.
+		m_Recheck.setSingleShot(true);
+		connect(&m_Recheck, &QTimer::timeout, this, [this]() {
+			m_FullScan = true;
+			if (!m_Timer.isActive() && !m_Scan.isRunning())
+				m_Timer.start(0);
+		});
+		m_Timer.setSingleShot(true);
+		connect(&m_Timer, &QTimer::timeout, pView, [this, pView, pModel]() {
+			if (!pView->isVisible()) {
+				m_Timer.start(1000);
+				return;
+			}
+			QSet<QString> Changes;
+			if (m_FullScan || !m_Watching) {
+				m_Recheck.stop();
+				CloseDirectory();
+				m_Directory = OpenRootFolder(m_Root, FILE_FLAG_OVERLAPPED);
+				if (m_Directory && m_IO.hEvent)
+					Read();
+				m_Paths.clear();
+				m_FullScan = false;
+			} else
+				Changes.swap(m_Paths);
+			m_Start = GetCurTick();
+			m_Scan.setFuture(QtConcurrent::run(ScanFolderSizes, m_Root, pModel->GetFolderSizes(), Changes));
+		});
+		connect(&m_Scan, &QFutureWatcher<SFolderScan>::finished, this, [this, pModel]() {
+			const auto Result = m_Scan.result();
+			// Releasing a sharing lock doesn't trigger a directory notification.
+			m_Paths.unite(Result.Locked);
+			quint64 Duration = GetCurTick() - m_Start;
+			// Incremental scans must not postpone the next full check.
+			if (!m_Recheck.isActive())
+				m_Recheck.start((int)qBound(30000ULL, Duration * 100, 1800000ULL));
+			quint64 Delay = m_Watching ? 3000 : 30000;
+			m_Timer.setInterval((int)qBound(Delay, Duration * 10, 300000ULL));
+			if (!m_Watching || m_FullScan || !m_Paths.isEmpty())
+				m_Timer.start();
+			if (Result.Changed)
+				pModel->SetFolderSizes(Result.Sizes);
+		});
+		m_Timer.start(350);
 	}
 
 	~CFolderChanges()
 	{
-		setEnabled(false);
-		if (m_Directory) {
-			DWORD Bytes;
-			if (Watching && CancelIoEx(m_Directory, &m_IO))
-				GetOverlappedResult(m_Directory, &m_IO, &Bytes, TRUE);
-			CloseHandle(m_Directory);
-		}
+		m_Scan.cancel();
+		CloseDirectory();
 		if (m_IO.hEvent)
 			CloseHandle(m_IO.hEvent);
 	}
 
-	void Collect(const QString& Root)
+private:
+	void CloseDirectory()
+	{
+		m_Batch.stop();
+		setEnabled(false);
+		if (m_Directory) {
+			DWORD Bytes;
+			if (m_Watching && CancelIoEx(m_Directory, &m_IO))
+				GetOverlappedResult(m_Directory, &m_IO, &Bytes, TRUE);
+			CloseHandle(m_Directory);
+			m_Directory = NULL;
+			m_Watching = false;
+		}
+	}
+
+	void Read()
+	{
+		ResetEvent(m_IO.hEvent);
+		m_Watching = ReadDirectoryChangesW(m_Directory, m_Buffer, sizeof(m_Buffer), TRUE,
+			FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE | FILE_NOTIFY_CHANGE_SECURITY, NULL, &m_IO, NULL);
+		setEnabled(m_Watching);
+	}
+
+	void Collect()
 	{
 		DWORD Bytes = 0;
 		if (!GetOverlappedResult(m_Directory, &m_IO, &Bytes, FALSE) || !Bytes)
-			FullScan = true;
-		for (DWORD Offset = 0; !FullScan && Offset < Bytes; ) {
+			m_FullScan = true;
+		for (DWORD Offset = 0; !m_FullScan && Offset < Bytes; ) {
 			auto Entry = (FILE_NOTIFY_INFORMATION*)(m_Buffer + Offset);
 			QString Name = QString::fromWCharArray(Entry->FileName, Entry->FileNameLength / sizeof(WCHAR));
-			Paths.insert(Root + "/" + QDir::fromNativeSeparators(Name));
+			m_Paths.insert(m_Root.Path + "/" + QDir::fromNativeSeparators(Name));
 			// Fall back on bursts or possible short names.
-			if (Paths.size() > 1024 || Name.contains('~'))
-				FullScan = true;
+			if (m_Paths.size() > 1024 || Name.contains('~'))
+				m_FullScan = true;
 			if (!Entry->NextEntryOffset)
 				break;
 			Offset += Entry->NextEntryOffset;
 		}
 		Read();
+		if (!m_Timer.isActive() && !m_Scan.isRunning())
+			m_Timer.start();
 	}
 
-	QSet<QString> Paths;
-	bool FullScan = true;
-	bool Scanning = false;
-	bool Watching = false;
-
-private:
-	void Read()
-	{
-		ResetEvent(m_IO.hEvent);
-		Watching = ReadDirectoryChangesW(m_Directory, m_Buffer, sizeof(m_Buffer), TRUE,
-			FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE, NULL, &m_IO, NULL);
-		setEnabled(Watching);
-	}
-
-	::HANDLE m_Directory;
+	SFolderRoot m_Root;
+	QTimer m_Timer;
+	QTimer m_Batch;
+	QTimer m_Recheck;
+	QFutureWatcher<SFolderScan> m_Scan;
+	quint64 m_Start = 0;
+	QSet<QString> m_Paths;
+	bool m_FullScan = true;
+	bool m_Watching = false;
+	::HANDLE m_Directory = NULL;
 	OVERLAPPED m_IO = {};
 	alignas(DWORD) BYTE m_Buffer[65536];
 };
 
-static CFolderChanges* StartFolderWatch(QTreeView* pView, CFileFilterProxyModel* pModel, const QString& Root)
+static void WatchFolderSizes(QTreeViewEx* pView, CFileFilterProxyModel* pModel, const SFolderRoot& Root)
 {
-	auto pChanges = new CFolderChanges(Root, pModel);
-	auto pTimer = new QTimer(pChanges);
-	pTimer->setSingleShot(true);
-	QObject::connect(pChanges, &QWinEventNotifier::activated, pTimer, [pChanges, pTimer, Root]() {
-		// Let Windows batch the next changes instead of waking the view for each file.
-		pChanges->setEnabled(false);
-		QTimer::singleShot(100, pChanges, [pChanges, pTimer, Root]() {
-			pChanges->Collect(Root);
-			if (!pTimer->isActive() && !pChanges->Scanning)
-				pTimer->start();
-		});
-	});
-	QObject::connect(pTimer, &QTimer::timeout, pView, [pView, pModel, pTimer, pChanges, Root]() {
-		if (!pView->isVisible()) {
-			pTimer->start(1000);
-			return;
-		}
-		auto pScan = new QFutureWatcher<SFolderScan>(pChanges);
-		QObject::connect(pChanges, &QObject::destroyed, pScan, &QFutureWatcher<SFolderScan>::cancel);
-		QObject::connect(pScan, &QFutureWatcher<SFolderScan>::finished, pChanges, [pModel, pTimer, pScan, pChanges, Start = GetCurTick()]() {
-			pScan->deleteLater();
-			pChanges->Scanning = false;
-			const auto Result = pScan->result();
-			// Releasing a sharing lock doesn't trigger a directory notification.
-			pChanges->Paths.unite(Result.Locked);
-			quint64 Delay = pChanges->Watching ? 3000 : 30000;
-			pTimer->setInterval((int)qBound(Delay, (GetCurTick() - Start) * 10, 300000ULL));
-			if (!pChanges->Watching || pChanges->FullScan || !pChanges->Paths.isEmpty())
-				pTimer->start();
-			if (Result.Changed)
-				pModel->SetFolderSizes(Result.Sizes);
-		});
-		pChanges->Scanning = true;
-		QSet<QString> Changes;
-		Changes.swap(pChanges->Paths);
-		if (pChanges->FullScan || !pChanges->Watching)
-			Changes.clear();
-		pChanges->FullScan = false;
-		pScan->setFuture(QtConcurrent::run(ScanFolderSizes, Root, pModel->GetFolderSizes(), Changes));
-	});
-	pTimer->start(350);
-	return pChanges;
-}
-
-static void WatchFolderSizes(QTreeViewEx* pView, CFileFilterProxyModel* pModel, const QString& Root)
-{
-	auto pChanges = pView->isColumnHidden(1) ? nullptr : StartFolderWatch(pView, pModel, Root);
+	auto pChanges = pView->isColumnHidden(1) ? nullptr : new CFolderChanges(pView, pModel, Root);
 	QObject::connect(pView, &QTreeViewEx::ColumnChanged, pModel, [pView, pModel, Root, pChanges](int Column, bool Visible) mutable {
 		if (Column != 1)
 			return;
 		if (Visible && !pChanges)
-			pChanges = StartFolderWatch(pView, pModel, Root);
+			pChanges = new CFolderChanges(pView, pModel, Root);
 		else if (!Visible) {
 			delete pChanges;
 			pChanges = nullptr;
@@ -1042,7 +1095,10 @@ void CFileView::SetBox(const CSandBoxPtr& pBox)
 		m_RootPath = Root;
 		m_pProxyModel->SetRootPath(Root);
 #ifdef _WIN32
-		WatchFolderSizes(m_pTreeView, m_pProxyModel, QDir::cleanPath(Root));
+		QString Mount = pBox->GetMountRoot();
+		if (!Mount.isEmpty())
+			Mount += "\\" + (pBox->GetBool("UseRamDisk") ? pBox->GetName() : QString("Sandbox"));
+		WatchFolderSizes(m_pTreeView, m_pProxyModel, { QDir::cleanPath(Root), Mount });
 #endif
 		QModelIndex rootIndex = m_pFileModel->setRootPath(Root);
         m_pTreeView->setRootIndex(m_pProxyModel->mapFromSource(rootIndex));

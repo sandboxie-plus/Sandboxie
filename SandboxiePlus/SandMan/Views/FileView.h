@@ -70,8 +70,8 @@ public slots:
 public:
 	QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 #ifdef _WIN32
-	const QHash<QString, qint64>& GetFolderSizes() const { return m_FolderSizes; }
-	void SetFolderSizes(const QHash<QString, qint64>& Sizes) { m_FolderSizes = Sizes; invalidate(); }
+	const QMap<QString, qint64>& GetFolderSizes() const { return m_FolderSizes; }
+	void SetFolderSizes(const QMap<QString, qint64>& Sizes) { m_FolderSizes = Sizes; invalidate(); }
 #else
 	// a prefix's drive letters are links: shown as what they are, "z: -> /", and not gone into
 	bool hasChildren(const QModelIndex& parent = QModelIndex()) const override;
@@ -92,7 +92,7 @@ private:
 	QString m_RootPath;
 
 #ifdef _WIN32
-	QHash<QString, qint64> m_FolderSizes;
+	QMap<QString, qint64> m_FolderSizes;
 #endif
 	QSet<QString> m_PathFilter;
 	bool m_bUpdatePending = false;

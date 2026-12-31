@@ -15,6 +15,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - added the sources of Wineboxie, a manager for Wine prefixes on Linux, to the source tree
   - Note: the Linux products have their own version numbers and changelog, see SandboxieLinux/CHANGELOG.md
 - added an offline documentation browser with search, bookmarks, localized help and contextual F1 and hover previews
+- added the per-box advanced option `PreserveMappedImagePath` to preserve the drive letter used to launch the executable on a network share. Default: off.
 
 ### Changed
 - reworked SandMan into a backend-agnostic architecture so its logic can be reused by a future Linux version: the shared code was moved out of QSbieAPI.dll into a new QBoxAPI.dll, and MiscHelpers.dll was split into CoreHelpers.dll and GuiHelpers.dll

@@ -46,6 +46,9 @@ public:
 	CSettingsWindow(QWidget *parent = Q_NULLPTR);
 	~CSettingsWindow();
 
+	bool HasPendingPriorityChanges() const { return HasPendingSettings() || m_IniHelpPending; }
+	void RefreshPrioritySettings();
+
 	virtual void accept() {}
 	virtual void reject();
 

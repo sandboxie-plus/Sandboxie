@@ -28,6 +28,7 @@ public:
 	QSet<QString>	GetUsedRuleRecursiveValues(const QTreeWidgetItem* pExclude) const;
 
 	static void		TriggerPathReload();
+	static void		ShowForceBreakoutPriority(QWidget* parent);
 
 	enum EntryTypes {
 		eUndefined = 0,

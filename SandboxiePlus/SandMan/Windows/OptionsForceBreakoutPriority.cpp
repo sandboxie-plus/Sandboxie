@@ -1148,6 +1148,24 @@ public:
 		m_pSourceSettings->setToolTip(COptionsWindow::tr("Select one source to view or edit its rule extensions and document-process settings."));
 		connect(m_pSourceSettings, &QPushButton::clicked, this, [this]() { EditSourceSettings(); });
 		pFilterLayout->addWidget(m_pSourceSettings);
+		m_pOpenRules = new QToolButton(this);
+		m_pOpenRules->setText(COptionsWindow::tr("Open Rules"));
+		m_pOpenRules->setToolTip(COptionsWindow::tr("Open the selected sandbox's Force or Breakout rules."));
+		m_pOpenRules->setPopupMode(QToolButton::InstantPopup);
+		QMenu* rulesMenu = new QMenu(m_pOpenRules);
+		for (bool breakout : { false, true }) {
+			rulesMenu->addAction(breakout ? COptionsWindow::tr("Breakout") : COptionsWindow::tr("Force"), this, [this, breakout]() {
+				const QString key = SelectedSourceFilterKey();
+				for (const PriorityManagerSource& source : m_Sources) {
+					if (source.kind == kPriorityManagerBoxSource && source.key == key) {
+						OpenSource(source, breakout);
+						return;
+					}
+				}
+			});
+		}
+		m_pOpenRules->setMenu(rulesMenu);
+		pFilterLayout->addWidget(m_pOpenRules);
 		pFilterLayout->addWidget(new QLabel(COptionsWindow::tr("Setting:"), this));
 		m_pSettingFilter = new QComboBox(this);
 		m_pSettingFilter->addItem(COptionsWindow::tr("All settings"), QStringLiteral("all"));
@@ -1459,6 +1477,14 @@ public:
 	{
 		m_HasPendingChanges = hasPendingChanges;
 		m_RefreshMain = refreshMain;
+	}
+
+	void SelectGlobalSettings()
+	{
+		QSignalBlocker blocker(m_pShowGlobal);
+		m_pShowGlobal->setChecked(true);
+		PopulateSourceFilter(QStringLiteral("global"));
+		ApplyVisibility();
 	}
 
 	void SetOriginContext(const QString& originBoxKey, const QString& originTemplateKey)
@@ -1981,7 +2007,9 @@ public:
 
 	void ApplyVisibility()
 	{
-		m_pSourceSettings->setEnabled(!SelectedSourceFilterKey().isEmpty());
+		const QString selectedKey = SelectedSourceFilterKey();
+		m_pSourceSettings->setEnabled(!selectedKey.isEmpty());
+		m_pOpenRules->setEnabled(selectedKey.startsWith("box:"));
 		if (!m_pTree)
 			return;
 		bool showDisabled = m_pShowDisabled->isChecked();
@@ -2045,7 +2073,7 @@ public:
 	{
 		if (HasPendingMainChanges()) {
 			QMessageBox::information(this, COptionsWindow::tr("Sandboxie-Plus"),
-				COptionsWindow::tr("Apply or discard the pending Force/Breakout changes in an options window before refreshing priorities."));
+				COptionsWindow::tr("Apply or discard pending Global Settings, template or Force/Breakout changes before refreshing priorities."));
 			return;
 		}
 		if ((m_RevertApplied || HasPendingChanges()) && QMessageBox::question(this, COptionsWindow::tr("Sandboxie-Plus"),
@@ -3243,7 +3271,7 @@ public:
 			return true;
 		if (HasPendingMainChanges()) {
 			QMessageBox::information(this, COptionsWindow::tr("Sandboxie-Plus"),
-				COptionsWindow::tr("Apply or discard the pending Force/Breakout changes in an options window before cancelling the priority revert."));
+				COptionsWindow::tr("Apply or discard pending Global Settings, template or Force/Breakout changes before cancelling the priority revert."));
 			return false;
 		}
 
@@ -3287,7 +3315,7 @@ public:
 			return;
 		if (HasPendingMainChanges()) {
 			QMessageBox::information(this, COptionsWindow::tr("Sandboxie-Plus"),
-				COptionsWindow::tr("Apply or discard the pending Force/Breakout changes in an options window before using the priority manager."));
+				COptionsWindow::tr("Apply or discard pending Global Settings, template or Force/Breakout changes before using the priority manager."));
 			return;
 		}
 
@@ -3353,7 +3381,7 @@ public:
 	{
 		if (HasPendingMainChanges()) {
 			QMessageBox::information(this, COptionsWindow::tr("Sandboxie-Plus"),
-				COptionsWindow::tr("Apply or discard the pending Force/Breakout changes in an options window before saving priorities."));
+				COptionsWindow::tr("Apply or discard pending Global Settings, template or Force/Breakout changes before saving priorities."));
 			return false;
 		}
 
@@ -3594,6 +3622,7 @@ public:
 	QPushButton* m_pApply = NULL;
 	QPushButton* m_pRefresh = NULL;
 	QPushButton* m_pSourceSettings = NULL;
+	QToolButton* m_pOpenRules = NULL;
 	QToolButton* m_pOptions = NULL;
 	QVector<PriorityManagerBackupEntry> m_RevertUndoEntries;
 	QVector<PriorityManagerBackupEntry> m_RevertAppliedEntries;
@@ -3615,21 +3644,28 @@ QPointer<CForceBreakoutPriorityDialog> g_pForceBreakoutPriorityDialog;
 
 void COptionsWindow::OnManageForceBreakoutPriority()
 {
-	if (m_pBox.isNull() || !m_pBox->GetAPI())
+	ShowForceBreakoutPriority(this);
+}
+
+void COptionsWindow::ShowForceBreakoutPriority(QWidget* parent)
+{
+	QPointer<COptionsWindow> pOwner = qobject_cast<COptionsWindow*>(parent);
+	CBoxAPI* pAPI = pOwner ? (pOwner->m_pBox ? pOwner->m_pBox->GetAPI() : nullptr) : theAPI;
+	if (!pAPI)
 		return;
 
-	CBoxAPI* pAPI = m_pBox->GetAPI();
 	QString originBoxKey;
 	QString originTemplateKey;
-	QSharedPointer<CSandBoxPlus> pOriginBox = m_pBox.objectCast<CSandBoxPlus>();
-	if (!m_Template && !pOriginBox.isNull())
-		originBoxKey = "box:" + pOriginBox->GetName().trimmed().toLower();
-	else if (m_Template) {
-		QString templateName = m_pBox->GetName().mid(9).trimmed();
-		if (!templateName.isEmpty())
-			originTemplateKey = "template:" + templateName.toLower();
+	if (pOwner) {
+		QSharedPointer<CSandBoxPlus> pOriginBox = pOwner->m_pBox.objectCast<CSandBoxPlus>();
+		if (!pOwner->m_Template && !pOriginBox.isNull())
+			originBoxKey = "box:" + pOriginBox->GetName().trimmed().toLower();
+		else if (pOwner->m_Template) {
+			QString templateName = pOwner->m_pBox->GetName().mid(9).trimmed();
+			if (!templateName.isEmpty())
+				originTemplateKey = "template:" + templateName.toLower();
+		}
 	}
-	QPointer<COptionsWindow> pOwner = this;
 	auto collectOptionsWindows = [pAPI, pOwner]() {
 		QList<COptionsWindow*> options;
 		auto addOptions = [&options](COptionsWindow* pOptions) {
@@ -3654,24 +3690,35 @@ void COptionsWindow::OnManageForceBreakoutPriority()
 		return options;
 	};
 	std::function<bool()> hasPendingChanges = [collectOptionsWindows]() {
+		for (QWidget* widget : QApplication::topLevelWidgets()) {
+			auto settings = qobject_cast<CSettingsWindow*>(widget);
+			if (settings && settings->HasPendingPriorityChanges())
+				return true;
+		}
 		for (COptionsWindow* pOptions : collectOptionsWindows()) {
-			if (pOptions->m_ForcedChanged)
+			if (pOptions->m_ForcedChanged || pOptions->m_TemplatesChanged)
 				return true;
 		}
 		return false;
 	};
 	std::function<void()> refreshMain = [collectOptionsWindows]() {
+		for (QWidget* widget : QApplication::topLevelWidgets()) {
+			if (auto settings = qobject_cast<CSettingsWindow*>(widget))
+				settings->RefreshPrioritySettings();
+		}
 		for (COptionsWindow* pOptions : collectOptionsWindows())
 			pOptions->LoadForced();
 	};
 	if (hasPendingChanges()) {
-		QMessageBox::information(this, tr("Sandboxie-Plus"),
-			tr("Apply or discard the pending Force/Breakout changes in an options window before opening the priority manager."));
+		QMessageBox::information(parent, tr("Sandboxie-Plus"),
+			tr("Apply or discard pending Global Settings, template or Force/Breakout changes before opening the priority manager."));
 		return;
 	}
 	if (g_pForceBreakoutPriorityDialog) {
 		g_pForceBreakoutPriorityDialog->SetCallbacks(hasPendingChanges, refreshMain);
 		g_pForceBreakoutPriorityDialog->SetOriginContext(originBoxKey, originTemplateKey);
+		if (!pOwner)
+			g_pForceBreakoutPriorityDialog->SelectGlobalSettings();
 		g_pForceBreakoutPriorityDialog->show();
 		g_pForceBreakoutPriorityDialog->raise();
 		g_pForceBreakoutPriorityDialog->activateWindow();
@@ -3680,6 +3727,8 @@ void COptionsWindow::OnManageForceBreakoutPriority()
 
 	CForceBreakoutPriorityDialog* pDialog = new CForceBreakoutPriorityDialog(pAPI, NULL,
 		hasPendingChanges, refreshMain, originBoxKey, originTemplateKey);
+	if (!pOwner)
+		pDialog->SelectGlobalSettings();
 	g_pForceBreakoutPriorityDialog = pDialog;
 	pDialog->setAttribute(Qt::WA_DeleteOnClose);
 	if (theGUI)

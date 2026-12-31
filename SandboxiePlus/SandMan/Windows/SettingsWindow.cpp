@@ -814,6 +814,9 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	connect(ui.cmbMoTWSandbox, SIGNAL(currentIndexChanged(int)), this, SLOT(OnMoTWChange()));
 	connect(ui.chkForceBoxDocs, SIGNAL(stateChanged(int)), this, SLOT(OnOptChanged()));
 	connect(ui.chkUseForceBreakoutRuleExtensions, SIGNAL(clicked(bool)), this, SLOT(OnRuleExtensionsGlobalToggled(bool)));
+	connect(ui.btnForceBreakoutPriorities, &QPushButton::clicked, this, [this]() {
+		COptionsWindow::ShowForceBreakoutPriority(this);
+	});
 
 	// USB
 	connect(ui.chkSandboxUsb, SIGNAL(stateChanged(int)), this, SLOT(OnVolumeChanged()));
@@ -1307,6 +1310,8 @@ void CSettingsWindow::BindSettingHelp()
 	help->Bind(ui.chkStartBlockMsg, "AlertStartRunAccessDenied");
 	help->Bind(ui.chkForcedMsg, "NotifyForceProcessEnabled");
 	bindValues(ui.cmbMoTWSandbox, "MarkOfTheWebBox");
+	help->Bind(ui.chkUseForceBreakoutRuleExtensions, "UseForceBreakoutRuleExtensions");
+	help->Bind(ui.btnForceBreakoutPriorities, "UseForceBreakoutRuleExtensions");
 	help->Bind(ui.chkForceBoxDocs, "ForceBoxDocs");
 	help->Bind(ui.chkSandboxMoTW, "ForceMarkOfTheWeb");
 	bindValues(ui.cmbUsbSandbox, "UsbSandbox");
@@ -1988,6 +1993,7 @@ void CSettingsWindow::LoadSettings()
 		ui.chkSandboxMoTW->setEnabled(false);
 		ui.chkForceBoxDocs->setEnabled(false);
 		ui.chkUseForceBreakoutRuleExtensions->setEnabled(false);
+		ui.btnForceBreakoutPriorities->setEnabled(false);
 		ui.cmbMoTWSandbox->setEnabled(false);
 		ui.chkSandboxUsb->setEnabled(false);
 		ui.cmbUsbSandbox->setEnabled(false);
@@ -2104,6 +2110,17 @@ void CSettingsWindow::OnMoTWChange()
 {
 	ui.cmbMoTWSandbox->setEnabled(ui.chkSandboxMoTW->isChecked());
 	OnOptChanged();
+}
+
+void CSettingsWindow::RefreshPrioritySettings()
+{
+	if (HasPendingPriorityChanges() || !theAPI->IsConnected())
+		return;
+
+	ui.chkUseForceBreakoutRuleExtensions->setChecked(theAPI->GetGlobalSettings()->GetBool("UseForceBreakoutRuleExtensions", false));
+	m_PendingChanges.CaptureCheckboxBaselines();
+	if (ui.tabEdit->isVisible() || m_IniEditing)
+		LoadIniSection();
 }
 
 void CSettingsWindow::OnRuleExtensionsGlobalToggled(bool checked)

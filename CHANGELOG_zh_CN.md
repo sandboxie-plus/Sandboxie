@@ -10,12 +10,14 @@
 - 新增兼容性规则，防止 VMware 创建链接克隆时迁移虚拟磁盘文件 [#5803](https://github.com/sandboxie-plus/Sandboxie/issues/5803) [#5804](https://github.com/sandboxie-plus/Sandboxie/pull/5804)（感谢 0x391F）
 - 将 Linux 平台 Wine 前缀管理工具 Wineboxie 的源码纳入代码库
   - 注意：Linux 产品拥有独立的版本号和更新日志，请参阅 `SandboxieLinux/CHANGELOG.md`
+- 新增离线文档浏览器，支持搜索、书签、本地化帮助以及上下文 F1 与悬停预览
 
 ### 变更
 - 将 SandMan 重构为后端无关架构，以便未来 Linux 版本复用逻辑：共享代码从 `QSbieAPI.dll` 移至新的 `QBoxAPI.dll`，并将 `MiscHelpers.dll` 拆分为 `CoreHelpers.dll` 和 `GuiHelpers.dll`
 - Sandboxie-Plus 现已支持使用 CMake 构建
 - 跨边界句柄复制代理（`API_DUPLICATE_OBJECT`）现默认禁用
   - 该机制在常规运行中无已知用途且会放宽沙盒边界；确有需要的沙盒必须显式设置 `AllowCrossBoundaryHandleDuplication=y`，被阻止的尝试会记为 `SBIE2340`（附带程序名），随后可通过 `OpenIpcPath=$:ProcessName.exe` 放行特定对端进程，或对整个沙盒设置 `AllowUnnamedSectionDuplication=y`
+- 改进了 INI 语法高亮，并新增“跟随文档时隐藏 INI 提示”选项
 
 ### 修复
 - 修复了 SandMan 启动期间收到的单实例命令在连接就绪前丢失的问题 [#5808](https://github.com/sandboxie-plus/Sandboxie/pull/5808)
@@ -26,6 +28,9 @@
 - 修复了日志条目跨越驱动消息环形缓冲区末尾时 SBIE 日志消息随机截断的问题（`API_GET_MESSAGE` 先前使用未处理回绕的 `memcpy` 复制数据）
 - 修复了在根目录位于 SMB/网络共享的沙盒中创建文件时可能发生越界写入以及复制出空/乱码短文件名的问题：先前未检查短文件名目录查询是否实际返回了记录（SMB 共享可能返回成功但不带数据）且未限制短文件名长度（感谢 AcidGreg）
 - 修复了文件创建在后处理阶段失败时导致沙盒文件副本持续被锁定的问题（其他进程在持有者退出前会遭遇共享冲突）：现已在所有失败与异常路径上释放副本句柄（感谢 AcidGreg）
+- 修复了保存 INI 时静默丢弃待提交表单编辑以及沙盒选项接受失败 INI 写入的问题
+- 修复了隐私模式或只写访问规则下独立用户文件夹在目录列表中缺失的问题
+- 修复了全局设置窗口打开时在证书提醒中选择退出导致 SandMan 崩溃的问题
 
 ### 移除
 - 移除对使用 Qt 5 构建 Sandboxie-Plus 的支持

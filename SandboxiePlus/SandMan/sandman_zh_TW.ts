@@ -1503,78 +1503,78 @@ You can click Finish to close this wizard.</source>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="319"/>
         <source>Search language: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋語言：%1</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="321"/>
         <source>Disk cache disabled. Indexing in memory only.</source>
-        <translation type="unfinished"></translation>
+        <translation>已停用磁碟快取，僅在記憶體中建立索引。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="325"/>
         <source>Documentation packages changed during indexing.</source>
-        <translation type="unfinished"></translation>
+        <translation>建立索引期間文件套件已變更。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="353"/>
         <source>Loaded from disk.</source>
-        <translation type="unfinished"></translation>
+        <translation>已從磁碟載入。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="360"/>
         <location filename="Helpers/DocumentationSearch.cpp" line="368"/>
         <source>Cannot open package: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法開啟套件：%1</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="412"/>
         <source>Cannot read page: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取頁面：%1</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="429"/>
         <source>Index size limit reached at: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>處理頁面 %1 時達到索引大小上限。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="455"/>
         <source>Not saved. First extraction failure: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>未儲存。首個擷取失敗項目：%1</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="463"/>
         <source>Cannot serialize the search index.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法序列化搜尋索引。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="465"/>
         <source>Cache size limit exceeded.</source>
-        <translation type="unfinished"></translation>
+        <translation>已超過快取大小上限。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="467"/>
         <source>Cannot create the cache directory.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法建立快取目錄。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="469"/>
         <source>Cannot write cache: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法寫入快取：%1</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="471"/>
         <source>Cache write interrupted.</source>
-        <translation type="unfinished"></translation>
+        <translation>快取寫入已中斷。</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="473"/>
         <source>Cannot commit cache: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法提交快取：%1</translation>
     </message>
     <message>
         <location filename="Helpers/DocumentationSearch.cpp" line="475"/>
         <source>Saved to disk.</source>
-        <translation type="unfinished"></translation>
+        <translation>已儲存至磁碟。</translation>
     </message>
 </context>
 <context>
@@ -1582,127 +1582,127 @@ You can click Finish to close this wizard.</source>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="132"/>
         <source>Footnotes</source>
-        <translation type="unfinished"></translation>
+        <translation>註腳</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="211"/>
         <source>Open Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟文件</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="278"/>
         <source>Box Preset Comparison</source>
-        <translation type="unfinished"></translation>
+        <translation>沙箱預設集比較</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="285"/>
         <source>Virtualization Scheme V1 and V2</source>
-        <translation type="unfinished"></translation>
+        <translation>虛擬化方案 V1 與 V2</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="955"/>
         <source>Image Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>圖片預覽</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="961"/>
         <source>Zoom Out</source>
-        <translation type="unfinished"></translation>
+        <translation>縮小</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="962"/>
         <source>Zoom In</source>
-        <translation type="unfinished"></translation>
+        <translation>放大</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="963"/>
         <source>Actual Size</source>
-        <translation type="unfinished"></translation>
+        <translation>實際大小</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="964"/>
         <source>Fit to Window</source>
-        <translation type="unfinished"></translation>
+        <translation>符合視窗大小</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="965"/>
         <source>Resize Window to Image</source>
-        <translation type="unfinished"></translation>
+        <translation>依圖片調整視窗大小</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1115"/>
         <location filename="Windows/DocumentationWindow.cpp" line="1139"/>
         <source>Copy code</source>
-        <translation type="unfinished"></translation>
+        <translation>複製程式碼</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1118"/>
         <source>Copy this code block to the clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>將此程式碼區塊複製到剪貼簿</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1364"/>
         <source>[Image unavailable offline]</source>
-        <translation type="unfinished"></translation>
+        <translation>[離線無法使用圖片]</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1365"/>
         <source>[%1: Image unavailable offline]</source>
-        <translation type="unfinished"></translation>
+        <translation>[%1：離線無法使用圖片]</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1409"/>
         <source>1 missing image</source>
-        <translation type="unfinished"></translation>
+        <translation>1 張圖片遺失</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1410"/>
         <source>%1 missing images</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 張圖片遺失</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1541"/>
         <source>Image</source>
-        <translation type="unfinished"></translation>
+        <translation>圖片</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1681"/>
         <source>Automatic (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>自動 (%1)</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1682"/>
         <source>English</source>
-        <translation type="unfinished"></translation>
+        <translation>英文</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1688"/>
         <location filename="Windows/SettingsWindow.cpp" line="1328"/>
         <source>%1 (unavailable)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1（無法使用）</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1714"/>
         <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
         <source>Sandboxie-Plus Offline Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>Sandboxie-Plus 離線文件</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1717"/>
         <source>Navigation</source>
-        <translation type="unfinished"></translation>
+        <translation>導覽</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1732"/>
         <location filename="Windows/DocumentationWindow.cpp" line="2338"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>上一頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1735"/>
         <location filename="Windows/DocumentationWindow.cpp" line="2339"/>
         <source>Forward</source>
-        <translation type="unfinished"></translation>
+        <translation>下一頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1752"/>
@@ -1710,32 +1710,32 @@ You can click Finish to close this wizard.</source>
         <location filename="Windows/DocumentationWindow.cpp" line="2494"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3721"/>
         <source>Home</source>
-        <translation type="unfinished">家用</translation>
+        <translation>首頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1754"/>
         <source>SBIE Messages</source>
-        <translation type="unfinished">SBIE 訊息</translation>
+        <translation>SBIE 訊息</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1756"/>
         <source>The SBIE message index is not available offline.</source>
-        <translation type="unfinished"></translation>
+        <translation>SBIE 訊息索引在離線狀態下無法使用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1760"/>
         <source>Search documentation (Ctrl+K)</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋文件 (Ctrl+K)</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1763"/>
         <source>Recent searches</source>
-        <translation type="unfinished"></translation>
+        <translation>最近搜尋</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1764"/>
         <source>Recent searches (Down Arrow)</source>
-        <translation type="unfinished"></translation>
+        <translation>最近搜尋（向下鍵）</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1766"/>
@@ -1747,138 +1747,145 @@ Exclude a word or phrase: Internet -Firewall or Internet -&quot;Block Port&quot;
 Literal command-line switch: &quot;-autorun&quot;
 
 Enter a message code such as SBIE1321 to open its offline page.</source>
-        <translation type="unfinished"></translation>
+        <translation>可依頁面標題、路徑、章節標題、設定、說明或語法搜尋。建立索引後也會搜尋頁面正文，且所有關鍵字皆須符合。
+
+完整字詞或片語：&quot;Port&quot; 或 &quot;Block Port&quot;
+包含引號本身：&quot;&quot;Program Files&quot;&quot;
+排除字詞或片語：Internet -Firewall 或 Internet -&quot;Block Port&quot;
+字面命令列開關：&quot;-autorun&quot;
+
+輸入如 SBIE1321 等訊息代碼即可開啟其離線頁面。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1774"/>
         <location filename="Windows/DocumentationWindow.cpp" line="1800"/>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>全部</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1775"/>
         <source>Search scope and index management</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋範圍與索引管理</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1801"/>
         <source>Titles</source>
-        <translation type="unfinished"></translation>
+        <translation>標題</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1802"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>設定</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1803"/>
         <source>Content</source>
-        <translation type="unfinished"></translation>
+        <translation>內容</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1809"/>
         <source>Rebuild search index</source>
-        <translation type="unfinished"></translation>
+        <translation>重建搜尋索引</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1810"/>
         <source>Clear disk cache...</source>
-        <translation type="unfinished"></translation>
+        <translation>清除磁碟快取...</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
         <source>Index disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>索引已停用</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1814"/>
         <source>Indexing...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在建立索引...</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
         <source>Index unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>索引無法使用</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1815"/>
         <source>Indexed pages: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>已索引頁面：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
         <source>Disk cache: %1 files, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>磁碟快取：%1 個檔案，%2</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1822"/>
         <source>Disk cache off: %1 files, %2</source>
-        <translation type="unfinished"></translation>
+        <translation>磁碟快取已關閉：%1 個檔案，%2</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1835"/>
         <source>Clear search cache</source>
-        <translation type="unfinished"></translation>
+        <translation>清除搜尋快取</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1836"/>
         <source>Remove cached documentation indexes for all languages? The current in-memory index will remain available.</source>
-        <translation type="unfinished"></translation>
+        <translation>要移除所有語言的快取文件索引嗎？目前的記憶體內索引仍將維持可用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1847"/>
         <source>Could not remove %1 cache files.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法移除 %1 個快取檔案。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1848"/>
         <source>Documentation disk cache cleared.</source>
-        <translation type="unfinished"></translation>
+        <translation>已清除文件磁碟快取。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1868"/>
         <source>%1 and the SBIE message index are not available offline.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 與 SBIE 訊息索引在離線狀態下無法使用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1885"/>
         <source>Clear recent searches</source>
-        <translation type="unfinished"></translation>
+        <translation>清除最近搜尋</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
         <source>Search documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋文件</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1899"/>
         <source>Search:</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋：</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1905"/>
         <source>Documentation source</source>
-        <translation type="unfinished"></translation>
+        <translation>文件來源</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
         <source>Combined</source>
-        <translation type="unfinished"></translation>
+        <translation>合併</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
         <source>Documentation only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅文件</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1906"/>
         <source>Metadata only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅中繼資料</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1939"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>檢視</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1943"/>
@@ -1886,612 +1893,612 @@ Enter a message code such as SBIE1321 to open its offline page.</source>
         <location filename="Windows/DocumentationWindow.cpp" line="4515"/>
         <location filename="Windows/DocumentationWindow.cpp" line="4557"/>
         <source>Documentation language. Automatic follows the SandMan interface language.</source>
-        <translation type="unfinished"></translation>
+        <translation>文件語言。選取「自動」將跟隨 SandMan 介面語言。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1948"/>
         <source>English fallback</source>
-        <translation type="unfinished"></translation>
+        <translation>英文回退</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1949"/>
         <source>This page has no usable translation in the requested language.</source>
-        <translation type="unfinished"></translation>
+        <translation>此頁面在所選語言中沒有可用的翻譯。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1967"/>
         <source>Contents</source>
-        <translation type="unfinished"></translation>
+        <translation>目錄</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1968"/>
         <source>Jump to a heading on the current page</source>
-        <translation type="unfinished"></translation>
+        <translation>跳至目前頁面的某個章節標題</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1973"/>
         <source>Show Document Outline</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示文件大綱</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1978"/>
         <source>Show Breadcrumbs</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示階層導覽列</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1987"/>
         <source>Collapse All Sections</source>
-        <translation type="unfinished"></translation>
+        <translation>摺疊所有區段</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1988"/>
         <source>Expand All Sections</source>
-        <translation type="unfinished"></translation>
+        <translation>展開所有區段</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1995"/>
         <source>Top of Page</source>
-        <translation type="unfinished"></translation>
+        <translation>回到頁首</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2014"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3694"/>
         <source>No headings on this page</source>
-        <translation type="unfinished"></translation>
+        <translation>此頁面沒有章節標題</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2017"/>
         <source>Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>書籤</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2022"/>
         <source>Bookmarks and recently visited pages. Ctrl+D toggles the current bookmark.</source>
-        <translation type="unfinished"></translation>
+        <translation>書籤與最近造訪的頁面。按 Ctrl+D 可切換目前頁面的書籤狀態。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2027"/>
         <source>Recently Visited</source>
-        <translation type="unfinished"></translation>
+        <translation>最近造訪</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2028"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
         <source>Remove Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>移除書籤</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2033"/>
         <source>Follow Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>跟隨文件</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2035"/>
         <source>Preview settings, wizard guides and documentation links offline after a short pause. Press F1 for help.</source>
-        <translation type="unfinished"></translation>
+        <translation>短暫停留後離線預覽設定、精靈指南與文件連結。按 F1 開啟說明。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2043"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3427"/>
         <source>Open Online</source>
-        <translation type="unfinished"></translation>
+        <translation>在線上開啟</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2044"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3435"/>
         <source>Copy Online Markdown Link</source>
-        <translation type="unfinished"></translation>
+        <translation>複製線上 Markdown 連結</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2060"/>
         <source>Missing images</source>
-        <translation type="unfinished"></translation>
+        <translation>圖片遺失</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2061"/>
         <source>Some images are unavailable offline. Click to open this article online.</source>
-        <translation type="unfinished"></translation>
+        <translation>部分圖片在離線狀態下無法使用。按一下即可在線上開啟此文章。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2079"/>
         <source>Document Outline</source>
-        <translation type="unfinished"></translation>
+        <translation>文件大綱</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2091"/>
         <source>Breadcrumbs</source>
-        <translation type="unfinished"></translation>
+        <translation>階層導覽列</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2138"/>
         <source>New tab (Ctrl+T). You can also double-click empty space on the tab bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>新增分頁 (Ctrl+T)。也可以在分頁列空白處按兩下。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2139"/>
         <source>New tab</source>
-        <translation type="unfinished"></translation>
+        <translation>新增分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2159"/>
         <source>Ctrl+1 to Ctrl+8: select tab. Ctrl+9: last tab. Ctrl+W: close tab or return to Home on the last tab. Ctrl+Shift+T: reopen closed tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+1 至 Ctrl+8：選取分頁。Ctrl+9：最後一個分頁。Ctrl+W：關閉目前分頁，若只剩一個分頁則返回首頁。Ctrl+Shift+T：重新開啟已關閉的分頁。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2243"/>
         <source>Zoom (%1%):</source>
-        <translation type="unfinished"></translation>
+        <translation>縮放 (%1%)：</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2248"/>
         <source>Out</source>
-        <translation type="unfinished"></translation>
+        <translation>縮小</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2254"/>
         <source>In</source>
-        <translation type="unfinished"></translation>
+        <translation>放大</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2260"/>
         <source>Reset</source>
-        <translation type="unfinished">重設</translation>
+        <translation>重設</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2277"/>
         <source>Find in page</source>
-        <translation type="unfinished"></translation>
+        <translation>在頁面中尋找</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2281"/>
         <source>Find in current page</source>
-        <translation type="unfinished"></translation>
+        <translation>在目前頁面中尋找</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2282"/>
         <source>Enter or F3: next match. Shift+Enter or Shift+F3: previous match. Esc: close.</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter 或 F3：下一個符合項目。Shift+Enter 或 Shift+F3：上一個符合項目。Esc：關閉。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2295"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>上一個</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2296"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>下一個</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2297"/>
         <source>Close</source>
-        <translation type="unfinished">關閉</translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2312"/>
         <location filename="Windows/DocumentationWindow.cpp" line="2345"/>
         <source>Find in Page</source>
-        <translation type="unfinished"></translation>
+        <translation>在頁面中尋找</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2318"/>
         <source>Customize Navigation Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>自訂導覽工具列</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2319"/>
         <source>Customize View Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>自訂檢視工具列</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2342"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2343"/>
         <source>Documentation Source</source>
-        <translation type="unfinished"></translation>
+        <translation>文件來源</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2347"/>
         <source>Documentation Language</source>
-        <translation type="unfinished"></translation>
+        <translation>文件語言</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2350"/>
         <source>Zoom Controls</source>
-        <translation type="unfinished"></translation>
+        <translation>縮放控制項</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2356"/>
         <source>Comfortable Reading Width</source>
-        <translation type="unfinished"></translation>
+        <translation>舒適閱讀寬度</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2358"/>
         <source>Center the article and limit its width on wide windows.</source>
-        <translation type="unfinished"></translation>
+        <translation>在寬視窗中將文章置中並限制其寬度。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2365"/>
         <source>Remember Reading Positions</source>
-        <translation type="unfinished"></translation>
+        <translation>記住閱讀位置</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2367"/>
         <source>Resume up to 50 recent pages. Turning this off clears saved page positions.</source>
-        <translation type="unfinished"></translation>
+        <translation>最多可恢復最近 50 個頁面的閱讀位置。關閉此選項將清除已儲存的頁面位置。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2378"/>
         <source>Restore Tabs on Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>啟動時還原分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2381"/>
         <source>Remember open documentation pages, searches and reading positions between sessions.</source>
-        <translation type="unfinished"></translation>
+        <translation>跨工作階段記住已開啟的文件頁面、搜尋與閱讀位置。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2387"/>
         <source>Load Offline Images</source>
-        <translation type="unfinished"></translation>
+        <translation>載入離線圖片</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2390"/>
         <source>Display images included in the offline documentation pack.</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示離線文件套件中包含的圖片。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2399"/>
         <source>Show Missing Image Placeholders</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示遺失圖片預留位置</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2407"/>
         <source>Restore Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>還原預設值</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2492"/>
         <source>Search: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
         <source>Bookmark removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>已移除書籤。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2533"/>
         <source>Bookmark added.</source>
-        <translation type="unfinished"></translation>
+        <translation>已新增書籤。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
         <source>Remove Current Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>移除目前書籤</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2546"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
         <source>Bookmark This Page</source>
-        <translation type="unfinished"></translation>
+        <translation>將此頁面加入書籤</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
         <source>Move Bookmark to Folder...</source>
-        <translation type="unfinished"></translation>
+        <translation>將書籤移至資料夾...</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2557"/>
         <source>Bookmark in Folder...</source>
-        <translation type="unfinished"></translation>
+        <translation>在資料夾中新增書籤...</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2564"/>
         <source>Bookmark Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>書籤資料夾</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2565"/>
         <source>Select or type a folder name. Leave blank for the top level:</source>
-        <translation type="unfinished"></translation>
+        <translation>選取或輸入資料夾名稱。留空代表置於最上層：</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2593"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3460"/>
         <source>This page is not available offline.</source>
-        <translation type="unfinished"></translation>
+        <translation>此頁面在離線狀態下無法使用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2607"/>
         <source>Clear Recent Pages</source>
-        <translation type="unfinished"></translation>
+        <translation>清除最近頁面</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="2752"/>
         <source>No matches on this page.</source>
-        <translation type="unfinished"></translation>
+        <translation>此頁面上沒有符合的項目。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3148"/>
         <source>New Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>新增分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3156"/>
         <source>Duplicate Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>複製分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3170"/>
         <source>Close Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3171"/>
         <source>Close Other Tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉其他分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3178"/>
         <source>Close Tabs to the Right</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉右側分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3185"/>
         <source>Reopen Closed Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>重新開啟已關閉的分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3189"/>
         <source>Recently Closed Tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>最近關閉的分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3203"/>
         <source>Clear Closed Tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>清除已關閉的分頁</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3337"/>
         <source>Open Current Page Online</source>
-        <translation type="unfinished"></translation>
+        <translation>在線上開啟目前頁面</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3340"/>
         <location filename="Windows/DocumentationWindow.cpp" line="3432"/>
         <source>Copy Online URL</source>
-        <translation type="unfinished"></translation>
+        <translation>複製線上 URL</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3343"/>
         <source>Copy Markdown Link</source>
-        <translation type="unfinished"></translation>
+        <translation>複製 Markdown 連結</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3346"/>
         <source>Copy Link to Current Section</source>
-        <translation type="unfinished"></translation>
+        <translation>複製目前區段連結</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3352"/>
         <source>Bookmark Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>將分頁加入書籤</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3361"/>
         <source>Markdown link copied.</source>
-        <translation type="unfinished"></translation>
+        <translation>已複製 Markdown 連結。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3426"/>
         <source>Open in New Tab</source>
-        <translation type="unfinished"></translation>
+        <translation>在新分頁中開啟</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3431"/>
         <source>Open in Browser</source>
-        <translation type="unfinished"></translation>
+        <translation>在瀏覽器中開啟</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
         <source>Expand section</source>
-        <translation type="unfinished"></translation>
+        <translation>展開區段</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3609"/>
         <source>Collapse section</source>
-        <translation type="unfinished"></translation>
+        <translation>摺疊區段</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3678"/>
         <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
         <source>Setting metadata</source>
-        <translation type="unfinished"></translation>
+        <translation>設定中繼資料</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3907"/>
         <source>Section: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>區段：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="3914"/>
         <source>Setting: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>設定：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4034"/>
         <source>Offline documentation is unavailable. Place a valid docs.7z next to SandMan.exe or in the configuration directory, then reopen Offline Documentation.</source>
-        <translation type="unfinished"></translation>
+        <translation>離線文件無法使用。請將有效的 docs.7z 置於 SandMan.exe 同目錄或組態目錄中，然後重新開啟離線文件。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4087"/>
         <source>Search results for “%1”</source>
-        <translation type="unfinished"></translation>
+        <translation>「%1」的搜尋結果</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4090"/>
         <source>Browse the index or press Ctrl+K to search.</source>
-        <translation type="unfinished"></translation>
+        <translation>瀏覽索引，或按 Ctrl+K 進行搜尋。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4092"/>
         <source>The documentation package is unavailable. Showing setting metadata.</source>
-        <translation type="unfinished"></translation>
+        <translation>文件套件無法使用，目前顯示設定中繼資料。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4094"/>
         <source>Select Combined or Documentation only to search pages.</source>
-        <translation type="unfinished"></translation>
+        <translation>請選取「合併」或「僅文件」以搜尋頁面。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4097"/>
         <source>Enable background indexing in Documentation settings to search page content.</source>
-        <translation type="unfinished"></translation>
+        <translation>請在文件設定中啟用背景索引，以搜尋頁面內容。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4098"/>
         <source>Content results will appear when indexing finishes.</source>
-        <translation type="unfinished"></translation>
+        <translation>索引完成後將顯示內容搜尋結果。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4099"/>
         <source>The content index is unavailable. Check the documentation packages or rebuild the search index.</source>
-        <translation type="unfinished"></translation>
+        <translation>內容索引無法使用。請檢查文件套件或重建搜尋索引。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4105"/>
         <source>Matching pages: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>符合的頁面：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
         <source>Sandboxie Plus</source>
-        <translation type="unfinished"></translation>
+        <translation>Sandboxie Plus</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4117"/>
         <source>Sandboxie</source>
-        <translation type="unfinished"></translation>
+        <translation>Sandboxie</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4155"/>
         <source>%1 is not available offline. Showing the SBIE message index.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 在離線狀態下無法使用，目前顯示 SBIE 訊息索引。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4272"/>
         <source>Setting metadata is unavailable.</source>
-        <translation type="unfinished"></translation>
+        <translation>設定中繼資料無法使用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4352"/>
         <source>Matching settings: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>符合的設定：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4388"/>
         <source>No metadata is available for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有 %1 的可用中繼資料。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4425"/>
         <source>Related documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>相關文件</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4427"/>
         <source>No documentation is available for %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有 %1 的可用文件。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4516"/>
         <source>Search index ready in memory. Disk cache disabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>記憶體內搜尋索引已就緒，磁碟快取已停用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4536"/>
         <source>Indexing documentation...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在建立文件索引...</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4540"/>
         <source>Indexing documentation: %1 / %2</source>
-        <translation type="unfinished"></translation>
+        <translation>正在建立文件索引：%1 / %2</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4556"/>
         <source>The search index is out of date.</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋索引已過期。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4562"/>
         <source>Documentation indexing stopped. Existing search remains available.</source>
-        <translation type="unfinished"></translation>
+        <translation>文件索引建立已停止，現有搜尋仍維持可用。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4570"/>
         <source>Search index ready in memory. Cache not saved. Hover over the language selector for details.</source>
-        <translation type="unfinished"></translation>
+        <translation>記憶體內搜尋索引已就緒，快取未儲存。將游標停留在語言選擇器上可查看詳細資訊。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4571"/>
         <source>Search index ready: %1 pages</source>
-        <translation type="unfinished"></translation>
+        <translation>搜尋索引已就緒：%1 個頁面</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4716"/>
         <source>Press F1 on the control for all related topics.</source>
-        <translation type="unfinished"></translation>
+        <translation>在該控制項上按 F1 可檢視所有相關主題。</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4763"/>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>備註</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4764"/>
         <source>Tip</source>
-        <translation type="unfinished"></translation>
+        <translation>提示</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4765"/>
         <source>Important</source>
-        <translation type="unfinished"></translation>
+        <translation>重要</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4766"/>
         <source>Warning</source>
-        <translation type="unfinished">警告</translation>
+        <translation>警告</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4767"/>
         <source>Caution</source>
-        <translation type="unfinished"></translation>
+        <translation>注意</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4768"/>
         <source>Danger</source>
-        <translation type="unfinished"></translation>
+        <translation>危險</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4959"/>
         <source>Open in web browser: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>在網頁瀏覽器中開啟：%1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4969"/>
         <source>Go to footnote %1</source>
-        <translation type="unfinished"></translation>
+        <translation>跳至註腳 %1</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="4971"/>
         <source>Return to reference %1</source>
-        <translation type="unfinished"></translation>
+        <translation>返回參照 %1</translation>
     </message>
 </context>
 <context>
@@ -2610,17 +2617,17 @@ Enter a message code such as SBIE1321 to open its offline page.</source>
     <message>
         <location filename="Windows/EditorSettingsWindow.cpp" line="52"/>
         <source>Hide INI Tooltips While Following Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>跟隨文件時隱藏 INI 工具提示</translation>
     </message>
     <message>
         <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>關閉</translation>
     </message>
     <message>
         <location filename="Windows/EditorSettingsWindow.cpp" line="53"/>
         <source>On (default)</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟（預設）</translation>
     </message>
     <message>
         <location filename="Windows/EditorSettingsWindow.cpp" line="64"/>
@@ -2671,7 +2678,7 @@ Enter a message code such as SBIE1321 to open its offline page.</source>
     <message>
         <location filename="Windows/EditorSettingsWindow.cpp" line="200"/>
         <source>Hide INI hover tooltips when Follow Documentation is enabled and the documentation window is visible.</source>
-        <translation type="unfinished"></translation>
+        <translation>當啟用「跟隨文件」且文件視窗可見時，隱藏 INI 懸停工具提示。</translation>
     </message>
     <message>
         <location filename="Windows/EditorSettingsWindow.cpp" line="223"/>
@@ -4769,7 +4776,7 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="30"/>
         <source>Shared Templates</source>
-        <translation type="unfinished"></translation>
+        <translation>共用範本</translation>
     </message>
     <message>
         <location filename="Wizards/NewBoxWizard.cpp" line="56"/>
@@ -4976,52 +4983,58 @@ The new installer is here:
 
 Run it as root, for example:
 sudo sh &quot;%2&quot; -- --silent</source>
-        <translation type="unfinished"></translation>
+        <translation>此份 %1 並非透過其安裝程式安裝，因此無法自行安裝更新。
+
+新的安裝程式位於：
+%2
+
+請以 root 權限執行，例如：
+sudo sh &quot;%2&quot; -- --silent</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
         <source>Failed to start the installer: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>無法啟動安裝程式：%1</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
         <source>the setup ended unexpectedly</source>
-        <translation type="unfinished"></translation>
+        <translation>安裝程式意外終止</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
         <source>administrator rights were not granted</source>
-        <translation type="unfinished"></translation>
+        <translation>未授予系統管理員權限</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
         <source>the installer&apos;s signature is not valid</source>
-        <translation type="unfinished"></translation>
+        <translation>安裝程式的數位簽章無效</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
         <source>the installer file could not be read</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取安裝程式檔案</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
         <source>the installer failed</source>
-        <translation type="unfinished"></translation>
+        <translation>安裝程式執行失敗</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
         <source>error %1</source>
-        <translation type="unfinished"></translation>
+        <translation>錯誤 %1</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
         <source>The update was not installed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>更新安裝失敗：%1</translation>
     </message>
     <message>
         <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
         <source>Installing the update...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在安裝更新...</translation>
     </message>
     <message>
         <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
@@ -6602,7 +6615,7 @@ Please select a folder which contains this file.</source>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="896"/>
         <source>Open Documentation: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟文件：%1</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="1448"/>
@@ -6661,7 +6674,7 @@ End the programs of the box now?</source>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="2257"/>
         <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
-        <translation type="unfinished"></translation>
+        <translation>儲存 INI 區段將會捨棄其他設定頁面中尚未儲存的變更。確定要儲存 INI 區段並捨棄這些變更嗎？</translation>
     </message>
     <message>
         <location filename="Windows/OptionsWindow.cpp" line="2358"/>
@@ -7378,7 +7391,7 @@ Neither role overrides the other. Lingering cleanup may terminate a running lead
     <message>
         <location filename="Windows/PopUpWindow.h" line="50"/>
         <source>Open Documentation (F1)</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟文件 (F1)</translation>
     </message>
     <message>
         <location filename="Windows/PopUpWindow.h" line="60"/>
@@ -7646,17 +7659,17 @@ This data can help improving sandboxie and aid in its developement.</source>
     <message>
         <location filename="Windows/RecoveryWindow.cpp" line="499"/>
         <source>File Recovery</source>
-        <translation type="unfinished">檔案復原</translation>
+        <translation>檔案復原</translation>
     </message>
     <message>
         <location filename="Windows/RecoveryWindow.cpp" line="501"/>
         <source>Immediate Recovery</source>
-        <translation type="unfinished">即時復原</translation>
+        <translation>即時復原</translation>
     </message>
     <message>
         <location filename="Windows/RecoveryWindow.cpp" line="502"/>
         <source>Quick Recovery</source>
-        <translation type="unfinished">快速復原</translation>
+        <translation>快速復原</translation>
     </message>
     <message>
         <location filename="Windows/RecoveryWindow.cpp" line="508"/>
@@ -7831,7 +7844,7 @@ Changes already saved with OK will be kept.</source>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="668"/>
         <source>SBIE%1 Documentation (F1)</source>
-        <translation type="unfinished"></translation>
+        <translation>SBIE%1 文件 (F1)</translation>
     </message>
     <message>
         <location filename="Wizards/BoxAssistant.cpp" line="687"/>
@@ -8346,7 +8359,7 @@ Yes turns this on for all boxes; it can be turned off again in the global settin
     <message>
         <location filename="SandMan.cpp" line="1102"/>
         <source>Offline Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>離線文件</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="1126"/>
@@ -9735,73 +9748,73 @@ If you did not just ask an AI assistant to look at Sandboxie, refuse this.</sour
         <location filename="SandMan.cpp" line="4831"/>
         <location filename="SandMan.cpp" line="6704"/>
         <source>Troubleshoot...</source>
-        <translation type="unfinished"></translation>
+        <translation>疑難排解...</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4751"/>
         <source>Open Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟文件</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4756"/>
         <source>Message Details...</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息詳細資料...</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4757"/>
         <source>Copy Full Message</source>
-        <translation type="unfinished"></translation>
+        <translation>複製完整訊息</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4773"/>
         <source>Select a message to troubleshoot.</source>
-        <translation type="unfinished"></translation>
+        <translation>請選取一則訊息以進行疑難排解。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4774"/>
         <source>Select a single message to troubleshoot.</source>
-        <translation type="unfinished"></translation>
+        <translation>請僅選取單一訊息以進行疑難排解。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4775"/>
         <location filename="SandMan.cpp" line="4835"/>
         <source>No troubleshooting procedure is available for this message.</source>
-        <translation type="unfinished"></translation>
+        <translation>此訊息沒有可用的疑難排解程序。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4776"/>
         <source>Troubleshoot the selected message.</source>
-        <translation type="unfinished"></translation>
+        <translation>對所選訊息進行疑難排解。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4807"/>
         <source>Message Details</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息詳細資料</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4810"/>
         <source>Time: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>時間：%1</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4812"/>
         <source>Message: SBIE%1</source>
-        <translation type="unfinished"></translation>
+        <translation>訊息：SBIE%1</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4814"/>
         <source>Sandbox: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>沙箱：%1</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4816"/>
         <source>Process: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>處理程序：%1</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4827"/>
         <source>Copy</source>
-        <translation type="unfinished">複製</translation>
+        <translation>複製</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="4829"/>
@@ -9809,7 +9822,7 @@ If you did not just ask an AI assistant to look at Sandboxie, refuse this.</sour
         <location filename="SandMan.cpp" line="6525"/>
         <location filename="SandMan.cpp" line="6648"/>
         <source>Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>文件</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="5033"/>
@@ -10135,42 +10148,42 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="SandMan.cpp" line="6415"/>
         <source>The built-in documentation viewer and the GitHub documentation are available to &lt;u&gt;project supporters&lt;/u&gt;. Without an active supporter certificate the documentation is shown on the &lt;a href=&quot;https://sandboxie-plus.com/sandboxie/&quot;&gt;sandboxie-plus.com&lt;/a&gt; website.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt; to receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>內建文件檢視器與 GitHub 文件僅供&lt;u&gt;專案贊助者&lt;/u&gt;使用。若沒有有效的贊助者憑證，文件將顯示於 &lt;a href=&quot;https://sandboxie-plus.com/sandboxie/&quot;&gt;sandboxie-plus.com&lt;/a&gt; 網站。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;即可取得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6419"/>
         <source>Do you want to open the online documentation now?</source>
-        <translation type="unfinished"></translation>
+        <translation>現在要開啟線上文件嗎？</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6513"/>
         <source>This documentation is not available offline.</source>
-        <translation type="unfinished"></translation>
+        <translation>此文件在離線狀態下無法使用。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6525"/>
         <source>Where do you want to open this documentation?</source>
-        <translation type="unfinished"></translation>
+        <translation>您要在哪裡開啟此文件？</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6527"/>
         <source>Built-in Browser</source>
-        <translation type="unfinished"></translation>
+        <translation>內建瀏覽器</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6528"/>
         <source>Online</source>
-        <translation type="unfinished"></translation>
+        <translation>線上</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6649"/>
         <source>%1 and the SBIE message index are not available offline.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 與 SBIE 訊息索引在離線狀態下無法使用。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6650"/>
         <source>The offline documentation package is unavailable. Cannot open %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>離線文件套件無法使用，無法開啟 %1。</translation>
     </message>
     <message>
         <location filename="SandMan.cpp" line="6976"/>
@@ -10254,201 +10267,201 @@ This file is part of Sandboxie and all changed done to it will be reverted next 
     <message>
         <location filename="SbieSupport.cpp" line="315"/>
         <source>This does not look like a certificate. Please enter the entire certificate, not just a portion of it.</source>
-        <translation type="unfinished">這看起來不像是一份憑證。請輸入完整的憑證，而不僅僅是其中的一部分。</translation>
+        <translation>這看起來不像是一份憑證。請輸入完整的憑證，而不只是其中的一部分。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="316"/>
         <source>This certificate is unfortunately not valid for the current build, you need to get a new certificate or downgrade to an earlier build.</source>
-        <translation type="unfinished">不幸的是，此憑證對於目前版本無效，您需要取得新憑證或降級至早期版本。</translation>
+        <translation>很抱歉，此憑證不適用於目前組建，您需要取得新憑證或降級至早期版本。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="317"/>
         <source>Although this certificate has expired, for the currently installed version plus features remain enabled. However, you will no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation type="unfinished">儘管此憑證已逾期，但對於目前安裝的版本 Plus 功能仍保持啟用狀態。但是，您將無法再存取 Sandboxie-Live 服務，包括相容性更新和線上疑難排解資料庫。</translation>
+        <translation>儘管此憑證已逾期，但對於目前安裝的版本 Plus 功能仍保持啟用狀態。然而，您將無法再存取 Sandboxie-Live 服務，包括相容性更新與線上疑難排解資料庫。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="318"/>
         <source>This certificate has unfortunately expired, you need to get a new certificate.</source>
-        <translation type="unfinished">不幸的是，此憑證已逾期，您需要取得新憑證。</translation>
+        <translation>很抱歉，此憑證已逾期，您需要取得新憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="319"/>
         <source>The evaluation certificate has been successfully applied. Enjoy your free trial!</source>
-        <translation type="unfinished">評估憑證套用成功。 請享受你的免費試用！</translation>
+        <translation>評估憑證已成功套用。祝您免費試用愉快！</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="320"/>
         <source>Thank you for supporting the development of Sandboxie-Plus.</source>
-        <translation type="unfinished">感謝您對 Sandboxie-Plus 開發工作的支持。</translation>
+        <translation>感謝您支持 Sandboxie-Plus 的開發。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="321"/>
         <source>A mandatory security update for your Sandboxie-Plus Supporter Certificate is required. Would you like to download the updated certificate now?</source>
-        <translation type="unfinished">您的 Sandboxie-Plus 贊助者憑證需要進行一次強制安全性更新。是否現在下載已更新的憑證？</translation>
+        <translation>您的 Sandboxie-Plus 贊助者憑證需要進行強制安全性更新。是否現在下載更新後的憑證？</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="322"/>
         <source>Sandboxie-Plus - Get EVALUATION Certificate</source>
-        <translation type="unfinished">Sandboxie-Plus - 取得評估憑證</translation>
+        <translation>Sandboxie-Plus - 取得評估憑證</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="323"/>
         <source>Please enter your email address to receive a free %1-day evaluation certificate, which will be issued to %2 and locked to the current hardware.
 You can request up to %3 evaluation certificates for each unique hardware ID.</source>
-        <translation type="unfinished">請輸入您的電郵地址以接收免費的%1天評估憑證，此憑證將頒發給 %2 並鎖定至目前硬體。
-您最多可以為每個唯一硬體ID請求%3個評估憑證。</translation>
+        <translation>請輸入您的電子郵件地址以接收免費的 %1 天評估憑證，此憑證將核發給 %2 並鎖定至目前硬體。
+每個唯一硬體 ID 最多可申請 %3 次評估憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="325"/>
         <source>The support certificate is not valid.
 Error: %1</source>
-        <translation type="unfinished">贊助憑證無效。
-錯誤: %1</translation>
+        <translation>贊助者憑證無效。
+錯誤：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="326"/>
         <source>The certificate you are attempting to use has been blocked, meaning it has been invalidated for cause. Any attempt to use it constitutes a breach of its terms of use!</source>
-        <translation type="unfinished">您正在嘗試使用的憑證已被封鎖，這意味著其已因某些原因而失效。任何試圖使用它的行為都違反了使用條款！</translation>
+        <translation>您嘗試使用的憑證已被封鎖，表示該憑證已因故失效。任何試圖使用此憑證的行為均構成違反使用條款！</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="328"/>
         <source>The evaluation period has expired!!!</source>
-        <translation type="unfinished">評估時段已逾期!!!</translation>
+        <translation>評估期限已逾期！！！</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="329"/>
         <source>The supporter certificate is not valid for this build, please get an updated certificate</source>
-        <translation type="unfinished">此贊助者憑證對此版本沙箱無效，請取得更新的憑證</translation>
+        <translation>此贊助者憑證不適用於目前組建，請取得更新的憑證</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="330"/>
         <source>The supporter certificate has expired%1, please get an updated certificate</source>
-        <translation type="unfinished">此贊助者憑證已逾期%1，請取得更新的憑證</translation>
+        <translation>此贊助者憑證已逾期%1，請取得更新的憑證</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="331"/>
         <source>, but it remains valid for the current build</source>
-        <translation type="unfinished">，但它對目前組建的沙箱版本仍然有效</translation>
+        <translation>，但它對目前組建仍然有效</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="332"/>
         <source>The supporter certificate will expire in %1 days, please get an updated certificate</source>
-        <translation type="unfinished">此贊助者憑證將在 %1 天後逾期，請取得更新的憑證</translation>
+        <translation>此贊助者憑證將在 %1 天後逾期，請取得更新的憑證</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="334"/>
         <source>Sandboxie Support</source>
-        <translation type="unfinished">Sandboxie 贊助</translation>
+        <translation>Sandboxie 贊助</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="335"/>
         <source>Sandboxie-Plus Version: %1</source>
-        <translation type="unfinished">Sandboxie-Plus 版本: %1</translation>
+        <translation>Sandboxie-Plus 版本：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="336"/>
         <source>This does not look like a Sandboxie-Plus Serial Number.&lt;br /&gt;If you have attempted to enter the UpdateKey or the Signature from a certificate, that is not correct, please enter the entire certificate into the text area above instead.</source>
-        <translation type="unfinished">這看起來不像是一個 Sandboxie-Plus 序號。&lt;br /&gt;如果您嘗試的是輸入憑證的更新金鑰或簽章，這不是正確的操作，請在上方文字區域中輸入完整憑證。</translation>
+        <translation>這看起來不像是一個 Sandboxie-Plus 序號。&lt;br /&gt;如果您嘗試輸入的是憑證中的更新金鑰（UpdateKey）或簽章，這並不正確；請改於上方文字區域輸入完整憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="339"/>
         <source>You are attempting to use a feature Upgrade-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.&lt;br /&gt;If you want to use the advanced features, you need to obtain both a standard certificate and the feature upgrade key to unlock advanced functionality.</source>
-        <translation type="unfinished">您正嘗試在未輸入既有贊助者憑證的情況下使用功能升級金鑰。請注意，這種類型的金鑰（&lt;b&gt;正如網站上以粗體明確說明的那樣&lt;/b&gt;）要求您先擁有有效的贊助者憑證；缺少前者時此金鑰毫無作用。&lt;br /&gt;如果您想使用進階功能，需要同時取得標準憑證與功能升級金鑰來解鎖進階功能。</translation>
+        <translation>您正嘗試在未輸入既有贊助者憑證的情況下使用功能升級金鑰。請注意，這種類型的金鑰（&lt;b&gt;正如網站上以粗體明確說明的那樣&lt;/b&gt;）要求您先擁有有效的贊助者憑證；缺少前者時此金鑰毫無作用。&lt;br /&gt;如果您想使用進階功能，需要同時取得標準憑證與功能升級金鑰來解鎖進階功能。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="342"/>
         <source>You are attempting to use a Renew-Key without having entered a pre-existing supporter certificate. Please note that this type of key (&lt;b&gt;as it is clearly stated in bold on the website&lt;/b&gt;) requires you to have a pre-existing valid supporter certificate; it is useless without one.</source>
-        <translation type="unfinished">您正嘗試在未輸入既有贊助者憑證的情況下使用續期金鑰。請注意，這種類型的金鑰（&lt;b&gt;正如網站上以粗體明確說明的那樣&lt;/b&gt;）要求您先擁有有效的贊助者憑證；缺少前者時此金鑰毫無作用。</translation>
+        <translation>您正嘗試在未輸入既有贊助者憑證的情況下使用續期金鑰。請注意，這種類型的金鑰（&lt;b&gt;正如網站上以粗體明確說明的那樣&lt;/b&gt;）要求您先擁有有效的贊助者憑證；缺少前者時此金鑰毫無作用。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="344"/>
         <source>This supporter certificate has expired, please &lt;a href=&quot;%1&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation type="unfinished">此贊助者憑證已逾期，請&lt;a href=&quot;%1&quot;&gt;取得新憑證&lt;/a&gt;。</translation>
+        <translation>此贊助者憑證已逾期，請&lt;a href=&quot;%1&quot;&gt;取得更新的憑證&lt;/a&gt;。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="345"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;For the current build Plus features remain enabled&lt;/font&gt;, but you no longer have access to Sandboxie-Live services, including compatibility updates and the online troubleshooting database.</source>
-        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;對於目前版本，Plus 功能仍然啟用&lt;/font&gt;，但您無法再存取 Sandboxie-Live 服務，包括相容性更新和疑難排解資料庫。</translation>
+        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;對於目前組建，Plus 功能仍維持啟用&lt;/font&gt;，但您將無法再存取 Sandboxie-Live 服務，包括相容性更新與線上疑難排解資料庫。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="346"/>
         <source>This supporter certificate will &lt;font color=&apos;red&apos;&gt;expire in %1 days&lt;/font&gt;, please &lt;a href=&quot;%2&quot;&gt;get an updated certificate&lt;/a&gt;.</source>
-        <translation type="unfinished">此贊助者憑證將&lt;font color=&apos;red&apos;&gt;在 %1 天後逾期&lt;/font&gt;，請&lt;a href=&quot;%2&quot;&gt;取得新憑證&lt;/a&gt;。</translation>
+        <translation>此贊助者憑證將&lt;font color=&apos;red&apos;&gt;在 %1 天後逾期&lt;/font&gt;，請&lt;a href=&quot;%2&quot;&gt;取得更新的憑證&lt;/a&gt;。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="347"/>
         <source>&lt;b&gt;You have used %1/%2 evaluation certificates. No more free certificates can be generated.&lt;/b&gt;</source>
-        <translation type="unfinished">&lt;b&gt;您已經使用了%1/%2個評估憑證。無法生成更多免費憑證了。&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;您已使用 %1/%2 個評估憑證，無法再產生更多免費憑證。&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="348"/>
         <source>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;Get a free evaluation certificate&lt;/a&gt; and enjoy all premium features for %1 days.&lt;/b&gt;</source>
-        <translation type="unfinished">&lt;b&gt;&lt;a href=&quot;_&quot;&gt;取得一個免費評估憑證&lt;/a&gt;並享受所有高級功能 %1 天。&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;&lt;a href=&quot;_&quot;&gt;取得免費評估憑證&lt;/a&gt;並體驗所有進階功能 %1 天。&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="349"/>
         <source>You can request a free %1-day evaluation certificate up to %2 times per hardware ID.</source>
-        <translation type="unfinished"></translation>
+        <translation>每個硬體 ID 最多可申請 %2 次免費的 %1 天評估憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="350"/>
         <source>Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. You can support the development by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;directly contributing to the project&lt;/a&gt;, showing your support by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt;, becoming a patron by &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;subscribing on Patreon&lt;/a&gt;, or through a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal donation&lt;/a&gt;.&lt;br /&gt;Your support plays a vital role in the advancement and maintenance of Sandboxie.</source>
-        <translation type="unfinished">使 Sandboxie 與 Windows 的持續性更新相同步，並和主流網頁瀏覽器保持相容性，是一項永無止境的努力。您可以透過&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;直接參與專案&lt;/a&gt;來支援開發、透過&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;購買贊助者憑證&lt;/a&gt;來表達您的支持、透過&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;在 Patreon 上訂閱&lt;/a&gt;成為贊助者、或者透過 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal 捐款&lt;/a&gt;。&lt;br /&gt;您的支持對 Sandboxie 的進步和維護至關重要。</translation>
+        <translation>讓 Sandboxie 與 Windows 的持續更新保持同步並相容於所有網頁瀏覽器，是一項永無止境的努力。您可以透過&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;直接參與專案貢獻&lt;/a&gt;、&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;購買贊助者憑證&lt;/a&gt;、&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;在 Patreon 上訂閱&lt;/a&gt;或透過 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=donate&quot;&gt;PayPal 捐款&lt;/a&gt;來支持開發。&lt;br /&gt;您的支持對 Sandboxie 的推進與維護至關重要。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="351"/>
         <source>Supporters of the Sandboxie-Plus project can receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;. It&apos;s like a license key but for awesome people using open source software. :-)</source>
-        <translation type="unfinished">Sandboxie-Plus 專案的贊助者將收到&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;。這類似於授權碼，但是是為擁抱開放原始碼軟體的優秀人士準備的。:-)</translation>
+        <translation>Sandboxie-Plus 專案的贊助者可獲得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;。它類似授權金鑰，但專為熱愛開放原始碼軟體的優秀使用者而設。:-)</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="352"/>
         <source>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;Certificate usage guide&lt;/a&gt;</source>
-        <translation type="unfinished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;憑證使用指南&lt;/a&gt;</translation>
+        <translation>&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-use-cert&quot;&gt;憑證使用指南&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="353"/>
         <source>Retrieve/Upgrade/Renew certificate using Serial Number</source>
-        <translation type="unfinished">使用序號取得/升級/續期憑證</translation>
+        <translation>使用序號取得/升級/續期憑證</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="354"/>
         <source>In the future, don&apos;t notify about certificate expiration</source>
-        <translation type="unfinished">不再通知憑證逾期情況</translation>
+        <translation>日後不再通知憑證逾期情況</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="356"/>
         <source>More about the &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider Channel&lt;/a&gt;</source>
-        <translation type="unfinished">了解更多關於 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;測試人員通道&lt;/a&gt;</translation>
+        <translation>深入了解 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;測試人員通道&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="358"/>
         <source>Sandboxie Updater</source>
-        <translation type="unfinished">Sandboxie 更新程式</translation>
+        <translation>Sandboxie 更新程式</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="359"/>
         <source>Check periodically for new Sandboxie-Plus versions</source>
-        <translation type="unfinished">定期檢查新的 Sandboxie-Plus 版本</translation>
+        <translation>定期檢查新的 Sandboxie-Plus 版本</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="360"/>
         <source>Supporter certificate required for access</source>
-        <translation type="unfinished">需要贊助者憑證以存取</translation>
+        <translation>需要贊助者憑證以存取</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="361"/>
         <source>Supporter certificate required for automation</source>
-        <translation type="unfinished">需要贊助者憑證以自動作業</translation>
+        <translation>需要贊助者憑證以自動作業</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="364"/>
         <source>Sandboxie-Plus - Support Reminder</source>
-        <translation type="unfinished">Sandboxie-Plus - 贊助提醒</translation>
+        <translation>Sandboxie-Plus - 贊助提醒</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="455"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
-        <translation type="unfinished">隱私/安全性增強 &amp; 應用程式沙箱 (SBox): %1</translation>
+        <translation>安全性/隱私增強與應用程式沙箱 (SBox)：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="455"/>
@@ -10456,7 +10469,7 @@ Error: %1</source>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>已啟用</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="455"/>
@@ -10464,140 +10477,140 @@ Error: %1</source>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>已停用</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="456"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
-        <translation type="unfinished">加密沙箱 (EBox): %1</translation>
+        <translation>加密沙箱 (EBox)：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="457"/>
         <source>Network Interception (NetI): %1</source>
-        <translation type="unfinished">網路監聽 (NetI): %1</translation>
+        <translation>網路攔截 (NetI)：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="458"/>
         <source>Sandboxie Desktop (Desk): %1</source>
-        <translation type="unfinished">Sandboxie 桌面 (Desk): %1</translation>
+        <translation>Sandboxie 桌面 (Desk)：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="462"/>
         <source>Options: %1</source>
-        <translation type="unfinished">可用選項: %1</translation>
+        <translation>選項：%1</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="490"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
-        <translation type="unfinished">選定的功能需要&lt;b&gt;進階&lt;/b&gt;贊助者憑證。</translation>
+        <translation>選定的功能需要&lt;b&gt;進階&lt;/b&gt;贊助者憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="492"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
-        <translation type="unfinished">&lt;br /&gt;你需要在 Great Patreon 或更高等級以解鎖這個功能。</translation>
+        <translation>&lt;br /&gt;您需要達到 Great Patreon 或更高等級才能解鎖此功能。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="494"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
-        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升級憑證&lt;/a&gt;以解鎖進階功能。</translation>
+        <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;升級您的憑證&lt;/a&gt;以解鎖進階功能。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="496"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;，以取得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;</translation>
+        <translation>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;，即可獲得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="504"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation type="unfinished">所選功能集僅供專案贊助者使用。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;，並取得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;</translation>
+        <translation>所選功能集僅供專案贊助者使用。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;，並取得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="507"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
-        <translation type="unfinished">選取的功能只對專案贊助者可用。如果沒有贊助者憑證，在啟用此功能的沙箱內啟動的處理程序，將在 5 分鐘後自動終止。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;，以取得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;</translation>
+        <translation>所選功能集僅供專案贊助者使用。如果沒有贊助者憑證，在啟用此功能集的沙箱內啟動的處理程序，將在 5 分鐘後自動終止。&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;成為專案贊助者&lt;/a&gt;，並取得&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="744"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
-        <translation type="unfinished">此測試人員組建需要類型為 GREAT_PATREON, PERSONAL-HUGE 或 CONTRIBUTOR 的特殊憑證。
-如果您已成為高階的 Patreaon 贊助者，Sandboxie 可以線上檢查你的憑證之更新。</translation>
+        <translation>此測試人員組建需要類型為 GREAT_PATREON、PERSONAL-HUGE 或 CONTRIBUTOR 的特殊憑證。
+如果您已是 Patreon 的 Great Supporter，Sandboxie 可以線上檢查您的憑證更新。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="752"/>
         <location filename="SbieSupport.cpp" line="946"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
-        <translation type="unfinished">此測試人員組建需要一個類型為 GREAT_PATREON, PERSONAL-HUGE 或 CONTRIBUTOR 的特殊憑證。</translation>
+        <translation>此測試人員組建需要類型為 GREAT_PATREON、PERSONAL-HUGE 或 CONTRIBUTOR 的特殊憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="773"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
-        <translation type="unfinished">在此系統上偵測到使用已封鎖憑證的嘗試。此行為違反了贊助憑證的使用條款。現在您必須購買有效的憑證，因為免費版本的使用已被限制。</translation>
+        <translation>在此系統上偵測到嘗試使用已封鎖憑證的行為。此舉違反了贊助者憑證的使用條款。由於免費版本的使用已受限制，您現在必須購買有效的憑證。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="861"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
-        <translation type="unfinished">此為 Sandboxie-Plus &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider 專屬組建&lt;/a&gt;，僅供較高等級的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon 贊助者&lt;/a&gt;、專案貢獻者和 HUGE 等級贊助憑證持有人使用。</translation>
+        <translation>此為 Sandboxie-Plus &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;Insider 專屬組建&lt;/a&gt;，僅供較高等級的 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon 贊助者&lt;/a&gt;、專案貢獻者以及 HUGE 等級贊助者憑證持有人使用。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="867"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">安裝的贊助者憑證允許&lt;b&gt; %1 席位&lt;/b&gt;處於活躍狀態。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>已安裝的贊助者憑證允許 &lt;b&gt;%1 個席位&lt;/b&gt;同時啟用。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="869"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">&lt;b&gt;但是您的網路上似乎已存在 %1 個 Sandboxie-Plus 執行個體，&lt;font color=&apos;red&apos;&gt;您需要取得額外的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;贊助者憑證&lt;/a&gt;&lt;/font&gt;。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>&lt;b&gt;但您的網路中似乎有 %1 個 Sandboxie-Plus 執行個體，&lt;font color=&apos;red&apos;&gt;您需要取得額外的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;贊助者憑證&lt;/a&gt;&lt;/font&gt;。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="876"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">安裝的贊助者憑證&lt;b&gt;已於 %1 天前逾期&lt;/b&gt;，並且&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;必須續期&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>已安裝的贊助者憑證&lt;b&gt;已於 %1 天前逾期&lt;/b&gt;，且&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;必須續期&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="878"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">&lt;b&gt;您已安裝 Sandboxie-Plus 超過 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>&lt;b&gt;您安裝 Sandboxie-Plus 已超過 %1 天。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="880"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
-        <translation type="unfinished">&lt;u&gt;評估期過後使用 Sandboxie 進行商業用途&lt;/u&gt;，需要一個有效的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;贊助者憑證&lt;/a&gt;。</translation>
+        <translation>&lt;u&gt;超過評估期後將 Sandboxie 用於商業用途&lt;/u&gt;，需要有效的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;贊助者憑證&lt;/a&gt;。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="887"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">安裝的贊助者憑證&lt;b&gt;已逾期&lt;/b&gt;，並且&lt;u&gt;不再適用於&lt;b&gt;此版本&lt;/b&gt;&lt;/u&gt;的 Sandboxie-Plus。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>已安裝的贊助者憑證&lt;b&gt;已過時&lt;/b&gt;，且&lt;u&gt;不適用於&lt;b&gt;此版本&lt;/b&gt;&lt;/u&gt;的 Sandboxie-Plus。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="889"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">安裝的贊助者憑證&lt;b&gt;已逾期&lt;/b&gt;，&lt;u&gt;需要進行續期&lt;/u&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>已安裝的贊助者憑證&lt;b&gt;已逾期&lt;/b&gt;，&lt;u&gt;建議進行續期&lt;/u&gt;。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="891"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">&lt;b&gt;您已經使用 Sandboxie-Plus 超過 %1 天了。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>&lt;b&gt;您使用 Sandboxie-Plus 已超過 %1 天。&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="894"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">Sandboxie 的 ARM64 支援需要一份有效的贊助者憑證。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>在 ARM64 平台上繼續使用 Sandboxie 需要有效的贊助者憑證。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="896"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
-        <translation type="unfinished">個人用途的 Sandboxie 在 x86/x64 平台上是免費的，儘管有些功能只對專案贊助者開放。&lt;br /&gt;&lt;br /&gt;</translation>
+        <translation>Sandboxie 在 x86/x64 平台上可供個人免費使用，但部分功能僅對專案贊助者開放。&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="899"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
-        <translation type="unfinished">請繼續透過更新您的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;來&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;支援專案&lt;/a&gt;，並繼續使用新版本中的&lt;b&gt;增強功能&lt;/b&gt;。</translation>
+        <translation>請繼續透過續期您的&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;來&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;支持專案&lt;/a&gt;，並繼續在新組建中使用&lt;b&gt;增強功能&lt;/b&gt;。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="902"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
-        <translation type="unfinished">Sandboxie 在&lt;u&gt;沒有&lt;/u&gt;有效贊助者憑證時，有時會&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暫停數秒&lt;/font&gt;&lt;/b&gt;。這段暫停時間可讓您考慮&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;購買贊助者憑證&lt;/a&gt;，或透過&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;參與專案來取得憑證&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;不僅會移除此提醒，也會啟用可提供更佳安全性與相容性的&lt;b&gt;專屬增強功能&lt;/b&gt;。</translation>
+        <translation>Sandboxie 在&lt;u&gt;沒有&lt;/u&gt;有效贊助者憑證時，有時會&lt;b&gt;&lt;font color=&apos;red&apos;&gt;暫停數秒&lt;/font&gt;&lt;/b&gt;。這段暫停時間可讓您考慮&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;購買贊助者憑證&lt;/a&gt;，或透過&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;參與專案來取得憑證&lt;/a&gt;。&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;贊助者憑證&lt;/a&gt;不僅會移除此提醒，也會啟用可提供更佳安全性與相容性的&lt;b&gt;專屬增強功能&lt;/b&gt;。</translation>
     </message>
 </context>
 <context>
@@ -10919,65 +10932,65 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
     <message>
         <location filename="SbieSupport.cpp" line="38"/>
         <source>Do you want to check if there is a new version of Sandboxie-Plus?</source>
-        <translation type="unfinished">您想要檢查 Sandboxie-Plus 是否存在新版本嗎？</translation>
+        <translation>您要檢查 Sandboxie-Plus 是否有新版本嗎？</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="39"/>
         <source>No new updates found, your Sandboxie-Plus is up-to-date.
 
 Note: The update check is often behind the latest GitHub release to ensure that only tested updates are offered.</source>
-        <translation type="unfinished">沒有發現更新，您的 Sandboxie-Plus 已為最新版本。
+        <translation>找不到新更新，您的 Sandboxie-Plus 已是最新版本。
 
-注意: 更新檢查通常落後於最新的 GitHub 版本，以確保僅提供經過測試的更新。</translation>
+注意：更新檢查通常會晚於最新的 GitHub 發行版，以確保僅推送經過測試的更新。</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="41"/>
         <source>&lt;p&gt;There is a new version of Sandboxie-Plus available.&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;New version:&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;有新版本 Sandboxie-Plus 可用。&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;新版本：&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;有新版本的 Sandboxie-Plus 可用。&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;&lt;b&gt;新版本：&lt;/b&gt;&lt;/font&gt; &lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="42"/>
         <source>&lt;p&gt;A new Sandboxie-Plus installer has been downloaded to the following location:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Do you want to begin the installation? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;一個新的 Sandboxie-Plus 安裝程式已被下載到以下位置:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;是否要開始安裝？如果任何程式正在沙箱化執行，都將被終止。&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;新的 Sandboxie-Plus 安裝程式已下載至以下位置：&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%2&quot;&gt;%1&lt;/a&gt;&lt;/p&gt;&lt;p&gt;是否要開始安裝？若有任何程式正在沙箱中執行，將會被終止。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="43"/>
         <source>&lt;p&gt;Updates for Sandboxie-Plus have been downloaded.&lt;/p&gt;&lt;p&gt;Do you want to apply these updates? If any programs are running sandboxed, they will be terminated.&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;Sandboxie-Plus 的更新已下載。&lt;/p&gt;&lt;p&gt;是否要套用這些更新？如果任何程式正在沙箱化執行，都將被終止。&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Sandboxie-Plus 的更新已下載完成。&lt;/p&gt;&lt;p&gt;是否要套用這些更新？若有任何程式正在沙箱中執行，將會被終止。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="44"/>
         <source>Your Sandboxie-Plus supporter certificate is expired, however for the current build you are using it remains active, when you update to a newer build exclusive supporter features will be disabled.
 
 Do you still want to update?</source>
-        <translation type="unfinished">您的 Sandboxie-Plus 贊助者憑證已逾期，但是對於您正在使用的目前版本仍然有效，當您更新到較新的版本時，贊助者獨有功能將被停用。
+        <translation>您的 Sandboxie-Plus 贊助者憑證已逾期；雖然對目前使用的組建仍然有效，但更新至較新組建後，贊助者專屬功能將會停用。
 
 仍要繼續更新嗎？</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="211"/>
         <source>Keep Troubleshooting scripts up to date</source>
-        <translation type="unfinished">保持疑難排解腳本為最新</translation>
+        <translation>保持疑難排解腳本為最新</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="212"/>
         <source>Keep add-on list up to date</source>
-        <translation type="unfinished">保持附加元件清單為最新</translation>
+        <translation>保持附加元件清單為最新</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="257"/>
         <source>To ensure optimal compatibility with your software, Sandboxie needs to update its compatibility templates. Do you want to proceed?</source>
-        <translation type="unfinished">為了確保與軟體的最佳相容性，Sandboxie 需要更新其相容性範本。是否繼續？</translation>
+        <translation>為了確保與您的軟體維持最佳相容性，Sandboxie 需要更新其相容性範本。是否繼續？</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="258"/>
         <source>Enable auto template updates</source>
-        <translation type="unfinished">啟用自動範本更新</translation>
+        <translation>啟用自動範本更新</translation>
     </message>
     <message>
         <location filename="SbieSupport.cpp" line="299"/>
         <source>There is a new Templates.ini available, do you want to download it?</source>
-        <translation type="unfinished">有一個新的 Templates.ini 可用，是否下載？</translation>
+        <translation>有新的 Templates.ini 可用，是否要下載？</translation>
     </message>
 </context>
 <context>
@@ -12283,32 +12296,32 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1235"/>
         <source>Global Settings</source>
-        <translation type="unfinished">全域設定</translation>
+        <translation>全域設定</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1239"/>
         <source>Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>文件</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1244"/>
         <source>Shell Integration</source>
-        <translation type="unfinished">系統殼層整合</translation>
+        <translation>系統殼層整合</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1246"/>
         <source>User Interface</source>
-        <translation type="unfinished">使用者介面</translation>
+        <translation>使用者介面</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1248"/>
         <source>Sandbox Storage Locations</source>
-        <translation type="unfinished"></translation>
+        <translation>沙箱儲存位置</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1249"/>
         <source>Software Compatibility</source>
-        <translation type="unfinished">軟體相容性</translation>
+        <translation>軟體相容性</translation>
     </message>
     <message>
         <source>Sandboxie Updater</source>
@@ -12317,57 +12330,57 @@ This is a temporary Patreon certificate, valid for 3 months. Once it nears expir
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1251"/>
         <source>Add-Ons Manager</source>
-        <translation type="unfinished">附加元件管理員</translation>
+        <translation>附加元件管理員</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1263"/>
         <source>Configuration Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>組態保護</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1343"/>
         <source>Available</source>
-        <translation type="unfinished"></translation>
+        <translation>可用</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1343"/>
         <source>Not installed</source>
-        <translation type="unfinished"></translation>
+        <translation>未安裝</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1343"/>
         <source>Unreadable</source>
-        <translation type="unfinished"></translation>
+        <translation>無法讀取</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1350"/>
         <source>Status: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>狀態：%1</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1352"/>
         <source>Location: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>位置：%1</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1353"/>
         <source>Size: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>大小：%1</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1354"/>
         <source>Modified: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>修改時間：%1</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1355"/>
         <source>Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>版本：%1</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1355"/>
         <source>Not specified</source>
-        <translation type="unfinished"></translation>
+        <translation>未指定</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="1685"/>
@@ -12823,7 +12836,7 @@ Right-click to copy</oldsource>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3414"/>
         <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
-        <translation type="unfinished"></translation>
+        <translation>儲存 INI 區段將會捨棄其他設定頁面中尚未儲存的變更。確定要儲存 INI 區段並捨棄這些變更嗎？</translation>
     </message>
     <message>
         <location filename="Windows/SettingsWindow.cpp" line="3544"/>
@@ -12940,22 +12953,22 @@ Do you wish to enable autocomplete?</source>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="104"/>
         <source>Supporter Certificate</source>
-        <translation type="unfinished">贊助者憑證</translation>
+        <translation>贊助者憑證</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="107"/>
         <source>Applying a Supporter Certificate</source>
-        <translation type="unfinished"></translation>
+        <translation>如何套用贊助者憑證</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="111"/>
         <source>Shell Integration</source>
-        <translation type="unfinished">系統殼層整合</translation>
+        <translation>系統殼層整合</translation>
     </message>
     <message>
         <location filename="Wizards/SetupWizard.cpp" line="114"/>
         <source>Restrict Configuration Changes to Administrators</source>
-        <translation type="unfinished"></translation>
+        <translation>將組態變更限制為僅限系統管理員</translation>
     </message>
     <message>
         <source>The decision you make here will affect which page you get to see next.</source>
@@ -13370,110 +13383,110 @@ Processes in this box will be running with a custom process token indicating the
     <message>
         <location filename="../Support/SupportCert.cpp" line="66"/>
         <source>The Certificate Signature is invalid!</source>
-        <translation type="unfinished">憑證數位簽章無效！</translation>
+        <translation>憑證數位簽章無效！</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="67"/>
         <source>The Certificate is not suitable for this product.</source>
-        <translation type="unfinished">憑證不適用於此產品。</translation>
+        <translation>此憑證不適用於本產品。</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="68"/>
         <source>The Certificate is node locked.</source>
-        <translation type="unfinished">憑證已被節點鎖定。</translation>
+        <translation>此憑證綁定的硬體 ID 與本機不符。</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="205"/>
         <location filename="../Support/SupportCert.cpp" line="374"/>
         <source>Retrieving certificate...</source>
-        <translation type="unfinished">取得憑證中...</translation>
+        <translation>正在取得憑證...</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="212"/>
         <source>Contributor</source>
-        <translation type="unfinished">貢獻者</translation>
+        <translation>貢獻者</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="214"/>
         <source>Eternal</source>
-        <translation type="unfinished">永恆</translation>
+        <translation>永恆</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="216"/>
         <source>Developer</source>
-        <translation type="unfinished">開發人員</translation>
+        <translation>開發人員</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="218"/>
         <source>Business</source>
-        <translation type="unfinished">商業</translation>
+        <translation>商業</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="220"/>
         <source>Personal</source>
-        <translation type="unfinished">個人</translation>
+        <translation>個人</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="222"/>
         <source>Great Patreon</source>
-        <translation type="unfinished">Great Patreon</translation>
+        <translation>Great Patreon</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="224"/>
         <source>Patreon</source>
-        <translation type="unfinished">Patreon</translation>
+        <translation>Patreon</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="226"/>
         <source>Family</source>
-        <translation type="unfinished">家庭</translation>
+        <translation>家庭</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="228"/>
         <source>Home</source>
-        <translation type="unfinished">家用</translation>
+        <translation>家用</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="230"/>
         <source>Evaluation</source>
-        <translation type="unfinished">評估</translation>
+        <translation>評估</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="232"/>
         <source>Type %1</source>
-        <translation type="unfinished">類型 %1</translation>
+        <translation>類型 %1</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="262"/>
         <source>Advanced</source>
-        <translation type="unfinished">進階</translation>
+        <translation>進階</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="264"/>
         <source>Advanced (L)</source>
-        <translation type="unfinished">進階 (L)</translation>
+        <translation>進階 (L)</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="266"/>
         <source>Max Level</source>
-        <translation type="unfinished">最高等級</translation>
+        <translation>最高等級</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="268"/>
         <source>Level %1</source>
-        <translation type="unfinished">等級 %1</translation>
+        <translation>等級 %1</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="323"/>
         <source>
 This is a temporary Patreon certificate, valid for 3 months. Once it nears expiration, you can obtain a new certificate online that will be valid for the full term.</source>
-        <translation type="unfinished">
-這是一個臨時的 Patreon 憑證，有效期為3個月。憑證鄰近逾期時，您可以從線上取得一份具有完整有效期限的新憑證。</translation>
+        <translation>
+這是一份臨時的 Patreon 憑證，有效期為 3 個月。憑證臨近逾期時，您可以從線上取得一份具完整有效期限的新憑證。</translation>
     </message>
     <message>
         <location filename="../Support/SupportCert.cpp" line="362"/>
         <source>Auto update in future</source>
-        <translation type="unfinished">在未來自動更新</translation>
+        <translation>日後自動更新</translation>
     </message>
 </context>
 <context>
@@ -13587,68 +13600,68 @@ If you are a great patreaon supporter already, sandboxie can check online for an
     <message>
         <location filename="../Support/SupportPage.cpp" line="83"/>
         <source>Click to reveal</source>
-        <translation type="unfinished">點選以揭示</translation>
+        <translation>點選以顯示</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="84"/>
         <source>Click to hide</source>
-        <translation type="unfinished">點選以隱藏</translation>
+        <translation>點選以隱藏</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="86"/>
         <location filename="../Support/SupportPage.cpp" line="95"/>
         <source>HwId: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</source>
-        <translation type="unfinished">硬體ID: &lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
+        <translation>硬體ID：&lt;a href=&quot;show&quot;&gt;[%1]&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="91"/>
         <source>HwId: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(copy)&lt;/a&gt;</source>
-        <translation type="unfinished">硬體ID: &lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(複製)&lt;/a&gt;</translation>
+        <translation>硬體ID：&lt;a href=&quot;hide&quot; style=&quot;text-decoration:none; color:inherit;&quot;&gt;%1&lt;/a&gt; &lt;a href=&quot;copy&quot;&gt;(複製)&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="236"/>
         <source>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus features will be disabled in %1 days.&lt;/font&gt;</source>
-        <translation type="unfinished">&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus 功能將在 %1 天後被停用。&lt;/font&gt;</translation>
+        <translation>&lt;br /&gt;&lt;font color=&apos;red&apos;&gt;Plus 功能將在 %1 天後停用。&lt;/font&gt;</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="240"/>
         <source>&lt;br /&gt;Plus features are no longer enabled.</source>
-        <translation type="unfinished">&lt;br /&gt;Plus 功能已不再啟用。</translation>
+        <translation>&lt;br /&gt;Plus 功能已不再啟用。</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="255"/>
         <source>Expires in: %1 days</source>
-        <translation type="unfinished">逾期於: %1天後</translation>
+        <translation>到期時間：%1 天後</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="257"/>
         <source>Expired: %1 days ago</source>
-        <translation type="unfinished">已逾期: %1天前</translation>
+        <translation>已逾期：%1 天前</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="259"/>
         <source>; eligible Patreons can always &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;obtain an updated certificate&lt;/a&gt; from xanasoft.com</source>
-        <translation type="unfinished">; 符合資格的 Patreon 贊助者總是可以從 xanasoft.com &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;取得一個更新的憑證&lt;/a&gt;</translation>
+        <translation>；符合資格的 Patreon 贊助者隨時可從 xanasoft.com &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;取得更新的憑證&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="308"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
-        <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;如果您沒有閱讀產品說明並錯誤地取得了此金鑰，請透過電子郵件 (在我們的網站上提供) 聯絡我們以解決此問題。&lt;/u&gt;</translation>
+        <translation>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;如果您未閱讀產品說明而誤取得此金鑰，請透過網站上提供的電子郵件聯絡我們以解決此問題。&lt;/u&gt;</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="322"/>
         <source>Retrieving certificate...</source>
-        <translation type="unfinished">取得憑證中...</translation>
+        <translation>正在取得憑證...</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="340"/>
         <source>Error retrieving certificate: %1</source>
-        <translation type="unfinished">取得憑證錯誤: %1</translation>
+        <translation>取得憑證錯誤：%1</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.cpp" line="340"/>
         <source>Unknown Error (probably a network issue)</source>
-        <translation type="unfinished">未知錯誤 (可能是網際網路問題)</translation>
+        <translation>未知錯誤（可能是網路問題）</translation>
     </message>
 </context>
 <context>
@@ -13680,7 +13693,7 @@ If you are a great patreaon supporter already, sandboxie can check online for an
     <message>
         <location filename="Wizards/TemplateWizard.cpp" line="72"/>
         <source>Template Architecture</source>
-        <translation type="unfinished"></translation>
+        <translation>範本架構</translation>
     </message>
     <message>
         <location filename="Wizards/TemplateWizard.cpp" line="108"/>
@@ -14191,57 +14204,57 @@ If you are a great patreaon supporter already, sandboxie can check online for an
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="47"/>
         <source>Every Day</source>
-        <translation type="unfinished">每天</translation>
+        <translation>每天</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="48"/>
         <source>Every Week</source>
-        <translation type="unfinished">每週</translation>
+        <translation>每週</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="49"/>
         <source>Every 2 Weeks</source>
-        <translation type="unfinished">每2週</translation>
+        <translation>每 2 週</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="50"/>
         <source>Every 30 days</source>
-        <translation type="unfinished">每30天</translation>
+        <translation>每 30 天</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="52"/>
         <location filename="../Support/UpdaterPage.cpp" line="63"/>
         <source>Ignore</source>
-        <translation type="unfinished">忽略</translation>
+        <translation>忽略</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="53"/>
         <location filename="../Support/UpdaterPage.cpp" line="59"/>
         <location filename="../Support/UpdaterPage.cpp" line="64"/>
         <source>Notify</source>
-        <translation type="unfinished">通知</translation>
+        <translation>通知</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="54"/>
         <location filename="../Support/UpdaterPage.cpp" line="60"/>
         <source>Download &amp; Notify</source>
-        <translation type="unfinished">下載並通知</translation>
+        <translation>下載並通知</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="55"/>
         <location filename="../Support/UpdaterPage.cpp" line="61"/>
         <source>Download &amp; Install</source>
-        <translation type="unfinished">下載並安裝</translation>
+        <translation>下載並安裝</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="208"/>
         <source>&lt;a href=&quot;check&quot;&gt;Check Now&lt;/a&gt;</source>
-        <translation type="unfinished">&lt;a href=&quot;check&quot;&gt;立即檢查&lt;/a&gt;</translation>
+        <translation>&lt;a href=&quot;check&quot;&gt;立即檢查&lt;/a&gt;</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.cpp" line="290"/>
         <source>%1 (Current)</source>
-        <translation type="unfinished">%1 (目前)</translation>
+        <translation>%1（目前）</translation>
     </message>
 </context>
 <context>
@@ -20283,137 +20296,137 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="578"/>
         <source>Documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>文件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="604"/>
         <source>Documentation Options</source>
-        <translation type="unfinished"></translation>
+        <translation>文件選項</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="619"/>
         <source>Open documentation using:</source>
-        <translation type="unfinished"></translation>
+        <translation>開啟文件的方式：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="630"/>
         <source>Online documentation</source>
-        <translation type="unfinished"></translation>
+        <translation>線上文件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="635"/>
         <source>Built-in documentation browser</source>
-        <translation type="unfinished"></translation>
+        <translation>內建文件瀏覽器</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="640"/>
         <source>Ask every time</source>
-        <translation type="unfinished"></translation>
+        <translation>每次詢問</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="648"/>
         <source>Online documentation source:</source>
-        <translation type="unfinished"></translation>
+        <translation>線上文件來源：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="658"/>
         <source>Default uses the website selected for this build. Article availability and section links may differ between websites.</source>
-        <translation type="unfinished"></translation>
+        <translation>「預設」會使用此組建所選定的網站。不同網站上的文章可用性與區段連結可能有所差異。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="662"/>
         <source>Default</source>
-        <translation type="unfinished"></translation>
+        <translation>預設</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="667"/>
         <source>Sandboxie-Plus Website</source>
-        <translation type="unfinished"></translation>
+        <translation>Sandboxie-Plus 網站</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="672"/>
         <source>GitHub Pages</source>
-        <translation type="unfinished"></translation>
+        <translation>GitHub Pages</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="680"/>
         <source>Open online documentation when unavailable locally</source>
-        <translation type="unfinished"></translation>
+        <translation>本地無法使用時開啟線上文件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="687"/>
         <source>Documentation source:</source>
-        <translation type="unfinished"></translation>
+        <translation>文件來源：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="697"/>
         <source>Choose what the built-in browser displays. Metadata comes from SbieSettings.ini and works without docs.7z.</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇內建瀏覽器要顯示的內容。中繼資料來自 SbieSettings.ini，不需 docs.7z 即可使用。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="701"/>
         <source>Documentation and metadata</source>
-        <translation type="unfinished"></translation>
+        <translation>文件與中繼資料</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="706"/>
         <source>Documentation only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅文件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="711"/>
         <source>Metadata only</source>
-        <translation type="unfinished"></translation>
+        <translation>僅中繼資料</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="718"/>
         <source>Documentation language:</source>
-        <translation type="unfinished"></translation>
+        <translation>文件語言：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="730"/>
         <source>Automatic follows the interface language. Missing translations fall back to English.</source>
-        <translation type="unfinished"></translation>
+        <translation>「自動」會跟隨介面語言。缺少的翻譯將回退至英文。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="744"/>
         <source>Package</source>
-        <translation type="unfinished"></translation>
+        <translation>套件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="745"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>位置</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="750"/>
         <source>Reload Documentation Packages</source>
-        <translation type="unfinished"></translation>
+        <translation>重新載入文件套件</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="751"/>
         <source>Reopen local documentation archives and refresh the browser without restarting SandMan.</source>
-        <translation type="unfinished"></translation>
+        <translation>重新開啟本地文件封存檔並重新整理瀏覽器，無需重新啟動 SandMan。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="756"/>
         <source>Build search index in background</source>
-        <translation type="unfinished"></translation>
+        <translation>在背景建立搜尋索引</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="757"/>
         <source>Prepare searchable document text when the offline browser opens. Existing search remains available.</source>
-        <translation type="unfinished"></translation>
+        <translation>在離線瀏覽器開啟時準備可搜尋的文件內文。現有搜尋功能仍維持可用。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="762"/>
         <source>Save search index between sessions</source>
-        <translation type="unfinished"></translation>
+        <translation>跨工作階段儲存搜尋索引</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="763"/>
         <source>Store extracted documentation text under Documentation/SearchCache in the configuration directory. Turning this off does not delete existing files.</source>
-        <translation type="unfinished"></translation>
+        <translation>將擷取的文件內文儲存於組態目錄下的 Documentation/SearchCache。關閉此選項不會刪除現有檔案。</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1032"/>
@@ -20518,7 +20531,7 @@ Diagnostic data an agent reads can contain text written by programs inside a san
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1941"/>
         <source>Documentation Browser:</source>
-        <translation type="unfinished"></translation>
+        <translation>文件瀏覽器：</translation>
     </message>
     <message>
         <location filename="Forms/SettingsWindow.ui" line="1973"/>
@@ -21097,42 +21110,42 @@ Tooltips include version details, syntax requirements, and descriptions to help 
     <message>
         <location filename="../Support/SupportPage.ui" line="6"/>
         <source>Support</source>
-        <translation type="unfinished"></translation>
+        <translation>贊助</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="29"/>
         <source>SBIE_-_____-_____-_____-_____</source>
-        <translation type="unfinished">SBIE_-_____-_____-_____-_____</translation>
+        <translation>SBIE_-_____-_____-_____-_____</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="43"/>
         <source>Get</source>
-        <translation type="unfinished">取得</translation>
+        <translation>取得</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="56"/>
         <source>HwId: 00000000-0000-0000-0000-000000000000</source>
-        <translation type="unfinished">HwId: 00000000-0000-0000-0000-000000000000</translation>
+        <translation>HwId: 00000000-0000-0000-0000-000000000000</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="82"/>
         <source>Cert Options</source>
-        <translation type="unfinished">憑證選項</translation>
+        <translation>憑證選項</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="178"/>
         <source>Enter the support certificate here</source>
-        <translation type="unfinished">在此輸入贊助者憑證</translation>
+        <translation>在此輸入贊助者憑證</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="195"/>
         <source>Eval Cert</source>
-        <translation type="unfinished">評估憑證</translation>
+        <translation>評估憑證</translation>
     </message>
     <message>
         <location filename="../Support/SupportPage.ui" line="221"/>
         <source>Cert Info</source>
-        <translation type="unfinished">憑證資訊</translation>
+        <translation>憑證資訊</translation>
     </message>
 </context>
 <context>
@@ -21270,68 +21283,69 @@ Tooltips include version details, syntax requirements, and descriptions to help 
     <message>
         <location filename="../Support/UpdaterPage.ui" line="6"/>
         <source>Updater</source>
-        <translation type="unfinished"></translation>
+        <translation>更新程式</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="43"/>
         <source>Update Settings</source>
-        <translation type="unfinished">更新設定</translation>
+        <translation>更新設定</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="64"/>
         <source>Hotpatches for the installed version, updates to the Templates.ini and translations.</source>
-        <translation type="unfinished">更新已安裝版本的 Templates.ini 範本和翻譯的修補程式。</translation>
+        <translation>已安裝版本的熱修復、Templates.ini 範本與翻譯更新。</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="67"/>
         <source>Incremental Updates</source>
-        <translation type="unfinished">增量升級</translation>
+        <translation>增量更新</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="77"/>
         <source>The preview channel contains the latest GitHub pre-releases.</source>
-        <translation type="unfinished"></translation>
+        <translation>預覽通道包含最新的 GitHub 預先發行版本。</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="80"/>
         <source>Search in the Preview channel</source>
-        <translation type="unfinished">在預覽通道中搜尋</translation>
+        <translation>在預覽通道中搜尋</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="87"/>
         <source>The Insider channel offers early access to new features and bugfixes that will eventually be released to the public, as well as all relevant improvements from the stable channel. 
 Unlike the preview channel, it does not include untested, potentially breaking, or experimental changes that may not be ready for wider use.</source>
-        <translation type="unfinished"></translation>
+        <translation>測試人員通道可搶先體驗最終將公開發布的新功能與錯誤修復，並包含穩定通道的所有相關改進。
+與預覽通道不同，它不包含未經測試、可能導致相容性中斷或尚未適合廣泛使用的實驗性變更。</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="91"/>
         <source>Search in the Insider channel</source>
-        <translation type="unfinished">在測試人員通道中搜尋</translation>
+        <translation>在測試人員通道中搜尋</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="121"/>
         <source>New full installers from the selected release channel.</source>
-        <translation type="unfinished">來自所選發行通道的全新完整安裝程式。</translation>
+        <translation>來自所選發行通道的全新完整安裝程式。</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="124"/>
         <source>Full Upgrades</source>
-        <translation type="unfinished">完整升級</translation>
+        <translation>完整升級</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="164"/>
         <source>The stable channel contains the latest stable GitHub releases.</source>
-        <translation type="unfinished"></translation>
+        <translation>穩定通道包含最新的穩定 GitHub 發行版本。</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="167"/>
         <source>Search in the Stable channel</source>
-        <translation type="unfinished">在穩定通道中搜尋</translation>
+        <translation>在穩定通道中搜尋</translation>
     </message>
     <message>
         <location filename="../Support/UpdaterPage.ui" line="193"/>
         <source>Update Check Interval</source>
-        <translation type="unfinished">更新檢查間隔</translation>
+        <translation>更新檢查間隔</translation>
     </message>
 </context>
 </TS>

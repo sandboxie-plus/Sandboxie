@@ -466,6 +466,9 @@ static void ProgramControl_RuntimeUpdateBestMatch(
     PROGRAM_CONTROL_RUNTIME_MATCH_STATE *targeted,
     SBIE_RT_MATCH *outMatch)
 {
+    if (outMatch && rule->disabled_target)
+        outMatch->disabled_target_matched = 1;
+
     if (rule->normalized.has_target_box &&
         ProgramControl_ShouldReplaceTargetMatch(
             targeted->has_match,
@@ -769,6 +772,13 @@ int ProgramControl_RuntimeCompileSetting(
 
     if (alertSetting)
         ProgramControl_InitNormalizedRule(valuePart, &rule.normalized);
+    else if (!useRuleExtensions && (list == &ruleset->breakout_process ||
+            list == &ruleset->breakout_folder || list == &ruleset->breakout_document)) {
+        // Parse the suffix once, retaining only the intent to stay sandboxed.
+        // FindTargetSeparator strips the suffix from this private rule copy.
+        rule.disabled_target = ProgramControl_FindTargetSeparator(valuePart) != NULL;
+        ProgramControl_InitNormalizedRule(valuePart, &rule.normalized);
+    }
     else if (!ProgramControl_ParseRuleExtensionsInPlace(valuePart, &rule.normalized, useRuleExtensions))
         return 0;
 

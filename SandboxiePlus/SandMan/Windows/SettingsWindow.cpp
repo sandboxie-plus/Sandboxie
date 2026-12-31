@@ -2125,6 +2125,12 @@ void CSettingsWindow::RefreshPrioritySettings()
 
 void CSettingsWindow::OnRuleExtensionsGlobalToggled(bool checked)
 {
+	if (!checked && !COptionsWindow::ConfirmDisableGlobalRuleExtensions(this)) {
+		QSignalBlocker blocker(ui.chkUseForceBreakoutRuleExtensions);
+		ui.chkUseForceBreakoutRuleExtensions->setChecked(true);
+		return;
+	}
+
 	if (checked) {
 		QMessageBox::StandardButton choice = QMessageBox::warning(
 			this,

@@ -208,6 +208,7 @@ typedef struct _THREAD_DATA {
     WCHAR          *proc_command_line;
 
     ULONG           sh32_shell_execute;
+    BOOLEAN         sh32_deny_breakout;
 
     //
     // shell module: notification trace de-duplication

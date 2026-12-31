@@ -1604,7 +1604,33 @@ public:
 					editedDocuments.append(entry);
 				}
 			}
-			if (extensionMode->currentData().toInt() == 1 && previousMode != 1
+			const int nextMode = extensionMode->currentData().toInt();
+			if (previousMode != 0 && nextMode != 1 && previousMode != nextMode) {
+				QMap<QString, int> modes;
+				QMap<QString, bool> targets;
+				for (const PriorityManagerSource& entry : m_Sources) {
+					const QString name = entry.ini->GetName().toLower();
+					if (entry.pendingSettings.contains(extensionSetting))
+						modes.insert(name, GetUnscopedBoolConfig(entry.pendingSettings.value(extensionSetting)));
+					targets.insert(name, false);
+				}
+				for (int row = 0; row < m_pTree->topLevelItemCount(); ++row) {
+					QTreeWidgetItem* item = m_pTree->topLevelItem(row);
+					if (!item->data(kPriorityManagerPriorityColumn, kPriorityManagerBreakoutRole).toBool()
+						|| item->data(kPriorityManagerStateColumn, Qt::UserRole).toBool()
+						|| item->data(kPriorityManagerRuleColumn, Qt::UserRole).toString().trimmed().isEmpty()
+						|| item->data(kPriorityManagerScopeColumn, Qt::UserRole).toString().trimmed().isEmpty())
+						continue;
+					int index = item->data(kPriorityManagerPriorityColumn, kPriorityManagerSourceRole).toInt();
+					if (index >= 0 && index < m_Sources.size())
+						targets.insert(m_Sources[index].ini->GetName().toLower(), true);
+				}
+				if (!ConfirmRuleExtensionsChange(&dialog, source.ini, previousMode, nextMode, modes, targets)) {
+					extensionMode->setCurrentIndex(extensionMode->findData(previousMode));
+					return;
+				}
+			}
+			if (nextMode == 1 && previousMode != 1
 				&& QMessageBox::warning(&dialog, COptionsWindow::tr("Sandboxie-Plus"),
 					COptionsWindow::tr("Enabling Force/Breakout rule extensions changes how Force* and Breakout* rules are parsed for sandboxed and unsandboxed launches.\n\n"
 						"Use this only if you understand Priority, Recursive, and TargetBox semantics. Enable rule extensions?"),
@@ -3024,7 +3050,7 @@ public:
 					severities[pItem] = qMax(severities.value(pItem), 1);
 					details[pItem].append(COptionsWindow::tr(
 						"Rule extensions are disabled for at least one enabled box using this source; "
-						"Priority, Recursive, and TargetBox are ignored there."));
+						"Priority and Recursive are ignored there. Matching Breakout rules with a target sandbox keep applications in their original sandbox."));
 				}
 			}
 			if (RuleTypeSupportsTargetBox(breakout, type) && !targetBox.isEmpty()

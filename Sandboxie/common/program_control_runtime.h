@@ -72,6 +72,7 @@ typedef struct _SBIE_RT_RULE
     SBIE_NORMALIZED_RULE normalized;
     SBIE_RT_BACKEND_KIND backend_kind;
     void *backend_state;
+    int disabled_target;
 } SBIE_RT_RULE;
 
 typedef struct _SBIE_RT_RULE_LIST
@@ -110,6 +111,8 @@ typedef struct _SBIE_RT_MATCH
     long target_level;
     // A partial match must not be used as a complete policy decision.
     int evaluation_failed;
+    // Independent of the winning rule, including equal-priority overlaps.
+    int disabled_target_matched;
 } SBIE_RT_MATCH;
 
 void ProgramControl_RuntimeInitMatch(SBIE_RT_MATCH *match);

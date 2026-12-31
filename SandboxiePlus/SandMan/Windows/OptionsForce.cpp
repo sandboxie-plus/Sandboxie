@@ -190,10 +190,38 @@ static SB_STATUS ClearUnscopedBoolConfig(const QSharedPointer<CSbieIni>& pBox, c
 	return SB_OK;
 }
 
-static Qt::CheckState GetInheritedRuleExtensionsCheckState(const QSharedPointer<CSbieIni>& pBox, bool defaultValue)
+// Pending assignments have no driver-merged list yet. Visit sources breadth first,
+// keeping the first occurrence for boolean precedence and target detection.
+static QStringList PendingRuleTemplates(const QSharedPointer<CSbieIni>& box, const QStringList& assignments)
+{
+	QStringList names;
+	QStringList pending = assignments;
+	QSet<QString> visited;
+	for (int i = 0; i < pending.size(); ++i) {
+		const QString name = pending.at(i).trimmed();
+		const QString key = name.toLower();
+		if (name.isEmpty() || visited.contains(key))
+			continue;
+		visited.insert(key);
+		names.append(name);
+		pending.append(box->GetTextListTmpl("Template", name));
+	}
+	return names;
+}
+
+static Qt::CheckState GetInheritedRuleExtensionsCheckState(const QSharedPointer<CSbieIni>& pBox, bool defaultValue,
+	const QStringList* assignments = nullptr)
 {
 	// Direct box values precede inherited values in the driver's merged list.
 	const QString setting = "UseForceBreakoutRuleExtensions";
+	if (assignments) {
+		for (const QString& name : PendingRuleTemplates(pBox, *assignments)) {
+			int mode = GetUnscopedBoolConfig(pBox->GetTextListTmpl(setting, name));
+			if (mode >= 0)
+				return EffectiveBoolToCheckState(mode, defaultValue);
+		}
+		return EffectiveBoolToCheckState(GetUnscopedBoolConfig(pBox->GetTextListTmpl(setting, "GlobalSettings")), defaultValue);
+	}
 	const auto localCount = pBox->GetTextList(setting, false).size();
 	const QStringList inheritedValues = pBox->GetTextList(setting, true, false, true).mid(localCount);
 	return EffectiveBoolToCheckState(GetUnscopedBoolConfig(inheritedValues), defaultValue);
@@ -788,6 +816,113 @@ static QString BuildRuleWithExtensionsFromItem(QTreeWidgetItem* pItem, bool brea
 	return finalRule;
 }
 
+static bool HasEnabledBreakoutTarget(const CSbieIni& ini, bool inheritedOnly)
+{
+	for (const QString& setting : { QStringLiteral("BreakoutProcess"), QStringLiteral("BreakoutFolder"), QStringLiteral("BreakoutDocument") }) {
+		// The editor already accounts for local changes, including removals and disables.
+		const auto skip = inheritedOnly ? ini.GetTextList(setting, false).size() : 0;
+		const bool withTemplates = inheritedOnly || ini.GetName().startsWith("Template_", Qt::CaseInsensitive);
+		const QStringList rules = ini.GetTextList(setting, withTemplates, false, inheritedOnly).mid(skip);
+		for (const QString& rule : rules) {
+			const RuleExtensionsUi parsed = ParseRuleExtensionsForUi(rule);
+			if (!parsed.baseRule.trimmed().isEmpty() && !parsed.targetBox.trimmed().isEmpty())
+				return true;
+		}
+	}
+	return false;
+}
+
+// Use the driver's merged template order, with editor values replacing their saved source.
+static bool ConfirmRuleExtensionsChange(QWidget* parent, const QSharedPointer<CSbieIni>& source,
+	int previousMode, int nextMode, QMap<QString, int> modes, QMap<QString, bool> targets,
+	int disableBreakout = -1, const QStringList* assignments = nullptr)
+{
+	if (!source || !source->GetAPI() || previousMode == nextMode || previousMode == 0 || nextMode == 1)
+		return true;
+
+	CBoxAPI* api = source->GetAPI();
+	const QString changed = source->GetName().toLower();
+	const QString setting = "UseForceBreakoutRuleExtensions";
+	const QString global = "globalsettings";
+	auto sections = [&](const QSharedPointer<CSbieIni>& ini) {
+		QStringList names = { ini->GetName().toLower() };
+		const QStringList templates = assignments && names.first() == changed
+			? PendingRuleTemplates(ini, *assignments) : ini->GetTextList("Template", true);
+		for (const QString& name : templates)
+			names.append("template_" + name.trimmed().toLower());
+		return names;
+	};
+	QStringList globals = sections(api->GetGlobalSettings());
+	CSbieIni defaults("DefaultTemplates", api);
+	for (const QString& name : defaults.GetTextList("Template", true))
+		globals.append("template_" + name.trimmed().toLower());
+
+	const auto boxes = api->GetAllBoxes();
+	for (const CSandBoxPtr& box : boxes) {
+		if (!box || !box->IsEnabled())
+			continue;
+		const QString boxName = box->GetName().toLower();
+		if (changed != global && !changed.startsWith("template_") && changed != boxName)
+			continue;
+		const QStringList sources = sections(box) + globals;
+		if (!sources.contains(changed))
+			continue;
+
+		int before = -1, after = -1;
+		for (const QString& name : sources) {
+			if (name != changed && !modes.contains(name)) {
+				CSbieIni ini(name, api);
+				modes.insert(name, GetUnscopedBoolConfig(ini.GetTextList(setting, name.startsWith("template_"))));
+			}
+			if (before < 0)
+				before = name == changed ? previousMode : modes.value(name);
+			if (after < 0)
+				after = name == changed ? nextMode : modes.value(name);
+			if (before >= 0 && after >= 0)
+				break;
+		}
+		if (before != 1 || after == 1)
+			continue;
+		bool breakoutDisabled = box->GetBool("DisableBreakoutRules", false, true, true);
+		if (disableBreakout >= 0 || assignments) {
+			// Unchecking removes the setting, so a later source can still disable breakout.
+			breakoutDisabled = false;
+			for (const QString& name : sources) {
+				int mode = disableBreakout ? 1 : -1;
+				if (name != changed || disableBreakout < 0) {
+					CSbieIni ini(name, api);
+					mode = GetUnscopedBoolConfig(ini.GetTextList("DisableBreakoutRules", name.startsWith("template_")));
+				}
+				if (mode >= 0) {
+					breakoutDisabled = mode == 1;
+					break;
+				}
+			}
+		}
+		if (breakoutDisabled)
+			continue;
+
+		for (const QString& name : sources) {
+			if (!targets.contains(name)) {
+				CSbieIni ini(name, api);
+				targets.insert(name, HasEnabledBreakoutTarget(ini, false));
+			}
+			if (targets.value(name))
+				return QMessageBox::warning(parent, COptionsWindow::tr("Disable Force/Breakout rule extensions?"),
+					COptionsWindow::tr("Some enabled Breakout rules specify a target sandbox. Disabling rule extensions will prevent these rules from routing applications to their target sandbox. Matching applications will remain in their original sandbox.\n\nDo you want to continue?"),
+					QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
+		}
+	}
+	return true;
+}
+
+}
+
+
+bool COptionsWindow::ConfirmDisableGlobalRuleExtensions(QWidget* parent)
+{
+	// Unchecking the global setting removes the direct value.
+	return ConfirmRuleExtensionsChange(parent, theAPI->GetGlobalSettings(), 1, -1, {}, {});
 }
 
 static constexpr int RuleHelpTypeRole = Qt::UserRole + 104;
@@ -1162,7 +1297,8 @@ bool COptionsWindow::IsRuleExtensionsEnabled() const
 		return true;
 	if (state == Qt::Unchecked)
 		return false;
-	return GetInheritedRuleExtensionsCheckState(m_pBox, false) == Qt::Checked;
+	return GetInheritedRuleExtensionsCheckState(m_pBox, false,
+		m_TemplatesChanged && !m_Template ? &m_BoxTemplates : nullptr) == Qt::Checked;
 }
 
 void COptionsWindow::OnRuleExtensionsToggled(int state)
@@ -1172,15 +1308,47 @@ void COptionsWindow::OnRuleExtensionsToggled(int state)
 	if (!ui.chkUseForceBreakoutRuleExtensions->property(kRuleExtensionsPrevStateProperty).isValid())
 		previousState = checkState;
 
-	if (previousState == Qt::PartiallyChecked && checkState == Qt::Checked
-		&& GetInheritedRuleExtensionsCheckState(m_pBox, false) == Qt::Checked) {
+	const QStringList* assignments = m_TemplatesChanged && !m_Template ? &m_BoxTemplates : nullptr;
+	const bool inheritedEnabled = (previousState == Qt::PartiallyChecked || checkState == Qt::PartiallyChecked)
+		&& GetInheritedRuleExtensionsCheckState(m_pBox, false, assignments) == Qt::Checked;
+	if (previousState == Qt::PartiallyChecked && checkState == Qt::Checked && inheritedEnabled) {
 		QSignalBlocker blocker(ui.chkUseForceBreakoutRuleExtensions);
-		ui.chkUseForceBreakoutRuleExtensions->setCheckState(Qt::Unchecked);
-		ui.chkUseForceBreakoutRuleExtensions->setProperty(kRuleExtensionsPrevStateProperty, (int)Qt::Unchecked);
-		OnForcedChanged();
-		RefreshRuleExtensionsDisplayForTree(ui.treeForced, false, false);
-		RefreshRuleExtensionsDisplayForTree(ui.treeBreakout, true, false);
-		return;
+		checkState = Qt::Unchecked;
+		ui.chkUseForceBreakoutRuleExtensions->setCheckState(checkState);
+	}
+
+	// Use the same inherited value for the click and the warning. A template's
+	// effective mode still depends on each sandbox that uses it.
+	auto effectiveMode = [this, inheritedEnabled](Qt::CheckState value) {
+		if (value == Qt::PartiallyChecked)
+			return m_Template ? -1 : (inheritedEnabled ? 1 : 0);
+		return value == Qt::Checked ? 1 : 0;
+	};
+	const int previousMode = effectiveMode(previousState);
+	const int nextMode = effectiveMode(checkState);
+	if (previousMode != 0 && nextMode != 1 && previousMode != nextMode) {
+		bool hasTarget = false;
+		for (int i = 0; i < ui.treeBreakout->topLevelItemCount(); ++i) {
+			QTreeWidgetItem* item = ui.treeBreakout->topLevelItem(i);
+			if (item->data(0, Qt::UserRole).toInt() != eTemplate && item->checkState(0) == Qt::Checked
+				&& !item->data(1, Qt::UserRole).toString().trimmed().isEmpty()
+				&& !item->data(kRuleTargetBoxColumn, Qt::UserRole).toString().trimmed().isEmpty()) {
+				hasTarget = true;
+				break;
+			}
+		}
+		if (!m_Template && !assignments && !hasTarget)
+			hasTarget = HasEnabledBreakoutTarget(*m_pBox, true);
+		int disabled = ui.chkDisableBreakout->isChecked() ? 1 : 0;
+		if (ui.chkDisableBreakout->isChecked() == m_pBox->GetBool("DisableBreakoutRules", false))
+			disabled = -1;
+		if (!ConfirmRuleExtensionsChange(this, m_pBox, previousMode, nextMode, {},
+				{ { m_pBox->GetName().toLower(), hasTarget } }, disabled, assignments)) {
+			QSignalBlocker blocker(ui.chkUseForceBreakoutRuleExtensions);
+			ui.chkUseForceBreakoutRuleExtensions->setCheckState(previousState);
+			ui.chkUseForceBreakoutRuleExtensions->setProperty(kRuleExtensionsPrevStateProperty, (int)previousState);
+			return;
+		}
 	}
 
 	if (checkState == Qt::Checked) {

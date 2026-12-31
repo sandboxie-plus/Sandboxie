@@ -207,7 +207,7 @@ struct USERSERVER_BREAKOUT_RULE_LIST_SCOPE {
 static BOOLEAN UserServer_GetBreakoutDocumentTarget(
     const WCHAR* boxname, const WCHAR* imageName, const WCHAR* path, ULONG length,
     WCHAR* outTarget, ULONG outTargetCch, LONG* outPriority, BOOLEAN* outHasMatch, ULONG* outLevel,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     BOOLEAN use_rule_extensions;
     POOL* pool;
@@ -251,6 +251,8 @@ static BOOLEAN UserServer_GetBreakoutDocumentTarget(
     else {
         UserServer_RuntimeCopyMatch(NULL, &has_target, outTarget, outTargetCch, outPriority, outHasMatch, outLevel);
     }
+    if (breakout_document_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (!rules_loaded || breakout_document_match.evaluation_failed)
         *evaluationFailed = TRUE;
 
@@ -270,7 +272,7 @@ static void UserServer_UpdateBreakoutDocumentWinner(
     BOOLEAN* ioHasTarget,
     WCHAR* ioTarget,
     ULONG ioTargetCch,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     LONG cand_priority = -1;
     ULONG cand_level = (ULONG)-1;
@@ -291,7 +293,7 @@ static void UserServer_UpdateBreakoutDocumentWinner(
         &cand_priority,
         &cand_match,
         &cand_level,
-        evaluationFailed);
+        evaluationFailed, disabledTarget);
 
     if (cand_match && ProgramControl_ShouldReplaceTargetMatch(
             *ioMatch ? 1 : 0,
@@ -323,7 +325,7 @@ static BOOLEAN UserServer_GetCachedBreakoutDocumentTarget(
     LONG* outPriority,
     BOOLEAN* outHasMatch,
     ULONG* outLevel,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     SBIE_RT_MATCH breakout_document_match;
     BOOLEAN has_target = FALSE;
@@ -346,6 +348,8 @@ static BOOLEAN UserServer_GetCachedBreakoutDocumentTarget(
         !breakout_document_match.evaluation_failed && breakout_document_match.matched) {
         UserServer_RuntimeCopyMatch(&breakout_document_match, &has_target, outTarget, outTargetCch, outPriority, outHasMatch, outLevel);
     }
+    if (breakout_document_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (!ruleset || breakout_document_match.evaluation_failed)
         *evaluationFailed = TRUE;
 
@@ -364,7 +368,7 @@ static void UserServer_UpdateCachedBreakoutDocumentWinner(
     BOOLEAN* ioHasTarget,
     WCHAR* ioTarget,
     ULONG ioTargetCch,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     LONG cand_priority = -1;
     ULONG cand_level = (ULONG)-1;
@@ -386,7 +390,7 @@ static void UserServer_UpdateCachedBreakoutDocumentWinner(
         &cand_priority,
         &cand_match,
         &cand_level,
-        evaluationFailed);
+        evaluationFailed, disabledTarget);
 
     if (cand_match && ProgramControl_ShouldReplaceTargetMatch(
             *ioMatch ? 1 : 0,
@@ -422,7 +426,7 @@ static BOOLEAN UserServer_GetCachedBreakoutFolderResult(
     BOOLEAN* outHasTarget,
     WCHAR* outTarget,
     ULONG outTargetCch,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     SBIE_RT_MATCH breakout_folder_match;
     BOOLEAN has_target = FALSE;
@@ -453,6 +457,8 @@ static BOOLEAN UserServer_GetCachedBreakoutFolderResult(
             hostPathKnown,
             hostPathResult,
             &breakout_folder_match);
+    if (breakout_folder_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (breakout_folder_match.evaluation_failed)
         *evaluationFailed = TRUE;
     if (!matched || breakout_folder_match.evaluation_failed || !breakout_folder_match.matched)
@@ -575,7 +581,7 @@ static BOOLEAN UserServer_GetBreakoutFolderPriority(
     const WCHAR* boxname, const WCHAR* imageName, const WCHAR* appPath, ULONG appDirLen,
     BOOLEAN use_rule_extensions, HANDLE sourceProcessId,
     BOOLEAN* hostPathKnown, BOOLEAN* hostPathResult,
-    LONG* outPriority, BOOLEAN* evaluationFailed)
+    LONG* outPriority, BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     BOOLEAN has_priority = FALSE;
     LONG best_priority = -1;
@@ -622,6 +628,8 @@ static BOOLEAN UserServer_GetBreakoutFolderPriority(
                 has_priority = breakout_folder_match.has_priority ? TRUE : FALSE;
                 best_priority = breakout_folder_match.has_priority ? (LONG)breakout_folder_match.priority : -1;
             }
+            if (breakout_folder_match.disabled_target_matched)
+                *disabledTarget = TRUE;
             if (!rules_loaded || breakout_folder_match.evaluation_failed)
                 *evaluationFailed = TRUE;
 
@@ -642,7 +650,7 @@ static BOOLEAN UserServer_GetBreakoutFolderTarget(
     const WCHAR* boxname, const WCHAR* imageName, const WCHAR* appPath, ULONG appDirLen,
     BOOLEAN use_rule_extensions, HANDLE sourceProcessId,
     BOOLEAN* hostPathKnown, BOOLEAN* hostPathResult,
-    WCHAR* outTarget, ULONG outTargetCch, BOOLEAN* evaluationFailed)
+    WCHAR* outTarget, ULONG outTargetCch, BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     POOL* pool;
     SBIE_RT_RULESET ruleset;
@@ -693,6 +701,8 @@ static BOOLEAN UserServer_GetBreakoutFolderTarget(
             has_target = TRUE;
         }
     }
+    if (breakout_folder_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (!rules_loaded || breakout_folder_match.evaluation_failed)
         *evaluationFailed = TRUE;
 
@@ -707,7 +717,7 @@ static BOOLEAN UserServer_GetBreakoutFolderTarget(
 static BOOLEAN UserServer_QueryImageRuleMatch(
     const WCHAR* boxname, const WCHAR* setting, const WCHAR* imageName,
     const WCHAR* appPath, ULONG appPathLen,
-    LONG* outPriority, WCHAR* outTarget, ULONG outTargetCch, BOOLEAN* evaluationFailed)
+    LONG* outPriority, WCHAR* outTarget, ULONG outTargetCch, BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget)
 {
     BOOLEAN use_rule_extensions;
     const WCHAR* matchPath;
@@ -774,6 +784,8 @@ static BOOLEAN UserServer_QueryImageRuleMatch(
     else
         selected_match = &breakout_process_match;
 
+    if (selected_match->disabled_target_matched)
+        *disabledTarget = TRUE;
     if (selected_match->evaluation_failed)
         *evaluationFailed = TRUE;
     if (selected_match->evaluation_failed || !selected_match->matched) {
@@ -2460,6 +2472,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
         LONG fp_priority = -1;
         LONG bp_priority = -1;
         BOOLEAN evaluation_failed = FALSE;
+        BOOLEAN disabled_target = FALSE;
         const BOOLEAN bf_use_rule_extensions = UserServer_UseRuleExtensions(boxname, L"BreakoutFolder");
         BOOLEAN bf_host_path_known = FALSE;
         BOOLEAN bf_host_path_result = FALSE;
@@ -2501,7 +2514,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                 &has_target,
                 targetBox,
                 BOXNAME_COUNT,
-                &evaluation_failed);
+                &evaluation_failed, &disabled_target);
         }
         else {
             UserServer_UpdateBreakoutDocumentWinner(
@@ -2515,7 +2528,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                 &has_target,
                 targetBox,
                 BOXNAME_COUNT,
-                &evaluation_failed);
+                &evaluation_failed, &disabled_target);
         }
 
         // Check the effective launch image as an additional document-rule scope.
@@ -2535,7 +2548,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                     &has_target,
                     targetBox,
                     BOXNAME_COUNT,
-                    &evaluation_failed);
+                    &evaluation_failed, &disabled_target);
             }
             else {
                 UserServer_UpdateBreakoutDocumentWinner(
@@ -2549,7 +2562,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                     &has_target,
                     targetBox,
                     BOXNAME_COUNT,
-                    &evaluation_failed);
+                    &evaluation_failed, &disabled_target);
             }
         }
 
@@ -2585,7 +2598,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                 &fp_priority,
                 NULL,
                 0,
-                &evaluation_failed);
+                &evaluation_failed, &disabled_target);
         }
 
         // BreakoutFolder checks the effective launch path (explicit image path or handler path).
@@ -2612,7 +2625,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                         &bf_has_target,
                         bf_targetBox,
                         BOXNAME_COUNT,
-                        &evaluation_failed);
+                        &evaluation_failed, &disabled_target);
                 }
                 else {
                     bf_match = UserServer_GetBreakoutFolderPriority(
@@ -2625,7 +2638,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                         &bf_host_path_known,
                         &bf_host_path_result,
                         &bf_priority,
-                        &evaluation_failed);
+                        &evaluation_failed, &disabled_target);
                     bf_has_target = UserServer_GetBreakoutFolderTarget(
                         boxname,
                         policyImage,
@@ -2637,7 +2650,7 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
                         &bf_host_path_result,
                         bf_targetBox,
                         BOXNAME_COUNT,
-                        &evaluation_failed);
+                        &evaluation_failed, &disabled_target);
                 }
             }
         }
@@ -2655,12 +2668,14 @@ ULONG UserServer::OpenDocument(WorkerArgs *args)
             &bp_priority,
             bp_targetBox,
             BOXNAME_COUNT,
-            &evaluation_failed);
+            &evaluation_failed, &disabled_target);
 
-        if (evaluation_failed) {
-            // Incomplete policy must not select a weaker rule or lose its target.
+        if (evaluation_failed || disabled_target) {
+            // Neither incomplete policy nor a disabled target can authorize a host launch.
             ((ULONG*)args->rpl_buf)[1] = USER_DOCUMENT_FALLBACK_TO_SOURCE |
                 USER_DOCUMENT_FALLBACK_DENY_BREAKOUT;
+            if (disabled_target)
+                ((ULONG*)args->rpl_buf)[1] |= USER_DOCUMENT_FALLBACK_DISABLED_TARGET;
             return STATUS_SUCCESS;
         }
 

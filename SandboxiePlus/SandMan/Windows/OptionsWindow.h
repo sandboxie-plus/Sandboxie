@@ -29,6 +29,7 @@ public:
 
 	static void		TriggerPathReload();
 	static void		ShowForceBreakoutPriority(QWidget* parent);
+	static bool		ConfirmDisableGlobalRuleExtensions(QWidget* parent);
 
 	enum EntryTypes {
 		eUndefined = 0,

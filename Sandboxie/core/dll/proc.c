@@ -2042,7 +2042,7 @@ _FX BOOL Proc_CreateProcessInternalW(
 
     SaveCurrentDirectory = lpCurrentDirectory;
 
-    BOOLEAN ignore_breakout = Proc_ShouldIgnoreBreakout();
+    BOOLEAN ignore_breakout = TlsData->sh32_deny_breakout || Proc_ShouldIgnoreBreakout();
 
     lpCurrentDirectory = Proc_SelectCurrentDirectory(lpCurrentDirectory);
 

@@ -138,7 +138,7 @@ static bool ProcessServer_GetBreakoutProcessMatch(
     WCHAR* outTarget, size_t outTargetCch,
     BOOLEAN* outHasTarget,
     BOOLEAN* outHasPriority, LONG* outPriority,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget = NULL)
 {
     const BOOLEAN use_rule_extensions = ProcessServer_UseRuleExtensions(boxname);
     POOL* pool;
@@ -186,6 +186,8 @@ static bool ProcessServer_GetBreakoutProcessMatch(
             &force_process_match,
             &force_children_match,
             &breakout_process_match) ? TRUE : FALSE;
+    if (disabledTarget && breakout_process_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (breakout_process_match.evaluation_failed) {
         *evaluationFailed = TRUE;
         ProgramControl_RuntimeFreeRuleset(&ruleset);
@@ -205,7 +207,7 @@ static bool ProcessServer_GetBreakoutFolderTarget(
     HANDLE sourceProcessId, BOOLEAN* hostPathKnown, BOOLEAN* hostPathResult,
     WCHAR* outTarget, size_t outTargetCch,
     BOOLEAN* outHasPriority, LONG* outPriority,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget = NULL)
 {
     const BOOLEAN use_rule_extensions = ProcessServer_UseRuleExtensions(boxname);
     POOL* pool;
@@ -258,6 +260,8 @@ static bool ProcessServer_GetBreakoutFolderTarget(
             hostPathKnown,
             hostPathResult,
             &breakout_folder_match);
+    if (disabledTarget && breakout_folder_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (breakout_folder_match.evaluation_failed) {
         *evaluationFailed = TRUE;
         ProgramControl_RuntimeFreeRuleset(&ruleset);
@@ -282,7 +286,7 @@ static bool ProcessServer_GetBreakoutDocumentMatch(
     WCHAR* outTarget,
     size_t outTargetCch,
     ULONG* outLevel,
-    BOOLEAN* evaluationFailed)
+    BOOLEAN* evaluationFailed, BOOLEAN* disabledTarget = NULL)
 {
     const BOOLEAN use_rule_extensions = ProcessServer_UseRuleExtensions(boxname);
     POOL* pool;
@@ -327,6 +331,8 @@ static bool ProcessServer_GetBreakoutDocumentMatch(
             docPath,
             docPathLen,
             &breakout_document_match) ? TRUE : FALSE;
+    if (disabledTarget && breakout_document_match.disabled_target_matched)
+        *disabledTarget = TRUE;
     if (breakout_document_match.evaluation_failed) {
         *evaluationFailed = TRUE;
         ProgramControl_RuntimeFreeRuleset(&ruleset);
@@ -2190,6 +2196,9 @@ MSG_HEADER *ProcessServer::RunSandboxedHandler(MSG_HEADER *msg)
                         //
 
                         BOOLEAN evaluation_failed = FALSE;
+                        BOOLEAN process_disabled_target = FALSE;
+                        BOOLEAN folder_disabled_target = FALSE;
+                        BOOLEAN document_disabled_target = FALSE;
                         const BOOLEAN breakout_rules_enabled = ProcessServer_AreBreakoutRulesEnabled(boxname);
                         bool breakout_process = false;
                         BOOLEAN breakout_process_has_target = FALSE;
@@ -2208,7 +2217,7 @@ MSG_HEADER *ProcessServer::RunSandboxedHandler(MSG_HEADER *msg)
                                 &breakout_process_has_target,
                                 &breakout_process_has_priority,
                                 &breakout_process_priority,
-                                &evaluation_failed);
+                                &evaluation_failed, &process_disabled_target);
                         }
                         if (!breakout_rules_enabled)
                             breakout_process = false;
@@ -2242,7 +2251,7 @@ MSG_HEADER *ProcessServer::RunSandboxedHandler(MSG_HEADER *msg)
                                 BOXNAME_COUNT,
                                 &breakout_folder_has_priority,
                                 &breakout_folder_priority,
-                                &evaluation_failed);
+                                &evaluation_failed, &folder_disabled_target);
                         }
                         if (!breakout_rules_enabled)
                             breakout_folder = false;
@@ -2269,7 +2278,7 @@ MSG_HEADER *ProcessServer::RunSandboxedHandler(MSG_HEADER *msg)
                                     cand_target,
                                     BOXNAME_COUNT,
                                     &cand_level,
-                                    &evaluation_failed)) {
+                                    &evaluation_failed, &document_disabled_target)) {
                                 breakout_document = true;
                                 breakout_document_has_priority = cand_has_priority;
                                 breakout_document_priority = cand_priority;
@@ -2294,7 +2303,7 @@ MSG_HEADER *ProcessServer::RunSandboxedHandler(MSG_HEADER *msg)
                                         cand_target,
                                         BOXNAME_COUNT,
                                         &cand_level,
-                                        &evaluation_failed)) {
+                                        &evaluation_failed, &document_disabled_target)) {
                                     if (!breakout_document || ProgramControl_ShouldReplaceTargetMatch(
                                             breakout_document ? 1 : 0,
                                             breakout_document_has_priority ? 1 : 0,
@@ -2330,6 +2339,15 @@ MSG_HEADER *ProcessServer::RunSandboxedHandler(MSG_HEADER *msg)
                                 breakout_document_has_priority = FALSE;
                                 breakout_document_priority = -1;
                             }
+                        }
+
+                        // Check eligible source matches before any ordinary breakout or Force destination wins.
+                        if ((breakout_process && process_disabled_target) ||
+                                (breakout_folder && folder_disabled_target) ||
+                                (breakout_document && document_disabled_target)) {
+                            lvl = 0;
+                            err = ERROR_NOT_SUPPORTED;
+                            goto end;
                         }
 
                         if (breakout_process || breakout_folder || breakout_document) {

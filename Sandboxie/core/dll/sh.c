@@ -556,9 +556,37 @@ _FX BOOL SH32_BreakoutDocument(const WCHAR* path, ULONG len, const WCHAR *create
 //---------------------------------------------------------------------------
 
 
+static BOOL SH32_ExecuteInSource(SHELLEXECUTEINFOW *lpExecInfo);
+
 _FX BOOL SH32_ShellExecuteExW(SHELLEXECUTEINFOW *lpExecInfo)
 {
     THREAD_DATA *TlsData = Dll_GetTlsData(NULL);
+    BOOLEAN previousDeny = TlsData->sh32_deny_breakout;
+    ULONG fallback = 0;
+    BOOL result;
+
+    if (!previousDeny && lpExecInfo->lpFile &&
+            !SH32_ShouldSkipDocumentBreakoutPrecheck(lpExecInfo->lpFile, lpExecInfo->lpParameters) &&
+            SH32_BreakoutDocumentEx(lpExecInfo->lpFile, wcslen(lpExecInfo->lpFile), NULL, NULL, &fallback))
+        return TRUE;
+
+    // A handler started by ShellExecute must not retry a denied document as a
+    // plain process breakout. Keep the decision scoped to this shell call.
+    if (fallback & USER_DOCUMENT_FALLBACK_DISABLED_TARGET)
+        TlsData->sh32_deny_breakout = TRUE;
+
+    ++TlsData->sh32_shell_execute;
+    __try {
+        result = SH32_ExecuteInSource(lpExecInfo);
+    } __finally {
+        --TlsData->sh32_shell_execute;
+        TlsData->sh32_deny_breakout = previousDeny;
+    }
+    return result;
+}
+
+static BOOL SH32_ExecuteInSource(SHELLEXECUTEINFOW *lpExecInfo)
+{
     BOOL CallSystem = TRUE;
     const WCHAR *verb;
     WCHAR *path, *pArgs = NULL;
@@ -568,21 +596,8 @@ _FX BOOL SH32_ShellExecuteExW(SHELLEXECUTEINFOW *lpExecInfo)
     BOOLEAN is_explore_verb;
 
     //
-    // check if the request is to open a file located in a break out folder
-    //
-
-    if (lpExecInfo->lpFile) {
-
-        if (!SH32_ShouldSkipDocumentBreakoutPrecheck(lpExecInfo->lpFile, lpExecInfo->lpParameters) &&
-                SH32_BreakoutDocument(lpExecInfo->lpFile, wcslen(lpExecInfo->lpFile), NULL, NULL))
-            return TRUE;
-    }
-
-    //
     // check if the request is to open a directory
     //
-
-    ++TlsData->sh32_shell_execute;
 
     verb = lpExecInfo->lpVerb;
 
@@ -670,8 +685,6 @@ _FX BOOL SH32_ShellExecuteExW(SHELLEXECUTEINFOW *lpExecInfo)
 
     if (FreePath)
         HeapFree(GetProcessHeap(), 0, path);
-
-    --TlsData->sh32_shell_execute;
 
     SetLastError(err);
     return b;

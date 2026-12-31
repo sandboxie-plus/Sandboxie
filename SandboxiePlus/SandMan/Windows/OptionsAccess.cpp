@@ -100,12 +100,14 @@ void COptionsWindow::UpdateAccessPolicy()
 	}
 }
 
-QTreeWidgetItem* COptionsWindow::GetAccessEntry(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path)
+QTreeWidgetItem* COptionsWindow::GetAccessEntry(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path, bool bEnabledOnly)
 {
 	QTreeWidget* pTree = GetAccessTree(Type);
 	for (int i = 0; i < pTree->topLevelItemCount(); i++)
 	{
 		QTreeWidgetItem* pItem = pTree->topLevelItem(i);
+		if (bEnabledOnly && pItem->checkState(0) != Qt::Checked)
+			continue;
 		if (pItem->data(0, Qt::UserRole).toInt() == Type
 			&& pItem->data(1, Qt::UserRole).toString().compare(Program, Qt::CaseInsensitive) == 0
 			&& pItem->data(2, Qt::UserRole).toInt() == Mode

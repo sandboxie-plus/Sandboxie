@@ -454,6 +454,7 @@ protected:
 	QWidget* ConvertToTree(QTabWidget* pTabs);
 
 	QWidget* AddConfigSearch(QTabWidget* pTabs);
+	void SetSearchEnabled(bool bEnabled);
 
 	virtual void OnTab(QWidget* pTab) = 0;
 
@@ -463,11 +464,11 @@ protected:
 	QLineEdit* m_pSearch;
 	QTreeWidget* m_pTree;
 
-	QWidget* m_pCurrentTab;
+	QWidget* m_pCurrentTab = nullptr;
 
 private:
 	void SetSearchHighlight(QWidget* pWidget);
-	void SelectSearchPage();
+	bool SelectSearchPage(bool bAuto = false);
 	QTimer m_SearchTimer;
 	int m_SearchI;
 	int m_SearchJ;

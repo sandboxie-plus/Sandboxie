@@ -175,6 +175,12 @@ CConfigDialog::CConfigDialog(QWidget* parent)
 	connect(pNext, &QAction::triggered, this, &CConfigDialog::OnSearchOption);
 }
 
+static QTabWidget* GetSubTabs(QWidget* pPage)
+{
+	QGridLayout* pGrid = qobject_cast<QGridLayout*>(pPage->layout());
+	return pGrid && pGrid->count() ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
+}
+
 QWidget* CConfigDialog::ConvertToTree(QTabWidget* pTabWidget)
 {
 	QWidget* pAltView = new QWidget(this);
@@ -203,8 +209,7 @@ QWidget* CConfigDialog::ConvertToTree(QTabWidget* pTabWidget)
 		//pItem->setData(1, Qt::UserRole, k);
 		pItem->setData(1, Qt::UserRole, m_pStack->count());
 		pItem->setIcon(0, pTabWidget->tabIcon(i));
-		QGridLayout* pGrid = qobject_cast<QGridLayout*>(pTabWidget->widget(i)->layout());
-		QTabWidget* pSubTabs = pGrid ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
+		QTabWidget* pSubTabs = GetSubTabs(pTabWidget->widget(i));
 		if (!pSubTabs) {
 			pItem->setData(0, Qt::UserRole, m_pStack->count());
 			m_pStack->addWidget(pTabWidget->widget(i--));
@@ -311,8 +316,7 @@ QWidget* CConfigDialog__SearchTree(QTreeWidget* pTree, QStackedLayout* pStack, c
 QWidget* CConfigDialog__SearchTabs(QTabWidget* pTabWidget, const QString& Text, int& I, int& J, int& Pos)
 {
 	for (; I < pTabWidget->count(); I++) {
-		QGridLayout* pGrid = qobject_cast<QGridLayout*>(pTabWidget->widget(I)->layout());
-		QTabWidget* pSubTabs = pGrid ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
+		QTabWidget* pSubTabs = GetSubTabs(pTabWidget->widget(I));
 		if (!pSubTabs) {
 			QWidget* parent = pTabWidget->widget(I);
 			if (QWidget* pWidget = CConfigDialog__SearchWidget(parent, Text, Pos))
@@ -337,6 +341,13 @@ QWidget* CConfigDialog::AddConfigSearch(QTabWidget* pTabs)
 	return m_pSearch;
 }
 
+void CConfigDialog::SetSearchEnabled(bool bEnabled)
+{
+	if (!bEnabled)
+		m_SearchTimer.stop();
+	m_pSearch->setEnabled(bEnabled);
+}
+
 void CConfigDialog::SetSearchHighlight(QWidget* pWidget)
 {
 	if (m_LastFound)
@@ -349,14 +360,32 @@ void CConfigDialog::SetSearchHighlight(QWidget* pWidget)
 	}
 }
 
-void CConfigDialog::SelectSearchPage()
+bool CConfigDialog::SelectSearchPage(bool bAuto)
 {
-	QTreeWidgetItem* pItem = m_pTree->topLevelItem(m_SearchI);
-	if (pItem && pItem->childCount() > 0)
-		pItem = pItem->child(m_SearchJ);
-	if (!pItem) return;
-	m_pTree->setCurrentItem(pItem, 0);
-	OnItemClicked(pItem, 0);
+	// Opening a disabled page can prompt for a certificate. Wait for Enter.
+	if (m_pTree) {
+		QTreeWidgetItem* pItem = m_pTree->topLevelItem(m_SearchI);
+		if (pItem && pItem->childCount() > 0)
+			pItem = pItem->child(m_SearchJ);
+		if (!pItem)
+			return false;
+		QWidget* pPage = m_pStack->widget(pItem->data(0, Qt::UserRole).toInt());
+		if (bAuto && !pPage->isEnabled())
+			return false;
+		m_pTree->setCurrentItem(pItem, 0);
+		OnItemClicked(pItem, 0);
+	}
+	else {
+		QWidget* pPage = m_pTabs->widget(m_SearchI);
+		QTabWidget* pSubTabs = GetSubTabs(pPage);
+		if (pSubTabs)
+			pPage = pSubTabs->widget(m_SearchJ);
+		if (bAuto && !pPage->isEnabled())
+			return false;
+		m_pTabs->setCurrentIndex(m_SearchI);
+		if (pSubTabs) pSubTabs->setCurrentIndex(m_SearchJ);
+	}
+	return true;
 }
 
 void CConfigDialog::OnSearchOption()
@@ -364,24 +393,17 @@ void CConfigDialog::OnSearchOption()
 	const bool bAuto = sender() == &m_SearchTimer;
 	m_SearchTimer.stop();
 	QString Text = m_pSearch->text().toLower();
-	if (Text.isEmpty() || (bAuto && !m_pSearch->hasFocus()))
+	if (!m_pSearch->isEnabled() || Text.isEmpty() || (bAuto && !m_pSearch->hasFocus()))
 		return;
 
 	QWidget* pWidget = NULL;
-	if (m_pTree) {
+	if (m_pTree)
 		pWidget = CConfigDialog__SearchTree(m_pTree, m_pStack, Text, m_SearchI, m_SearchJ, m_SearchP);
-		if (pWidget)
-			SelectSearchPage();
-	}
-	else if(m_pTabs) {
+	else if (m_pTabs)
 		pWidget = CConfigDialog__SearchTabs(m_pTabs, Text, m_SearchI, m_SearchJ, m_SearchP);
-		if (pWidget) {
-			QGridLayout* pGrid = qobject_cast<QGridLayout*>(m_pTabs->widget(m_SearchI)->layout());
-			QTabWidget* pSubTabs = pGrid ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
-			m_pTabs->setCurrentIndex(m_SearchI);
-			if (pSubTabs) pSubTabs->setCurrentIndex(m_SearchJ);
-		}
-	}
+
+	if (pWidget && !SelectSearchPage(bAuto))
+		return;
 
 	SetSearchHighlight(pWidget);
 	if (pWidget)

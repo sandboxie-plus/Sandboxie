@@ -631,6 +631,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	// edit
 	ApplyIniEditFont();
 
+	m_PendingChanges.ExcludeValue(m_pSearch);
 	connect(ui.btnEditIni, SIGNAL(clicked(bool)), this, SLOT(OnEditIni()));
 	connect(ui.chkValidateIniKeys, SIGNAL(stateChanged(int)), this, SLOT(OnIniValidationToggled(int)));
 	connect(ui.chkEnableTooltips, SIGNAL(stateChanged(int)), this, SLOT(OnTooltipToggled(int)));
@@ -804,7 +805,7 @@ void COptionsWindow::OnAutoCompletionModeChanged(int state)
 
 void COptionsWindow::OnSetTree()
 {
-	if (!ui.tabs) return;
+	if (!ui.tabs || m_IniEditing) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
 	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
@@ -1924,9 +1925,9 @@ void COptionsWindow::UpdateCurrentTab()
 	}
 	else if (m_pCurrentTab == ui.tabStart || m_pCurrentTab == ui.tabForce)
 	{
-		if (IsAccessEntrySet(eIPC, "!<StartRunAccess>", eClosed, "*"))
+		if (GetAccessEntry(eIPC, "!<StartRunAccess>", eClosed, "*", true))
 			ui.radStartSelected->setChecked(true);
-		else if (IsAccessEntrySet(eIPC, "<StartRunAccess>", eClosed, "*"))
+		else if (GetAccessEntry(eIPC, "<StartRunAccess>", eClosed, "*", true))
 			ui.radStartExcept->setChecked(true);
 		else
 			ui.radStartAll->setChecked(true);
@@ -1934,7 +1935,7 @@ void COptionsWindow::UpdateCurrentTab()
 		CopyGroupToList("<StartRunAccess>", ui.treeStart);
 		CopyGroupToList("<StartRunAccessDisabled>", ui.treeStart, true);
 
-		OnRestrictStart();
+		ui.chkStartBlockMsg->setEnabled(!ui.radStartAll->isChecked());
 		m_PendingChanges.CaptureItemBaselines(m_pTree, ui.treeStart);
 		if (!m_StartRadioBaselineLoaded) {
 			m_PendingChanges.CaptureRadioButtonBaseline(ui.radStartAll);
@@ -1978,6 +1979,7 @@ void COptionsWindow::UpdateCurrentTab()
 void COptionsWindow::SetIniEdit(bool bEnable)
 {
 	m_IniEditing = bEnable;
+	SetSearchEnabled(!bEnable);
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}

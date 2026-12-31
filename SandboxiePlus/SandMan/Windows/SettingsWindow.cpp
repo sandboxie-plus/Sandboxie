@@ -967,6 +967,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	connect(ui.btnSelectIniFont, SIGNAL(clicked(bool)), this, SLOT(OnSelectIniEditFont()));
 	connect(ui.btnResetIniFont, SIGNAL(clicked(bool)), this, SLOT(OnResetIniEditFont()));
+	m_PendingChanges.ExcludeValue(m_pSearch);
 	connect(ui.btnEditIni, SIGNAL(clicked(bool)), this, SLOT(OnEditIni()));
 	connect(ui.btnEditorSettings, SIGNAL(clicked(bool)), this, SLOT(OnEditorSettings()));
 	connect(ui.chkValidateIniKeys, SIGNAL(stateChanged(int)), this, SLOT(OnIniValidationToggled(int)));
@@ -1111,7 +1112,7 @@ void CSettingsWindow::OnResetUiFont()
 
 void CSettingsWindow::OnSetTree()
 {
-	if (!ui.tabs) return;
+	if (!ui.tabs || m_IniEditing || ui.tabs->tabBar()->isHidden()) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
 	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
@@ -1166,10 +1167,9 @@ void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
 	if (bExclusive) {
 		if (ui.tabs)
 			ui.tabs->tabBar()->setVisible(false);
-		else {
+		else
 			m_pTree->setVisible(false);
-			m_pSearch->setVisible(false);
-		}
+		m_pSearch->setVisible(false);
 	}
 
 	if (bExec)
@@ -3234,6 +3234,7 @@ void CSettingsWindow::LoadTemplates()
 void CSettingsWindow::SetIniEdit(bool bEnable)
 {
 	m_IniEditing = bEnable;
+	SetSearchEnabled(!bEnable);
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}

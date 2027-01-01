@@ -2,6 +2,7 @@
 #include "Variant.h"
 //#include "../../zlib/zlib.h"
 #include "Exception.h"
+#include <memory>
 //#include "Strings.h"
 
 CVariant::CVariant(EType Type)
@@ -193,8 +194,10 @@ uint32 CVariant::ReadHeader(const CBuffer* pPacket, EType* pType)
 			Size = pPacket->ReadValue<uint8>();
 		else if ((Type & VAR_LEN_MASK) == VAR_LEN16)
 			Size = pPacket->ReadValue<uint16>();
-		else //if ((Type & VAR_LEN_MASK) == VAR_LEN32) // VAR_LEN32 or packed in eider case teh length is 32 bit 
+		else if ((Type & VAR_LEN_MASK) == VAR_LEN32)
 			Size = pPacket->ReadValue<uint32>();
+		else // VAR_LEN64: a length field has at most 32 bits, variants are limited to 4 GB
+			throw CException(L"invalid variant header");
 	}
 	else if ((Type & VAR_TYPE_MASK) == VAR_TYPE_EMPTY)
 		Size = 0;
@@ -460,10 +463,24 @@ void CVariant::GetInt(size_t Size, void* Value) const
 
 	if(Variant->Type != VAR_TYPE_SINT && Variant->Type != VAR_TYPE_UINT)
 		throw CException(L"Int Value can not be pulled form a incomatible type");
+	if (Variant->Size == 0)
+	{
+		memset(Value, 0, Size);
+		return;
+	}
+
+	// A negative signed value is extended with 0xFF, everything else with 0.
+	byte Fill = (Variant->Type == VAR_TYPE_SINT && (Variant->Payload[Variant->Size - 1] & 0x80)) ? 0xFF : 0x00;
+
 	if (Size < Variant->Size)
 	{
+		// The bytes cut off must be all 0, or (a negative signed value) all
+		// 0xFF with the sign still in the bytes kept.
+		byte Cut = Variant->Payload[Size];
+		if (Cut != 0x00 && !(Cut == 0xFF && Fill == 0xFF && Size > 0 && (Variant->Payload[Size - 1] & 0x80)))
+			throw CException(L"Int Value pulled is shorter than int value present");
 		for (size_t i = Size; i < Variant->Size; i++) {
-			if (Variant->Payload[i] != 0)
+			if (Variant->Payload[i] != Cut)
 				throw CException(L"Int Value pulled is shorter than int value present");
 		}
 	}
@@ -472,7 +489,7 @@ void CVariant::GetInt(size_t Size, void* Value) const
 		memcpy(Value, Variant->Payload, Size);
 	else {
 		memcpy(Value, Variant->Payload, Variant->Size);
-		memset((byte*)Value + Variant->Size, 0, Size - Variant->Size);
+		memset((byte*)Value + Variant->Size, Fill, Size - Variant->Size);
 	}
 }
 
@@ -509,7 +526,11 @@ std::wstring CVariant::ToWString() const
 	const SVariant* Variant = Val();
 	std::wstring wstr;
 	if(Variant->Type == VAR_TYPE_UNICODE)
+	{
+		if (Variant->Size % sizeof(wchar_t))
+			throw CException(L"invalid UTF-16 length");
 		wstr = std::wstring((wchar_t*)Variant->Payload, Variant->Size/sizeof(wchar_t));
+	}
 	else if(Variant->Type == VAR_TYPE_ASCII || Variant->Type == VAR_TYPE_BYTES)
 	{
 		std::string str = std::string((char*)Variant->Payload, Variant->Size);
@@ -622,11 +643,14 @@ void CVariant::SVariant::Init(EType type, size_t size, const void* payload, bool
 std::map<std::string, CVariant>* CVariant::SVariant::Map() const
 {
 	if (Access == eWriteOnly) 
-		throw new CException(L"Variant is being writen to");
+		throw CException(L"Variant is being writen to");
 	if(Container.Map == NULL)
 	{
+		// Parsed into a local map and published only when complete: a packet
+		// that fails half way throws on every access, it never leaves a
+		// partial map behind.
 		CBuffer Packet(Payload, Size, true);
-		Container.Map = new std::map<std::string, CVariant>;
+		std::unique_ptr<std::map<std::string, CVariant>> pMap(new std::map<std::string, CVariant>);
 		for(size_t Pos = Packet.GetPosition(); Packet.GetPosition() - Pos < Size; )
 		{
 			uint8 Len = Packet.ReadValue<uint8>();
@@ -637,9 +661,11 @@ std::map<std::string, CVariant>* CVariant::SVariant::Map() const
 			CVariant Temp;
 			Temp.FromPacket(&Packet,true);
 
-			// Note: this wil fail if the entry is already in the std::map
-			Container.Map->insert(std::map<std::string, CVariant>::value_type(Name.c_str(), Temp));
+			// A key used twice: refused, readers would disagree which value counts.
+			if (!pMap->insert(std::map<std::string, CVariant>::value_type(Name, Temp)).second)
+				throw CException(L"duplicate variant key");
 		}
+		Container.Map = pMap.release();
 	}
 	return Container.Map;
 }
@@ -647,18 +673,20 @@ std::map<std::string, CVariant>* CVariant::SVariant::Map() const
 std::vector<CVariant>* CVariant::SVariant::List() const
 {
 	if (Access == eWriteOnly) 
-		throw new CException(L"Variant is being writen to");
+		throw CException(L"Variant is being writen to");
 	if(Container.List == NULL)
 	{
+		// Published only when complete, as Map().
 		CBuffer Packet(Payload, Size, true);
-		Container.List = new std::vector<CVariant>;
+		std::unique_ptr<std::vector<CVariant>> pList(new std::vector<CVariant>);
 		for(size_t Pos = Packet.GetPosition(); Packet.GetPosition() - Pos < Size; )
 		{
 			CVariant Temp;
 			Temp.FromPacket(&Packet,true);
 
-			Container.List->push_back(Temp);
+			pList->push_back(Temp);
 		}
+		Container.List = pList.release();
 	}
 	return Container.List;
 }
@@ -666,21 +694,24 @@ std::vector<CVariant>* CVariant::SVariant::List() const
 std::map<CVariant::SVariant::TIndex, CVariant>* CVariant::SVariant::IMap() const
 {
 	if (Access == eWriteOnly) 
-		throw new CException(L"Variant is being writen to");
+		throw CException(L"Variant is being writen to");
 	if(Container.Index == NULL)
 	{
+		// Published only when complete, as Map().
 		CBuffer Packet(Payload, Size, true);
-		Container.Index = new std::map<TIndex, CVariant>;
+		std::unique_ptr<std::map<TIndex, CVariant>> pIndex(new std::map<TIndex, CVariant>);
 		for(size_t Pos = Packet.GetPosition(); Packet.GetPosition() - Pos < Size; )
 		{
 			uint32 Id = Packet.ReadValue<uint32>();
-			
+
 			CVariant Temp;
 			Temp.FromPacket(&Packet,true);
 
-			// Note: this wil fail if the entry is already in the std::map
-			Container.Index->insert(std::map<TIndex, CVariant>::value_type(TIndex{ Id }, Temp));
+			// An index used twice: refused, as a duplicate map key.
+			if (!pIndex->insert(std::map<TIndex, CVariant>::value_type(TIndex{ Id }, Temp)).second)
+				throw CException(L"duplicate variant index");
 		}
+		Container.Index = pIndex.release();
 	}
 	return Container.Index;
 }
@@ -697,7 +728,8 @@ void CVariant::SVariant::MkPayload(CBuffer& Buffer) const
 				for (auto I = pMap->begin(); I != pMap->end(); ++I)
 				{
 					const std::string& sKey = I->first;
-					ASSERT(sKey.length() < 0xFF);
+					if (sKey.length() > 0xFF) // the key length is serialized as uint8
+						throw CException(L"variant key too long");
 					uint8 Len = (uint8)sKey.length();
 					Buffer.WriteValue<uint8>(Len);
 					Buffer.WriteData(sKey.c_str(), Len);
@@ -933,6 +965,7 @@ void CVariant::SVariant::Remove(uint32 Index)
 			while(Index--)
 				I++;
 			pList->erase(I);
+			break;
 		}
 		case VAR_TYPE_INDEX:
 		{
@@ -1087,12 +1120,14 @@ void CVariant::BeginMap()
 void CVariant::WriteValue(const char* Name, EType Type, size_t Size, const void* Value)
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 	if (m_Variant->Type != VAR_TYPE_MAP)
-		throw new CException(L"Variant is not a map");
+		throw CException(L"Variant is not a map");
 
-	ASSERT(strlen(Name) < 0xFF);
-	uint8 Len = (uint8)strlen(Name);
+	size_t uLen = strlen(Name);
+	if (uLen > 0xFF) // the key length is serialized as uint8
+		throw CException(L"variant key too long");
+	uint8 Len = (uint8)uLen;
 	m_Variant->Container.Buffer->WriteValue<uint8>(Len);
 	m_Variant->Container.Buffer->WriteData(Name, Len);
 
@@ -1102,12 +1137,14 @@ void CVariant::WriteValue(const char* Name, EType Type, size_t Size, const void*
 void CVariant::WriteVariant(const char* Name, const CVariant& Variant)
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 	if (m_Variant->Type != VAR_TYPE_MAP)
-		throw new CException(L"Variant is not a map");
+		throw CException(L"Variant is not a map");
 
-	ASSERT(strlen(Name) < 0xFF);
-	uint8 Len = (uint8)strlen(Name);
+	size_t uLen = strlen(Name);
+	if (uLen > 0xFF) // the key length is serialized as uint8
+		throw CException(L"variant key too long");
+	uint8 Len = (uint8)uLen;
 	m_Variant->Container.Buffer->WriteValue<uint8>(Len);
 	m_Variant->Container.Buffer->WriteData(Name, Len);
 
@@ -1154,9 +1191,9 @@ void CVariant::BeginList()
 void CVariant::WriteValue(EType Type, size_t Size, const void* Value)
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 	if (m_Variant->Type != VAR_TYPE_LIST)
-		throw new CException(L"Variant is not a list");
+		throw CException(L"Variant is not a list");
 
 	ToPacket(m_Variant->Container.Buffer, Type, Size, Value);
 }
@@ -1164,9 +1201,9 @@ void CVariant::WriteValue(EType Type, size_t Size, const void* Value)
 void CVariant::WriteVariant(const CVariant& Variant)
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 	if (m_Variant->Type != VAR_TYPE_LIST)
-		throw new CException(L"Variant is not a list");
+		throw CException(L"Variant is not a list");
 
 	Variant.ToPacket(m_Variant->Container.Buffer);
 }
@@ -1243,9 +1280,9 @@ void CVariant::BeginIMap()
 void CVariant::WriteValue(uint32 Index, EType Type, size_t Size, const void* Value)
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 	if (m_Variant->Type != VAR_TYPE_INDEX)
-		throw new CException(L"Variant is not a imap");
+		throw CException(L"Variant is not a imap");
 
 	m_Variant->Container.Buffer->WriteValue<uint32>(Index);
 
@@ -1255,9 +1292,9 @@ void CVariant::WriteValue(uint32 Index, EType Type, size_t Size, const void* Val
 void CVariant::WriteVariant(uint32 Index, const CVariant& Variant)
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 	if (m_Variant->Type != VAR_TYPE_INDEX)
-		throw new CException(L"Variant is not a imap");
+		throw CException(L"Variant is not a imap");
 
 	m_Variant->Container.Buffer->WriteValue<uint32>(Index);
 
@@ -1270,7 +1307,7 @@ void CVariant::WriteVariant(uint32 Index, const CVariant& Variant)
 void CVariant::Finish()
 {
 	if (m_Variant->Access != eWriteOnly) 
-		throw new CException(L"Variant is not being writen to");
+		throw CException(L"Variant is not being writen to");
 
 	m_Variant->Access = eReadOnly;
 	m_Variant->Size = (uint32)m_Variant->Container.Buffer->GetSize();
@@ -1284,9 +1321,9 @@ void CVariant::Finish()
 
 void WritePacket(const std::string& Name, const CVariant& Packet, CBuffer& Buffer)
 {
-	ASSERT(Name.length() < 0xFF);
+	if (Name.length() > 0x7F) // ReadPacket takes 7 bits of the name length
+		throw CException(L"packet name too long");
 	uint8 Len = (uint8)Name.length();
-	ASSERT(Len < 0x7F);
 	Buffer.WriteValue<uint8>(Len);							// [uint8 - NameLen]
 	Buffer.WriteData((byte*)Name.c_str(), Name.length());	// [bytes - Name]
 	Packet.ToPacket(&Buffer);								// [uint8 Type][uint32/uint16/uint8 - PaylaodLen][bytes - Paylaod]
@@ -1344,4 +1381,4 @@ void ReadPacket(const CBuffer& Buffer, std::string& Name, CVariant& Packet)
 //	Buffer.ShiftData(sizeof(uint8) + Len + Size);
 //
 //	return true;
-//}
+//}

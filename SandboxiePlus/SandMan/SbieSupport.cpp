@@ -372,18 +372,19 @@ QString CSbieCert::CertificatePath() const
 #ifdef _WIN32
 	if (theAPI && theAPI->IsConnected())
 		return theAPI->GetSbiePath() + "\\Certificate.dat";
-#elif defined(PRODUCT_WINEBOXIE)
-	// beside the configuration, where the backend reads it
-	if (theAPI && theAPI->IsConnected())
-		return theAPI->GetConfigDir() + "/Certificate.dat";
+#elif defined(PRODUCT_WINEBOXIE) || defined(PRODUCT_SANDBOXIE_LINUX)
+	// beside the programs, as on Windows (BoxEngine/Cert.h, CertFilePath)
+	if (theAPI)
+		return theAPI->CertificateFile();
 #endif
 	return QString();
 }
 
 bool CSbieCert::StoreCertificate(const QByteArray& Certificate)
 {
-	// The same on Linux: SetDatFile writes <config>/Certificate.dat and
-	// ReloadCert checks it with BoxEngine/Cert.cpp (QBubbleAPI/BubbleCert.cpp)
+	// The same on Linux: SetDatFile writes Certificate.dat beside the programs (through pkexec where
+	// they are installed, in a folder of root's) and ReloadCert checks it with BoxEngine/Cert.cpp
+	// (QBubbleAPI/BubbleCert.cpp)
 	SB_STATUS Status = theAPI->SetDatFile("Certificate.dat", Certificate);
 	return Status;
 }

@@ -150,6 +150,11 @@ public:
 	bool					FromQVariant(const QVariant& qVariant, QFlags Flags = eNone);
 	QVariant				ToQVariant() const;
 
+	// ToQVariant converts every level of a packet, so the nesting it follows
+	// is limited: a packet from the other end of a pipe cannot exhaust the stack.
+	static const int		MaxQVariantDepth = 64;
+
 protected:
+	QVariant				ToQVariant(int Depth) const;
 	QString					ToQString() const;
-};
+};

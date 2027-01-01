@@ -376,6 +376,8 @@ CUpdaterProgressPtr COnlineUpdater::GetSupportCert(const QString& Serial, QObjec
 		if (Serial.length() > 5 && Serial.at(4).toUpper() == 'N')
 			bHwId = true;
 	}
+	else if (CSupportCert::Instance()) // no serial (evaluation, refresh): the server has to be told which product
+		Query.addQueryItem("Software", CSupportCert::Instance()->CertSoftware());
 
 	if(!UpdateKey.isEmpty())
 		Query.addQueryItem("UpdateKey", UpdateKey);
@@ -561,7 +563,7 @@ void COnlineUpdater::Process()
 	time_t NextUpdateCheck = theConf->GetUInt64("Options/NextCheckForUpdates", 0);
 	if (NextUpdateCheck == 0 || NextUpdateCheck > CurretnDate.addDays(31).toSecsSinceEpoch()) { // no check made yet or invalid value
 		NextUpdateCheck = CurretnDate.addSecs(UpdateInterval).toSecsSinceEpoch();
-		theConf->SetValue("Options/NextCheckForUpdates", NextUpdateCheck);
+		theConf->SetValue("Options/NextCheckForUpdates", (qint64)NextUpdateCheck);
 	}
 
 	int iCheckUpdates = theConf->GetInt("Options/CheckForUpdates", 2);

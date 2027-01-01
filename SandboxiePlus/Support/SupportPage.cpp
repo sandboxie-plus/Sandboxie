@@ -40,8 +40,8 @@ CSupportPage::CSupportPage(QWidget* parent)
 	ui.lblCertGuide->setText(pCert->Text(CSupportCert::ePageCertGuide));
 	ui.lblSerial->setText(pCert->Text(CSupportCert::ePageSerial));
 	ui.chkNoCheck->setText(pCert->Text(CSupportCert::ePageNoCheck));
-	if (!pCert->SerialPrefix().isEmpty())
-		ui.txtSerial->setPlaceholderText(pCert->SerialPrefix() + "_-_____-_____-_____-_____");
+	if (!pCert->SerialPrefixes().isEmpty())
+		ui.txtSerial->setPlaceholderText(pCert->SerialPrefixes().first() + "_-_____-_____-_____-_____");
 	else
 		ui.txtSerial->setPlaceholderText(QString());
 
@@ -290,8 +290,13 @@ void CSupportPage::OnGetCert()
 
 	QString Message;
 
-	QString Prefix = pCert->SerialPrefix();
-	if (Serial.length() < Prefix.length() || Serial.left(Prefix.length()).compare(Prefix, Qt::CaseInsensitive) != 0) {
+	QStringList Prefixes = pCert->SerialPrefixes();
+	bool bOurs = Prefixes.isEmpty();
+	for (const QString& Prefix : Prefixes) {
+		if (Serial.startsWith(Prefix, Qt::CaseInsensitive))
+			bOurs = true;
+	}
+	if (!bOurs) {
 		Message = pCert->Text(CSupportCert::eSerialNotOurs);
 	}
 	else if(Certificate.isEmpty())

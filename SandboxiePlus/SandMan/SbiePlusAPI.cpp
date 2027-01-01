@@ -670,11 +670,12 @@ QString CSandBoxPlus::GetStatusStr() const
 
 CSandBoxPlus::EBoxTypes CSandBoxPlus::GetTypeImpl() const
 {
-#ifdef PRODUCT_WINEBOXIE
-	// Wineboxie: a box is open - a Wine prefix and nothing more - unless it
-	// says Isolated=y. An isolated one is of one of Sandboxie's types, which
-	// here name the level of isolation bubblewrap gives it (see CWineAPI).
-	if (!GetBool("Isolated", false, true))
+#ifndef _WIN32
+	// Linux: in Wineboxie a box is open - a Wine prefix and nothing more - unless it
+	// says Isolated=y; in Sandboxie for Linux it is isolated unless it says otherwise
+	// (MY_OPEN_BOXES). An isolated one is of one of Sandboxie's types, which
+	// here name the level of isolation bubblewrap gives it (see CBubbleAPI).
+	if (!GetBool("Isolated", !MY_OPEN_BOXES, true))
 		return eOpen;
 #endif
 	if (m_bRootAccessOpen)

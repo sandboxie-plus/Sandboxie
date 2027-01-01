@@ -5,6 +5,7 @@
 // certificate, derived from the shared classes.
 //
 
+#include "../version.h" // the product: MY_PRODUCT_NAME_STRING
 #include "../Support/OnlineUpdater.h"
 #include "../Support/SupportCert.h"
 
@@ -20,7 +21,7 @@ public:
 	void				UpdateTemplates();
 
 	QString				Text(EText Id) const override;
-	QString				AppName() const override { return "Sandboxie-Plus"; }
+	QString				AppName() const override { return MY_PRODUCT_NAME_STRING; }	// Sandboxie-Plus, Sandboxie or Wineboxie
 	QString				Software() const override;
 	QString				ServiceUrl() const override;
 	QIcon				AppIcon() const override;
@@ -79,9 +80,18 @@ public:
 	static bool			m_ReminderShown;
 
 	QString				Text(EText Id) const override;
-	QString				AppName() const override { return "Sandboxie-Plus"; }
+	QString				AppName() const override { return MY_PRODUCT_NAME_STRING; }	// Sandboxie-Plus, Sandboxie or Wineboxie
 	int					EvalDays() const override { return EVAL_DAYS; }
-	QString				SerialPrefix() const override { return "SBIE"; }
+#if defined(PRODUCT_WINEBOXIE) || defined(PRODUCT_SANDBOXIE_LINUX)
+	QString				CertSoftware() const override { return "Sandboxie-Linux"; }	// both Linux products (BoxEngine/Cert.cpp)
+#else
+	QString				CertSoftware() const override { return "Sandboxie-Plus"; }	// SOFTWARE_NAME (verify.h)
+#endif
+#if defined(PRODUCT_WINEBOXIE) || defined(PRODUCT_SANDBOXIE_LINUX)
+	QStringList			SerialPrefixes() const override { return QStringList() << "SBLX" << "SBIE"; }	// Sandboxie-Plus serials too
+#else
+	QStringList			SerialPrefixes() const override { return QStringList() << "SBIE"; }
+#endif
 
 	QString				CertificatePath() const override;
 	bool				StoreCertificate(const QByteArray& Certificate) override;

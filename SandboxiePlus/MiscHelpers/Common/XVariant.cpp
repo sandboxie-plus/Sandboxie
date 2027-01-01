@@ -16,8 +16,11 @@ void XVariantTest()
 QString XVariant::ToQString() const
 {
 	const SVariant* Variant = Val();
-	if (Variant->Type == VAR_TYPE_UNICODE)
+	if (Variant->Type == VAR_TYPE_UNICODE) {
+		if (Variant->Size % sizeof(wchar_t))
+			throw CException(L"invalid UTF-16 length");
 		return QString::fromWCharArray((wchar_t*)Variant->Payload, Variant->Size / sizeof(wchar_t));
+	}
 	else if (Variant->Type == VAR_TYPE_ASCII || Variant->Type == VAR_TYPE_BYTES)
 		return QString::fromLatin1((char*)Variant->Payload, Variant->Size);
 	else if(Variant->Type == VAR_TYPE_UTF8)
@@ -162,6 +165,14 @@ bool XVariant::FromQVariant(const QVariant& qVariant, QFlags Flags)
 
 QVariant XVariant::ToQVariant() const
 {
+	return ToQVariant(0);
+}
+
+QVariant XVariant::ToQVariant(int Depth) const
+{
+	if (Depth > MaxQVariantDepth)
+		throw CException(L"variant nested too deep");
+
 	const SVariant* Variant = Val();
 
 	switch(Variant->Type)
@@ -173,7 +184,7 @@ QVariant XVariant::ToQVariant() const
 			for (auto I = pMap->begin(); I != pMap->end(); ++I)
 			{
 				QString Name = QString::fromStdString(I->first);
-				Map[Name] = ((XVariant*)&I->second)->ToQVariant();
+				Map[Name] = ((XVariant*)&I->second)->ToQVariant(Depth + 1);
 			}
 			return Map;
 		}
@@ -182,7 +193,7 @@ QVariant XVariant::ToQVariant() const
 			QVariantList List;
 			std::vector<CVariant>* pList = m_Variant->List();
 			for (auto I = pList->begin(); I != pList->end(); ++I)
-				List.append(((XVariant*)&*I)->ToQVariant());
+				List.append(((XVariant*)&*I)->ToQVariant(Depth + 1));
 			return List;
 		}
 		case VAR_TYPE_INDEX:
@@ -192,7 +203,7 @@ QVariant XVariant::ToQVariant() const
 			for (auto I = pMap->begin(); I != pMap->end(); ++I)
 			{
 				QString Name = QString::fromStdString(std::string(I->first.c, 4));
-				Map[Name] = ((XVariant*)&I->second)->ToQVariant();
+				Map[Name] = ((XVariant*)&I->second)->ToQVariant(Depth + 1);
 			}
 			return Map;
 		}
@@ -201,6 +212,8 @@ QVariant XVariant::ToQVariant() const
 			return QByteArray((char*)Variant->Payload, Variant->Size);
 
 		case VAR_TYPE_UNICODE:
+			if (Variant->Size % sizeof(wchar_t))
+				throw CException(L"invalid UTF-16 length");
 			return QString::fromWCharArray((wchar_t*)Variant->Payload, Variant->Size / sizeof(wchar_t));
 		case VAR_TYPE_UTF8:
 			return QString::fromUtf8((char*)Variant->Payload, Variant->Size);
@@ -237,4 +250,4 @@ QVariant XVariant::ToQVariant() const
 		default:
 			return QVariant();
 	}
-}
+}

@@ -44,4 +44,4 @@ typedef enum _VAR_TYPE
 
 // Internal defs
 
-#define VAR_STATIC_			0b11000000
+#define VAR_INLINE			0b11000000

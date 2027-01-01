@@ -19,6 +19,7 @@
 #include <QByteArray>
 #include <QColor>
 #include <QString>
+#include <QStringList>
 #include <functional>
 #include "SupportConfig.h"
 
@@ -113,7 +114,8 @@ public:
 
 	virtual QString		AppName() const = 0;
 	virtual int			EvalDays() const = 0;
-	virtual QString		SerialPrefix() const = 0;		// "SBIE": the product's serial numbers start so
+	virtual QString		CertSoftware() const = 0;		// "Sandboxie-Plus": the SOFTWARE its certificates name (get_cert's Software=)
+	virtual QStringList	SerialPrefixes() const = 0;		// "SBIE": the serial numbers it takes start so (the first: the placeholder); none: not checked
 
 	// Where the certificate is kept, and keeping it there.
 	virtual QString		CertificatePath() const = 0;

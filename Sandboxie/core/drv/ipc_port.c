@@ -26,6 +26,7 @@
 #include "api.h"
 #include "thread.h"
 #include "session.h"
+#include "common/pattern.h"
 
 
 //---------------------------------------------------------------------------
@@ -741,9 +742,25 @@ _FX NTSTATUS Ipc_Api_OpenDynamicPort(PROCESS* proc, ULONG64* parms)
         proc = Process_Find(pArgs->process_id.val, &irql);
         if (proc && (proc != PROCESS_TERMINATED))
         {
+            BOOLEAN found = FALSE;
+            PATTERN* pat;
+
             ExAcquireResourceExclusiveLite(proc->ipc_lock, TRUE);
 
-            Process_AddPath(proc, &proc->open_ipc_paths, NULL, FALSE, portName, FALSE);
+            pat = List_Head(&proc->open_ipc_paths);
+            while (pat)
+            {
+                const WCHAR* source = Pattern_Source(pat);
+                if (source && _wcsicmp(source, portName) == 0)
+                {
+                    found = TRUE;
+                    break;
+                }
+                pat = List_Next(pat);
+            }
+
+            if (!found && !Process_AddPath(proc, &proc->open_ipc_paths, NULL, FALSE, portName, FALSE))
+                status = STATUS_INSUFFICIENT_RESOURCES;
 
             ExReleaseResourceLite(proc->ipc_lock);
         }

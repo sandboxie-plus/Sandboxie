@@ -42,6 +42,13 @@ struct tagEPMAPPER_GET_PORT_NAME_REQ
     WCHAR wszPortId[DYNAMIC_PORT_ID_CHARS];
 };
 
+typedef struct tagEPMAPPER_RESOLVE_ON_DEMAND_REQ
+{
+    MSG_HEADER h;
+    WCHAR wszPortId[DYNAMIC_PORT_ID_CHARS];
+    RPC_IF_ID interfaceId;
+} EPMAPPER_RESOLVE_ON_DEMAND_REQ;
+
 struct tagEPMAPPER_GET_PORT_NAME_RPL
 {
     MSG_HEADER h;           // h.status is RPC_STATUS

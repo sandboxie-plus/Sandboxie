@@ -150,6 +150,7 @@
 
 #define MSGID_EPMAPPER                          0x1F00
 #define MSGID_EPMAPPER_GET_PORT_NAME            0x1F01
+#define MSGID_EPMAPPER_RESOLVE_ON_DEMAND        0x1F02
 
 //---------------------------------------------------------------------------
 // Structures

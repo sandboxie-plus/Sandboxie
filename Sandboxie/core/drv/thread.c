@@ -1082,6 +1082,9 @@ _FX NTSTATUS Thread_CheckObject_Common(
     // OpenIpcPath=$:ProcessName.exe
     //
 
+    KeEnterCriticalRegion();
+    ExAcquireResourceSharedLite(proc->ipc_lock, TRUE);
+
     if (Process_CheckProcessName(proc, &proc->closed_ipc_paths, pid, &pSetting)) {
 
         status = STATUS_ACCESS_DENIED;
@@ -1100,6 +1103,9 @@ _FX NTSTATUS Thread_CheckObject_Common(
             }
         }
     }
+
+    ExReleaseResourceLite(proc->ipc_lock);
+    KeLeaveCriticalRegion();
     
     //
     // log the cross-sandbox access attempt, based on the status code

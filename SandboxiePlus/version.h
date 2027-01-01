@@ -44,7 +44,7 @@
 
 #define MY_PRODUCT_NAME_STRING  "Sandboxie-Plus"
 #define MY_COMPANY_NAME_STRING  "sandboxie-plus.com"
-#define MY_COPYRIGHT_STRING     "Copyright (C) 2020-2026 by David Xanatos (xanasoft.com)"
+#define MY_COPYRIGHT_STRING     "Copyright (C) 2020-2027 by David Xanatos (xanasoft.com)"
 
 // The name in lower case, for folders and for entries in other programs' settings
 #define MY_PRODUCT_ID			"sandboxie"

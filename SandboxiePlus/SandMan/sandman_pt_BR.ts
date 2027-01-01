@@ -1268,7 +1268,7 @@ Erro: %1</translation>
     <name>CCodeEdit</name>
     <message>
         <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="1422"/>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2714"/>
         <source>Find</source>
         <translation>Localizar</translation>
     </message>
@@ -1288,7 +1288,7 @@ Erro: %1</translation>
         <translation>Você quis dizer: %1? (Pressione Ctrl+R para substituir)</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2705"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2714"/>
         <source>F3: Find Next
 + Shift: Backward
 + Ctrl: Case Sensitively
@@ -1303,12 +1303,12 @@ Find String:</source>
 Texto a localizar:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2740"/>
         <source>Go to Line:</source>
         <translation>Ir para a Linha:</translation>
     </message>
     <message>
-        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2731"/>
+        <location filename="../MiscHelpers/Common/CodeEdit.cpp" line="2740"/>
         <source></source>
         <translation></translation>
     </message>
@@ -1572,7 +1572,7 @@ Você pode clicar em Concluir para fechar esse assistente.</translation>
     </message>
     <message>
         <location filename="Windows/DocumentationWindow.cpp" line="1688"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1328"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1332"/>
         <source>%1 (unavailable)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3141,7 +3141,7 @@ Você pode usar %USER% para salvar a caixa de proteção de cada usuário em uma
     </message>
     <message>
         <location filename="Helpers/IniHighlighter.cpp" line="1486"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2758"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2780"/>
         <source>Removed in version</source>
         <translation>Removido na versão</translation>
     </message>
@@ -3152,23 +3152,42 @@ Você pode usar %USER% para salvar a caixa de proteção de cada usuário em uma
     </message>
     <message>
         <location filename="Helpers/IniHighlighter.cpp" line="1488"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2757"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2779"/>
         <source>Renamed in version</source>
         <translation>Renomeado na versão</translation>
     </message>
     <message>
         <location filename="Helpers/IniHighlighter.cpp" line="1489"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2759"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2781"/>
         <source>Superseded by</source>
         <translation>Substituído por</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2567"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2568"/>
+        <source>Enable Direct INI Editing?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/IniHighlighter.cpp" line="2569"/>
+        <source>Directly modifying configuration settings may cause unexpected behavior, prevent applications from working correctly, or weaken sandbox protection.
+
+Only make changes if you understand their purpose and potential consequences.
+
+Do you want to enable direct INI editing?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/IniHighlighter.cpp" line="2573"/>
+        <source>Enable Editing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Helpers/IniHighlighter.cpp" line="2589"/>
         <source>Line %1: Semicolons (;) are not supported as comment markers. Use # instead.</source>
         <translation>Linha %1: ponto e vírgula (;) não é aceito como marcador de comentário. Use # no lugar.</translation>
     </message>
     <message>
-        <location filename="Helpers/IniHighlighter.cpp" line="2799"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2821"/>
         <source>Attention</source>
         <translation>Atenção</translation>
     </message>
@@ -3205,13 +3224,13 @@ Você pode usar %USER% para salvar a caixa de proteção de cada usuário em uma
     </message>
     <message>
         <location filename="Helpers/IniHighlighter.cpp" line="2251"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2784"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2806"/>
         <source>Syntax</source>
         <translation>Sintaxe</translation>
     </message>
     <message>
         <location filename="Helpers/IniHighlighter.cpp" line="2252"/>
-        <location filename="Helpers/IniHighlighter.cpp" line="2779"/>
+        <location filename="Helpers/IniHighlighter.cpp" line="2801"/>
         <source>Description</source>
         <translation>Descrição</translation>
     </message>
@@ -5059,7 +5078,7 @@ Nota: A verificação de atualização geralmente está por trás da versão mai
         <translation>Selecionar Diretório</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1869"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1873"/>
         <location filename="Windows/OptionsAccess.cpp" line="439"/>
         <location filename="Windows/OptionsAccess.cpp" line="674"/>
         <location filename="Windows/OptionsAdvanced.cpp" line="1117"/>
@@ -5075,8 +5094,8 @@ Nota: A verificação de atualização geralmente está por trás da versão mai
         <translation>Todos os Programas</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1867"/>
-        <location filename="Windows/OptionsWindow.cpp" line="1885"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1871"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1889"/>
         <location filename="Windows/OptionsAccess.cpp" line="444"/>
         <location filename="Windows/OptionsAccess.cpp" line="678"/>
         <location filename="Windows/OptionsGeneral.cpp" line="1243"/>
@@ -6501,84 +6520,94 @@ Selecione uma pasta que contenha esse arquivo.</translation>
         <translation>Adicionar Modelo %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="758"/>
+        <location filename="Windows/OptionsWindow.cpp" line="649"/>
+        <source>Enable Editing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="762"/>
         <source>Search for options</source>
         <translation>Pesquisar opções</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="896"/>
+        <location filename="Windows/OptionsWindow.cpp" line="900"/>
         <source>Open Documentation: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1448"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1452"/>
         <source>Box: %1</source>
         <translation>Caixa: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1449"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1453"/>
         <source>Template: %1</source>
         <translation>Modelo: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1450"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1454"/>
         <source>Global: %1</source>
         <translation>Global: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1451"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1455"/>
         <source>Default: %1</source>
         <translation>Padrão: %1</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1709"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1713"/>
         <source>This sandbox has been deleted hence configuration can not be saved.</source>
         <translation>Essa caixa de areia foi excluída, portanto, a configuração não pode ser salva.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1787"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1791"/>
         <source>Programs are running in box %1. They keep the settings the box was started with; the new ones hold once all of them have ended and a program is started again.
 
 End the programs of the box now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1788"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1792"/>
         <source>End Them Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1789"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1793"/>
         <source>Later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1829"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1833"/>
         <source>Some changes haven&apos;t been saved yet, do you really want to close this options window?</source>
         <translation>Algumas alterações ainda não foram salvas, você realmente quer fechar essa janela de opções?</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="1878"/>
+        <location filename="Windows/OptionsWindow.cpp" line="1882"/>
         <source>Enter program:</source>
         <translation>Insira um programa:</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2257"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2013"/>
+        <source>Edit ini</source>
+        <translation type="unfinished">Editar ini</translation>
+    </message>
+    <message>
+        <location filename="Windows/OptionsWindow.cpp" line="2266"/>
         <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2358"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2367"/>
         <source>Autocomplete Consent Required</source>
         <translation>Consentimento Necessário para o Preenchimento Automático</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2360"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2369"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>O recurso de preenchimento automático precisa do seu consentimento para continuar.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2362"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2371"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -6591,32 +6620,32 @@ Escolha o modo de preenchimento automático:
 %1 Ao Digitar: sugestões de preenchimento automático durante a digitação.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2370"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2379"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2371"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2380"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Exibe sugestões de preenchimento automático com %1.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2373"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2382"/>
         <source>While Typing</source>
         <translation>Ao Digitar</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2374"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2383"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Exibe sugestões de preenchimento automático durante a digitação.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2377"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2386"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Mantém as sugestões de preenchimento automático desativadas.</translation>
     </message>
     <message>
-        <location filename="Windows/OptionsWindow.cpp" line="2376"/>
+        <location filename="Windows/OptionsWindow.cpp" line="2385"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -12113,20 +12142,20 @@ Você ainda deseja atualizar?</translation>
         <translation type="vanished">Versão do Sandboxie-Plus: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1027"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1031"/>
         <source>Search for settings</source>
         <translation>Pesquisar por configurações</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1577"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1584"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1585"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1595"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1581"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1588"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1589"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1599"/>
         <source>Run &amp;Sandboxed</source>
         <translation>Executar na &amp;Caixa de Areia</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2180"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2185"/>
         <source>Volume not attached</source>
         <translation>Volume não anexado</translation>
     </message>
@@ -12166,7 +12195,7 @@ Este é um certificado temporário do Patreon, válido por 3 meses. Quando ele e
         <translation type="vanished">Expira em: %1 dias</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3544"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3554"/>
         <source>Autocomplete Consent Required</source>
         <translation>Consentimento Necessário para o Preenchimento Automático</translation>
     </message>
@@ -12293,32 +12322,37 @@ Right-click to copy</oldsource>
         <translation>Comportamento de três estados: desmarcado = nunca, parcialmente marcado = só enquanto %1 estiver pressionado (padrão), marcado = sempre.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1235"/>
+        <location filename="Windows/SettingsWindow.cpp" line="921"/>
+        <source>Enable Editing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="1239"/>
         <source>Global Settings</source>
         <translation type="unfinished">Configurações Globais</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1239"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1243"/>
         <source>Documentation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1244"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1248"/>
         <source>Shell Integration</source>
         <translation type="unfinished">Integração com o Shell</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1246"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1250"/>
         <source>User Interface</source>
         <translation type="unfinished">Interface do Usuário</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1248"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1252"/>
         <source>Sandbox Storage Locations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1249"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1253"/>
         <source>Software Compatibility</source>
         <translation type="unfinished">Compatibilidade de Software</translation>
     </message>
@@ -12327,92 +12361,92 @@ Right-click to copy</oldsource>
         <translation type="obsolete">Atualizador do Sandboxie</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1251"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1255"/>
         <source>Add-Ons Manager</source>
         <translation type="unfinished">Gerenciador de Complementos</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1263"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1267"/>
         <source>Configuration Protection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1343"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
         <source>Available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1343"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
         <source>Not installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1343"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1347"/>
         <source>Unreadable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1350"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1354"/>
         <source>Status: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1352"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1356"/>
         <source>Location: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1353"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1357"/>
         <source>Size: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1354"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1358"/>
         <source>Modified: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1359"/>
         <source>Version: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1355"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1359"/>
         <source>Not specified</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1685"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1689"/>
         <source>The desktop&apos;s text editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2041"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2046"/>
         <source>AllowAiAgent=n in Sandboxie.ini disables this on the whole machine.</source>
         <translation>AllowAiAgent=n no Sandboxie.ini desativa isso na máquina inteira.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2046"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2051"/>
         <source>AiAgentRequirePairing=y in Sandboxie.ini means the code cannot be waived.</source>
         <translation>AiAgentRequirePairing=y no Sandboxie.ini significa que o código não pode ser dispensado.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2051"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2056"/>
         <source>AiAgentRequireConfirmation=y in Sandboxie.ini keeps the confirmations on.</source>
         <translation>AiAgentRequireConfirmation=y no Sandboxie.ini mantém as confirmações ativadas.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2648"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2653"/>
         <source>This change may affect multiple existing sandboxes.</source>
         <translation>Essa alteração pode afetar várias caixas de areia existentes.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2649"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2654"/>
         <source>This change affects an existing sandbox.</source>
         <translation>Essa alteração afeta uma caixa de areia existente.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2650"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2655"/>
         <source>Changing FileRootPath changes where Sandboxie looks for sandbox data. It does not move existing content automatically.
 
 To keep using existing sandbox content at the new location, move the complete sandbox directory there before applying this change.
@@ -12425,12 +12459,17 @@ Para continuar usando o conteúdo existente das caixas de areia no novo local, m
 Continuar a alteração do FileRootPath?</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2874"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2879"/>
         <source>Checking software compatibility...</source>
         <translation>Verificando a compatibilidade de software...</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3414"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3270"/>
+        <source>Edit ini</source>
+        <translation type="unfinished">Editar ini</translation>
+    </message>
+    <message>
+        <location filename="Windows/SettingsWindow.cpp" line="3424"/>
         <source>Saving the INI section will discard unsaved changes on the other settings pages. Save the INI section and discard those changes?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12501,12 +12540,12 @@ Você pode solicitar até %3 certificados de avaliação para cada ID de hardwar
         <translation type="vanished">O certificado de avaliação foi aplicado com sucesso. Aproveite seu teste gratuito!</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3546"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3556"/>
         <source>Autocomplete feature requires your consent to proceed.</source>
         <translation>O recurso de preenchimento automático precisa do seu consentimento para continuar.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3548"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3558"/>
         <source>If you are unsure about the settings displayed in the autocomplete popup, we strongly recommend consulting the software&apos;s documentation or source code before proceeding. Enabling this feature without proper understanding may lead to unintended consequences, for which you will be solely responsible.
 
 Choose autocomplete mode:
@@ -12519,38 +12558,38 @@ Escolha o modo de preenchimento automático:
 %1 Ao Digitar: sugestões de preenchimento automático durante a digitação.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3556"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3566"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3557"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3567"/>
         <source>Triggers autocomplete suggestions with %1.</source>
         <translation>Exibe sugestões de preenchimento automático com %1.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3559"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3569"/>
         <source>While Typing</source>
         <translation>Ao Digitar</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3560"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3570"/>
         <source>Triggers autocomplete suggestions while typing.</source>
         <translation>Exibe sugestões de preenchimento automático durante a digitação.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3563"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3573"/>
         <source>Keeps autocomplete suggestions disabled.</source>
         <translation>Mantém as sugestões de preenchimento automático desativadas.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3562"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3572"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
         <location filename="Engine/BoxObject.cpp" line="110"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1620"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1624"/>
         <source>Sandboxed Web Browser</source>
         <translation>Navegador Web na Caixa de Areia</translation>
     </message>
@@ -12609,38 +12648,38 @@ Escolha o modo de preenchimento automático:
         <translation>Redefinir fonte</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1045"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1049"/>
         <source>%0, %1 pt</source>
         <translation>%0, %1 pt</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1458"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1462"/>
         <source>Please enter message</source>
         <translation>Por favor, digite a mensagem</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1490"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1494"/>
         <source>Select Program</source>
         <translation>Selecionar Programa</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1490"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1494"/>
         <source>Executables (*.exe *.cmd)</source>
         <translation>Executáveis (*.exe *.cmd)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1494"/>
-        <location filename="Windows/SettingsWindow.cpp" line="1510"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1498"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1514"/>
         <source>Please enter a menu title</source>
         <translation>Por favor insira o título do menu</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="1506"/>
+        <location filename="Windows/SettingsWindow.cpp" line="1510"/>
         <source>Please enter a command</source>
         <translation>Por favor, digite um comando</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2091"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2096"/>
         <source>kilobytes (%1)</source>
         <translation>kilobytes (%1)</translation>
     </message>
@@ -12763,17 +12802,17 @@ Escolha o modo de preenchimento automático:
         <translation type="vanished">Certificado de apoiador necessário</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2302"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2307"/>
         <source>Run &amp;Un-Sandboxed</source>
         <translation>Executar &amp;Fora da Caixa de Areia</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2310"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2315"/>
         <source>Set Force in Sandbox</source>
         <translation>Definir Forçar na Caixa de Areia</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2319"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2324"/>
         <source>Set Open Path in Sandbox</source>
         <translation>Definir Caminho Aberto na Caixa de Areia</translation>
     </message>
@@ -12798,34 +12837,34 @@ Escolha o modo de preenchimento automático:
         <translation type="vanished">Esse certificado de suporte não é válido.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2742"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2747"/>
         <source>Update Available</source>
         <translation>Atualização Disponível</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2744"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2749"/>
         <source>Installed</source>
         <translation>Instalado</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2749"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2754"/>
         <source>by %1</source>
         <translation>por %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2757"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2762"/>
         <source>(info website)</source>
         <translation>(site de informações)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2784"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2789"/>
         <source>This Add-on is mandatory and can not be removed.</source>
         <translation>Esse complemento é obrigatório e não pode ser removido.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2793"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2799"/>
-        <location filename="Windows/SettingsWindow.cpp" line="3081"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2798"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2804"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3086"/>
         <source>Select Directory</source>
         <translation>Selecionar Diretório</translation>
     </message>
@@ -12834,79 +12873,79 @@ Escolha o modo de preenchimento automático:
         <translation type="vanished">&lt;a href=&quot;check&quot;&gt;Verificar Agora&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2976"/>
         <source>Select Portable Box ini</source>
         <translation>Selecionar ini da Caixa Portátil</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2971"/>
-        <location filename="Windows/SettingsWindow.cpp" line="2981"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2976"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2986"/>
         <source>Ini Files (*.ini)</source>
         <translation>Arquivos Ini (*.ini)</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2981"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2986"/>
         <source>Save new Portable Box ini</source>
         <translation>Salvar novo ini da Caixa Portátil</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2986"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2991"/>
         <source>File already exists, please select a different file name.</source>
         <translation>O arquivo já existe, selecione outro nome de arquivo.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="2992"/>
+        <location filename="Windows/SettingsWindow.cpp" line="2997"/>
         <source>Invalid box name</source>
         <translation>Nome de caixa inválido</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3013"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3018"/>
         <source>Select Root Folder</source>
         <translation>Selecionar Pasta Raiz</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3041"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3046"/>
         <source>Please enter the new configuration password.</source>
         <translation>Por favor, insira a nova senha de configuração.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3045"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3050"/>
         <source>Please re-enter the new configuration password.</source>
         <oldsource>Please re enter the new configuration password.</oldsource>
         <translation>Digite novamente a nova senha de configuração.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3050"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3055"/>
         <source>Passwords did not match, please retry.</source>
         <translation>As senhas não coincidem, tente novamente.</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3067"/>
         <source>Process</source>
         <translation>Processo</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3062"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3067"/>
         <source>Folder</source>
         <translation>Pasta</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3072"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3077"/>
         <source>Please enter a program file name</source>
         <translation>Digite o nome de arquivo de um programa</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3140"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3145"/>
         <source>Please enter the template identifier</source>
         <translation>Por favor, insira o identificador de modelo</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3148"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3153"/>
         <source>Error: %1</source>
         <translation>Erro: %1</translation>
     </message>
     <message>
-        <location filename="Windows/SettingsWindow.cpp" line="3180"/>
+        <location filename="Windows/SettingsWindow.cpp" line="3185"/>
         <source>Do you really want to delete the selected local template(s)?</source>
         <translation>Você realmente deseja excluir o(s) modelo(s) local(is) selecionado(s)?</translation>
     </message>

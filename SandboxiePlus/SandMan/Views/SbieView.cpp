@@ -857,7 +857,7 @@ void CSbieView::OnToolTipCallback(const QVariant& ID, QString& ToolTip)
 			ToolTip += tr("    Image: %1\n").arg(pProcess->GetFileName());
 		QDateTime startTime = pProcess->GetTimeStamp();
 		if (startTime.isValid())
-			ToolTip += tr("    Start Time: %1\n").arg(startTime.toString("yyyy-MM-dd hh:mm:ss"));
+			ToolTip += tr("    Start Time: %1\n").arg(CSandMan::FormatDateTime(startTime));
 	}
 }
 
@@ -3529,7 +3529,7 @@ void CSbieView::ShowSnapshots(const CSandBoxPtr& pBox)
 	if (pBox.isNull())
 		return;
 
-	static QMap<void*, CSnapshotsWindow*> SnapshotWindows;
+	static QMap<void*, QPointer<CSnapshotsWindow>> SnapshotWindows;
 	CSnapshotsWindow* pSnapshotsWindow = SnapshotWindows.value(pBox.data());
 	if (pSnapshotsWindow == NULL) {
 		pSnapshotsWindow = new CSnapshotsWindow(pBox, this);

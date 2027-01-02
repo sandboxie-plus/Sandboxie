@@ -773,7 +773,7 @@ bool CSbieModel::Sync(const CSandBoxPtr& pBox, const QList<QVariant>& Path, cons
 				{
 					case eProcessId:		ColValue.Formatted = QString::number(pProcess->GetProcessId()); break;
 					//case eLogCount:			ColValue.Formatted = QString::number(Value.toInt()); break;
-					case eInfo:				ColValue.Formatted = pProcess->GetTimeStamp().toString("hh:mm:ss"); break;
+					case eInfo:				ColValue.Formatted = CSandMan::FormatTime(pProcess->GetTimeStamp().time()); break;
 				}
 			}
 

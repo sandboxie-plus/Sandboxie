@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "TraceModel.h"
+#include "../SandMan.h"
 #include "../MiscHelpers/Common/Common.h"
 #include "SbiePlusAPI.h"
 
@@ -189,13 +190,14 @@ QVariant CTraceModel::NodeData(STreeNode* pNode, int role, int section) const
 			//case eProcess:		return pEntry->GetProcessId(); 
 			//case eTimeStamp:		return pEntry->GetUID();
 			case eProcess:		{
+									QString Time = CSandMan::FormatLogTime(QDateTime::fromMSecsSinceEpoch(pEntry->GetTimeStamp()), false);
 									if(!m_bTree) {
 										QString Name = pEntry->GetProcessName();
 										return QString("%1 (%2, %3) - %4").arg(Name.isEmpty() ? tr("Unknown") : Name)
 											.arg(pEntry->GetProcessId()).arg(pEntry->GetThreadId())
-											.arg(QDateTime::fromMSecsSinceEpoch(pEntry->GetTimeStamp()).toString("hh:mm:ss.zzz"));
+											.arg(Time);
 									} else 
-										return QDateTime::fromMSecsSinceEpoch(pEntry->GetTimeStamp()).toString("hh:mm:ss.zzz");
+										return Time;
 								}
 			case eType:				return pEntry->GetTypeStr();
 			case eStatus:			return pEntry->GetStautsStr();

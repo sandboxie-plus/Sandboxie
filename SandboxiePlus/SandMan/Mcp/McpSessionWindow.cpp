@@ -110,7 +110,7 @@ CMcpSessionWindow::CMcpSessionWindow(QWidget* parent)
 	m_pHistory->setUniformRowHeights(true);
 	m_pHistory->setHeaderLabels(QStringList() << tr("Time") << tr("What happened"));
 	m_pHistory->header()->setStretchLastSection(true);
-	m_pHistory->setColumnWidth(0, 70);
+	m_pHistory->header()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
 	pLayout->addWidget(m_pHistory, 1);
 
 	// The question lives at the bottom, in the same place every time, so it is
@@ -287,12 +287,20 @@ void CMcpSessionWindow::SetStatus(const QString& Text, const QString& Client)
 	m_pStatus->setText(Client.isEmpty() ? Text : QString("%1 - %2").arg(Client).arg(Text));
 }
 
+void CMcpSessionWindow::RefreshTimestamps()
+{
+	for (int i = 0; i < m_pHistory->topLevelItemCount(); i++) {
+		QTreeWidgetItem* pItem = m_pHistory->topLevelItem(i);
+		pItem->setText(0, CSandMan::FormatTime(pItem->data(0, Qt::UserRole).toTime()));
+	}
+}
+
 QString CMcpSessionWindow::GetActionLog() const
 {
 	QString Log;
 	for (int i = 0; i < m_pHistory->topLevelItemCount(); i++) {
 		const QTreeWidgetItem* pItem = m_pHistory->topLevelItem(i);
-		Log += pItem->text(0) + "  " + pItem->text(1) + "\n";
+		Log += pItem->data(0, Qt::UserRole).toTime().toString("HH:mm:ss") + "  " + pItem->text(1) + "\n";
 
 		// The detail is the tooltip in the window - the settings that changed,
 		// the command line, the identity of the program. Indented under its
@@ -339,7 +347,9 @@ void CMcpSessionWindow::AddEntry(EKind Kind, const QString& Text, const QString&
 	}
 
 	QTreeWidgetItem* pItem = new QTreeWidgetItem(m_pHistory);
-	pItem->setText(0, QDateTime::currentDateTime().toString("HH:mm:ss"));
+	const QTime Time = QTime::currentTime();
+	pItem->setText(0, CSandMan::FormatTime(Time));
+	pItem->setData(0, Qt::UserRole, Time);
 	pItem->setText(1, Text);
 	pItem->setIcon(1, Icon);
 	if (Kind == eRead) {

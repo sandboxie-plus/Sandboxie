@@ -123,7 +123,7 @@ void CSnapshotsWindow::UpdateSnapshots(bool AndSelect)
 			BoxSnapshot["Name"] = Snapshot.NameStr;
 		BoxSnapshot["Info"] = Snapshot.InfoStr;
 		BoxSnapshot["Date"] = Snapshot.SnapDate;
-		BoxSnapshot["DateFormatted"] = Snapshot.SnapDate.toString("yyyy-MM-dd hh:mm");
+		BoxSnapshot["DateFormatted"] = CSandMan::FormatDateTime(Snapshot.SnapDate, false);
 		if(m_CurSnapshot == Snapshot.ID)
 			BoxSnapshot["IsBold"] = true;
 		m_SnapshotMap.insert(Snapshot.ID, BoxSnapshot);

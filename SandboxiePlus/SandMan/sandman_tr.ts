@@ -4514,7 +4514,7 @@ Siz seçmedikçe hiçbir şey gönderilmez ve siz okumadan hiçbir şey gitmez. 
         <translation type="vanished">Sandboxie-Plus&apos;ın yeni sürümünü denetlemek istiyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="578"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Bu mesajı bir daha gösterme.</translation>
     </message>
@@ -4527,103 +4527,103 @@ Siz seçmedikçe hiçbir şey gönderilmez ve siz okumadan hiçbir şey gitmez. 
         <translation type="vanished">Otomatik şablon güncellemelerini etkinleştir</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="632"/>
         <source>Checking for updates...</source>
         <translation>Güncellemeler denetleniyor...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="638"/>
         <source>server not reachable</source>
         <translation>sunucuya ulaşılamıyor</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
         <location filename="../Support/OnlineUpdater.cpp" line="639"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="641"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>Güncellemeler denetlenemedi, hata: %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="669"/>
         <source>Update Check completed, no new updates</source>
         <translation>Güncelleme denetimi tamamlandı, yeni güncelleme yok</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="817"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Yükleyiciyi indirmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="821"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Güncellemeleri indirmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="825"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;a href=&quot;%1&quot;&gt; İndirme sayfasına&lt;/a&gt; gitmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="834"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>Bu güncellemeyi artık gösterme.</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="931"/>
         <source>Downloading updates...</source>
         <translation>Güncellemeler indiriliyor...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>invalid parameter</source>
         <translation>geçersiz parametre</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download updated information</source>
         <translation>güncelleme bilgisi indirilemedi</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to load updated json file</source>
         <translation>güncel json dosyası yüklenemedi</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>failed to download a particular file</source>
         <translation>belirli bir dosya indirilemedi</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>failed to scan existing installation</source>
         <translation>mevcut kurulum taranamadı</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>updated signature is invalid !!!</source>
         <translation>güncelleme imzası geçersiz!</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>downloaded file is corrupted</source>
         <translation>indirilen dosya bozuk</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="964"/>
         <source>internal error</source>
         <translation>iç hata</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="965"/>
         <source>unknown error</source>
         <translation>bilinmeyen hata</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="990"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>Güncellemeler sunucudan indirilemedi, hata %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1218"/>
         <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
 
 The new installer is here:
@@ -4634,47 +4634,47 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1233"/>
         <source>Failed to start the installer: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
         <source>the setup ended unexpectedly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
         <source>administrator rights were not granted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
         <source>the installer&apos;s signature is not valid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
         <source>the installer file could not be read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1256"/>
         <source>the installer failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1257"/>
         <source>error %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1260"/>
         <source>The update was not installed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1265"/>
         <source>Installing the update...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4683,7 +4683,7 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">&lt;p&gt;Sandboxie-Plus güncellemeleri indirildi.&lt;/p&gt;&lt;p&gt;Bu güncellemeleri uygulamak istiyor musunuz? Herhangi bir program korumalı alanda çalışıyorsa sonlandırılacaktır.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1125"/>
         <source>Downloading installer...</source>
         <translation>Yükleyici indiriliyor...</translation>
     </message>
@@ -4696,12 +4696,12 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">Yeni bir Templates.ini dosyası mevcut, indirmek ister misiniz?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1319"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Bilgi sayfasına &lt;a href=&quot;%1&quot;&gt;gitmek istiyor musunuz&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1339"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>Bu duyuruyu gelecekte gösterme.</translation>
     </message>
@@ -9954,156 +9954,156 @@ Hata: %1</translation>
         <translation type="unfinished">Sandboxie-Plus - Destek Hatırlatıcısı</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
         <translation type="unfinished">Gelişmiş Güvenlik/Gizlilik &amp; Uygulama Bölmeleri (SBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Enabled</source>
         <translation type="unfinished">Etkin</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
         <translation type="unfinished">Şifreli Korumalı Alanlar (EBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
         <source>Network Interception (NetI): %1</source>
         <translation type="unfinished">Ağ Yakalama (NetI): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Sandboxie Desktop (Desk): %1</source>
         <translation type="unfinished">Sandboxie Masaüstü (Masa): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="462"/>
+        <location filename="SbieSupport.cpp" line="463"/>
         <source>Options: %1</source>
         <translation type="unfinished">Seçenekler: %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="490"/>
+        <location filename="SbieSupport.cpp" line="491"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation type="unfinished">Seçilen özellik, &lt;b&gt;gelişmiş&lt;/b&gt; bir destekçi sertifikası gerektiriyor.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="492"/>
+        <location filename="SbieSupport.cpp" line="493"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
         <translation type="unfinished">&lt;br /&gt;Bu özelliğin kilidini açmak için Great Patreon düzeyinde veya daha yüksek bir düzeyde olmanız gerekir.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="494"/>
+        <location filename="SbieSupport.cpp" line="495"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation type="unfinished">Gelişmiş özelliklerin kilidini açmak için &lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Sertifikanızı yükseltin&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="496"/>
+        <location filename="SbieSupport.cpp" line="497"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;Proje destekçisi olmak&lt;/a&gt; için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; edinebilirsiniz</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="504"/>
+        <location filename="SbieSupport.cpp" line="505"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">Seçilen özellik seti yalnızca proje destekçileri tarafından kullanılabilir. &lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Proje destekçisi olmak&lt;/a&gt; için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; edinin</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="507"/>
+        <location filename="SbieSupport.cpp" line="508"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">Seçilen özellik seti yalnızca proje destekçileri tarafından kullanılabilir. Bu özellik setinin destekçi sertifikası olmadan etkinleştirildiği bir alanda başlatılan işlemler 5 dakika sonra sonlandırılacaktır.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Proje destekçisi olmak&lt;/a&gt; için bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; edinin</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="744"/>
+        <location filename="SbieSupport.cpp" line="745"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <translation type="unfinished">Bu Insider derlemesi, GREAT_PATREON, PERSONAL-HUGE veya CONTRIBUTOR türünde özel bir sertifika gerektirir.
  Halihazırda Great Patreaon destekçisiyseniz, Sandboxie sertifikanızın güncelliği çevrimiçi olarak denetlenebilir.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="752"/>
-        <location filename="SbieSupport.cpp" line="946"/>
+        <location filename="SbieSupport.cpp" line="753"/>
+        <location filename="SbieSupport.cpp" line="947"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
         <translation type="unfinished">Bu Insider derlemesi, GREAT_PATREON, PERSONAL-HUGE veya CONTRIBUTOR türünde özel bir sertifika gerektirir.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="773"/>
+        <location filename="SbieSupport.cpp" line="774"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
         <translation type="unfinished">Bu sistemde, engellenmiş bir sertifika kullanımı girişiminde bulunuldu. Bu eylem, destek sertifikasının kullanım koşullarını ihlal ediyor. Ücretsiz sürümün kullanımı kısıtlandığından dolayı artık geçerli bir sertifika satın almalısınız.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="861"/>
+        <location filename="SbieSupport.cpp" line="862"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
         <translation type="unfinished">Bu, Sandboxie-Plus&apos;ın &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;özel bir Insider derlemesidir&lt;/a&gt; ve yalnızca daha yüksek düzeylerdeki &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Destekçileri&lt;/a&gt; ile projeye katkıda bulunanlar ve BÜYÜK bir destekçi sertifikası sahipleri tarafından kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="867"/>
+        <location filename="SbieSupport.cpp" line="868"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Yüklü destekçi sertifikası, &lt;b&gt;%1 kişinin&lt;/b&gt; etkin olmasına izin verir.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="869"/>
+        <location filename="SbieSupport.cpp" line="870"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Ancak ağınızda %1 Sandboxie-Plus örneği olduğu görülüyor, &lt;font color=&apos;red&apos;&gt;ek &lt;a href=&quot;https://sandboxie-plus.com/go.php? to=sbie-obtain-cert&amp;tip=more&quot;&gt;destek sertifikaları&lt;/a&gt; almanız gerekiyor.&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="876"/>
+        <location filename="SbieSupport.cpp" line="877"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Yüklü destekçi sertifikası &lt;b&gt;%1 gün önce sona erdi&lt;/b&gt; ve &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;yenilenmesi gerekiyor&lt; /a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="878"/>
+        <location filename="SbieSupport.cpp" line="879"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Sandboxie-Plus&apos;ı %1 günden daha uzun süre önce yüklediniz.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="880"/>
+        <location filename="SbieSupport.cpp" line="881"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <translation type="unfinished">&lt;u&gt;Sandboxie&apos;nin deneme döneminin ötesinde ticari kullanımı&lt;/u&gt;, geçerli bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;destekçi sertifikası gerektirir&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="887"/>
+        <location filename="SbieSupport.cpp" line="888"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Yüklenen destekçi sertifikası &lt;b&gt;eski&lt;/b&gt; ve Sandboxie-Plus&apos;ın &lt;u&gt;bu sürüm için&lt;b&gt;geçerli değil&lt;/b&gt;&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="889"/>
+        <location filename="SbieSupport.cpp" line="890"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Yüklenen destekçi sertifikasının &lt;b&gt;süresi dolmuş&lt;/b&gt; ve &lt;u&gt;yenilenmesi gerekiyor&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="891"/>
+        <location filename="SbieSupport.cpp" line="892"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Sandboxie-Plus&apos;ı %1 günden fazla süredir kullanıyorsunuz.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="894"/>
+        <location filename="SbieSupport.cpp" line="895"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">ARM64&apos;teki Sandboxie, sürekli kullanım için geçerli bir destekçi sertifikası gerektirir.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="896"/>
+        <location filename="SbieSupport.cpp" line="897"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Sandboxie&apos;nin kişisel kullanımı, x86/x64&apos;te ücretsizdir, ancak bazı işlevler yalnızca proje destekçileri tarafından kullanılabilir.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="899"/>
+        <location filename="SbieSupport.cpp" line="900"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <translation type="unfinished">Lütfen &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikanızı&lt;/a&gt; yenileyerek &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;bu projeyi desteklemeye&lt;/a&gt; devam edin ve yeni sürümlerde &lt;b&gt;gelişmiş işlevselliği&lt;/b&gt; kullanmaya devam edin.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="902"/>
+        <location filename="SbieSupport.cpp" line="903"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <translation type="unfinished">Sandboxie geçerli bir destekçi sertifikası &lt;u&gt;olmadığında&lt;/u&gt; bazen &lt;b&gt;&lt;font color=&apos;red&apos;&gt;birkaç saniye duraklar&lt;/font&gt;&lt;/b&gt;. Bu duraklama, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;bir destekçi sertifikası satın almayı&lt;/a&gt; veya &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;projeye katkıda bulunarak bir tane kazanmayı&lt;/a&gt; düşünmenizi sağlar. &lt;br /&gt;&lt;br /&gt;Bir &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;destekçi sertifikası&lt;/a&gt; yalnızca bu hatırlatıcıyı kaldırmakla kalmaz, aynı zamanda daha iyi güvenlik ve uyumluluk sağlayan &lt;b&gt;özel geliştirilmiş işlevsellik&lt;/b&gt; sunar.</translation>
     </message>
@@ -12892,22 +12892,22 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation type="unfinished">; Patreon aboneliği sürenler her zaman xanasoft.com üzerinden &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;güncel bir sertifika alabilirler&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <location filename="../Support/SupportPage.cpp" line="313"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Ürün açıklamasını okumadan yanlışlıkla bu anahtarı aldıysanız, sorunu çözmek için lütfen e-posta (web sitemizde belirtilen) yoluyla bizimle iletişime geçin.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <location filename="../Support/SupportPage.cpp" line="327"/>
         <source>Retrieving certificate...</source>
         <translation type="unfinished">Sertifika alınıyor...</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Error retrieving certificate: %1</source>
         <translation type="unfinished">Sertifika alınırken hata oluştu: %1</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Unknown Error (probably a network issue)</source>
         <translation type="unfinished">Bilinmeyen Hata (muhtemelen bir ağ sorunu)</translation>
     </message>

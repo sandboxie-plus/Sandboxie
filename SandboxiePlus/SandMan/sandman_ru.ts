@@ -4375,7 +4375,7 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
         <translation type="vanished">Вы хотите проверить, есть ли новая версия Sandboxie-Plus?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="578"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Больше не показывать это сообщение.</translation>
     </message>
@@ -4388,103 +4388,103 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
         <translation type="vanished">Включить автоматическое обновление шаблонов</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="632"/>
         <source>Checking for updates...</source>
         <translation>Проверка обновлений...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="638"/>
         <source>server not reachable</source>
         <translation>сервер недоступен</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
         <location filename="../Support/OnlineUpdater.cpp" line="639"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="641"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>Не удалось проверить обновления, ошибка: %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="669"/>
         <source>Update Check completed, no new updates</source>
         <translation>Проверка обновлений завершена, новых обновлений нет</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="817"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Вы хотите загрузить установщик?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="821"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Вы хотите загрузить обновления?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="825"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Хотите перейти на &lt;a href=&quot;%1&quot;&gt;страницу загрузки&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="834"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>Больше не показывать это обновление.</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="931"/>
         <source>Downloading updates...</source>
         <translation>Загрузка обновлений...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>invalid parameter</source>
         <translation>неверный параметр</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download updated information</source>
         <translation>не удалось загрузить обновленную информацию</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to load updated json file</source>
         <translation>не удалось загрузить обновленный json файл</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>failed to download a particular file</source>
         <translation>не удалось загрузить определенный файл</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>failed to scan existing installation</source>
         <translation>не удалось просканировать существующую установку</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>updated signature is invalid !!!</source>
         <translation>обновленная подпись недействительна !!!</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>downloaded file is corrupted</source>
         <translation>загруженный файл поврежден</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="964"/>
         <source>internal error</source>
         <translation>внутренняя ошибка</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="965"/>
         <source>unknown error</source>
         <translation>неизвестная ошибка</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="990"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>Не удалось загрузить обновления с сервера, ошибка %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1218"/>
         <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
 
 The new installer is here:
@@ -4495,47 +4495,47 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1233"/>
         <source>Failed to start the installer: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
         <source>the setup ended unexpectedly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
         <source>administrator rights were not granted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
         <source>the installer&apos;s signature is not valid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
         <source>the installer file could not be read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1256"/>
         <source>the installer failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1257"/>
         <source>error %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1260"/>
         <source>The update was not installed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1265"/>
         <source>Installing the update...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4544,7 +4544,7 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">&lt;p&gt;Обновления для Sandboxie-Plus были загружены.&lt;/p&gt;&lt;p&gt;Применить эти обновления? Если какие-либо программы работают в песочнице, они будут завершены.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1125"/>
         <source>Downloading installer...</source>
         <translation>Загрузка установщика...</translation>
     </message>
@@ -4557,12 +4557,12 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">Доступен новый Templates.ini. Хотите его загрузить?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1319"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Вы хотите перейти на &lt;a href=&quot;%1&quot;&gt;страницу с информацией&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1339"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>Не показывать это объявление в будущем.</translation>
     </message>
@@ -9816,156 +9816,156 @@ Error: %1</source>
         <translation type="unfinished">Sandboxie-Plus - Напоминание о поддержке</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
         <translation type="unfinished">Песочницы для приложений с улучшенной безопасностью и конф-тью (SBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Enabled</source>
         <translation type="unfinished">Включено</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Disabled</source>
         <translation type="unfinished">Отключено</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
         <translation type="unfinished">Зашифрованные песочницы (EBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
         <source>Network Interception (NetI): %1</source>
         <translation type="unfinished">Перехват сети (NetI): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Sandboxie Desktop (Desk): %1</source>
         <translation type="unfinished">Sandboxie Desktop (Desk): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="462"/>
+        <location filename="SbieSupport.cpp" line="463"/>
         <source>Options: %1</source>
         <translation type="unfinished">Опции: %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="490"/>
+        <location filename="SbieSupport.cpp" line="491"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation type="unfinished">Для выбранной функции требуется &lt;b&gt;расширенный&lt;/b&gt; сертификат сторонника.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="492"/>
+        <location filename="SbieSupport.cpp" line="493"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
         <translation type="unfinished">&lt;br /&gt; Чтобы разблокировать эту функцию, вы должны быть на Patreon уровне Большой или выше.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="494"/>
+        <location filename="SbieSupport.cpp" line="495"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Обновите свой сертификат&lt;/a&gt;, чтобы разблокировать расширенные функции.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="496"/>
+        <location filename="SbieSupport.cpp" line="497"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Стань сторонником проекта&lt;/a&gt;, и получи &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;сертификат сторонника&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="504"/>
+        <location filename="SbieSupport.cpp" line="505"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">Выбранный набор функций доступен только сторонникам проекта.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Станьте сторонником проекта&lt;/a &gt; и получите &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;сертификат сторонника&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="507"/>
+        <location filename="SbieSupport.cpp" line="508"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">Выбранный набор функций доступен только сторонникам проекта. Процессы, запущенные в песочнице с этим набором функций без сертификата сторонника, будут прекращены через 5 минут.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Станьте сторонником проекта&lt;/a&gt;, и получите &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;сертификат сторонника&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="744"/>
+        <location filename="SbieSupport.cpp" line="745"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <translation type="unfinished">Для этой инсайдер сборки требуется специальный сертификат типа GREAT_PATREON, PERSONAL-HUGE или CONTRIBUTOR.
 Если вы уже являетесь отличным сторонником на Patreon, Sandboxie может проверить онлайн наличие обновления вашего сертификата.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="752"/>
-        <location filename="SbieSupport.cpp" line="946"/>
+        <location filename="SbieSupport.cpp" line="753"/>
+        <location filename="SbieSupport.cpp" line="947"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
         <translation type="unfinished">Для этой инсайдер сборки требуется специальный сертификат типа GREAT_PATREON, PERSONAL-HUGE или CONTRIBUTOR.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="773"/>
+        <location filename="SbieSupport.cpp" line="774"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
         <translation type="unfinished">Была предпринята попытка использовать заблокированный сертификат в этой системе. Данное действие нарушает условия использования сертификата сторонника. Теперь вам необходимо приобрести действующий сертификат, поскольку использование бесплатной версии ограничено.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="861"/>
+        <location filename="SbieSupport.cpp" line="862"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
         <translation type="unfinished">Это &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;эксклюзивная инсайдерская сборка&lt;/a&gt; Sandboxie-Plus. Она доступна только &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;поддерживающим Patreon&lt;/a&gt; на более высоких уровнях, а также участникам проекта и владельцам HUGE сертификата сторонника.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="867"/>
+        <location filename="SbieSupport.cpp" line="868"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Установленный сертификат сторонника позволяет активировать &lt;b&gt;%1 мест&lt;/b&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="869"/>
+        <location filename="SbieSupport.cpp" line="870"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Однако в вашей сети имеется %1 экземпляр Sandboxie-Plus, &lt;font color=&apos;red&apos;&gt;вам нужно получить дополнительные &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;сертификаты сторонника&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="876"/>
+        <location filename="SbieSupport.cpp" line="877"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Срок действия установленного сертификата сторонника &lt;b&gt;истек %1&#xa0;дн. назад&lt;/b&gt; и его &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;необходимо обновить&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="878"/>
+        <location filename="SbieSupport.cpp" line="879"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Вы установили Sandboxie-Plus более %1 дн. назад.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="880"/>
+        <location filename="SbieSupport.cpp" line="881"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <translation type="unfinished">&lt;u&gt;Для коммерческого использования Sandboxie по истечении ознакомительного периода&lt;/u&gt;, требуется действующий &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;сертификат сторонника&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="887"/>
+        <location filename="SbieSupport.cpp" line="888"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Установленный сертификат сторонника &lt;b&gt;устарел&lt;/b&gt; и &lt;u&gt;недействителен для&lt;b&gt; этой версии&lt;/b&gt;&lt;/u&gt; Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="889"/>
+        <location filename="SbieSupport.cpp" line="890"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Срок действия установленного сертификата сторонника &lt;b&gt;истек&lt;/b&gt;, и его &lt;u&gt;следует обновить&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="891"/>
+        <location filename="SbieSupport.cpp" line="892"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Вы используете Sandboxie-Plus уже более %1 дн.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="894"/>
+        <location filename="SbieSupport.cpp" line="895"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Для дальнейшего использования Sandboxie на ARM64 требуется действующий сертификат сторонника.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="896"/>
+        <location filename="SbieSupport.cpp" line="897"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Персональное использование Sandboxie на платформах x86/x64 бесплатно, хотя некоторые функции доступны только для сторонников проекта.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="899"/>
+        <location filename="SbieSupport.cpp" line="900"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <translation type="unfinished">Пожалуйста, продолжайте &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;поддерживать проект&lt;/a&gt;, обновив свой &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;сертификат сторонника&lt;/a&gt; и продолжать использовать &lt;b&gt;расширенные функции&lt;/b&gt; в новых сборках.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="902"/>
+        <location filename="SbieSupport.cpp" line="903"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <translation type="unfinished">Sandboxie &lt;u&gt;без&lt;/u&gt; действительного сертификата сторонника иногда &lt;b&gt;&lt;font color=&apos;red&apos;&gt;приостанавливается на несколько секунд&lt;/font&gt;&lt;/b&gt;. Эта пауза позволяет рассмотреть возможность &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;приобретения сертификата сторонника&lt;/a&gt; или &lt;a href=&quot;https: //sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;заработать один, внося свой вклад&lt;/a&gt; в проект. &lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;сертификат сторонника&lt;/a&gt; не только удаляет это напоминание, но и включает &lt;b&gt;эксклюзивную расширенную функциональность&lt;/b&gt;, обеспечивающую лучшую безопасность и совместимость.</translation>
     </message>
@@ -12817,22 +12817,22 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation type="unfinished">; поддержавшие на Patreon всегда могут &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;получить обновленный сертификат&lt;/a&gt; на сайте xanasoft.com</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <location filename="../Support/SupportPage.cpp" line="313"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Если вы не прочитали описание продукта и получили этот ключ по ошибке, пожалуйста, свяжитесь с нами по электронной почте (указанной на нашем сайте), чтобы решить эту проблему.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <location filename="../Support/SupportPage.cpp" line="327"/>
         <source>Retrieving certificate...</source>
         <translation type="unfinished">Получение сертификата...</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Error retrieving certificate: %1</source>
         <translation type="unfinished">Ошибка при получении сертификата: %1</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Unknown Error (probably a network issue)</source>
         <translation type="unfinished">Неизвестная ошибка (вероятно, проблема с сетью)</translation>
     </message>

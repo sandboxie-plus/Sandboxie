@@ -4600,7 +4600,7 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
         <translation type="vanished">새 버전의 Sandboxie-Plus가 있는지 확인하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="578"/>
         <source>Don&apos;t show this message again.</source>
         <translation>이 메시지를 다시 표시하지 않습니다.</translation>
     </message>
@@ -4613,107 +4613,107 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
         <translation type="vanished">자동 템플릿 업데이트 사용함</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="632"/>
         <source>Checking for updates...</source>
         <translation>업데이트를 확인하는 중...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="638"/>
         <source>server not reachable</source>
         <translation>서버에 연결할 수 없음</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
         <location filename="../Support/OnlineUpdater.cpp" line="639"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="641"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>업데이트를 확인하지 못했습니다. 오류: %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="669"/>
         <source>Update Check completed, no new updates</source>
         <translation>업데이트 확인 완료, 새 업데이트 없음</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="817"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;설치 프로그램을 다운로드하시겠습니까?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="821"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;업데이트를 다운로드하시겠습니까?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="825"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <oldsource>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;update page&lt;/a&gt;?&lt;/p&gt;</oldsource>
         <translation>&lt;p&gt;&lt;a href=&quot;%1&quot;&gt;다운로드 페이지&lt;/a&gt;로 이동하시겠습니까?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="834"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>이 업데이트를 더 이상 표시하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="931"/>
         <source>Downloading updates...</source>
         <translation>업데이트 다운로드 중...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>invalid parameter</source>
         <translation>잘못된 매개변수</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download updated information</source>
         <oldsource>failed to download update informations</oldsource>
         <translation>업데이트 정보를 다운로드하지 못했습니다</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to load updated json file</source>
         <oldsource>failed to load update json file</oldsource>
         <translation>업데이트 json 파일을 불러오지 못했습니다</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>failed to download a particular file</source>
         <translation>특정 파일을 다운로드하지 못했습니다</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>failed to scan existing installation</source>
         <translation>기존 설치를 검색하지 못했습니다</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>updated signature is invalid !!!</source>
         <oldsource>update signature is invalid !!!</oldsource>
         <translation>업데이트 서명이 잘못되었습니다 !!!</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>downloaded file is corrupted</source>
         <translation>다운로드한 파일이 손상되었습니다</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="964"/>
         <source>internal error</source>
         <translation>내부 오류</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="965"/>
         <source>unknown error</source>
         <translation>알 수 없는 오류</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="990"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>서버에서 업데이트를 다운로드하지 못했습니다, 오류 %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1218"/>
         <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
 
 The new installer is here:
@@ -4724,47 +4724,47 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1233"/>
         <source>Failed to start the installer: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
         <source>the setup ended unexpectedly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
         <source>administrator rights were not granted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
         <source>the installer&apos;s signature is not valid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
         <source>the installer file could not be read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1256"/>
         <source>the installer failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1257"/>
         <source>error %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1260"/>
         <source>The update was not installed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1265"/>
         <source>Installing the update...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4773,7 +4773,7 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">&lt;p&gt;Sandboxie-Plus 업데이트가 다운로드되었습니다.&lt;/p&gt;&lt;p&gt;이 업데이트를 적용하시겠습니까? 어떤 프로그램이든 샌드박스 상태로 실행 중이라면 종료됩니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1125"/>
         <source>Downloading installer...</source>
         <translation>설치 프로그램을 다운로드하는 중...</translation>
     </message>
@@ -4786,12 +4786,12 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">새로운 Templates.ini를 사용할 수 있습니다. 다운로드하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1319"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt; &lt;a href=&quot;%1&quot;&gt;정보 페이지로 이동하시겠습니까&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1339"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>앞으로 이 공지사항을 표시하지 않습니다.</translation>
     </message>
@@ -10085,156 +10085,156 @@ Error: %1</source>
         <translation type="unfinished">Sandboxie-Plus - 지원 알림</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
         <translation type="unfinished">보안/개인정보 강화 및 앱 박스 (SBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Enabled</source>
         <translation type="unfinished">사용함</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Disabled</source>
         <translation type="unfinished">사용 안 함</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
         <translation type="unfinished">암호화 샌드박스 (EBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
         <source>Network Interception (NetI): %1</source>
         <translation type="unfinished">네트워크 가로채기 (NetI): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Sandboxie Desktop (Desk): %1</source>
         <translation type="unfinished">Sandboxie 데스크톱 (데스크): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="462"/>
+        <location filename="SbieSupport.cpp" line="463"/>
         <source>Options: %1</source>
         <translation type="unfinished">옵션: %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="490"/>
+        <location filename="SbieSupport.cpp" line="491"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation type="unfinished">선택한 기능에는 &lt;b&gt;고급&lt;/b&gt; 후원자 인증서가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="492"/>
+        <location filename="SbieSupport.cpp" line="493"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
         <translation type="unfinished">&lt;br /&gt;이 기능을 사용하려면 Great Patreon 레벨 이상이어야 합니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="494"/>
+        <location filename="SbieSupport.cpp" line="495"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert &quot;&gt;인증서를 업그레이드&lt;/a&gt;하여 고급 기능을 사용해 보세요.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="496"/>
+        <location filename="SbieSupport.cpp" line="497"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;프로젝트 후원자가 되어&lt;/a&gt;, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;후원자 인증서&lt;/a&gt;를 받습니다</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="504"/>
+        <location filename="SbieSupport.cpp" line="505"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">선택된 기능 세트는 프로젝트 후원자만 이용할 수 있습니다.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert &quot;&gt;프로젝트 후원자가 되어 주세요&lt;/a&gt; 그러면 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert &quot;&gt;후원자 인증서&lt;/a&gt;를 받으실 수 있습니다</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="507"/>
+        <location filename="SbieSupport.cpp" line="508"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">선택한 기능 세트는 프로젝트 후원자만 사용할 수 있습니다. 후원자 인증서 없이 이 기능 세트가 활성화된 박스에서 시작된 프로세스는 5분 후에 종료됩니다.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;프로젝트 후원자가 되어&lt;/a&gt;, &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;후원 인증서&lt;/a&gt;를 받습니다</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="744"/>
+        <location filename="SbieSupport.cpp" line="745"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <translation type="unfinished">이 인사이더 빌드에는 GREAT_PATREON, PERSONAL-HUGE 또는 CONTRIBUTOR 유형의 특별 인증서가 필요합니다.
 이미 Patreon의 Great Supporter이시라면, Sandboxie에서 인증서 업데이트 내용을 온라인으로 확인하실 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="752"/>
-        <location filename="SbieSupport.cpp" line="946"/>
+        <location filename="SbieSupport.cpp" line="753"/>
+        <location filename="SbieSupport.cpp" line="947"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
         <translation type="unfinished">이 인사이더 빌드에는 GREAT_PATREON, PERSONAL-HUGE 또는 CONTRIBUTOR 유형의 특별 인증서가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="773"/>
+        <location filename="SbieSupport.cpp" line="774"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
         <translation type="unfinished">이 시스템에서 차단된 인증서를 사용하려고 했습니다. 이 작업은 후원 인증서에 대한 사용 약관을 위반합니다. 무료 버전의 사용이 제한되었으므로 이제 유효한 인증서를 구입해야 합니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="861"/>
+        <location filename="SbieSupport.cpp" line="862"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
         <translation type="unfinished">이것은 Sandboxie-Plus의 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;독점적인 내부자 빌드&lt;/a&gt;로, 상위 계층의 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon 후원자&lt;/a&gt;와 프로젝트 기여자 및 HUIGH 후원 인증서 소유자에게만 제공됩니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="867"/>
+        <location filename="SbieSupport.cpp" line="868"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">설치된 후원자 인증서를 통해 &lt;b&gt;%1 시트&lt;/b&gt;가 활성화됩니다.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="869"/>
+        <location filename="SbieSupport.cpp" line="870"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;네트워크에 %1개의 Sandboxie-Plus 인스턴스가 있는 것 같지만, &lt;font color=&apos;red&apos;&gt;추가 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;후원 인증서&lt;/a&gt;&lt;/font&gt;를 얻어야 합니다.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="876"/>
+        <location filename="SbieSupport.cpp" line="877"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">설치된 후원자 인증서가 &lt;b&gt;%1일 전에 만료&lt;/b&gt; 되었으므로 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;갱신해야 합니다&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="878"/>
+        <location filename="SbieSupport.cpp" line="879"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;%1일 전에 Sandboxie-Plus를 설치했습니다.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="880"/>
+        <location filename="SbieSupport.cpp" line="881"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <translation type="unfinished">&lt;u&gt;평가 기간이 지난 Sandboxie를 상업적으로 사용하려면 &lt;/u&gt;, 유효한 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;후원 인증서&lt;/a&gt;가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="887"/>
+        <location filename="SbieSupport.cpp" line="888"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">설치된 후원자 인증서가 &lt;b&gt;오래되어&lt;/b&gt; &lt;u&gt;&lt;b&gt;이 버전&lt;/b&gt;의  Sandboxie-Plus에는 &lt;b&gt;유효하지 않습니다&lt;/b&gt;&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="889"/>
+        <location filename="SbieSupport.cpp" line="890"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">설치된 후원자 인증서가 &lt;b&gt;만료&lt;/b&gt;되었으므로 &lt;u&gt;갱신해야 합니다&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="891"/>
+        <location filename="SbieSupport.cpp" line="892"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;%1일 이상 Sandboxie-Plus를 사용하고 있습니다.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="894"/>
+        <location filename="SbieSupport.cpp" line="895"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">계속 사용하려면 ARM64의 Sandboxie에 유효한 후원자 인증서가 필요합니다.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="896"/>
+        <location filename="SbieSupport.cpp" line="897"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Sandboxie의 개인 사용은 x86/x64에서 무료이지만 일부 기능은 프로젝트 후원자에게만 제공됩니다.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="899"/>
+        <location filename="SbieSupport.cpp" line="900"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <translation type="unfinished">&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;후원자 인증서&lt;/a&gt;를 갱신하여 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;프로젝트 지원&lt;/a&gt;을 계속해서 새 빌드에서&lt;b&gt;향상된 기능&lt;/b&gt;을 계속 사용하세요.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="902"/>
+        <location filename="SbieSupport.cpp" line="903"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <translation type="unfinished">유효한 후원자 인증서가 &lt;u&gt;없는&lt;/u&gt; 샌드박스는 때때로 &lt;b&gt;&lt;font color=&apos;red&apos;&gt;몇 초 동안 일시 중지&lt;/font&gt;&lt;/b&gt;됩니다. 이 일시 중지를 통해 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;후원자 인증서를 구입&lt;/a&gt;하거나 프로젝트에 기여하여 &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;인증서를 획득&lt;/a&gt;할 수 있습니다.&lt;br /&gt;&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;후원자 인증서&lt;/a&gt;는 이 알림을 제거할 뿐만 아니라 더 나은 보안과 호환성을 제공하는 &lt;b&gt;독점적인 향상된 기능&lt;/b&gt;을 사용할 수 있습니다.</translation>
     </message>
@@ -13083,22 +13083,22 @@ If you are a Great Supporter on Patreon already, Sandboxie can check online for 
         <translation type="unfinished">자격이 있는 Patreon은 언제든지 xanasoft.comĠìĹĲìĦľ &lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/ &quot;&gt;업데이트된 인증서를 발급받을 수 있습니다&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <location filename="../Support/SupportPage.cpp" line="313"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;제품 설명을 읽지 않으신 채 실수로 이 키를 받으셨다면, 이 문제를 해결할 수 있도록 이메일 (웹사이트에 제공된)로 문의해 주시기 바랍니다.&lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <location filename="../Support/SupportPage.cpp" line="327"/>
         <source>Retrieving certificate...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Error retrieving certificate: %1</source>
         <translation type="unfinished">인증서를 가져오는 중 오류가 발생했습니다: %1</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Unknown Error (probably a network issue)</source>
         <translation type="unfinished">알 수 없는 오류 (아마도 네트워크 문제)</translation>
     </message>

@@ -4411,7 +4411,7 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
         <translation type="vanished">Ellenőrzi, hogy létezik-e a Sandboxie-Plus új verziója?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="576"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="578"/>
         <source>Don&apos;t show this message again.</source>
         <translation>Ne jelenítse meg újra ezt az üzenetet.</translation>
     </message>
@@ -4424,106 +4424,106 @@ Nothing is sent unless you choose to, and nothing goes without you reading it. E
         <translation type="vanished">Automatikus sablonfrissítések engedélyezése</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="630"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="632"/>
         <source>Checking for updates...</source>
         <translation>Frissítések keresése...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="636"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="638"/>
         <source>server not reachable</source>
         <translation>a szerver nem érhető el</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="637"/>
         <location filename="../Support/OnlineUpdater.cpp" line="639"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="641"/>
         <source>Failed to check for updates, error: %1</source>
         <translation>Nem sikerült ellenőrizni a frissítéseket, hiba: %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="667"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="669"/>
         <source>Update Check completed, no new updates</source>
         <translation>Frissítések ellenőrzése befejeződött, nincsenek új frissítések</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="815"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="817"/>
         <source>&lt;p&gt;Do you want to download the installer?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Letölti a legújabb telepítőt?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="819"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="821"/>
         <source>&lt;p&gt;Do you want to download the updates?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Letölti a frissítéseket?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="823"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="825"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;download page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Felkeresi a &lt;a href=&quot;%1&quot;&gt;letöltési oldalt&lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="832"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="834"/>
         <source>Don&apos;t show this update anymore.</source>
         <translation>Ne jelenítse meg többé ezt a frissítést.</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="929"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="931"/>
         <source>Downloading updates...</source>
         <translation>Frissítések letöltése...</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="955"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
         <source>invalid parameter</source>
         <translation>érvénytelen paraméter</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="956"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
         <source>failed to download updated information</source>
         <oldsource>failed to download update informations</oldsource>
         <translation>nem sikerült letölteni a frissített információkat</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="957"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
         <source>failed to load updated json file</source>
         <oldsource>failed to load update json file</oldsource>
         <translation>nem sikerült betölteni a frissített json-fájlt</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="958"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
         <source>failed to download a particular file</source>
         <translation>nem sikerült letölteni egy adott fájlt</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="959"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
         <source>failed to scan existing installation</source>
         <translation>nem sikerült ellenőrizni a meglévő telepítést</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="960"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
         <source>updated signature is invalid !!!</source>
         <oldsource>update signature is invalid !!!</oldsource>
         <translation>a frissített aláírás érvénytelen !!!</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="961"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
         <source>downloaded file is corrupted</source>
         <translation>a letöltött fájl sérült</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="962"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="964"/>
         <source>internal error</source>
         <translation>belső hiba</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="963"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="965"/>
         <source>unknown error</source>
         <translation>ismeretlen hiba</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="988"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="990"/>
         <source>Failed to download updates from server, error %1</source>
         <translation>Nem sikerült letölteni a frissítéseket a szerverről, hiba: %1</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1216"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1218"/>
         <source>This copy of %1 was not installed with its installer, so it cannot install the update itself.
 
 The new installer is here:
@@ -4534,47 +4534,47 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1231"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1233"/>
         <source>Failed to start the installer: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1250"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
         <source>the setup ended unexpectedly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1251"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
         <source>administrator rights were not granted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1252"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
         <source>the installer&apos;s signature is not valid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1253"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
         <source>the installer file could not be read</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1254"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1256"/>
         <source>the installer failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1255"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1257"/>
         <source>error %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1258"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1260"/>
         <source>The update was not installed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1263"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1265"/>
         <source>Installing the update...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4583,7 +4583,7 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">&lt;p&gt;A Sandboxie-Plus frissítések letöltve.&lt;/p&gt;&lt;p&gt;Alkalmazza ezeket a frissítéseket? Ha bármely program homokozóban fut, akkor leáll.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1123"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1125"/>
         <source>Downloading installer...</source>
         <translation>Telepítő letöltése...</translation>
     </message>
@@ -4596,12 +4596,12 @@ sudo sh &quot;%2&quot; -- --silent</source>
         <translation type="vanished">Elérhető egy új &apos;Templates.ini&apos; fájl, letölti?</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1317"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1319"/>
         <source>&lt;p&gt;Do you want to go to the &lt;a href=&quot;%1&quot;&gt;info page&lt;/a&gt;?&lt;/p&gt;</source>
         <translation>&lt;p&gt;Megnyitja &lt;a href=&quot;%1&gt;információs oldalt &lt;/a&gt;?&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/OnlineUpdater.cpp" line="1337"/>
+        <location filename="../Support/OnlineUpdater.cpp" line="1339"/>
         <source>Don&apos;t show this announcement in the future.</source>
         <translation>Ne jelenítse meg ezt a közleményt a jövőben.</translation>
     </message>
@@ -9894,156 +9894,156 @@ Hiba: %1</translation>
         <translation type="unfinished">Sandboxie-Plus – támogatási emlékeztető</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
+        <location filename="SbieSupport.cpp" line="456"/>
         <source>Security/Privacy Enhanced &amp; App Boxes (SBox): %1</source>
         <translation type="unfinished">Javított biztonság/adatvédelem &amp; alkalmazáshomokozók (SBox): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="455"/>
         <location filename="SbieSupport.cpp" line="456"/>
         <location filename="SbieSupport.cpp" line="457"/>
         <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Disabled</source>
         <translation type="unfinished">Letiltva</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="456"/>
+        <location filename="SbieSupport.cpp" line="457"/>
         <source>Encrypted Sandboxes (EBox): %1</source>
         <translation type="unfinished">Titkosított homokozók (EBox)</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="457"/>
+        <location filename="SbieSupport.cpp" line="458"/>
         <source>Network Interception (NetI): %1</source>
         <translation type="unfinished">Hálózati elfogás (NetI): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="458"/>
+        <location filename="SbieSupport.cpp" line="459"/>
         <source>Sandboxie Desktop (Desk): %1</source>
         <translation type="unfinished">Sandboxie asztal (Desk): %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="462"/>
+        <location filename="SbieSupport.cpp" line="463"/>
         <source>Options: %1</source>
         <translation type="unfinished">Opciók: %1</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="490"/>
+        <location filename="SbieSupport.cpp" line="491"/>
         <source>The selected feature requires an &lt;b&gt;advanced&lt;/b&gt; supporter certificate.</source>
         <translation type="unfinished">A kiválasztott funkció egy &lt;b&gt;speciális&lt;/b&gt; támogatói tanúsítvényt követel.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="492"/>
+        <location filename="SbieSupport.cpp" line="493"/>
         <source>&lt;br /&gt;you need to be on the Great Patreon level or higher to unlock this feature.</source>
         <translation type="unfinished">&lt;br /&gt;A funkció feloldásához a Great Patreon vagy magasabb szinten kell lennie.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="494"/>
+        <location filename="SbieSupport.cpp" line="495"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Upgrade your Certificate&lt;/a&gt; to unlock advanced features.</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-upgrade-cert&quot;&gt;Tanúsítvány frissítése&lt;/a&gt; a speciális funkciók feloldásához.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="496"/>
+        <location filename="SbieSupport.cpp" line="497"/>
         <source>&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Legyen támogatónk&lt;/a&gt;, és kap egy &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;támogatói anúsítványt&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="504"/>
+        <location filename="SbieSupport.cpp" line="505"/>
         <source>The selected feature set is only available to project supporters.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">A kiválasztott funkciókészlet csak a projekt támogatói számára érhető el.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Legyen projekttámogató&lt;/a&gt;, és kap egy &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;támogatói tanúsítványt&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="507"/>
+        <location filename="SbieSupport.cpp" line="508"/>
         <source>The selected feature set is only available to project supporters. Processes started in a box with this feature set enabled without a supporter certificate will be terminated after 5 minutes.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Become a project supporter&lt;/a&gt;, and receive a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt;</source>
         <translation type="unfinished">A kiválasztott funkciókészlet csak a projekt támogatói számára érhető el. A támogatói tanúsítvány nélkül engedélyezett funkciókészlettel elindított folyamatok 5 perc múlva leállnak.&lt;br /&gt;&lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt;Legyen támogatónk&lt;/a&gt;, és kap egy &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;támogatói tanúsítványt&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="744"/>
+        <location filename="SbieSupport.cpp" line="745"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.
 If you are a Great Supporter on Patreon already, Sandboxie can check online for an update of your certificate.</source>
         <translation type="unfinished">Ez az &quot;Insider build&quot; speciális GREAT_PATREON, PERSONAL-HUGE vagy KÖZREMŰKÖDŐ típusú tanúsítványt igényel.
 Ha Ön már nagy támogatója a Patreonnak, a Sandboxie online ellenőrizheti tanúsítványának frissítését.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="752"/>
-        <location filename="SbieSupport.cpp" line="946"/>
+        <location filename="SbieSupport.cpp" line="753"/>
+        <location filename="SbieSupport.cpp" line="947"/>
         <source>This Insider build requires a special certificate of type GREAT_PATREON, PERSONAL-HUGE, or CONTRIBUTOR.</source>
         <translation type="unfinished">Ez az &quot;Insider build&quot; speciális GREAT_PATREON, PERSONAL-HUGE vagy KÖZREMŰKÖDŐ típusú tanúsítványt igényel.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="773"/>
+        <location filename="SbieSupport.cpp" line="774"/>
         <source>An attempt was made to use a blocked certificate on this system. This action violates the terms of use for the support certificate. You must now purchase a valid certificate, as the usage of the free version has been restricted.</source>
         <translation type="unfinished">Kísérlet történt egy blokkolt tanúsítvány használatára ezen a rendszeren. Ez a művelet sérti a támogatási tanúsítvány használati feltételeit. Most érvényes tanúsítványt kell vásárolnia, mivel az ingyenes verzió használatát korlátozták.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="861"/>
+        <location filename="SbieSupport.cpp" line="862"/>
         <source>This is a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exclusive Insider build&lt;/a&gt; of Sandboxie-Plus it is only available to &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon Supporters&lt;/a&gt; on higher tiers as well as to project contributors and owners of a HUGE supporter certificate.</source>
         <translation type="unfinished">Ez egy &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-insider&quot;&gt;exkluzív Insider build&lt;/a&gt; a Sandboxie-Plusnál csak a &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=patreon&quot;&gt;Patreon támogatói számára érhető el&lt;/a&gt; magasabb szinteken, valamint a projekt közreműködőinek és egy HATALMAS támogatói tanúsítvány tulajdonosainak.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="867"/>
+        <location filename="SbieSupport.cpp" line="868"/>
         <source>The installed supporter certificate allows for &lt;b&gt;%1 seats&lt;/b&gt; to be active.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">A telepített támogatói tanúsítvány lehetővé teszi, hogy &lt;b&gt;%1&lt;/b&gt; aktív legyen.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="869"/>
+        <location filename="SbieSupport.cpp" line="870"/>
         <source>&lt;b&gt;There seems to be however %1 Sandboxie-Plus instances on your network, &lt;font color=&apos;red&apos;&gt;you need to obtain additional &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;support certificates&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Úgy tűnik, hogy %1 Sandboxie-Plus példány van a hálózatán, &lt;font color=&apos;red&apos;&gt;be kell szereznie kiegészítő &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&amp;tip=more&quot;&gt;támotatói tanúsítványokat&lt;/a&gt;&lt;/font&gt;.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="876"/>
+        <location filename="SbieSupport.cpp" line="877"/>
         <source>The installed supporter certificate &lt;b&gt;has expired %1 days ago&lt;/b&gt; and &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;must be renewed&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">A telepített támogatói tanúsítvány &lt;b&gt;%1 napja lejárt&lt;/b&gt; és &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-get-cert&quot;&gt; webpldalon meg kell újítani&lt;/a&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="878"/>
+        <location filename="SbieSupport.cpp" line="879"/>
         <source>&lt;b&gt;You have installed Sandboxie-Plus more than %1 days ago.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Több mint %1 napja telepítette a Sandboxie-Plus-t.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="880"/>
+        <location filename="SbieSupport.cpp" line="881"/>
         <source>&lt;u&gt;Commercial use of Sandboxie past the evaluation period&lt;/u&gt;, requires a valid &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;support certificate&lt;/a&gt;.</source>
         <translation type="unfinished">&lt;u&gt;A kereskedelmi célú Sandboxie próbaidőn túli használatához&lt;/u&gt;, egy érvényes &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;támogatói tanúsítvány szükséges&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="887"/>
+        <location filename="SbieSupport.cpp" line="888"/>
         <source>The installed supporter certificate is &lt;b&gt;outdated&lt;/b&gt; and it is &lt;u&gt;not valid for&lt;b&gt; this version&lt;/b&gt;&lt;/u&gt; of Sandboxie-Plus.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">A telepített támogatói tanúsítvány &lt;b&gt;lejárt&lt;/b&gt; és &lt;u&gt;nem érvényes&lt;b&gt; erre a Sandboxie-Plus verzióra&lt;/b&gt;&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="889"/>
+        <location filename="SbieSupport.cpp" line="890"/>
         <source>The installed supporter certificate is &lt;b&gt;expired&lt;/b&gt; and &lt;u&gt;should be renewed&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">A telepített támogatói tanúsítvány &lt;b&gt;lejárt&lt;/b&gt; és &lt;u&gt;meg kell újítani&lt;/u&gt;.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="891"/>
+        <location filename="SbieSupport.cpp" line="892"/>
         <source>&lt;b&gt;You have been using Sandboxie-Plus for more than %1 days now.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">&lt;b&gt;Ön már több mint %1 napja használja a Sandboxie-Plus-t.&lt;/b&gt;&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="894"/>
+        <location filename="SbieSupport.cpp" line="895"/>
         <source>Sandboxie on ARM64 requires a valid supporter certificate for continued use.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">Az ARM64-en futó Sandboxie használatához érvényes támogatói tanúsítvány szükséges.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="896"/>
+        <location filename="SbieSupport.cpp" line="897"/>
         <source>Personal use of Sandboxie is free of charge on x86/x64, although some functionality is only available to project supporters.&lt;br /&gt;&lt;br /&gt;</source>
         <translation type="unfinished">A Sandboxie személyes használata ingyenes x86/x64 rendszeren, bár egyes funkciók csak a projekt támogatói számára érhetők el.&lt;br /&gt;&lt;br /&gt;</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="899"/>
+        <location filename="SbieSupport.cpp" line="900"/>
         <source>Please continue &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;supporting the project&lt;/a&gt; by renewing your &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; and continue using the &lt;b&gt;enhanced functionality&lt;/b&gt; in new builds.</source>
         <translation type="unfinished">Kérjük, továbbra is &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-renew-cert&quot;&gt;támogassa a projektet&lt;/a&gt; &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;támogatói tanúsítványának megújításával&lt;/a&gt; és folytassa a &lt;b&gt;bővített funkciók használatát&lt;/b&gt; az új buildekben.</translation>
     </message>
     <message>
-        <location filename="SbieSupport.cpp" line="902"/>
+        <location filename="SbieSupport.cpp" line="903"/>
         <source>Sandboxie &lt;u&gt;without&lt;/u&gt; a valid supporter certificate will sometimes &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pause for a few seconds&lt;/font&gt;&lt;/b&gt;. This pause allows you to consider &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt;purchasing a supporter certificate&lt;/a&gt; or &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;earning one by contributing&lt;/a&gt; to the project. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;supporter certificate&lt;/a&gt; not just removes this reminder, but also enables &lt;b&gt;exclusive enhanced functionality&lt;/b&gt; providing better security and compatibility.</source>
         <translation type="unfinished">A Sandboxie érvényes támogatói tanúsítvány &lt;u&gt;nélkül&lt;/u&gt; időnként &lt;b&gt;&lt;font color=&apos;red&apos;&gt;pár másodpercre szünetel&lt;/font&gt;&lt;/b&gt;. Ez a szünet lehetővé teszi, hogy meggondolja egy támogatói tanúsítvány vásárlását: &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-obtain-cert&quot;&gt; &lt;/a&gt; vagy &lt;  href=&quot;https://sandboxie-plus.com/go.php?to=sbie-contribute&quot;&gt;szerezzen egyet hozzájárulással&lt;/a&gt; a projekthez. &lt;br /&gt;&lt;br /&gt;A &lt;a href=&quot;https://sandboxie-plus.com/go.php?to=sbie-cert&quot;&gt;támogatói tanúsítvány&lt;/a&gt; nemcsak eltávolítja ezt az emlékeztetőt, hanem &lt;b&gt;exkluzív továbbfejlesztett funkciókat is lehetővé tesz&lt;/b&gt; jobb biztonságot és kompatibilitást biztosítva.</translation>
     </message>
@@ -12981,22 +12981,22 @@ Ha Ön már nagy támogatója a Patreonnak, a Sandboxie online ellenőrizheti ta
         <translation type="unfinished">; a jogosult Patreon-tagok mindig lt;a href=&quot;https://xanasoft.com/get-supporter-certificate/&quot;&gt;szerezhetnek frissített tanúsítványt&lt;/a&gt; a xanasoft.com oldalról</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="308"/>
+        <location filename="../Support/SupportPage.cpp" line="313"/>
         <source>&lt;br /&gt;&lt;br /&gt;&lt;u&gt;If you have not read the product description and obtained this key by mistake, please contact us via email (provided on our website) to resolve this issue.&lt;/u&gt;</source>
         <translation type="unfinished">&lt;br /&gt;&lt;br /&gt;&lt;u&gt;Ha nem olvasta el a termékleírást, és véletlenül kapta meg ezt a kulcsot, kérjük, vegye fel velünk a kapcsolatot e-mailben (amely a webhelyünkön található) a probléma megoldása érdekében. &lt;/u&gt;</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="322"/>
+        <location filename="../Support/SupportPage.cpp" line="327"/>
         <source>Retrieving certificate...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Error retrieving certificate: %1</source>
         <translation type="unfinished">Hiba a tanúsítvány lekérésekor: %1</translation>
     </message>
     <message>
-        <location filename="../Support/SupportPage.cpp" line="340"/>
+        <location filename="../Support/SupportPage.cpp" line="345"/>
         <source>Unknown Error (probably a network issue)</source>
         <translation type="unfinished">Ismeretlen hiba (valószínűleg hálózati probléma)</translation>
     </message>

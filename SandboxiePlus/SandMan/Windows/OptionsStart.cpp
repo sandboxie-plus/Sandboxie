@@ -25,23 +25,27 @@ void COptionsWindow::SaveStart()
 
 void COptionsWindow::OnRestrictStart()
 {
-	// only selected
-	bool Enable = ui.radStartSelected->isChecked();
-	if (Enable)
-		SetAccessEntry(eIPC, "!<StartRunAccess>", eClosed, "*");
-	else
-		DelAccessEntry(eIPC, "!<StartRunAccess>", eClosed, "*");
-
-	// all except selected
-	Enable = ui.radStartExcept->isChecked();
-	if (Enable)
-		SetAccessEntry(eIPC, "<StartRunAccess>", eClosed, "*");
-	else
-		DelAccessEntry(eIPC, "<StartRunAccess>", eClosed, "*");
+	auto SetStartRule = [this](const QString& Program, bool Enable) {
+		// An INI can contain both enabled and disabled copies of the same rule.
+		QTreeWidgetItem* pItem = GetAccessEntry(eIPC, Program, eClosed, "*", true);
+		if (Enable && !pItem) {
+			if (QTreeWidgetItem* pDisabled = GetAccessEntry(eIPC, Program, eClosed, "*"))
+				pDisabled->setCheckState(0, Qt::Checked);
+			else
+				SetAccessEntry(eIPC, Program, eClosed, "*");
+		}
+		else if (!Enable && pItem) {
+			do {
+				delete pItem;
+				pItem = GetAccessEntry(eIPC, Program, eClosed, "*", true);
+			} while (pItem);
+			OnAccessChanged();
+		}
+	};
+	SetStartRule("!<StartRunAccess>", ui.radStartSelected->isChecked());
+	SetStartRule("<StartRunAccess>", ui.radStartExcept->isChecked());
 
 	ui.chkStartBlockMsg->setEnabled(!ui.radStartAll->isChecked());
-	//m_StartChanged = true;
-	//OnOptChanged();
 }
 
 void COptionsWindow::OnAddStartProg()

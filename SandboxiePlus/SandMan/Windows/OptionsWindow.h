@@ -420,7 +420,7 @@ protected:
 	QTreeWidgetItem* FindGroupByName(const QString& Group, bool bAdd = false);
 
 	void CopyGroupToList(const QString& Group, QTreeWidget* pTree, bool disabled = false);
-	QTreeWidgetItem* GetAccessEntry(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path);
+	QTreeWidgetItem* GetAccessEntry(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path, bool bEnabledOnly = false);
 	bool IsAccessEntrySet(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path);
 	void SetAccessEntry(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path);
 	void DelAccessEntry(EAccessType Type, const QString& Program, EAccessMode Mode, const QString& Path);

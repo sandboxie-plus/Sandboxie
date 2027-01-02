@@ -631,6 +631,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	// edit
 	ApplyIniEditFont();
 
+	m_PendingChanges.ExcludeValue(m_pSearch);
 	connect(ui.btnEditIni, SIGNAL(clicked(bool)), this, SLOT(OnEditIni()));
 	connect(ui.chkValidateIniKeys, SIGNAL(stateChanged(int)), this, SLOT(OnIniValidationToggled(int)));
 	connect(ui.chkEnableTooltips, SIGNAL(stateChanged(int)), this, SLOT(OnTooltipToggled(int)));
@@ -745,13 +746,7 @@ COptionsWindow::COptionsWindow(const QSharedPointer<CSbieIni>& pBox, const QStri
 	else {
 		//this->setMinimumHeight(390);
 
-		QWidget* pSearch = AddConfigSearch(ui.tabs);
-		ui.horizontalLayout->insertWidget(0, pSearch);
-		// use this as context, so the deferred call is dropped if the window gets destroyed first
-		QTimer::singleShot(0, this, [this]() {
-			if (m_pSearch && ui.tabs) // ui.tabs is gone once OnSetTree switched to the tree view
-				m_pSearch->setMaximumWidth(ui.tabs->tabBar()->width());
-		});
+		ui.horizontalLayout->insertWidget(0, AddConfigSearch(ui.tabs), 0, Qt::AlignLeft);
 
 		QAction* pSetTree = new QAction();
 		connect(pSetTree, SIGNAL(triggered()), this, SLOT(OnSetTree()));
@@ -814,7 +809,7 @@ void COptionsWindow::OnAutoCompletionModeChanged(int state)
 
 void COptionsWindow::OnSetTree()
 {
-	if (!ui.tabs) return;
+	if (!ui.tabs || m_IniEditing) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
 	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
@@ -1934,9 +1929,9 @@ void COptionsWindow::UpdateCurrentTab()
 	}
 	else if (m_pCurrentTab == ui.tabStart || m_pCurrentTab == ui.tabForce)
 	{
-		if (IsAccessEntrySet(eIPC, "!<StartRunAccess>", eClosed, "*"))
+		if (GetAccessEntry(eIPC, "!<StartRunAccess>", eClosed, "*", true))
 			ui.radStartSelected->setChecked(true);
-		else if (IsAccessEntrySet(eIPC, "<StartRunAccess>", eClosed, "*"))
+		else if (GetAccessEntry(eIPC, "<StartRunAccess>", eClosed, "*", true))
 			ui.radStartExcept->setChecked(true);
 		else
 			ui.radStartAll->setChecked(true);
@@ -1944,7 +1939,7 @@ void COptionsWindow::UpdateCurrentTab()
 		CopyGroupToList("<StartRunAccess>", ui.treeStart);
 		CopyGroupToList("<StartRunAccessDisabled>", ui.treeStart, true);
 
-		OnRestrictStart();
+		ui.chkStartBlockMsg->setEnabled(!ui.radStartAll->isChecked());
 		m_PendingChanges.CaptureItemBaselines(m_pTree, ui.treeStart);
 		if (!m_StartRadioBaselineLoaded) {
 			m_PendingChanges.CaptureRadioButtonBaseline(ui.radStartAll);
@@ -1988,6 +1983,7 @@ void COptionsWindow::UpdateCurrentTab()
 void COptionsWindow::SetIniEdit(bool bEnable)
 {
 	m_IniEditing = bEnable;
+	SetSearchEnabled(!bEnable);
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}

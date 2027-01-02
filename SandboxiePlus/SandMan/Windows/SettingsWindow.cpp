@@ -971,6 +971,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 
 	connect(ui.btnSelectIniFont, SIGNAL(clicked(bool)), this, SLOT(OnSelectIniEditFont()));
 	connect(ui.btnResetIniFont, SIGNAL(clicked(bool)), this, SLOT(OnResetIniEditFont()));
+	m_PendingChanges.ExcludeValue(m_pSearch);
 	connect(ui.btnEditIni, SIGNAL(clicked(bool)), this, SLOT(OnEditIni()));
 	connect(ui.btnEditorSettings, SIGNAL(clicked(bool)), this, SLOT(OnEditorSettings()));
 	connect(ui.chkValidateIniKeys, SIGNAL(stateChanged(int)), this, SLOT(OnIniValidationToggled(int)));
@@ -1014,13 +1015,7 @@ CSettingsWindow::CSettingsWindow(QWidget* parent)
 	if (iOptionTree) 
 		OnSetTree();
 	else {
-		QWidget* pSearch = AddConfigSearch(ui.tabs);
-		ui.horizontalLayout->insertWidget(0, pSearch);
-		// use this as context, so the deferred call is dropped if the window gets destroyed first
-		QTimer::singleShot(0, this, [this]() {
-			if (m_pSearch && ui.tabs) // ui.tabs is gone once OnSetTree switched to the tree view
-				m_pSearch->setMaximumWidth(ui.tabs->tabBar()->width());
-		});
+		ui.horizontalLayout->insertWidget(0, AddConfigSearch(ui.tabs), 0, Qt::AlignLeft);
 
 		QAction* pSetTree = new QAction();
 		connect(pSetTree, SIGNAL(triggered()), this, SLOT(OnSetTree()));
@@ -1121,7 +1116,7 @@ void CSettingsWindow::OnResetUiFont()
 
 void CSettingsWindow::OnSetTree()
 {
-	if (!ui.tabs) return;
+	if (!ui.tabs || m_IniEditing || ui.tabs->tabBar()->isHidden()) return;
 	QWidget* pAltView = ConvertToTree(ui.tabs);
 	m_pControlHelp->BindNavigationTree(m_pTree, m_pStack);
 	ui.verticalLayout->replaceWidget(ui.tabs, pAltView);
@@ -1176,10 +1171,9 @@ void CSettingsWindow::showTab(const QString& Name, bool bExclusive, bool bExec)
 	if (bExclusive) {
 		if (ui.tabs)
 			ui.tabs->tabBar()->setVisible(false);
-		else {
+		else
 			m_pTree->setVisible(false);
-			m_pSearch->setVisible(false);
-		}
+		m_pSearch->setVisible(false);
 	}
 
 	if (bExec)
@@ -3245,6 +3239,7 @@ void CSettingsWindow::LoadTemplates()
 void CSettingsWindow::SetIniEdit(bool bEnable)
 {
 	m_IniEditing = bEnable;
+	SetSearchEnabled(!bEnable);
 	if (m_pTree) {
 		m_pTree->setEnabled(!bEnable);
 	}

@@ -149,11 +149,36 @@ CConfigDialog::CConfigDialog(QWidget* parent)
 	m_pTabs = NULL;
 
 	m_pStack = NULL;
-	m_pSearch = NULL;
 	m_pTree = NULL;
 
 	m_SearchI = m_SearchJ = m_SearchP = 0;
-	m_LastFound = NULL;
+
+	m_pSearch = new QLineEdit(this);
+	auto pNext = m_pSearch->addAction(style()->standardIcon(QStyle::SP_ArrowDown), QLineEdit::TrailingPosition);
+	pNext->setText(tr("Find next (Enter)"));
+	pNext->setEnabled(false);
+	m_pSearch->setToolTip(pNext->text());
+	m_pSearch->setMinimumWidth(m_pSearch->sizeHint().width());
+
+	m_SearchTimer.setSingleShot(true);
+	connect(m_pSearch, &QLineEdit::textChanged, this, [this, pNext](const QString& Text) {
+		m_SearchI = m_SearchJ = m_SearchP = 0;
+		SetSearchHighlight(NULL);
+		pNext->setEnabled(!Text.isEmpty());
+		if (Text.isEmpty())
+			m_SearchTimer.stop();
+		else
+			m_SearchTimer.start(300);
+	});
+	connect(&m_SearchTimer, &QTimer::timeout, this, &CConfigDialog::OnSearchOption);
+	connect(m_pSearch, &QLineEdit::returnPressed, this, &CConfigDialog::OnSearchOption);
+	connect(pNext, &QAction::triggered, this, &CConfigDialog::OnSearchOption);
+}
+
+static QTabWidget* GetSubTabs(QWidget* pPage)
+{
+	QGridLayout* pGrid = qobject_cast<QGridLayout*>(pPage->layout());
+	return pGrid && pGrid->count() ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
 }
 
 QWidget* CConfigDialog::ConvertToTree(QTabWidget* pTabWidget)
@@ -169,22 +194,22 @@ QWidget* CConfigDialog::ConvertToTree(QTabWidget* pTabWidget)
 	QStyle* pStyle = QStyleFactory::create("windows"); // show lines
 	m_pTree->setStyle(pStyle);
 	connect(m_pTree, SIGNAL(itemClicked(QTreeWidgetItem*, int)), this, SLOT(OnItemClicked(QTreeWidgetItem*, int)));
-	m_pSearch = new QLineEdit();
-	QObject::connect(m_pSearch, SIGNAL(returnPressed()), this, SLOT(OnSearchOption()));
+	const bool bSearchFocus = m_pSearch->hasFocus();
 	pLayout->addWidget(m_pSearch, 0, 0);
 	pLayout->addWidget(m_pTree, 1, 0);
 	m_pStack = new QStackedLayout();
 	m_pStack->setContentsMargins(0, 0, 0, 0);
 	pLayout->addLayout(m_pStack, 0, 1, 2, 1);
 
+	// Moving pages out of a tab widget must not activate the remaining tabs.
+	QSignalBlocker BlockTabs(pTabWidget);
 	for (int i = 0, k = 0; i < pTabWidget->count(); i++, k++) {
 		QTreeWidgetItem* pItem = new QTreeWidgetItem(QStringList() << pTabWidget->tabText(i).replace("&&", "&"));
 		m_pTree->addTopLevelItem(pItem);
 		//pItem->setData(1, Qt::UserRole, k);
 		pItem->setData(1, Qt::UserRole, m_pStack->count());
 		pItem->setIcon(0, pTabWidget->tabIcon(i));
-		QGridLayout* pGrid = qobject_cast<QGridLayout*>(pTabWidget->widget(i)->layout());
-		QTabWidget* pSubTabs = pGrid ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
+		QTabWidget* pSubTabs = GetSubTabs(pTabWidget->widget(i));
 		if (!pSubTabs) {
 			pItem->setData(0, Qt::UserRole, m_pStack->count());
 			m_pStack->addWidget(pTabWidget->widget(i--));
@@ -193,6 +218,7 @@ QWidget* CConfigDialog::ConvertToTree(QTabWidget* pTabWidget)
 			//pItem->setData(0, Qt::UserRole, -1);
 			//pItem->setFlags(pItem->flags() & ~Qt::ItemIsSelectable);
 			pItem->setData(0, Qt::UserRole, m_pStack->count()); // take the first tab for the parent entry
+			QSignalBlocker BlockSubTabs(pSubTabs);
 			for (int j = 0; j < pSubTabs->count(); j++) {
 				QTreeWidgetItem* pSubItem = new QTreeWidgetItem(QStringList() << pSubTabs->tabText(j).replace("&&", "&"));
 				pItem->addChild(pSubItem);
@@ -211,6 +237,11 @@ QWidget* CConfigDialog::ConvertToTree(QTabWidget* pTabWidget)
 	//m_pTree->setSizeAdjustPolicy(QAbstractScrollArea::AdjustToContents);
 
 	pTabWidget->clear();
+	m_pTabs = NULL;
+	if (m_LastFound)
+		SelectSearchPage();
+	if (bSearchFocus)
+		QTimer::singleShot(0, m_pSearch, qOverload<>(&QWidget::setFocus));
 	return pAltView;
 }
 
@@ -285,8 +316,7 @@ QWidget* CConfigDialog__SearchTree(QTreeWidget* pTree, QStackedLayout* pStack, c
 QWidget* CConfigDialog__SearchTabs(QTabWidget* pTabWidget, const QString& Text, int& I, int& J, int& Pos)
 {
 	for (; I < pTabWidget->count(); I++) {
-		QGridLayout* pGrid = qobject_cast<QGridLayout*>(pTabWidget->widget(I)->layout());
-		QTabWidget* pSubTabs = pGrid ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
+		QTabWidget* pSubTabs = GetSubTabs(pTabWidget->widget(I));
 		if (!pSubTabs) {
 			QWidget* parent = pTabWidget->widget(I);
 			if (QWidget* pWidget = CConfigDialog__SearchWidget(parent, Text, Pos))
@@ -308,61 +338,77 @@ QWidget* CConfigDialog__SearchTabs(QTabWidget* pTabWidget, const QString& Text, 
 QWidget* CConfigDialog::AddConfigSearch(QTabWidget* pTabs)
 {
 	m_pTabs = pTabs;
-	m_pSearch = new QLineEdit();
-	QObject::connect(m_pSearch, SIGNAL(returnPressed()), this, SLOT(OnSearchOption()));
-	m_pSearch->setMaximumWidth(150);
 	return m_pSearch;
+}
+
+void CConfigDialog::SetSearchEnabled(bool bEnabled)
+{
+	if (!bEnabled)
+		m_SearchTimer.stop();
+	m_pSearch->setEnabled(bEnabled);
+}
+
+void CConfigDialog::SetSearchHighlight(QWidget* pWidget)
+{
+	if (m_LastFound)
+		m_LastFound->setGraphicsEffect(NULL);
+	m_LastFound = pWidget;
+	if (pWidget) {
+		auto neon = new CNeonEffect(5, 4);
+		neon->setGlowColor(Qt::red);
+		pWidget->setGraphicsEffect(neon);
+	}
+}
+
+bool CConfigDialog::SelectSearchPage(bool bAuto)
+{
+	// Opening a disabled page can prompt for a certificate. Wait for Enter.
+	if (m_pTree) {
+		QTreeWidgetItem* pItem = m_pTree->topLevelItem(m_SearchI);
+		if (pItem && pItem->childCount() > 0)
+			pItem = pItem->child(m_SearchJ);
+		if (!pItem)
+			return false;
+		QWidget* pPage = m_pStack->widget(pItem->data(0, Qt::UserRole).toInt());
+		if (bAuto && !pPage->isEnabled())
+			return false;
+		m_pTree->setCurrentItem(pItem, 0);
+		OnItemClicked(pItem, 0);
+	}
+	else {
+		QWidget* pPage = m_pTabs->widget(m_SearchI);
+		QTabWidget* pSubTabs = GetSubTabs(pPage);
+		if (pSubTabs)
+			pPage = pSubTabs->widget(m_SearchJ);
+		if (bAuto && !pPage->isEnabled())
+			return false;
+		m_pTabs->setCurrentIndex(m_SearchI);
+		if (pSubTabs) pSubTabs->setCurrentIndex(m_SearchJ);
+	}
+	return true;
 }
 
 void CConfigDialog::OnSearchOption()
 {
+	const bool bAuto = sender() == &m_SearchTimer;
+	m_SearchTimer.stop();
 	QString Text = m_pSearch->text().toLower();
-
-	if (m_LastFound) {
-		//m_LastFound->setPalette(QApplication::palette());
-		//m_LastFound->setAutoFillBackground(false);
-		m_LastFound->setGraphicsEffect(NULL);
-	}
+	if (!m_pSearch->isEnabled() || Text.isEmpty() || (bAuto && !m_pSearch->hasFocus()))
+		return;
 
 	QWidget* pWidget = NULL;
-	if (m_pTree) {
+	if (m_pTree)
 		pWidget = CConfigDialog__SearchTree(m_pTree, m_pStack, Text, m_SearchI, m_SearchJ, m_SearchP);
-		if (pWidget) {
-			QTreeWidgetItem* pItem = m_pTree->topLevelItem(m_SearchI);
-			if (pItem && pItem->childCount() > 0)
-				pItem = pItem->child(m_SearchJ);
-			if (!pItem) return;
-			//m_pTree->setItemSelected(pItem, true);
-			m_pTree->setCurrentItem(pItem, 0);
-			OnItemClicked(pItem, 0);
-		}
-	}
-	else if(m_pTabs) {
+	else if (m_pTabs)
 		pWidget = CConfigDialog__SearchTabs(m_pTabs, Text, m_SearchI, m_SearchJ, m_SearchP);
-		if (pWidget) {
-			QGridLayout* pGrid = qobject_cast<QGridLayout*>(m_pTabs->widget(m_SearchI)->layout());
-			QTabWidget* pSubTabs = pGrid ? qobject_cast<QTabWidget*>(pGrid->itemAt(0)->widget()) : NULL;
-			m_pTabs->setCurrentIndex(m_SearchI);
-			if (pSubTabs) pSubTabs->setCurrentIndex(m_SearchJ);
-		}
-	}
 
-	if (!pWidget) {
-		QApplication::beep();
+	if (pWidget && !SelectSearchPage(bAuto))
 		return;
-	}
-	m_SearchP++; // move index to the next for the next search
 
-	m_LastFound = pWidget;
-	//QPalette palette = m_LastFound->palette();
-	//palette.setColor(QPalette::Button, Qt::red);
-	//palette.setColor(QPalette::Base, Qt::red);
-	//palette.setColor(QPalette::Window, Qt::red);
-	//m_LastFound->setAutoFillBackground(true);
-	//m_LastFound->setPalette(palette);
-	auto neon = new CNeonEffect(5, 4);
-	neon->setGlowColor(Qt::red);
-	//neon->setColor(Qt::black);
-	m_LastFound->setGraphicsEffect(neon);
+	SetSearchHighlight(pWidget);
+	if (pWidget)
+		m_SearchP++;
+	else if (!bAuto)
+		QApplication::beep();
 }
 
